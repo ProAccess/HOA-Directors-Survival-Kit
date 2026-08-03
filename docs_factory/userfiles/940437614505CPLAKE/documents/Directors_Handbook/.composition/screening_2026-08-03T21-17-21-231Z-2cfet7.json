@@ -1,0 +1,297 @@
+{
+    "schema_version": "screening-v1",
+    "generated_at": "2026-08-03T21:17:43+00:00",
+    "tuning": {
+        "prescan_enabled": true,
+        "dry_run": true,
+        "adjacency_char_gap": 1200,
+        "window_max_entries": 4,
+        "window_max_chars": 8000,
+        "similarity_threshold": 0.18,
+        "sentence_dup_threshold": 0.6,
+        "flag_repeated_citations": true,
+        "thresholds_version": "thr-fb2270cf04"
+    },
+    "window_count": 7,
+    "flagged_count": 2,
+    "windows": [
+        {
+            "window_id": "w1",
+            "occurrence_indexes": [
+                4,
+                5,
+                6
+            ],
+            "topic_keys": [
+                "open_meeting/executive_session",
+                "open_meeting/member_participation",
+                "open_meeting/minutes_requirement"
+            ],
+            "heading_path": [
+                "Getting started",
+                "Board meetings{keep_with_next=6}",
+                "Proper notice is required"
+            ],
+            "entry_chars": 6855,
+            "flagged": true,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": true
+            },
+            "scores": {
+                "max_jaccard": 0,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 4,
+                    "b": 5,
+                    "jaccard": 0
+                },
+                {
+                    "a": 4,
+                    "b": 6,
+                    "jaccard": 0
+                },
+                {
+                    "a": 5,
+                    "b": 6,
+                    "jaccard": 0
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": [
+                "§4935"
+            ]
+        },
+        {
+            "window_id": "w2",
+            "occurrence_indexes": [
+                7,
+                8
+            ],
+            "topic_keys": [
+                "open_meeting/notice_requirement",
+                "open_meeting/virtual_meetings"
+            ],
+            "heading_path": [
+                "Getting started",
+                "Board meetings{keep_with_next=6}",
+                "Recording meetings"
+            ],
+            "entry_chars": 4489,
+            "flagged": false,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": false
+            },
+            "scores": {
+                "max_jaccard": 0,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 7,
+                    "b": 8,
+                    "jaccard": 0
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": []
+        },
+        {
+            "window_id": "w3",
+            "occurrence_indexes": [
+                9,
+                10
+            ],
+            "topic_keys": [
+                "reserve/study_requirement",
+                "reserve/funding_standard"
+            ],
+            "heading_path": [
+                "Financial management and reserves{#financial_management}",
+                "Reserves and the reserves study",
+                "Reserve funding summary"
+            ],
+            "entry_chars": 5190,
+            "flagged": false,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": false
+            },
+            "scores": {
+                "max_jaccard": 0,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 9,
+                    "b": 10,
+                    "jaccard": 0
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": []
+        },
+        {
+            "window_id": "w4",
+            "occurrence_indexes": [
+                11,
+                12
+            ],
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures"
+            ],
+            "heading_path": [
+                "Financial management and reserves{#financial_management}",
+                "Reading financial statements"
+            ],
+            "entry_chars": 5310,
+            "flagged": false,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": false
+            },
+            "scores": {
+                "max_jaccard": 0.0273,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 11,
+                    "b": 12,
+                    "jaccard": 0.0273
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": []
+        },
+        {
+            "window_id": "w5",
+            "occurrence_indexes": [
+                15,
+                16
+            ],
+            "topic_keys": [
+                "arc/decision_timeline",
+                "arc/appeal_rights"
+            ],
+            "heading_path": [
+                "Architectural review{#architectural_review}",
+                "Enforcement of architectural rules"
+            ],
+            "entry_chars": 2726,
+            "flagged": false,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": false
+            },
+            "scores": {
+                "max_jaccard": 0,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 15,
+                    "b": 16,
+                    "jaccard": 0
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": []
+        },
+        {
+            "window_id": "w6",
+            "occurrence_indexes": [
+                18,
+                19,
+                20
+            ],
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "election/quorum",
+                "election/candidate_eligibility"
+            ],
+            "heading_path": [
+                "Our Annual Meeting and Elections",
+                "Preparation checklist for our Annual Meeting and Elections",
+                "Two months before the meeting"
+            ],
+            "entry_chars": 7135,
+            "flagged": false,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": false
+            },
+            "scores": {
+                "max_jaccard": 0.0014,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 18,
+                    "b": 19,
+                    "jaccard": 0
+                },
+                {
+                    "a": 18,
+                    "b": 20,
+                    "jaccard": 0
+                },
+                {
+                    "a": 19,
+                    "b": 20,
+                    "jaccard": 0.0014
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": []
+        },
+        {
+            "window_id": "w7",
+            "occurrence_indexes": [
+                24,
+                25
+            ],
+            "topic_keys": [
+                "enforcement/idrs",
+                "enforcement/adrs"
+            ],
+            "heading_path": [
+                "Dispute resolution{#dispute_resolution}",
+                "After the dispute"
+            ],
+            "entry_chars": 6097,
+            "flagged": true,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": true
+            },
+            "scores": {
+                "max_jaccard": 0.0107,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 24,
+                    "b": 25,
+                    "jaccard": 0.0107
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": [
+                "§§5900",
+                "§§5925"
+            ]
+        }
+    ]
+}

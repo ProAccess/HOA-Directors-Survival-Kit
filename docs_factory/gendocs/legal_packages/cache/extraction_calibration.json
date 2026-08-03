@@ -254,6 +254,30 @@
                     "tokens_per_base_char": 0.57871,
                     "duration_ms": 14641,
                     "at": "2026-08-02T21:05:49+00:00"
+                },
+                {
+                    "topic": "disclosure/annual_disclosure",
+                    "flow": "extraction",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 4123,
+                    "output_tokens": 1326,
+                    "tokens_per_base_char": 0.32161,
+                    "duration_ms": 12138,
+                    "at": "2026-08-03T20:38:13+00:00"
+                },
+                {
+                    "topic": "enforcement/adrs",
+                    "flow": "extraction",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 3474,
+                    "output_tokens": 1231,
+                    "tokens_per_base_char": 0.35435,
+                    "duration_ms": 13708,
+                    "at": "2026-08-03T20:38:26+00:00"
                 }
             ]
         },
@@ -511,6 +535,126 @@
                     "tokens_per_base_char": 0.40934,
                     "duration_ms": 11923,
                     "at": "2026-08-03T03:05:33+00:00"
+                },
+                {
+                    "topic": "disclosure/annual_disclosure",
+                    "flow": "extraction",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2671,
+                    "output_tokens": 948,
+                    "tokens_per_base_char": 0.35492,
+                    "duration_ms": 9085,
+                    "at": "2026-08-03T20:10:14+00:00"
+                },
+                {
+                    "topic": "disclosure/annual_disclosure",
+                    "flow": "extraction",
+                    "attempt": 2,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2671,
+                    "output_tokens": 966,
+                    "tokens_per_base_char": 0.36166,
+                    "duration_ms": 10349,
+                    "at": "2026-08-03T20:10:25+00:00"
+                },
+                {
+                    "topic": "enforcement/adrs",
+                    "flow": "extraction",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2377,
+                    "output_tokens": 939,
+                    "tokens_per_base_char": 0.39504,
+                    "duration_ms": 12135,
+                    "at": "2026-08-03T20:10:37+00:00"
+                },
+                {
+                    "topic": "enforcement/adrs",
+                    "flow": "extraction",
+                    "attempt": 2,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2377,
+                    "output_tokens": 942,
+                    "tokens_per_base_char": 0.3963,
+                    "duration_ms": 10840,
+                    "at": "2026-08-03T20:10:48+00:00"
+                },
+                {
+                    "topic": "disclosure/annual_disclosure",
+                    "flow": "extraction",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2671,
+                    "output_tokens": 967,
+                    "tokens_per_base_char": 0.36204,
+                    "duration_ms": 10301,
+                    "at": "2026-08-03T20:24:47+00:00"
+                },
+                {
+                    "topic": "disclosure/annual_disclosure",
+                    "flow": "extraction",
+                    "attempt": 2,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2671,
+                    "output_tokens": 957,
+                    "tokens_per_base_char": 0.35829,
+                    "duration_ms": 12816,
+                    "at": "2026-08-03T20:25:00+00:00"
+                },
+                {
+                    "topic": "enforcement/adrs",
+                    "flow": "extraction",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2377,
+                    "output_tokens": 942,
+                    "tokens_per_base_char": 0.3963,
+                    "duration_ms": 9397,
+                    "at": "2026-08-03T20:25:09+00:00"
+                },
+                {
+                    "topic": "enforcement/adrs",
+                    "flow": "extraction",
+                    "attempt": 2,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2377,
+                    "output_tokens": 906,
+                    "tokens_per_base_char": 0.38115,
+                    "duration_ms": 9113,
+                    "at": "2026-08-03T20:25:19+00:00"
+                },
+                {
+                    "topic": "disclosure/annual_disclosure",
+                    "flow": "extraction",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 4123,
+                    "output_tokens": 1373,
+                    "tokens_per_base_char": 0.33301,
+                    "duration_ms": 13381,
+                    "at": "2026-08-03T20:51:20+00:00"
+                },
+                {
+                    "topic": "enforcement/adrs",
+                    "flow": "extraction",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 3474,
+                    "output_tokens": 1241,
+                    "tokens_per_base_char": 0.35723,
+                    "duration_ms": 12734,
+                    "at": "2026-08-03T20:51:33+00:00"
                 }
             ]
         },
@@ -552,6 +696,17 @@
                     "tokens_per_base_char": 2.52228,
                     "duration_ms": 87724,
                     "at": "2026-08-03T19:41:41+00:00"
+                },
+                {
+                    "flow": "recommendation",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2377,
+                    "output_tokens": 6697,
+                    "tokens_per_base_char": 2.81742,
+                    "duration_ms": 85241,
+                    "at": "2026-08-03T20:35:45+00:00"
                 }
             ]
         }

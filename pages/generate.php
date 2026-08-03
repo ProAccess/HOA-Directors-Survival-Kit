@@ -1028,6 +1028,35 @@
         };
         const governingOverlayActive = aiEnhanceEnabled && !isAuthorModeTestPublish;
 
+        // Ensure publication metadata variables are available during expression evaluation.
+        // Some include files rely on {pub_title}; if metadata is not loaded yet,
+        // that expression can collapse to an empty string.
+        if (typeof fields !== 'undefined' && fields && !isAuthorModeTestPublish) {
+            const fallbackPubTitle = String(sel_pub_name || generatedFolderForRun || '')
+                .replace(/_/g, ' ')
+                .trim();
+
+            try {
+                if (typeof loadPublicationMetadata === 'function') {
+                    const metadataKey = String(generatedFolderForRun || '').trim();
+                    if (metadataKey !== '') {
+                        await loadPublicationMetadata(metadataKey);
+                    }
+                }
+            } catch (pubMetaErr) {
+                console.warn('⚠️ Publication metadata load failed during generation:', pubMetaErr);
+            }
+
+            if (!fields.pub_title || typeof fields.pub_title !== 'object') {
+                fields.pub_title = {
+                    value: fallbackPubTitle,
+                    type: 'text'
+                };
+            } else if (!String(fields.pub_title.value || '').trim() && fallbackPubTitle !== '') {
+                fields.pub_title.value = fallbackPubTitle;
+            }
+        }
+
         // Reset run-scoped expression evaluation stats (populated by
         // evaluateExpression in profiler_form.php).
         window._expressionEvalStats = {
@@ -1140,6 +1169,10 @@
                                     const errors = Number(p.error_count || 0);
                                     const malformedJson = Number(p.malformed_json_count || 0);
                                     const cached = Number(p.cached_topics || 0);
+                                    const failedTopicsRaw = Array.isArray(p.failed_topics) ? p.failed_topics : [];
+                                    const failedTopics = failedTopicsRaw
+                                        .map(t => String(t || '').trim())
+                                        .filter(Boolean);
                                     const elapsedSecs = Math.max(0, Math.floor((Date.now() - progressStartedAt) / 1000));
                                     let topicWaitSecs = 0;
                                     if (p.current_topic_started_at) {
@@ -1151,8 +1184,11 @@
                                     const topicLabel = topic ? `: ${topic}` : '';
                                     const waitLabel = topic ? `, waiting on AI ${topicWaitSecs}s` : '';
                                     const lastError = (p.last_error || '').toString();
+                                    const failedTopicsLabel = failedTopics.length > 0 ?
+                                        ` [${failedTopics.slice(0, 3).join(', ')}${failedTopics.length > 3 ? ` +${failedTopics.length - 3} more` : ''}]` :
+                                        '';
                                     const shortErr = lastError ? `; last failure: ${lastError.slice(0, 140)}${lastError.length > 140 ? '...' : ''}` : '';
-                                    renderExtractionStatus(`Analyzing governing-documents... Topic ${n}/${total}${topicLabel} (${changed} changed, ${unchanged} unchanged, ${cached} cached, ${conflicts} conflict(s), ${errors} failed topic(s), ${malformedJson} malformed JSON${waitLabel}, ${elapsedSecs}s total${shortErr})`);
+                                    renderExtractionStatus(`Analyzing governing-documents... Topic ${n}/${total}${topicLabel} (${changed} changed, ${unchanged} unchanged, ${cached} cached, ${conflicts} conflict(s), ${errors} failed topic(s)${failedTopicsLabel}, ${malformedJson} malformed JSON${waitLabel}, ${elapsedSecs}s total${shortErr})`);
                                 } else if (p.phase === 'starting') {
                                     renderExtractionStatus('Analyzing governing-documents... Initializing extraction context');
                                 }
@@ -1194,6 +1230,10 @@
                         const unchangedCount = (prepResult.unchanged || []).length;
                         const cachedCount = (prepResult.cached || []).length;
                         const errorsCount = (prepResult.errors || []).length;
+                        const failedTopics = (prepResult.errors || [])
+                            .map(e => String(e?.topic || '').trim())
+                            .filter(Boolean);
+                        const uniqFailedTopics = [...new Set(failedTopics)];
                         const malformedJsonCount = Number(prepResult.malformed_json_count || 0);
                         const skippedCount = Number(prepResult.topics_skipped || 0);
                         const aborted = !!prepResult.aborted;
@@ -1206,7 +1246,11 @@
                         if (unchangedCount > 0) parts.push(`${unchangedCount} unchanged`);
                         if (cachedCount > 0) parts.push(`${cachedCount} cached`);
                         if (conflictsCount > 0) parts.push(`${conflictsCount} conflict(s)`);
-                        if (errorsCount > 0) parts.push(`${errorsCount} failed topic(s)`);
+                        if (errorsCount > 0) {
+                            const topicList = uniqFailedTopics.slice(0, 3).join(', ');
+                            const more = uniqFailedTopics.length > 3 ? ` +${uniqFailedTopics.length - 3} more` : '';
+                            parts.push(`${errorsCount} failed topic(s)${topicList ? ` [${topicList}${more}]` : ''}`);
+                        }
                         if (malformedJsonCount > 0) parts.push(`${malformedJsonCount} malformed JSON`);
                         if (skippedCount > 0) parts.push(`${skippedCount} skipped`);
 
@@ -1920,21 +1964,17 @@
         if (!templateTestMode && governingHealthSummary && Number(governingHealthSummary.total_defects || 0) > 0) {
             const assnName = String(fields?.assn_name?.value || fields?.formal_name?.value || 'the association').trim();
             const reportDate = String(governingHealthSummary.generated_at || '').trim();
-            const totalDefects = Number(governingHealthSummary.total_defects || 0);
-            const highDefects = Number(governingHealthSummary.high_severity_count || 0);
             const defects = Array.isArray(governingHealthSummary.defects) ? governingHealthSummary.defects : [];
-            const mediumDefects = defects.filter(d => String(d?.severity || '').toLowerCase() === 'medium').length;
-            const lowDefects = defects.filter(d => String(d?.severity || '').toLowerCase() === 'low').length;
+            const rawTotalDefects = defects.length;
             const severityRank = {
                 high: 3,
                 medium: 2,
                 low: 1
             };
-            const groupedDefects = new Map();
-            for (const d of defects) {
-                const category = String(d?.category || 'Potential conflict').trim();
+            const dedupedDefectsMap = new Map();
+            defects.forEach(d => {
                 const severityLower = String(d?.severity || 'unknown').toLowerCase();
-                const severity = severityLower.toUpperCase();
+                const category = String(d?.category || 'Potential conflict').trim();
                 const documentName = String(d?.document || 'governing document').trim();
                 const governingRef = String(d?.governing_reference || '').trim();
                 const sourcePage = Number.isFinite(Number(d?.source_page)) ? Number(d.source_page) : null;
@@ -1944,35 +1984,55 @@
                 const governingRefKey = governingRef || (sourcePage ? `page:${sourcePage}` : '');
                 const key = [severityLower, category, documentName, governingRefKey, statute, recommendation].join('|');
 
-                if (!groupedDefects.has(key)) {
-                    groupedDefects.set(key, {
+                if (!dedupedDefectsMap.has(key)) {
+                    dedupedDefectsMap.set(key, {
                         category,
-                        severity,
+                        severity: severityLower.toUpperCase(),
                         severityLower,
                         documentName,
                         governingRef,
                         sourcePage,
                         statute,
                         recommendation,
+                        confidence,
                         mentions: 1,
-                        maxConfidence: confidence
                     });
                 } else {
-                    const entry = groupedDefects.get(key);
+                    const entry = dedupedDefectsMap.get(key);
                     entry.mentions += 1;
-                    entry.maxConfidence = Math.max(entry.maxConfidence, confidence);
-                    groupedDefects.set(key, entry);
+                    entry.confidence = Math.max(entry.confidence || 0, confidence);
+                    dedupedDefectsMap.set(key, entry);
                 }
-            }
+            });
 
-            const topDefects = Array.from(groupedDefects.values())
+            const orderedDefects = Array.from(dedupedDefectsMap.values())
+                .map(d => {
+                    return {
+                        category: d.category,
+                        severity: d.severity,
+                        severityLower: d.severityLower,
+                        documentName: d.documentName,
+                        governingRef: d.governingRef,
+                        sourcePage: d.sourcePage,
+                        statute: d.statute,
+                        recommendation: d.recommendation,
+                        confidence: d.confidence,
+                        mentions: d.mentions,
+                    };
+                })
                 .sort((a, b) => {
                     const rankDiff = (severityRank[b.severityLower] || 0) - (severityRank[a.severityLower] || 0);
                     if (rankDiff !== 0) return rankDiff;
-                    return (b.maxConfidence || 0) - (a.maxConfidence || 0);
+                    return (b.confidence || 0) - (a.confidence || 0);
                 });
 
-            const defectLines = topDefects.map((d, idx) => {
+            const totalDefects = orderedDefects.length;
+            const highDefects = orderedDefects.filter(d => d.severityLower === 'high').length;
+            const mediumDefects = orderedDefects.filter(d => d.severityLower === 'medium').length;
+            const lowDefects = orderedDefects.filter(d => d.severityLower === 'low').length;
+            const mergedDuplicateCount = Math.max(0, rawTotalDefects - totalDefects);
+
+            const defectLines = orderedDefects.map((d, idx) => {
                 const governingPart = d.governingRef ? ` (Governing ref: ${d.governingRef})` : (d.sourcePage ? ` (Governing ref: ${d.documentName}, page ${d.sourcePage})` : '');
                 const statutePart = d.statute ? ` (Statute: ${d.statute})` : '';
                 const recommendationPart = d.recommendation ? ` — ${d.recommendation}` : '';
@@ -1990,7 +2050,7 @@
                 '',
                 '**The following should be directed to your association\'s attorney for resolution before publishing or distributing.**',
                 '',
-                `The preliminary governing-document scan for **${assnName}** found **${totalDefects}** potential issue(s): **${highDefects} high**, **${mediumDefects} medium**, and **${lowDefects} low**. This does not preclude the possibility of additional conflicts. AI is imperfect and only your association's attorney can recommend adjustments and approve your documents suitable for use.`,
+                `The preliminary governing-document scan for **${assnName}** found **${totalDefects}** unique potential issue(s) from **${rawTotalDefects}** detection(s): **${highDefects} high**, **${mediumDefects} medium**, and **${lowDefects} low**.${mergedDuplicateCount > 0 ? ` (${mergedDuplicateCount} duplicate detection(s) merged.)` : ''} This does not preclude the possibility of additional conflicts. AI is imperfect and only your association's attorney can recommend adjustments and approve your documents suitable for use.`,
                 '',
                 '## Summary Of Potential Conflicts',
                 noLowerSeverityNote,

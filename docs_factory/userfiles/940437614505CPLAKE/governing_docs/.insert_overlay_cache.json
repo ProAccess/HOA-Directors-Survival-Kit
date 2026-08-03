@@ -236,5 +236,26 @@
         "jurisdiction_key": "us/ca",
         "additions": [],
         "conflicts": []
+    },
+    "149c47a55819df2b72810deab7c9f1a39d5026e0538ffcc3ffb7600272c0acd7": {
+        "created_at": "2026-08-03T20:11:30+00:00",
+        "topic_key": "fiduciary/duty_of_loyalty",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "b1e9b9d568e6ae671336158d902f2ce7fe445881e9623bfb21a1206b73c98401": {
+        "created_at": "2026-08-03T20:38:48+00:00",
+        "topic_key": "enforcement/adrs",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "1745f7566248b8549abc62e09d7f7996a650909e3fa3c7b2db2d2858f2bfb870": {
+        "created_at": "2026-08-03T20:39:05+00:00",
+        "topic_key": "disclosure/annual_disclosure",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
     }
 }

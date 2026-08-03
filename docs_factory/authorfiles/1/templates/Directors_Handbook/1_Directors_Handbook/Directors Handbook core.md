@@ -393,14 +393,15 @@ This section gets specific: it covers the *how-to* methods we, as a Board, use t
 - Vendor management and capital projects
 - Ethics and conflicts of interest
 - Records retention and member access
-- Dispute resolution (IDR and ADR)
 - Hybrid and virtual meetings
 - Emergency preparedness
 - Rules enforcement
+- Dispute resolution (IDR and ADR)
 - Our {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}
 
 Add new topics here as we learn new lessons.
 
+___
 \newpage
 
 # Directors' Duties{#directors_duties}
@@ -567,6 +568,7 @@ As a committee liaison, you are the committee's principal contact with the Board
 - energize and encourage the committee, and visibly demonstrate Board support for their work
 - make the Board, the Awards Committee, and the Newsletter & Website Committee aware of standout contributors who deserve recognition in the newsletter, on the website, and at the Annual Meeting
 
+\___
 \newpage
 
 # Regular meeting agenda
@@ -726,6 +728,7 @@ Should we ever acquire additional assets such as carports, private roads, gates,
 
 (The format below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes={num_homes}; Monthly dues per home={dues_monthly}; {new Date().getFullYear()}-{new Date().getFullYear()+1} Assessment revenue estimate ={commafy(num_homes * dues_monthly * 12)}; Budget target={commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12))})
 
+___
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
@@ -865,6 +868,7 @@ ggplot(utils_data, aes(x = 2, y = pct, fill = category)) +
   labs(title = "Utilities — Breakdown by Type")
 ```
 
+___
 \newpage
 
 ## Reserves and the reserves study
@@ -896,6 +900,7 @@ Were we to defer a required increase of funding to reserves, *we would be borrow
 
 Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *${commafy(stmt_reserve_transfer_annual_example)} annually*, or about *${commafy(reserve_transfer_monthly_example)} per month* total, which is approximately *${commafy(reserve_transfer_monthly_per_home_example)} per home per month*.
 
+___
 \newpage
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
@@ -947,6 +952,7 @@ When reserves are underfunded and a major repair cannot be deferred, the Board m
 
 {contextTopic("assessments/special_assessment_procedures")}
 
+___
 \newpage
 
 ## Reading financial statements
@@ -999,6 +1005,7 @@ Income statement red-flag checklist:
 * Reserve transfer missed or partially funded.
 * Repeated operating deficits without a Board-approved correction plan.
 
+___
 \newpage
 
 ### How to read a balance sheet
@@ -1046,6 +1053,7 @@ Balance sheet red-flag checklist:
 * Accounts payable aging (old unpaid vendor balances).
 * Reserve cash reduced for non-reserve purposes without formal Board action.
 
+___
 \newpage
 
 ## Financial controls
@@ -1430,8 +1438,6 @@ Some records have minimum retention periods set by statute or governing document
 - **Per statute or governing documents** — Election materials (ballots, envelopes, receipt logs, tabulation worksheets) for the period required for election challenges.
 - **Through warranty plus a margin** — Capital project records (specifications, contracts, change orders, inspection reports, lien releases).
 
-{contextTopic("disclosure/annual_disclosure")}
-
 Adopt a written records-retention policy and review it every few years. The Secretary{ifThen(!hasText(mg_type, "self"), " and our " + mg_reference, "")} are jointly responsible for ensuring records are filed in the correct categories and retained for the required period.
 
 ## Where records live
@@ -1472,79 +1478,6 @@ Member records often include sensitive information — home addresses, payment h
 ## Transition between Boards and managers
 
 At every Board transition, the outgoing Board ensures that records are passed forward intact. {ifThen(!hasText(mg_type, "self"), "At every change of " + mg_reference + ", insist on a documented records transfer with an inventory; recovering complete records from a departing manager has been the source of more disputes than almost any other transition issue.", "")}If the Association ever changes management arrangement (self-managed to professional, or vice versa), plan the records transition months in advance.
-
-___
-\newpage
-
-# Dispute resolution — IDR and ADR{#dispute_resolution}
-
-Disputes are inevitable in any community of {num_homes} {dwelling_type}s. Most dissolve quickly with patient, fair handling. The remainder — if not addressed through a sound process — can consume Board time, drain Association funds, and damage neighbor relationships for years. A documented dispute-resolution path protects everyone.
-
-## Three layers of resolution
-
-Think of dispute resolution as three escalating layers, used in order:
-
-1. **Informal resolution.** A direct conversation, a courtesy reminder, a brief letter. Most issues end here.
-2. **Internal Dispute Resolution (IDR).** A structured but informal meet-and-confer process between the member and one or more Board representatives.
-3. **Alternative Dispute Resolution (ADR).** Mediation or arbitration with a neutral third party, typically required before either side may file a lawsuit on certain types of claims.
-
-Litigation is the layer beyond, used only when the others have failed or the matter requires a court order.
-
-## Informal resolution — the first and best step
-
-A private, low-key conversation resolves more disputes than any other tool. When a member raises a concern:
-
-- Listen first. Most members want to be heard before they want to be answered.
-- Acknowledge what you understand the concern to be, in your own words.
-- Explain the rule, standard, or constraint involved — the *why*, not just the *what*.
-- Identify what the Association can and cannot do.
-- Agree on next steps, even if the next step is "I'll raise this at the next meeting and get back to you."
-
-The President or a director with diplomatic skills usually handles these conversations. Done well, they prevent escalation; done poorly (dismissive, defensive, or evasive), they guarantee it.
-
-## Internal Dispute Resolution (IDR)
-
-IDR is a structured but informal process for members and the Association to resolve disagreements before they escalate further. Either side may request IDR.
-
-{contextTopic("enforcement/idrs")}
-
-## Alternative Dispute Resolution (ADR)
-
-ADR engages a neutral third party. The two main forms are:
-
-- **Mediation.** A trained mediator helps the parties negotiate their own resolution. The mediator does not decide; the parties do. Mediated agreements that are reduced to writing become enforceable contracts.
-- **Arbitration.** A trained arbitrator hears evidence and renders a decision. Arbitration may be binding (the decision is final, with very limited appeal) or non-binding (either party may proceed to court if dissatisfied). Read your governing documents and any ADR clause carefully — "arbitration" means very different things in different contracts.
-
-{contextTopic("enforcement/adrs")}
-
-Check with counsel before initiating or responding to litigation; failure to satisfy a pre-suit ADR requirement can result in dismissal or recovery of the other side's legal fees.
-
-## What disputes are *not* suitable for IDR/ADR
-
-Some matters belong on a different track:
-
-- **Imminent threats to safety or property.** Use the enforcement process — and, where appropriate, civil authorities.
-- **Delinquency collection.** Follow the collection policy; ADR is generally not the first step.
-- **Disciplinary hearings for rule violations.** Use the hearing process described in [*Rules creation and enforcement*](#rules_enforcement) — not IDR.
-- **Insurance claims and litigation.** Coordinate with the carrier and counsel; do not commit the Association in IDR to positions that affect coverage.
-
-## Practical tips
-
-- **Be even-handed.** A member who senses the Board has prejudged the matter is unlikely to settle.
-- **Do not negotiate in public.** ADR and IDR work because they are confidential and exploratory; conducting them at an open meeting freezes positions.
-- **Confirm authority.** Whoever represents the Association in ADR should know the Board's authorized settlement range. Coming back to the Board to ratify each tentative agreement breeds frustration.
-- **Document the outcome.** A handshake resolution that no one writes down becomes the source of next year's dispute.
-- **Use counsel for non-routine matters.** A short pre-mediation conversation with the Association attorney prevents many missteps.
-
-## After the dispute
-
-When a dispute concludes, capture any lessons learned:
-
-- Did a rule, standard, or procedure produce the dispute? Should it be revised?
-- Did the disclosure or notification process fail? Can it be improved?
-- Did the Board's tone contribute to escalation? What can we do differently next time?
-
-A Board that learns from disputes has fewer of them.
 
 ___
 \newpage
@@ -2291,6 +2224,8 @@ If you ever defend the Association in court over a contested enforcement action,
 
 Our Bylaws, {docs_abbrev}, and state law define due process requirements for enforcement. The flowchart below (*Guidelines for Rules Enforcement*) translates those requirements into practical steps—a concise reference that is more likely to be followed consistently. Further detail follows the chart in *Enforcement tools*.
 
+___
+
 ## Guidelines for Rules Enforcement — {formal_name}
 
 ### Enforcement tools
@@ -2307,6 +2242,7 @@ Our enforcement flowchart refers to the following tools we use to enforce our ru
 
 **Notice of hearing**  — to notify violators who have not complied or responded to earlier notices to attend a disciplinary hearing.
 
+___
 \newpage
 
 ### Courtesy Reminder and Vehicle Violation forms
@@ -2327,12 +2263,14 @@ After a Vehicle Violation notice has been issued, another form entitled *Notice 
 
 **On towing:** Towing is *not* a penalty for a parking violation—it is only a remedy for a hazardous, obstructive, or prolonged nuisance condition, and only when no other recourse is practical. {ifThen(state === "California", "California Vehicle Code § 22658 permits towing for fire lane violations, blocked access, or parking within fifteen feet of a fire hydrant. ", "")}The towing warning on our forms protects us in situations where towing is genuinely warranted—not as a routine enforcement tool. For standard violations, notices and fines are the appropriate response.
 
+___
 \newpage
 
 ### Request to Correct Condition
 
 We use this form for all non-vehicle rule violations. It takes an educational approach—framing the rule as protecting the recipient's own investment. If ignored, we send it again marked "2nd notice." We omit a "2nd notice" checkbox from the form itself so recipients don't assume on first receipt that another chance will automatically follow.
 
+___
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
@@ -2392,6 +2330,7 @@ Thank you for helping us. For correspondence or answers to questions, please con
 
 ![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
+___
 \newpage
 
 ### Final notice to correct condition
@@ -2441,6 +2380,7 @@ Board of Directors
 
 ![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
+___
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px position=float-right}\  
@@ -2470,6 +2410,7 @@ Board of Directors
 
 ![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
+___
 \newpage
 
 ### Notice of hearing
@@ -2520,6 +2461,7 @@ Board of Directors
 
 ![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
+___
 \newpage
 
 ### The disciplinary hearing
@@ -2539,6 +2481,80 @@ An owner's absence does not cancel the hearing. Continue, consider facts favorab
 
 The {ifThen(!hasText(mg_type, "self"), "{mg_reference} or ", "")}Secretary should then notify the owner in writing per Bylaws requirements, levy the assessment, track payments, and add interest charges as provided.
 
+___
+\newpage
+
+# Dispute resolution{#dispute_resolution}
+
+Disputes are inevitable in any community of {num_homes} {dwelling_type}s. Most dissolve quickly with patient, fair handling. The remainder — if not addressed through a sound process — can consume Board time, drain Association funds, and damage neighbor relationships for years. A documented dispute-resolution path protects everyone.
+
+## Three layers of resolution
+
+Think of dispute resolution as three escalating layers, used in order:
+
+1. **Informal resolution.** A direct conversation, a courtesy reminder, a brief letter. Most issues end here.
+2. **Internal Dispute Resolution (IDR).** A structured but informal meet-and-confer process between the member and one or more Board representatives.
+3. **Alternative Dispute Resolution (ADR).** Mediation or arbitration with a neutral third party, typically required before either side may file a lawsuit on certain types of claims.
+
+Litigation is the layer beyond, used only when the others have failed or the matter requires a court order.
+
+## Informal resolution — the first and best step
+
+A private, low-key conversation resolves more disputes than any other tool. When a member raises a concern:
+
+- Listen first. Most members want to be heard before they want to be answered.
+- Acknowledge what you understand the concern to be, in your own words.
+- Explain the rule, standard, or constraint involved — the *why*, not just the *what*.
+- Identify what the Association can and cannot do.
+- Agree on next steps, even if the next step is "I'll raise this at the next meeting and get back to you."
+
+The President or a director with diplomatic skills usually handles these conversations. Done well, they prevent escalation; done poorly (dismissive, defensive, or evasive), they guarantee it.
+
+## Internal Dispute Resolution (IDR)
+
+IDR is a structured but informal process for members and the Association to resolve disagreements before they escalate further. Either side may request IDR.
+
+{contextTopic("enforcement/idrs")}
+
+## Alternative Dispute Resolution (ADR)
+
+ADR engages a neutral third party. The two main forms are:
+
+- **Mediation.** A trained mediator helps the parties negotiate their own resolution. The mediator does not decide; the parties do. Mediated agreements that are reduced to writing become enforceable contracts.
+- **Arbitration.** A trained arbitrator hears evidence and renders a decision. Arbitration may be binding (the decision is final, with very limited appeal) or non-binding (either party may proceed to court if dissatisfied). Read your governing documents and any ADR clause carefully — "arbitration" means very different things in different contracts.
+
+{contextTopic("enforcement/adrs")}
+
+Check with counsel before initiating or responding to litigation; failure to satisfy a pre-suit ADR requirement can result in dismissal or recovery of the other side's legal fees.
+
+## What disputes are *not* suitable for IDR/ADR
+
+Some matters belong on a different track:
+
+- **Imminent threats to safety or property.** Use the enforcement process — and, where appropriate, civil authorities.
+- **Delinquency collection.** Follow the collection policy; ADR is generally not the first step.
+- **Disciplinary hearings for rule violations.** Use the hearing process described in [*Rules creation and enforcement*](#rules_enforcement) — not IDR.
+- **Insurance claims and litigation.** Coordinate with the carrier and counsel; do not commit the Association in IDR to positions that affect coverage.
+
+## Practical tips
+
+- **Be even-handed.** A member who senses the Board has prejudged the matter is unlikely to settle.
+- **Do not negotiate in public.** ADR and IDR work because they are confidential and exploratory; conducting them at an open meeting freezes positions.
+- **Confirm authority.** Whoever represents the Association in ADR should know the Board's authorized settlement range. Coming back to the Board to ratify each tentative agreement breeds frustration.
+- **Document the outcome.** A handshake resolution that no one writes down becomes the source of next year's dispute.
+- **Use counsel for non-routine matters.** A short pre-mediation conversation with the Association attorney prevents many missteps.
+
+## After the dispute
+
+When a dispute concludes, capture any lessons learned:
+
+- Did a rule, standard, or procedure produce the dispute? Should it be revised?
+- Did the disclosure or notification process fail? Can it be improved?
+- Did the Board's tone contribute to escalation? What can we do differently next time?
+
+A Board that learns from disputes has fewer of them.
+
+___
 \newpage
 
 # Our {ifThen(!hasText(mg_type, "self"), mg_reference, "Management")}
@@ -2689,6 +2705,7 @@ Interviewer's overall impressions of responder and response:
 
 <br><br>
 
+___
 \newpage
 
 # Acknowledgments

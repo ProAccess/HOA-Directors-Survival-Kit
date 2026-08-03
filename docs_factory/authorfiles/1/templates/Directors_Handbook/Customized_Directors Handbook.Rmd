@@ -5,7 +5,7 @@ author: George Markle
 author_id: '1'
 date: Rev. July 22, 2026
 titlepage: false
-# titlepage-background disabled when cover_enabled is true
+titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
 toc: true
@@ -1061,20 +1061,11 @@ library(ggplot2)
 # Budget allocation percentages — keep these in sync with the budget table above
 budget_data <- data.frame(
   category = c(
-    "Corporate (insurance,
-admin, legal)",
-    "Utilities
-(electric, water,
-gas, sewer, garbage)",
-    "Fixed Maintenance
-(landscape, pest,
-pool, security)",
-    "Repairs/Supplies
-(roof, plumbing,
-electrical, paving)",
-    "Reserves
-(replacement
-fund transfer)"
+    "Corporate (insurance,\nadmin, legal)",
+    "Utilities\n(electric, water,\ngas, sewer, garbage)",
+    "Fixed Maintenance\n(landscape, pest,\npool, security)",
+    "Repairs/Supplies\n(roof, plumbing,\nelectrical, paving)",
+    "Reserves\n(replacement\nfund transfer)"
   ),
   pct = c(12, 34, 15, 6, 33)
 )
@@ -1120,8 +1111,7 @@ utils_data <- data.frame(
     "Sewer",
     "Garbage",
     "Gas",
-    "Telephone/
-Internet"
+    "Telephone/\nInternet"
   ),
   pct = c(18, 29, 24, 18, 9, 3)
 )
@@ -1582,7 +1572,7 @@ When the ACC approves an application, the approval should specify any conditions
 
 A member whose application is denied may appeal to the Board.
 
-California Civil Code §4765(a)(5) requires our architectural review procedure to provide a member with the opportunity to be heard, orally or in writing, before a denied application becomes final. If our adopted procedure does not provide for reconsideration by the body that initially denied the application, the member must be permitted to appeal to Cypress Point Lakes's Board of Directors.
+California Civil Code §4765(a)(5) requires our architectural review procedure to provide a member with the opportunity to be heard, orally or in writing, before a denied application becomes final. If our adopted procedure does not provide for reconsideration by the body that initially denied the application, the member must be permitted to appeal to Cypress Point Lakes Association's Board of Directors. Because our governing documents establish an Architectural Control Committee of three to five members that is separate from the Board (CC&Rs Article VIII, Section 8.1; Bylaws Article IX), and they do not set out a reconsideration process within the Committee itself, a member whose application the Committee denies must be able to bring that denial to our Board.
 
 Section 4765(a)(4) requires that our decision on a proposed change be made in good faith and not be unreasonable, arbitrary, or capricious. The decision must be consistent with any governing provision of law, including any applicable governing document, and must comply with the procedural requirements of the section.
 
@@ -1801,29 +1791,6 @@ Some records have minimum retention periods set by statute or governing document
 - **Per statute or governing documents** — Election materials (ballots, envelopes, receipt logs, tabulation worksheets) for the period required for election challenges.
 - **Through warranty plus a margin** — Capital project records (specifications, contracts, change orders, inspection reports, lien releases).
 
-Cypress Point Lakes is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:
-
-*Annual Budget Report — California Civil Code §5300.* We must distribute this report 30 to 90 days before the end of our fiscal year. Required contents include:
-
-- A pro forma operating budget for the upcoming fiscal year, showing estimated revenue and expenses on an accrual basis;
-- A summary of Cypress Point Lakes's reserves, based on the most recent reserve study and the current year's projection, including the current estimated replacement cost, remaining useful life, and methods of funding for major components;
-- A statement of the net funded reserve balance, the reserve funding plan, and the percentage that reserves are funded;
-- A statement as to whether the board has determined to defer or not undertake repairs or replacement of any major component with a remaining useful life of 30 years or less;
-- A statement as to whether the board anticipates any special assessment to repair, replace, or restore any major component or to provide adequate reserves, and, if so, the estimated amount, commencement date, and duration;
-- A general statement describing the procedures used to calculate and establish reserves to defray future repair, replacement, or additions to major components;
-- A summary of Cypress Point Lakes's insurance policies, including the name of the insurer, the type of insurance, the policy limit, and the amount of any deductible, together with the statutory notice that the summary is not a substitute for reviewing the actual policies.
-
-*Annual Policy Statement — California Civil Code §5310.* We must distribute this statement in the same 30-to-90-day window before the end of our fiscal year. Required contents include:
-
-- The name and address of the person designated to receive official communications;
-- A statement explaining members' right under §4040 to elect to receive general notices by individual delivery, and the procedure for making that election;
-- A statement of members' right to submit a request to have individual notices delivered under §5260;
-- A statement of members' right to inspect association records under §§5200–5240;
-- The statement of Cypress Point Lakes's policies and practices in enforcing lien rights or other legal remedies for default in payment of assessments;
-- The Cypress Point Lakes policy on assessment collection and the discipline (member charge) procedure and notice requirements under §5855;
-- A summary of dispute resolution procedures under §§5900 (internal dispute resolution) and 5925 (the ADR summary the statute requires under §5965);
-- A summary of any requirements for association
-
 Adopt a written records-retention policy and review it every few years. The Secretary and our Community Manager are jointly responsible for ensuring records are filed in the correct categories and retained for the required period.
 
 ## Where records live
@@ -1889,7 +1856,7 @@ At every Board transition, the outgoing Board ensures that records are passed fo
 ___
 \newpage
 
-# Dispute resolution — IDR and ADR{#dispute_resolution}
+# Dispute resolution{#dispute_resolution}
 
 Disputes are inevitable in any community of 302 condominium units. Most dissolve quickly with patient, fair handling. The remainder — if not addressed through a sound process — can consume Board time, drain Association funds, and damage neighbor relationships for years. A documented dispute-resolution path protects everyone.
 

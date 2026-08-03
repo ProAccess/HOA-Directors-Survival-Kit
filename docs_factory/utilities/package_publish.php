@@ -60,6 +60,32 @@ function deleteDirectoryRecursive($dir)
  * @param string $dst - Destination directory path
  * @return bool - Success status
  */
+function packagePublishShouldSkipEntry(string $name): bool
+{
+    if ($name === '.DS_Store' || $name === 'Thumbs.db') {
+        return true;
+    }
+
+    // AppleDouble sidecars and Office lock files.
+    return str_starts_with($name, '._') || str_starts_with($name, '~$');
+}
+
+function packagePublishIsConflictCopyWithBaseSibling(string $fullPath): bool
+{
+    $name = basename($fullPath);
+    if (!preg_match('/^(.*)\s+(\d+)(\.[^.]*)?$/', $name, $m)) {
+        return false;
+    }
+
+    $base = rtrim((string)$m[1]);
+    $ext = (string)($m[3] ?? '');
+    if ($base === '') {
+        return false;
+    }
+
+    return file_exists(dirname($fullPath) . DIRECTORY_SEPARATOR . $base . $ext);
+}
+
 function copyDirectoryRecursive($src, $dst, $replaceExisting = false)
 {
     if (!is_dir($src)) {
@@ -86,11 +112,21 @@ function copyDirectoryRecursive($src, $dst, $replaceExisting = false)
 
     $files = array_diff(scandir($src), array('.', '..'));
     foreach ($files as $file) {
+        if (packagePublishShouldSkipEntry($file)) {
+            continue;
+        }
+
         // Skip backup/duplicate files and folders containing " copy"
         if (stripos($file, ' copy') !== false) {
             continue;
         }
         $srcPath = $src . DIRECTORY_SEPARATOR . $file;
+
+        // Ignore iCloud/Finder conflict copies like "examples 2" when base sibling exists.
+        if (packagePublishIsConflictCopyWithBaseSibling($srcPath)) {
+            continue;
+        }
+
         $dstPath = $dst . DIRECTORY_SEPARATOR . $file;
 
         if (is_dir($srcPath)) {
@@ -118,8 +154,10 @@ function copyDirectoryRecursive($src, $dst, $replaceExisting = false)
                     }
                 }
             }
-            if (!copy($srcPath, $dstPath)) {
-                error_log("copyDirectoryRecursive: Failed to copy file: " . $srcPath . " to " . $dstPath);
+            if (!@copy($srcPath, $dstPath)) {
+                $lastError = error_get_last();
+                error_log("copyDirectoryRecursive: Failed to copy file: " . $srcPath . " to " . $dstPath .
+                    " - Error: " . ($lastError ? $lastError['message'] : 'Unknown error'));
                 return false;
             }
         }

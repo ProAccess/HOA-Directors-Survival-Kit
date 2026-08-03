@@ -3567,8 +3567,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
-            // Use the copyDirectory helper function
-            copyDirectory($sourcePath, $destinationPath);
+            // Warnings raised while reading cloud-synced sources would otherwise be
+            // written into the response body and break JSON parsing on the client.
+            ob_start();
+            try {
+                copyDirectory($sourcePath, $destinationPath);
+            } finally {
+                $strayOutput = trim((string)ob_get_clean());
+            }
+            if ($strayOutput !== '') {
+                error_log('copyTemplateDirectory: suppressed stray output: ' . $strayOutput);
+            }
 
             echo json_encode([
                 'success' => true,
@@ -7661,6 +7670,37 @@ function cleanupTempFiles()
 
 
 // Helper function to recursively copy a directory
+/** OS and editor artifacts that must never be copied into a user's document folder. */
+function isCopyableTemplateEntry(string $name): bool
+{
+    if ($name === '.DS_Store' || $name === 'Thumbs.db') {
+        return false;
+    }
+
+    // AppleDouble sidecars and Word lock files.
+    return !str_starts_with($name, '._') && !str_starts_with($name, '~$');
+}
+
+/** Finder/iCloud conflict copies are usually "Name 2.ext" beside "Name.ext". */
+function isConflictCopyWithBaseSibling(string $fullPath): bool
+{
+    $name = basename($fullPath);
+    if (!preg_match('/^(.*)\s+(\d+)(\.[^.]*)?$/', $name, $m)) {
+        return false;
+    }
+
+    $base = rtrim((string)$m[1]);
+    $ext = (string)($m[3] ?? '');
+    if ($base === '') {
+        return false;
+    }
+
+    $dir = dirname($fullPath);
+    $baseSibling = $dir . '/' . $base . $ext;
+
+    return file_exists($baseSibling);
+}
+
 function copyDirectory($source, $dest)
 {
     if (!is_dir($source)) {
@@ -7680,6 +7720,14 @@ function copyDirectory($source, $dest)
     );
 
     foreach ($iterator as $item) {
+        if (!isCopyableTemplateEntry($item->getFilename())) {
+            continue;
+        }
+
+        if (isConflictCopyWithBaseSibling($item->getPathname())) {
+            continue;
+        }
+
         $targetPath = $dest . '/' . $iterator->getSubPathname();
         if ($item->isDir()) {
             if (!is_dir($targetPath)) {
@@ -7688,8 +7736,12 @@ function copyDirectory($source, $dest)
                 }
             }
         } else {
-            if (!copy($item, $targetPath)) {
-                throw new RuntimeException("Failed to copy file: $item to $targetPath");
+            // Cloud-synced sources can fail mid-read (macOS dataless files), so name the
+            // offending file instead of reporting a bare failure.
+            if (!@copy($item->getPathname(), $targetPath)) {
+                $last = error_get_last();
+                $detail = ($last && !empty($last['message'])) ? ' — ' . $last['message'] : '';
+                throw new RuntimeException('Failed to copy file: ' . $iterator->getSubPathname() . $detail);
             }
         }
     }
