@@ -8364,11 +8364,25 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // Normal-mode in-page status banner shown to users
                     const topStatus = document.getElementById('pubGenErrMsgTop');
                     const bottomStatus = document.getElementById('pubGenErrMsg');
+                    if (!String(message || '').trim()) {
+                        if (topStatus) {
+                            topStatus.innerHTML = '';
+                            topStatus.style.display = 'none';
+                        }
+                        if (bottomStatus) {
+                            bottomStatus.innerHTML = '';
+                            bottomStatus.style.display = 'none';
+                        }
+                        return;
+                    }
+
                     const processingMsg = `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${message}</span>`;
                     if (topStatus) {
+                        topStatus.style.display = '';
                         topStatus.innerHTML = processingMsg;
                     }
                     if (bottomStatus) {
+                        bottomStatus.style.display = '';
                         bottomStatus.innerHTML = processingMsg;
                     }
                 } catch (statusErr) {
@@ -9762,8 +9776,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             {
                 const statusCtx = window._genStatusContext || null;
-                const statusText = `Expression finalization complete.`;
-                updateGenerationProgressStatus(statusText);
+                Logger.debug(`Expression finalization complete.`);
+                updateGenerationProgressStatus('');
             }
 
             // Reset evaluation timer so subsequent runs start fresh instead of accumulating elapsed time

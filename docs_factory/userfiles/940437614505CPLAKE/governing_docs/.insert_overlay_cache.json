@@ -180,5 +180,54 @@
         "jurisdiction_key": "us/ca",
         "additions": [],
         "conflicts": []
+    },
+    "601ce0b3bc5318ee859f854f6eeb54ca2fc7c9df7c86044f15dc8d62286785fc": {
+        "created_at": "2026-08-02T23:59:04+00:00",
+        "topic_key": "fiduciary/duty_of_loyalty",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "4475cbe0ba0b6cbd4f0c9e018bb013cc39fab58cf19c8cb7ae9a9f5f09289f07": {
+        "created_at": "2026-08-03T00:21:12+00:00",
+        "topic_key": "open_meeting/virtual_meetings",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "af03d25ca6befa09ad33de1b81f14f033e2e2d3eba96c962ab1b3461baa624af": {
+        "created_at": "2026-08-03T00:40:41+00:00",
+        "topic_key": "disclosure/annual_disclosure",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "2f8d963aaac12d191c6bed9a74d833d37b841e23959a53e88b8b1c358ed24e3d": {
+        "created_at": "2026-08-03T00:56:55+00:00",
+        "topic_key": "enforcement/adrs",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "5e58e6bb111d3c64a8b32c72ac5b8caf07b8a3afbcc0bccbb8fbc18075879c5d": {
+        "created_at": "2026-08-03T00:56:59+00:00",
+        "topic_key": "arc/decision_timeline",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "c0ad7fd5024f6d62c8d50978a0f580a1e591e8f1e2cb33e8e5a5c41317233087": {
+        "created_at": "2026-08-03T01:10:37+00:00",
+        "topic_key": "fiduciary/due_diligence",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "02a8cbe700a5b491a2648b5843aee9c9f90a0114c59d6ed72d2ef7cac7b249df": {
+        "created_at": "2026-08-03T01:17:30+00:00",
+        "topic_key": "reserve/funding_standard",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
     }
 }

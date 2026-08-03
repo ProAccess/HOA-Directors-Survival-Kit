@@ -176,6 +176,16 @@
         "regex": "/committee.{0,80}respond.{0,60}reasonable/i",
         "description": "Vague committee response timeline",
         "confidence": 0.7
+      },
+      {
+        "regex": "/fails?\\s+to\\s+(either\\s+)?approve\\s+or\\s+disapprove.{0,320}(ninety|90).{0,260}(conclusively\\s+presumed|presumed).{0,120}disapproved/i",
+        "description": "Automatic deemed-disapproved architectural decision after fixed period",
+        "confidence": 0.65
+      },
+      {
+        "regex": "/architectural\\s+control\\s+committee.{0,420}(conclusively\\s+presumed|presumed).{0,180}disapproved/i",
+        "description": "Architectural review defaults to disapproval by presumption",
+        "confidence": 0.6
       }
     ]
   },
@@ -325,6 +335,41 @@
       {
         "regex": "/conflict.{0,40}interest.{0,80}(shall\\s+not\\s+vote|must\\s+abstain|recuse)/i",
         "description": "Basic abstention only, without full §7233 procedure",
+        "confidence": 0.5
+      }
+    ]
+  },
+  {
+    "id": "arbitration_first_dispute_procedure",
+    "name": "Arbitration-First Dispute Procedure (Review Needed)",
+    "severity": "medium",
+    "statute_reference": "California Civil Code §§5900–5920",
+    "description": "Dispute provisions that route members directly to arbitration without explicitly referencing current IDR prerequisites should be reviewed for Davis-Stirling alignment.",
+    "recommendation": "Have counsel confirm arbitration language is harmonized with current IDR/ADR sequencing requirements before publication.",
+    "patterns": [
+      {
+        "regex": "/submitted\\s+to\\s+arbitration.{0,120}american\\s+arbitration\\s+association/i",
+        "description": "Disputes submitted directly to arbitration under AAA rules",
+        "confidence": 0.6
+      }
+    ]
+  },
+  {
+    "id": "legacy_davis_stirling_citations",
+    "name": "Legacy Davis-Stirling Citation Numbering",
+    "severity": "low",
+    "statute_reference": "Davis-Stirling Act recodification review",
+    "description": "Legacy Civil Code section references (for example 1350-series) may still be valid in historical context, but should be checked and updated to current numbering/cross-references for clarity.",
+    "recommendation": "Verify and update legacy Civil Code citations to current numbering where appropriate.",
+    "patterns": [
+      {
+        "regex": "/civil\\s+code\\s+section\\s+13(5[0-9]|6[0-9]|7[0-9])\\b/i",
+        "description": "Legacy 1350-1379 Davis-Stirling citation",
+        "confidence": 0.55
+      },
+      {
+        "regex": "/section\\s+13(5[0-9]|6[0-9]|7[0-9])\\b/i",
+        "description": "Legacy standalone 1350-1379 section citation",
         "confidence": 0.5
       }
     ]

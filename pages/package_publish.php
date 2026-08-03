@@ -817,73 +817,80 @@ if (!defined('APP_ROOT')) {
 
                 if (existingCheckResult.exists) {
                     existingPubId = existingCheckResult.pub_id || null;
-                    console.warn('⚠️ Publication already exists:', existingCheckResult.publicationTitle);
+                    const publicationFolderExists = existingCheckResult.folderExists !== false;
 
-                    // Show confirmation dialog
-                    const dialogMsgRaw = `<p>You have already published a template named "<strong>${existingCheckResult.publicationTitle}</strong>".</p>
+                    if (!publicationFolderExists) {
+                        console.warn('⚠️ Publication record exists but destination folder is missing. Rebuilding without overwrite prompt.');
+                        console.log('📁 Missing destination path:', existingCheckResult.destPath || '(unknown)');
+                    } else {
+                        console.warn('⚠️ Publication already exists:', existingCheckResult.publicationTitle);
+
+                        // Show confirmation dialog
+                        const dialogMsgRaw = `<p>You have already published a template with this title".</p>
                                  <p>Do you want to overwrite it with the current version?</p>`;
 
-                    // Evaluate any template expressions (e.g., {assn_name}) using shared evaluators if available
-                    const dialogMsg = await (async () => {
-                        try {
-                            if (typeof evalExpressions === 'function') {
-                                const evaluated = await evalExpressions(null, 'package_publish overwrite dialog', dialogMsgRaw);
-                                if (typeof evaluated === 'string') return evaluated;
-                                if (evaluated && typeof evaluated === 'object' && evaluated.result) return evaluated.result;
-                            }
-                            if (typeof evalExpressionsSync === 'function') {
-                                return evalExpressionsSync(null, 'package_publish overwrite dialog', dialogMsgRaw);
-                            }
-                        } catch (e) {
-                            console.warn('⚠️ Dialog expression evaluation failed, using raw message', e);
-                        }
-                        return dialogMsgRaw;
-                    })();
-
-                    const confirmed = await new Promise((resolve) => {
-                        // Create temporary global functions for dialog buttons
-                        const overwriteFuncName = 'tempOverwritePublication_' + Date.now();
-                        const cancelOverwriteFuncName = 'tempCancelOverwrite_' + Date.now();
-
-                        window[overwriteFuncName] = function(event) {
-                            closeDialog();
-                            resolve(true);
-                            delete window[overwriteFuncName];
-                            delete window[cancelOverwriteFuncName];
-                        };
-
-                        window[cancelOverwriteFuncName] = function(event) {
-                            closeDialog();
-                            resolve(false);
-                            delete window[overwriteFuncName];
-                            delete window[cancelOverwriteFuncName];
-                        };
-
-                        showDialog({
-                            modal: true,
-                            title: 'Publication Already Exists',
-                            dialogMsg,
-                            buttons: [{
-                                    text: 'Cancel',
-                                    class: 'dialog-button',
-                                    onClick: `${cancelOverwriteFuncName}(event)`
-                                },
-                                {
-                                    text: 'Overwrite',
-                                    class: 'dialog-button button-default',
-                                    onClick: `${overwriteFuncName}(event)`
+                        // Evaluate any template expressions (e.g., {assn_name}) using shared evaluators if available
+                        const dialogMsg = await (async () => {
+                            try {
+                                if (typeof evalExpressions === 'function') {
+                                    const evaluated = await evalExpressions(null, 'package_publish overwrite dialog', dialogMsgRaw);
+                                    if (typeof evaluated === 'string') return evaluated;
+                                    if (evaluated && typeof evaluated === 'object' && evaluated.result) return evaluated.result;
                                 }
-                            ]
+                                if (typeof evalExpressionsSync === 'function') {
+                                    return evalExpressionsSync(null, 'package_publish overwrite dialog', dialogMsgRaw);
+                                }
+                            } catch (e) {
+                                console.warn('⚠️ Dialog expression evaluation failed, using raw message', e);
+                            }
+                            return dialogMsgRaw;
+                        })();
+
+                        const confirmed = await new Promise((resolve) => {
+                            // Create temporary global functions for dialog buttons
+                            const overwriteFuncName = 'tempOverwritePublication_' + Date.now();
+                            const cancelOverwriteFuncName = 'tempCancelOverwrite_' + Date.now();
+
+                            window[overwriteFuncName] = function(event) {
+                                closeDialog();
+                                resolve(true);
+                                delete window[overwriteFuncName];
+                                delete window[cancelOverwriteFuncName];
+                            };
+
+                            window[cancelOverwriteFuncName] = function(event) {
+                                closeDialog();
+                                resolve(false);
+                                delete window[overwriteFuncName];
+                                delete window[cancelOverwriteFuncName];
+                            };
+
+                            showDialog({
+                                modal: true,
+                                title: 'Publication Already Exists',
+                                dialogMsg,
+                                buttons: [{
+                                        text: 'Cancel',
+                                        class: 'dialog-button',
+                                        onClick: `${cancelOverwriteFuncName}(event)`
+                                    },
+                                    {
+                                        text: 'Overwrite',
+                                        class: 'dialog-button button-default',
+                                        onClick: `${overwriteFuncName}(event)`
+                                    }
+                                ]
+                            });
                         });
-                    });
 
-                    if (!confirmed) {
-                        console.log('📤 User cancelled overwrite');
-                        console.log('📤 ========== SUBMIT PACKAGE CANCELLED ==========');
-                        return;
+                        if (!confirmed) {
+                            console.log('📤 User cancelled overwrite');
+                            console.log('📤 ========== SUBMIT PACKAGE CANCELLED ==========');
+                            return;
+                        }
+
+                        console.log('✅ User confirmed overwrite');
                     }
-
-                    console.log('✅ User confirmed overwrite');
                 }
             }
 

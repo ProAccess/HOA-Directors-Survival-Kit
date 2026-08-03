@@ -721,12 +721,27 @@
                     copyFormData.append('overwrite', 'true');
                 }
 
-                const copyResponse = await fetch('/docs_factory/utilities/file_functions.php', {
+                const endpoint = '/docs_factory/utilities/file_functions.php';
+                const copyResponse = await fetch(endpoint, {
                     method: 'POST',
                     body: copyFormData
                 });
 
-                return await copyResponse.json();
+                const rawBody = await copyResponse.text();
+                let parsed;
+                try {
+                    parsed = JSON.parse(rawBody);
+                } catch (parseErr) {
+                    const snippet = String(rawBody || '').slice(0, 280).replace(/\s+/g, ' ').trim();
+                    throw new Error(`Template copy returned invalid JSON (HTTP ${copyResponse.status}) from ${endpoint}. Preview: ${snippet || '[empty response]'}`);
+                }
+
+                if (!copyResponse.ok) {
+                    const serverMsg = parsed?.message || parsed?.error || `HTTP ${copyResponse.status}`;
+                    throw new Error(`Template copy request failed: ${serverMsg}`);
+                }
+
+                return parsed;
             };
 
             try {
@@ -991,6 +1006,7 @@
             return m && m[1] ? m[1] : '';
         })();
         const generatedFolderForRun = sel_pub_generated_folder || derivedFolderFromPath || '';
+        let governingHealthSummary = null;
         window._createDocGenerationContext = {
             assn_id: assnIdForGeneration,
             generated_doc_folder: generatedFolderForRun,
@@ -1261,21 +1277,56 @@
                         const healthData = new FormData();
                         healthData.append('action', 'runGoverningDocumentHealthCheck');
                         healthData.append('assn_ID', assnIdForGeneration);
-                        fetch("<?php echo $url_path_file_utils ?>", {
+                        try {
+                            const healthResp = await fetch("<?php echo $url_path_file_utils ?>", {
                                 method: 'POST',
                                 body: healthData
-                            })
-                            .then(r => r.json())
-                            .then(r => {
-                                if (r && r.success) {
-                                    const defectMsg = r.total_defects > 0 ?
-                                        `Governing document scan complete: ${r.total_defects} potential issue(s) found (${r.high_severity_count} high severity). See report for details.` :
-                                        'Governing document scan complete: No pattern matches found.';
-                                    updateErrorMessage(`<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${defectMsg}</span>`);
-                                    console.log(`Governing doc health check complete: ${r.total_defects} defect(s) found (${r.high_severity_count} high severity).`);
+                            });
+                            const healthResult = await healthResp.json();
+
+                            if (healthResult && healthResult.success) {
+                                let mediumSeverityCount = 0;
+                                let lowSeverityCount = 0;
+                                const summaryData = new FormData();
+                                summaryData.append('action', 'getGoverningDocumentHealthSummary');
+                                summaryData.append('assn_ID', assnIdForGeneration);
+
+                                try {
+                                    const summaryResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                                        method: 'POST',
+                                        body: summaryData
+                                    });
+                                    const summaryResult = await summaryResp.json();
+                                    if (summaryResult && summaryResult.success && summaryResult.available) {
+                                        governingHealthSummary = summaryResult;
+                                        const severityCounts = (Array.isArray(summaryResult.defects) ? summaryResult.defects : []).reduce((acc, defect) => {
+                                            const severity = String(defect?.severity || '').toLowerCase();
+                                            if (severity === 'medium') acc.medium += 1;
+                                            if (severity === 'low') acc.low += 1;
+                                            return acc;
+                                        }, {
+                                            medium: 0,
+                                            low: 0
+                                        });
+                                        mediumSeverityCount = severityCounts.medium;
+                                        lowSeverityCount = severityCounts.low;
+                                    }
+                                } catch (summaryErr) {
+                                    console.warn('Governing doc health summary request failed:', summaryErr);
                                 }
-                            })
-                            .catch(e => console.warn('Governing doc health check request failed:', e));
+
+                                const reportHint = healthResult.report_path ?
+                                    ' Report will be prepended to new document.' :
+                                    '';
+                                const defectMsg = healthResult.total_defects > 0 ?
+                                    `Governing document scan complete: ${healthResult.total_defects} potential issue(s) found (${healthResult.high_severity_count} high, ${mediumSeverityCount} medium, ${lowSeverityCount} low).${reportHint}` :
+                                    'Governing document scan complete: No pattern matches found.';
+                                updateErrorMessage(`<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${defectMsg}</span>`);
+                                console.log(`Governing doc health check complete: ${healthResult.total_defects} defect(s) found (${healthResult.high_severity_count} high, ${mediumSeverityCount} medium, ${lowSeverityCount} low). Report path: ${healthResult.report_path || '[not returned]'}`);
+                            }
+                        } catch (e) {
+                            console.warn('Governing doc health check request failed:', e);
+                        }
                     }
 
                     // Force a first trace event directly from generation flow so
@@ -1791,6 +1842,101 @@
                 console.error(`❌ Composition: ${leftoverSentinels} sentinel(s) remain in the document`);
                 genErrors.push(`${leftoverSentinels} Context Entry placeholder(s) remain unresolved in the generated document.`);
                 genErrNum++;
+            }
+        }
+
+        // Surface governing-document legal conflicts where attorneys will see them: at the top of the generated markdown.
+        if (!templateTestMode && governingHealthSummary && Number(governingHealthSummary.total_defects || 0) > 0) {
+            const assnName = String(fields?.assn_name?.value || fields?.formal_name?.value || 'the association').trim();
+            const reportDate = String(governingHealthSummary.generated_at || '').trim();
+            const totalDefects = Number(governingHealthSummary.total_defects || 0);
+            const highDefects = Number(governingHealthSummary.high_severity_count || 0);
+            const defects = Array.isArray(governingHealthSummary.defects) ? governingHealthSummary.defects : [];
+            const mediumDefects = defects.filter(d => String(d?.severity || '').toLowerCase() === 'medium').length;
+            const lowDefects = defects.filter(d => String(d?.severity || '').toLowerCase() === 'low').length;
+            const severityRank = {
+                high: 3,
+                medium: 2,
+                low: 1
+            };
+            const groupedDefects = new Map();
+            for (const d of defects) {
+                const category = String(d?.category || 'Potential conflict').trim();
+                const severityLower = String(d?.severity || 'unknown').toLowerCase();
+                const severity = severityLower.toUpperCase();
+                const documentName = String(d?.document || 'governing document').trim();
+                const governingRef = String(d?.governing_reference || '').trim();
+                const sourcePage = Number.isFinite(Number(d?.source_page)) ? Number(d.source_page) : null;
+                const statute = String(d?.statute_reference || '').trim();
+                const recommendation = String(d?.recommendation || '').trim();
+                const confidence = Number(d?.confidence || 0);
+                const governingRefKey = governingRef || (sourcePage ? `page:${sourcePage}` : '');
+                const key = [severityLower, category, documentName, governingRefKey, statute, recommendation].join('|');
+
+                if (!groupedDefects.has(key)) {
+                    groupedDefects.set(key, {
+                        category,
+                        severity,
+                        severityLower,
+                        documentName,
+                        governingRef,
+                        sourcePage,
+                        statute,
+                        recommendation,
+                        mentions: 1,
+                        maxConfidence: confidence
+                    });
+                } else {
+                    const entry = groupedDefects.get(key);
+                    entry.mentions += 1;
+                    entry.maxConfidence = Math.max(entry.maxConfidence, confidence);
+                    groupedDefects.set(key, entry);
+                }
+            }
+
+            const topDefects = Array.from(groupedDefects.values())
+                .sort((a, b) => {
+                    const rankDiff = (severityRank[b.severityLower] || 0) - (severityRank[a.severityLower] || 0);
+                    if (rankDiff !== 0) return rankDiff;
+                    return (b.maxConfidence || 0) - (a.maxConfidence || 0);
+                });
+
+            const defectLines = topDefects.map((d, idx) => {
+                const governingPart = d.governingRef ? ` (Governing ref: ${d.governingRef})` : (d.sourcePage ? ` (Governing ref: ${d.documentName}, page ${d.sourcePage})` : '');
+                const statutePart = d.statute ? ` (Statute: ${d.statute})` : '';
+                const recommendationPart = d.recommendation ? ` — ${d.recommendation}` : '';
+                const mentionPart = d.mentions > 1 ? ` (appears ${d.mentions} times)` : '';
+                return `${idx + 1}. **[${d.severity}] ${d.category}** in *${d.documentName}*${governingPart}${statutePart}${mentionPart}${recommendationPart}`;
+            }).join('\n');
+
+            const noLowerSeverityNote = (mediumDefects === 0 && lowDefects === 0) ?
+                'No medium- or low-severity pattern matches were detected in this run.' : '';
+            const generatedAtLine = reportDate ? `\nGenerated at: ${reportDate}.` : '';
+
+            const advisoryBlock = [
+                '<!-- GOVERNING-DOC-HEALTH-ADVISORY -->',
+                '# ATTENTION — Possible governing documents conflicts detected',
+                '',
+                '**The following should be directed to your association\'s attorney for resolution before publishing or distributing.**',
+                '',
+                `The preliminary governing-document scan for **${assnName}** found **${totalDefects}** potential issue(s): **${highDefects} high**, **${mediumDefects} medium**, and **${lowDefects} low**. This does not preclude the possibility of additional conflicts. AI is imperfect and only your association's attorney can recommend adjustments and approve your documents suitable for use.`,
+                '',
+                '## Summary Of Potential Conflicts',
+                noLowerSeverityNote,
+                defectLines || '1. Potential conflict(s) detected; see governing document health report for details.',
+                '',
+                '## Attorney Review Required',
+                'Before publication or distribution, have your association attorney review these flagged provisions and confirm required revisions. This notice is informational and not legal advice.',
+                generatedAtLine,
+                '',
+                '---',
+                ''
+            ].join('\n');
+
+            if (!String(textMarkup || '').includes('<!-- GOVERNING-DOC-HEALTH-ADVISORY -->')) {
+                textMarkup = advisoryBlock + String(textMarkup || '');
+                textDisplay = textMarkup;
+                console.log(`⚖️ Prepended governing-document health advisory (${totalDefects} item(s), ${highDefects} high severity).`);
             }
         }
 
@@ -2355,7 +2501,7 @@
             <?php } ?>
             <div id="aiEnhanceCreateTopWrap" style="display:flex; align-items:center; gap:4px; white-space:nowrap;">
                 <input type="checkbox" id="aiEnhanceCreateTop" onchange="syncCreateAiEnhanceState(this.checked)">
-                <label for="aiEnhanceCreateTop" style="margin:0; font-size:0.9em;">AIEnhance...</label>
+                <label for="aiEnhanceCreateTop" style="margin:0;">AI Enhance</label>
             </div>
             <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
                 <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
@@ -2409,7 +2555,7 @@
         <?php } ?>
         <div id="aiEnhanceCreateBottomWrap" style="display:flex; align-items:center; gap:4px; white-space:nowrap;">
             <input type="checkbox" id="aiEnhanceCreateBottom" onchange="syncCreateAiEnhanceState(this.checked)">
-            <label for="aiEnhanceCreateBottom" style="margin:0; font-size:0.9em;">AIEnhance...</label>
+            <label for="aiEnhanceCreateBottom" style="margin:0;">AI Enhance</label>
         </div>
         <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
             <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"

@@ -68,7 +68,7 @@ Our Board is not a group of neighbors meeting informally to sort things out. We 
 
 That distinction matters most at the points where neighborly instincts and legal duty disagree — and they do, regularly. Directors have to hold both at once: keep the relationships warm, and enforce the rules uniformly. Strategies for navigating that tension appear below under *The social environment*.
 
-### We're a hybrid of both a *Government* and a *Corporation*{keep_with_next=4}
+### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=4}
 
 ![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic adjust_frame_ht=-2}
 {contextTopic("corp_structure/quasi_government")}
@@ -81,9 +81,7 @@ The moment you take your seat, you inherit the duties set out in {state + " stat
 
 If a rule or a provision of our Bylaws or {docs_abbrev} is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
-{contextTopic("fiduciary/duty_of_loyalty")}
-
-### You are obligated to study and investigate: Due diligence
+#### We are obligated to study and investigate: Due diligence
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own personal affairs. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
@@ -91,15 +89,19 @@ A fiduciary also owes a duty of *due diligence*. That means we cannot run the As
 
 ![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 
-### You are obligated to inform yourself of our documents and applicable laws
+#### We are obligated to inform ourselves of our governing documents and applicable law
 
 Failing to meet our obligations can cause real trouble. Lawsuits against homeowners associations are not unusual, and they are markedly more common against associations that are poorly run or inattentive. We do carry D&O (directors' and officers') liability insurance, but a suit can still raise premiums and consume time, energy, and money in ways the policy won't reimburse — and there are exclusions.
 
 When in doubt about your duties, consult our {docs_abbrev} or Bylaws, or the applicable laws, most of which are readily available online. {ifThen(state === "California", "By the end of their fourth year, directors are expected to have read and be reasonably familiar with the Davis-Stirling Act (beginning at California Civil Code Section 4000) and with the Corporations Code provisions for non-profit mutual benefit corporations beginning at Section 7210. ", "")}
 
-When a significant legal question comes up, the President — or another director the Board has authorized — should consult our attorney. Normally, whoever attends the meeting should convey the substance to other directors. (For especially sensitive matters, our attorney may recommend against putting the substance in writing, since documents held outside the attorney's office can be subpoenaed.)
+When a significant legal question comes up, the President — or another director the Board has authorized — should consult our attorney. Normally, whoever attends the meeting should convey the substance to other directors. (For particularly sensitive matters, our attorney may recommend against putting the substance in writing, since documents held outside the attorney's office can be subpoenaed.)
 
 Budget for these consultations under *Legal Services* or *Professional Services*.
+
+#### We have a duty of loyalty
+
+{contextTopic("fiduciary/duty_of_loyalty")}
 
 ## The social environment
 
@@ -202,7 +204,7 @@ Once you're on the Board, make every effort to attend every meeting. The occasio
 
 ### At the meeting
 
-![](images-md/meeting-with-cat.jpg){width=50% position=float-right  adjust_frame_ht=-2}
+![](images-md/meeting-with-cat.jpg){width=50% position=float-right  adjust_frame_ht=-1}
 
 Stay on the agenda. By law we cannot act on any matter that isn't on it.
 
@@ -212,13 +214,38 @@ Vigorous debate is healthy. It is most useful when you **know your facts** — a
 
 ### Meetings must be *open* and our business *transparent*
 
-Transparency laws require proper notice for every meeting. {ifThen(state === "California", "California Civil Code 4935", "State law")} and our Bylaws permit closed executive sessions only for specific topics: litigation, contracts, member discipline, personnel matters, and assessment-payment disputes. Directors cannot close a meeting on a whim. Minutes of every open meeting must be recorded and made available to members.
+Except for *executive sessions* permitted by statute, meetings must be open and accessible to all members.
+
+#### Executive sessions
 
 {contextTopic("open_meeting/executive_session")}
+
+#### Members' participation
+
+{contextTopic("open_meeting/member_participation")}
 
 ### Minutes are required
 
 {contextTopic("open_meeting/minutes_requirement")}
+
+### Proper notice is required
+
+{contextTopic("open_meeting/notice_requirement")}
+
+### Hybrid and virtual meetings{#virtual_meetings}
+
+{contextTopic("open_meeting/virtual_meetings")}
+
+### Recording meetings
+
+This is another example of why HOAs are regarded as a [hybrid](#hybrid) of a Corporation and Government. Whereas government generally encourages openness and free press coverage and recording, HOAs place limits. We do not, for example, permit recording of Board meetings as a default practice. Recordings of open meetings
+
+- Are likely discoverable in litigation, even when minutes would have been the only formal record.
+- May discourage candid Board discussion.
+- Raise privacy questions if members appear in the recording.
+- Create a retention obligation that adds to the Board's records workload.
+
+Minutes — not recordings — are the legal record of what was decided. If a recording is made for the limited purpose of preparing the minutes, delete it after the minutes are approved.
 
 ### Support each other
 
@@ -855,22 +882,21 @@ Reserves are set aside for components with a finite useful life and a replacemen
 
 A reserves study is not something that should be attempted by lay directors as it involves extensive knowledge of engineering, construction, costing, accounting and law. A professional reserve report company is set up to efficiently conduct the study and produce the required report. It should engage qualified professionals to assess each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
 
-We should commission a professional reserves study at least every {ifThen(state === "California", "three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window.", "three to five years, or sooner if significant common-area work has been completed or is anticipated.")} The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
-
 {contextTopic("reserve/study_requirement")}
 
 ### Funding must not be compromised
 
-Reserve funding is not optional. Voices will always argue against dues increases, and cutting reserve contributions may seem a convenient way to quiet dissension—but it is a fiduciary failure with inevitable consequences. History offers examples ranging from property value declines to catastrophic structural failures caused by directors sacrificing long-term health for short-term political ease. Do not compromise reserve funding.
+Reserve funding is not optional. Voices may argue against dues increases, and cutting reserve contributions may seem a convenient way to quiet dissension — but that would be a lapse of fiduciary duty with inevitable deliterious consequences. History offers examples ranging from property value declines to catastrophic structural failures caused by directors sacrificing long-term health for short-term political ease. 
+
+Were we to defer a required increase of funding to reserves, *we would be borrowing against our future, burdening future owners and eliciting dilapidation and lower property values — a deriliction of directors' duties. Reserve funding must not be compromised.*
 
 {contextTopic("reserve/funding_standard")}
 
 ### Reserve funding summary
 
-Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *${commafy(reserve_transfer_annual_example)} annually*, or about *${commafy(reserve_transfer_monthly_example)} per month* total, which is approximately *${commafy(reserve_transfer_monthly_per_home_example)} per home per month*.
+Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *${commafy(stmt_reserve_transfer_annual_example)} annually*, or about *${commafy(reserve_transfer_monthly_example)} per month* total, which is approximately *${commafy(reserve_transfer_monthly_per_home_example)} per home per month*.
 
 \newpage
-
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
 {new Date().getFullYear()}-{new Date().getFullYear()+1} Reserve Funding Summary{style align=center size=1.2em weight=bold}
@@ -879,7 +905,8 @@ Notice the **annual reserve contribution** calculated in the reserve study repor
 | ----------- | -: | --: | ---: | --: | --: | --: |
 | **Roofs** - {reserve_roofs_basis_example} | {reserve_roofs_estimated_life_example} | {reserve_roofs_remaining_life_example} | {commafy(round(reserve_roofs_replacement_cost_example, 0))} | {round(reserve_roofs_percent_funded_example, 1)}% | {commafy(reserve_roofs_annual_example)} | {round(reserve_roofs_pct_example, 1)}% |
 | **Siding** - {reserve_siding_basis_example} | {reserve_siding_estimated_life_example} | {reserve_siding_remaining_life_example} | {commafy(round(reserve_siding_replacement_cost_example, 0))} | {round(reserve_siding_percent_funded_example, 1)}% | {commafy(reserve_siding_annual_example)} | {round(reserve_siding_pct_example, 1)}% |
-| **Balconies** - {reserve_balconies_basis_example} | {reserve_balconies_estimated_life_example} | {reserve_balconies_remaining_life_example} | {commafy(round(reserve_balconies_replacement_cost_example, 0))} | {round(reserve_balconies_percent_funded_example, 1)}% | {commafy(reserve_balconies_annual_example)} | {round(reserve_balconies_pct_example, 1)}% |
+| **Balconies** - {reserve_balconies_basis_example} | {reserve_balconies_estimated_life_example} | {reserve_balconies_remaining_life_example} | 
+{commafy(round(reserve_balconies_replacement_cost_example, 0))} | {round(reserve_balconies_percent_funded_example, 1)}% | {commafy(reserve_balconies_annual_example)} | {round(reserve_balconies_pct_example, 1)}% |
 | **Asphalt** - {reserve_asphalt_basis_example} | {reserve_asphalt_estimated_life_example} | {reserve_asphalt_remaining_life_example} | {commafy(round(reserve_asphalt_replacement_cost_example, 0))} | {round(reserve_asphalt_percent_funded_example, 1)}% | {commafy(reserve_asphalt_annual_example)} | {round(reserve_asphalt_pct_example, 1)}% |
 | **Sidewalks** - {reserve_sidewalks_basis_example} | {reserve_sidewalks_estimated_life_example} | {reserve_sidewalks_remaining_life_example} | {commafy(round(reserve_sidewalks_replacement_cost_example, 0))} | {round(reserve_sidewalks_percent_funded_example, 1)}% | {commafy(reserve_sidewalks_annual_example)} | {round(reserve_sidewalks_pct_example, 1)}% |
 | **Underground Pipes** - {reserve_underground_pipes_basis_example} | {reserve_underground_pipes_estimated_life_example} | {reserve_underground_pipes_remaining_life_example} | {commafy(round(reserve_underground_pipes_replacement_cost_example, 0))} | {round(reserve_underground_pipes_percent_funded_example, 1)}% | {commafy(reserve_underground_pipes_annual_example)} | {round(reserve_underground_pipes_pct_example, 1)}% |
@@ -898,7 +925,7 @@ Notice the **annual reserve contribution** calculated in the reserve study repor
 | **Lighting** - {reserve_lighting_basis_example} | {reserve_lighting_estimated_life_example} | {reserve_lighting_remaining_life_example} | {commafy(round(reserve_lighting_replacement_cost_example, 0))} | {round(reserve_lighting_percent_funded_example, 1)}% | {commafy(reserve_lighting_annual_example)} | {round(reserve_lighting_pct_example, 1)}% |
 | **Irrigation** - {reserve_irrigation_basis_example} | {reserve_irrigation_estimated_life_example} | {reserve_irrigation_remaining_life_example} | {commafy(round(reserve_irrigation_replacement_cost_example, 0))} | {round(reserve_irrigation_percent_funded_example, 1)}% | {commafy(reserve_irrigation_annual_example)} | {round(reserve_irrigation_pct_example, 1)}% |
 | **Signage** - {reserve_signage_basis_example} | {reserve_signage_estimated_life_example} | {reserve_signage_remaining_life_example} | {commafy(round(reserve_signage_replacement_cost_example, 0))} | {round(reserve_signage_percent_funded_example, 1)}% | {commafy(reserve_signage_annual_example)} | {round(reserve_signage_pct_example, 1)}% |
-| **Total annual reserve contribution** |  |  |  |  | **{commafy(reserve_transfer_annual_example)}** | **100%** |
+| **Total annual reserve contribution** |  |  |  |  | **{commafy(stmt_reserve_transfer_annual_example)}** | **100%** |
 
 This example is *not* a complete reserve study but rather a short example. A real study should include all major reserve components, current condition data, and current replacement pricing.
 
@@ -1180,6 +1207,8 @@ The {arc_abbrev} evaluates applications against published architectural standard
 - **Documented** — the decision and its rationale recorded in writing.
 - **Timely** — issued within the period our governing documents and applicable law require.
 
+There should be no policy that deems an application approved if no action is taken within a certain time limit as that would indicate a procedural lapse and denial of due process.
+
 {contextTopic("arc/decision_timeline")}
 
 When the {arc_abbrev} approves an application, the approval should specify any conditions (for example, completion deadlines, color codes, or matching existing materials). When it denies an application, the denial must state the specific standard the proposal does not meet, so the member can either appeal or revise and resubmit.
@@ -1388,7 +1417,7 @@ The Association maintains, at minimum, the following records:
 - **Insurance records.** Current and historical declarations pages, endorsements, claims history.
 - **Contracts and vendor records.** Active and recently expired contracts, certificates of insurance, change orders, warranties.
 - **Architectural records.** Applications, decisions, conditions of approval, appeals, variance grants.
-- **Enforcement records.** Notices issued, hearing records, fines assessed, payment history.
+- **Enforcement records.** Notices issued, hearing records, fines assessed, paymsnt history.t
 - **Legal correspondence.** Attorney communications (which may be privileged), demand letters, lawsuit filings.
 - **Election records.** Ballots, ballot envelopes, receipt logs, tabulation worksheets, Inspector reports.
 
@@ -1516,66 +1545,6 @@ When a dispute concludes, capture any lessons learned:
 - Did the Board's tone contribute to escalation? What can we do differently next time?
 
 A Board that learns from disputes has fewer of them.
-
-___
-\newpage
-
-# Hybrid and virtual meetings{#virtual_meetings}
-
-Most Boards now hold at least some meetings online, in whole or in part. Done well, hybrid and virtual meetings expand member participation and reduce barriers to attending. Done poorly, they create governance and notice problems.
-
-## When virtual or hybrid meetings are permitted
-
-Whether the Association may hold a meeting entirely online, or only as a hybrid (some members in person, some online), depends on:
-
-- Our governing documents (Bylaws may address it expressly or be silent);
-- The state statutes governing common interest developments;
-- The notice provided to members for that specific meeting.
-
-{contextTopic("open_meeting/notice_requirement")}
-
-When the governing documents are silent and the statute permits, the Board may adopt a policy describing when virtual or hybrid meetings will be used. That policy then becomes the consistent basis for future meetings.
-
-## Notice requirements still apply
-
-The shift to virtual or hybrid does *not* relax notice requirements. Notices must:
-
-- Reach members through the same channels (mail, email, posting) used for in-person meetings.
-- Be sent within the same timeframes our governing documents and statute require.
-- Identify the meeting platform and provide login information clearly enough that any member can join.
-- Identify a physical location for hybrid meetings.
-- Be archived as part of the meeting record.
-
-## Conducting the meeting
-
-A few practices keep virtual and hybrid meetings orderly:
-
-- **Test the technology before each meeting.** Confirm audio, video, screen-sharing, and remote access work for the chair and any presenters.
-- **Identify everyone.** At the start of the meeting, every Board member states their name. Members joining are admitted from a waiting room and identified.
-- **Use a clear participation protocol.** State how members raise their hands (chat, reaction, voice), how the chair recognizes speakers, and how the open forum will be conducted online.
-- **Run the meeting against the agenda.** The meeting structure stays the same as for in-person meetings; only the medium changes.
-- **Mute when not speaking.** Background noise breaks meetings.
-- **Confirm votes audibly.** Roll-call voting is simpler than visual hand-counts in a virtual environment and produces a clear minute record.
-- **Address technical interruptions calmly.** If a director loses connection, pause; if a member is disrupting, mute and address it under your participation policy.
-
-## Executive sessions
-
-Virtual executive sessions are permitted in most jurisdictions where executive session is permitted at all, but use a separate, secured channel — a different meeting link, password-protected, with a waiting room. After the executive session ends, the open meeting resumes on the original link.
-
-## Recording meetings
-
-Do not record Board meetings as a default practice. Recordings of open meetings:
-
-- Are likely discoverable in litigation, even when minutes would have been the only formal record.
-- May discourage candid Board discussion.
-- Raise privacy questions if members appear in the recording.
-- Create a retention obligation that adds to the Board's records workload.
-
-Minutes — not recordings — are the legal record of what was decided. If a recording is made for the limited purpose of preparing the minutes, delete it after the minutes are approved.
-
-## Accessibility
-
-Virtual meetings should not become a barrier for members without internet access or with limited technical comfort. A telephone dial-in option, in-person attendance for hybrid meetings, and patient onboarding for first-time virtual attendees keep the door open for everyone.
 
 ___
 \newpage
@@ -2640,7 +2609,7 @@ Below is a form that has been used successfully by other homeowners associations
 
 ---
 
-### Prospective Association Management Rating Survey{.unlisted}
+### Prospective Association Management Rating Survey
 
 **{formal_name}**
 
@@ -2682,7 +2651,7 @@ Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="verti
 
 ---
 
-### Specific Questions{.unlisted}
+### Specific Questions
 
 In your opinion, is your dues schedule adequate to cover your...
 
@@ -2716,7 +2685,7 @@ Full service &nbsp; &nbsp;
 Interviewer's overall impressions of responder and response:  
 <br><br>
 
-### Other notes:{.unlisted} 
+### Other notes:
 
 <br><br>
 

@@ -52,6 +52,8 @@ if ($action === 'checkExistingPublication') {
     $checkStmt->execute();
     $checkResult = $checkStmt->get_result();
     $rowsFound = $checkResult->num_rows;
+    $destPath = $path_publications . 'authors/' . $authorId . '/templates/' . $templateName;
+    $publicationFolderExists = is_dir($destPath);
     error_log("📚 checkExistingPublication rows=" . $rowsFound . " (authorId={$authorId}, names=['{$pubFilenameSpace}','{$pubFilenameRaw}','{$pubFilenameSpaceMd}','{$pubFilenameRawMd}'])");
 
     if ($rowsFound > 0) {
@@ -59,6 +61,8 @@ if ($action === 'checkExistingPublication') {
         echo json_encode([
             'success' => true,
             'exists' => true,
+            'folderExists' => $publicationFolderExists,
+            'destPath' => $destPath,
             'publicationTitle' => $row['pub_title'],
             'pub_id' => $row['pub_id'] ?? null,
             'matches' => $rowsFound,
@@ -81,6 +85,8 @@ if ($action === 'checkExistingPublication') {
         echo json_encode([
             'success' => true,
             'exists' => false,
+            'folderExists' => $publicationFolderExists,
+            'destPath' => $destPath,
             'matches' => 0,
             'attemptedFilenames' => [$pubFilenameSpace, $pubFilenameRaw, $pubFilenameSpaceMd, $pubFilenameRawMd],
             'sampleExisting' => $sampleFilenames
@@ -163,7 +169,7 @@ if ($action === 'checkExistingPublication') {
         }
 
         // Copy the directory
-        if (!copyDirectoryRecursive($sourcePath, $destPath)) {
+        if (!copyDirectoryRecursive($sourcePath, $destPath, true)) {
             error_log("❌ Failed to copy directory from $sourcePath to $destPath");
             echo json_encode([
                 'success' => false,
@@ -471,11 +477,18 @@ function validateTemplateMetadata($metadata, $templateName)
  * @param string $dst - Destination directory path
  * @return bool - Success status
  */
-function copyDirectoryRecursive($src, $dst)
+function copyDirectoryRecursive($src, $dst, $replaceExisting = false)
 {
     if (!is_dir($src)) {
         error_log("copyDirectoryRecursive: Source is not a directory: " . $src);
         return false;
+    }
+
+    if ($replaceExisting && is_dir($dst)) {
+        if (!deleteDirectoryRecursive($dst)) {
+            error_log("copyDirectoryRecursive: Failed to replace existing destination directory: " . $dst);
+            return false;
+        }
     }
 
     // Create destination directory
@@ -492,11 +505,30 @@ function copyDirectoryRecursive($src, $dst)
         $dstPath = $dst . DIRECTORY_SEPARATOR . $file;
 
         if (is_dir($srcPath)) {
-            if (!copyDirectoryRecursive($srcPath, $dstPath)) {
+            if ($replaceExisting && is_dir($dstPath)) {
+                if (!deleteDirectoryRecursive($dstPath)) {
+                    error_log("copyDirectoryRecursive: Failed to replace subdirectory: " . $dstPath);
+                    return false;
+                }
+            }
+            if (!copyDirectoryRecursive($srcPath, $dstPath, false)) {
                 error_log("copyDirectoryRecursive: Failed to copy subdirectory: " . $srcPath);
                 return false;
             }
         } else {
+            if ($replaceExisting && file_exists($dstPath)) {
+                if (is_dir($dstPath)) {
+                    if (!deleteDirectoryRecursive($dstPath)) {
+                        error_log("copyDirectoryRecursive: Failed to replace destination path: " . $dstPath);
+                        return false;
+                    }
+                } else {
+                    if (!unlink($dstPath)) {
+                        error_log("copyDirectoryRecursive: Failed to replace destination file: " . $dstPath);
+                        return false;
+                    }
+                }
+            }
             if (!copy($srcPath, $dstPath)) {
                 error_log("copyDirectoryRecursive: Failed to copy file: " . $srcPath . " to " . $dstPath);
                 return false;

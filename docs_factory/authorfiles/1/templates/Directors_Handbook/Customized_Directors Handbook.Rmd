@@ -5,7 +5,7 @@ author: George Markle
 author_id: '1'
 date: Rev. July 22, 2026
 titlepage: false
-titlepage-background: ../../../../publications/images-common/title-page.pdf
+# titlepage-background disabled when cover_enabled is true
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
 toc: true
@@ -124,9 +124,9 @@ cover:
   export_quality: 0.9
   author_omit_byline_permission: true
   photo_path: templates/Directors_Handbook/images-md/meadow.jpg
-  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_href: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=templates/Directors_Handbook/images-md/meadow.jpg
   photo_id: photo-1
-  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_local_path: templates/Directors_Handbook/images-md/meadow.jpg
   byline: George Markle, Author, HOA Directors Survival Kit
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
@@ -1061,11 +1061,20 @@ library(ggplot2)
 # Budget allocation percentages — keep these in sync with the budget table above
 budget_data <- data.frame(
   category = c(
-    "Corporate (insurance,\nadmin, legal)",
-    "Utilities\n(electric, water,\ngas, sewer, garbage)",
-    "Fixed Maintenance\n(landscape, pest,\npool, security)",
-    "Repairs/Supplies\n(roof, plumbing,\nelectrical, paving)",
-    "Reserves\n(replacement\nfund transfer)"
+    "Corporate (insurance,
+admin, legal)",
+    "Utilities
+(electric, water,
+gas, sewer, garbage)",
+    "Fixed Maintenance
+(landscape, pest,
+pool, security)",
+    "Repairs/Supplies
+(roof, plumbing,
+electrical, paving)",
+    "Reserves
+(replacement
+fund transfer)"
   ),
   pct = c(12, 34, 15, 6, 33)
 )
@@ -1111,7 +1120,8 @@ utils_data <- data.frame(
     "Sewer",
     "Garbage",
     "Gas",
-    "Telephone/\nInternet"
+    "Telephone/
+Internet"
   ),
   pct = c(18, 29, 24, 18, 9, 3)
 )
@@ -1512,7 +1522,7 @@ Our Declaration grant the Association authority over exterior modifications visi
 - Ensure changes comply with city ordinances, building codes, and our governing documents.
 - Give members a predictable process so they know what is allowed and how to seek approval.
 
-Cypress Point Lakes's authority to review exterior modifications derives from our Declaration and is also governed by California Civil Code §4765, which applies whenever our governing documents require association approval before a member may make a physical change to the member's separate interest or to the common area. Our documents place that review function in an Architectural Control Committee consisting of not less than three (3) nor more than five (5) members (CC&Rs Article VIII, Section 8.1), and the Association is directed to appoint that committee as provided in the Declaration (Bylaws Article IX). The Board's general power to delegate its authority and powers to committees supports this structure (Bylaws Section 7.2(F)), but delegation does not relieve the Association of the statutory duties described below.
+Cypress Point Lakes's authority to review exterior modifications derives from our Declaration and is also governed by California Civil Code §4765, which applies whenever our governing documents require association approval before a member may make a physical change to the member's separate interest or to the common area. Our documents assign that review function to an Architectural Control Committee consisting of not less than three (3) nor more than five (5) members (CC&Rs Article VIII, Section 8.1), which the Association is required to appoint as provided in the Declaration (Bylaws Article IX). The Board's general power to delegate its authority and powers to committees supports this structure (CC&Rs Article V, Section 5.2L; Bylaws Section 7.2F).
 
 In reviewing and deciding such requests, we must follow a procedure that satisfies several requirements. The procedure must:
 
@@ -1521,7 +1531,7 @@ In reviewing and deciding such requests, we must follow a procedure that satisfi
 - require that a decision on any proposed change be made in accordance with the procedure, be consistent with any governing provision of law, and not be in violation of any governing provision of law;
 - if a proposed change is disapproved, provide the requesting member a written explanation of why the request was denied and a description of the procedure for reconsideration of the decision; and
 
-If a proposed change is disapproved, the member is entitled to reconsideration by the Board, at an open meeting, at the member's request. This reconsideration does not, however, constitute a dispute-resolution procedure that would replace internal dispute resolution or alternative dispute resolution under other provisions of the law. Because reconsideration rests with the Board, the Board remains the final decision-making authority even where the Architectural Control Committee acts first.
+If a proposed change is disapproved, the member is entitled to reconsideration by the Board, at an open meeting, at the member's request. This reconsideration does not, however, constitute a dispute-resolution procedure that would replace internal dispute resolution or alternative dispute resolution under other provisions of the law.
 
 Section 4765 also requires that any decision on a proposed change, and the reasons for it, be in writing and, if disapproved, delivered to the member requesting the change.
 

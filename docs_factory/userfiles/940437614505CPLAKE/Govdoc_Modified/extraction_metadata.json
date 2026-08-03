@@ -16,14 +16,14 @@
         "open_meeting/minutes_requirement",
         "reserve/study_requirement",
         "enforcement/idrs",
-        "arc/appeal_rights",
         "corp_structure/quasi_government",
         "disclosure/assessment_disclosure",
-        "arc/approval_authority",
         "assessments/general_and_notices",
         "assessments/special_assessment_procedures",
         "enforcement/due_process",
-        "rules/enforcement_consistency"
+        "rules/enforcement_consistency",
+        "arc/approval_authority",
+        "arc/appeal_rights"
     ],
     "conflicts": {
         "disclosure/assessment_disclosure": [
@@ -39,5 +39,5 @@
             }
         ]
     },
-    "last_extraction": "2026-07-31T16:36:20+00:00"
+    "last_extraction": "2026-08-03T01:17:00+00:00"
 }
