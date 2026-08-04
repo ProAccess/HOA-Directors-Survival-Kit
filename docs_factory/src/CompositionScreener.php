@@ -23,9 +23,11 @@ class CompositionScreener
             'adjacency_char_gap' => 1200,
             'window_max_entries' => 4,
             'window_max_chars' => 8000,
-            'similarity_threshold' => 0.18,
+            'similarity_threshold' => 0.12,
             'sentence_dup_threshold' => 0.60,
             'flag_repeated_citations' => true,
+            'flag_same_heading_proximity' => true,
+            'same_heading_gap_chars' => 600,
             'thresholds_version' => 'thr-unversioned',
         ];
     }
@@ -135,6 +137,8 @@ class CompositionScreener
                 'block_similarity' => $maxJaccard >= (float)$this->tuning['similarity_threshold'],
                 'duplicate_sentence' => $maxSentence >= (float)$this->tuning['sentence_dup_threshold'],
                 'repeated_citation' => !empty($this->tuning['flag_repeated_citations']) && !empty($repeatedCitations),
+                'same_heading_proximity' => !empty($this->tuning['flag_same_heading_proximity'])
+                    && $this->sameHeadingProximity((array)$window['occurrences']),
             ];
             $flagged = in_array(true, $signals, true);
             if ($flagged) {
@@ -176,6 +180,7 @@ class CompositionScreener
     {
         $stats = (array)($prescan['stats'] ?? []);
         $tuning = (array)($screening['tuning'] ?? []);
+        $harmonization = (array)($screening['harmonization'] ?? []);
 
         $md = "# Composition analysis\n\n";
         $md .= '- Generated at: ' . date('c') . "\n";
@@ -186,7 +191,15 @@ class CompositionScreener
         $md .= "## What this report is\n\n";
         $md .= "Context Entries are written to stand alone. When several land close together, ";
         $md .= "they can repeat a rule or cite the same statute twice. This report measures that. ";
-        $md .= "Nothing has been rewritten.\n\n";
+        if (!empty($harmonization['enabled'])) {
+            if (!empty($harmonization['rewritten_entries'])) {
+                $md .= "Entries in flagged windows were harmonized so the passage reads as one continuous discussion.\n\n";
+            } else {
+                $md .= "Harmonization was enabled, but no entries were rewritten.\n\n";
+            }
+        } else {
+            $md .= "Nothing has been rewritten.\n\n";
+        }
 
         $md .= "## Entries placed\n\n";
         $md .= '- Occurrences: ' . (int)($stats['occurrence_count'] ?? 0) . "\n";
@@ -203,6 +216,68 @@ class CompositionScreener
 
         $windows = (array)($screening['windows'] ?? []);
         $flagged = array_values(array_filter($windows, static fn($w) => !empty($w['flagged'])));
+
+        if (!empty($harmonization)) {
+            $md .= "## Harmonization\n\n";
+            $md .= '- Enabled: ' . (!empty($harmonization['enabled']) ? 'yes' : 'no') . "\n";
+            $md .= '- AI Enhance enabled: ' . (!empty($harmonization['ai_enhance_enabled']) ? 'yes' : 'no') . "\n";
+            $md .= '- Rewrite switch enabled: ' . (!empty($harmonization['rewrite_enabled']) ? 'yes' : 'no') . "\n";
+            $md .= '- Dry run: ' . (!empty($harmonization['dry_run']) ? 'yes' : 'no') . "\n";
+            if (isset($harmonization['pre_flagged_count']) || isset($harmonization['post_flagged_count'])) {
+                $md .= '- Flagged windows (pre → post): '
+                    . (int)($harmonization['pre_flagged_count'] ?? 0)
+                    . ' → '
+                    . (int)($harmonization['post_flagged_count'] ?? 0)
+                    . "\n";
+            }
+            $md .= "\n";
+            $md .= "Every flagged window is sent to the AI to be recomposed as one continuous passage. ";
+            $md .= "A window is flagged when neighbouring entries repeat wording, repeat a sentence, cite the same statute twice, or simply sit close together under the same heading.\n\n";
+
+            $md .= '- Windows sent for harmonization: ' . (int)($harmonization['windows_examined'] ?? 0) . "\n";
+            $md .= '- Windows harmonized successfully: ' . (int)($harmonization['harmonized_windows'] ?? 0) . "\n";
+            $md .= '- Windows left unchanged after a failed or skipped harmonization: ' . (int)($harmonization['failed_windows'] ?? 0) . "\n";
+            $md .= '- Entries rewritten for harmonization: ' . (int)($harmonization['rewritten_entries'] ?? 0) . "\n\n";
+
+            $skipped = is_array($harmonization['skipped_windows'] ?? null) ? $harmonization['skipped_windows'] : [];
+            if (!empty($skipped)) {
+                $md .= "### Windows left unchanged\n\n";
+                foreach ($skipped as $skip) {
+                    $md .= '- ' . (string)($skip['window_id'] ?? '') . ': ' . (string)($skip['reason'] ?? '') . "\n";
+                }
+                $md .= "\n";
+            }
+
+            $notes = is_array($harmonization['window_notes'] ?? null) ? $harmonization['window_notes'] : [];
+            if (!empty($notes)) {
+                $md .= "### What was harmonized\n\n";
+                foreach ($notes as $note) {
+                    $triggers = is_array($note['triggers'] ?? null) ? $note['triggers'] : [];
+                    $md .= '- ' . (string)($note['window_id'] ?? '');
+                    if (!empty($triggers)) {
+                        $md .= ' (flagged by ' . implode(', ', array_map('strval', $triggers)) . ')';
+                    }
+                    $md .= ': ' . (string)($note['notes'] ?? '') . "\n";
+                }
+                $md .= "\n";
+            }
+
+            $rewrites = is_array($harmonization['rewritten_entry_details'] ?? null)
+                ? $harmonization['rewritten_entry_details']
+                : [];
+            if (!empty($rewrites)) {
+                $md .= "### Rewritten entries\n\n";
+                foreach ($rewrites as $rewrite) {
+                    $md .= '- Entry key: ' . (string)($rewrite['entry_key'] ?? '')
+                        . '; Topic: ' . (string)($rewrite['topic_key'] ?? '')
+                        . '; Occurrence: ' . (int)($rewrite['occurrence_index'] ?? 0)
+                        . '; Window: ' . (string)($rewrite['window_id'] ?? '')
+                        . '; Method: ' . (string)($rewrite['strategy'] ?? '')
+                        . "\n";
+                }
+                $md .= "\n";
+            }
+        }
 
         if (empty($flagged)) {
             $md .= "No windows exceeded the configured thresholds.\n\n";
@@ -235,7 +310,7 @@ class CompositionScreener
         $md .= "## Settings that produced this report\n\n";
         $md .= "Change one value in `docs_factory/config.php`, regenerate, and compare.\n\n";
         $md .= "| Setting | Value |\n|---|---|\n";
-        foreach (['adjacency_char_gap', 'window_max_entries', 'window_max_chars', 'similarity_threshold', 'sentence_dup_threshold', 'flag_repeated_citations', 'thresholds_version'] as $key) {
+        foreach (['adjacency_char_gap', 'window_max_entries', 'window_max_chars', 'similarity_threshold', 'sentence_dup_threshold', 'flag_repeated_citations', 'flag_same_heading_proximity', 'same_heading_gap_chars', 'thresholds_version'] as $key) {
             $value = $tuning[$key] ?? '';
             if (is_bool($value)) {
                 $value = $value ? 'true' : 'false';
@@ -249,8 +324,32 @@ class CompositionScreener
         $md .= "- Real redundancy missed: lower `similarity_threshold`, or raise `adjacency_char_gap`.\n";
         $md .= "- Only exact repeats matter: raise `sentence_dup_threshold` toward 0.8.\n";
         $md .= "- Citation repeats are noisy for this jurisdiction: set `flag_repeated_citations` to false.\n";
+        $md .= "- Awkward seams between entries are being missed: raise `same_heading_gap_chars`.\n";
+        $md .= "- Entries under one heading are being harmonized when they read fine apart: lower `same_heading_gap_chars`, or set `flag_same_heading_proximity` to false.\n";
 
         return $md;
+    }
+
+    /** Awkward seams are not lexical, so proximity under a shared heading is flagged on its own. */
+    private function sameHeadingProximity(array $occurrences): bool
+    {
+        $gapLimit = (int)$this->tuning['same_heading_gap_chars'];
+
+        $count = count($occurrences);
+        for ($i = 1; $i < $count; $i++) {
+            $previousPath = (array)($occurrences[$i - 1]['heading_path'] ?? []);
+            $currentPath = (array)($occurrences[$i]['heading_path'] ?? []);
+            if (empty($currentPath) || $previousPath !== $currentPath) {
+                continue;
+            }
+
+            $gap = $occurrences[$i]['gap_before_chars'] ?? null;
+            if (is_int($gap) && $gap <= $gapLimit) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function areNeighbours(array $previous, array $next): bool
@@ -365,13 +464,25 @@ class CompositionScreener
         }
         $out = [];
         foreach ($matches[0] as $hit) {
-            // Trailing sentence punctuation would otherwise split one citation into two.
-            $clean = rtrim((string)preg_replace('/\s+/', '', $hit), '.-');
+            $clean = self::canonicalCitation($hit);
             if ($clean !== '' && $clean !== '§') {
                 $out[$clean] = true;
             }
         }
         return array_keys($out);
+    }
+
+    /**
+     * Legal drafting writes a range as "§§5900" and a single section as "§5900".
+     * Both point at the same authority for redundancy purposes, so they are counted
+     * as one citation. Only this in-memory comparison is affected; entry text is
+     * never modified.
+     */
+    public static function canonicalCitation(string $citation): string
+    {
+        // Trailing sentence punctuation would otherwise split one citation into two.
+        $clean = rtrim((string)preg_replace('/\s+/', '', $citation), '.-');
+        return (string)preg_replace('/^\x{00A7}+/u', '§', $clean);
     }
 
     /** @return array<int, string> */

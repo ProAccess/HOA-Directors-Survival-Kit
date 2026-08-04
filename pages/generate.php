@@ -62,8 +62,15 @@
         setupAuthorModeListener();
     }
 
+    let processingStatusLocked = false;
+    let lockedProcessingHtml = '';
+
     // Helper function to update both error message elements
-    function updateErrorMessage(message) {
+    function updateErrorMessage(message, force = false) {
+        if (processingStatusLocked && !force) {
+            message = lockedProcessingHtml;
+        }
+
         const bottomError = document.getElementById('pubGenErrMsg');
         const topError = document.getElementById('pubGenErrMsgTop');
 
@@ -73,6 +80,17 @@
         if (topError) {
             topError.innerHTML = message;
         }
+    }
+
+    function lockProcessingStatusMessage(message) {
+        lockedProcessingHtml = `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${message}</span>`;
+        processingStatusLocked = true;
+        updateErrorMessage(lockedProcessingHtml, true);
+    }
+
+    function unlockProcessingStatusMessage() {
+        processingStatusLocked = false;
+        lockedProcessingHtml = '';
     }
 
     var is_author = <?php echo (isset($_SESSION['is_author']) && $_SESSION['is_author'] == 1) ? 'true' : 'false'; ?>; // Check if user is an author
@@ -463,10 +481,18 @@
         }
     }
 
+    function showProcessingMessage(message, detailLine = '', elapsedLine = '') {
+        const detailHtml = detailLine ? `<br><span style="color: var(--icon-color); font-size: 0.95em; margin-left: 32px; display: inline-block;">${detailLine}</span>` : '';
+        const elapsedHtml = elapsedLine ? `<br><span style="color: var(--icon-color); font-size: 0.95em; margin-left: 32px; display: inline-block;">${elapsedLine}</span>` : '';
+        const html = `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${message}</span>${detailHtml}${elapsedHtml}`;
+        updateErrorMessage(html);
+    }
+
     // Helper function to clear processing message and re-enable buttons
     function clearProcessingState() {
+        unlockProcessingStatusMessage();
         // Clear processing messages
-        updateErrorMessage("");
+        updateErrorMessage("", true);
         document.getElementById('pubGenErrMsgTop').innerHTML = "";
 
         // Re-enable Create Document buttons
@@ -475,6 +501,201 @@
             btn.disabled = !canCreateDocument;
             btn.style.opacity = canCreateDocument ? '1' : '0.6';
         });
+    }
+
+    // The tab switch and editor initialization are slow enough to look like a hang,
+    // so the handoff is covered until the document is actually on screen.
+    function showEditorHandoffOverlay(message) {
+        let overlay = document.getElementById('editorHandoffOverlay');
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.id = 'editorHandoffOverlay';
+            overlay.style.setProperty('position', 'fixed', 'important');
+            overlay.style.setProperty('inset', '0', 'important');
+            overlay.style.setProperty('z-index', '2147483646', 'important');
+            overlay.style.setProperty('display', 'flex', 'important');
+            overlay.style.setProperty('align-items', 'center', 'important');
+            overlay.style.setProperty('justify-content', 'center', 'important');
+            overlay.style.setProperty('background', 'rgba(255,255,255,0.97)', 'important');
+            overlay.style.setProperty('pointer-events', 'auto', 'important');
+            overlay.innerHTML = '<div style="display:flex; align-items:center; gap:10px; font-size:1.05em; color: var(--icon-color); text-align:center; padding:0 20px;">' +
+                '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" alt="">' +
+                '<span id="editorHandoffMessage"></span></div>';
+            document.documentElement.appendChild(overlay);
+        }
+
+        const messageEl = overlay.querySelector('#editorHandoffMessage');
+        if (messageEl) {
+            messageEl.textContent = message;
+        }
+        overlay.style.setProperty('display', 'flex', 'important');
+    }
+
+    function hideEditorHandoffOverlay() {
+        const overlay = document.getElementById('editorHandoffOverlay');
+        if (overlay) {
+            overlay.style.display = 'none';
+        }
+    }
+
+    // EasyMDE is constructed when the Edit tab first becomes visible, so readiness
+    // has to be observed rather than assumed after a fixed delay.
+    async function waitForEditorReady(timeoutMs = 15000) {
+        const startedAt = Date.now();
+        while (Date.now() - startedAt < timeoutMs) {
+            if (typeof theEditor !== 'undefined' && theEditor &&
+                (typeof theEditor.value === 'function' || typeof theEditor.setValue === 'function')) {
+                return true;
+            }
+            await new Promise(resolve => setTimeout(resolve, 50));
+        }
+        console.warn('waitForEditorReady: editor not ready within timeout; continuing anyway.');
+        return false;
+    }
+
+    // Resolves after the browser has painted, so the overlay lifts on rendered content.
+    function afterNextPaint() {
+        return new Promise(resolve => {
+            requestAnimationFrame(() => requestAnimationFrame(resolve));
+        });
+    }
+
+    function getCompositionSentinelCount(markup) {
+        return (String(markup || '').match(/<!--ctx:[^>]*-->/g) || []).length;
+    }
+
+    function buildCompositionFinalizeStatus(markup, progress = null) {
+        const sentinelCount = getCompositionSentinelCount(markup);
+        const topic = String(progress?.current_topic_key || '').trim();
+        const attentionTopic = topic !== '' ? topic : 'pending topic identification';
+
+        const completed = Number(progress?.completed_windows || 0);
+        const total = Number(progress?.total_windows || 0);
+        const windowPart = total > 0 ? ` [window ${Math.min(completed + 1, total)}/${total}]` : '';
+
+        if (sentinelCount > 0) {
+            return {
+                headline: `AI optimization in progress... ([${sentinelCount}] context topic entries)${windowPart}`,
+                detail: `Requiring special attention: ${attentionTopic}`,
+            };
+        }
+
+        return {
+            headline: `AI optimization in progress...${windowPart}`,
+            detail: `Requiring special attention: ${attentionTopic}`,
+        };
+    }
+
+    function buildCompositionFinalizeElapsed(elapsedSecs) {
+        return `Elapsed: ${elapsedSecs}s`;
+    }
+
+    async function fetchCompositionProgress(assnId, docFolder, runId) {
+        if (!assnId || !docFolder) {
+            return null;
+        }
+
+        try {
+            const data = new FormData();
+            data.append('action', 'compositionProgress');
+            data.append('assn_id', String(assnId));
+            data.append('generated_doc_folder', String(docFolder));
+            data.append('generation_run_id', String(runId || ''));
+
+            const resp = await fetch('<?php echo $url_symfony_processor; ?>', {
+                method: 'POST',
+                body: data
+            });
+            const result = await resp.json();
+            if (!result?.success || !result?.available || typeof result.progress !== 'object' || result.progress === null) {
+                return null;
+            }
+            return result.progress;
+        } catch (_e) {
+            return null;
+        }
+    }
+
+    function startCompositionFinalizeTicker(markup, assnId, docFolder, runId) {
+        let elapsedSecs = 0;
+        let inFlight = false;
+        let lastProgress = null;
+
+        let status = buildCompositionFinalizeStatus(markup, lastProgress);
+        showProcessingMessage(
+            status.headline,
+            status.detail,
+            buildCompositionFinalizeElapsed(elapsedSecs)
+        );
+        const timerId = setInterval(async () => {
+            elapsedSecs += 1;
+            if (!inFlight) {
+                inFlight = true;
+                try {
+                    const progress = await fetchCompositionProgress(assnId, docFolder, runId);
+                    if (progress) {
+                        lastProgress = progress;
+                    }
+                } finally {
+                    inFlight = false;
+                }
+            }
+
+            status = buildCompositionFinalizeStatus(markup, lastProgress);
+            showProcessingMessage(
+                status.headline,
+                status.detail,
+                buildCompositionFinalizeElapsed(elapsedSecs)
+            );
+        }, 1000);
+
+        return () => {
+            clearInterval(timerId);
+        };
+    }
+
+    async function handoffDocumentToEditor(textMarkup, imagePath) {
+        const handoffMsg = 'Finalizing document and transferring to Editor for your examination and editing.';
+        lockProcessingStatusMessage(handoffMsg);
+        showEditorHandoffOverlay(handoffMsg);
+
+        const editPage = document.getElementById('page_edit');
+        const priorVisibility = editPage ? editPage.style.visibility : '';
+        const priorOpacity = editPage ? editPage.style.opacity : '';
+
+        try {
+            await afterNextPaint();
+            if (editPage) {
+                editPage.style.visibility = 'hidden';
+                editPage.style.opacity = '0';
+            }
+            await activateCollapsible("edit");
+            await waitForEditorReady();
+
+            try {
+                if (theEditor && theEditor.settings) {
+                    theEditor.settings.imagePath = imagePath;
+                }
+            } catch (_e) {}
+
+            writeToEditor(textMarkup);
+            // Reset AFTER content load so tab switching does not trigger a duplicate save.
+            isDocumentChanged = false;
+            console.log("Document change flag reset after editor content loaded");
+
+            await afterNextPaint();
+            if (editPage) {
+                editPage.style.visibility = priorVisibility || 'visible';
+                editPage.style.opacity = priorOpacity || '1';
+            }
+        } finally {
+            if (editPage) {
+                editPage.style.visibility = priorVisibility || 'visible';
+                editPage.style.opacity = priorOpacity || '1';
+            }
+            hideEditorHandoffOverlay();
+            unlockProcessingStatusMessage();
+        }
     }
 
     function loadPublications() {
@@ -988,6 +1209,13 @@
     }
     async function genDoc2(current_template_folder_path, template_file_content, docWindow_param, authorModeOptions = null) {
 
+        const buildLocalRunStamp = () => {
+            const d = new Date();
+            const pad = (n) => String(n).padStart(2, '0');
+            const ms = String(d.getMilliseconds()).padStart(3, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}-${ms}`;
+        };
+
         // Enhanced mode detection - check for Test Publish (author mode) or normal template test (dev mode)
         const templateTestMode = (typeof isTemplateTest !== 'undefined' && isTemplateTest === true) || sel_pub_ID === "test_template";
         const isAuthorModeTestPublish = authorModeOptions?.isAuthorMode || false;
@@ -1000,7 +1228,7 @@
         // This is consumed by contextTopic() overlay logic when enabled.
         const assnIdForGeneration = (typeof fields !== 'undefined' && fields?.assn_ID?.value) ? fields.assn_ID.value : '';
         const aiEnhanceEnabled = (typeof window.isCreateAiEnhanceEnabled === 'function') ? !!window.isCreateAiEnhanceEnabled() : false;
-        const generationRunId = `${new Date().toISOString().replace(/[:.]/g, '-')}-${Math.random().toString(36).slice(2, 8)}`;
+        const generationRunId = `${buildLocalRunStamp()}-${Math.random().toString(36).slice(2, 8)}`;
         const derivedFolderFromPath = (() => {
             const m = String(current_template_folder_path || '').match(/\/documents\/([^/]+)\/?$/);
             return m && m[1] ? m[1] : '';
@@ -1024,7 +1252,9 @@
             // Centralized switch for detailed report traces.
             report_trace: <?php echo $generation_report_detailed_trace_enabled ? 'true' : 'false'; ?>,
             // Sentinel mode: contextTopic() defers content until the document settles.
-            composition_prescan_enabled: <?php echo !empty($composition_tuning['prescan_enabled']) ? 'true' : 'false'; ?> && !isAuthorModeTestPublish && !!assnIdForGeneration && !!generatedFolderForRun
+            composition_prescan_enabled: <?php echo !empty($composition_tuning['prescan_enabled']) ? 'true' : 'false'; ?> && !isAuthorModeTestPublish && !!assnIdForGeneration && !!generatedFolderForRun,
+            composition_rewrite_enabled: <?php echo !empty($composition_tuning['rewrite_enabled']) ? 'true' : 'false'; ?>,
+            composition_dry_run: <?php echo !empty($composition_tuning['dry_run']) ? 'true' : 'false'; ?>
         };
         const governingOverlayActive = aiEnhanceEnabled && !isAuthorModeTestPublish;
 
@@ -1213,6 +1443,8 @@
                     prepData.append('action', 'prepareGovdocModifiedTopics');
                     prepData.append('assn_ID', assnIdForGeneration);
                     prepData.append('topic_keys', JSON.stringify([])); // Empty array = extract ALL topics
+                    prepData.append('generated_doc_folder', generatedFolderForRun);
+                    prepData.append('generation_run_id', generationRunId);
                     // Backend will derive jurisdiction from assn profile
 
                     const prepResponse = await fetch("<?php echo $url_path_file_utils ?>", {
@@ -1363,8 +1595,8 @@
                                     ' Report will be prepended to new document.' :
                                     '';
                                 const defectMsg = healthResult.total_defects > 0 ?
-                                    `Governing document scan complete: ${healthResult.total_defects} potential issue(s) found (${healthResult.high_severity_count} high, ${mediumSeverityCount} medium, ${lowSeverityCount} low).${reportHint}` :
-                                    'Governing document scan complete: No pattern matches found.';
+                                    `Governing document scan complete: ${healthResult.total_defects} potential issue(s) found (${healthResult.high_severity_count} high, ${mediumSeverityCount} medium, ${lowSeverityCount} low).${reportHint} Continuing to build and harmonize your document...` :
+                                    'Governing document scan complete: No pattern matches found. Continuing to build and harmonize your document...';
                                 updateErrorMessage(`<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${defectMsg}</span>`);
                                 console.log(`Governing doc health check complete: ${healthResult.total_defects} defect(s) found (${healthResult.high_severity_count} high, ${mediumSeverityCount} medium, ${lowSeverityCount} low). Report path: ${healthResult.report_path || '[not returned]'}`);
                             }
@@ -1429,9 +1661,17 @@
                 docWindow_param.document.getElementById('genStatus').innerHTML = templateTestMode ? "Testing template..." : "Template loaded...";
                 if (!templateTestMode) {
                     const overlayMsg = governingOverlayActive ?
-                        'Governing-doc overlay checks enabled (AIEnhance on).' :
-                        'Governing-doc overlay checks disabled for this run.';
+                        'AI Enhance is ON: checking your governing documents for conflicts and tailoring context entries.' :
+                        'AI Enhance is OFF for this run: using standard context entry output.';
                     docWindow_param.document.getElementById('genStatus').innerHTML += `<br><span style="color:#555; font-size:0.95em;">${overlayMsg}</span>`;
+
+                    if (governingOverlayActive) {
+                        const harmonizationEnabled = !!window?._createDocGenerationContext?.composition_rewrite_enabled && !window?._createDocGenerationContext?.composition_dry_run;
+                        const harmonizationMsg = harmonizationEnabled ?
+                            'Harmonization is enabled: nearby duplicate lead-in wording may be reduced.' :
+                            'Harmonization is not enabled for this run.';
+                        docWindow_param.document.getElementById('genStatus').innerHTML += `<br><span style="color:#555; font-size:0.9em;">${harmonizationMsg}</span>`;
+                    }
 
                     if (governingOverlayActive) {
                         const reportPath = window._createDocGenerationContext?.report_stub_path || '';
@@ -1625,6 +1865,7 @@
                 finalizeData.append('generation_run_id', generationRunId);
                 finalizeData.append('template_id', [sel_pub_folder, sel_pub_filename].filter(Boolean).join('/'));
                 finalizeData.append('jurisdiction_key', String(window?.fields?.state_abbr?.value ? ('us/' + String(window.fields.state_abbr.value).toLowerCase()) : ''));
+                finalizeData.append('create_ai_enhance_enabled', aiEnhanceEnabled ? '1' : '0');
 
                 const finalizeResp = await fetch('<?php echo $url_symfony_processor; ?>', {
                     method: 'POST',
@@ -1669,6 +1910,7 @@
 
         while (passNumber <= maxPasses) {
             console.log(`🔄 Processing pass ${passNumber}: checking for includes and expressions`);
+            showProcessingMessage(`Building document content (pass ${passNumber})...`);
             let contentChanged = false;
             let includesFoundThisPass = false;
 
@@ -1844,7 +2086,7 @@
                 // Update status for both normal mode and template author mode
                 if (!isAuthorModeTestPublish && docWindow_param && !docWindow_param.closed) {
                     const phaseMsg = governingOverlayActive ?
-                        `Resolving expressions and governing-document overlays...` :
+                        `Applying profile values and AI-enhanced legal checks...` :
                         `Resolving expressions...`;
                     docWindow_param.document.getElementById('genStatus').innerHTML = phaseMsg;
                 }
@@ -1883,7 +2125,7 @@
                 // Update completion status for both modes
                 if (!isAuthorModeTestPublish && docWindow_param && !docWindow_param.closed) {
                     const completionMsg = governingOverlayActive ?
-                        `Pass ${passNumber}: Expression and governing-document overlay checks complete.` :
+                        `Pass ${passNumber}: Profile values and AI-enhanced legal checks complete.` :
                         `Pass ${passNumber}: Expression resolution complete.`;
                     docWindow_param.document.getElementById('genStatus').innerHTML = completionMsg;
                 }
@@ -1912,12 +2154,18 @@
             // Check if we should continue to next pass
             if (!contentChanged) {
                 if (window._createDocGenerationContext?.composition_prescan_enabled && !compositionFinalizeDone) {
+                    const stopFinalizeTicker = startCompositionFinalizeTicker(textMarkup, assnIdForGeneration, generatedFolderForRun, generationRunId);
                     compositionFinalizeDone = true;
-                    if (await finalizeCompositionEntries()) {
-                        processedContent = textMarkup;
-                        console.log(`🧩 Composition: entries substituted; running one more pass to resolve their expressions`);
-                        passNumber++;
-                        continue;
+                    try {
+                        if (await finalizeCompositionEntries()) {
+                            processedContent = textMarkup;
+                            console.log(`🧩 Composition: entries substituted; running one more pass to resolve their expressions`);
+                            showProcessingMessage('Resolving expressions after harmonization...');
+                            passNumber++;
+                            continue;
+                        }
+                    } finally {
+                        stopFinalizeTicker();
                     }
                 }
                 console.log(`✅ Processing complete after ${passNumber} passes - no more changes found`);
@@ -1934,8 +2182,13 @@
         if (window._createDocGenerationContext?.composition_prescan_enabled) {
             // Fallback for loop exits that bypass the settle point (max passes reached).
             if (!compositionFinalizeDone) {
+                const stopFinalizeTicker = startCompositionFinalizeTicker(textMarkup, assnIdForGeneration, generatedFolderForRun, generationRunId);
                 compositionFinalizeDone = true;
-                await finalizeCompositionEntries();
+                try {
+                    await finalizeCompositionEntries();
+                } finally {
+                    stopFinalizeTicker();
+                }
             }
 
             const leftoverSentinels = (String(textMarkup || '').match(/<!--ctx:[^>]*-->/g) || []).length;
@@ -2075,6 +2328,8 @@
         // expression phase, including insert/legal token detection.
         if (governingOverlayActive && assnIdForGeneration && generatedFolderForRun) {
             try {
+                showProcessingMessage('Finalizing document and transferring to Editor for your examination and editing.');
+
                 const initialInsertCount = (String(template_file_content || '').match(/\{\s*contextTopic\s*\(/gi) || []).length;
                 const initialLegalExistsCount = (String(template_file_content || '').match(/\{\s*legalExists\s*\(/gi) || []).length;
                 const initialLegalVersionCount = (String(template_file_content || '').match(/\{\s*legalVersion\s*\(/gi) || []).length;
@@ -2145,14 +2400,16 @@
                     final_markup_length: String(textMarkup || '').length
                 }));
 
-                const traceResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                fetch("<?php echo $url_path_file_utils ?>", {
                     method: 'POST',
                     body: traceData
+                }).then(traceResp => {
+                    if (!traceResp.ok) {
+                        console.warn('Post-expression trace append failed with HTTP status:', traceResp.status);
+                    }
+                }).catch(traceErr => {
+                    console.warn('Post-expression trace append request failed:', traceErr);
                 });
-
-                if (!traceResp.ok) {
-                    console.warn('Post-expression trace append failed with HTTP status:', traceResp.status);
-                }
 
                 // Attorney-readable summary of governing-doc overlay outcomes
                 const summary = Array.isArray(window._insertAttorneySummary) ? window._insertAttorneySummary : [];
@@ -2170,6 +2427,8 @@
                     fetch("<?php echo $url_path_file_utils ?>", {
                         method: 'POST',
                         body: summaryData
+                    }).catch(summaryErr => {
+                        console.warn('Attorney summary trace append request failed:', summaryErr);
                     });
                 }
             } catch (traceError) {
@@ -2391,6 +2650,9 @@
                 throw new Error("Missing critical information (Association ID, filename, or folder) for saving.");
             }
 
+            // This status must appear in both AI-on and AI-off runs.
+            lockProcessingStatusMessage('Finalizing document and transferring to Editor for your examination and editing.');
+
             // Template directory was already copied in genDoc1()
             // Now just save the processed main file (overwrite the copied template file with processed content)
             await saveToFile(assn_ID, gen_doc_folder + output_filename, textMarkup);
@@ -2430,25 +2692,11 @@
                     docWindow_param.focus();
                 }
 
-                // Clear processing state
+                // Hand off to the editor before clearing status, so the spinner never
+                // disappears into a blank pause.
+                await handoffDocumentToEditor(textMarkup, gen_doc_folder);
+
                 clearProcessingState();
-
-                // Activate edit page first, then write to editor after initialization
-                activateCollapsible("edit");
-
-                // Use setTimeout to ensure editor is initialized before writing content
-                setTimeout(() => {
-                    try {
-                        if (theEditor && theEditor.settings) {
-                            theEditor.settings.imagePath = gen_doc_folder;
-                        }
-                    } catch (_e) {}
-                    writeToEditor(textMarkup);
-                    // IMPORTANT: Reset document changed flag AFTER editor content is loaded
-                    // This prevents unnecessary duplicate saves during tab switching
-                    isDocumentChanged = false;
-                    console.log("Document change flag reset after editor content loaded");
-                }, 250); // Small delay to allow editor initialization
             } else if (filesWithErrors.length > 0 && genErrors.length === 0) {
                 // Files with errors but main document processed
                 const filesWithErrorsList = filesWithErrors.map(f => `<code>${f}</code>`).join(', ');
@@ -2461,15 +2709,10 @@
                     docWindow_param.focus();
                 }
 
-                // Clear processing state
-                clearProcessingState();
-
                 // Still load the document for editing
-                activateCollapsible("edit");
-                setTimeout(() => {
-                    writeToEditor(textMarkup);
-                    isDocumentChanged = false;
-                }, 250);
+                await handoffDocumentToEditor(textMarkup, gen_doc_folder);
+
+                clearProcessingState();
             } else {
                 const errorTitle = `Draft of <em>${sel_pub_name}</em> created with errors`;
                 const errorMsg = "Errors found. See details above. Please correct the template or profile.";
@@ -2487,6 +2730,8 @@
         } catch (error) {
             console.error("Error during final processing, display, or saving:", error);
             const finalErrorMsg = `Error generating document: ${error.message}`;
+            unlockProcessingStatusMessage();
+            hideEditorHandoffOverlay();
             document.getElementById('pubGenErrMsg').innerHTML = finalErrorMsg;
 
             // Clear processing state
@@ -2616,6 +2861,14 @@
 </script>
 
 <div id="app" class="b-container">
+    <style>
+        .ai-enhance-checkbox {
+            transform: scale(1.28);
+            transform-origin: center;
+            cursor: pointer;
+        }
+    </style>
+
     <h6 style="padding-top:15px; position: relative;">
         <span id="generateModeDescription">
             <span class="normal-mode-text">Select a template</span>
@@ -2630,8 +2883,11 @@
                 <div style="font-size: 0.85em; color: var(--icon-color); white-space: nowrap;">You must be logged-in to create a document.</div>
             <?php } ?>
             <div id="aiEnhanceCreateTopWrap" style="display:flex; align-items:center; gap:4px; white-space:nowrap;">
-                <input type="checkbox" id="aiEnhanceCreateTop" onchange="syncCreateAiEnhanceState(this.checked)">
-                <label for="aiEnhanceCreateTop" style="margin:0;">AI Enhance</label>
+                <input type="checkbox" class="ai-enhance-checkbox" id="aiEnhanceCreateTop" onchange="syncCreateAiEnhanceState(this.checked)"
+                    data-toggle="tooltip" data-placement="top"
+                    title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">
+                <label for="aiEnhanceCreateTop" style="margin:0;" data-toggle="tooltip" data-placement="top"
+                    title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">AI Enhance</label>
             </div>
             <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
                 <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
@@ -2684,8 +2940,11 @@
             <div style="font-size: 0.85em; color: var(--icon-color); white-space: nowrap;">You must be logged-in to create a document.</div>
         <?php } ?>
         <div id="aiEnhanceCreateBottomWrap" style="display:flex; align-items:center; gap:4px; white-space:nowrap;">
-            <input type="checkbox" id="aiEnhanceCreateBottom" onchange="syncCreateAiEnhanceState(this.checked)">
-            <label for="aiEnhanceCreateBottom" style="margin:0;">AI Enhance</label>
+            <input type="checkbox" class="ai-enhance-checkbox" id="aiEnhanceCreateBottom" onchange="syncCreateAiEnhanceState(this.checked)"
+                data-toggle="tooltip" data-placement="top"
+                title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">
+            <label for="aiEnhanceCreateBottom" style="margin:0;" data-toggle="tooltip" data-placement="top"
+                title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">AI Enhance</label>
         </div>
         <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
             <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"

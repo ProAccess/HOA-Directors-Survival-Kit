@@ -1850,6 +1850,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $topicKeys = (array)(json_decode($_POST['topic_keys'] ?? '[]', true) ?: []);
+        $generatedDocFolder = trim((string)($_POST['generated_doc_folder'] ?? ''), '/');
+        $generationRunId = trim((string)($_POST['generation_run_id'] ?? ''));
 
         if ($assn_ID === '') {
             echo json_encode(['success' => false, 'error' => 'Missing assn_ID']);
@@ -2402,6 +2404,73 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             json_encode($runHistoryPayload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
         );
 
+        // Enforce run-history retention limit by deleting oldest files first.
+        $runHistoryLimit = isset($govdoc_run_history_limit) ? (int)$govdoc_run_history_limit : 100;
+        if ($runHistoryLimit < 1) {
+            $runHistoryLimit = 1;
+        }
+        $historyFiles = glob($historyDir . '/run_*.json') ?: [];
+        if (count($historyFiles) > $runHistoryLimit) {
+            usort($historyFiles, static function (string $a, string $b): int {
+                $ta = @filemtime($a) ?: 0;
+                $tb = @filemtime($b) ?: 0;
+                if ($ta === $tb) {
+                    return strcmp($a, $b);
+                }
+                return $ta <=> $tb;
+            });
+
+            $deleteCount = count($historyFiles) - $runHistoryLimit;
+            for ($i = 0; $i < $deleteCount; $i++) {
+                @unlink($historyFiles[$i]);
+            }
+        }
+
+        // Co-locate extraction processing diagnostics with other generation reports.
+        $extractionReportPath = '';
+        if ($generatedDocFolder !== '') {
+            $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/documents/' . $generatedDocFolder . '/reports/';
+            if (is_dir($reportsDir) || @mkdir($reportsDir, 0777, true)) {
+                $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $generationRunId !== '' ? $generationRunId : date('Ymd-His'));
+                $extractionReportPath = $reportsDir . 'Report_Extraction-' . $safeRun . '.md';
+
+                $line = function (string $label, $value): string {
+                    return '- ' . $label . ': ' . (string)$value . "\n";
+                };
+
+                $md = "# Extraction Processing Report\n\n";
+                $md .= $line('Generated at', date('c'));
+                $md .= $line('Association ID', $assn_ID);
+                $md .= $line('Run ID', $runId);
+                $md .= $line('Generation run ID', $generationRunId !== '' ? $generationRunId : '(not provided)');
+                $md .= $line('Jurisdiction', $jurisdictionKey);
+                $md .= $line('Duration (seconds)', $processingDuration);
+                $md .= $line('Run-history limit', $runHistoryLimit . ' file(s)');
+                $md .= "\n## Outcome\n\n";
+                $md .= $line('Changed topics', count($extracted));
+                $md .= $line('Unchanged topics', count($unchanged));
+                $md .= $line('Cached topics', count($cached));
+                $md .= $line('Failed topics', count($errors));
+                $md .= $line('Malformed JSON responses', $malformedJsonCount);
+                $md .= $line('Skipped topics', count($skippedTopics));
+                $md .= $line('Aborted early', $aborted ? 'yes' : 'no');
+                if ($abortReason !== '') {
+                    $md .= $line('Abort reason', $abortReason);
+                }
+
+                if (!empty($errors)) {
+                    $md .= "\n## Failed Topics\n\n";
+                    foreach ($errors as $i => $topic) {
+                        $detail = (string)($errorDetails[$i] ?? 'No detail provided');
+                        $md .= ($i + 1) . '. ' . (string)$topic . "\n";
+                        $md .= '   - ' . $detail . "\n";
+                    }
+                }
+
+                @file_put_contents($extractionReportPath, $md);
+            }
+        }
+
         echo json_encode([
             'success'                    => true,
             'run_id'                     => $runId,
@@ -2423,6 +2492,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'topics_needing_extraction'  => $needing_count,
             'topics_skipped'             => count($skippedTopics),
             'processing_duration_secs'   => $processingDuration,
+            'extraction_report_path'     => $extractionReportPath,
         ]);
         exit;
     } elseif ($action === 'runGoverningDocumentHealthCheck') {

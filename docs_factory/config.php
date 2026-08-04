@@ -211,10 +211,12 @@ if ($legal_alias_mode !== 'warn' && $legal_alias_mode !== 'error') {
 //   together in one document they can restate the same rule or cite the same statute
 //   twice. The composition tier records where every entry actually landed
 //   ("prescan"), groups near-neighbours into "windows", then scores each window for
-//   overlap ("screening"). It only measures and reports; it never rewrites text.
+//   overlap ("screening"). When AI Enhance is on, flagged windows are sent to the
+//   AI to be recomposed as one continuous passage: redundancy removed, repeated
+//   citations reduced, and awkward seams between entries smoothed.
 //
 // HOW TO USE IT
-//   1. Set 'prescan_enabled' => true and leave 'dry_run' => true.
+//   1. Set 'prescan_enabled' => true.
 //   2. Create a document. Two artifacts appear under:
 //        userfiles/{assn_id}/documents/{doc_folder}/.composition/
 //      and a readable summary lands in that document's reports/ folder.
@@ -222,6 +224,8 @@ if ($legal_alias_mode !== 'warn' && $legal_alias_mode !== 'error') {
 //      lower 'adjacency_char_gap'. Real redundancy missed? Do the opposite.
 //   4. Change ONE value, regenerate, compare. Every report echoes the settings that
 //      produced it, so a report can always be matched back to its tuning.
+//   5. Rewrite stage is gated by Create-page AI Enhance + 'rewrite_enabled' and
+//      suppressed when 'dry_run' is true.
 //
 // TUNING QUICK REFERENCE
 //   adjacency_char_gap       higher => more entries counted as neighbours
@@ -229,19 +233,28 @@ if ($legal_alias_mode !== 'warn' && $legal_alias_mode !== 'error') {
 //   similarity_threshold     higher => fewer windows flagged
 //   sentence_dup_threshold   higher => only near-identical sentences flagged
 //   flag_repeated_citations  true   => flag when 2+ entries cite the same statute
+//   flag_same_heading_proximity true => flag neighbours under one heading even when
+//                                    wording does not overlap (catches awkward seams,
+//                                    which the lexical signals cannot see)
+//   same_heading_gap_chars   higher => more of those neighbours flagged
 //
 // SAFETY
 //   'prescan_enabled' => false disables the whole tier, including sentinels.
-//   'dry_run' => true is enforced in this release; AI rewriting is not wired yet.
+//   'dry_run' => true keeps harmonization diagnostics-only (no content rewrite).
 $composition_tuning = [
     'prescan_enabled'        => in_array(strtolower(trim((string)(getenv('COMPOSITION_PRESCAN_ENABLED') ?: '0'))), ['1', 'true', 'yes', 'on'], true),
-    'dry_run'                => true,
+    'rewrite_enabled'        => in_array(strtolower(trim((string)(getenv('COMPOSITION_REWRITE_ENABLED') ?: '1'))), ['1', 'true', 'yes', 'on'], true),
+    'dry_run'                => in_array(strtolower(trim((string)(getenv('COMPOSITION_DRY_RUN') ?: '0'))), ['1', 'true', 'yes', 'on'], true),
+    'harmonize_same_category_only' => !in_array(strtolower(trim((string)(getenv('COMPOSITION_HARMONIZE_SAME_CATEGORY_ONLY') ?: '1'))), ['0', 'false', 'no', 'off'], true),
+    'harmonize_timeout_secs' => (int)(getenv('COMPOSITION_HARMONIZE_TIMEOUT_SECS') ?: 90),
     'adjacency_char_gap'     => (int)(getenv('COMPOSITION_ADJACENCY_CHAR_GAP') ?: 1200),
     'window_max_entries'     => (int)(getenv('COMPOSITION_WINDOW_MAX_ENTRIES') ?: 4),
     'window_max_chars'       => (int)(getenv('COMPOSITION_WINDOW_MAX_CHARS') ?: 8000),
-    'similarity_threshold'   => (float)(getenv('COMPOSITION_SIMILARITY_THRESHOLD') ?: 0.18),
+    'similarity_threshold'   => (float)(getenv('COMPOSITION_SIMILARITY_THRESHOLD') ?: 0.12),
     'sentence_dup_threshold' => (float)(getenv('COMPOSITION_SENTENCE_DUP_THRESHOLD') ?: 0.60),
     'flag_repeated_citations' => !in_array(strtolower(trim((string)(getenv('COMPOSITION_FLAG_REPEATED_CITATIONS') ?: '1'))), ['0', 'false', 'no', 'off'], true),
+    'flag_same_heading_proximity' => !in_array(strtolower(trim((string)(getenv('COMPOSITION_FLAG_SAME_HEADING_PROXIMITY') ?: '1'))), ['0', 'false', 'no', 'off'], true),
+    'same_heading_gap_chars' => (int)(getenv('COMPOSITION_SAME_HEADING_GAP_CHARS') ?: 600),
 ];
 
 if ($composition_tuning['adjacency_char_gap'] < 0) {
@@ -249,6 +262,9 @@ if ($composition_tuning['adjacency_char_gap'] < 0) {
 }
 if ($composition_tuning['window_max_entries'] < 2) {
     $composition_tuning['window_max_entries'] = 2;
+}
+if ($composition_tuning['same_heading_gap_chars'] < 0) {
+    $composition_tuning['same_heading_gap_chars'] = 0;
 }
 if ($composition_tuning['window_max_chars'] < 1000) {
     $composition_tuning['window_max_chars'] = 1000;
@@ -269,6 +285,8 @@ $composition_tuning['thresholds_version'] = 'thr-' . substr(hash('sha256', json_
     $composition_tuning['similarity_threshold'],
     $composition_tuning['sentence_dup_threshold'],
     $composition_tuning['flag_repeated_citations'],
+    $composition_tuning['flag_same_heading_proximity'],
+    $composition_tuning['same_heading_gap_chars'],
 ])), 0, 10);
 
 // Secrets must come from environment variables, not source-controlled files.
@@ -280,6 +298,12 @@ $ai_timeout_secs = (int)(getenv('AI_TIMEOUT_SECS') ?: 45);
 // Govdoc_Modified/[topic].analysis.txt for inspection.
 $save_govdoc_analysis_raw = strtolower(trim((string)(getenv('SAVE_GOVDOC_ANALYSIS') ?: '0')));
 $save_govdoc_analysis = in_array($save_govdoc_analysis_raw, ['1', 'true', 'yes', 'on'], true);
+
+// Keep only the most recent N extraction run-history files per association.
+$govdoc_run_history_limit = (int)(getenv('GOVDOC_RUN_HISTORY_LIMIT') ?: 100);
+if ($govdoc_run_history_limit < 1) {
+    $govdoc_run_history_limit = 1;
+}
 
 // Optional governing-document conflict patterns used by govdoc extraction to
 // catch recurring defects even when AI output is incomplete.

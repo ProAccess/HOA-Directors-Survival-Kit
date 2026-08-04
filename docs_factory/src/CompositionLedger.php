@@ -204,6 +204,34 @@ class CompositionLedger
         }
     }
 
+    /**
+     * Updates one stored entry before substitution.
+     *
+     * Returns false when the entry key is missing.
+     */
+    public function rewriteEntryContent(string $entryKey, string $content, array $meta = []): bool
+    {
+        $updated = false;
+
+        $this->mutateStore(function (array $store) use ($entryKey, $content, $meta, &$updated): array {
+            if (!isset($store[$entryKey]) || !is_array($store[$entryKey])) {
+                return $store;
+            }
+
+            $store[$entryKey]['content'] = $content;
+            $store[$entryKey]['content_char_length'] = strlen($content);
+            $store[$entryKey]['rewritten_at'] = date('c');
+            if (!empty($meta)) {
+                $store[$entryKey]['rewrite_meta'] = $meta;
+            }
+
+            $updated = true;
+            return $store;
+        });
+
+        return $updated;
+    }
+
     private function storePath(): string
     {
         return $this->baseDir() . 'entries_' . $this->runId . '.json';

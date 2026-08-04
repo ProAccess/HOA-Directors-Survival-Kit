@@ -207,7 +207,7 @@ if (mysqli_num_rows($result) > 0) {
         echo "</div>";
 
         echo "<div class='pub-description'>$pub_description</div>";
-        echo "<div class='pub-legal'>Only an attorney specializing in HOA law can review and provide final approval for distribution and use. A generalized version of documents will be generated, that optionally may be adjusted through artificial intelligence, but AI is subject to errors and document must not be distributed or used without such legal review.";
+        echo "<div class='pub-legal'>Only an attorney specializing in HOA law can review and provide final approval for distribution and use. A customized version of the document will be generated for the jurisdiction that optionally (using the AI Enhance checkbox) may be further optimized for association governing documents and corrected for document assembly deficiencies using artificial intelligence. But AI is subject to errors and document must not be distributed or used without such legal review.";
         echo "</div>";
         echo "</div>";
     }

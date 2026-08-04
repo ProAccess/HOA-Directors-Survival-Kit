@@ -1,11 +1,11 @@
 {
     "schema_version": "prescan-v1",
-    "run_id": "2026-08-03T21-17-21-231Z-2cfet7",
+    "run_id": "2026-08-04T13-47-09-943-qomjcw",
     "assn_id": "940437614505CPLAKE",
     "template_id": "https://proaccess:8890/docs_factory/publications/authors/1/templates/Directors_Handbook//Directors Handbook.md",
     "jurisdiction_key": "us/ca",
-    "generated_at": "2026-08-03T21:17:43+00:00",
-    "document_char_length": 199192,
+    "generated_at": "2026-08-04T20:47:38+00:00",
+    "document_char_length": 198958,
     "occurrences": [
         {
             "occurrence_index": 1,
@@ -158,7 +158,7 @@
                 "Recording meetings"
             ],
             "gap_before_chars": 58,
-            "gap_after_chars": 47127
+            "gap_after_chars": 47097
         },
         {
             "occurrence_index": 9,
@@ -170,13 +170,13 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2598,
             "found_in_store": true,
-            "sentinel_char_offset": 70808,
+            "sentinel_char_offset": 70778,
             "heading_path": [
                 "Financial management and reserves{#financial_management}",
                 "Reserves and the reserves study",
                 "Reserve funding summary"
             ],
-            "gap_before_chars": 47127,
+            "gap_before_chars": 47097,
             "gap_after_chars": 734
         },
         {
@@ -189,14 +189,14 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2592,
             "found_in_store": true,
-            "sentinel_char_offset": 71593,
+            "sentinel_char_offset": 71563,
             "heading_path": [
                 "Financial management and reserves{#financial_management}",
                 "Reserves and the reserves study",
                 "Reserve funding summary"
             ],
             "gap_before_chars": 734,
-            "gap_after_chars": 3824
+            "gap_after_chars": 3597
         },
         {
             "occurrence_index": 11,
@@ -208,12 +208,12 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2311,
             "found_in_store": true,
-            "sentinel_char_offset": 75467,
+            "sentinel_char_offset": 75210,
             "heading_path": [
                 "Financial management and reserves{#financial_management}",
                 "Reading financial statements"
             ],
-            "gap_before_chars": 3824,
+            "gap_before_chars": 3597,
             "gap_after_chars": 31
         },
         {
@@ -226,7 +226,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2999,
             "found_in_store": true,
-            "sentinel_char_offset": 75555,
+            "sentinel_char_offset": 75298,
             "heading_path": [
                 "Financial management and reserves{#financial_management}",
                 "Reading financial statements"
@@ -244,13 +244,13 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2756,
             "found_in_store": true,
-            "sentinel_char_offset": 76096,
+            "sentinel_char_offset": 75839,
             "heading_path": [
                 "Financial management and reserves{#financial_management}",
                 "Reading financial statements"
             ],
             "gap_before_chars": 474,
-            "gap_after_chars": 13143
+            "gap_after_chars": 13166
         },
         {
             "occurrence_index": 14,
@@ -262,12 +262,12 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2420,
             "found_in_store": true,
-            "sentinel_char_offset": 89306,
+            "sentinel_char_offset": 89072,
             "heading_path": [
                 "Architectural review{#architectural_review}",
                 "The application process"
             ],
-            "gap_before_chars": 13143,
+            "gap_before_chars": 13166,
             "gap_after_chars": 2023
         },
         {
@@ -280,7 +280,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 718,
             "found_in_store": true,
-            "sentinel_char_offset": 91377,
+            "sentinel_char_offset": 91143,
             "heading_path": [
                 "Architectural review{#architectural_review}",
                 "Enforcement of architectural rules"
@@ -298,7 +298,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2008,
             "found_in_store": true,
-            "sentinel_char_offset": 91846,
+            "sentinel_char_offset": 91612,
             "heading_path": [
                 "Architectural review{#architectural_review}",
                 "Common pitfalls"
@@ -316,7 +316,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 4162,
             "found_in_store": true,
-            "sentinel_char_offset": 106778,
+            "sentinel_char_offset": 106544,
             "heading_path": [
                 "Records retention and member access{#records_retention}",
                 "Privacy and data security"
@@ -334,7 +334,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2460,
             "found_in_store": true,
-            "sentinel_char_offset": 113888,
+            "sentinel_char_offset": 113654,
             "heading_path": [
                 "Our Annual Meeting and Elections",
                 "Preparation checklist for our Annual Meeting and Elections",
@@ -353,7 +353,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2100,
             "found_in_store": true,
-            "sentinel_char_offset": 114561,
+            "sentinel_char_offset": 114327,
             "heading_path": [
                 "Our Annual Meeting and Elections",
                 "Preparation checklist for our Annual Meeting and Elections",
@@ -372,7 +372,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2575,
             "found_in_store": true,
-            "sentinel_char_offset": 115028,
+            "sentinel_char_offset": 114794,
             "heading_path": [
                 "Our Annual Meeting and Elections",
                 "Preparation checklist for our Annual Meeting and Elections",
@@ -391,7 +391,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 1794,
             "found_in_store": true,
-            "sentinel_char_offset": 135300,
+            "sentinel_char_offset": 135066,
             "heading_path": [
                 "Our Annual Meeting and Elections",
                 "The Election Inspector(s){#page_election_inspectors}",
@@ -410,7 +410,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2196,
             "found_in_store": true,
-            "sentinel_char_offset": 155523,
+            "sentinel_char_offset": 155289,
             "heading_path": [
                 "Rules creation and enforcement{#rules_enforcement}",
                 "Enforcing rules",
@@ -429,7 +429,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 3090,
             "found_in_store": true,
-            "sentinel_char_offset": 158037,
+            "sentinel_char_offset": 157803,
             "heading_path": [
                 "Rules creation and enforcement{#rules_enforcement}",
                 "Guidelines for Rules Enforcement — C. P. Lakes Association",
@@ -448,7 +448,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2594,
             "found_in_store": true,
-            "sentinel_char_offset": 183016,
+            "sentinel_char_offset": 182782,
             "heading_path": [
                 "Dispute resolution{#dispute_resolution}",
                 "After the dispute"
@@ -466,7 +466,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 3503,
             "found_in_store": true,
-            "sentinel_char_offset": 183734,
+            "sentinel_char_offset": 183500,
             "heading_path": [
                 "Our Community Manager"
             ],

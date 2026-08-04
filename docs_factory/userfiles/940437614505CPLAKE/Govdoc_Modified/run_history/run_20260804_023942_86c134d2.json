@@ -1,0 +1,82 @@
+{
+    "run_id": "20260804_023942_86c134d2",
+    "assn_id": "940437614505CPLAKE",
+    "started_at": "2026-08-04T02:39:42+00:00",
+    "finished_at": "2026-08-04T02:39:42+00:00",
+    "jurisdiction_key": "us/ca",
+    "total_topics": 30,
+    "topics_needing_extraction": 11,
+    "cached_topics": 19,
+    "aborted": false,
+    "abort_reason": "",
+    "processing_duration_secs": 0.01,
+    "counts": {
+        "changed": 0,
+        "extracted": 0,
+        "unchanged": 11,
+        "errors": 0,
+        "malformed_json": 0,
+        "skipped": 0,
+        "conflicts": 0
+    },
+    "error_class_counts": {
+        "none": 11
+    },
+    "topics": {
+        "disclosure/annual_disclosure": {
+            "status": "unchanged",
+            "conflicts": 0,
+            "source": "result_cache"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "unchanged",
+            "conflicts": 0,
+            "source": "result_cache"
+        },
+        "fiduciary/due_diligence": {
+            "status": "unchanged",
+            "conflicts": 0,
+            "source": "result_cache"
+        },
+        "election/timeline": {
+            "status": "unchanged",
+            "conflicts": 0,
+            "source": "result_cache"
+        },
+        "election/candidate_eligibility": {
+            "status": "unchanged",
+            "conflicts": 0,
+            "source": "result_cache"
+        },
+        "election/inspector": {
+            "status": "unchanged",
+            "conflicts": 0,
+            "source": "result_cache"
+        },
+        "open_meeting/member_participation": {
+            "status": "unchanged",
+            "conflicts": 0,
+            "source": "result_cache"
+        },
+        "open_meeting/virtual_meetings": {
+            "status": "unchanged",
+            "conflicts": 0,
+            "source": "result_cache"
+        },
+        "reserve/funding_standard": {
+            "status": "unchanged",
+            "conflicts": 0,
+            "source": "result_cache"
+        },
+        "enforcement/adrs": {
+            "status": "unchanged",
+            "conflicts": 0,
+            "source": "result_cache"
+        },
+        "arc/decision_timeline": {
+            "status": "unchanged",
+            "conflicts": 0,
+            "source": "result_cache"
+        }
+    }
+}

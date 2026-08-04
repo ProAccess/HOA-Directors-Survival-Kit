@@ -1,7 +1,7 @@
 {
     "phase": "done",
     "done": true,
-    "run_id": "20260803_211721_30f66be2",
+    "run_id": "20260804_204710_0bfda5e2",
     "assn_id": "940437614505CPLAKE",
     "message": "Extraction complete.",
     "aborted": false,
@@ -22,6 +22,6 @@
     "skipped_count": 0,
     "last_error": "",
     "processing_duration_secs": 0.01,
-    "started_at": "2026-08-03T21:17:21+00:00",
-    "updated_at": "2026-08-03T21:17:21+00:00"
+    "started_at": "2026-08-04T20:47:10+00:00",
+    "updated_at": "2026-08-04T20:47:10+00:00"
 }

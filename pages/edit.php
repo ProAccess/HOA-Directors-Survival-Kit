@@ -1024,7 +1024,7 @@ if (!isset($imageFormats)) {
                 </div><br>
             </div>
 
-            <div id="publicationToggleContainer" style="float:left; padding-right:10px; margin-top:4px; display:flex; align-items:center; gap:6px;">
+            <div id="publicationToggleContainer" style="float:left; padding-right:10px; margin-top:4px; display:none; align-items:center; gap:6px;">
                 <label for="publicationRegistrationCheckbox" style="margin:0; font-size: 12px; cursor:pointer;"
                     data-toggle="tooltip"
                     data-placement="top"
@@ -3352,6 +3352,11 @@ setTimeout(() => {
         function updateUIForAuthorMode() {
             const authorModeOn = isAuthorModeEnabled();
             isAuthorModeActive = authorModeOn;
+
+            const publicationToggleContainer = document.getElementById('publicationToggleContainer');
+            if (publicationToggleContainer) {
+                publicationToggleContainer.style.display = authorModeOn ? 'flex' : 'none';
+            }
 
             // 🔧 ENHANCED: Update base path for image preview when mode changes
             if (currentPathFile && theEditor) {

@@ -257,5 +257,33 @@
         "jurisdiction_key": "us/ca",
         "additions": [],
         "conflicts": []
+    },
+    "114ddb2d0db639d1456996f9ccac77c52b847b7b8300146d4d114658f3c92731": {
+        "created_at": "2026-08-04T02:20:44+00:00",
+        "topic_key": "election/inspector",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "b15eb0d515d3abda56ce1029ca7bdce792c00b41c0a039afffc66007f3dcd1ad": {
+        "created_at": "2026-08-04T02:21:04+00:00",
+        "topic_key": "open_meeting/member_participation",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "0a65bda919e29e55713bd0d220bb77ddb0b34f2f280b1e738459d49036ae6fc5": {
+        "created_at": "2026-08-04T19:18:54+00:00",
+        "topic_key": "enforcement/adrs",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "243854b2ba3efcd3e131ee06ee7d512a74b13a50d9400dccd80c053ddabd3e7b": {
+        "created_at": "2026-08-04T19:35:08+00:00",
+        "topic_key": "disclosure/annual_disclosure",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
     }
 }
