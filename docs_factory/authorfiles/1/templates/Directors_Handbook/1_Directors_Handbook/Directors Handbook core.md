@@ -218,23 +218,23 @@ Except for *executive sessions* permitted by statute, meetings must be open and 
 
 #### Executive sessions
 
-{contextTopic("open_meeting/executive_session")}
+{contextTopic("meetings/executive_session")}
 
 #### Members' participation
 
-{contextTopic("open_meeting/member_participation")}
+{contextTopic("meetings/member_participation")}
 
 ### Minutes are required
 
-{contextTopic("open_meeting/minutes_requirement")}
+{contextTopic("meetings/minutes_requirement")}
 
 ### Proper notice is required
 
-{contextTopic("open_meeting/notice_requirement")}
+{contextTopic("meetings/notice_requirement")}
 
 ### Hybrid and virtual meetings{#virtual_meetings}
 
-{contextTopic("open_meeting/virtual_meetings")}
+{contextTopic("meetings/virtual_meetings")}
 
 ### Recording meetings
 
@@ -886,7 +886,7 @@ Reserves are set aside for components with a finite useful life and a replacemen
 
 A reserves study is not something that should be attempted by lay directors as it involves extensive knowledge of engineering, construction, costing, accounting and law. A professional reserve report company is set up to efficiently conduct the study and produce the required report. It should engage qualified professionals to assess each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
 
-{contextTopic("reserve/study_requirement")}
+{contextTopic("reserves/study_requirement")}
 
 ### Funding must not be compromised
 
@@ -894,7 +894,7 @@ Reserve funding is not optional. Voices may argue against dues increases, and cu
 
 Were we to defer a required increase of funding to reserves, *we would be borrowing against our future, burdening future owners and eliciting dilapidation and lower property values — a deriliction of directors' duties. Reserve funding must not be compromised.*
 
-{contextTopic("reserve/funding_standard")}
+{contextTopic("reserves/funding_standard")}
 
 ### Reserve funding summary
 
@@ -1182,7 +1182,7 @@ Our {docs_abbrev} grant the Association authority over exterior modifications vi
 - Ensure changes comply with city ordinances, building codes, and our governing documents.
 - Give members a predictable process so they know what is allowed and how to seek approval.
 
-{contextTopic("arc/approval_authority")}
+{contextTopic("architectural/approval_authority")}
 
 ## Our review structure
 
@@ -1217,7 +1217,7 @@ The {arc_abbrev} evaluates applications against published architectural standard
 
 There should be no policy that deems an application approved if no action is taken within a certain time limit as that would indicate a procedural lapse and denial of due process.
 
-{contextTopic("arc/decision_timeline")}
+{contextTopic("architectural/decision_timeline")}
 
 When the {arc_abbrev} approves an application, the approval should specify any conditions (for example, completion deadlines, color codes, or matching existing materials). When it denies an application, the denial must state the specific standard the proposal does not meet, so the member can either appeal or revise and resubmit.
 
@@ -1225,7 +1225,7 @@ When the {arc_abbrev} approves an application, the approval should specify any c
 
 A member whose application is denied may appeal to the Board.
 
-{contextTopic("arc/appeal_rights")}
+{contextTopic("architectural/appeal_rights")}
 
 The Board hears the appeal at a properly noticed meeting and may:
 
@@ -1455,7 +1455,7 @@ For most associations, records exist in a mix of:
 
 Members generally have a statutory right to inspect and copy specified Association records. The exact list of accessible records, the response timeframes, the format in which records must be provided, and what may be redacted vary by jurisdiction.
 
-{contextTopic("disclosure/annual_disclosure")}
+{contextTopic("disclosures/annual_disclosure")}
 
 A few principles that apply broadly:
 

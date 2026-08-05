@@ -1,11 +1,11 @@
 {
     "schema_version": "prescan-v1",
-    "run_id": "2026-08-04T13-47-09-943-qomjcw",
+    "run_id": "2026-08-04T20-34-05-037-qyo0z5",
     "assn_id": "940437614505CPLAKE",
     "template_id": "https://proaccess:8890/docs_factory/publications/authors/1/templates/Directors_Handbook//Directors Handbook.md",
     "jurisdiction_key": "us/ca",
-    "generated_at": "2026-08-04T20:47:38+00:00",
-    "document_char_length": 198958,
+    "generated_at": "2026-08-05T03:34:41+00:00",
+    "document_char_length": 198971,
     "occurrences": [
         {
             "occurrence_index": 1,
@@ -67,8 +67,8 @@
         },
         {
             "occurrence_index": 4,
-            "sentinel": "<!--ctx:open_meeting/executive_session:5694d110387b-1-->",
-            "topic_key": "open_meeting/executive_session",
+            "sentinel": "<!--ctx:meetings/executive_session:5694d110387b-1-->",
+            "topic_key": "meetings/executive_session",
             "entry_key": "5694d110387b-1",
             "content_hash": "5694d110387b",
             "resolved_tier": "govdoc_modified",
@@ -86,15 +86,15 @@
         },
         {
             "occurrence_index": 5,
-            "sentinel": "<!--ctx:open_meeting/member_participation:6e3e62c33d02-1-->",
-            "topic_key": "open_meeting/member_participation",
+            "sentinel": "<!--ctx:meetings/member_participation:6e3e62c33d02-1-->",
+            "topic_key": "meetings/member_participation",
             "entry_key": "6e3e62c33d02-1",
             "content_hash": "6e3e62c33d02",
             "resolved_tier": "system_jurisdiction",
             "jurisdiction_key": "us/ca",
             "content_char_length": 2336,
             "found_in_store": true,
-            "sentinel_char_offset": 23325,
+            "sentinel_char_offset": 23321,
             "heading_path": [
                 "Getting started",
                 "Board meetings{keep_with_next=6}",
@@ -105,34 +105,34 @@
         },
         {
             "occurrence_index": 6,
-            "sentinel": "<!--ctx:open_meeting/minutes_requirement:97abc5ab081c-1-->",
-            "topic_key": "open_meeting/minutes_requirement",
+            "sentinel": "<!--ctx:meetings/minutes_requirement:97abc5ab081c-1-->",
+            "topic_key": "meetings/minutes_requirement",
             "entry_key": "97abc5ab081c-1",
             "content_hash": "97abc5ab081c",
             "resolved_tier": "govdoc_modified",
             "jurisdiction_key": "us/ca",
             "content_char_length": 1852,
             "found_in_store": true,
-            "sentinel_char_offset": 23416,
+            "sentinel_char_offset": 23408,
             "heading_path": [
                 "Getting started",
                 "Board meetings{keep_with_next=6}",
-                "Hybrid and virtual meetings{#virtual_meetings}"
+                "Recording meetings"
             ],
             "gap_before_chars": 32,
             "gap_after_chars": 37
         },
         {
             "occurrence_index": 7,
-            "sentinel": "<!--ctx:open_meeting/notice_requirement:6650effe2979-1-->",
-            "topic_key": "open_meeting/notice_requirement",
+            "sentinel": "<!--ctx:meetings/notice_requirement:6650effe2979-1-->",
+            "topic_key": "meetings/notice_requirement",
             "entry_key": "6650effe2979-1",
             "content_hash": "6650effe2979",
             "resolved_tier": "govdoc_modified",
             "jurisdiction_key": "us/ca",
             "content_char_length": 1848,
             "found_in_store": true,
-            "sentinel_char_offset": 23511,
+            "sentinel_char_offset": 23499,
             "heading_path": [
                 "Getting started",
                 "Board meetings{keep_with_next=6}",
@@ -143,15 +143,15 @@
         },
         {
             "occurrence_index": 8,
-            "sentinel": "<!--ctx:open_meeting/virtual_meetings:6b4fbb946edc-1-->",
-            "topic_key": "open_meeting/virtual_meetings",
+            "sentinel": "<!--ctx:meetings/virtual_meetings:6b4fbb946edc-1-->",
+            "topic_key": "meetings/virtual_meetings",
             "entry_key": "6b4fbb946edc-1",
             "content_hash": "6b4fbb946edc",
             "resolved_tier": "system_jurisdiction",
             "jurisdiction_key": "us/ca",
             "content_char_length": 2641,
             "found_in_store": true,
-            "sentinel_char_offset": 23626,
+            "sentinel_char_offset": 23610,
             "heading_path": [
                 "Getting started",
                 "Board meetings{keep_with_next=6}",
@@ -162,15 +162,15 @@
         },
         {
             "occurrence_index": 9,
-            "sentinel": "<!--ctx:reserve/study_requirement:0b01a376c547-1-->",
-            "topic_key": "reserve/study_requirement",
+            "sentinel": "<!--ctx:reserves/study_requirement:0b01a376c547-1-->",
+            "topic_key": "reserves/study_requirement",
             "entry_key": "0b01a376c547-1",
             "content_hash": "0b01a376c547",
             "resolved_tier": "govdoc_modified",
             "jurisdiction_key": "us/ca",
             "content_char_length": 2598,
             "found_in_store": true,
-            "sentinel_char_offset": 70778,
+            "sentinel_char_offset": 70758,
             "heading_path": [
                 "Financial management and reserves{#financial_management}",
                 "Reserves and the reserves study",
@@ -181,15 +181,15 @@
         },
         {
             "occurrence_index": 10,
-            "sentinel": "<!--ctx:reserve/funding_standard:6145b74fe3af-1-->",
-            "topic_key": "reserve/funding_standard",
-            "entry_key": "6145b74fe3af-1",
-            "content_hash": "6145b74fe3af",
-            "resolved_tier": "system_jurisdiction",
+            "sentinel": "<!--ctx:reserves/funding_standard:3cc4979bdb71-1-->",
+            "topic_key": "reserves/funding_standard",
+            "entry_key": "3cc4979bdb71-1",
+            "content_hash": "3cc4979bdb71",
+            "resolved_tier": "govdoc_modified",
             "jurisdiction_key": "us/ca",
-            "content_char_length": 2592,
+            "content_char_length": 3345,
             "found_in_store": true,
-            "sentinel_char_offset": 71563,
+            "sentinel_char_offset": 71544,
             "heading_path": [
                 "Financial management and reserves{#financial_management}",
                 "Reserves and the reserves study",
@@ -208,7 +208,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2311,
             "found_in_store": true,
-            "sentinel_char_offset": 75210,
+            "sentinel_char_offset": 75192,
             "heading_path": [
                 "Financial management and reserves{#financial_management}",
                 "Reading financial statements"
@@ -226,7 +226,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2999,
             "found_in_store": true,
-            "sentinel_char_offset": 75298,
+            "sentinel_char_offset": 75280,
             "heading_path": [
                 "Financial management and reserves{#financial_management}",
                 "Reading financial statements"
@@ -244,7 +244,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2756,
             "found_in_store": true,
-            "sentinel_char_offset": 75839,
+            "sentinel_char_offset": 75821,
             "heading_path": [
                 "Financial management and reserves{#financial_management}",
                 "Reading financial statements"
@@ -254,15 +254,15 @@
         },
         {
             "occurrence_index": 14,
-            "sentinel": "<!--ctx:arc/approval_authority:935dfee4ace0-1-->",
-            "topic_key": "arc/approval_authority",
+            "sentinel": "<!--ctx:architectural/approval_authority:935dfee4ace0-1-->",
+            "topic_key": "architectural/approval_authority",
             "entry_key": "935dfee4ace0-1",
             "content_hash": "935dfee4ace0",
             "resolved_tier": "govdoc_modified",
             "jurisdiction_key": "us/ca",
             "content_char_length": 2420,
             "found_in_store": true,
-            "sentinel_char_offset": 89072,
+            "sentinel_char_offset": 89054,
             "heading_path": [
                 "Architectural review{#architectural_review}",
                 "The application process"
@@ -272,15 +272,15 @@
         },
         {
             "occurrence_index": 15,
-            "sentinel": "<!--ctx:arc/decision_timeline:d8cc2f6e33c7-1-->",
-            "topic_key": "arc/decision_timeline",
+            "sentinel": "<!--ctx:architectural/decision_timeline:d8cc2f6e33c7-1-->",
+            "topic_key": "architectural/decision_timeline",
             "entry_key": "d8cc2f6e33c7-1",
             "content_hash": "d8cc2f6e33c7",
             "resolved_tier": "system_jurisdiction",
             "jurisdiction_key": "us/ca",
             "content_char_length": 718,
             "found_in_store": true,
-            "sentinel_char_offset": 91143,
+            "sentinel_char_offset": 91135,
             "heading_path": [
                 "Architectural review{#architectural_review}",
                 "Enforcement of architectural rules"
@@ -290,15 +290,15 @@
         },
         {
             "occurrence_index": 16,
-            "sentinel": "<!--ctx:arc/appeal_rights:3e0bda87563b-1-->",
-            "topic_key": "arc/appeal_rights",
+            "sentinel": "<!--ctx:architectural/appeal_rights:3e0bda87563b-1-->",
+            "topic_key": "architectural/appeal_rights",
             "entry_key": "3e0bda87563b-1",
             "content_hash": "3e0bda87563b",
             "resolved_tier": "govdoc_modified",
             "jurisdiction_key": "us/ca",
             "content_char_length": 2008,
             "found_in_store": true,
-            "sentinel_char_offset": 91612,
+            "sentinel_char_offset": 91614,
             "heading_path": [
                 "Architectural review{#architectural_review}",
                 "Common pitfalls"
@@ -308,15 +308,15 @@
         },
         {
             "occurrence_index": 17,
-            "sentinel": "<!--ctx:disclosure/annual_disclosure:c6346bcebc97-1-->",
-            "topic_key": "disclosure/annual_disclosure",
+            "sentinel": "<!--ctx:disclosures/annual_disclosure:c6346bcebc97-1-->",
+            "topic_key": "disclosures/annual_disclosure",
             "entry_key": "c6346bcebc97-1",
             "content_hash": "c6346bcebc97",
             "resolved_tier": "system_jurisdiction",
             "jurisdiction_key": "us/ca",
             "content_char_length": 4162,
             "found_in_store": true,
-            "sentinel_char_offset": 106544,
+            "sentinel_char_offset": 106556,
             "heading_path": [
                 "Records retention and member access{#records_retention}",
                 "Privacy and data security"
@@ -334,7 +334,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2460,
             "found_in_store": true,
-            "sentinel_char_offset": 113654,
+            "sentinel_char_offset": 113667,
             "heading_path": [
                 "Our Annual Meeting and Elections",
                 "Preparation checklist for our Annual Meeting and Elections",
@@ -353,7 +353,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2100,
             "found_in_store": true,
-            "sentinel_char_offset": 114327,
+            "sentinel_char_offset": 114340,
             "heading_path": [
                 "Our Annual Meeting and Elections",
                 "Preparation checklist for our Annual Meeting and Elections",
@@ -372,7 +372,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2575,
             "found_in_store": true,
-            "sentinel_char_offset": 114794,
+            "sentinel_char_offset": 114807,
             "heading_path": [
                 "Our Annual Meeting and Elections",
                 "Preparation checklist for our Annual Meeting and Elections",
@@ -391,7 +391,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 1794,
             "found_in_store": true,
-            "sentinel_char_offset": 135066,
+            "sentinel_char_offset": 135079,
             "heading_path": [
                 "Our Annual Meeting and Elections",
                 "The Election Inspector(s){#page_election_inspectors}",
@@ -410,7 +410,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2196,
             "found_in_store": true,
-            "sentinel_char_offset": 155289,
+            "sentinel_char_offset": 155302,
             "heading_path": [
                 "Rules creation and enforcement{#rules_enforcement}",
                 "Enforcing rules",
@@ -429,7 +429,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 3090,
             "found_in_store": true,
-            "sentinel_char_offset": 157803,
+            "sentinel_char_offset": 157816,
             "heading_path": [
                 "Rules creation and enforcement{#rules_enforcement}",
                 "Guidelines for Rules Enforcement — C. P. Lakes Association",
@@ -448,7 +448,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 2594,
             "found_in_store": true,
-            "sentinel_char_offset": 182782,
+            "sentinel_char_offset": 182795,
             "heading_path": [
                 "Dispute resolution{#dispute_resolution}",
                 "After the dispute"
@@ -466,7 +466,7 @@
             "jurisdiction_key": "us/ca",
             "content_char_length": 3503,
             "found_in_store": true,
-            "sentinel_char_offset": 183500,
+            "sentinel_char_offset": 183513,
             "heading_path": [
                 "Our Community Manager"
             ],
@@ -476,21 +476,21 @@
     ],
     "topics_summary": [
         {
-            "topic_key": "arc/appeal_rights",
+            "topic_key": "architectural/appeal_rights",
             "occurrences": [
                 16
             ],
             "total_chars": 2008
         },
         {
-            "topic_key": "arc/approval_authority",
+            "topic_key": "architectural/approval_authority",
             "occurrences": [
                 14
             ],
             "total_chars": 2420
         },
         {
-            "topic_key": "arc/decision_timeline",
+            "topic_key": "architectural/decision_timeline",
             "occurrences": [
                 15
             ],
@@ -525,7 +525,7 @@
             "total_chars": 2999
         },
         {
-            "topic_key": "disclosure/annual_disclosure",
+            "topic_key": "disclosures/annual_disclosure",
             "occurrences": [
                 17
             ],
@@ -588,49 +588,49 @@
             "total_chars": 2490
         },
         {
-            "topic_key": "open_meeting/executive_session",
+            "topic_key": "meetings/executive_session",
             "occurrences": [
                 4
             ],
             "total_chars": 2667
         },
         {
-            "topic_key": "open_meeting/member_participation",
+            "topic_key": "meetings/member_participation",
             "occurrences": [
                 5
             ],
             "total_chars": 2336
         },
         {
-            "topic_key": "open_meeting/minutes_requirement",
+            "topic_key": "meetings/minutes_requirement",
             "occurrences": [
                 6
             ],
             "total_chars": 1852
         },
         {
-            "topic_key": "open_meeting/notice_requirement",
+            "topic_key": "meetings/notice_requirement",
             "occurrences": [
                 7
             ],
             "total_chars": 1848
         },
         {
-            "topic_key": "open_meeting/virtual_meetings",
+            "topic_key": "meetings/virtual_meetings",
             "occurrences": [
                 8
             ],
             "total_chars": 2641
         },
         {
-            "topic_key": "reserve/funding_standard",
+            "topic_key": "reserves/funding_standard",
             "occurrences": [
                 10
             ],
-            "total_chars": 2592
+            "total_chars": 3345
         },
         {
-            "topic_key": "reserve/study_requirement",
+            "topic_key": "reserves/study_requirement",
             "occurrences": [
                 9
             ],
@@ -657,8 +657,8 @@
         "repeated_topics": 0,
         "duplicate_content_placements": 0,
         "tier_counts": {
-            "govdoc_modified": 15,
-            "system_jurisdiction": 10
+            "govdoc_modified": 16,
+            "system_jurisdiction": 9
         },
         "entries_missing_from_store": 0
     }

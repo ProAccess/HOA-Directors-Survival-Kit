@@ -36,7 +36,7 @@ The Governing Document Extraction system enables users to upload their associati
 ```
 docs_factory/userfiles/{assn_id}/Govdoc_Modified/
 ├── extraction_metadata.json        # Fingerprints, timestamps, conflicts
-├── arc/
+├── architectural/
 │   ├── appeal_rights.md
 │   ├── approval_authority.md
 │   └── decision_timeline.md
@@ -46,7 +46,7 @@ docs_factory/userfiles/{assn_id}/Govdoc_Modified/
 │   └── special_assessment_procedures.md
 ├── corp_structure/
 │   └── quasi_government.md
-├── disclosure/
+├── disclosures/
 │   ├── annual_disclosure.md
 │   └── assessment_disclosure.md
 ├── election/
@@ -64,13 +64,13 @@ docs_factory/userfiles/{assn_id}/Govdoc_Modified/
 │   ├── due_diligence.md
 │   ├── duty_of_loyalty.md
 │   └── standard_of_care.md
-├── open_meeting/
+├── meetings/
 │   ├── executive_session.md
 │   ├── member_participation.md
 │   ├── minutes_requirement.md
 │   ├── notice_requirement.md
 │   └── virtual_meetings.md
-├── reserve/
+├── reserves/
 │   ├── funding_standard.md
 │   └── study_requirement.md
 └── rules/

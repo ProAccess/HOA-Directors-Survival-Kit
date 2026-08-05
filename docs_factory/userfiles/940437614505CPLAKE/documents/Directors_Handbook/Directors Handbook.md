@@ -18,7 +18,7 @@ The preliminary governing-document scan for **Cypress Point Lakes** found **7** 
 ## Attorney Review Required
 Before publication or distribution, have your association attorney review these flagged provisions and confirm required revisions. This notice is informational and not legal advice.
 
-Generated at: 2026-08-04T20:47:10+00:00.
+Generated at: 2026-08-05T03:34:05+00:00.
 
 ---
 
@@ -312,7 +312,7 @@ When in doubt about whether a particular topic qualifies for executive session, 
 
 #### Members' participation
 
-At every open meeting of the board, our members have the right to attend and to speak on any item within the board's authority. This is a cornerstone of transparent governance under California's Open Meeting Act (Civil Code §4900 and following).
+Open meetings work the other way around. At every open meeting of the board, our members have the right to attend and to speak on any item within the board's authority. This is a cornerstone of transparent governance under California's Open Meeting Act (Civil Code §4900 and following).
 
 Members may address the board on any matter relating to our association, whether or not that item appears on the posted agenda. The board must set aside time during each open meeting for member comment. While the board may listen and take a matter under consideration, keep in mind that the law generally prohibits the board from acting on items that were not placed on the agenda, except in limited circumstances such as a genuine emergency or a brief response to a member's statement or question.
 
@@ -328,18 +328,18 @@ These limits must be reasonable and applied evenly. They exist to manage the flo
 A few practical points worth remembering:
 
 - The right to speak is a right to be heard, not a guarantee that the board will agree or take the action a member requests.
-- The sensitive matters described above — litigation, contract formation, member discipline, personnel issues, and payment discussions held at a member's request — belong in executive session and are not part of the open forum.
+- The sensitive matters described above — litigation, contract formation, member discipline, personnel issues, and payment plans discussed at a member's request — belong in executive (closed) session and are not part of the open forum.
 - Members who want a particular subject discussed and acted upon should ask, in advance, that it be placed on a future agenda.
 
 For us, the open forum is more than a legal formality. It is one of the best tools we have for surfacing concerns early, building trust, and making better-informed decisions together. Directors who listen carefully during member participation, even when time is short, tend to lead healthier, more cooperative communities.
 
 ### Minutes are required
 
-Transparency continues after the meeting adjourns. California Civil Code §4950 requires that the minutes, a draft of the minutes, or a summary of the minutes of any board meeting—other than an executive session—be made available to members within 30 days after the meeting. Ours can satisfy this by distributing those minutes or by making them available at a designated location and, if we so choose, posting them on our website, then noting that availability in a subsequent notice or newsletter.
+California Civil Code §4950 requires that the minutes, a draft of the minutes, or a summary of the minutes of any board meeting—other than an executive session—be made available to members within 30 days after the meeting. Ours can satisfy this by distributing those minutes or by making them available at a designated location and, if we so choose, posting them on our website, then noting that availability in a subsequent notice or newsletter.
 
 Separately, the annual policy statement under Civil Code §5310 must tell members how they may obtain minutes of open board meetings. Members also have the broader right to inspect and copy association records, including board meeting minutes, under the record inspection rules in Civil Code §5200 and following.
 
-The secretary's recordkeeping duty sits in Bylaws Article VIII (Officers), subsection C, covering the votes and minutes of all meetings and proceedings of the Board and of the members, and the Board is charged generally with keeping Association records under Bylaws Section 7.1(F).
+The secretary's recordkeeping duty is spelled out in Bylaws Article VIII (Officers), subsection C, which covers the votes and minutes of all meetings and proceedings of the Board *and of the members*, and the Board is charged generally with keeping Association records under Bylaws Section 7.1(F).
 
 To stay on schedule, Cypress Point Lakes should adopt a consistent posting or distribution workflow so the 30-day deadline is met after every open meeting. A simple practice works well: have the secretary (or the manager working under the secretary) prepare draft minutes promptly, mark them clearly as "draft" until the board approves them, and release them through the same channel each cycle. Because draft minutes are expressly permitted, we do not need to wait for formal approval at the next meeting to meet the deadline—we can circulate the draft version and later distribute the approved final.
 
@@ -361,7 +361,9 @@ Our Bylaws assign this responsibility directly: the secretary serves notice of m
 
 ### Hybrid and virtual meetings{#virtual_meetings}
 
-Board meetings by teleconference or other electronic means are permitted in our community, and many associations now offer virtual or hybrid meetings so members can participate from home. The open-meeting protections described above still apply in full, and a teleconference meeting must satisfy several additional requirements:
+Board meetings by teleconference or other electronic means are permitted in our community, and many associations now offer virtual or hybrid meetings so members can participate from home. When we hold board meetings this way, we must still honor the open-meeting protections—including the notice rules described above—that apply to any board meeting.
+
+A teleconference meeting must also satisfy several additional requirements:
 
 - The notice for the meeting must identify at least one physical location where members can attend in person, and at least one director (or a person the board designates) must be present at that location. In other words, a member who prefers to show up in person must have a place to do so.
 
@@ -383,7 +385,7 @@ A few practical considerations help these meetings go smoothly:
 
 - Remember that the same quorum, minutes, and notice-timing rules apply regardless of format.
 
-Emergency circumstances (such as a declared public health emergency) sometimes prompt temporary changes to these teleconferencing rules. Because those accommodations come and go, we should confirm the current requirements before relying on any relaxed procedure. This information is general guidance, not legal advice; when in doubt about applying the teleconference requirements to a specific meeting, we should check our own governing documents and seek advice from our attorney.
+Emergency circumstances (such as a declared public health emergency) sometimes prompt temporary changes to these teleconferencing rules. Because those accommodations come and go, we should confirm the current requirements before relying on any relaxed procedure, and we should consult our own governing documents and our attorney when questions arise about a specific meeting.
 
 ### Recording meetings
 
@@ -1062,11 +1064,11 @@ Reserve funding is not optional. Voices may argue against dues increases, and cu
 
 Were we to defer a required increase of funding to reserves, *we would be borrowing against our future, burdening future owners and eliciting dilapidation and lower property values — a deriliction of directors' duties. Reserve funding must not be compromised.*
 
-Reserve contributions should keep our long-term replacement obligations on a defensible funding path and reduce reliance on deferred maintenance or sudden special assessments.
+Reserve contributions should keep our long-term replacement obligations on a defensible funding path and reduce reliance on deferred maintenance or sudden special assessments. Our own documents assign this duty directly to the board: as part of the annual assessments for maintenance, the Board "shall annually fix the amount to be contributed to reserve funds" to defray, in whole or in part, the cost or estimated cost of reconstruction, repair, or replacement of improvements (CC&Rs Section 4.5, Reserves for Replacement).
 
 The starting point is our reserve study. California's annual budget report requirements direct the board to disclose reserve information to members each year, including a summary of the association's reserves, the estimated remaining useful life of major components, the methods used to fund reserves, and whether special assessments may be needed to repair, replace, or restore major components or to provide adequate reserves. Setting contributions with those disclosures in mind keeps our funding decisions grounded in documented assumptions rather than guesswork.
 
-Tie annual contribution levels to the reserve study's component list, remaining-useful-life estimates, and funding plan, and record the board's reasoning in the minutes. Cutting reserves for short-term political convenience—to hold assessments artificially low in an election year, for example—shifts costs onto future owners and raises the risk of an underfunded system that later forces a large special assessment or a loan.
+Tie annual contribution levels to the reserve study's component list, remaining-useful-life estimates, and funding plan, and record the board's reasoning in the minutes. Because the reserve contribution is fixed annually as a component of the regular assessment (CC&Rs Section 4.5), the reserve figure should be set first from the study and then carried into the budget—not backed into after a target assessment number is chosen. Cutting reserves for short-term political convenience—to hold assessments artificially low in an election year, for example—shifts costs onto future owners and raises the risk of an underfunded system that later forces a large special assessment or a loan.
 
 Directors who make reserve decisions in good faith, on reasonable inquiry, and in what they believe to be our community's best interests are generally protected under the business-judgment standards that apply to nonprofit corporation directors. California courts have likewise extended deference to board maintenance and repair decisions reached through a reasonable, good-faith process. That protection is strongest when the record shows the board actually consulted the reserve study and considered the relevant financial information—another reason to document the basis for each year's contribution.
 
@@ -1074,6 +1076,7 @@ A practical funding standard for our community:
 
 - Update the reserve study on a regular cycle and review it before setting each year's budget.
 - Set contributions to move steadily toward the reserve study's recommended funding level rather than deferring the problem.
+- Fix the annual reserve contribution amount by board action as required by CC&Rs Section 4.5, and show it as a distinct line in the budget.
 - Disclose reserve status honestly in the annual budget report, including any anticipated special assessments.
 - Memorialize the rationale for the contribution amount in board records.
 
@@ -1135,15 +1138,15 @@ As a best practice, Cypress Point Lakes should also document its assessment deci
 
 ### Regular assessments
 
-California Civil Code § 5300 requires that our annual budget report be distributed to all members 30 to 90 days before the end of each fiscal year. Unless our governing documents impose more stringent standards, that report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement about the reserve funding plan, and related reserve and funding disclosures.
+Civil Code § 5300 requires that our annual budget report be distributed to all members 30 to 90 days before the end of each fiscal year. Unless our governing documents impose more stringent standards, that report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement about the reserve funding plan, and related reserve and funding disclosures.
 
-Section 5600 then requires Cypress Point Lakes to levy regular and special assessments sufficient to perform our obligations under the governing documents and the Act, and it prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied. Our own documents track that duty through each owner's covenant to pay annual assessments (CC&Rs Article IV, Section 4.1) and the Board's express duty to fix and levy them (Bylaws Article VII, Section 7.1.D).
+Section 5600 requires Cypress Point Lakes to levy regular and special assessments sufficient to perform our obligations under the governing documents and the Act, and it prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied. Our own documents track that duty through each owner's covenant to pay annual assessments (CC&Rs Article IV, Section 4.1) and the Board's express charge to fix and levy them (Bylaws Article VII, Section 7.1.D).
 
 On notice, our CC&Rs add a step beyond the statute: the Board must send written notice of the annual assessment against each unit to the owner at least sixty (60) days in advance of each annual assessment period (CC&Rs Article IV). That 60-day notice is in addition to, not a substitute for, the § 5300 budget report distribution window.
 
-Regarding limits on raising regular dues, § 5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year — and even that increase is permitted only if it is based on a budget that met the § 5300 distribution requirement. In other words, if we did not properly distribute the annual budget report, we cannot rely on the 20% board-only increase at all. Our CC&Rs impose a parallel but stricter approval standard: the Board may not impose a regular annual assessment more than twenty percent (20%) greater than the regular annual assessment for the immediately preceding fiscal year without the assent, by vote or written consent, of members possessing a majority of the voting power of the Association (CC&Rs Article IV). Where the statutory and document standards differ, we follow whichever is more restrictive.
+On limits to raising regular dues, § 5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year — and even that increase is permitted only if it is based on a budget that met the § 5300 distribution requirement. In other words, if we did not properly distribute the annual budget report, we cannot rely on the 20% board-only increase at all. Our CC&Rs impose a parallel but stricter approval standard: the Board may not impose a regular annual assessment more than twenty percent (20%) greater than the regular annual assessment for the immediately preceding fiscal year without the assent, by vote or written consent, of members possessing a majority of the voting power of the Association (CC&Rs Article IV). Where the statutory and document standards differ, we follow whichever is more restrictive.
 
-In practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and the governing-document limit, deliver the 60-day annual assessment notice, and keep that basis clear in our meeting records. Because ours is a Condominium, we should also review our specific CC&Rs and bylaws for any additional voting or notice requirements that apply before an increase takes effect.
+In practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and the governing-document limit, and deliver the 60-day annual assessment notice. Because ours is a Condominium, we should also review our specific CC&Rs and bylaws for any additional voting or notice requirements that apply before an increase takes effect.
 
 ### Special assessments
 
@@ -2874,7 +2877,7 @@ IDR applies to a dispute between our association and a member involving their ri
 
 *Annual disclosure (§5310).* Our annual policy statement must summarize the IDR procedure available to members under this article.
 
-*Relationship to other proceedings.* IDR does not replace the disciplinary process under §5855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. It is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) requirement described next.
+*Relationship to other proceedings.* IDR does not replace the disciplinary process under §5855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. It is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) that must be attempted before certain civil actions are filed, described below.
 
 ## Alternative Dispute Resolution (ADR)
 
@@ -2883,7 +2886,7 @@ ADR engages a neutral third party. The two main forms are:
 - **Mediation.** A trained mediator helps the parties negotiate their own resolution. The mediator does not decide; the parties do. Mediated agreements that are reduced to writing become enforceable contracts.
 - **Arbitration.** A trained arbitrator hears evidence and renders a decision. Arbitration may be binding (the decision is final, with very limited appeal) or non-binding (either party may proceed to court if dissatisfied). Read your governing documents and any ADR clause carefully — "arbitration" means very different things in different contracts.
 
-Alternative dispute resolution ("ADR") at Cypress Point Lakes is governed by California Civil Code §§5925–5965, which impose a *pre-litigation ADR requirement* on certain civil actions between our association and a member. Where meet and confer keeps a disagreement in-house at no cost to the member, ADR is the step that must be attempted before anyone goes to court.
+Alternative dispute resolution ("ADR") at Cypress Point Lakes is governed by California Civil Code §§5925–5965, which impose a *pre-litigation ADR requirement* on certain civil actions between our association and a member. Where IDR keeps a disagreement in-house at no cost to the member, ADR is the step that must be attempted before anyone heads to court.
 
 *What "ADR" means (§5925).* ADR is mediation, arbitration, conciliation, or another nonjudicial procedure that involves a neutral party in the decision-making process. The form chosen may be binding or nonbinding, with the voluntary consent of the parties.
 
@@ -2895,7 +2898,7 @@ Alternative dispute resolution ("ADR") at Cypress Point Lakes is governed by Cal
 
 *After filing (§§5955, 5960).* The parties may stipulate to send a filed case to ADR, and the action is stayed while that occurs. Where attorney's fees may be awarded under §5975(c), the court may consider whether a party's refusal to participate in ADR before filing was reasonable.
 
-*Annual notice (§§5310(a)(6), 5965).* Separate from the IDR summary, we must annually give members a summary of this article that specifically references it, in our annual policy statement, including this statutory language:
+*Annual notice (§§5310(a)(6), 5965).* Alongside the IDR summary, our annual policy statement must give members a summary of this article that specifically references it, including this statutory language:
 
 "Failure of a member of the association to comply with the alternative dispute resolution requirements of Section 5930 of the Civil Code may result in the loss of the member's right to sue the association or another member of the association regarding enforcement of the governing documents or the applicable law."
 

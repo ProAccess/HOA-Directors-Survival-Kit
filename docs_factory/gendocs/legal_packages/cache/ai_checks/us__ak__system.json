@@ -206,8 +206,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "open_meeting/notice_requirement",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/open_meeting/notice_requirement_brief.md"
+                "topic_key": "meetings/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/meetings/notice_requirement_brief.md"
             },
             "sources_consulted": [
                 {
@@ -253,8 +253,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "open_meeting/executive_session",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/open_meeting/executive_session_brief.md"
+                "topic_key": "meetings/executive_session",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/meetings/executive_session_brief.md"
             },
             "sources_consulted": [
                 {
@@ -300,8 +300,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "open_meeting/minutes_requirement",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/open_meeting/minutes_requirement_brief.md"
+                "topic_key": "meetings/minutes_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/meetings/minutes_requirement_brief.md"
             },
             "sources_consulted": [
                 {
@@ -723,8 +723,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "reserve/study_requirement",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/reserve/study_requirement_brief.md"
+                "topic_key": "reserves/study_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/reserves/study_requirement_brief.md"
             },
             "sources_consulted": [
                 {
@@ -770,8 +770,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "reserve/funding_standard",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/reserve/funding_standard_brief.md"
+                "topic_key": "reserves/funding_standard",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/reserves/funding_standard_brief.md"
             },
             "sources_consulted": [
                 {
@@ -1052,8 +1052,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "disclosure/annual_disclosure",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosure/annual_disclosure_brief.md"
+                "topic_key": "disclosures/annual_disclosure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosures/annual_disclosure_brief.md"
             },
             "sources_consulted": [
                 {
@@ -1099,8 +1099,8 @@
             "level": "system",
             "entity": {
                 "type": "section",
-                "topic_key": "disclosure/annual_disclosure",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosure/annual_disclosure_full.md"
+                "topic_key": "disclosures/annual_disclosure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosures/annual_disclosure_full.md"
             },
             "sources_consulted": [
                 {
@@ -1146,8 +1146,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "arc/approval_authority",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/approval_authority_brief.md"
+                "topic_key": "architectural/approval_authority",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/architectural/approval_authority_brief.md"
             },
             "sources_consulted": [
                 {
@@ -1193,8 +1193,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "arc/decision_timeline",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/decision_timeline_brief.md"
+                "topic_key": "architectural/decision_timeline",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/architectural/decision_timeline_brief.md"
             },
             "sources_consulted": [
                 {
@@ -1240,8 +1240,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "arc/appeal_rights",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/appeal_rights_brief.md"
+                "topic_key": "architectural/appeal_rights",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/architectural/appeal_rights_brief.md"
             },
             "sources_consulted": [
                 {

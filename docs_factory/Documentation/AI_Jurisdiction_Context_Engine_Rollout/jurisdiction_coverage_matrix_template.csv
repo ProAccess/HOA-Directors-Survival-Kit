@@ -1,4 +1,4 @@
 jurisdiction_key,country_code,region_code,topic_key,category,status,rationale,confidence,recommended_layer,next_action,last_reviewed
-us/ca,us,ca,open_meeting/notice_requirement,open_meeting,local_authority,"State statute directly governs notice",high,local,author_insert,2026-05-28
-us/default,us,default,open_meeting/notice_requirement,open_meeting,us_federal_only,"No federal HOA notice law; leave blank for fallback",medium,global_default,leave_blank,2026-05-28
-global/default,global,default,open_meeting/notice_requirement,open_meeting,best_practice_only,"Use best-practice guidance where no legal authority exists",high,global_default,maintain_global_text,2026-05-28
+us/ca,us,ca,meetings/notice_requirement,meetings,local_authority,"State statute directly governs notice",high,local,author_insert,2026-05-28
+us/default,us,default,meetings/notice_requirement,meetings,us_federal_only,"No federal HOA notice law; leave blank for fallback",medium,global_default,leave_blank,2026-05-28
+global/default,global,default,meetings/notice_requirement,meetings,best_practice_only,"Use best-practice guidance where no legal authority exists",high,global_default,maintain_global_text,2026-05-28

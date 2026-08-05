@@ -24,7 +24,7 @@
         "none": 10
     },
     "topics": {
-        "disclosure/annual_disclosure": {
+        "disclosures/annual_disclosure": {
             "status": "error",
             "error": "Incomplete AI extraction (entry ends mid-sentence: \"A summary of any requirements for association\") [stop_reason=end_turn, output_tokens=959/4007, raw_len=2756]",
             "error_class": "other",
@@ -50,15 +50,15 @@
             "status": "unchanged",
             "conflicts": 0
         },
-        "open_meeting/member_participation": {
+        "meetings/member_participation": {
             "status": "unchanged",
             "conflicts": 0
         },
-        "open_meeting/virtual_meetings": {
+        "meetings/virtual_meetings": {
             "status": "unchanged",
             "conflicts": 0
         },
-        "reserve/funding_standard": {
+        "reserves/funding_standard": {
             "status": "unchanged",
             "conflicts": 0
         },
@@ -68,11 +68,11 @@
             "error_class": "other",
             "raw_excerpt": "{\"status\":\"unchanged\",\"entry\":\"Alternative Dispute Resolution (ADR) for {assn_name} is governed by California Civil Code §§5925–5965. These sections impose a *pre-litigation ADR requirement* for certain civil actions between the association and a member, and they are distinct from the Internal Dispute Resolution (IDR) procedures of §§5900–5920.\\n\\n*What \\\"ADR\\\" means (§5925).* The statute defines ADR as mediation, arbitration, conciliation, or an […1539 chars omitted…] writing to extend that period.\\n\\n*Form and cost of ADR (§5940).* The parties agree on the form of ADR and select the neutral. ADR is nonbinding unless the parties expressly agree in writing to binding arbitration. Unless the parties agree otherwise, they share the costs of ADR equally.\\n\\n*Effect of filing (§5950 and §5960).* When filing an enforcement action governed by these sections, the party must file with the complaint a *\",\"conflicts\":[]}"
         },
-        "arc/decision_timeline": {
+        "architectural/decision_timeline": {
             "status": "unchanged",
             "conflicts": 0
         },
-        "arc/appeal_rights": {
+        "architectural/appeal_rights": {
             "status": "changed",
             "conflicts": 0
         }

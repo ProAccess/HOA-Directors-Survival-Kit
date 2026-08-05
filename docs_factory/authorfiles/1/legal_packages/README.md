@@ -30,7 +30,7 @@ legal_packages/
         ├── rules.json
         ├── fiduciary/
         │   └── standard_of_care.snippet.md
-        ├── open_meeting/
+        ├── meetings/
         │   ├── notice_requirement.snippet.md
         │   └── executive_session.snippet.md
         └── corp_structure/

@@ -1,4 +1,4 @@
-topic: disclosure/assessment_disclosure
+topic: disclosures/assessment_disclosure
 when: 2026-07-31T07:36:32+00:00
 parse_error: Invalid AI JSON response
 stop_reason: max_tokens

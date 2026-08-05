@@ -24635,7 +24635,7 @@ You can test various expressions:
                             at publish time. These zones are cached automatically and refreshed when
                             content or prompt versions change.
                         </p>
-                        <pre style="font-size:0.75em;background:#f8f8f8;padding:8px;border-radius:4px;white-space:pre-wrap">&lt;!-- LEGAL:START open_meeting/overview --&gt;
+                        <pre style="font-size:0.75em;background:#f8f8f8;padding:8px;border-radius:4px;white-space:pre-wrap">&lt;!-- LEGAL:START meetings/overview --&gt;
 Prose that should be jurisdiction-tailored...
 May span multiple paragraphs.
 &lt;!-- LEGAL:END --&gt;</pre>

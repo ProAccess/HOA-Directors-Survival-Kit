@@ -2443,12 +2443,12 @@ function topicContextFieldMap(): array
     // Legacy fallback map retained for safety if catalog parameters are missing.
     return [
         'assessments' => ['annual_budget', 'dues_monthly', 'dues_frequency', 'num_homes'],
-        'reserve' => ['reserve_amount', 'annual_budget', 'num_homes'],
+        'reserves' => ['reserve_amount', 'annual_budget', 'num_homes'],
         'election' => ['num_directors', 'quorum', 'num_homes', 'board_elections'],
-        'open_meeting' => ['meeting_frequency', 'board_meeting_schedule', 'num_directors'],
-        'arc' => ['assn_type', 'dwelling_type', 'num_homes'],
+        'meetings' => ['meeting_frequency', 'board_meeting_schedule', 'num_directors'],
+        'architectural' => ['assn_type', 'dwelling_type', 'num_homes'],
         'enforcement' => ['assn_type', 'num_homes'],
-        'disclosure' => ['assn_type', 'state_abbr', 'num_homes'],
+        'disclosures' => ['assn_type', 'state_abbr', 'num_homes'],
         'corp_structure' => ['assn_type', 'incorporated', 'num_directors'],
         'fiduciary' => ['assn_type', 'num_directors'],
         'rules' => ['assn_type', 'num_homes'],

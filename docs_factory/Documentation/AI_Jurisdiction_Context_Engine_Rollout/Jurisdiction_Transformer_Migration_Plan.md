@@ -70,13 +70,13 @@ The present repository contains 10 `*_full.md` files that are the first candidat
 
 1. [docs_factory/gendocs/legal_packages/jurisdictions/global/default/enforcement/idrs_full.md](../../../gendocs/legal_packages/jurisdictions/global/default/enforcement/idrs_full.md)
 2. [docs_factory/gendocs/legal_packages/jurisdictions/global/default/enforcement/adrs_full.md](../../../gendocs/legal_packages/jurisdictions/global/default/enforcement/adrs_full.md)
-3. [docs_factory/gendocs/legal_packages/jurisdictions/global/default/disclosure/annual_disclosure_full.md](../../../gendocs/legal_packages/jurisdictions/global/default/disclosure/annual_disclosure_full.md)
-4. [docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosure/annual_disclosure_full.md](../../../gendocs/legal_packages/jurisdictions/us/default/disclosure/annual_disclosure_full.md)
+3. [docs_factory/gendocs/legal_packages/jurisdictions/global/default/disclosures/annual_disclosure_full.md](../../../gendocs/legal_packages/jurisdictions/global/default/disclosures/annual_disclosure_full.md)
+4. [docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosures/annual_disclosure_full.md](../../../gendocs/legal_packages/jurisdictions/us/default/disclosures/annual_disclosure_full.md)
 5. [docs_factory/gendocs/legal_packages/jurisdictions/us/default/enforcement/idrs_full.md](../../../gendocs/legal_packages/jurisdictions/us/default/enforcement/idrs_full.md)
 6. [docs_factory/gendocs/legal_packages/jurisdictions/us/default/enforcement/adrs_full.md](../../../gendocs/legal_packages/jurisdictions/us/default/enforcement/adrs_full.md)
 7. [docs_factory/gendocs/legal_packages/jurisdictions/us/ca/corp_structure/quasi_government_full.md](../../../gendocs/legal_packages/jurisdictions/us/ca/corp_structure/quasi_government_full.md)
 8. [docs_factory/gendocs/legal_packages/jurisdictions/us/ca/enforcement/idrs_full.md](../../../gendocs/legal_packages/jurisdictions/us/ca/enforcement/idrs_full.md)
 9. [docs_factory/gendocs/legal_packages/jurisdictions/us/ca/enforcement/adrs_full.md](../../../gendocs/legal_packages/jurisdictions/us/ca/enforcement/adrs_full.md)
-10. [docs_factory/gendocs/legal_packages/jurisdictions/us/ca/disclosure/annual_disclosure_full.md](../../../gendocs/legal_packages/jurisdictions/us/ca/disclosure/annual_disclosure_full.md)
+10. [docs_factory/gendocs/legal_packages/jurisdictions/us/ca/disclosures/annual_disclosure_full.md](../../../gendocs/legal_packages/jurisdictions/us/ca/disclosures/annual_disclosure_full.md)
 
 These files should be reviewed in the first content migration pass to determine whether each becomes a true insert, a compatibility alias, or a longer include-based section.

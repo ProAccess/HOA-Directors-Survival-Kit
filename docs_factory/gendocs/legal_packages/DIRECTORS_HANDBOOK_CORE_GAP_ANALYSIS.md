@@ -13,7 +13,7 @@
 The Directors Handbook Core currently embeds **9 legal references** across **6 topic keys**:
 - 6 snippet references
 - 3 section references
-- All in `arc/*` (3), `disclosure/*` (2), `enforcement/*` (2), `fiduciary/*` (1)
+- All in `architectural/*` (3), `disclosures/*` (2), `enforcement/*` (2), `fiduciary/*` (1)
 
 **Critical Gap**: The document discusses multiple legally-sensitive governance areas that currently lack legal content references, including:
 - Meeting transparency & notice requirements
@@ -32,11 +32,11 @@ The Directors Handbook Core currently embeds **9 legal references** across **6 t
 
 | Line # | Type | Topic Key | Reference | Section Discussed |
 |--------|------|-----------|-----------|-------------------|
-| 1132 | Snippet | arc/approval_authority | {legalContent("arc/approval_authority", "brief")} | Architectural Review — Authority |
-| 1165 | Snippet | arc/decision_timeline | {legalContent("arc/decision_timeline", "brief")} | Architectural Review — Timeline |
-| 1173 | Snippet | arc/appeal_rights | {legalContent("arc/appeal_rights", "brief")} | Architectural Review — Appeals |
-| 1386 | Snippet | disclosure/annual_disclosure | {legalContent("disclosure/annual_disclosure", "brief")} | Disclosure — Annual Requirements |
-| 1405 | Section | disclosure/annual_disclosure | {legalContent("disclosure/annual_disclosure", "full")} | Disclosure — Full Legal Text |
+| 1132 | Snippet | architectural/approval_authority | {legalContent("architectural/approval_authority", "brief")} | Architectural Review — Authority |
+| 1165 | Snippet | architectural/decision_timeline | {legalContent("architectural/decision_timeline", "brief")} | Architectural Review — Timeline |
+| 1173 | Snippet | architectural/appeal_rights | {legalContent("architectural/appeal_rights", "brief")} | Architectural Review — Appeals |
+| 1386 | Snippet | disclosures/annual_disclosure | {legalContent("disclosures/annual_disclosure", "brief")} | Disclosure — Annual Requirements |
+| 1405 | Section | disclosures/annual_disclosure | {legalContent("disclosures/annual_disclosure", "full")} | Disclosure — Full Legal Text |
 | 1463 | Section | enforcement/idrs | {legalContent("enforcement/idrs", "full")} | Enforcement — IDRS Process |
 | 1482 | Section | enforcement/adrs | {legalContent("enforcement/adrs", "full")} | Enforcement — ADR Process |
 | 1488 | Snippet | enforcement/idrs | {legalContent("enforcement/idrs", "brief")} | Enforcement — IDRS Reference |
@@ -48,12 +48,12 @@ The Directors Handbook Core currently embeds **9 legal references** across **6 t
 
 ### Well-Covered Topics (3 / existing references)
 
-#### arc/* — Architectural Review (3 references)
+#### architectural/* — Architectural Review (3 references)
 - **Covered**: Approval authority, decision timeline, appeal rights
 - **Strength**: ⭐⭐⭐⭐ (comprehensive for ARC workflow)
 - **Status**: Adequate for current document scope
 
-#### disclosure/* — Annual Disclosure (2 references)
+#### disclosures/* — Annual Disclosure (2 references)
 - **Covered**: Annual disclosure requirement (snippet + full section)
 - **Strength**: ⭐⭐⭐ (both snippet + section provided)
 - **Status**: Adequate
@@ -89,20 +89,20 @@ These are core governance topics discussed extensively in the handbook but curre
 - **Location in Handbook**: Lines ~200-230 (Meeting conduct section)
 - **Current Content**: "Meetings must be open and transparent"; transparency laws mentioned abstractly
 - **Missing Legal Resources**:
-  - `open_meeting/meeting_notice_requirements` — notice period, content, delivery
-  - `open_meeting/executive_session_rules` — permitted closed session topics
-  - `open_meeting/quorum_requirements` — quorum definition and consequences
-  - `open_meeting/voting_procedures` — voting eligibility, proxy rules, majority definitions
-- **Recommended Action**: Add 4 new topic keys under `open_meeting/` category
+  - `meetings/meeting_notice_requirements` — notice period, content, delivery
+  - `meetings/executive_session_rules` — permitted closed session topics
+  - `meetings/quorum_requirements` — quorum definition and consequences
+  - `meetings/voting_procedures` — voting eligibility, proxy rules, majority definitions
+- **Recommended Action**: Add 4 new topic keys under `meetings/` category
 
 #### 3. **Quorum & Voting** ⚠️
 - **Location in Handbook**: Lines ~250 (mentioned but not detailed)
 - **Current Content**: Brief mention that missing meetings "may preclude a quorum"
 - **Missing Legal Resources**:
-  - `open_meeting/quorum_requirements` (see above)
+  - `meetings/quorum_requirements` (see above)
   - `voting/proxy_rules` — proxy voting authority and limitations
   - `voting/remote_participation` — virtual meeting and voting rules
-- **Recommended Action**: Reinforce with `open_meeting/quorum_requirements` snippet + consider voting procedures
+- **Recommended Action**: Reinforce with `meetings/quorum_requirements` snippet + consider voting procedures
 
 #### 4. **Conflict of Interest & Recusal** ⚠️
 - **Location in Handbook**: Lines ~310+ (Ethics section mentions recusal)
@@ -189,11 +189,11 @@ These are core governance topics discussed extensively in the handbook but curre
 
 | Category | Current Topics | References | Gaps Identified | Priority | Recommendation |
 |----------|---|---|---|---|---|
-| **arc/** | 3 (approval_authority, decision_timeline, appeal_rights) | 3 | None | ✅ Satisfied | No action needed |
-| **disclosure/** | 1 (annual_disclosure) | 2 | Record access, document retention | 🟡 Medium | Create transparency/* category |
+| **architectural/** | 3 (approval_authority, decision_timeline, appeal_rights) | 3 | None | ✅ Satisfied | No action needed |
+| **disclosures/** | 1 (annual_disclosure) | 2 | Record access, document retention | 🟡 Medium | Create transparency/* category |
 | **enforcement/** | 2 (idrs, adrs) | 3 | Consistency requirements | 🟡 Medium | Add rules/enforcement_consistency |
 | **fiduciary/** | 1 (business_judgment) | 1 | **standard_of_care, conflict_of_interest, due_diligence** | 🔴 **HIGH** | **Create 3 new snippets** |
-| **open_meeting/** | 1 (notice_requirement) | 1 | **quorum, voting, exec session rules, transparency** | 🔴 **HIGH** | **Create 4 new snippets** |
+| **meetings/** | 1 (notice_requirement) | 1 | **quorum, voting, exec session rules, transparency** | 🔴 **HIGH** | **Create 4 new snippets** |
 | **assessments/** | *None* | 0 | **regular procedures, special assessments, increase limits** | 🔴 **HIGH** | **Create 3 new snippets** |
 | **reserves/** | *None* | 0 | **reserve study, funding requirements** | 🔴 **HIGH** | **Create 2 new snippets** |
 | **rules/** | *None* | 0 | **amendment procedures, enforcement** | 🔴 **HIGH** | **Create 2 new snippets** |
@@ -216,7 +216,7 @@ Core governance gaps that underpin every Directors Handbook:
    - conflict_of_interest
    - due_diligence
 
-2. **open_meeting/* (4 new)**
+2. **meetings/* (4 new)**
    - quorum_requirements
    - voting_procedures
    - executive_session_rules
@@ -276,12 +276,12 @@ Core governance gaps that underpin every Directors Handbook:
 ```
 Directors Handbook Core
 ├── Architectural Review (lines 1100-1200)
-│   ├── {legalContent("arc/approval_authority", "brief")} ✅
-│   ├── {legalContent("arc/decision_timeline", "brief")} ✅
-│   └── {legalContent("arc/appeal_rights", "brief")} ✅
+│   ├── {legalContent("architectural/approval_authority", "brief")} ✅
+│   ├── {legalContent("architectural/decision_timeline", "brief")} ✅
+│   └── {legalContent("architectural/appeal_rights", "brief")} ✅
 ├── Disclosure & Reporting (lines 1350-1450)
-│   ├── {legalContent("disclosure/annual_disclosure", "brief")} ✅
-│   └── {legalContent("disclosure/annual_disclosure", "full")} ✅
+│   ├── {legalContent("disclosures/annual_disclosure", "brief")} ✅
+│   └── {legalContent("disclosures/annual_disclosure", "full")} ✅
 ├── Enforcement (lines 1450-1500)
 │   ├── {legalContent("enforcement/idrs", "full")} ✅
 │   ├── {legalContent("enforcement/adrs", "full")} ✅
@@ -295,14 +295,14 @@ Directors Handbook Core
 ```
 Directors Handbook Core
 ├── Architectural Review (lines 1100-1200)
-│   ├── {legalContent("arc/approval_authority", "brief")} ✅
-│   ├── {legalContent("arc/decision_timeline", "brief")} ✅
-│   └── {legalContent("arc/appeal_rights", "brief")} ✅
+│   ├── {legalContent("architectural/approval_authority", "brief")} ✅
+│   ├── {legalContent("architectural/decision_timeline", "brief")} ✅
+│   └── {legalContent("architectural/appeal_rights", "brief")} ✅
 ├── Meeting Procedures (lines 200-230)
-│   ├── {legalContent("open_meeting/notice_requirement", "brief")} ✅ (exists)
-│   ├── {legalContent("open_meeting/quorum_requirements", "brief")} 🆕
-│   ├── {legalContent("open_meeting/voting_procedures", "brief")} 🆕
-│   └── {legalContent("open_meeting/executive_session_rules", "brief")} 🆕
+│   ├── {legalContent("meetings/notice_requirement", "brief")} ✅ (exists)
+│   ├── {legalContent("meetings/quorum_requirements", "brief")} 🆕
+│   ├── {legalContent("meetings/voting_procedures", "brief")} 🆕
+│   └── {legalContent("meetings/executive_session_rules", "brief")} 🆕
 ├── Fiduciary Duties (lines 250-310)
 │   ├── {legalContent("fiduciary/business_judgment", "brief")} ✅
 │   ├── {legalContent("fiduciary/standard_of_care", "brief")} 🆕
@@ -320,8 +320,8 @@ Directors Handbook Core
 │   ├── {legalContent("rules/amendment_procedures", "brief")} 🆕
 │   └── {legalContent("rules/enforcement_consistency", "brief")} 🆕
 ├── Disclosure & Reporting (lines 1350-1450)
-│   ├── {legalContent("disclosure/annual_disclosure", "brief")} ✅
-│   └── {legalContent("disclosure/annual_disclosure", "full")} ✅
+│   ├── {legalContent("disclosures/annual_disclosure", "brief")} ✅
+│   └── {legalContent("disclosures/annual_disclosure", "full")} ✅
 └── Enforcement (lines 1450-1500)
     ├── {legalContent("enforcement/idrs", "full")} ✅
     ├── {legalContent("enforcement/adrs", "full")} ✅
@@ -339,22 +339,22 @@ After Phase 1 implementation, these topics would be candidates for **reuse acros
 **High Reuse Likelihood**:
 - fiduciary/standard_of_care
 - fiduciary/conflict_of_interest
-- open_meeting/quorum_requirements
-- open_meeting/voting_procedures
+- meetings/quorum_requirements
+- meetings/voting_procedures
 - assessments/regular_assessment_procedures
 - assessments/special_assessment_procedures
 - reserves/reserve_study_requirements
 - rules/amendment_procedures
 
 **Medium Reuse Likelihood**:
-- open_meeting/executive_session_rules
+- meetings/executive_session_rules
 - assessments/assessment_increase_rules
 - reserves/funding_requirements
 - rules/enforcement_consistency
 
 **Specialized / Lower Reuse**:
-- arc/* (architectural review specific)
-- disclosure/* (state-specific timing & content)
+- architectural/* (architectural review specific)
+- disclosures/* (state-specific timing & content)
 - enforcement/* (state-specific IDRS/ADR procedures)
 
 ---

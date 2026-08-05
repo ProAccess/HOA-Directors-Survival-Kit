@@ -110,6 +110,10 @@
             const isAuthorMode = event.detail.isAuthorMode;
             console.log(`Author mode changed to: ${isAuthorMode ? 'Author' : 'Normal'} mode - will restore appropriate selections`);
 
+            // Refresh validation map from mode-scoped storage to avoid carrying
+            // stale valid/invalid entries between normal and author workflows.
+            initializeValidationTracking();
+
             // 🔄 SMART RELOAD: Cache becomes invalid because author/normal modes may show different templates
             // Force reload to ensure we get the correct template set for the new mode
             console.log('🎭 Author mode change detected - invalidating cache for mode-specific reload');
@@ -4619,13 +4623,30 @@
     window.validatedTemplates = new Map();
     window.currentTemplateBeingEdited = null;
 
+    function getValidationStorageKeyForCurrentMode() {
+        const mode = getCurrentModeForStorage();
+        return `hoakit_validated_templates_${mode}`;
+    }
+
     // Load validation state from localStorage on page load
     function initializeValidationTracking() {
         try {
-            const stored = localStorage.getItem('hoakit_validated_templates');
+            const modeKey = getValidationStorageKeyForCurrentMode();
+            const stored = localStorage.getItem(modeKey);
 
-            if (stored) {
-                const data = JSON.parse(stored);
+            // One-time backward compatibility: migrate legacy shared key into
+            // the current mode-scoped key, then stop using the shared key.
+            if (!stored) {
+                const legacy = localStorage.getItem('hoakit_validated_templates');
+                if (legacy) {
+                    localStorage.setItem(modeKey, legacy);
+                }
+            }
+
+            const modeStored = localStorage.getItem(modeKey);
+
+            if (modeStored) {
+                const data = JSON.parse(modeStored);
                 window.validatedTemplates = new Map(Object.entries(data));
             } else {
                 window.validatedTemplates = new Map();
@@ -4640,7 +4661,7 @@
     function saveValidationTracking() {
         try {
             const data = Object.fromEntries(window.validatedTemplates);
-            localStorage.setItem('hoakit_validated_templates', JSON.stringify(data));
+            localStorage.setItem(getValidationStorageKeyForCurrentMode(), JSON.stringify(data));
             console.log('💾 Saved validation tracking state:', data);
         } catch (error) {
             console.warn('Error saving validation tracking state:', error);
@@ -5394,7 +5415,7 @@
             // Use existing include membership map when available to avoid repeated recursive scans.
             // Recompute only when forcing fresh or when map missing.
             let discoveredIncludes = window.templateIncludedFiles?.get(templateFolder) || null;
-            const shouldRecomputeIncludeGraph = selectedTemplate.bypassCache || !(discoveredIncludes instanceof Set);
+            const shouldRecomputeIncludeGraph = true;
 
             if (shouldRecomputeIncludeGraph) {
                 discoveredIncludes = new Set();

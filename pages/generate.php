@@ -71,14 +71,18 @@
             message = lockedProcessingHtml;
         }
 
+        const hasMessage = String(message || '').trim() !== '';
+
         const bottomError = document.getElementById('pubGenErrMsg');
         const topError = document.getElementById('pubGenErrMsgTop');
 
         if (bottomError) {
             bottomError.innerHTML = message;
+            bottomError.style.display = hasMessage ? '' : 'none';
         }
         if (topError) {
             topError.innerHTML = message;
+            topError.style.display = hasMessage ? '' : 'none';
         }
     }
 
@@ -428,7 +432,6 @@
         // Show processing message immediately (using theme color instead of red)
         const processingMsg = '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> Processing...</span>';
         updateErrorMessage(processingMsg);
-        document.getElementById('pubGenErrMsgTop').innerHTML = processingMsg;
 
         // Disable Create Document buttons to prevent double-clicking
         const createButtons = document.querySelectorAll('button[onclick*="genDoc"]');
@@ -493,7 +496,6 @@
         unlockProcessingStatusMessage();
         // Clear processing messages
         updateErrorMessage("", true);
-        document.getElementById('pubGenErrMsgTop').innerHTML = "";
 
         // Re-enable Create Document buttons
         const createButtons = document.querySelectorAll('button[onclick*="genDoc"]');
@@ -654,6 +656,35 @@
         };
     }
 
+    function applyLargeFileSideBySideGuardForGeneratedContent(content) {
+        if (typeof theEditor === 'undefined' || !theEditor) {
+            return;
+        }
+
+        const limitKB = parseInt(window.HOA_CONFIG?.sideBySideSizeLimitKB || 50, 10);
+        const sizeBytes = String(content || '').length;
+        const fileSizeKB = Math.round(sizeBytes / 1024);
+
+        if (!(fileSizeKB > limitKB)) {
+            return;
+        }
+
+        const wasActive = (typeof isSideBySideCurrentlyActive === 'function') ? isSideBySideCurrentlyActive(theEditor) : false;
+        if (wasActive && typeof theEditor.toggleSideBySide === 'function') {
+            theEditor.toggleSideBySide();
+        }
+        localStorage.setItem('editorSideBySide', 'false');
+
+        if (wasActive && typeof showAlert === 'function') {
+            showAlert({
+                title: 'Side-by-Side Disabled for Large File',
+                message: `Showing the side-by-side appearance pane for files larger than ${limitKB}KB can substantially slow performance. This file is approximately ${fileSizeKB} K. Therefore, that pane has been temporarily disabled. While not recommended, you can enable it again by clicking the Side-by-Side toolbar icon.`,
+                type: 'warning',
+                width: '60vw'
+            });
+        }
+    }
+
     async function handoffDocumentToEditor(textMarkup, imagePath) {
         const handoffMsg = 'Finalizing document and transferring to Editor for your examination and editing.';
         lockProcessingStatusMessage(handoffMsg);
@@ -678,6 +709,7 @@
                 }
             } catch (_e) {}
 
+            applyLargeFileSideBySideGuardForGeneratedContent(textMarkup);
             writeToEditor(textMarkup);
             // Reset AFTER content load so tab switching does not trigger a duplicate save.
             isDocumentChanged = false;
@@ -797,7 +829,7 @@
                                 // For now, let's assume gen_doc_folder is set later in genDoc2 using sel_pub_ID and sel_pub_name
                                 // This specific construction is better done in genDoc2 where assn_ID is confirmed.
 
-                                document.getElementById('pubGenErrMsg').innerHTML = "";
+                                updateErrorMessage("");
 
                                 // Show and populate the Publication Properties form (author-mode only)
                                 if (typeof showPublicationPropertiesForm === 'function') {
@@ -890,7 +922,7 @@
             return;
         }
         if (document.getElementById('pubGenErrMsg').innerHTML.length > 0) { // If any template error message
-            document.getElementById('pubGenErrMsg').innerHTML = ""; // Clear any template error message
+            updateErrorMessage(""); // Clear any template error message
         }
         // --- Show the dialog ---
         showDialog({
@@ -982,7 +1014,6 @@
                             // Show processing message
                             const processingMsg = '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> Processing...</span>';
                             updateErrorMessage(processingMsg);
-                            document.getElementById('pubGenErrMsgTop').innerHTML = processingMsg;
 
                             // Try again with overwrite flag
                             try {
@@ -1180,7 +1211,7 @@
                 .catch(error => {
                     console.error(`Error loading file "${sel_pub_filename_param}" or processing:`, error);
                     const errorMsg = `Error loading template "${sel_pub_filename_param}": ${error.message}.`;
-                    document.getElementById('pubGenErrMsg').innerHTML = errorMsg;
+                    updateErrorMessage(errorMsg);
 
                     // Clear processing state
                     clearProcessingState();
@@ -1196,7 +1227,7 @@
                 });
         } else {
             const msg = "No publication selected, or path/filename is missing for genDoc1.";
-            document.getElementById('pubGenErrMsg').innerHTML = msg;
+            updateErrorMessage(msg);
             try {
                 if (newDocWindow_param && !newDocWindow_param.closed) {
                     newDocWindow_param.document.getElementById('genStatusHdg').innerHTML = "Error";
@@ -1643,7 +1674,7 @@
         // Check document window requirements - Author Mode Test Publish doesn't need a window
         if (requireDocWindow && !templateTestMode && !isAuthorModeTestPublish && (!docWindow_param || docWindow_param.closed)) {
             console.warn("genDoc2: Document window closed or invalid at entry.");
-            document.getElementById('pubGenErrMsg').innerHTML = "Document generation cancelled: Window closed.";
+            updateErrorMessage("Document generation cancelled: Window closed.");
             return {
                 success: false,
                 errorType: 'WINDOW_CLOSED',
@@ -2561,7 +2592,7 @@
             if (!textDisplay.startsWith('<span class="errorExplan">')) {
                 textDisplay = `<span class="errorExplan">Found ${genErrors.length} error(s) in the template. See explanation(s) below (in red) for details. A document cannot be generated from a template with errors. Author should fix and test again.</span><br><br>` + textDisplay;
             }
-            document.getElementById('pubGenErrMsg').innerHTML = `Found ${genErrors.length} error(s) in the template. Cannot generate document.`;
+            updateErrorMessage(`Found ${genErrors.length} error(s) in the template. Cannot generate document.`);
 
             let tempTextDisplay = textDisplay;
             for (let i = 0; i < genErrors.length; i++) {
@@ -2732,7 +2763,7 @@
             const finalErrorMsg = `Error generating document: ${error.message}`;
             unlockProcessingStatusMessage();
             hideEditorHandoffOverlay();
-            document.getElementById('pubGenErrMsg').innerHTML = finalErrorMsg;
+            updateErrorMessage(finalErrorMsg);
 
             // Clear processing state
             clearProcessingState();
@@ -2903,7 +2934,7 @@
                 <?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? '' : 'disabled style="opacity: 0.6; cursor: not-allowed;"'; ?>>Create Document...</button>
         </div>
     </h6>
-    <p id="pubGenErrMsgTop" class="errorExplan" style="text-align:right; margin: 10px 0 0 0;"></p>
+    <p id="pubGenErrMsgTop" class="error" style="text-align:right; margin-top: 10px;"></p>
     <div id="publications" style="padding: 0px 0px;"></div>
 
     <!-- Publication Properties Form (shown when a publication is selected) -->

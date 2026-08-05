@@ -672,14 +672,15 @@ This section gets specific: it covers the *how-to* methods we, as a Board, use t
 - Vendor management and capital projects
 - Ethics and conflicts of interest
 - Records retention and member access
-- Dispute resolution (IDR and ADR)
 - Hybrid and virtual meetings
 - Emergency preparedness
 - Rules enforcement
+- Dispute resolution (IDR and ADR)
 - Our Community Manager
 
 Add new topics here as we learn new lessons.
 
+___
 \newpage
 
 # Directors' Duties{#directors_duties}
@@ -847,6 +848,7 @@ As a committee liaison, you are the committee's principal contact with the Board
 - energize and encourage the committee, and visibly demonstrate Board support for their work
 - make the Board, the Awards Committee, and the Newsletter & Website Committee aware of standout contributors who deserve recognition in the newsletter, on the website, and at the Annual Meeting
 
+\___
 \newpage
 
 # Regular meeting agenda
@@ -1005,6 +1007,7 @@ Should we ever acquire additional assets such as carports, private roads, gates,
 
 (The format below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes=302; Monthly dues per home=600; 2026-2027 Assessment revenue estimate =2,174,400; Budget target=220,000)
 
+___
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
@@ -1144,6 +1147,7 @@ ggplot(utils_data, aes(x = 2, y = pct, fill = category)) +
   labs(title = "Utilities — Breakdown by Type")
 ```
 
+___
 \newpage
 
 ## Reserves and the reserves study
@@ -1185,11 +1189,11 @@ Reserve funding is not optional. Voices may argue against dues increases, and cu
 
 Were we to defer a required increase of funding to reserves, *we would be borrowing against our future, burdening future owners and eliciting dilapidation and lower property values — a deriliction of directors' duties. Reserve funding must not be compromised.*
 
-Reserve contributions should keep our long-term replacement obligations on a defensible funding path and reduce reliance on deferred maintenance or sudden special assessments.
+Reserve contributions should keep our long-term replacement obligations on a defensible funding path and reduce reliance on deferred maintenance or sudden special assessments. Our own documents assign this duty directly to the board: as part of the annual assessments for maintenance, the Board "shall annually fix the amount to be contributed to reserve funds" to defray, in whole or in part, the cost or estimated cost of reconstruction, repair, or replacement of improvements (CC&Rs Section 4.5, Reserves for Replacement).
 
 The starting point is our reserve study. California's annual budget report requirements direct the board to disclose reserve information to members each year, including a summary of the association's reserves, the estimated remaining useful life of major components, the methods used to fund reserves, and whether special assessments may be needed to repair, replace, or restore major components or to provide adequate reserves. Setting contributions with those disclosures in mind keeps our funding decisions grounded in documented assumptions rather than guesswork.
 
-Tie annual contribution levels to the reserve study's component list, remaining-useful-life estimates, and funding plan, and record the board's reasoning in the minutes. Cutting reserves for short-term political convenience—to hold assessments artificially low in an election year, for example—shifts costs onto future owners and raises the risk of an underfunded system that later forces a large special assessment or a loan.
+Tie annual contribution levels to the reserve study's component list, remaining-useful-life estimates, and funding plan, and record the board's reasoning in the minutes. Because the reserve contribution is fixed annually as a component of the regular assessment (CC&Rs Section 4.5), the reserve figure should be set first from the study and then carried into the budget—not backed into after a target assessment number is chosen. Cutting reserves for short-term political convenience—to hold assessments artificially low in an election year, for example—shifts costs onto future owners and raises the risk of an underfunded system that later forces a large special assessment or a loan.
 
 Directors who make reserve decisions in good faith, on reasonable inquiry, and in what they believe to be our community's best interests are generally protected under the business-judgment standards that apply to nonprofit corporation directors. California courts have likewise extended deference to board maintenance and repair decisions reached through a reasonable, good-faith process. That protection is strongest when the record shows the board actually consulted the reserve study and considered the relevant financial information—another reason to document the basis for each year's contribution.
 
@@ -1197,6 +1201,7 @@ A practical funding standard for our community:
 
 - Update the reserve study on a regular cycle and review it before setting each year's budget.
 - Set contributions to move steadily toward the reserve study's recommended funding level rather than deferring the problem.
+- Fix the annual reserve contribution amount by board action as required by CC&Rs Section 4.5, and show it as a distinct line in the budget.
 - Disclose reserve status honestly in the annual budget report, including any anticipated special assessments.
 - Memorialize the rationale for the contribution amount in board records.
 
@@ -1206,6 +1211,7 @@ Following this approach helps us protect property values, treat current and futu
 
 Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *$64,900 annually*, or about *$5,408 per month* total, which is approximately *$18 per home per month*.
 
+___
 \newpage
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
@@ -1285,6 +1291,7 @@ Keep in mind two important qualifications:
 
 Because the interplay between the statutory thresholds, the emergency exceptions, and our governing documents can be tricky, we should consult our attorney before levying any special assessment.
 
+___
 \newpage
 
 ## Reading financial statements
@@ -1337,6 +1344,7 @@ Income statement red-flag checklist:
 * Reserve transfer missed or partially funded.
 * Repeated operating deficits without a Board-approved correction plan.
 
+___
 \newpage
 
 ### How to read a balance sheet
@@ -1384,6 +1392,7 @@ Balance sheet red-flag checklist:
 * Accounts payable aging (old unpaid vendor balances).
 * Reserve cash reduced for non-reserve purposes without formal Board action.
 
+___
 \newpage
 
 ## Financial controls
@@ -1808,28 +1817,35 @@ For most associations, records exist in a mix of:
 
 Members generally have a statutory right to inspect and copy specified Association records. The exact list of accessible records, the response timeframes, the format in which records must be provided, and what may be redacted vary by jurisdiction.
 
-Cypress Point Lakes is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:
+Cypress Point Lakes must distribute two annual disclosure packages to every member, both governed by the Davis‑Stirling Act. Because our fiscal year begins in October, we count the delivery window backward from the last day of the preceding month.
 
-*Annual Budget Report — California Civil Code §5300.* We must distribute this report 30 to 90 days before the end of our fiscal year. Required contents include:
+*Annual Budget Report — California Civil Code §5300.* We must distribute this report 30 to 90 days before the end of our fiscal year. Unless our governing documents impose more stringent standards, it must include:
 
-- A pro forma operating budget for the upcoming fiscal year, showing estimated revenue and expenses on an accrual basis;
-- A summary of Cypress Point Lakes's reserves, based on the most recent reserve study and the current year's projection, including the current estimated replacement cost, remaining useful life, and methods of funding for major components;
-- A statement of the net funded reserve balance, the reserve funding plan, and the percentage that reserves are funded;
-- A statement as to whether the board has determined to defer or not undertake repairs or replacement of any major component with a remaining useful life of 30 years or less;
-- A statement as to whether the board anticipates any special assessment to repair, replace, or restore any major component or to provide adequate reserves, and, if so, the estimated amount, commencement date, and duration;
-- A general statement describing the procedures used to calculate and establish reserves to defray future repair, replacement, or additions to major components;
-- A summary of Cypress Point Lakes's insurance policies, including the name of the insurer, the type of insurance, the policy limit, and the amount of any deductible, together with the statutory notice that the summary is not a substitute for reviewing the actual policies.
+- A pro forma operating budget for the coming fiscal year, showing estimated revenue and expenses on an accrual basis;
+- A summary of our reserves based on the most recent reserve study, presented on a line‑item basis, showing each major component's current estimated replacement cost, remaining life, and useful life, and — as of the end of the fiscal year the study covers — the estimated cash reserves needed, the accumulated cash reserves actually set aside, and the percentage that the amount set aside bears to the amount needed;
+- A statement whether the board has determined to defer or not undertake repair or replacement of any major component with a remaining life of 30 years or less, including the justification for that decision;
+- A statement whether the board anticipates one or more special assessments to repair, replace, or restore any major component or to provide adequate reserves, and if so the estimated amount, commencement date, and duration;
+- A statement of the mechanisms by which the board will fund reserves — assessments, borrowing, use of other assets, deferral of selected repairs or replacements, or alternative mechanisms;
+- A general statement describing the procedures used to calculate and establish reserves for future repair, replacement, or additions to major components;
+- A statement whether we have any outstanding loans with an original term of more than one year, including the payee, interest rate, amount outstanding, annual payment, and when the loan is scheduled to be retired;
+- A summary of our property, general liability, earthquake, flood, and fidelity insurance policies — insurer, type of insurance, policy limits, and deductibles — together with the statutory caution that the summary is not a substitute for reviewing the policies themselves and that members should consult their own insurance broker about their individual coverage needs.
 
-*Annual Policy Statement — California Civil Code §5310.* We must distribute this statement in the same 30-to-90-day window before the end of our fiscal year. Required contents include:
+*Annual Policy Statement — California Civil Code §5310.* We must distribute this statement in the same 30‑to‑90‑day window. It must include:
 
 - The name and address of the person designated to receive official communications;
-- A statement explaining members' right under §4040 to elect to receive general notices by individual delivery, and the procedure for making that election;
-- A statement of members' right to submit a request to have individual notices delivered under §5260;
-- A statement of members' right to inspect association records under §§5200–5240;
-- The statement of Cypress Point Lakes's policies and practices in enforcing lien rights or other legal remedies for default in payment of assessments;
-- The Cypress Point Lakes policy on assessment collection and the discipline (member charge) procedure and notice requirements under §5855;
-- A summary of dispute resolution procedures under §§5900 (internal dispute resolution) and 5925 (the ADR summary the statute requires under §5965);
-- A summary of any requirements for association
+- Notice that a member may request that notices be sent to as many as two different specified addresses (§4040(b));
+- The location, if any, designated for posting general notices;
+- Notice of a member's right to receive general notices by individual delivery, and the steps to request it;
+- Notice of a member's right to receive copies of board meeting minutes, and the steps to request them;
+- Our assessment collection policy statement required by §5730;
+- A description of our policies and practices in enforcing lien rights or other legal remedies for default in payment of assessments;
+- A description of our discipline policy, if any, including any schedule of monetary penalties for violations;
+- A summary of dispute resolution procedures under §§5920 (internal dispute resolution) and 5965 (pre‑litigation ADR, including the statutory ADR language §5965 requires);
+- A summary of any requirement that members obtain association approval before making a physical change to property (§4765);
+- The mailing address for overnight payment of assessments;
+- Any other information required by law or our governing documents, or that the board determines is appropriate.
+
+Practical tip: calendar both mailings early, assign preparation of the financial exhibits to our manager or accountant well in advance, and keep proof of delivery. The separate 10‑day notice the board owes a member before a discipline or damage‑reimbursement hearing (§5855) is a different obligation and is not satisfied by the annual policy statement.
 
 A few principles that apply broadly:
 
@@ -1852,110 +1868,6 @@ Member records often include sensitive information — home addresses, payment h
 ## Transition between Boards and managers
 
 At every Board transition, the outgoing Board ensures that records are passed forward intact. At every change of Community Manager, insist on a documented records transfer with an inventory; recovering complete records from a departing manager has been the source of more disputes than almost any other transition issue.If the Association ever changes management arrangement (self-managed to professional, or vice versa), plan the records transition months in advance.
-
-___
-\newpage
-
-# Dispute resolution{#dispute_resolution}
-
-Disputes are inevitable in any community of 302 condominium units. Most dissolve quickly with patient, fair handling. The remainder — if not addressed through a sound process — can consume Board time, drain Association funds, and damage neighbor relationships for years. A documented dispute-resolution path protects everyone.
-
-## Three layers of resolution
-
-Think of dispute resolution as three escalating layers, used in order:
-
-1. **Informal resolution.** A direct conversation, a courtesy reminder, a brief letter. Most issues end here.
-2. **Internal Dispute Resolution (IDR).** A structured but informal meet-and-confer process between the member and one or more Board representatives.
-3. **Alternative Dispute Resolution (ADR).** Mediation or arbitration with a neutral third party, typically required before either side may file a lawsuit on certain types of claims.
-
-Litigation is the layer beyond, used only when the others have failed or the matter requires a court order.
-
-## Informal resolution — the first and best step
-
-A private, low-key conversation resolves more disputes than any other tool. When a member raises a concern:
-
-- Listen first. Most members want to be heard before they want to be answered.
-- Acknowledge what you understand the concern to be, in your own words.
-- Explain the rule, standard, or constraint involved — the *why*, not just the *what*.
-- Identify what the Association can and cannot do.
-- Agree on next steps, even if the next step is "I'll raise this at the next meeting and get back to you."
-
-The President or a director with diplomatic skills usually handles these conversations. Done well, they prevent escalation; done poorly (dismissive, defensive, or evasive), they guarantee it.
-
-## Internal Dispute Resolution (IDR)
-
-IDR is a structured but informal process for members and the Association to resolve disagreements before they escalate further. Either side may request IDR.
-
-Internal Dispute Resolution (IDR) for Cypress Point Lakes is governed by California Civil Code §§5900–5920. The statute requires that we provide a *fair, reasonable, and expeditious* procedure for resolving disputes between our association and a member, and that we make that procedure available to a member at no cost. In practice this process is commonly called "meet and confer."
-
-IDR applies to a dispute between our association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (§5900).
-
-*Required elements (§§5905, 5910).* We must adopt an IDR procedure that, at minimum:
-
-- May be invoked by either our association or a member;
-- Provides that either party may request a meeting and requires the parties to meet and confer in good faith if the other party agrees to participate;
-- Provides that a member may not be charged a fee to participate;
-- Provides that a resolution reached is memorialized in writing and, if signed by both parties and consistent with the law and our governing documents, is enforceable.
-
-*Default procedure (§5915).* If we have not adopted our own fair, reasonable, and expeditious procedure, the statutory default in §5915 applies. Under the default:
-
-- Either party may request the other to meet and confer to resolve the dispute; a request by a member must be in writing;
-- A request by our association must be delivered by individual delivery to the member (see §4040);
-- The member may refuse a request to meet and confer, but our association may not refuse a member's request;
-- The board must designate a director to meet and confer on our association's behalf;
-- A resolution reached and agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the person signing for our association is authorized to bind the board.
-
-*Annual disclosure (§5310).* Our annual policy statement must summarize the IDR procedure available to members under this article.
-
-*Relationship to other proceedings.* IDR does not replace the disciplinary process under §5855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by §§5925–5965 as a prerequisite to filing certain civil actions, and from the separate ADR summary that §5965 requires in our annual policy statement.
-
-## Alternative Dispute Resolution (ADR)
-
-ADR engages a neutral third party. The two main forms are:
-
-- **Mediation.** A trained mediator helps the parties negotiate their own resolution. The mediator does not decide; the parties do. Mediated agreements that are reduced to writing become enforceable contracts.
-- **Arbitration.** A trained arbitrator hears evidence and renders a decision. Arbitration may be binding (the decision is final, with very limited appeal) or non-binding (either party may proceed to court if dissatisfied). Read your governing documents and any ADR clause carefully — "arbitration" means very different things in different contracts.
-
-Alternative Dispute Resolution (ADR) for Cypress Point Lakes is governed by California Civil Code §§5925–5965. These sections impose a *pre-litigation ADR requirement* for certain civil actions between the association and a member, and they are distinct from the Internal Dispute Resolution (IDR) procedures of §§5900–5920.
-
-*What "ADR" means (§5925).* The statute defines ADR as mediation, arbitration, conciliation, or another nonjudicial procedure involving a neutral party in the decision-making process. The ADR chosen may be binding or nonbinding, as the parties agree.
-
-*Covered claims (§5925 and §5930).* The pre-litigation ADR requirement applies to an "enforcement action" — a civil action in which declaratory, injunctive, or writ relief is sought in connection with enforcement of the governing documents, the Davis-Stirling Act, or the Nonprofit Mutual Benefit Corporation Law. It applies in either direction (association-vs.-member or member-vs.-association). Under §5930, ADR is not required where the amount in controversy exceeds the small-claims jurisdictional limit or where the action is filed in small claims court, and certain other categories are excluded. (Note that this is different from an internal $10,000 damages cutoff; the exclusion is tied to the small-claims jurisdictional limit.)
-
-*Mechanics of the Request for Resolution (§5935).* Before filing an enforcement action, the prospective plaintiff must serve a written *Request for Resolution* on the prospective defendant. The Request must include a brief description of the dispute, a request for ADR, and a notice that the party receiving it has 30 days to respond or the request is deemed rejected. If a member is the prospective defendant, the Request must include a copy of §§5925–5965. The recipient's failure to respond within 30 days is deemed a rejection. If the Request is accepted, ADR must be completed within 90 days of acceptance, unless the parties agree in writing to extend that period.
-
-*Form and cost of ADR (§5940).* The parties agree on the form of ADR and select the neutral. ADR is nonbinding unless the parties expressly agree in writing to binding arbitration. Unless the parties agree otherwise, they share the costs of ADR equally.
-
-*Effect of filing (§5950 and §5960).* When filing an enforcement action governed by these sections, the party must file with the complaint a *
-
-Check with counsel before initiating or responding to litigation; failure to satisfy a pre-suit ADR requirement can result in dismissal or recovery of the other side's legal fees.
-
-## What disputes are *not* suitable for IDR/ADR
-
-Some matters belong on a different track:
-
-- **Imminent threats to safety or property.** Use the enforcement process — and, where appropriate, civil authorities.
-- **Delinquency collection.** Follow the collection policy; ADR is generally not the first step.
-- **Disciplinary hearings for rule violations.** Use the hearing process described in [*Rules creation and enforcement*](#rules_enforcement) — not IDR.
-- **Insurance claims and litigation.** Coordinate with the carrier and counsel; do not commit the Association in IDR to positions that affect coverage.
-
-## Practical tips
-
-- **Be even-handed.** A member who senses the Board has prejudged the matter is unlikely to settle.
-- **Do not negotiate in public.** ADR and IDR work because they are confidential and exploratory; conducting them at an open meeting freezes positions.
-- **Confirm authority.** Whoever represents the Association in ADR should know the Board's authorized settlement range. Coming back to the Board to ratify each tentative agreement breeds frustration.
-- **Document the outcome.** A handshake resolution that no one writes down becomes the source of next year's dispute.
-- **Use counsel for non-routine matters.** A short pre-mediation conversation with the Association attorney prevents many missteps.
-
-## After the dispute
-
-When a dispute concludes, capture any lessons learned:
-
-- Did a rule, standard, or procedure produce the dispute? Should it be revised?
-- Did the disclosure or notification process fail? Can it be improved?
-- Did the Board's tone contribute to escalation? What can we do differently next time?
-
-A Board that learns from disputes has fewer of them.
 
 ___
 \newpage
@@ -2779,6 +2691,8 @@ If you ever defend the Association in court over a contested enforcement action,
 
 Our Bylaws, Declaration, and state law define due process requirements for enforcement. The flowchart below (*Guidelines for Rules Enforcement*) translates those requirements into practical steps—a concise reference that is more likely to be followed consistently. Further detail follows the chart in *Enforcement tools*.
 
+___
+
 ## Guidelines for Rules Enforcement — C. P. Lakes Association
 
 ### Enforcement tools
@@ -2795,6 +2709,7 @@ Our enforcement flowchart refers to the following tools we use to enforce our ru
 
 **Notice of hearing**  — to notify violators who have not complied or responded to earlier notices to attend a disciplinary hearing.
 
+___
 \newpage
 
 ### Courtesy Reminder and Vehicle Violation forms
@@ -2815,12 +2730,14 @@ After a Vehicle Violation notice has been issued, another form entitled *Notice 
 
 **On towing:** Towing is *not* a penalty for a parking violation—it is only a remedy for a hazardous, obstructive, or prolonged nuisance condition, and only when no other recourse is practical. California Vehicle Code § 22658 permits towing for fire lane violations, blocked access, or parking within fifteen feet of a fire hydrant. The towing warning on our forms protects us in situations where towing is genuinely warranted—not as a routine enforcement tool. For standard violations, notices and fines are the appropriate response.
 
+___
 \newpage
 
 ### Request to Correct Condition
 
 We use this form for all non-vehicle rule violations. It takes an educational approach—framing the rule as protecting the recipient's own investment. If ignored, we send it again marked "2nd notice." We omit a "2nd notice" checkbox from the form itself so recipients don't assume on first receipt that another chance will automatically follow.
 
+___
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
@@ -2880,6 +2797,7 @@ Thank you for helping us. For correspondence or answers to questions, please con
 
 ![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
+___
 \newpage
 
 ### Final notice to correct condition
@@ -2929,6 +2847,7 @@ Board of Directors
 
 ![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
+___
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px position=float-right}\  
@@ -2958,6 +2877,7 @@ Board of Directors
 
 ![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
+___
 \newpage
 
 ### Notice of hearing
@@ -3008,6 +2928,7 @@ Board of Directors
 
 ![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
+___
 \newpage
 
 ### The disciplinary hearing
@@ -3027,6 +2948,115 @@ An owner's absence does not cancel the hearing. Continue, consider facts favorab
 
 The Community Manager or Secretary should then notify the owner in writing per Bylaws requirements, levy the assessment, track payments, and add interest charges as provided.
 
+___
+\newpage
+
+# Dispute resolution{#dispute_resolution}
+
+Disputes are inevitable in any community of 302 condominium units. Most dissolve quickly with patient, fair handling. The remainder — if not addressed through a sound process — can consume Board time, drain Association funds, and damage neighbor relationships for years. A documented dispute-resolution path protects everyone.
+
+## Three layers of resolution
+
+Think of dispute resolution as three escalating layers, used in order:
+
+1. **Informal resolution.** A direct conversation, a courtesy reminder, a brief letter. Most issues end here.
+2. **Internal Dispute Resolution (IDR).** A structured but informal meet-and-confer process between the member and one or more Board representatives.
+3. **Alternative Dispute Resolution (ADR).** Mediation or arbitration with a neutral third party, typically required before either side may file a lawsuit on certain types of claims.
+
+Litigation is the layer beyond, used only when the others have failed or the matter requires a court order.
+
+## Informal resolution — the first and best step
+
+A private, low-key conversation resolves more disputes than any other tool. When a member raises a concern:
+
+- Listen first. Most members want to be heard before they want to be answered.
+- Acknowledge what you understand the concern to be, in your own words.
+- Explain the rule, standard, or constraint involved — the *why*, not just the *what*.
+- Identify what the Association can and cannot do.
+- Agree on next steps, even if the next step is "I'll raise this at the next meeting and get back to you."
+
+The President or a director with diplomatic skills usually handles these conversations. Done well, they prevent escalation; done poorly (dismissive, defensive, or evasive), they guarantee it.
+
+## Internal Dispute Resolution (IDR)
+
+IDR is a structured but informal process for members and the Association to resolve disagreements before they escalate further. Either side may request IDR.
+
+Internal Dispute Resolution (IDR) for Cypress Point Lakes is governed by California Civil Code §§5900–5920. The statute requires that we provide a *fair, reasonable, and expeditious* procedure for resolving disputes between our association and a member, and that we make that procedure available to a member at no cost. In practice this process is commonly called "meet and confer."
+
+IDR applies to a dispute between our association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (§5900).
+
+*Required elements (§§5905, 5910).* We must adopt an IDR procedure that, at minimum:
+
+- May be invoked by either our association or a member;
+- Provides that either party may request a meeting and requires the parties to meet and confer in good faith if the other party agrees to participate;
+- Provides that a member may not be charged a fee to participate;
+- Provides that a resolution reached is memorialized in writing and, if signed by both parties and consistent with the law and our governing documents, is enforceable.
+
+*Default procedure (§5915).* If we have not adopted our own fair, reasonable, and expeditious procedure, the statutory default in §5915 applies. Under the default:
+
+- Either party may request the other to meet and confer to resolve the dispute; a request by a member must be in writing;
+- A request by our association must be delivered by individual delivery to the member (see §4040);
+- The member may refuse a request to meet and confer, but our association may not refuse a member's request;
+- The board must designate a director to meet and confer on our association's behalf;
+- A resolution reached and agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the person signing for our association is authorized to bind the board.
+
+*Annual disclosure (§5310).* Our annual policy statement must summarize the IDR procedure available to members under this article.
+
+*Relationship to other proceedings.* IDR does not replace the disciplinary process under §5855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by §§5925–5965 as a prerequisite to filing certain civil actions, and from the separate ADR summary that §5965 requires in our annual policy statement.
+
+## Alternative Dispute Resolution (ADR)
+
+ADR engages a neutral third party. The two main forms are:
+
+- **Mediation.** A trained mediator helps the parties negotiate their own resolution. The mediator does not decide; the parties do. Mediated agreements that are reduced to writing become enforceable contracts.
+- **Arbitration.** A trained arbitrator hears evidence and renders a decision. Arbitration may be binding (the decision is final, with very limited appeal) or non-binding (either party may proceed to court if dissatisfied). Read your governing documents and any ADR clause carefully — "arbitration" means very different things in different contracts.
+
+Alternative dispute resolution ("ADR") at Cypress Point Lakes is governed by California Civil Code §§5925–5965, which impose a *pre-litigation ADR requirement* on certain civil actions between our association and a member. These rules are separate from the internal dispute resolution ("meet and confer") procedures of §§5900–5920, which give a member and the board a no-cost way to work a disagreement out in-house before anyone looks outward.
+
+*What "ADR" means (§5925).* ADR is mediation, arbitration, conciliation, or another nonjudicial procedure that involves a neutral party in the decision-making process. The form chosen may be binding or nonbinding, with the voluntary consent of the parties.
+
+*Covered claims (§§5925, 5930).* An "enforcement action" is a civil action or proceeding — other than a cross-complaint — for enforcement of the Davis-Stirling Act, the Nonprofit Mutual Benefit Corporation Law, or our governing documents. Neither our association nor a member may file such an action in superior court unless the parties have first endeavored to submit the dispute to ADR. The requirement reaches actions solely for declaratory, injunctive, or writ relief, or for that relief together with a claim for monetary damages not exceeding the small claims jurisdictional limits stated in Code of Civil Procedure §§116.220 and 116.221. It does not apply to a small claims action and, except as otherwise provided by law, does not apply to an assessment dispute.
+
+*The Request for Resolution (§5935).* Before filing, the prospective plaintiff serves a written *Request for Resolution* on the other party. It must include a brief description of the dispute, a request for ADR, and a notice that the recipient has 30 days to respond or the request is deemed rejected. If the recipient is a member, a copy of this article (§§5925–5965) must be included. Silence for 30 days counts as rejection. If the request is accepted, ADR must be completed within 90 days after acceptance unless the parties extend that period by written stipulation. The parties select the format and the neutral, and they bear the costs of the ADR.
+
+*Tolling and filing (§§5945, 5950).* Serving a Request for Resolution before the applicable limitations period expires tolls that period during the 30-day response window and, if ADR is accepted, while ADR is conducted. When the enforcement action is filed, the filing party must file a certificate with the initial pleading stating that ADR was completed, that another party did not accept the terms offered for ADR, or that preliminary or temporary injunctive relief is necessary. Omitting the certificate is grounds for a demurrer or motion to strike.
+
+*After filing (§§5955, 5960).* The parties may stipulate to send a filed case to ADR, and the action is stayed while that occurs. Where attorney's fees may be awarded under §5975(c), the court may consider whether a party's refusal to participate in ADR before filing was reasonable.
+
+*Annual notice (§§5310(a)(6), 5965).* We must annually give members a summary of this article that specifically references it, in our annual policy statement, including this statutory language:
+
+"Failure of a member of the association to comply with the alternative dispute resolution requirements of Section 5930 of the Civil Code may result in the loss of the member's right to sue the association or another member of the association regarding enforcement of the governing documents or the applicable law."
+
+Check with counsel before initiating or responding to litigation; failure to satisfy a pre-suit ADR requirement can result in dismissal or recovery of the other side's legal fees.
+
+## What disputes are *not* suitable for IDR/ADR
+
+Some matters belong on a different track:
+
+- **Imminent threats to safety or property.** Use the enforcement process — and, where appropriate, civil authorities.
+- **Delinquency collection.** Follow the collection policy; ADR is generally not the first step.
+- **Disciplinary hearings for rule violations.** Use the hearing process described in [*Rules creation and enforcement*](#rules_enforcement) — not IDR.
+- **Insurance claims and litigation.** Coordinate with the carrier and counsel; do not commit the Association in IDR to positions that affect coverage.
+
+## Practical tips
+
+- **Be even-handed.** A member who senses the Board has prejudged the matter is unlikely to settle.
+- **Do not negotiate in public.** ADR and IDR work because they are confidential and exploratory; conducting them at an open meeting freezes positions.
+- **Confirm authority.** Whoever represents the Association in ADR should know the Board's authorized settlement range. Coming back to the Board to ratify each tentative agreement breeds frustration.
+- **Document the outcome.** A handshake resolution that no one writes down becomes the source of next year's dispute.
+- **Use counsel for non-routine matters.** A short pre-mediation conversation with the Association attorney prevents many missteps.
+
+## After the dispute
+
+When a dispute concludes, capture any lessons learned:
+
+- Did a rule, standard, or procedure produce the dispute? Should it be revised?
+- Did the disclosure or notification process fail? Can it be improved?
+- Did the Board's tone contribute to escalation? What can we do differently next time?
+
+A Board that learns from disputes has fewer of them.
+
+___
 \newpage
 
 # Our Community Manager
@@ -3177,6 +3207,7 @@ Interviewer's overall impressions of responder and response:
 
 <br><br>
 
+___
 \newpage
 
 # Acknowledgments

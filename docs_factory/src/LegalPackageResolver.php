@@ -19,7 +19,7 @@ namespace HOAKit;
  *   {topic}.md
  *
  * Topic key format: "category/sub_key"
- *   e.g. "open_meeting/notice_requirement", "corp_structure/quasi_government"
+ *   e.g. "meetings/notice_requirement", "corp_structure/quasi_government"
  *
  * Context Entry files may contain HOA Kit template expressions ({variables}, {ifThen(...)}, etc.)
  * which are evaluated in context at the time the surrounding template is processed.
@@ -85,7 +85,7 @@ class LegalPackageResolver
     /**
      * Resolve and return an insert for the given topic key.
      *
-     * @param string $topicKey     e.g. "open_meeting/notice_requirement"
+     * @param string $topicKey     e.g. "meetings/notice_requirement"
      * @param string $jKey         Jurisdiction key e.g. "us/ca" (from jurisdictionKey())
      * @param string $fallbackKey  Optional explicit fallback topic key if primary not found
      * @return string              Resolved markdown content, or "" if not found anywhere
@@ -111,7 +111,7 @@ class LegalPackageResolver
     /**
      * Return true if any tier has a Context Entry for this topic+jurisdiction.
      *
-     * @param string $topicKey  e.g. "open_meeting/executive_session"
+     * @param string $topicKey  e.g. "meetings/executive_session"
      * @param string $jKey      Jurisdiction key e.g. "us/ca"
      * @return bool
      */
@@ -125,7 +125,7 @@ class LegalPackageResolver
      * Return version/effective-date string for the tier that would serve this topic.
      * Format: "us.ca v1.0 eff.2025-01-01" or "not found"
      *
-     * @param string $topicKey  e.g. "open_meeting/notice_requirement"
+     * @param string $topicKey  e.g. "meetings/notice_requirement"
      * @param string $jKey      Jurisdiction key e.g. "us/ca"
      * @return string
      */

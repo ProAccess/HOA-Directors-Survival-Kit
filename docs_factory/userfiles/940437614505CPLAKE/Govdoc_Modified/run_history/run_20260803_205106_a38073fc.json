@@ -23,7 +23,7 @@
         "none": 11
     },
     "topics": {
-        "disclosure/annual_disclosure": {
+        "disclosures/annual_disclosure": {
             "status": "unchanged",
             "conflicts": 0
         },
@@ -52,17 +52,17 @@
             "conflicts": 0,
             "source": "result_cache"
         },
-        "open_meeting/member_participation": {
+        "meetings/member_participation": {
             "status": "unchanged",
             "conflicts": 0,
             "source": "result_cache"
         },
-        "open_meeting/virtual_meetings": {
+        "meetings/virtual_meetings": {
             "status": "unchanged",
             "conflicts": 0,
             "source": "result_cache"
         },
-        "reserve/funding_standard": {
+        "reserves/funding_standard": {
             "status": "unchanged",
             "conflicts": 0,
             "source": "result_cache"
@@ -71,7 +71,7 @@
             "status": "unchanged",
             "conflicts": 0
         },
-        "arc/decision_timeline": {
+        "architectural/decision_timeline": {
             "status": "unchanged",
             "conflicts": 0,
             "source": "result_cache"

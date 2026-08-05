@@ -710,6 +710,10 @@ if (!defined('APP_ROOT')) {
 
         const templateName = window.currentTemplateData.name;
         const authorId = window.HOA_CONFIG?.session?.authorId || window.HOA_CONFIG?.session?.uid || '1';
+        let requiresAdminSubmission = false;
+        let authorEmail = '';
+        let packageZipPath = '';
+        let packageZipName = '';
         console.log('✅ Template data found:', {
             templateName,
             authorId
@@ -733,12 +737,8 @@ if (!defined('APP_ROOT')) {
                 console.log('📥 Auth check result:', authResult);
 
                 if (!authResult.authorized) {
-                    console.error('❌ User not authorized:', authResult.message);
-                    showAlert('You must be a registered user with author privileges and approved to publish in order to publish a template.',
-                        'Registered and approved author not found',
-                        'error');
-                    console.log('📤 ========== SUBMIT PACKAGE FAILED (NOT AUTHORIZED) ==========');
-                    return;
+                    console.warn('⚠️ User is not approved for direct publishing; package will be emailed to admin instead.');
+                    requiresAdminSubmission = true;
                 }
                 console.log('✅ Author privileges verified');
             } else {
@@ -793,8 +793,70 @@ if (!defined('APP_ROOT')) {
                     return;
                 }
                 console.log('✅ Package verified complete (zip and folder exist)');
+                packageZipPath = checkResult.zipPath || '';
+                packageZipName = expectedZipFile;
             } else {
                 console.warn('⚠️ Could not verify file existence, proceeding anyway...');
+            }
+
+            if (requiresAdminSubmission) {
+                console.log('📤 Step 4: Resolving sender email from profile...');
+                try {
+                    const userInfoResponse = await fetch('/docs_factory/utilities/file_functions.php', {
+                        method: 'POST',
+                        body: new URLSearchParams({ action: 'getUserInfo' })
+                    });
+
+                    if (userInfoResponse.ok) {
+                        const userInfoResult = await userInfoResponse.json();
+                        authorEmail = String(userInfoResult?.data?.email_author || '').trim();
+                    }
+                } catch (e) {
+                    console.warn('⚠️ Could not load profile email for admin submission:', e);
+                }
+
+                if (!authorEmail) {
+                    authorEmail = String(HOA_CONFIG?.session?.loginEmail || HOA_CONFIG?.session?.userEmail || '').trim();
+                }
+
+                if (!authorEmail) {
+                    showAlert('Unable to determine the sender email from your profile.', 'Package Submission Failed', 'error');
+                    console.log('📤 ========== ADMIN SUBMISSION FAILED (MISSING EMAIL) ==========');
+                    return;
+                }
+
+                console.log('📤 Step 5: Emailing package ZIP to admin for review...');
+                const adminFormData = new FormData();
+                adminFormData.append('action', 'submitPackageToAdmin');
+                adminFormData.append('templateName', templateName);
+                adminFormData.append('authorEmail', authorEmail);
+                adminFormData.append('zipPath', packageZipPath);
+                adminFormData.append('zipLabel', packageZipName);
+
+                const adminResponse = await fetch('/docs_factory/utilities/submit_package_to_admin.php', {
+                    method: 'POST',
+                    body: adminFormData
+                });
+
+                if (!adminResponse.ok) {
+                    throw new Error('Failed to send package ZIP to admin');
+                }
+
+                const adminResult = await adminResponse.json();
+                if (!adminResult.success) {
+                    throw new Error(adminResult.message || 'Failed to send package ZIP to admin');
+                }
+
+                showAlert(
+                    'Your package was created and emailed to the administrator for review.',
+                    'Package Submitted',
+                    'success'
+                );
+                document.getElementById('finalizeCheckmark').style.visibility = 'visible';
+                document.getElementById('packageCheckmark').style.visibility = 'visible';
+                document.getElementById('submitCheckmark').style.visibility = 'visible';
+                console.log('📤 ========== ADMIN PACKAGE SUBMISSION SUCCESS ==========');
+                return;
             }
 
             // Step 3: Check if publication already exists for this author
@@ -946,6 +1008,34 @@ if (!defined('APP_ROOT')) {
             } catch (publishError) {
                 console.error('❌ Exception during catalog publication:', publishError);
                 publicationMessage = 'Publication encountered an error: ' + publishError.message;
+            }
+
+            if (publicationSuccess && !requiresAdminSubmission) {
+                console.log('📤 Step 6: Sending self-publish notice to admin...');
+                try {
+                    const selfPublishFormData = new FormData();
+                    selfPublishFormData.append('action', 'selfPublishNotice');
+                    selfPublishFormData.append('authorId', authorId);
+                    selfPublishFormData.append('publicationName', templateName);
+
+                    const selfPublishResponse = await fetch('/docs_factory/utilities/submit_self_publish_to_admin.php', {
+                        method: 'POST',
+                        body: selfPublishFormData
+                    });
+
+                    if (!selfPublishResponse.ok) {
+                        throw new Error('Failed to send self-publish notice to admin');
+                    }
+
+                    const selfPublishResult = await selfPublishResponse.json();
+                    if (!selfPublishResult.success) {
+                        throw new Error(selfPublishResult.message || 'Failed to send self-publish notice to admin');
+                    }
+
+                    console.log('✅ Self-publish notice sent to admin');
+                } catch (selfPublishError) {
+                    console.warn('⚠️ Self-publish admin notice failed:', selfPublishError);
+                }
             }
 
             // Step 5: Send email notification with publication results

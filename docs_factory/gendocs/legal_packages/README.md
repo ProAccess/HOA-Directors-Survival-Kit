@@ -14,7 +14,7 @@ Author-layer content takes priority over this system base.
 
 ## Resolution chain
 
-When a template calls `{contextTopic("open_meeting/notice_requirement")}`, the system searches in this order and uses the first file found:
+When a template calls `{contextTopic("meetings/notice_requirement")}`, the system searches in this order and uses the first file found:
 
 ```
 author layer: us/ca  →  author layer: us/default  →  author layer: global/default
@@ -41,7 +41,7 @@ legal_packages/
     │       ├── fiduciary/
     │       │   ├── standard_of_care.md
     │       │   └── duties_overview.md
-    │       └── open_meeting/
+    │       └── meetings/
     │           ├── notice_requirement.md
     │           └── overview.md
     ├── us/
@@ -49,7 +49,7 @@ legal_packages/
     │   └── ca/                            ← California-specific overrides
     │       ├── rules.json
     │       ├── fiduciary/
-    │       ├── open_meeting/
+    │       ├── meetings/
     │       ├── corp_structure/
     │       └── election/
     └── au/
@@ -79,13 +79,13 @@ Format: `"category/sub_key"` — matches the path inside the jurisdiction folder
 | Category | Sub-keys available |
 |---|---|
 | `fiduciary` | `standard_of_care`, `duty_of_loyalty`, `due_diligence`, `business_judgment`, `liability_exposure` |
-| `open_meeting` | `notice_requirement`, `overview`, `executive_session`, `member_participation`, `minutes_requirement` |
+| `meetings` | `notice_requirement`, `overview`, `executive_session`, `member_participation`, `minutes_requirement` |
 | `election` | `timeline`, `ballot_requirements`, `inspector`, `quorum`, `candidate_eligibility` |
 | `enforcement` | `due_process`, `fine_schedule`, `idrs`, `adrs` |
-| `reserve` | `study_requirement`, `funding_standard`, `disclosure` |
-| `disclosure` | `annual_disclosure`, `resale_disclosure`, `assessment_disclosure` |
+| `reserves` | `study_requirement`, `funding_standard`, `disclosure` |
+| `disclosures` | `annual_disclosure`, `resale_disclosure`, `assessment_disclosure` |
 | `corp_structure` | `entity_type`, `quasi_government`, `mutual_benefit`, `governing_hierarchy`, `transparency` |
-| `arc` | `approval_authority`, `decision_timeline`, `appeal_rights` |
+| `architectural` | `approval_authority`, `decision_timeline`, `appeal_rights` |
 
 Adding a new sub-key requires no code changes — create the file and it becomes available automatically.
 
@@ -94,10 +94,10 @@ Adding a new sub-key requires no code changes — create the file and it becomes
 ## Template functions
 
 ```
-{contextTopic("open_meeting/notice_requirement")}
+{contextTopic("meetings/notice_requirement")}
 {contextTopic("corp_structure/quasi_government")}
-{legalExists("open_meeting/executive_session")}
-{legalVersion("open_meeting/notice_requirement")}
+{legalExists("meetings/executive_session")}
+{legalVersion("meetings/notice_requirement")}
 ```
 
 Notes:
@@ -127,7 +127,7 @@ This keeps legal text accurate across different HOA profiles and reduces templat
 For nuanced prose that deterministic snippets cannot cover, authors mark sections in their templates:
 
 ```markdown
-<!-- LEGAL:START open_meeting/overview -->
+<!-- LEGAL:START meetings/overview -->
 The Board of Directors of {assn_name} conducts its meetings under the transparency 
 requirements applicable to homeowners associations in {state}. This means...
 <!-- LEGAL:END -->

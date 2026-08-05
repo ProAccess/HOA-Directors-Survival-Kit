@@ -11,22 +11,23 @@
         "rules/amendment_procedures",
         "election/ballot_requirements",
         "election/quorum",
-        "open_meeting/executive_session",
-        "open_meeting/notice_requirement",
-        "open_meeting/minutes_requirement",
-        "reserve/study_requirement",
+        "meetings/executive_session",
+        "meetings/notice_requirement",
+        "meetings/minutes_requirement",
+        "reserves/study_requirement",
         "enforcement/idrs",
         "corp_structure/quasi_government",
-        "disclosure/assessment_disclosure",
+        "disclosures/assessment_disclosure",
         "assessments/general_and_notices",
         "assessments/special_assessment_procedures",
         "enforcement/due_process",
         "rules/enforcement_consistency",
-        "arc/approval_authority",
-        "arc/appeal_rights"
+        "architectural/approval_authority",
+        "architectural/appeal_rights",
+        "reserves/funding_standard"
     ],
     "conflicts": {
-        "disclosure/assessment_disclosure": [
+        "disclosures/assessment_disclosure": [
             {
                 "source": "CC&Rs Article IV",
                 "text": "Such lien, when delinquent, may be enforced by sale by the Association ... after failure of the owner to pay such assessment",
@@ -39,5 +40,5 @@
             }
         ]
     },
-    "last_extraction": "2026-08-03T01:17:00+00:00"
+    "last_extraction": "2026-08-05T00:21:17+00:00"
 }

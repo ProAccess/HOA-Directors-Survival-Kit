@@ -36,15 +36,15 @@ $runId = 'selftest-' . date('Ymd-His');
 $ledger = new CompositionLedger($assnId, $docFolder, $runId);
 
 $entries = [
-    'arc/approval_authority' => "The board holds final authority over architectural applications under Civil Code §4765. "
+    'architectural/approval_authority' => "The board holds final authority over architectural applications under Civil Code §4765. "
         . "An owner must submit a written application before beginning any exterior change. "
         . "The board must act in good faith and apply the standards consistently across all owners.",
 
-    'arc/decision_timeline' => "The board must act on a completed architectural application within the period set by Civil Code §4765. "
+    'architectural/decision_timeline' => "The board must act on a completed architectural application within the period set by Civil Code §4765. "
         . "An owner must submit a written application before beginning any exterior change. "
         . "If the board does not act, the owner should treat the lapse as a procedural failure rather than an automatic approval.",
 
-    'reserve/study_requirement' => "A reserve study must be prepared and reviewed at least once every three years. "
+    'reserves/study_requirement' => "A reserve study must be prepared and reviewed at least once every three years. "
         . "The study identifies major components, their remaining useful life, and the cost of replacement. "
         . "Directors use it to set funding levels that avoid sudden special assessments.",
 ];
@@ -57,22 +57,22 @@ foreach ($entries as $topicKey => $content) {
 // The same entry placed twice must yield two distinct records, otherwise the two
 // occurrences can never diverge.
 $duplicateSentinel = $ledger->recordEntry(
-    'reserve/study_requirement',
+    'reserves/study_requirement',
     'us/ca',
     'system_jurisdiction',
-    $entries['reserve/study_requirement']
+    $entries['reserves/study_requirement']
 );
 
 $markdown = "# Directors Handbook\n\n"
     . "## Architectural Review\n\n"
     . "### Who Decides\n\n"
     . "Every association needs a predictable way to answer requests about exterior changes.\n\n"
-    . $sentinels['arc/approval_authority'] . "\n\n"
+    . $sentinels['architectural/approval_authority'] . "\n\n"
     . "Owners deserve to know how long a decision will take.\n\n"
-    . $sentinels['arc/decision_timeline'] . "\n\n"
+    . $sentinels['architectural/decision_timeline'] . "\n\n"
     . "## Reserves\n\n"
     . str_repeat("Reserve planning is the least glamorous and most consequential work a board does. ", 40) . "\n\n"
-    . $sentinels['reserve/study_requirement'] . "\n\n"
+    . $sentinels['reserves/study_requirement'] . "\n\n"
     . "Boards sometimes restate the reserve rule later in the same chapter.\n\n"
     . $duplicateSentinel . "\n";
 
@@ -88,7 +88,7 @@ $failures = [];
 if ((int)$prescan['stats']['occurrence_count'] !== 4) {
     $failures[] = 'Expected 4 occurrences, got ' . (int)$prescan['stats']['occurrence_count'];
 }
-if ($duplicateSentinel === $sentinels['reserve/study_requirement']) {
+if ($duplicateSentinel === $sentinels['reserves/study_requirement']) {
     $failures[] = 'Duplicate placement reused the same sentinel; occurrences cannot diverge.';
 }
 if ((int)$prescan['stats']['duplicate_content_placements'] !== 1) {

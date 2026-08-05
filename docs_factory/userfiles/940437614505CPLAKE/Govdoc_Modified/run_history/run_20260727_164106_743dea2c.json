@@ -22,11 +22,11 @@
         "invalid_json": 6
     },
     "topics": {
-        "disclosure/annual_disclosure": {
+        "disclosures/annual_disclosure": {
             "status": "unchanged",
             "conflicts": 0
         },
-        "disclosure/assessment_disclosure": {
+        "disclosures/assessment_disclosure": {
             "status": "error",
             "error": "Invalid AI JSON response",
             "error_class": "invalid_json",

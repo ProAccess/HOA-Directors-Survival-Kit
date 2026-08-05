@@ -1,6 +1,6 @@
 # California Civil Code § 5300
 
-- Topic: disclosure/annual_disclosure
+- Topic: disclosures/annual_disclosure
 - Article URL: https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=4.&title=&part=5.&chapter=6.&article=7.
 - Section URL: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5300.&article=1.
 - Retrieved at: 2026-05-29T05:07:16+00:00

@@ -446,11 +446,11 @@ class GovdocModifiedService
             '{"status":"modified","entry":"... integrated HOA language ... (CC&Rs Article 5, Section 5).","conflicts":[{"source":"CC&Rs Article 8, Section 2","text":"brief conflicting quote","reason":"Conflicts with current statute for this in-scope topic."}]}',
             '',
             'EXAMPLE OF SCOPE DISCIPLINE:',
-            '- If TOPIC is "disclosure/assessment_disclosure" (meaning "disclosure" is the topic and "assessment_disclosure" is the subtopic), include only ASSESSMENT disclosure-related material (e.g., collection policy, lien language, delinquency notice references).',
-            '- For that topic, you would exclude discussion related to architectural review and approval, which may appear nearby in the CC&Rs and Bylaws since architectural review rules are required to be disclosed in certain annual disclosures; those would belong under architectural/rules topics or a broader disclosure subtopic (e.g., disclosure/required_disclosures) if such a topic exists.',
+            '- If TOPIC is "disclosures/assessment_disclosure" (meaning "disclosures" is the topic and "assessment_disclosure" is the subtopic), include only ASSESSMENT disclosure-related material (e.g., collection policy, lien language, delinquency notice references).',
+            '- For that topic, you would exclude discussion related to architectural review and approval, which may appear nearby in the CC&Rs and Bylaws since architectural review rules are required to be disclosed in certain annual disclosures; those would belong under architectural/rules topics or a broader disclosure subtopic (e.g., disclosures/required_disclosures) if such a topic exists.',
             '',
             'EXAMPLE OF REQUIRED IN-SCOPE CONFLICT REPORTING:',
-            '- If TOPIC is "disclosure/assessment_disclosure" and governing documents cite repealed Civil Code for assessment-lien recordation, this IS in-scope and MUST be listed in the conflicts array, because it directly affects assessment collection/lien disclosure accuracy.',
+            '- If TOPIC is "disclosures/assessment_disclosure" and governing documents cite repealed Civil Code for assessment-lien recordation, this IS in-scope and MUST be listed in the conflicts array, because it directly affects assessment collection/lien disclosure accuracy.',
             '- Keep that conflict in the conflicts array even though you omit the outdated citation from the final rewritten entry text.',
         ]);
 
@@ -1349,14 +1349,14 @@ class GovdocModifiedService
         $synonyms = [
             'assessment' => ['assessment', 'assessments', 'lien', 'delinquent', 'collection'],
             'assessments' => ['assessment', 'assessments', 'lien', 'delinquent', 'collection'],
-            'disclosure' => ['disclosure', 'policy statement', 'annual policy', 'notice'],
+            'disclosures' => ['disclosures', 'policy statement', 'annual policy', 'notice'],
             'election' => ['election', 'ballot', 'inspector', 'candidate', 'quorum'],
             'enforcement' => ['enforcement', 'discipline', 'violation', 'hearing', 'idr', 'adr'],
             'meeting' => ['meeting', 'notice', 'executive session', 'minutes'],
-            'reserve' => ['reserve', 'study', 'funding'],
+            'reserves' => ['reserves', 'study', 'funding'],
             'fiduciary' => ['fiduciary', 'duty', 'care', 'loyalty'],
             'rules' => ['rule', 'rules', 'amendment', 'enforcement'],
-            'arc' => ['architectural', 'approval', 'committee', 'review'],
+            'architectural' => ['architectural', 'approval', 'committee', 'review'],
             'approval' => ['approval', 'architectural', 'committee', 'review'],
         ];
 

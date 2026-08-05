@@ -21,11 +21,11 @@
         "none": 3
     },
     "topics": {
-        "disclosure/annual_disclosure": {
+        "disclosures/annual_disclosure": {
             "status": "unchanged",
             "conflicts": 0
         },
-        "disclosure/assessment_disclosure": {
+        "disclosures/assessment_disclosure": {
             "status": "extracted",
             "conflicts": 0
         },

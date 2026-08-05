@@ -1231,7 +1231,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
                     <div style="min-width:220px;max-width:320px;flex:1">
                         <label for="coverageTopicFilter" class="mb-1"><strong>Topic filter:</strong></label>
-                        <input id="coverageTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosure">
+                        <input id="coverageTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosures">
                     </div>
                 </div>
                 <div id="coverageSummary" class="d-flex flex-wrap mb-3" style="gap:10px"></div>
@@ -1260,7 +1260,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
                     <div style="min-width:220px;max-width:320px;flex:1">
                         <label for="ecTopicFilter" class="mb-1"><strong>Topic filter:</strong></label>
-                        <input id="ecTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosure">
+                        <input id="ecTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosures">
                     </div>
                     <div class="ml-auto d-flex" style="gap:6px">
                         <button class="btn btn-sm btn-outline-primary" data-toggle="modal" data-target="#addTopicSubtopicModal" title="Add a new Topic/Subtopic identifier to the Jurisdiction Context Engine taxonomy and seed optional composition guidance.">
@@ -1675,7 +1675,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
                     <div style="min-width:220px;max-width:360px;flex:1">
                         <label for="mgTopicFilter" class="mb-1"><strong>Filter topic keys:</strong></label>
-                        <input id="mgTopicFilter" class="form-control form-control-sm" placeholder="e.g. assessments, fiduciary, disclosure">
+                        <input id="mgTopicFilter" class="form-control form-control-sm" placeholder="e.g. assessments, fiduciary, disclosures">
                     </div>
                     <div>
                         <button class="btn btn-sm btn-outline-secondary" id="btnMgRefresh" title="Reload manifest categories and Topic/Subtopic entries.">
@@ -1711,7 +1711,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
                     <div style="min-width:180px">
                         <label for="occCacheTopicFilter" class="mb-1"><strong>Topic/Subtopic:</strong></label>
-                        <input type="text" id="occCacheTopicFilter" class="form-control form-control-sm" placeholder="disclosure/annual_disclosure">
+                        <input type="text" id="occCacheTopicFilter" class="form-control form-control-sm" placeholder="disclosures/annual_disclosure">
                     </div>
                     <div style="min-width:90px">
                         <label for="occCacheLimit" class="mb-1"><strong>Limit:</strong></label>
@@ -1777,7 +1777,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:10px">
                     <div style="min-width:280px;max-width:420px;flex:1">
                         <label for="depsDocFilter" class="mb-1"><strong>Filter documents/resources:</strong></label>
-                        <input id="depsDocFilter" class="form-control form-control-sm" placeholder="e.g. Directors_Handbook, fiduciary, open_meeting">
+                        <input id="depsDocFilter" class="form-control form-control-sm" placeholder="e.g. Directors_Handbook, fiduciary, meetings">
                     </div>
                     <div class="form-check mb-0" style="padding-left:1.5rem;min-width:180px">
                         <input class="form-check-input" type="checkbox" id="depsSortByTopic" checked>
@@ -1859,7 +1859,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div class="form-row">
                         <div class="form-group col-6">
                             <label>Topic <span class="text-danger">*</span></label>
-                            <input type="text" id="newTopicCategory" class="form-control" placeholder="open_meeting" style="text-transform:lowercase">
+                            <input type="text" id="newTopicCategory" class="form-control" placeholder="meetings" style="text-transform:lowercase">
                             <small class="text-muted">lowercase letters, numbers, underscore, hyphen</small>
                         </div>
                         <div class="form-group col-6">
@@ -1881,7 +1881,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                     <div class="form-group">
                         <label>Seed topic defaults from <small class="text-muted">(optional)</small></label>
-                        <input type="text" id="newTopicSeedCategory" class="form-control" placeholder="e.g. open_meeting">
+                        <input type="text" id="newTopicSeedCategory" class="form-control" placeholder="e.g. meetings">
                     </div>
 
                     <div class="border rounded p-2" style="background:#f8f9fb">
@@ -10676,10 +10676,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const footer = document.createElement('div');
             footer.style.display = 'flex';
-            footer.style.justifyContent = 'flex-end';
+            footer.style.justifyContent = 'space-between';
+            footer.style.alignItems = 'center';
             footer.style.gap = '8px';
             footer.style.padding = '12px 16px';
             footer.style.borderTop = '1px solid #dee2e6';
+            const leftButtons = document.createElement('div');
+            leftButtons.style.display = 'flex';
+            leftButtons.style.gap = '8px';
+            leftButtons.style.flexWrap = 'wrap';
+            const rightButtons = document.createElement('div');
+            rightButtons.style.display = 'flex';
+            rightButtons.style.gap = '8px';
+            rightButtons.style.flexWrap = 'wrap';
             let defaultBtn = null;
             (buttons || []).forEach(button => {
                 const btn = document.createElement('button');
@@ -10689,11 +10698,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (button.title) btn.title = String(button.title);
                 if (button.ariaLabel) btn.setAttribute('aria-label', String(button.ariaLabel));
                 btn.addEventListener('click', button.onClick);
-                footer.appendChild(btn);
+                (button.align === 'left' ? leftButtons : rightButtons).appendChild(btn);
                 if (!defaultBtn && button.default) {
                     defaultBtn = btn;
                 }
             });
+
+            footer.appendChild(leftButtons);
+            footer.appendChild(rightButtons);
 
             panel.appendChild(header);
             panel.appendChild(body);
@@ -11864,6 +11876,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 bodyHtml: dialogMsg,
                 width: 'min(96vw, 1100px)',
                 buttons: [{
+                        text: 'Delete',
+                        class: 'btn btn-danger',
+                        align: 'left',
+                        onClick: _ecDeleteCurrentCell,
+                    }, {
                         text: 'Done',
                         class: 'btn btn-secondary',
                         onClick: _ecCloseDialog,
@@ -12013,6 +12030,48 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return true;
             } catch (e) {
                 alert('Save failed: ' + (e.message || String(e)));
+                return false;
+            }
+        }
+
+        async function _ecDeleteCurrentCell() {
+            const ctx = _ecState.editor;
+            const ta = document.getElementById('ecCellEditorText');
+            if (!ctx || !ta) return false;
+
+            const jKey = String(ctx.jurisdiction || _ecState.jurisdiction || '').trim();
+            const levelLabel = _ecDisplayNameForJKey(jKey) || jKey || 'selected level';
+            const topicLabel = String(ctx.topicKey || '(unknown topic)');
+            const kindLabel = (ctx.kind === 'section') ? 'section' : 'snippet';
+            const confirmMsg =
+                'Delete this Context Entry from ' + levelLabel + '?\n\n' +
+                'This will remove the ' + kindLabel + ' file for ' + topicLabel + ' at this specific jurisdiction tier only.\n' +
+                'Other jurisdiction levels, if any, will remain unchanged.\n\n' +
+                'This cannot be undone from this screen.';
+
+            if (!confirm(confirmMsg)) {
+                return false;
+            }
+
+            try {
+                await call('deleteFile', {
+                    jurisdiction: jKey,
+                    topic_key: ctx.topicKey,
+                    type: ctx.kind,
+                    layer: ctx.layer,
+                });
+
+                ctx.content = '';
+                ctx.isNew = true;
+                ctx.transferFromKind = null;
+
+                ecLoadContentGrid(_ecState.jurisdiction);
+
+                _ecState.suppressReturnOnClose = true;
+                _ecCloseDialog();
+                return true;
+            } catch (e) {
+                alert('Delete failed: ' + (e.message || String(e)));
                 return false;
             }
         }

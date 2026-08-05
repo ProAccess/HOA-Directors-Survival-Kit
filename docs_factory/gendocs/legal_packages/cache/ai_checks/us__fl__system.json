@@ -19,8 +19,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "arc/approval_authority",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/approval_authority_brief.md"
+                "topic_key": "architectural/approval_authority",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/architectural/approval_authority_brief.md"
             },
             "sources_consulted": [
                 {
@@ -30,9 +30,9 @@
                     "change_effective_date": "2026-05-30",
                     "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
                     "topic_keys": [
-                        "arc/approval_authority",
-                        "arc/decision_timeline",
-                        "arc/appeal_rights"
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "architectural/appeal_rights"
                     ]
                 }
             ],
@@ -74,8 +74,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "arc/decision_timeline",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/decision_timeline_brief.md"
+                "topic_key": "architectural/decision_timeline",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/architectural/decision_timeline_brief.md"
             },
             "sources_consulted": [
                 {
@@ -85,9 +85,9 @@
                     "change_effective_date": "2026-05-30",
                     "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
                     "topic_keys": [
-                        "arc/approval_authority",
-                        "arc/decision_timeline",
-                        "arc/appeal_rights"
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "architectural/appeal_rights"
                     ]
                 }
             ],
@@ -129,8 +129,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "arc/appeal_rights",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/appeal_rights_brief.md"
+                "topic_key": "architectural/appeal_rights",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/architectural/appeal_rights_brief.md"
             },
             "sources_consulted": [
                 {
@@ -140,9 +140,9 @@
                     "change_effective_date": "2026-05-30",
                     "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
                     "topic_keys": [
-                        "arc/approval_authority",
-                        "arc/decision_timeline",
-                        "arc/appeal_rights"
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "architectural/appeal_rights"
                     ]
                 }
             ],
@@ -349,8 +349,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "open_meeting/notice_requirement",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/open_meeting/notice_requirement_brief.md"
+                "topic_key": "meetings/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/meetings/notice_requirement_brief.md"
             },
             "sources_consulted": [
                 {
@@ -360,8 +360,8 @@
                     "change_effective_date": "2026-05-30",
                     "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
                     "topic_keys": [
-                        "open_meeting/notice_requirement",
-                        "open_meeting/member_participation",
+                        "meetings/notice_requirement",
+                        "meetings/member_participation",
                         "election/timeline"
                     ]
                 }
@@ -415,8 +415,8 @@
                     "change_effective_date": "2026-05-30",
                     "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
                     "topic_keys": [
-                        "open_meeting/notice_requirement",
-                        "open_meeting/member_participation",
+                        "meetings/notice_requirement",
+                        "meetings/member_participation",
                         "election/timeline"
                     ]
                 }
@@ -459,8 +459,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "disclosure/annual_disclosure",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosure/annual_disclosure_brief.md"
+                "topic_key": "disclosures/annual_disclosure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosures/annual_disclosure_brief.md"
             },
             "sources_consulted": [
                 {
@@ -470,8 +470,8 @@
                     "change_effective_date": "2026-05-30",
                     "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
                     "topic_keys": [
-                        "disclosure/annual_disclosure",
-                        "disclosure/resale_disclosure",
+                        "disclosures/annual_disclosure",
+                        "disclosures/resale_disclosure",
                         "corp_structure/transparency"
                     ]
                 }
@@ -514,8 +514,8 @@
             "level": "system",
             "entity": {
                 "type": "section",
-                "topic_key": "disclosure/annual_disclosure",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosure/annual_disclosure_full.md"
+                "topic_key": "disclosures/annual_disclosure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosures/annual_disclosure_full.md"
             },
             "sources_consulted": [
                 {
@@ -525,8 +525,8 @@
                     "change_effective_date": "2026-05-30",
                     "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
                     "topic_keys": [
-                        "disclosure/annual_disclosure",
-                        "disclosure/resale_disclosure",
+                        "disclosures/annual_disclosure",
+                        "disclosures/resale_disclosure",
                         "corp_structure/transparency"
                     ]
                 }
@@ -569,8 +569,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "reserve/funding_standard",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/reserve/funding_standard_brief.md"
+                "topic_key": "reserves/funding_standard",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/reserves/funding_standard_brief.md"
             },
             "sources_consulted": [
                 {
@@ -580,8 +580,8 @@
                     "change_effective_date": "2026-05-30",
                     "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
                     "topic_keys": [
-                        "reserve/funding_standard",
-                        "reserve/disclosure",
+                        "reserves/funding_standard",
+                        "reserves/disclosure",
                         "corp_structure/transparency"
                     ]
                 }
@@ -624,8 +624,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "open_meeting/notice_requirement",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/open_meeting/notice_requirement_brief.md"
+                "topic_key": "meetings/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/meetings/notice_requirement_brief.md"
             },
             "sources_consulted": [
                 {
@@ -637,7 +637,7 @@
                     "topic_keys": [
                         "election/timeline",
                         "election/ballot_requirements",
-                        "open_meeting/notice_requirement"
+                        "meetings/notice_requirement"
                     ]
                 }
             ],
@@ -692,7 +692,7 @@
                     "topic_keys": [
                         "election/timeline",
                         "election/ballot_requirements",
-                        "open_meeting/notice_requirement"
+                        "meetings/notice_requirement"
                     ]
                 }
             ],
@@ -747,7 +747,7 @@
                     "topic_keys": [
                         "election/timeline",
                         "election/ballot_requirements",
-                        "open_meeting/notice_requirement"
+                        "meetings/notice_requirement"
                     ]
                 }
             ],
@@ -912,7 +912,7 @@
                     "topic_keys": [
                         "fiduciary/standard_of_care",
                         "fiduciary/business_judgment",
-                        "disclosure/annual_disclosure"
+                        "disclosures/annual_disclosure"
                     ]
                 }
             ],
@@ -967,7 +967,7 @@
                     "topic_keys": [
                         "fiduciary/standard_of_care",
                         "fiduciary/business_judgment",
-                        "disclosure/annual_disclosure"
+                        "disclosures/annual_disclosure"
                     ]
                 }
             ],
@@ -1009,8 +1009,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "disclosure/annual_disclosure",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosure/annual_disclosure_brief.md"
+                "topic_key": "disclosures/annual_disclosure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosures/annual_disclosure_brief.md"
             },
             "sources_consulted": [
                 {
@@ -1022,7 +1022,7 @@
                     "topic_keys": [
                         "fiduciary/standard_of_care",
                         "fiduciary/business_judgment",
-                        "disclosure/annual_disclosure"
+                        "disclosures/annual_disclosure"
                     ]
                 }
             ],
@@ -1064,8 +1064,8 @@
             "level": "system",
             "entity": {
                 "type": "section",
-                "topic_key": "disclosure/annual_disclosure",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosure/annual_disclosure_full.md"
+                "topic_key": "disclosures/annual_disclosure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosures/annual_disclosure_full.md"
             },
             "sources_consulted": [
                 {
@@ -1077,7 +1077,7 @@
                     "topic_keys": [
                         "fiduciary/standard_of_care",
                         "fiduciary/business_judgment",
-                        "disclosure/annual_disclosure"
+                        "disclosures/annual_disclosure"
                     ]
                 }
             ],
@@ -1131,8 +1131,8 @@
                     "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
                     "topic_keys": [
                         "fiduciary/duty_of_loyalty",
-                        "open_meeting/member_participation",
-                        "disclosure/resale_disclosure"
+                        "meetings/member_participation",
+                        "disclosures/resale_disclosure"
                     ]
                 }
             ],
@@ -1174,8 +1174,8 @@
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "open_meeting/notice_requirement",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/open_meeting/notice_requirement_brief.md"
+                "topic_key": "meetings/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/meetings/notice_requirement_brief.md"
             },
             "sources_consulted": [
                 {
@@ -1185,9 +1185,9 @@
                     "change_effective_date": "2026-05-30",
                     "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
                     "topic_keys": [
-                        "open_meeting/notice_requirement",
+                        "meetings/notice_requirement",
                         "enforcement/adrs",
-                        "disclosure/assessment_disclosure"
+                        "disclosures/assessment_disclosure"
                     ]
                 }
             ],
@@ -1240,9 +1240,9 @@
                     "change_effective_date": "2026-05-30",
                     "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
                     "topic_keys": [
-                        "open_meeting/notice_requirement",
+                        "meetings/notice_requirement",
                         "enforcement/adrs",
-                        "disclosure/assessment_disclosure"
+                        "disclosures/assessment_disclosure"
                     ]
                 }
             ],

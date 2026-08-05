@@ -5,7 +5,7 @@
     "annual_review_month": "January",
     "annual_review_note": "Most US state statutes take effect January 1. Schedule annual review each December to catch changes effective the following January.",
     "topic_categories": {
-        "arc": {
+        "architectural": {
             "description": "Architectural review committee authority and procedures",
             "topic_keys": {
                 "appeal_rights": "Member appeal rights for denied applications",
@@ -30,7 +30,7 @@
                 "transparency": "Openness and transparency obligations beyond open meeting law"
             }
         },
-        "disclosure": {
+        "disclosures": {
             "description": "Member and buyer disclosure obligations",
             "topic_keys": {
                 "annual_disclosure": "Required annual disclosure package contents and deadline",
@@ -67,7 +67,7 @@
                 "standard_of_care": "Applicable legal standard for director duty of care"
             }
         },
-        "open_meeting": {
+        "meetings": {
             "description": "Board meeting transparency, notice, executive session rules",
             "topic_keys": {
                 "executive_session": "Permitted topics and procedures for closed executive sessions",
@@ -77,10 +77,10 @@
                 "virtual_meetings": "Authority and considerations for virtual and hybrid meetings"
             }
         },
-        "reserve": {
+        "reserves": {
             "description": "Reserve funding, studies, and disclosure requirements",
             "topic_keys": {
-                "disclosure": "Reserve disclosure to members and prospective buyers",
+                "disclosures": "Reserve disclosure to members and prospective buyers",
                 "funding_standard": "Required funding level or percentage",
                 "study_requirement": "Mandatory reserve study frequency and scope"
             }

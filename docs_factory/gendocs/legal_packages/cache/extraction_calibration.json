@@ -3,7 +3,7 @@
         "anthropic|claude-opus-4-8": {
             "samples": [
                 {
-                    "topic": "disclosure/assessment_disclosure",
+                    "topic": "disclosures/assessment_disclosure",
                     "attempt": 1,
                     "ok": false,
                     "truncated": true,
@@ -14,7 +14,7 @@
                     "at": "2026-07-31T07:17:29+00:00"
                 },
                 {
-                    "topic": "disclosure/assessment_disclosure",
+                    "topic": "disclosures/assessment_disclosure",
                     "attempt": 2,
                     "ok": false,
                     "truncated": true,
@@ -25,7 +25,7 @@
                     "at": "2026-07-31T07:17:51+00:00"
                 },
                 {
-                    "topic": "disclosure/assessment_disclosure",
+                    "topic": "disclosures/assessment_disclosure",
                     "attempt": 1,
                     "ok": false,
                     "truncated": true,
@@ -36,7 +36,7 @@
                     "at": "2026-07-31T07:23:06+00:00"
                 },
                 {
-                    "topic": "disclosure/assessment_disclosure",
+                    "topic": "disclosures/assessment_disclosure",
                     "attempt": 2,
                     "ok": false,
                     "truncated": true,
@@ -47,7 +47,7 @@
                     "at": "2026-07-31T07:23:30+00:00"
                 },
                 {
-                    "topic": "disclosure/assessment_disclosure",
+                    "topic": "disclosures/assessment_disclosure",
                     "attempt": 1,
                     "ok": false,
                     "truncated": true,
@@ -58,7 +58,7 @@
                     "at": "2026-07-31T07:23:59+00:00"
                 },
                 {
-                    "topic": "disclosure/assessment_disclosure",
+                    "topic": "disclosures/assessment_disclosure",
                     "attempt": 2,
                     "ok": false,
                     "truncated": true,
@@ -69,7 +69,7 @@
                     "at": "2026-07-31T07:24:28+00:00"
                 },
                 {
-                    "topic": "disclosure/assessment_disclosure",
+                    "topic": "disclosures/assessment_disclosure",
                     "attempt": 1,
                     "ok": false,
                     "truncated": true,
@@ -80,7 +80,7 @@
                     "at": "2026-07-31T07:25:12+00:00"
                 },
                 {
-                    "topic": "disclosure/assessment_disclosure",
+                    "topic": "disclosures/assessment_disclosure",
                     "attempt": 2,
                     "ok": false,
                     "truncated": true,
@@ -91,7 +91,7 @@
                     "at": "2026-07-31T07:25:41+00:00"
                 },
                 {
-                    "topic": "disclosure/assessment_disclosure",
+                    "topic": "disclosures/assessment_disclosure",
                     "attempt": 1,
                     "ok": false,
                     "truncated": true,
@@ -102,7 +102,7 @@
                     "at": "2026-07-31T07:26:24+00:00"
                 },
                 {
-                    "topic": "disclosure/assessment_disclosure",
+                    "topic": "disclosures/assessment_disclosure",
                     "attempt": 2,
                     "ok": false,
                     "truncated": true,
@@ -113,7 +113,7 @@
                     "at": "2026-07-31T07:26:47+00:00"
                 },
                 {
-                    "topic": "disclosure/assessment_disclosure",
+                    "topic": "disclosures/assessment_disclosure",
                     "attempt": 1,
                     "ok": false,
                     "truncated": true,
@@ -124,7 +124,7 @@
                     "at": "2026-07-31T07:36:04+00:00"
                 },
                 {
-                    "topic": "disclosure/assessment_disclosure",
+                    "topic": "disclosures/assessment_disclosure",
                     "attempt": 2,
                     "ok": false,
                     "truncated": true,
@@ -135,7 +135,7 @@
                     "at": "2026-07-31T07:36:32+00:00"
                 },
                 {
-                    "topic": "disclosure/assessment_disclosure",
+                    "topic": "disclosures/assessment_disclosure",
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
@@ -146,7 +146,7 @@
                     "at": "2026-07-31T07:42:46+00:00"
                 },
                 {
-                    "topic": "arc/approval_authority",
+                    "topic": "architectural/approval_authority",
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
@@ -201,7 +201,7 @@
                     "at": "2026-07-31T16:35:04+00:00"
                 },
                 {
-                    "topic": "open_meeting/member_participation",
+                    "topic": "meetings/member_participation",
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
@@ -234,7 +234,7 @@
                     "at": "2026-08-02T21:03:42+00:00"
                 },
                 {
-                    "topic": "arc/appeal_rights",
+                    "topic": "architectural/appeal_rights",
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
@@ -245,7 +245,7 @@
                     "at": "2026-08-02T21:04:59+00:00"
                 },
                 {
-                    "topic": "arc/approval_authority",
+                    "topic": "architectural/approval_authority",
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
@@ -256,7 +256,7 @@
                     "at": "2026-08-02T21:05:49+00:00"
                 },
                 {
-                    "topic": "disclosure/annual_disclosure",
+                    "topic": "disclosures/annual_disclosure",
                     "flow": "extraction",
                     "attempt": 1,
                     "ok": true,
@@ -278,13 +278,73 @@
                     "tokens_per_base_char": 0.35435,
                     "duration_ms": 13708,
                     "at": "2026-08-03T20:38:26+00:00"
+                },
+                {
+                    "topic": "disclosures/annual_disclosure",
+                    "flow": "extraction",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 4123,
+                    "output_tokens": 1338,
+                    "tokens_per_base_char": 0.32452,
+                    "duration_ms": 12494,
+                    "at": "2026-08-05T00:20:36+00:00"
+                },
+                {
+                    "topic": "architectural/decision_timeline",
+                    "flow": "extraction",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 716,
+                    "output_tokens": 327,
+                    "tokens_per_base_char": 0.4567,
+                    "duration_ms": 7243,
+                    "at": "2026-08-05T00:20:43+00:00"
+                },
+                {
+                    "topic": "meetings/member_participation",
+                    "flow": "extraction",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2330,
+                    "output_tokens": 770,
+                    "tokens_per_base_char": 0.33047,
+                    "duration_ms": 8536,
+                    "at": "2026-08-05T00:20:52+00:00"
+                },
+                {
+                    "topic": "meetings/virtual_meetings",
+                    "flow": "extraction",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2637,
+                    "output_tokens": 878,
+                    "tokens_per_base_char": 0.33295,
+                    "duration_ms": 12226,
+                    "at": "2026-08-05T00:21:04+00:00"
+                },
+                {
+                    "topic": "reserves/funding_standard",
+                    "flow": "extraction",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2586,
+                    "output_tokens": 1010,
+                    "tokens_per_base_char": 0.39056,
+                    "duration_ms": 13347,
+                    "at": "2026-08-05T00:21:17+00:00"
                 }
             ]
         },
         "anthropic|claude-opus-5-0": {
             "samples": [
                 {
-                    "topic": "disclosure/annual_disclosure",
+                    "topic": "disclosures/annual_disclosure",
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
@@ -295,7 +355,7 @@
                     "at": "2026-08-03T01:14:03+00:00"
                 },
                 {
-                    "topic": "disclosure/annual_disclosure",
+                    "topic": "disclosures/annual_disclosure",
                     "attempt": 2,
                     "ok": true,
                     "truncated": false,
@@ -361,7 +421,7 @@
                     "at": "2026-08-03T01:15:07+00:00"
                 },
                 {
-                    "topic": "open_meeting/member_participation",
+                    "topic": "meetings/member_participation",
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
@@ -372,7 +432,7 @@
                     "at": "2026-08-03T01:15:18+00:00"
                 },
                 {
-                    "topic": "open_meeting/virtual_meetings",
+                    "topic": "meetings/virtual_meetings",
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
@@ -383,7 +443,7 @@
                     "at": "2026-08-03T01:15:30+00:00"
                 },
                 {
-                    "topic": "reserve/funding_standard",
+                    "topic": "reserves/funding_standard",
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
@@ -394,7 +454,7 @@
                     "at": "2026-08-03T01:15:54+00:00"
                 },
                 {
-                    "topic": "reserve/funding_standard",
+                    "topic": "reserves/funding_standard",
                     "attempt": 2,
                     "ok": false,
                     "truncated": true,
@@ -427,7 +487,7 @@
                     "at": "2026-08-03T01:16:41+00:00"
                 },
                 {
-                    "topic": "arc/decision_timeline",
+                    "topic": "architectural/decision_timeline",
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
@@ -438,7 +498,7 @@
                     "at": "2026-08-03T01:16:47+00:00"
                 },
                 {
-                    "topic": "arc/appeal_rights",
+                    "topic": "architectural/appeal_rights",
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
@@ -449,7 +509,7 @@
                     "at": "2026-08-03T01:17:00+00:00"
                 },
                 {
-                    "topic": "disclosure/annual_disclosure",
+                    "topic": "disclosures/annual_disclosure",
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
@@ -460,7 +520,7 @@
                     "at": "2026-08-03T01:37:38+00:00"
                 },
                 {
-                    "topic": "disclosure/annual_disclosure",
+                    "topic": "disclosures/annual_disclosure",
                     "attempt": 2,
                     "ok": true,
                     "truncated": false,
@@ -493,7 +553,7 @@
                     "at": "2026-08-03T01:38:16+00:00"
                 },
                 {
-                    "topic": "disclosure/annual_disclosure",
+                    "topic": "disclosures/annual_disclosure",
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
@@ -504,7 +564,7 @@
                     "at": "2026-08-03T03:04:59+00:00"
                 },
                 {
-                    "topic": "disclosure/annual_disclosure",
+                    "topic": "disclosures/annual_disclosure",
                     "attempt": 2,
                     "ok": true,
                     "truncated": false,
@@ -537,7 +597,7 @@
                     "at": "2026-08-03T03:05:33+00:00"
                 },
                 {
-                    "topic": "disclosure/annual_disclosure",
+                    "topic": "disclosures/annual_disclosure",
                     "flow": "extraction",
                     "attempt": 1,
                     "ok": true,
@@ -549,7 +609,7 @@
                     "at": "2026-08-03T20:10:14+00:00"
                 },
                 {
-                    "topic": "disclosure/annual_disclosure",
+                    "topic": "disclosures/annual_disclosure",
                     "flow": "extraction",
                     "attempt": 2,
                     "ok": true,
@@ -585,7 +645,7 @@
                     "at": "2026-08-03T20:10:48+00:00"
                 },
                 {
-                    "topic": "disclosure/annual_disclosure",
+                    "topic": "disclosures/annual_disclosure",
                     "flow": "extraction",
                     "attempt": 1,
                     "ok": true,
@@ -597,7 +657,7 @@
                     "at": "2026-08-03T20:24:47+00:00"
                 },
                 {
-                    "topic": "disclosure/annual_disclosure",
+                    "topic": "disclosures/annual_disclosure",
                     "flow": "extraction",
                     "attempt": 2,
                     "ok": true,
@@ -633,7 +693,7 @@
                     "at": "2026-08-03T20:25:19+00:00"
                 },
                 {
-                    "topic": "disclosure/annual_disclosure",
+                    "topic": "disclosures/annual_disclosure",
                     "flow": "extraction",
                     "attempt": 1,
                     "ok": true,

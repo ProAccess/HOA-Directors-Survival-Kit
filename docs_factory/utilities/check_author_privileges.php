@@ -83,7 +83,7 @@ try {
 
     error_log("✅ User found: uid=" . $user['uid'] . ", enable_publishing=" . $user['enable_publishing']);
 
-    // Check if publishing is enabled (non-zero)
+    // Publishing approval is driven solely by the enable_publishing flag.
     if (empty($user['enable_publishing']) || $user['enable_publishing'] == 0) {
         error_log("❌ User ID $authorId does not have publishing privileges (enable_publishing=0)");
         echo json_encode([

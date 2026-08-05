@@ -11,12 +11,12 @@ namespace HOAKit;
  *
  * ZONE MARKER SYNTAX (authors write this in templates):
  *
- *   <!-- LEGAL:START open_meeting/overview -->
+ *   <!-- LEGAL:START meetings/overview -->
  *   Prose that should be jurisdiction-tailored by AI when possible.
  *   May span multiple paragraphs. May contain profile variables already resolved.
  *   <!-- LEGAL:END -->
  *
- * The topic hint (e.g. "open_meeting/overview") uses the same category/sub_key
+ * The topic hint (e.g. "meetings/overview") uses the same category/sub_key
  * format as contextTopic() topic keys. It is used in the cache key and included in
  * the AI prompt for context.
  *
@@ -270,7 +270,7 @@ class LegalZoneProcessor
      *   - Do NOT ask it to add headings or change document structure.
      *
      * @param string $zoneContent The resolved markdown text inside the zone.
-     * @param string $topicHint   Topic key hint e.g. "open_meeting/overview".
+     * @param string $topicHint   Topic key hint e.g. "meetings/overview".
      * @param string $jKey        Jurisdiction key e.g. "us/ca".
      * @return string             Tailored markdown content (or original if AI unavailable).
      */

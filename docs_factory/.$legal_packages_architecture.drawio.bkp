@@ -55,7 +55,7 @@
         <mxCell id="author_rules" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#9673a6;fontSize=10;arcSize=15;" value="📋 rules.json&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;version, effective_date,&lt;br&gt;next_review_due, sources&lt;/font&gt;" vertex="1">
           <mxGeometry height="70" width="130" x="85" y="300" as="geometry" />
         </mxCell>
-        <mxCell id="author_topics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#9673a6;fontSize=10;" value="&lt;b&gt;Topic categories&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;open_meeting/&lt;br&gt;corp_structure/&lt;br&gt;fiduciary/&lt;br&gt;enforcement/&lt;br&gt;disclosure/&lt;br&gt;arc/&lt;/font&gt;" vertex="1">
+        <mxCell id="author_topics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#9673a6;fontSize=10;" value="&lt;b&gt;Topic categories&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;meetings/&lt;br&gt;corp_structure/&lt;br&gt;fiduciary/&lt;br&gt;enforcement/&lt;br&gt;disclosures/&lt;br&gt;architectural/&lt;/font&gt;" vertex="1">
           <mxGeometry height="90" width="155" x="292.5" y="300" as="geometry" />
         </mxCell>
         <mxCell id="author_snippet" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8daef;strokeColor=#9673a6;fontSize=10;" value="✏️ {sub_key}.snippet.md&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;Class A: short inline insert&lt;br&gt;(sentence to paragraph)&lt;/font&gt;" vertex="1">
@@ -137,7 +137,7 @@
         <mxCell id="sys_rules" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ebf5fb;strokeColor=#2980b9;fontSize=10;arcSize=15;" value="📋 rules.json&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;version, effective_date,&lt;br&gt;next_review_due, sources&lt;/font&gt;" vertex="1">
           <mxGeometry height="70" width="130" x="825" y="300" as="geometry" />
         </mxCell>
-        <mxCell id="sys_topics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ebf5fb;strokeColor=#2980b9;fontSize=10;" value="&lt;b&gt;Topic categories&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;open_meeting/&lt;br&gt;corp_structure/&lt;br&gt;fiduciary/&lt;br&gt;enforcement/&lt;br&gt;disclosure/&lt;br&gt;arc/&lt;/font&gt;" vertex="1">
+        <mxCell id="sys_topics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ebf5fb;strokeColor=#2980b9;fontSize=10;" value="&lt;b&gt;Topic categories&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;meetings/&lt;br&gt;corp_structure/&lt;br&gt;fiduciary/&lt;br&gt;enforcement/&lt;br&gt;disclosures/&lt;br&gt;architectural/&lt;/font&gt;" vertex="1">
           <mxGeometry height="90" width="130" x="975" y="295" as="geometry" />
         </mxCell>
         <mxCell id="sys_snippet" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d6eaf8;strokeColor=#2980b9;fontSize=10;" value="✏️ {sub_key}.snippet.md&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;Class A: short inline insert&lt;br&gt;(sentence to paragraph)&lt;/font&gt;" vertex="1">

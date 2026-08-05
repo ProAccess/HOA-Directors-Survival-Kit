@@ -1,6 +1,6 @@
 # California Civil Code § 5550
 
-- Topic: reserve/study_requirement
+- Topic: reserves/study_requirement
 - Article URL: https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=4.&title=&part=5.&chapter=7.&article=3.
 - Section URL: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5550.&article=1.
 - Retrieved at: 2026-05-29T05:07:17+00:00

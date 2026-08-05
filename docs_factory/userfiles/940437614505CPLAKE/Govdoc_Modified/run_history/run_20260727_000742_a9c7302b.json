@@ -23,11 +23,11 @@
         "invalid_json": 3
     },
     "topics": {
-        "disclosure/annual_disclosure": {
+        "disclosures/annual_disclosure": {
             "status": "unchanged",
             "conflicts": 0
         },
-        "disclosure/assessment_disclosure": {
+        "disclosures/assessment_disclosure": {
             "status": "error",
             "error": "Empty AI response",
             "error_class": "empty_response"
@@ -94,27 +94,27 @@
             "status": "unchanged",
             "conflicts": 0
         },
-        "open_meeting/member_participation": {
+        "meetings/member_participation": {
             "status": "unchanged",
             "conflicts": 0
         },
-        "open_meeting/executive_session": {
+        "meetings/executive_session": {
             "status": "unchanged",
             "conflicts": 0
         },
-        "open_meeting/notice_requirement": {
+        "meetings/notice_requirement": {
             "status": "unchanged",
             "conflicts": 0
         },
-        "open_meeting/virtual_meetings": {
+        "meetings/virtual_meetings": {
             "status": "unchanged",
             "conflicts": 0
         },
-        "reserve/funding_standard": {
+        "reserves/funding_standard": {
             "status": "unchanged",
             "conflicts": 0
         },
-        "reserve/study_requirement": {
+        "reserves/study_requirement": {
             "status": "unchanged",
             "conflicts": 0
         },
@@ -132,11 +132,11 @@
             "status": "unchanged",
             "conflicts": 0
         },
-        "arc/decision_timeline": {
+        "architectural/decision_timeline": {
             "status": "unchanged",
             "conflicts": 0
         },
-        "arc/appeal_rights": {
+        "architectural/appeal_rights": {
             "status": "unchanged",
             "conflicts": 0
         }

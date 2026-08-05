@@ -1,18 +1,18 @@
 # Issues in document generation
 
-- Generated at: 2026-08-04T20:47:10+00:00
+- Generated at: 2026-08-05T03:34:05+00:00
 - Association ID: 940437614505CPLAKE
 - Generated folder: Directors_Handbook
 - Mode: normal_create_document
 
 ## Development bootstrap
 
-<!-- generation-trace-stub:2026-08-04T13-47-09-943-qomjcw -->
+<!-- generation-trace-stub:2026-08-04T20-34-05-037-qyo0z5 -->
 - Report file created at generation start for diagnostics visibility.
 
 ## Generation trace event
 
-<!-- generation-trace:2e7fc275595da50abd45bbc8c8b3fa14f0fe00b7569b8e4a08f69985a023d54f -->
+<!-- generation-trace:93fa03bdc2c4ce58377e2f02d7dc11080f49b982e5fa24b0b1856b20e42fdcba -->
 ```json
 {
     "selected_publication_folder": "https://proaccess:8890/docs_factory/publications/authors/1/templates/Directors_Handbook/",
@@ -24,8 +24,8 @@
     "governing_overlay_active": true,
     "is_author_mode_test_publish": false,
     "trace_stage": "genDoc2_startup",
-    "trace_recorded_at": "2026-08-04T20:47:10+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:05+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -51,8 +51,8 @@ Alternative dispute resolution ("ADR") at {assn_name} is governed by California 
 ```json
 {
     "trace_version": "v1",
-    "generated_at": "2026-08-04T20:47:24+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw",
+    "generated_at": "2026-08-05T03:34:23+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5",
     "mode": "normal_create_document",
     "force_overlay_refresh": false,
     "cache_bypassed": false,
@@ -106,8 +106,8 @@ Alternative dispute resolution ("ADR") at {assn_name} is governed by California 
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "trace_recorded_at": "2026-08-04T20:47:24+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:23+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -120,8 +120,8 @@ Alternative dispute resolution ("ADR") at {assn_name} is governed by California 
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 2594,
-    "trace_recorded_at": "2026-08-04T20:47:24+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:23+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -134,8 +134,8 @@ Alternative dispute resolution ("ADR") at {assn_name} is governed by California 
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 3090,
-    "trace_recorded_at": "2026-08-04T20:47:25+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:24+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -148,8 +148,8 @@ Alternative dispute resolution ("ADR") at {assn_name} is governed by California 
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 2196,
-    "trace_recorded_at": "2026-08-04T20:47:25+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:24+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -178,8 +178,8 @@ Once appointed, the inspector or inspectors carry out the core election duties t
 ```json
 {
     "trace_version": "v1",
-    "generated_at": "2026-08-04T20:47:27+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw",
+    "generated_at": "2026-08-05T03:34:25+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5",
     "mode": "normal_create_document",
     "force_overlay_refresh": false,
     "cache_bypassed": false,
@@ -233,8 +233,8 @@ Once appointed, the inspector or inspectors carry out the core election duties t
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "trace_recorded_at": "2026-08-04T20:47:27+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:25+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -258,8 +258,8 @@ Under the statute, our election rules may require that a candidate be a member o
 ```json
 {
     "trace_version": "v1",
-    "generated_at": "2026-08-04T20:47:27+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw",
+    "generated_at": "2026-08-05T03:34:26+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5",
     "mode": "normal_create_document",
     "force_overlay_refresh": false,
     "cache_bypassed": false,
@@ -313,8 +313,8 @@ Under the statute, our election rules may require that a candidate be a member o
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "trace_recorded_at": "2026-08-04T20:47:27+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:26+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -327,8 +327,8 @@ Under the statute, our election rules may require that a candidate be a member o
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 2100,
-    "trace_recorded_at": "2026-08-04T20:47:27+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:26+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -341,12 +341,12 @@ Under the statute, our election rules may require that a candidate be a member o
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 2460,
-    "trace_recorded_at": "2026-08-04T20:47:27+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:27+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
-## Topic: disclosure/annual_disclosure
+## Topic: disclosures/annual_disclosure
 
 ### Statute Context Entry (excerpt)
 
@@ -365,12 +365,12 @@ Under the statute, our election rules may require that a candidate be a member o
 
 ### Development Trace (temporary)
 
-<!-- trace-key:1745f7566248b8549abc62e09d7f7996a650909e3fa3c7b2db2d2858f2bfb870:2ff8fc408453d968ffa26e302e5a4fa58a9cc41f94b8166f00b28eb728d12eca -->
+<!-- trace-key:7fcb03fa840f4e5f2d12c98e777f1469db64bb844919ecb67ce42dc8603f2452:ad51bca749347881ae2532c726bc4a7a5721ebdd4a854be4a778818682f8c852 -->
 ```json
 {
     "trace_version": "v1",
-    "generated_at": "2026-08-04T20:47:27+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw",
+    "generated_at": "2026-08-05T03:34:27+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5",
     "mode": "normal_create_document",
     "force_overlay_refresh": false,
     "cache_bypassed": false,
@@ -380,7 +380,7 @@ Under the statute, our election rules may require that a candidate be a member o
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "cache_key": "1745f7566248b8549abc62e09d7f7996a650909e3fa3c7b2db2d2858f2bfb870",
+    "cache_key": "7fcb03fa840f4e5f2d12c98e777f1469db64bb844919ecb67ce42dc8603f2452",
     "docs_count": 2,
     "overlay_additions_count": 0,
     "overlay_conflicts_count": 0,
@@ -408,7 +408,7 @@ Under the statute, our election rules may require that a candidate be a member o
 ```json
 {
     "insert_occurrence": 1,
-    "topic_key": "disclosure/annual_disclosure",
+    "topic_key": "disclosures/annual_disclosure",
     "jurisdiction_key": "us/ca",
     "status": "resolved_with_overlay",
     "base_length": 4162,
@@ -424,8 +424,8 @@ Under the statute, our election rules may require that a candidate be a member o
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "trace_recorded_at": "2026-08-04T20:47:27+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:27+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -434,16 +434,16 @@ Under the statute, our election rules may require that a candidate be a member o
 ```json
 {
     "insert_occurrence": 1,
-    "topic_key": "arc/appeal_rights",
+    "topic_key": "architectural/appeal_rights",
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 2008,
-    "trace_recorded_at": "2026-08-04T20:47:28+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:27+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
-## Topic: arc/decision_timeline
+## Topic: architectural/decision_timeline
 
 ### Statute Context Entry (excerpt)
 
@@ -459,12 +459,12 @@ The deadline ordinarily runs from the date the application is **complete**, not 
 
 ### Development Trace (temporary)
 
-<!-- trace-key:7d325ca6fa826e8e882afc1c20c08b9465b534e89bb0d35baf39bd9b67aa7d71:02d74388f46df33d3b4dc7b509ecf761dad13e70633587e99c2d27a168d0aac0 -->
+<!-- trace-key:e74ad73724b5f02a67d6774baa7356a18a4d95023bf800e7ce1764602b48df04:d1159e78d35fbccdea2ffc31340e47ffb64c25927b0dc773f25c91b27a8eb2da -->
 ```json
 {
     "trace_version": "v1",
-    "generated_at": "2026-08-04T20:47:28+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw",
+    "generated_at": "2026-08-05T03:34:27+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5",
     "mode": "normal_create_document",
     "force_overlay_refresh": false,
     "cache_bypassed": false,
@@ -474,7 +474,7 @@ The deadline ordinarily runs from the date the application is **complete**, not 
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "cache_key": "7d325ca6fa826e8e882afc1c20c08b9465b534e89bb0d35baf39bd9b67aa7d71",
+    "cache_key": "e74ad73724b5f02a67d6774baa7356a18a4d95023bf800e7ce1764602b48df04",
     "docs_count": 2,
     "overlay_additions_count": 0,
     "overlay_conflicts_count": 0,
@@ -502,7 +502,7 @@ The deadline ordinarily runs from the date the application is **complete**, not 
 ```json
 {
     "insert_occurrence": 1,
-    "topic_key": "arc/decision_timeline",
+    "topic_key": "architectural/decision_timeline",
     "jurisdiction_key": "us/ca",
     "status": "resolved_with_overlay",
     "base_length": 718,
@@ -518,8 +518,8 @@ The deadline ordinarily runs from the date the application is **complete**, not 
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "trace_recorded_at": "2026-08-04T20:47:28+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:27+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -528,12 +528,12 @@ The deadline ordinarily runs from the date the application is **complete**, not 
 ```json
 {
     "insert_occurrence": 1,
-    "topic_key": "arc/approval_authority",
+    "topic_key": "architectural/approval_authority",
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 2420,
-    "trace_recorded_at": "2026-08-04T20:47:28+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:27+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -546,8 +546,8 @@ The deadline ordinarily runs from the date the application is **complete**, not 
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 2756,
-    "trace_recorded_at": "2026-08-04T20:47:29+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:29+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -560,8 +560,8 @@ The deadline ordinarily runs from the date the application is **complete**, not 
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 2999,
-    "trace_recorded_at": "2026-08-04T20:47:29+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:29+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -574,64 +574,8 @@ The deadline ordinarily runs from the date the application is **complete**, not 
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 2311,
-    "trace_recorded_at": "2026-08-04T20:47:29+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
-}
-```
-
-## Topic: reserve/funding_standard
-
-### Statute Context Entry (excerpt)
-
-```
-Reserve contributions should keep our long-term replacement obligations on a defensible funding path and reduce reliance on deferred maintenance or sudden special assessments.
-
-The starting point is our reserve study. California's annual budget report requirements direct the board to disclose reserve information to members each year, including a summary of the association's reserves, the estimated remaining useful life of major components, the methods used to fund reserves, and whether special assessments may be needed to repair, replace, or restore major components or to provide adequate reserves. Setting contributions with those disclosures in mind keeps our funding decisions grounded in documented assumptions rather than guesswork.
-
-Tie annual contribution levels to the reserve study's 
-```
-
-### Conflicts Omitted From Generated Output
-
-- No statute-superseding conflicts were identified for this topic in this run.
-
-### Development Trace (temporary)
-
-<!-- trace-key:78462902875706c3f243546e9017d36c4115e5a8ccd33f42618a33a165d55dc7:e67773702cfe1baa8157c5add1cf91905c4dea9bde9a7bea58f63ea27d5b149c -->
-```json
-{
-    "trace_version": "v1",
-    "generated_at": "2026-08-04T20:47:33+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw",
-    "mode": "normal_create_document",
-    "force_overlay_refresh": false,
-    "cache_bypassed": false,
-    "cache_hit": true,
-    "overlay_source": "cache",
-    "skip_reason": "",
-    "ai_status": "cache_hit",
-    "ai_response_chars": 0,
-    "ai_response_preview": "",
-    "cache_key": "78462902875706c3f243546e9017d36c4115e5a8ccd33f42618a33a165d55dc7",
-    "docs_count": 2,
-    "overlay_additions_count": 0,
-    "overlay_conflicts_count": 0,
-    "docs": [
-        {
-            "name": "CP Lakes Bylaws.pdf",
-            "text_source": "analysis_sidecar",
-            "chars": 26038,
-            "hash12": "60f76205fbda",
-            "mtime": "2026-07-25T00:20:21+00:00"
-        },
-        {
-            "name": "CP Lakes CC&R's.pdf",
-            "text_source": "analysis_sidecar",
-            "chars": 57842,
-            "hash12": "e8f79a32fea3",
-            "mtime": "2026-07-25T00:20:12+00:00"
-        }
-    ]
+    "trace_recorded_at": "2026-08-05T03:34:29+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -640,24 +584,12 @@ Tie annual contribution levels to the reserve study's
 ```json
 {
     "insert_occurrence": 1,
-    "topic_key": "reserve/funding_standard",
-    "jurisdiction_key": "us/ca",
-    "status": "resolved_with_overlay",
-    "base_length": 2592,
-    "final_length": 2592,
-    "overlay_enabled": true,
-    "overlay_applied": false,
-    "changed_output": false,
-    "overlay_source": "cache",
-    "cache_hit": true,
-    "additions_count": 0,
-    "conflicts_count": 0,
-    "skip_reason": "",
-    "ai_status": "cache_hit",
-    "ai_response_chars": 0,
-    "ai_response_preview": "",
-    "trace_recorded_at": "2026-08-04T20:47:33+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "topic_key": "reserves/funding_standard",
+    "status": "resolved_govdoc_modified",
+    "source": "Govdoc_Modified",
+    "final_length": 3345,
+    "trace_recorded_at": "2026-08-05T03:34:33+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -666,16 +598,16 @@ Tie annual contribution levels to the reserve study's
 ```json
 {
     "insert_occurrence": 1,
-    "topic_key": "reserve/study_requirement",
+    "topic_key": "reserves/study_requirement",
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 2598,
-    "trace_recorded_at": "2026-08-04T20:47:33+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:33+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
-## Topic: open_meeting/virtual_meetings
+## Topic: meetings/virtual_meetings
 
 ### Statute Context Entry (excerpt)
 
@@ -695,12 +627,12 @@ Under the Davis-Stirling Act, a board meeting held by teleconference must satisf
 
 ### Development Trace (temporary)
 
-<!-- trace-key:4be8b0800c0f43a1f8e81d69ddbd98e9359bcc0f1833b5a31537328986e1f3d0:383997a1acd4ac0507d9b77b5e6a62bfce07c5e8a0f39982bd7db708ab4cb347 -->
+<!-- trace-key:26e46350c1cf5c338fb3b93bb41d4f9d1578987c54d481cd138d52209f00a353:c8e6984675b8a57685aaaedfa54db2e740326aa23042f18ef4676a0dedda170f -->
 ```json
 {
     "trace_version": "v1",
-    "generated_at": "2026-08-04T20:47:38+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw",
+    "generated_at": "2026-08-05T03:34:39+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5",
     "mode": "normal_create_document",
     "force_overlay_refresh": false,
     "cache_bypassed": false,
@@ -710,7 +642,7 @@ Under the Davis-Stirling Act, a board meeting held by teleconference must satisf
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "cache_key": "4be8b0800c0f43a1f8e81d69ddbd98e9359bcc0f1833b5a31537328986e1f3d0",
+    "cache_key": "26e46350c1cf5c338fb3b93bb41d4f9d1578987c54d481cd138d52209f00a353",
     "docs_count": 2,
     "overlay_additions_count": 0,
     "overlay_conflicts_count": 0,
@@ -738,7 +670,7 @@ Under the Davis-Stirling Act, a board meeting held by teleconference must satisf
 ```json
 {
     "insert_occurrence": 1,
-    "topic_key": "open_meeting/virtual_meetings",
+    "topic_key": "meetings/virtual_meetings",
     "jurisdiction_key": "us/ca",
     "status": "resolved_with_overlay",
     "base_length": 2641,
@@ -754,8 +686,8 @@ Under the Davis-Stirling Act, a board meeting held by teleconference must satisf
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "trace_recorded_at": "2026-08-04T20:47:38+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:39+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -764,12 +696,12 @@ Under the Davis-Stirling Act, a board meeting held by teleconference must satisf
 ```json
 {
     "insert_occurrence": 1,
-    "topic_key": "open_meeting/notice_requirement",
+    "topic_key": "meetings/notice_requirement",
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 1848,
-    "trace_recorded_at": "2026-08-04T20:47:38+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:39+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -778,16 +710,16 @@ Under the Davis-Stirling Act, a board meeting held by teleconference must satisf
 ```json
 {
     "insert_occurrence": 1,
-    "topic_key": "open_meeting/minutes_requirement",
+    "topic_key": "meetings/minutes_requirement",
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 1852,
-    "trace_recorded_at": "2026-08-04T20:47:38+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:40+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
-## Topic: open_meeting/member_participation
+## Topic: meetings/member_participation
 
 ### Statute Context Entry (excerpt)
 
@@ -805,12 +737,12 @@ To keep meetings orderly and fair to everyone, the bo
 
 ### Development Trace (temporary)
 
-<!-- trace-key:b15eb0d515d3abda56ce1029ca7bdce792c00b41c0a039afffc66007f3dcd1ad:e1a6a6aad9d888ba31f2578c1a31f8873d9c8a94eb1450087a486668a10e933b -->
+<!-- trace-key:bc04d24fc090e0a2e2aed40ee5639703e2471b8d6d77e42426863f91ed8c14ac:817ec1f2d93534b38d96941479756cefe18eecaf764d5e748fec03d675f3b5f0 -->
 ```json
 {
     "trace_version": "v1",
-    "generated_at": "2026-08-04T20:47:38+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw",
+    "generated_at": "2026-08-05T03:34:40+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5",
     "mode": "normal_create_document",
     "force_overlay_refresh": false,
     "cache_bypassed": false,
@@ -820,7 +752,7 @@ To keep meetings orderly and fair to everyone, the bo
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "cache_key": "b15eb0d515d3abda56ce1029ca7bdce792c00b41c0a039afffc66007f3dcd1ad",
+    "cache_key": "bc04d24fc090e0a2e2aed40ee5639703e2471b8d6d77e42426863f91ed8c14ac",
     "docs_count": 2,
     "overlay_additions_count": 0,
     "overlay_conflicts_count": 0,
@@ -848,7 +780,7 @@ To keep meetings orderly and fair to everyone, the bo
 ```json
 {
     "insert_occurrence": 1,
-    "topic_key": "open_meeting/member_participation",
+    "topic_key": "meetings/member_participation",
     "jurisdiction_key": "us/ca",
     "status": "resolved_with_overlay",
     "base_length": 2336,
@@ -864,8 +796,8 @@ To keep meetings orderly and fair to everyone, the bo
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "trace_recorded_at": "2026-08-04T20:47:38+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:40+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -874,12 +806,12 @@ To keep meetings orderly and fair to everyone, the bo
 ```json
 {
     "insert_occurrence": 1,
-    "topic_key": "open_meeting/executive_session",
+    "topic_key": "meetings/executive_session",
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 2667,
-    "trace_recorded_at": "2026-08-04T20:47:38+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:40+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -899,12 +831,12 @@ In practice, the duty of loyalty means promptly disclosing any material conflict
 
 ### Development Trace (temporary)
 
-<!-- trace-key:601ce0b3bc5318ee859f854f6eeb54ca2fc7c9df7c86044f15dc8d62286785fc:de905941cc3bc969d2998b8b6c1072415dd2bad22e5807a8691174820b40d6be -->
+<!-- trace-key:149c47a55819df2b72810deab7c9f1a39d5026e0538ffcc3ffb7600272c0acd7:de905941cc3bc969d2998b8b6c1072415dd2bad22e5807a8691174820b40d6be -->
 ```json
 {
     "trace_version": "v1",
-    "generated_at": "2026-08-04T20:47:38+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw",
+    "generated_at": "2026-08-05T03:34:40+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5",
     "mode": "normal_create_document",
     "force_overlay_refresh": false,
     "cache_bypassed": false,
@@ -914,7 +846,7 @@ In practice, the duty of loyalty means promptly disclosing any material conflict
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "cache_key": "601ce0b3bc5318ee859f854f6eeb54ca2fc7c9df7c86044f15dc8d62286785fc",
+    "cache_key": "149c47a55819df2b72810deab7c9f1a39d5026e0538ffcc3ffb7600272c0acd7",
     "docs_count": 2,
     "overlay_additions_count": 0,
     "overlay_conflicts_count": 0,
@@ -958,8 +890,8 @@ In practice, the duty of loyalty means promptly disclosing any material conflict
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "trace_recorded_at": "2026-08-04T20:47:38+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:40+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -983,8 +915,8 @@ Part of that care is knowing when to seek help. Section 7231 expressly allows di
 ```json
 {
     "trace_version": "v1",
-    "generated_at": "2026-08-04T20:47:38+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw",
+    "generated_at": "2026-08-05T03:34:40+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5",
     "mode": "normal_create_document",
     "force_overlay_refresh": false,
     "cache_bypassed": false,
@@ -1038,8 +970,8 @@ Part of that care is knowing when to seek help. Section 7231 expressly allows di
     "ai_status": "cache_hit",
     "ai_response_chars": 0,
     "ai_response_preview": "",
-    "trace_recorded_at": "2026-08-04T20:47:38+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:40+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
@@ -1052,14 +984,14 @@ Part of that care is knowing when to seek help. Section 7231 expressly allows di
     "status": "resolved_govdoc_modified",
     "source": "Govdoc_Modified",
     "final_length": 2999,
-    "trace_recorded_at": "2026-08-04T20:47:38+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:34:40+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
 ## Generation trace event
 
-<!-- generation-trace:62ec6a061e39bb1788c687e87e7b1be8faafafbbaeb48029aec871d72df7ce1b -->
+<!-- generation-trace:9902d9d4c62e5ac8696a398cafa235f3973cbb10c9e7dee059c0e954def95d05 -->
 ```json
 {
     "pass_count_executed": 4,
@@ -1078,10 +1010,10 @@ Part of that care is knowing when to seek help. Section 7231 expressly allows di
     "insert_expressions_evaluated": 0,
     "insert_eval_method_counts": [],
     "persistent_eval_stats": {
-        "total": 1225,
+        "total": 1231,
         "failed": 0,
         "method_counts": {
-            "symfony": 807,
+            "symfony": 813,
             "javascript-fallback": 418
         },
         "insert_total": 0,
@@ -1094,7 +1026,7 @@ Part of that care is knowing when to seek help. Section 7231 expressly allows di
     "pass_expression_summaries": [
         {
             "pass_number": 2,
-            "content_length_pre_resolution": 293255,
+            "content_length_pre_resolution": 293268,
             "insert_occurrences_pre_resolution": 25,
             "legal_exists_occurrences_pre_resolution": 0,
             "legal_version_occurrences_pre_resolution": 0,
@@ -1102,20 +1034,20 @@ Part of that care is knowing when to seek help. Section 7231 expressly allows di
                 "corp_structure/quasi_government",
                 "fiduciary/due_diligence",
                 "fiduciary/duty_of_loyalty",
-                "open_meeting/executive_session",
-                "open_meeting/member_participation",
-                "open_meeting/minutes_requirement",
-                "open_meeting/notice_requirement",
-                "open_meeting/virtual_meetings",
-                "reserve/study_requirement",
-                "reserve/funding_standard",
+                "meetings/executive_session",
+                "meetings/member_participation",
+                "meetings/minutes_requirement",
+                "meetings/notice_requirement",
+                "meetings/virtual_meetings",
+                "reserves/study_requirement",
+                "reserves/funding_standard",
                 "assessments/general_and_notices",
                 "assessments/regular_assessment_procedures",
                 "assessments/special_assessment_procedures",
-                "arc/approval_authority",
-                "arc/decision_timeline",
-                "arc/appeal_rights",
-                "disclosure/annual_disclosure",
+                "architectural/approval_authority",
+                "architectural/decision_timeline",
+                "architectural/appeal_rights",
+                "disclosures/annual_disclosure",
                 "fiduciary/business_judgment",
                 "election/quorum",
                 "election/candidate_eligibility",
@@ -1128,7 +1060,7 @@ Part of that care is knowing when to seek help. Section 7231 expressly allows di
         },
         {
             "pass_number": 3,
-            "content_length_pre_resolution": 198369,
+            "content_length_pre_resolution": 198382,
             "insert_occurrences_pre_resolution": 0,
             "legal_exists_occurrences_pre_resolution": 0,
             "legal_version_occurrences_pre_resolution": 0,
@@ -1136,7 +1068,7 @@ Part of that care is knowing when to seek help. Section 7231 expressly allows di
         },
         {
             "pass_number": 4,
-            "content_length_pre_resolution": 258240,
+            "content_length_pre_resolution": 258953,
             "insert_occurrences_pre_resolution": 0,
             "legal_exists_occurrences_pre_resolution": 0,
             "legal_version_occurrences_pre_resolution": 0,
@@ -1144,7 +1076,7 @@ Part of that care is knowing when to seek help. Section 7231 expressly allows di
         },
         {
             "pass_number": 5,
-            "content_length_pre_resolution": 258051,
+            "content_length_pre_resolution": 258764,
             "insert_occurrences_pre_resolution": 0,
             "legal_exists_occurrences_pre_resolution": 0,
             "legal_version_occurrences_pre_resolution": 0,
@@ -1155,10 +1087,10 @@ Part of that care is knowing when to seek help. Section 7231 expressly allows di
     "gen_errors_preview": [],
     "files_with_errors_count": 0,
     "files_with_errors": [],
-    "final_markup_length": 260837,
+    "final_markup_length": 261550,
     "trace_stage": "genDoc2_post_expression_pass",
-    "trace_recorded_at": "2026-08-04T20:48:57+00:00",
-    "generation_run_id": "2026-08-04T13-47-09-943-qomjcw"
+    "trace_recorded_at": "2026-08-05T03:36:05+00:00",
+    "generation_run_id": "2026-08-04T20-34-05-037-qyo0z5"
 }
 ```
 
