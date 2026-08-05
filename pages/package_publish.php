@@ -804,7 +804,9 @@ if (!defined('APP_ROOT')) {
                 try {
                     const userInfoResponse = await fetch('/docs_factory/utilities/file_functions.php', {
                         method: 'POST',
-                        body: new URLSearchParams({ action: 'getUserInfo' })
+                        body: new URLSearchParams({
+                            action: 'getUserInfo'
+                        })
                     });
 
                     if (userInfoResponse.ok) {
