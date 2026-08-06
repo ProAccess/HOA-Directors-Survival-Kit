@@ -93,13 +93,35 @@ user-generated data, not code — need their own backup strategy, separate from 
   `error`, `convert_conditionals.py`, `convert_ternaries.py`, `BUG_REPORT_2024-12-09.md`,
   `CLEANUP_PLAN.md`.
 - `docs_factory/Source from original kit nocopy/` (14 MB).
-- CLI-only debug/test utilities under `docs_factory/utilities/` (`composition_selftest.php`,
-  `test_governing_extraction.php`, `verify_*.php`) — should never be web-reachable.
-- Giant generated assets: `cover-template master 2.pdf` (81 MB), `1_Directors_Handbook.zip`
-  (78 MB), `cover-example-2.svg` (55 MB), duplicated ~20 MB `Directors Handbook.pdf` copies.
+- CLI-only debug/test utilities under `docs_factory/utilities/` — addressed via `.htaccess`
+  deny-list in Phase 1 instead of deletion (still needed as CLI tools).
 
-**Caution:** confirm with user which `docs_factory/publications/` assets are runtime
-inputs vs. generated outputs before deleting anything there.
+**Done (2026-08-06) — Tier A (confirmed safe, no code/YAML references, outside
+authorfiles/userfiles/publications):** deleted all of the above (root clutter, dev-copy
+PHP/JSON/lua/yaml/dotx/latex/drawio/svg files, `formfields copy N.json` + `.bak-*` files,
+`GovdocModifiedService copy*.php`, the `nocopy/` source folder). Verified with `grep` before
+each deletion that only canonical (non-"copy") filenames are referenced by
+`convert_md.php`/YAML/Rmd files, and confirmed with `php -l` that `profiler_form.php`,
+`publish.php`, `generate.php` still lint clean afterward.
+
+**Correction to this plan (2026-08-06):** `cover-template master 2.pdf` (81 MB) and
+`cover-example-2.svg` (55 MB) are **not** duplicate/junk assets — `cover-example-2.svg` is
+actively referenced as a `cover_template:` value in multiple templates' YAML and consumed by
+`compose_cover.php`. The "master N.pdf" files in `docs_factory/publications/cover_templates/`
+are legitimate design-source assets paired with `cover-example-N.svg`/`.dotx` variants, not
+generated duplicates. **Do not delete these.**
+
+**Still open — Tier B (ambiguous, needs user decision before deleting):**
+- **Done (2026-08-06)** — Deleted the 10 author draft-copy files in
+  `docs_factory/authorfiles/1/templates/Directors_Handbook/` (`*copy*.md`/`.yaml`).
+- **Done (2026-08-06)** — Deleted `SEC-DIRECTORS-CORE copy.docx` from the REDWOO
+  association's `userfiles/` document folder.
+- **Done (2026-08-06)** — Deleted `1_Directors_Handbook.zip` (81 MB stale package export);
+  the unzipped `1_Directors_Handbook/` folder next to it remains.
+- **Kept** — the duplicated ~20 MB `Directors Handbook.pdf`/`.docx` files across `userfiles/`,
+  `authorfiles/`, and `docs_factory/publications/authors/1/templates/Directors_Handbook/examples/`.
+  Not confirmed as safe to remove; treat as live "example download" assets unless proven
+  otherwise.
 
 ### Phase 3 — Ignore/exclude rules
 
