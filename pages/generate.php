@@ -2754,7 +2754,10 @@
                     docWindow_param.focus();
                 }
 
-                // Clear processing state
+                // The document was still saved to disk with inline error markers -
+                // load it for editing so the user isn't stranded with no next step.
+                await handoffDocumentToEditor(textMarkup, gen_doc_folder);
+
                 clearProcessingState();
             }
 

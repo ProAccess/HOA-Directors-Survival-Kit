@@ -3625,22 +3625,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
 
-            // Check if destination already exists
-            if (is_dir($destinationPath)) {
-                if (!$overwrite) {
-                    // Don't overwrite - return error so user can be prompted
-                    echo json_encode(['success' => false, 'message' => 'A directory with this name already exists in your documents.']);
-                    exit;
-                } else {
+            // Warnings raised while deleting/reading (e.g. a stray rmdir() "directory not
+            // empty" from an OS-recreated .DS_Store, or cloud-synced source quirks) would
+            // otherwise be written into the response body and break JSON parsing on the client.
+            ob_start();
+            try {
+                // Check if destination already exists
+                if (is_dir($destinationPath)) {
+                    if (!$overwrite) {
+                        ob_end_clean();
+                        // Don't overwrite - return error so user can be prompted
+                        echo json_encode(['success' => false, 'message' => 'A directory with this name already exists in your documents.']);
+                        exit;
+                    }
                     // Delete existing directory first
                     deleteDirectory($destinationPath);
                 }
-            }
 
-            // Warnings raised while reading cloud-synced sources would otherwise be
-            // written into the response body and break JSON parsing on the client.
-            ob_start();
-            try {
                 copyDirectory($sourcePath, $destinationPath);
             } finally {
                 $strayOutput = trim((string)ob_get_clean());
@@ -7820,19 +7821,28 @@ function copyDirectory($source, $dest)
 function deleteDirectory($dir)
 {
     if (!is_dir($dir)) {
-        return;
+        return true;
     }
     $files = array_diff(scandir($dir), ['.', '..']);
     foreach ($files as $file) {
         $path = $dir . '/' . $file;
 
-        if (is_dir($path)) {
+        if (is_dir($path) && !is_link($path)) {
             deleteDirectory($path);
         } else {
-            unlink($path);
+            @unlink($path);
         }
     }
-    return rmdir($dir);
+    if (@rmdir($dir)) {
+        return true;
+    }
+    // rmdir() can fail if the OS (e.g. Finder/Spotlight on macOS) recreated a
+    // .DS_Store or similar file in the moment between the scan above and here.
+    // Sweep once more and retry before giving up.
+    foreach (array_diff(scandir($dir) ?: [], ['.', '..']) as $straggler) {
+        @unlink($dir . '/' . $straggler);
+    }
+    return @rmdir($dir);
 }
 
 // Function to validate path to prevent directory traversal
