@@ -79,9 +79,19 @@ _notes/
 *.tmp
 ~*
 
-# User data directories
-website/docs_factory/userfiles/*/documents/
-website/docs_factory/userfiles/*/Profile_*.json
+# User data directories (per-deployment runtime data, not app source)
+docs_factory/userfiles/
+
+# Test/dev author accounts — keep only the canonical template library (author 1, OUR_AUTHOR_ID)
+docs_factory/authorfiles/*
+!docs_factory/authorfiles/1/
+
+# Composer dependencies (server runs `composer install --no-dev --optimize-autoloader`)
+/vendor/
+composer.phar
+
+# Node dependencies
+/node_modules/
 
 # Generated/compiled files
 *.Rhistory
