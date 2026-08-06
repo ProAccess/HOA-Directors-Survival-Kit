@@ -125,15 +125,34 @@ generated duplicates. **Do not delete these.**
 
 ### Phase 3 — Ignore/exclude rules
 
-Add to `.gitignore`:
+**Done (2026-08-06)** — Decisions confirmed with user, then implemented:
+- Composer available via SSH on the production host → `vendor/` untracked (`git rm --cached`,
+  files kept on disk) and added to `.gitignore`. Server deploy must run
+  `composer install --no-dev --optimize-autoloader`.
+- `docs_factory/userfiles/` (339 tracked files — real/test association documents, e.g.
+  CPLAKE, REDWOO) is per-deployment runtime data, not app source → untracked and gitignored.
+  Files remain on local disk; production starts with its own empty tree.
+- `docs_factory/authorfiles/` — `1` is the canonical template library (`OUR_AUTHOR_ID`) and
+  stays tracked (178 files). `17` (Community_Association_Handbook, a test author account)
+  was untracked. `940437614505CPLAKE` under authorfiles was already an empty directory,
+  nothing to untrack. `.gitignore` now excludes everything under `authorfiles/*` except `1/`.
+- `node_modules/` only contained `xmldom`, confirmed via grep to be unreferenced anywhere in
+  the app's JS → removed via `npm uninstall xmldom`, `node_modules/` gitignored.
+- Fixed a stale/broken `.gitignore` pattern (`website/docs_factory/userfiles/...` — wrong
+  path prefix left over from an old folder layout) by replacing it with the correct
+  `docs_factory/userfiles/` rule above.
+- Verified after each step: `php -l` on `profiler_form.php`, and a live check that
+  `vendor/autoload.php` + `Symfony\Component\ExpressionLanguage\ExpressionLanguage` still
+  load correctly (untracking ≠ deleting from disk).
+
+Current `.gitignore` additions:
 ```
-/vendor/            # only if server runs composer install
-/node_modules/
-/composer.phar
-/certs/
-*.pdf.log
 docs_factory/userfiles/
-docs_factory/gendocs/output/
+docs_factory/authorfiles/*
+!docs_factory/authorfiles/1/
+/vendor/
+composer.phar
+/node_modules/
 ```
 
 Separate deploy exclude list (rsync/FTP filter) — broader than git ignore:
@@ -141,11 +160,12 @@ Separate deploy exclude list (rsync/FTP filter) — broader than git ignore:
 .git/  .github/  .vscode/  .env
 docs_factory/Documentation/
 docs_factory/userfiles/       # server-owned, never overwrite
-docs_factory/authorfiles/     # server-owned
 *copy*  *exper*  *damaged*  *.bak*
 *.md  *.py  Dockerfile*  docker-compose.yml
-node_modules/  certs/  database/
+certs/  database/
 ```
+Note: `node_modules/` and `vendor/` no longer need special deploy-exclude handling since
+they're gitignored and vendor is rebuilt server-side via Composer.
 
 ### Phase 4 — Shrink git history (optional, deliberate)
 2.1 GB of `.git` is mostly committed PDFs/zips. `git filter-repo` can strip them but
