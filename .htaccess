@@ -1,0 +1,28 @@
+# Deny web access to files/directories that must never be requested directly.
+# PHP include/require still works — this only blocks HTTP access to these paths.
+# Apache 2.4+ and 2.2 syntax both included for portability across hosts.
+
+<FilesMatch "^\.env">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "^composer\.(json|lock|phar)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(\.git|\.github|\.vscode|vendor|node_modules|certs|database|Connections)(/|$) - [F,L]
+</IfModule>

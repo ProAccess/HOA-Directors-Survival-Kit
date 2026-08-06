@@ -1,0 +1,157 @@
+# Deployment Prep Plan — Moving to a Real ISP Site
+
+Date: 2026-08-05
+
+## Purpose
+Working plan for moving the HOA Directors' Survival Kit from local MAMP development
+to a production host. Captures the audit findings and the cleanup/deploy sequence
+so we can pick it back up across sessions.
+
+## Audit findings
+
+| Finding | Detail | Impact |
+|---|---|---|
+| Repo is 2.8 GB | `.git` alone is 2.1 GB; working tree 766 MB in `docs_factory/` | Slow clones, painful deploys |
+| Heavy external binaries | `R`, `pandoc`, LaTeX, `rsvg-convert`, `gs`, `qpdf`, `pdftotext` called via `shell_exec`/`exec` | Rules out shared hosting |
+| Hardcoded macOS paths | `/usr/local/bin/R`, `/usr/local/bin/pandoc` in `docs_factory/utilities/convert_md.php` (lines ~213-214), `/usr/local/bin/rsvg-convert` in `docs_factory/utilities/compose_cover.php` (line ~314) | Breaks on Linux |
+| Hardcoded dev hostname | `hoadirectorssurvivalkit:8890` in `docs_factory/config.php` (~line 576) and `pages/nav_header.php` (~line 93) | Wrong URLs in production |
+| DB creds `root`/`root` in git | `hoa_kit_db.php` and `Connections/hoa_kit_db.php` | Must move to env vars |
+| Private key committed | `certs/proaccess.key` is tracked in git | Rotate and remove from history |
+| No `.htaccess` anywhere | `.env`, `vendor/`, `docs_factory/src/`, `userfiles/` all web-reachable if repo root = docroot | Critical exposure |
+| `vendor/` + `node_modules/` tracked | 214 files, not in `.gitignore` | Bloat, but see Composer note below |
+| ~166 dev/junk files | `*copy*`, `*damaged*`, `*exper*`, `*.bak*` | Never deploy these |
+| Missing Dockerfiles | `docker-compose.yml` references `Dockerfile.convert` and `Dockerfile.scheduler`; neither exists | Compose stack won't fully build |
+| Good news | `.env` was never committed — verified against full git history | No leaked API keys |
+
+## Why Composer and Docker are present
+
+**Composer** — PHP dependency manager. `composer.json` declares `symfony/expression-language`
+(powers template expression evaluation in `TemplateExpressionHandler.php`) and a PSR-4
+autoload map `HOAKit\` → `docs_factory/src/`. The app will not boot without `vendor/autoload.php`.
+- If host has SSH + Composer: don't track `vendor/`, run `composer install --no-dev --optimize-autoloader` on server.
+- If FTP-only: must upload `vendor/` as part of the payload (why it's tracked today).
+- Either way, drop `composer.phar` from the repo — it's just an installer.
+
+**Docker** — packages the app plus its OS-level dependencies (R, RMarkdown, Pandoc, TinyTeX,
+Ghostscript, librsvg, qpdf, ImageMagick) into a reproducible image. This matters because
+shared hosting (cPanel-style) will not provide these binaries and often disables `exec()`
+entirely — the publishing pipeline would fail silently. Current `Dockerfile.web` only
+installs PHP + extensions, not the document-processing stack — it's an incomplete skeleton.
+
+## Hosting recommendation
+1. VPS with Docker (DigitalOcean/Hetzner/Linode, ~$12-24/mo) — best fit, matches dev environment exactly.
+2. VPS without Docker — install R/pandoc/LaTeX manually via apt; works but not reproducible.
+3. Shared hosting — will not work, don't spend money here.
+
+Plan for storage/backups: `docs_factory/userfiles/` and `docs_factory/authorfiles/` are
+user-generated data, not code — need their own backup strategy, separate from git.
+
+## Cleanup plan
+
+### Phase 1 — Security (do first)
+1. **Done (2026-08-06)** — `hoa_kit_db.php` and `Connections/hoa_kit_db.php` now read
+   `DB_HOST`/`DB_NAME`/`DB_USER`/`DB_PASSWORD` via `getenv()`, each with a self-contained
+   `.env` loader (guarded no-op if `config.php` already loaded env vars) so behavior is
+   identical regardless of include order/depth. Fallbacks match prior hardcoded values.
+   `.env`'s `DB_PASSWORD` was blank (didn't match the working `root` password) — fixed.
+   MySQL password rotation still outstanding (do before going live).
+2. **Done (2026-08-06)** — `git rm -r --cached certs/` (files remain on disk), `certs/`
+   added to `.gitignore`. Cert is a MAMP PRO self-signed local dev cert (CN=proaccess,
+   issued by `MAMP_PRO_Root_CA`) — not reused in production, so rotation isn't critical;
+   production will get its own cert (e.g. Let's Encrypt) from the real ISP host.
+3. **Partially done (2026-08-06)** — Added `.htaccess` deny rules instead of restructuring
+   to a `public/` docroot (bigger change, deferred). Confirmed via grep that no JS
+   `fetch()` call ever targets `.env`, `vendor/`, `node_modules/`, `certs/`, `database/`,
+   or `Connections/` directly, so these are safe to blanket-deny:
+   - Root `.htaccess`: denies `.env*`, `composer.{json,lock,phar}`, and blocks
+     `.git/ .github/ .vscode/ vendor/ node_modules/ certs/ database/ Connections/` via
+     `mod_rewrite`.
+   - `docs_factory/src/.htaccess`: blanket deny — PSR-4 classes only, never URL-called.
+   - `docs_factory/utilities/.htaccess`: **cannot** blanket-deny — many scripts in this
+     folder (`file_functions.php`, `package_zip.php`, `check_author_privileges.php`,
+     `publish_to_catalog.php`, `submit_package_to_admin.php`,
+     `submit_self_publish_to_admin.php`, `submit_template.php`, `sync_author_mode.php`,
+     `legal_maint.php`) are hit directly by the app's `fetch()` calls. Instead, added a
+     `FilesMatch` deny-list for the 9 confirmed CLI-only scripts (identified by their own
+     "run with MAMP's PHP" usage comments): `build_ca_rewrite_evidence_bundle.php`,
+     `composition_selftest.php`, `import_priority1_queue_to_rules.php`,
+     `report_source_research_progress.php`, `sync_guide_status.php`,
+     `test_governing_extraction.php`, `validate_ai_research_output_csv.php`,
+     `verify_ca_source_access.php`, `verify_jurisdiction_source_access.php`.
+   - Caveat: `.htaccess` only works if the host has `AllowOverride All` (or at least
+     `AuthConfig`/`FileInfo`/`Limit`) and `mod_rewrite`/`mod_authz_core` enabled — verify
+     on the real ISP host; a `public/` docroot restructure remains the more robust
+     long-term fix and is still worth doing before going live.
+4. Confirm `.env` never reaches server via git — copy manually with `600` permissions.
+
+### Phase 2 — Delete dev artifacts
+- All ~166 `*copy*` / `*damaged*` / `*exper*` / `*.bak*` files, e.g.
+  `pages/profiler_form damaged.php`, `pages/publish copy dec 9.php`,
+  `pages/generate 25-11-19.php`, the 10 `formfields copy N.json` files,
+  `docs_factory/index current bad.php`.
+- Root clutter: `composer.phar`, `due-diligence.jpg`, `facelift.log`, `pandoc-stack.log`,
+  `error`, `convert_conditionals.py`, `convert_ternaries.py`, `BUG_REPORT_2024-12-09.md`,
+  `CLEANUP_PLAN.md`.
+- `docs_factory/Source from original kit nocopy/` (14 MB).
+- CLI-only debug/test utilities under `docs_factory/utilities/` (`composition_selftest.php`,
+  `test_governing_extraction.php`, `verify_*.php`) — should never be web-reachable.
+- Giant generated assets: `cover-template master 2.pdf` (81 MB), `1_Directors_Handbook.zip`
+  (78 MB), `cover-example-2.svg` (55 MB), duplicated ~20 MB `Directors Handbook.pdf` copies.
+
+**Caution:** confirm with user which `docs_factory/publications/` assets are runtime
+inputs vs. generated outputs before deleting anything there.
+
+### Phase 3 — Ignore/exclude rules
+
+Add to `.gitignore`:
+```
+/vendor/            # only if server runs composer install
+/node_modules/
+/composer.phar
+/certs/
+*.pdf.log
+docs_factory/userfiles/
+docs_factory/gendocs/output/
+```
+
+Separate deploy exclude list (rsync/FTP filter) — broader than git ignore:
+```
+.git/  .github/  .vscode/  .env
+docs_factory/Documentation/
+docs_factory/userfiles/       # server-owned, never overwrite
+docs_factory/authorfiles/     # server-owned
+*copy*  *exper*  *damaged*  *.bak*
+*.md  *.py  Dockerfile*  docker-compose.yml
+node_modules/  certs/  database/
+```
+
+### Phase 4 — Shrink git history (optional, deliberate)
+2.1 GB of `.git` is mostly committed PDFs/zips. `git filter-repo` can strip them but
+rewrites all commit hashes. Only worth it if cloning frequently — decide after migration
+is complete, not before.
+
+## Code changes required before deploy
+1. Replace hardcoded `/usr/local/bin/*` binary paths with env-configurable constants
+   (`R_BIN`, `PANDOC_BIN`, `RSVG_BIN`, `GS_BIN`), falling back to `command -v`. Affects
+   `docs_factory/utilities/convert_md.php` and `docs_factory/utilities/compose_cover.php`.
+2. Drive the `hoadirectorssurvivalkit` hostname special-casing in `docs_factory/config.php`
+   (~lines 575-580) from an `APP_URL` env var instead.
+3. Verify `display_errors` off / logging on when `APP_ENV=production`.
+4. Confirm `userfiles/`, `authorfiles/`, `gendocs/` are writable by the web user; nothing
+   else should be.
+5. Complete the Docker stack: write the missing `Dockerfile.convert` and
+   `Dockerfile.scheduler`, or remove those services from `docker-compose.yml`.
+
+## Suggested sequence
+1. Pick the host (VPS + Docker recommended).
+2. Phase 1 security fixes.
+3. Phase 2/3 cleanup + ignore lists.
+4. Externalize binary paths and hostname.
+5. Build a complete production Docker image with the full R/pandoc/LaTeX stack.
+6. Test locally against that image — publish a PDF, a DOCX, and a cover.
+7. Provision server, restore DB schema from `database/`, copy `.env` manually.
+8. Deploy, smoke-test all four tabs, then point DNS + TLS (Let's Encrypt).
+
+## Status
+Not started. This is the plan of record — update this file as steps are completed
+rather than creating new planning docs.

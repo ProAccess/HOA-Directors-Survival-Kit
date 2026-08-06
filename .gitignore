@@ -3,6 +3,9 @@
 .env.local
 .env.*.local
 
+# TLS certs/keys (local MAMP PRO dev cert, never commit)
+certs/
+
 # Compiled source #
 ###################
 *.com
