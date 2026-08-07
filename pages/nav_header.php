@@ -90,11 +90,7 @@
 
                 // Use absolute URL for login to avoid relative path issues in deep directory structures
                 $host = $_SERVER['SERVER_NAME'];
-                if ($host === 'hoadirectorssurvivalkit') {
-                    $protocol = 'https';
-                } else {
-                    $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
-                }
+                $protocol = resolveAppProtocol($host);
                 $port = ($_SERVER['SERVER_PORT'] != '80' && $_SERVER['SERVER_PORT'] != '443') ? ':' . $_SERVER['SERVER_PORT'] : '';
                 $login_url = $protocol . '://' . $host . $port . '/pages/login.php';
 

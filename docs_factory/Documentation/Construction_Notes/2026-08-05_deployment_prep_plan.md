@@ -178,11 +178,18 @@ force-push, `git-filter-repo` isn't installed yet, and the plan already recommen
 until migration is complete. Revisit later if repeated clone/deploy time becomes painful.
 
 ## Code changes required before deploy
-1. Replace hardcoded `/usr/local/bin/*` binary paths with env-configurable constants
-   (`R_BIN`, `PANDOC_BIN`, `RSVG_BIN`, `GS_BIN`), falling back to `command -v`. Affects
-   `docs_factory/utilities/convert_md.php` and `docs_factory/utilities/compose_cover.php`.
-2. Drive the `hoadirectorssurvivalkit` hostname special-casing in `docs_factory/config.php`
-   (~lines 575-580) from an `APP_URL` env var instead.
+1. **Done (2026-08-06)** — Added `resolveExternalBinary()` in `docs_factory/config.php`
+   defining `R_BIN`, `PANDOC_BIN`, `PANDOC_DIR`, `RSVG_BIN`, `GS_BIN` (env var override ->
+   `command -v` -> known install path fallback). `convert_md.php`'s hardcoded
+   `/usr/local/bin/{R,pandoc,rsvg-convert}` call sites now use these constants.
+   `compose_cover.php`'s own `find_rsvg_convert()`/`find_ghostscript()` already did
+   `command -v` + fallback-path resolution (with Linux paths included), so no change was
+   needed there.
+2. **Done (2026-08-06)** — Added `resolveAppProtocol()` in `docs_factory/config.php`,
+   driven by an `APP_URL` env var (forces protocol when set) with `APP_LOCAL_HTTPS_HOSTS`
+   (default `hoadirectorssurvivalkit`) preserving local MAMP dev behavior. Replaced all 3
+   duplicated hardcoded `hoadirectorssurvivalkit` hostname checks (`config.php` x2,
+   `pages/nav_header.php` x1) with calls to this function.
 3. Verify `display_errors` off / logging on when `APP_ENV=production`.
 4. Confirm `userfiles/`, `authorfiles/`, `gendocs/` are writable by the web user; nothing
    else should be.

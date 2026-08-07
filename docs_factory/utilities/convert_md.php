@@ -210,8 +210,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // --- Resource Management & Environment Setup ---
-    $rExecutablePath = '/usr/local/bin/R';
-    $pandocDirectory = '/usr/local/bin';
+    $rExecutablePath = R_BIN;
+    $pandocDirectory = PANDOC_DIR;
 
     // Cleanup any orphaned R processes from previous failed attempts
     $cleanupCmd = "pkill -f 'R.*rmarkdown::render.*" . basename($inputFile) . "' 2>/dev/null || true";
@@ -514,7 +514,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             '/opt/homebrew/bin/convert -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
             'convert -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
             // rsvg-convert fallback: may not handle embedded data URIs, but try anyway.
-            '/usr/local/bin/rsvg-convert --dpi-x 600 --dpi-y 600 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($tmpSvgPath),
+            RSVG_BIN . ' --dpi-x 600 --dpi-y 600 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($tmpSvgPath),
             'rsvg-convert --dpi-x 600 --dpi-y 600 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($tmpSvgPath)
         ];
 
@@ -624,7 +624,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ];
         } elseif ($ext === 'svg') {
             $cmds = [
-                '/usr/local/bin/rsvg-convert -f pdf -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
+                RSVG_BIN . ' -f pdf -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
                 'rsvg-convert -f pdf -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
                 '/opt/homebrew/bin/magick -density 300 ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
                 'magick -density 300 ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
@@ -1023,7 +1023,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($engine === 'rmarkdown') {
         // Use RMarkdown for supported formats
-        $rExecutablePath = '/usr/local/bin/R';
+        $rExecutablePath = R_BIN;
         // Environment variable already set at script initialization - avoid duplicate setting
 
         // Validate environment is properly configured
@@ -1883,7 +1883,7 @@ LUA;
         $command = $rExecutablePath . " -e " . $escapedRExpression;
     } elseif ($engine === 'pandoc') {
         // Use Pandoc directly for formats like epub, plain, rtf, etc.
-        $pandocExecutablePath = '/usr/local/bin/pandoc';
+        $pandocExecutablePath = PANDOC_BIN;
 
         $inputFileName = basename($markdown_path_file);
         $escapedInputFileName = escapeshellarg($inputFileName);

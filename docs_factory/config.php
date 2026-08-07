@@ -27,6 +27,70 @@ if (file_exists(__DIR__ . '/../.env')) {
     }
 }
 
+// --- External binary paths (env-overridable for production/Docker; MAMP/Homebrew paths as fallback) ---
+// Resolution order: explicit env var -> `command -v` on PATH -> known install locations.
+// Set R_BIN/PANDOC_BIN/RSVG_BIN/GS_BIN in .env to override on hosts where none of this applies.
+function resolveExternalBinary(string $envVar, string $binaryName, array $fallbackPaths): string
+{
+    $envVal = trim((string)(getenv($envVar) ?: ''));
+    if ($envVal !== '' && is_executable($envVal)) {
+        return $envVal;
+    }
+    $found = trim((string)@shell_exec('command -v ' . escapeshellarg($binaryName) . ' 2>/dev/null'));
+    if ($found !== '' && is_executable($found)) {
+        return $found;
+    }
+    foreach ($fallbackPaths as $path) {
+        if (is_executable($path)) {
+            return $path;
+        }
+    }
+    return $binaryName; // Last resort: rely on PATH at call time
+}
+
+if (!defined('R_BIN')) {
+    define('R_BIN', resolveExternalBinary('R_BIN', 'R', ['/usr/local/bin/R', '/opt/homebrew/bin/R', '/usr/bin/R']));
+}
+if (!defined('PANDOC_BIN')) {
+    define('PANDOC_BIN', resolveExternalBinary('PANDOC_BIN', 'pandoc', ['/usr/local/bin/pandoc', '/opt/homebrew/bin/pandoc', '/usr/bin/pandoc']));
+}
+if (!defined('PANDOC_DIR')) {
+    define('PANDOC_DIR', dirname(PANDOC_BIN)); // Consumed via RSTUDIO_PANDOC env var by rmarkdown::render()
+}
+if (!defined('RSVG_BIN')) {
+    define('RSVG_BIN', resolveExternalBinary('RSVG_BIN', 'rsvg-convert', ['/usr/local/bin/rsvg-convert', '/opt/homebrew/bin/rsvg-convert', '/usr/bin/rsvg-convert']));
+}
+if (!defined('GS_BIN')) {
+    define('GS_BIN', resolveExternalBinary('GS_BIN', 'gs', ['/opt/homebrew/bin/gs', '/usr/local/bin/gs', '/usr/bin/gs']));
+}
+
+// --- Protocol/hostname resolution (env-overridable for production) ---
+// Set APP_URL (e.g. https://example.com) in .env on the production host to force protocol
+// unconditionally. APP_LOCAL_HTTPS_HOSTS (comma-separated substrings) preserves the local
+// MAMP dev behavior of forcing HTTPS for the dev hostname without hardcoding it elsewhere.
+if (!defined('APP_URL')) {
+    define('APP_URL', rtrim((string)(getenv('APP_URL') ?: ''), '/'));
+}
+if (!defined('APP_LOCAL_HTTPS_HOSTS')) {
+    define('APP_LOCAL_HTTPS_HOSTS', trim((string)(getenv('APP_LOCAL_HTTPS_HOSTS') ?: 'hoadirectorssurvivalkit')));
+}
+function resolveAppProtocol(?string $host): string
+{
+    $host = (string)$host; // Tolerate missing SERVER_NAME/HTTP_HOST under CLI, matching prior loose behavior
+    if (APP_URL !== '') {
+        $scheme = parse_url(APP_URL, PHP_URL_SCHEME);
+        if ($scheme) {
+            return $scheme;
+        }
+    }
+    foreach (array_filter(array_map('trim', explode(',', APP_LOCAL_HTTPS_HOSTS))) as $localHost) {
+        if (strpos($host, $localHost) !== false) {
+            return 'https';
+        }
+    }
+    return (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
+}
+
 // Cloudflare Turnstile (bot protection)
 if (!defined('TURNSTILE_SITE_KEY')) {
     define('TURNSTILE_SITE_KEY', trim((string)(getenv('TURNSTILE_SITE_KEY') ?: '')));
@@ -571,13 +635,8 @@ $path_file_utils = $path_utilities . $utilities_file; // This is an ABSOLUTE fil
 
 // URL paths (relative to web root, or absolute if you have a base URL defined)
 // Use protocol-relative or absolute URLs for HTTPS compatibility
-// Force HTTPS for hoadirectorssurvivalkit domain, otherwise detect protocol
 $host = $_SERVER['HTTP_HOST'] ?? 'hoadirectorssurvivalkit:8890';
-if (strpos($host, 'hoadirectorssurvivalkit') !== false) {
-    $protocol = 'https';
-} else {
-    $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
-}
+$protocol = resolveAppProtocol($host);
 $url_base = $protocol . '://' . $host . '/'; // Full absolute URL with protocol
 $url_publications = $url_base . $publications_segment; // Base URL for publications
 $url_utilities_relative = $utilities_segment; // Relative to web root
@@ -887,13 +946,8 @@ if (isset($_SESSION['user_email'])) {
 }
 
 if (!isset($_SESSION['homepage'])) { // If homepage not yet determined
-    // Force HTTPS for hoadirectorssurvivalkit domain, otherwise detect protocol
     $host = $_SERVER['SERVER_NAME'];
-    if ($host === 'hoadirectorssurvivalkit') {
-        $protocol = 'https';
-    } else {
-        $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
-    }
+    $protocol = resolveAppProtocol($host);
     $port = ($_SERVER['SERVER_PORT'] != '80' && $_SERVER['SERVER_PORT'] != '443') ? ':' . $_SERVER['SERVER_PORT'] : '';
     $_SESSION['homepage'] = $protocol . '://' . $host . $port . '/pages/profiler_form.php'; // Get home page url
 }
