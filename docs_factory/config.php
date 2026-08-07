@@ -13,7 +13,6 @@ $verbose = false; // User-friendly status messages
 
 // Load .env file for environment configuration (local development and Docker)
 // When moving to Docker: copy the same .env to the server (keep it outside git)
-
 if (file_exists(__DIR__ . '/../.env')) {
     $lines = file(__DIR__ . '/../.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     foreach ($lines as $line) {

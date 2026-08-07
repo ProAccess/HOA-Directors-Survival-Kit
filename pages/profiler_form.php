@@ -2746,6 +2746,25 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 </head>
 
 <body class="normal-mode" style="z-index: 0">
+    <!-- Masks the stacked/unstyled tab content that would otherwise be visible while the
+         browser is still parsing scripts and Vue/JS decides which activity tab to show. -->
+    <div id="initialLoadOverlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#ffffff; z-index:100000; display:flex; align-items:center; justify-content:center;">
+        <div style="width:40px; height:40px; border:4px solid #dbe6f3; border-top-color:#3a7adb; border-radius:50%; animation:initialLoadSpin .8s linear infinite;"></div>
+    </div>
+    <style>
+        @keyframes initialLoadSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <script>
+        // Safety net: if init JS errors out before removing the overlay, don't leave the page permanently masked
+        setTimeout(function() {
+            var overlay = document.getElementById('initialLoadOverlay');
+            if (overlay) overlay.remove();
+        }, 8000);
+    </script>
     <?php include_once("./nav_header.php"); // Inlude navigation header
     ?>
     <div style="padding: 15px 0px 0px 20px; clear: right">
@@ -2903,7 +2922,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     </script>
 
     <!-- ==========================  Profile Creation Form ============================== -->
-    <div id="page_profile" class="collapsible_content">
+    <div id="page_profile" class="collapsible_content hidden">
         <div id="app" class="b-container">
             <form name="profiler_form" method="POST" style="width:auto">
 
@@ -2985,26 +3004,26 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          ================================================================ -->
 
     <!-- ==========================  Documents Creation Page ============================== -->
-    <div id="page_create" class="collapsible_content">
+    <div id="page_create" class="collapsible_content hidden">
         <?php include_once("./generate.php");
         ?>
     </div>
 
     <!-- ==========================  Documents Edit Page ============================== -->
-    <div id="page_edit" class="collapsible_content">
+    <div id="page_edit" class="collapsible_content hidden">
 
         <?php include_once("./edit.php");
         ?>
     </div>
 
     <!-- ==========================  Documents Publish Page ============================== -->
-    <div id="page_publish" class="collapsible_content">
+    <div id="page_publish" class="collapsible_content hidden">
         <?php include_once("./publish.php");
         ?>
     </div> <!-- End of collapsable content -->
 
     <!-- ==========================  Package & Publish Templates Page ============================== -->
-    <div id="page_package-publish" class="collapsible_content">
+    <div id="page_package-publish" class="collapsible_content hidden">
         <?php include_once("./package_publish.php");
         ?>
     </div> <!-- End of collapsable content -->
@@ -9603,6 +9622,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const maxPasses = 10; // Safety limit to prevent infinite loops
 
             while (passNumber <= maxPasses) {
+                // 🔧 CRITICAL FIX: dataForEvaluation was captured once at the top of this
+                // function, BEFORE Phase 1's let() expressions ran, and was never refreshed.
+                // Nested/deferred expressions evaluated below (e.g. bare reads of let()-defined
+                // variables like acting_secretary, edu_org_logo, month_budget_start) would fail
+                // with "Variable X is not valid" because their value never made it into this
+                // stale snapshot. Refresh from window.fields/_symphonyRuntimeVars every pass.
+                Object.assign(dataForEvaluation, buildCurrentEvaluationData(templateData));
+
                 {
                     const statusText = `Finalizing nested expressions...`;
                     updateGenerationProgressStatus(statusText);
@@ -14737,6 +14764,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 console.log('updateButtonStates completed');
             } else {
                 console.log('updateButtonStates function not found');
+            }
+
+            // Correct tab is now visible; remove the overlay that masked the initial flash
+            const initialLoadOverlay = document.getElementById('initialLoadOverlay');
+            if (initialLoadOverlay) {
+                initialLoadOverlay.remove();
             }
 
             // Initialize Author Mode after a short delay to ensure DOM is fully ready

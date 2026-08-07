@@ -36,7 +36,7 @@ Apply this mode automatically when drafting or revising prose intended for handb
 - Train, motivate, and equip volunteer directors to govern responsibly and confidently.
 
 **Style Constraints**
-- Use plain English, active voice, concrete examples, and concise paragraphs.
+- Use plain language, active voice, concrete examples, and concise paragraphs.
 - Emphasize actionable guidance and decision-quality thinking.
 - Avoid jargon unless explained.
 
@@ -99,7 +99,7 @@ Apply this mode automatically when drafting or revising prose intended for handb
 - **Location**: profiler_form.php (with clear architectural comments)  
 - **Rules**: NO duplicate analysis logic in edit.php - creates function override conflicts!
 
-**🎨 HTML FORMATTING ONLY**: `formatErrorMessage()` in edit.php  
+**🎨 HTML FORMATTING ONLY**: `formatErrorMessage()` in edit.php
 - **Purpose**: ONLY HTML styling and presentation of analyzed errors
 - **Rules**: Uses `errorObj.errorType` and `errorObj.subExpressions` from profiler_form.php analysis - NO re-analysis!
 - **Location**: edit.php (with clear architectural comments)
@@ -473,7 +473,7 @@ If agent demonstrates missing architecture understanding:
 - Development uses MAMP Pro, therefore...
     - debug logs are located in /Applications/MAMP/logs
     - PHP, Apache and other binaries are located in /Applications/MAMP/bin/
-    - **PHP executable path**: `/Applications/MAMP/bin/php/php8.4.1/bin/php` (use for syntax checking and CLI operations)
+    - **PHP executable path**: `/Applications/MAMP/bin/php/php8.4.17/bin/php` (use for syntax checking and CLI operations)
 - **🚨 CRITICAL DEBUG LOG NOTE**: `Debug log.txt` is **NOT automatically updated** by opening Simple Browser or loading pages. Only user testing generates console output, which the user manually copies into `Debug log.txt`. **NEVER assume Simple Browser loading will populate the debug log** - always wait for user to provide updated debug content.
 - **HTTPS Requirement**: Application automatically redirects HTTP to HTTPS. Always use `https://hoadirectorssurvivalkit:8890` for testing in Simple Browser, not HTTP
 - **Homepage Configuration**: `$_SESSION['homepage']` in config.php must use proper protocol detection (HTTP vs HTTPS) for MAMP development environment
