@@ -172,6 +172,11 @@ they're gitignored and vendor is rebuilt server-side via Composer.
 rewrites all commit hashes. Only worth it if cloning frequently — decide after migration
 is complete, not before.
 
+**Decision (2026-08-06):** Deferred. Confirmed with user not to rewrite history now —
+`origin` (GitHub) has tracked branches (`main`, `HOA-Kit-local-site`) that would need a
+force-push, `git-filter-repo` isn't installed yet, and the plan already recommends waiting
+until migration is complete. Revisit later if repeated clone/deploy time becomes painful.
+
 ## Code changes required before deploy
 1. Replace hardcoded `/usr/local/bin/*` binary paths with env-configurable constants
    (`R_BIN`, `PANDOC_BIN`, `RSVG_BIN`, `GS_BIN`), falling back to `command -v`. Affects
