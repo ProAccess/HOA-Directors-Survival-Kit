@@ -17,12 +17,13 @@ services:
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-4-20250514}
+      AI_PROVIDER: ${AI_PROVIDER:-anthropic}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-claude-sonnet-4-6}
       AI_PROMPT_VERSION: ${AI_PROMPT_VERSION:-1.0}
       AI_SOFT_BUDGET_ALERT_USD: ${AI_SOFT_BUDGET_ALERT_USD:-10.0}
-      ANTHROPIC_API_BASE: ${ANTHROPIC_API_BASE:-https://api.anthropic.com/v1}
-      ANTHROPIC_TIMEOUT_SECS: ${ANTHROPIC_TIMEOUT_SECS:-30}
+      AI_API_BASE: ${AI_API_BASE:-https://api.anthropic.com/v1}
+      AI_TIMEOUT_SECS: ${AI_TIMEOUT_SECS:-45}
     ports:
       - "8080:80"
     volumes:
@@ -48,34 +49,13 @@ services:
       - db_data:/var/lib/mysql
       - ./database:/docker-entrypoint-initdb.d:ro
 
-  convert:
-    build:
-      context: .
-      dockerfile: Dockerfile.convert
-    container_name: hoa_convert
-    env_file:
-      - .env
-    volumes:
-      - ./:/var/www/html
-      - userfiles_data:/var/www/html/docs_factory/userfiles
-      - authorfiles_data:/var/www/html/docs_factory/authorfiles
-      - gendocs_data:/var/www/html/docs_factory/gendocs
-    profiles: [ "convert" ]
-
-  scheduler:
-    build:
-      context: .
-      dockerfile: Dockerfile.scheduler
-    container_name: hoa_scheduler
-    env_file:
-      - .env
-    depends_on:
-      - web
-    volumes:
-      - ./:/var/www/html
-      - authorfiles_data:/var/www/html/docs_factory/authorfiles
-      - gendocs_data:/var/www/html/docs_factory/gendocs
-    profiles: [ "scheduler" ]
+# A separate "convert"/"scheduler" service split was drafted in
+# docs_factory/Documentation/Docker_Deployment_Architecture_Draft.md, but convert_md.php and
+# compose_cover.php always shell out to R/pandoc/rsvg-convert/gs synchronously in-process -
+# there is no HTTP/queue call from this app to a separate convert container. Those service
+# definitions (and their Dockerfile.convert/Dockerfile.scheduler, which never existed) were
+# removed here rather than left dangling; the full toolchain now lives in Dockerfile.web
+# instead. Revisit only if/when document conversion is actually split into an async worker.
 
 volumes:
   db_data:

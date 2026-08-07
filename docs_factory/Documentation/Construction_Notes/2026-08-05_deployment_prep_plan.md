@@ -190,11 +190,26 @@ until migration is complete. Revisit later if repeated clone/deploy time becomes
    (default `hoadirectorssurvivalkit`) preserving local MAMP dev behavior. Replaced all 3
    duplicated hardcoded `hoadirectorssurvivalkit` hostname checks (`config.php` x2,
    `pages/nav_header.php` x1) with calls to this function.
-3. Verify `display_errors` off / logging on when `APP_ENV=production`.
-4. Confirm `userfiles/`, `authorfiles/`, `gendocs/` are writable by the web user; nothing
-   else should be.
-5. Complete the Docker stack: write the missing `Dockerfile.convert` and
-   `Dockerfile.scheduler`, or remove those services from `docker-compose.yml`.
+3. **Done (2026-08-06)** — Verified in the built `hoa-web-test` image with
+   `APP_ENV=production`: `display_errors=0`, `log_errors=1`. Logic already existed
+   in `config.php` (~line 919) from an earlier session; just confirmed at runtime.
+4. **Done (2026-08-06)** — Confirmed `userfiles/`, `authorfiles/`, `gendocs/` are
+   writable by `www-data` and nothing else is (`docs_factory/src/`, `vendor/`
+   correctly denied). **Found and fixed a real bug in the process**: the local
+   dev checkout has many files/dirs at host mode `700`/`600` (e.g. `index.php`
+   was `600`, `pages/` was `700`), which `COPY` preserves verbatim into the
+   image — `www-data` could not read `index.php` or anything under `pages/` at
+   all, so the site would have been completely broken in production. Fixed by
+   adding `RUN chmod -R a+rX /var/www/html` in `Dockerfile.web` right after the
+   `COPY . /var/www/html` + composer install steps, before the existing
+   mkdir/chown block for the three writable dirs. Verified after rebuild: all
+   app files readable by `www-data`, only the three data dirs writable.
+5. **Done (2026-08-06)** — `docker-compose.yml` no longer references
+   `Dockerfile.convert`/`Dockerfile.scheduler` — those services were removed in
+   an earlier session (see comment block at the bottom of `docker-compose.yml`);
+   `convert_md.php`/`compose_cover.php` always shell out to R/pandoc in-process,
+   there's no separate async worker, so the full toolchain living in
+   `Dockerfile.web` alone is correct as-is.
 
 ## Suggested sequence
 1. Pick the host (VPS + Docker recommended).
@@ -207,5 +222,27 @@ until migration is complete. Revisit later if repeated clone/deploy time becomes
 8. Deploy, smoke-test all four tabs, then point DNS + TLS (Let's Encrypt).
 
 ## Status
-Not started. This is the plan of record — update this file as steps are completed
-rather than creating new planning docs.
+Phases 1-3 done. Phase 4 deferred. All 5 "Code changes required before deploy" items
+done and verified against a built `hoa-web-test` Docker image (added `libuv1-dev` to
+fix the R package chain, added the `chmod -R a+rX` fix for host-permission bleed-through,
+verified writable dirs and production error handling). `Dockerfile.web` now builds and
+runs cleanly end-to-end (PHP, R, pandoc, rmarkdown/knitr/ggplot2, TinyTeX all verified
+working inside the container).
+
+**Step 6 done (2026-08-06)** - toolchain smoke test inside `hoa-web-test`, mirroring the
+exact command patterns `convert_md.php`/`compose_cover.php` use (not a full logged-in
+HTTP walkthrough - that would need a seeded DB/user account, out of scope for this pass):
+- Rendered a representative RMarkdown doc (headings/TOC, table, list, footnote,
+  blockquote) via `rmarkdown::render(..., pdf_document(toc=TRUE))` /
+  `word_document()` / `html_document()` with `RSTUDIO_PANDOC=/usr/bin` set -
+  all three produced valid, correctly-sized PDF/DOCX/HTML output.
+- Ran the real `cover-example-2.svg` cover template through `rsvg-convert` (PNG
+  @600dpi and PDF), `gs` (PDF->JPEG rasterization), `Imagick` (read the PDF back -
+  confirms the ImageMagick policy.xml PDF-read fix works), and `qpdf` (cover+body
+  merge) - all succeeded; visually confirmed the PNG rendered the template's
+  Title/Subtitle/Byline/Date placeholders correctly styled.
+
+Remaining work per "Suggested sequence" above: steps 7-8 (provision server, restore
+DB schema, copy `.env` manually, deploy, smoke-test all four tabs, DNS/TLS). This is
+the plan of record - update this file as steps are completed rather than creating new
+planning docs.

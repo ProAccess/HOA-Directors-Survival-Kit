@@ -916,10 +916,14 @@ $publish_config = [
     ]
 ];
 
-if ($debug) {
+// APP_ENV=production always forces safe error handling regardless of $debug, since $debug
+// is a hardcoded source flag rather than an environment/deployment switch.
+$app_env = getenv('APP_ENV') ?: 'development';
+if ($app_env === 'production' || $debug) {
     error_reporting(E_ALL);
     ini_set('display_errors', 0);  // Don't display errors in output (breaks JavaScript)
-    ini_set('log_errors', 1);      // Log errors to PHP error log instead} else {
+    ini_set('log_errors', 1);      // Log errors to PHP error log instead
+} else {
     error_reporting(0);
     ini_set('display_errors', 0);
 }

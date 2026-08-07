@@ -1,0 +1,18 @@
+# Keeps the Docker build context small and fast; none of these are needed inside the image.
+.git/
+.github/
+.vscode/
+vendor/
+node_modules/
+composer.phar
+docs_factory/Documentation/
+docs_factory/userfiles/
+docs_factory/authorfiles/*
+!docs_factory/authorfiles/1/
+certs/
+database/
+*.log
+*copy*
+*exper*
+*damaged*
+*.bak*
