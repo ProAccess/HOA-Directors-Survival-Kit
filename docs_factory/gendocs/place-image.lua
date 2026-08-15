@@ -1,4 +1,4 @@
---[[  -- George Markle - 2/9/2026
+--[[  -- George Markle - 8/12/2026
 Excellent code to extract image size by MikuAuahDark
 
 place-image.lua – This filter allows greater control over imgage and caption placement and appearance.
@@ -2471,7 +2471,8 @@ function Image(img)
             else -- caption is below
                 cap_pdg_above =
                     cap_space
-                -- cap_pdg_below = padding_v
+                cap_pdg_below =
+                    padding_v
                 lnbr_above =
                     "\\linebreak"
                 lnbr_below = ""

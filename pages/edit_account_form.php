@@ -10,7 +10,7 @@ error_reporting(E_ALL);
 error_log("Edit Account Form Debug - Page loading started at " . date('Y-m-d H:i:s'));
 
 include_once("../docs_factory/config.php"); // Include globals
-include_once("../Connections/hoa_kit_db.php");
+include_once("../hoa_kit_db.php");
 include_once("../docs_factory/utilities/secure.php"); // Include security functions
 include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
 

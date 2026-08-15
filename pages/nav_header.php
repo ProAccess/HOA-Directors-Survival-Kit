@@ -105,7 +105,7 @@
                 // without requiring a logout/login cycle.
                 if (isset($_SESSION['uid']) && (int)$_SESSION['uid'] > 0) {
                     if (!isset($conn) || !($conn instanceof mysqli)) {
-                        @include_once(__DIR__ . '/../Connections/hoa_kit_db.php');
+                        @include_once(__DIR__ . '/../hoa_kit_db.php');
                     }
                     if (isset($conn) && ($conn instanceof mysqli)) {
                         $uidForRole = (int)$_SESSION['uid'];

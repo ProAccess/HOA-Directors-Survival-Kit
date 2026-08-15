@@ -53,6 +53,7 @@ _Archived items/
 .Rmd
 ~$*.*
 *deprecated*.*
+Documentation
 
 # Additional patterns for test and copy files
 *copy*.php

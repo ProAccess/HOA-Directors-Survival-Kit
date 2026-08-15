@@ -26,7 +26,7 @@ try {
     }
 
     // Include database connection
-    include_once("Connections/hoa_kit_db.php");
+    include_once("hoa_kit_db.php");
 
     // Get user email from session
     $user_email = $_SESSION['user_email'] ?? null;

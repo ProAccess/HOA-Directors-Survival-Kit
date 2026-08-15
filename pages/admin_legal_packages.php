@@ -26,7 +26,7 @@ ini_set('display_errors', 1);
 if (session_status() === PHP_SESSION_NONE) session_start();
 
 include_once("../docs_factory/config.php");
-include_once("../Connections/hoa_kit_db.php");
+include_once("../hoa_kit_db.php");
 
 // ---- Auth: admin role, OR any user with legal-maint or system-legal-maint ----
 // NOTE: admin.php (user management, site stats) remains admin-role-only.

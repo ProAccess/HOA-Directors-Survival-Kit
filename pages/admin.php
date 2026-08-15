@@ -30,7 +30,7 @@ if (session_status() === PHP_SESSION_NONE) {
 // require_once(__DIR__ . '/../vendor/autoload.php');
 
 include_once("../docs_factory/config.php");
-include_once("../Connections/hoa_kit_db.php");
+include_once("../hoa_kit_db.php");
 
 // ============================================================================
 // SECURITY: Admin-only access control

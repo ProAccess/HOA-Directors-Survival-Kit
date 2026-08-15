@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 include_once("../docs_factory/config.php"); // Include globals
 include_once("../docs_factory/utilities/secure.php"); // Include security functions
 include_once("../docs_factory/utilities/publications_manifest.php"); // Include publication manifest helpers
-include_once("../Connections/hoa_kit_db.php");
+include_once("../hoa_kit_db.php");
 
 // Initialize variables from config if needed
 if (!isset($untitledName)) {

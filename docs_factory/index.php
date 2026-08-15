@@ -1,7 +1,7 @@
 <?php
 session_start();
 include_once("./docs_factory/config.php"); // Inlude globals;
-//include_once("./Connections/hoa_kit_db.php");
+// Database bootstrap is handled by the canonical root-level hoa_kit_db.php include chain.
 ?>
 <!DOCTYPE html>
 <html lang="en">

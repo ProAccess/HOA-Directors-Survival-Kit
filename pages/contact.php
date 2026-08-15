@@ -2,7 +2,7 @@
 /* Contact page -  George Markle 05/14/2023 */
 session_start();
 include_once("../docs_factory/config.php"); // Inlude globals;
-include_once("../Connections/hoa_kit_db.php");
+include_once("../hoa_kit_db.php");
 include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
 $file_num_max = 4; // Max num of files to be attached
 $file_size_max_mb = 8; // Size limit

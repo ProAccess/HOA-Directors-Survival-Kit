@@ -15,7 +15,7 @@ so we can pick it back up across sessions.
 | Heavy external binaries | `R`, `pandoc`, LaTeX, `rsvg-convert`, `gs`, `qpdf`, `pdftotext` called via `shell_exec`/`exec` | Rules out shared hosting |
 | Hardcoded macOS paths | `/usr/local/bin/R`, `/usr/local/bin/pandoc` in `docs_factory/utilities/convert_md.php` (lines ~213-214), `/usr/local/bin/rsvg-convert` in `docs_factory/utilities/compose_cover.php` (line ~314) | Breaks on Linux |
 | Hardcoded dev hostname | `hoadirectorssurvivalkit:8890` in `docs_factory/config.php` (~line 576) and `pages/nav_header.php` (~line 93) | Wrong URLs in production |
-| DB creds `root`/`root` in git | `hoa_kit_db.php` and `Connections/hoa_kit_db.php` | Must move to env vars |
+| DB creds `root`/`root` in git | `hoa_kit_db.php` (canonical DB bootstrap) | Must move to env vars |
 | Private key committed | `certs/proaccess.key` is tracked in git | Rotate and remove from history |
 | No `.htaccess` anywhere | `.env`, `vendor/`, `docs_factory/src/`, `userfiles/` all web-reachable if repo root = docroot | Critical exposure |
 | `vendor/` + `node_modules/` tracked | 214 files, not in `.gitignore` | Bloat, but see Composer note below |
@@ -49,12 +49,12 @@ user-generated data, not code — need their own backup strategy, separate from 
 ## Cleanup plan
 
 ### Phase 1 — Security (do first)
-1. **Done (2026-08-06)** — `hoa_kit_db.php` and `Connections/hoa_kit_db.php` now read
-   `DB_HOST`/`DB_NAME`/`DB_USER`/`DB_PASSWORD` via `getenv()`, each with a self-contained
-   `.env` loader (guarded no-op if `config.php` already loaded env vars) so behavior is
-   identical regardless of include order/depth. Fallbacks match prior hardcoded values.
-   `.env`'s `DB_PASSWORD` was blank (didn't match the working `root` password) — fixed.
-   MySQL password rotation still outstanding (do before going live).
+1. **Done (2026-08-06)** — `hoa_kit_db.php` is the canonical DB bootstrap and now reads
+   `DB_HOST`/`DB_NAME`/`DB_USER`/`DB_PASSWORD` via `getenv()`, with a self-contained `.env`
+   loader (guarded no-op if `config.php` already loaded env vars) so behavior is stable
+   regardless of include order/depth. Fallbacks match prior hardcoded values. `.env`'s
+   `DB_PASSWORD` was blank (didn't match the working `root` password) — fixed. MySQL
+   password rotation still outstanding (do before going live).
 2. **Done (2026-08-06)** — `git rm -r --cached certs/` (files remain on disk), `certs/`
    added to `.gitignore`. Cert is a MAMP PRO self-signed local dev cert (CN=proaccess,
    issued by `MAMP_PRO_Root_CA`) — not reused in production, so rotation isn't critical;

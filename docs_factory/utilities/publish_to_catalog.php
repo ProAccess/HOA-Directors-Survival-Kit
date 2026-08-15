@@ -12,7 +12,7 @@
 
 session_start();
 require_once(__DIR__ . '/../config.php');
-require_once(__DIR__ . '/../../Connections/hoa_kit_db.php');
+require_once(__DIR__ . '/../../hoa_kit_db.php');
 
 // Verify this is a POST request
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

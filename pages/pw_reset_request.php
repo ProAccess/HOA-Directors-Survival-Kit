@@ -2,7 +2,7 @@
 session_start();
 include_once("../docs_factory/config.php"); // Inlude globals;
 include_once("../docs_factory/utilities/secure.php"); // Inlude security functions;
-include_once("../Connections/hoa_kit_db.php");
+include_once("../hoa_kit_db.php");
 // Get submitted e-mail address
 $email = $_GET['em'];
 // Was this password reset authorized?

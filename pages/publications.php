@@ -1,7 +1,7 @@
 <?php
 session_start(); // Ensure session is started
 include_once("../docs_factory/config.php"); // Inlude globals;
-include_once("../Connections/hoa_kit_db.php");  // Include database connection
+include_once("../hoa_kit_db.php");  // Include database connection
 
 // Load TemplateExpressionHandler for dynamic metadata evaluation
 require_once(__DIR__ . '/../vendor/autoload.php');

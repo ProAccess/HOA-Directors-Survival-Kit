@@ -4,7 +4,7 @@
 session_start();
 include_once("../docs_factory/config.php"); // Include globals;
 include_once("../docs_factory/utilities/secure.php"); // Inlude security functions;
-include_once("../Connections/hoa_kit_db.php");
+include_once("../hoa_kit_db.php");
 // define form variables and set to empty values
 $success = false; // Init success flag
 $fatal_error = false;	// Init fatal error message
