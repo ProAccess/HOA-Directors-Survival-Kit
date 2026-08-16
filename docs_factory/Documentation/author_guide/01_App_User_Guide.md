@@ -53,7 +53,7 @@ This guide is intentionally not constrained to a short format. It should be as l
 
 The Directors' Survival Kit is an unprecedented, AI-assisted, profile-driven document system built for two parallel processes:
 
-1. Allow homeowner leaders to complete a form with information comprising a 'Profile' of their association, then select from a menu of document templates to produce practical governance documents, customized for their association and consistent with jurisdictional statutes as well as their association's governing documents.
+1. Allow homeowner leaders to complete a form with information comprising a *Profile* of their association, then select from a menu of document templates to produce practical governance documents, customized for their association and consistent with jurisdictional statutes as well as their association's governing documents.
 2. Helping authors and legal editors create templates for that menu, from which HOA leaders can select to create such customized documents, ready for review and approval by their association's attorney.
 
 Most users experience the app as a sequence of activities across tabs and pages. Under the surface, those activities share profile data, template content, expression evaluation, and publishing output paths.
