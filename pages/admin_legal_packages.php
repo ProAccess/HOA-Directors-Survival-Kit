@@ -1,0 +1,12301 @@
+<?php
+/* ========================================================================
+   ADMIN_LEGAL_PACKAGES.PHP — LEGAL PACKAGE ADMINISTRATION
+   ========================================================================
+
+   Phase 1 dashboard (linked from admin.php below the User Permissions section).
+   Provides:
+     • Annual review banner (overdue / due-soon jurisdictions)
+     • Coverage matrix (topic × jurisdiction)
+     • Source links editor with per-source "verified now" stamping
+     • Cache statistics + clear button
+     • Audit log viewer
+     • Jurisdiction-level "verified now" / "verified by attorney" actions
+     • New-jurisdiction wizard (optional seeding from us/default)
+
+   All operations route through /docs_factory/utilities/legal_maint.php which
+   already enforces $_SESSION['enable_legal_maint'] and (for system-tier writes)
+   $_SESSION['enable_system_legal_maint'].
+
+    This page is admin-gated by users.user_type role code (same as admin.php).
+   ======================================================================== */
+
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+if (session_status() === PHP_SESSION_NONE) session_start();
+
+include_once("../docs_factory/config.php");
+include_once("../hoa_kit_db.php");
+
+// ---- Auth: admin role, OR any user with legal-maint or system-legal-maint ----
+// NOTE: admin.php (user management, site stats) remains admin-role-only.
+// This page is a content-editing tool, not a site-admin tool.
+if (!isset($_SESSION['login']) || !$_SESSION['login']) {
+    $_SESSION['intended_url'] = $_SERVER['REQUEST_URI'];
+    header("Location: /pages/login.php");
+    exit;
+}
+$_is_admin_role   = isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN;
+$_has_legal_maint = !empty($_SESSION['enable_legal_maint']) || !empty($_SESSION['enable_system_legal_maint']);
+if (!$_is_admin_role && !$_has_legal_maint) {
+    header("Location: /pages/profiler_form.php");
+    exit;
+}
+
+// Admin gets both flags automatically; legal-maint users keep their own flags.
+if ($_is_admin_role) {
+    $_SESSION['enable_legal_maint']        = 1;
+    $_SESSION['enable_system_legal_maint'] = 1;
+}
+
+$has_system_legal_maint = !empty($_SESSION['enable_system_legal_maint']);
+
+$current_user_state_abbr = strtolower(trim((string)($_SESSION['state_abbr'] ?? $_SESSION['state_abr'] ?? '')));
+if ($current_user_state_abbr === '' && !empty($_SESSION['uid']) && isset($conn) && $conn instanceof mysqli) {
+    $stateStmt = $conn->prepare("SELECT state_abr FROM user_info WHERE uid = ? LIMIT 1");
+    if ($stateStmt) {
+        $uid = (int)$_SESSION['uid'];
+        $stateStmt->bind_param('i', $uid);
+        if ($stateStmt->execute()) {
+            $stateResult = $stateStmt->get_result();
+            if ($stateResult && ($stateRow = $stateResult->fetch_assoc())) {
+                $current_user_state_abbr = strtolower(trim((string)($stateRow['state_abr'] ?? '')));
+                if ($current_user_state_abbr !== '') {
+                    $_SESSION['state_abbr'] = $current_user_state_abbr;
+                    $_SESSION['state_abr'] = $current_user_state_abbr;
+                }
+            }
+        }
+        $stateStmt->close();
+    }
+}
+
+// SOFT DEPRECATION FLAG: Coverage Matrix tab button is hidden by default while
+// Edit Content parity is validated in production workflows.
+// Keep this pane/functions intact for now; full removal should happen only after
+// the checklist notes near the Coverage pane + tab wiring are completed.
+$show_coverage_matrix_tab = false;
+
+$endpoint = '/docs_factory/utilities/legal_maint.php';
+$depRepoRoot = realpath(__DIR__ . '/..') ?: '';
+$depPathRoots = [
+    'author' => $depRepoRoot . '/docs_factory/authorfiles/' . (int)($_SESSION['uid'] ?? 0) . '/templates',
+    'system' => $depRepoRoot . '/docs_factory/publications/authors/' . OUR_AUTHOR_ID . '/templates',
+];
+
+/**
+ * Build authoritative template-variable groups from docs_factory/formfields.json.
+ * These are the same profile field keys authors use in template expressions.
+ */
+function buildAuthoritativeVariableGroups(string $formfieldsPath): array
+{
+    if (!is_file($formfieldsPath)) return [];
+    $raw = @file_get_contents($formfieldsPath);
+    if ($raw === false) return [];
+    $decoded = json_decode($raw, true);
+    if (!is_array($decoded)) return [];
+
+    $groups = [];
+    foreach ($decoded as $sectionKey => $sectionDef) {
+        if (!is_array($sectionDef)) continue;
+        if (strcasecmp((string)$sectionKey, 'setup') === 0) continue;
+        $label = trim((string)($sectionDef['section_descrip'] ?? $sectionDef['section_name'] ?? $sectionKey));
+        if (strcasecmp($label, 'setup') === 0) continue;
+        if ($label === '') $label = (string)$sectionKey;
+
+        $varsByValue = [];
+        foreach ($sectionDef as $fieldKey => $fieldDef) {
+            if (!is_string($fieldKey) || !is_array($fieldDef)) continue;
+            if (!array_key_exists('type', $fieldDef)) continue;
+            if (str_starts_with($fieldKey, 'section_') || str_starts_with($fieldKey, '_')) continue;
+            $value = '{' . $fieldKey . '}';
+            $description = trim((string)($fieldDef['hlpMsg'] ?? $fieldDef['helpMsg'] ?? ''));
+            $example = '';
+            if (array_key_exists('default_value', $fieldDef) && is_scalar($fieldDef['default_value'])) {
+                $example = trim((string)$fieldDef['default_value']);
+            }
+            $varsByValue[$value] = [
+                'value' => $value,
+                'description' => $description,
+                'example' => $example,
+            ];
+        }
+
+        $vars = array_values($varsByValue);
+        usort($vars, function ($a, $b) {
+            return strnatcasecmp((string)($a['value'] ?? ''), (string)($b['value'] ?? ''));
+        });
+        if (!empty($vars)) {
+            $groups[] = [
+                'label' => $label,
+                'options' => $vars,
+            ];
+        }
+    }
+
+    return $groups;
+}
+
+$ecVariableGroups = buildAuthoritativeVariableGroups($depRepoRoot . '/docs_factory/formfields.json');
+$ecVariableGroupsJson = json_encode($ecVariableGroups, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Jurisdiction Context Engine — Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../css/bootstrap-4.4.1.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <style>
+        body {
+            font-size: 14px;
+            padding-bottom: 60px;
+        }
+
+        /* Force upright (non-italic) for all tables on this admin page,
+           overriding any italic table styling inherited from the site stylesheet. */
+        table,
+        table th,
+        table td,
+        table thead,
+        table tbody,
+        table tr {
+            font-style: normal;
+        }
+
+        .lp-page-head {
+            background: #2c3e50;
+            color: #fff;
+            padding: 18px 24px;
+            margin-bottom: 18px;
+        }
+
+        .lp-page-head h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .lp-page-head a {
+            color: #aed6f1;
+        }
+
+        .lp-banner {
+            padding: 10px 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+
+        .lp-banner.overdue {
+            background: #fdecea;
+            border: 1px solid #f5b7b1;
+            color: #922b21;
+        }
+
+        .lp-banner.due_soon {
+            background: #fef9e7;
+            border: 1px solid #f9e79f;
+            color: #7d6608;
+        }
+
+        .lp-banner.upcoming {
+            background: #ebf5fb;
+            border: 1px solid #aed6f1;
+            color: #1b4f72;
+        }
+
+        .lp-banner.current {
+            background: #eafaf1;
+            border: 1px solid #a9dfbf;
+            color: #186a3b;
+        }
+
+        .lp-status-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.78em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .lp-status-overdue {
+            background: #c0392b;
+            color: #fff;
+        }
+
+        .lp-status-due_soon {
+            background: #d4ac0d;
+            color: #fff;
+        }
+
+        .lp-status-upcoming {
+            background: #2980b9;
+            color: #fff;
+        }
+
+        .lp-status-current {
+            background: #27ae60;
+            color: #fff;
+        }
+
+        .lp-status-unknown {
+            background: #95a5a6;
+            color: #fff;
+        }
+
+        .lp-cell {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            border-radius: 4px;
+            margin-right: 0;
+            vertical-align: middle;
+        }
+
+        .lp-cell-button {
+            border: 0;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .lp-cell-button:focus {
+            outline: 2px solid #5dade2;
+            outline-offset: 2px;
+        }
+
+        .lp-cell.level-local {
+            background: <?php echo $color_dark_norm; ?>;
+        }
+
+        .lp-cell.level-us-default {
+            background: <?php echo $color_medium_norm; ?>;
+        }
+
+        .lp-cell.level-global-default {
+            background: <?php echo substr($color_light_norm, 0, 7); ?>;
+        }
+
+        .lp-cell.empty {
+            background: #ecf0f1;
+            border: 1px solid #d6dbdf;
+        }
+
+        .lp-legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .lp-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dep-link-specific {
+            color: <?php echo $color_dark_norm; ?> !important;
+            font-weight: 600;
+        }
+
+        .dep-link-us-default {
+            color: <?php echo $color_medium_norm; ?> !important;
+            font-weight: 600;
+        }
+
+        .dep-link-global-default {
+            color: <?php echo substr($color_light_norm, 0, 7); ?> !important;
+            font-weight: 600;
+        }
+
+        /* Keep topic/subtopic keys neutral in Dependencies tables. */
+        #tab-deps code {
+            color: #212529;
+            background: transparent;
+            padding: 0;
+        }
+
+        .dep-link-active {
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            font-weight: 700 !important;
+        }
+
+        .dep-entry-line {
+            display: block;
+            padding: 2px 4px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            margin: 1px 0;
+        }
+
+        .dep-entry-active {
+            background: #fff7d6;
+            border-color: #e6cc7a;
+        }
+
+        .lp-cell.dep-level-specific {
+            background: <?php echo $color_dark_norm; ?>;
+        }
+
+        .lp-cell.dep-level-us-default {
+            background: <?php echo $color_medium_norm; ?>;
+        }
+
+        .lp-cell.dep-level-global-default {
+            background: <?php echo substr($color_light_norm, 0, 7); ?>;
+        }
+
+        .lp-coverage-table th {
+            font-size: 12px;
+            font-style: normal;
+            vertical-align: middle;
+            text-align: center;
+            white-space: normal;
+        }
+
+        .lp-coverage-table th.jurisdiction-col {
+            width: 150px;
+            max-width: 150px;
+        }
+
+        .lp-coverage-table th.ec-jurisdiction-group-head {
+            font-size: calc(12px + 2pt);
+        }
+
+        .lp-coverage-table th.sub-col,
+        .lp-coverage-table td.sub-col {
+            width: 40px;
+            min-width: 40px;
+            max-width: 40px;
+            padding: 3px;
+        }
+
+        .lp-coverage-table th.sub-col {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        /* Visual separators between jurisdiction groups */
+        .lp-coverage-table .jurisdiction-divider {
+            border-right: 2px solid #bfc6ce;
+        }
+
+        .lp-coverage-table .group-end {
+            border-right: 2px solid #c8ced6;
+        }
+
+        .lp-coverage-table td {
+            text-align: left;
+            padding: 4px;
+        }
+
+        .lp-coverage-table th.ec-box-head,
+        .lp-coverage-table td.ec-box-cell {
+            text-align: center;
+        }
+
+        .lp-coverage-table th.ec-metric-col,
+        .lp-coverage-table td.ec-metric-col {
+            text-align: center;
+        }
+
+        .lp-coverage-table .topic-cell {
+            text-align: left;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        .lp-coverage-table .topic-cell code {
+            color: #000;
+            font-style: normal;
+            background: transparent;
+            padding: 0;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: inherit;
+        }
+
+        /* Non-coverage tab tables (Review Status, Cache): left-align all text */
+        .lp-admin-table th,
+        .lp-admin-table td {
+            text-align: left;
+        }
+
+        .lp-admin-table th.dep-metric-col,
+        .lp-admin-table td.dep-metric-col {
+            text-align: center;
+        }
+
+        .lp-admin-table tr.nation-boundary td {
+            border-top: 2pt solid #000 !important;
+        }
+
+        .lp-admin-table .ec-level-sep {
+            border-left: 1pt solid #cccccc !important;
+        }
+
+        .lp-admin-table th.ec-box-head,
+        .lp-admin-table td.ec-box-cell {
+            text-align: center;
+        }
+
+        .lp-admin-table th.ec-level-group-head {
+            text-align: center;
+        }
+
+        .check-bulk-btn:disabled {
+            cursor: not-allowed !important;
+            pointer-events: none;
+            opacity: 0.65;
+        }
+
+        .lp-source-card {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            border-radius: 0 4px 4px 0;
+            text-align: left;
+        }
+
+        .fa-spinner.fa-spin {
+            transform: scale(1.2);
+            transform-origin: center center;
+            display: inline-block;
+        }
+
+        .verify-spinner.fa-spinner.fa-spin {
+            transform: scale(1.5);
+        }
+
+        /* Spinner sits beside the first line, not above or inline with wrapped text. */
+        .verify-narrative {
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-end;
+            gap: 18px;
+        }
+
+        .verify-narrative>.verify-spinner {
+            flex: 0 0 auto;
+            margin-top: 7px;
+        }
+
+        /* scale() does not grow the layout box, so the gap above absorbs the overflow. */
+        .verify-narrative>.verify-spinner.fa-spinner.fa-spin {
+            transform: scale(2.25);
+        }
+
+        .lp-source-card.verify-active {
+            border: 2px solid #2e86de;
+            box-shadow: 0 0 0 2px rgba(46, 134, 222, 0.2);
+            background: #eef6ff;
+            animation: verifyPulse 1.8s ease-in-out infinite;
+            will-change: background-color, box-shadow;
+        }
+
+        @keyframes verifyPulse {
+            0% {
+                background-color: #eef6ff;
+                box-shadow: 0 0 0 0 rgba(46, 134, 222, 0.20);
+            }
+
+            50% {
+                background-color: #dcecff;
+                box-shadow: 0 0 0 4px rgba(46, 134, 222, 0.14);
+            }
+
+            100% {
+                background-color: #eef6ff;
+                box-shadow: 0 0 0 0 rgba(46, 134, 222, 0.20);
+            }
+        }
+
+        .lp-source-card .citation {
+            font-weight: 600;
+        }
+
+        .lp-source-card .url {
+            font-size: 0.85em;
+            color: #2980b9;
+            word-break: break-all;
+        }
+
+        .lp-source-card .meta {
+            font-size: 0.82em;
+            color: #6c757d;
+            margin-top: 4px;
+        }
+
+        .lp-source-toggle {
+            border-radius: 4px;
+            padding: 2px 4px;
+            transition: background-color 120ms ease-in-out;
+        }
+
+        .lp-source-toggle:hover,
+        .lp-source-toggle:focus {
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        .lp-source-toggle .source-caret {
+            color: #000;
+            min-width: 10px;
+            transition: transform 0.18s ease;
+            transform-origin: center;
+        }
+
+        .lp-source-card.source-open .source-caret {
+            transform: rotate(90deg);
+        }
+
+        .lp-source-provenance {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 7px;
+            border-radius: 10px;
+            font-size: 0.76em;
+            font-weight: 600;
+            border: 1px solid #d6eaf8;
+            color: #1f618d;
+            background: #ebf5fb;
+            vertical-align: middle;
+        }
+
+        .lp-source-provenance.manual {
+            border-color: #d5f5e3;
+            color: #196f3d;
+            background: #eafaf1;
+        }
+
+        .lp-source-provenance.ai {
+            border-color: #d6eaf8;
+            color: #1f618d;
+            background: #ebf5fb;
+        }
+
+        .lp-source-status-badge {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 7px;
+            border-radius: 10px;
+            font-size: 0.76em;
+            font-weight: 600;
+            vertical-align: middle;
+            border: 1px solid #d6dbdf;
+            color: #566573;
+            background: #f8f9f9;
+        }
+
+        .lp-source-status-badge.not-verified {
+            border-color: #d6eaf8;
+            color: #1f618d;
+            background: #ebf5fb;
+        }
+
+        .lp-source-status-badge.timestamp-only {
+            border-color: #d6eaf8;
+            color: #1f618d;
+            background: #ebf5fb;
+        }
+
+        .lp-source-status-badge.verified {
+            border-color: #d5f5e3;
+            color: #196f3d;
+            background: #eafaf1;
+        }
+
+        .lp-source-status-badge.stale {
+            border-color: #f9e79f;
+            color: #7d6608;
+            background: #fef9e7;
+        }
+
+        .lp-source-status-badge.overdue {
+            border-color: #f5b7b1;
+            color: #922b21;
+            background: #fdecea;
+        }
+
+        .lp-source-card.stale {
+            border-left-color: #d4ac0d;
+        }
+
+        .lp-source-card.overdue {
+            border-left-color: #c0392b;
+        }
+
+        .lp-source-card.verified {
+            border-left-color: #27ae60;
+        }
+
+        .lp-audit-row {
+            font-family: monospace;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .lp-audit-row .ts {
+            color: #6c757d;
+        }
+
+        .lp-audit-row .event {
+            color: #1f4e79;
+            font-weight: 600;
+        }
+
+        .nav-tabs {
+            border-bottom-color: #495057;
+        }
+
+        .nav-tabs .nav-link {
+            font-size: 0.95em;
+            border-color: #999;
+        }
+
+        .nav-tabs .nav-link.active,
+        .nav-tabs .nav-item.show .nav-link {
+            border-color: #495057 #495057 #fff;
+            border-width: 2px;
+        }
+
+        /* Left-align text on tabbed pages by default */
+        .tab-content .tab-pane {
+            text-align: left;
+        }
+
+        .lp-jurisdiction-block {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .lp-jurisdiction-block h4 {
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .lp-loading {
+            color: #6c757d;
+            padding: 20px;
+            text-align: left;
+            font-style: italic;
+        }
+
+        #ecJurisdiction optgroup {
+            color: #1f2d3d;
+            font-weight: 700;
+        }
+
+        #ecJurisdiction option {
+            color: #111;
+        }
+
+        /* Right slide-in reference preview pane */
+        .lp-ref-preview-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.22);
+            z-index: 1190;
+            display: none;
+        }
+
+        .lp-ref-preview-overlay.show {
+            display: block;
+        }
+
+        .lp-ref-preview-pane {
+            position: fixed;
+            top: 0;
+            right: -64vw;
+            width: 64vw;
+            max-width: 1180px;
+            min-width: 520px;
+            height: 100vh;
+            background: #fff;
+            border-left: 1px solid #dfe4ea;
+            box-shadow: -10px 0 24px rgba(0, 0, 0, 0.24);
+            z-index: 1200;
+            transition: right 0.26s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lp-ref-preview-pane.show {
+            right: 0;
+        }
+
+        .lp-ref-preview-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            border-bottom: 1px solid #e8ecef;
+            background: #f8fafb;
+        }
+
+        .lp-ref-preview-title {
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin: 0 0 2px 0;
+            color: #2c3e50;
+        }
+
+        .lp-ref-preview-meta {
+            font-size: 0.84em;
+            color: #60707b;
+        }
+
+        .lp-ref-preview-body {
+            flex: 1;
+            overflow: auto;
+            padding: 8px 0;
+        }
+
+        .lp-ref-line {
+            display: grid;
+            grid-template-columns: 72px 1fr;
+            gap: 10px;
+            padding: 2px 14px;
+            font-family: Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .lp-ref-line .num {
+            color: #6b7780;
+            text-align: right;
+            user-select: none;
+        }
+
+        .lp-ref-line.target {
+            background: #fff7d6;
+            border-left: 4px solid #f1c40f;
+            padding-left: 10px;
+        }
+
+        .lp-ref-line-main {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .lp-ref-line-main .text {
+            flex: 1;
+            min-width: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .lp-ref-topic-nav {
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .lp-ref-topic-nav-btn {
+            border: 1px solid #7a7f86;
+            background: #fff;
+            color: #2b3137;
+            border-radius: 12px;
+            padding: 1px 8px;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        .lp-ref-topic-nav-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .lp-ref-line.topic {
+            background: #ecf5ff;
+        }
+
+        .lp-ref-resolved {
+            display: grid;
+            grid-template-columns: 72px 1fr;
+            gap: 10px;
+            padding: 4px 14px 8px 14px;
+            font-family: Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .lp-ref-resolved .num {
+            color: #6b7780;
+            text-align: right;
+            user-select: none;
+        }
+
+        .lp-ref-resolved .content {
+            border-left: 4px solid #6fa8dc;
+            background: #eef6ff;
+            padding: 8px 10px;
+            border-radius: 4px;
+        }
+
+        .lp-ref-resolved.section .content {
+            border-left-color: #5b8c5a;
+            background: #eef8ee;
+        }
+
+        .lp-ref-resolved.missing .content {
+            border-left-color: #d4ac0d;
+            background: #fff8e1;
+        }
+
+        .lp-ref-resolved .meta {
+            font-size: 11px;
+            color: #4d5964;
+            margin-bottom: 4px;
+        }
+
+        .lp-ref-resolved .body {
+            color: #23313d;
+        }
+
+        .lp-ref-level-switch {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0;
+            margin: 8px 14px 10px 86px;
+            border: 1px solid #cfd8e3;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .lp-ref-level-card {
+            background: #eef4fb;
+            border-right: 1px solid #d8e1ea;
+            padding: 6px 8px 8px 8px;
+            text-align: center;
+        }
+
+        .lp-ref-level-card.active-level {
+            box-shadow:
+                inset 0 0 0 4px #ffffff,
+                inset 0 0 0 7px rgba(255, 255, 255, 0.45);
+            position: relative;
+            z-index: 1;
+        }
+
+        .lp-ref-level-card:last-child {
+            border-right: none;
+        }
+
+        .lp-ref-level-card.local {
+            background: #2f5fa5;
+            color: #fff;
+        }
+
+        .lp-ref-level-card.us-default {
+            background: #4a80d8;
+            color: #fff;
+        }
+
+        .lp-ref-level-card.global-default {
+            background: #7fb2f0;
+            color: #fff;
+        }
+
+        .lp-ref-level-card .title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .lp-ref-level-card.active-level .title {
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .lp-ref-level-card .actions {
+            display: flex;
+            gap: 0;
+            justify-content: center;
+        }
+
+        .lp-ref-level-btn {
+            border: 1px solid #343a40;
+            background: #fff;
+            color: #111;
+            padding: 2px 10px;
+            font-size: 0.84rem;
+            line-height: 1.2;
+            min-width: 68px;
+        }
+
+        .lp-ref-level-btn:first-child {
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+        }
+
+        .lp-ref-level-btn:last-child {
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+            border-left: none;
+        }
+
+        .lp-ref-level-btn.active {
+            box-shadow: inset 0 0 0 2px rgba(23, 99, 212, 0.22);
+            font-weight: 700;
+        }
+
+        .lp-ref-level-btn.disabled,
+        .lp-ref-level-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .lp-ref-preview-footer {
+            border-top: 1px solid #e8ecef;
+            background: #f8fafb;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        #btnRefPreviewClose,
+        #btnRefPreviewClose:hover,
+        #btnRefPreviewClose:focus,
+        #btnRefPreviewClose:active {
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+        }
+
+        #btnRefPreviewClose {
+            color: #5f6a75;
+            padding: 0 2px;
+            font-size: 1.35rem;
+            line-height: 1;
+        }
+
+        @media (max-width: 900px) {
+            .lp-ref-preview-pane {
+                width: 100vw;
+                min-width: 0;
+                max-width: none;
+                right: -100vw;
+            }
+        }
+
+        /* Sources tab accordion */
+        .lp-accordion-item {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .lp-accordion-item.nation-boundary {
+            margin-top: 2pt;
+            border-top: 2pt solid #000;
+        }
+
+        .lp-accordion-item.nation-boundary .lp-accordion-head {
+            border-top: 2pt solid #000;
+        }
+
+        .lp-accordion-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            cursor: pointer;
+            background: #f8f9fa;
+            border-bottom: 1px solid transparent;
+            user-select: none;
+        }
+
+        .lp-accordion-item.open .lp-accordion-head {
+            border-bottom-color: #dee2e6;
+        }
+
+        .lp-accordion-head:hover {
+            background: #eef2f6;
+        }
+
+        .lp-accordion-head .caret {
+            transition: transform 0.15s ease;
+            color: #6c757d;
+            margin-right: 8px;
+        }
+
+        .lp-accordion-item.open .lp-accordion-head .caret {
+            transform: rotate(90deg);
+        }
+
+        .lp-accordion-head .juris-label {
+            font-weight: 600;
+        }
+
+        .lp-accordion-head .juris-meta {
+            font-size: 0.8em;
+            color: #6c757d;
+            margin-left: 10px;
+        }
+
+        .lp-accordion-body {
+            padding: 12px 16px;
+            display: none;
+        }
+
+        .lp-accordion-item.open .lp-accordion-body {
+            display: block;
+        }
+
+        /* Wider, easier-to-read tab tooltips for paragraph-style guidance */
+        .tooltip.lpkg-tab-tooltip .tooltip-inner {
+            max-width: 420px;
+            text-align: left;
+            line-height: 1.35;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="lp-page-head">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <h1><i class="fa fa-balance-scale"></i> Jurisdiction Context Engine — Administration</h1>
+            <div>
+                <a href="admin.php"><i class="fa fa-arrow-left"></i> Admin Dashboard</a>
+                &nbsp;|&nbsp;
+                <a href="profiler_form.php">Main App</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+
+        <!-- ANNUAL REVIEW BANNER (filled by JS) -->
+        <div id="reviewBanner"></div>
+        <div id="initializedJurisdictionIndicator" class="alert alert-light py-2 px-3 mb-2" style="display:none"></div>
+
+        <!-- TAB NAV -->
+        <ul class="nav nav-tabs" id="lpTabs" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" data-toggle="tab" href="#tab-edit-content" role="tab"
+                    title="Open legal topic content by jurisdiction tier and edit or create Context Entry content directly.">
+                    <i class="fa fa-edit"></i> Topics
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#tab-review" role="tab"
+                    title="See which jurisdictions are current, due soon, or overdue, then record author or attorney review decisions. Maintain jurisdiction source lists, run source verification, and review suggested legal content updates.">
+                    <i class="fa fa-calendar-check"></i> Sources
+                </a>
+            </li>
+            <?php if ($show_coverage_matrix_tab): ?>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" href="#tab-coverage" role="tab"
+                        title="Compare which Context Entry files exist across jurisdictions so you can spot missing coverage and author overrides.">
+                        <i class="fa fa-th"></i> Coverage Matrix
+                    </a>
+                </li>
+            <?php endif; ?>
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#tab-deps" role="tab"
+                    title="Trace where legal topics are referenced in documents and templates before changing source content that may affect downstream files.">
+                    <i class="fa fa-project-diagram"></i> Edit by Dependencies
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#tab-manifest-guidance" role="tab"
+                    title="Edit global defaults and topic category defaults for Context Entry guidance, and open topic-level guidance overrides when needed.">
+                    <i class="fa fa-list-alt"></i> Edit Guidance Defaults
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#tab-cache" role="tab"
+                    title="Inspect cached legal-maintenance artifacts and clear them when you need a clean rerun without changing content files.">
+                    <i class="fa fa-database"></i> Cache
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#tab-audit" role="tab"
+                    title="Review the timestamped history of legal-maintenance actions to confirm who changed what and when.">
+                    <i class="fa fa-history"></i> Audit Log
+                </a>
+            </li>
+            <li class="nav-item ml-auto">
+                <div class="d-flex" style="gap:6px; margin-top:8px;">
+                    <button class="btn btn-sm btn-success" data-toggle="modal" data-target="#addJurisdictionModal" title="Open the jurisdiction setup wizard to add a new country or subdivision and optionally seed it from fallback content.">
+                        <i class="fa fa-plus"></i> Add Jurisdiction
+                    </button>
+                </div>
+            </li>
+            <!-- Hidden tab link for old Sources accordion (accessed via jurisdiction click) -->
+            <a class="nav-link" data-toggle="tab" href="#tab-sources" role="tab" style="display:none"></a>
+        </ul>
+
+        <div class="tab-content py-3">
+
+            <!-- ====== REVIEW STATUS TAB ====== -->
+            <div class="tab-pane fade" id="tab-review" role="tabpanel">
+                <p class="text-muted">
+                    Review-due dates per jurisdiction. <strong>Stamp Author Reviewed</strong> stamps the
+                    top-level <code>last_verified</code> and bumps the package version. Use
+                    <strong>Stamp Attorney Reviewed</strong> after an external attorney review;
+                    this records an audit event but does <em>not</em> bump the version.
+                </p>
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
+                    <div>
+                        <label for="reviewLayer" class="mb-1"><strong>Level:</strong></label>
+                        <select id="reviewLayer" class="form-control form-control-sm" style="width:170px">
+                            <option value="system">System base</option>
+                            <option value="author">Author override</option>
+                        </select>
+                    </div>
+                    <div style="min-width:120px;max-width:180px;flex:1">
+                        <label for="reviewJurisdictionFilter" class="mb-1"><strong>Filter jurisdictions:</strong></label>
+                        <input id="reviewJurisdictionFilter" class="form-control form-control-sm" placeholder="e.g. us, california, canada">
+                    </div>
+                    <div style="min-width:140px;max-width:180px">
+                        <label for="reviewAuthorUid" class="mb-1"><strong>Author user_ID:</strong></label>
+                        <input type="number" min="1" step="1" id="reviewAuthorUid" class="form-control form-control-sm" style="width:96px" value="<?php echo (int)($_SESSION['uid'] ?? 0); ?>" disabled>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnReviewRefreshFilters" title="Refresh review table with current layer filters.">
+                            <i class="fa fa-sync"></i> Apply Filters
+                        </button>
+                    </div>
+                </div>
+                <div id="reviewTableWrap" class="lp-loading">Loading…</div>
+            </div>
+
+            <!-- ====== COVERAGE MATRIX TAB ======
+                      SOFT-HIDDEN: the nav button is controlled by $show_coverage_matrix_tab.
+                      Keep this pane as fallback until Edit Content parity is confirmed.
+
+                      SAFE REMOVAL CHECKLIST (when ready):
+                      1) Confirm Edit Content replaces needed comparison/coverage workflows.
+                      2) Remove this pane markup and its controls (coverageMode, coverageJurisdiction,
+                          coverageJurisdictions, coverageCategoryFilter, coverageTopicFilter, coverageWrap,
+                          coverageSummary) in the same commit.
+                      3) Remove JS functions together: loadCoverage, initCoverageControls,
+                          getFilteredCoverageData, renderCoverageSummary, refreshCoverageView,
+                          renderCoverage.
+                      4) Remove coverage event listeners and the '#tab-coverage' branch in tab wiring.
+                -->
+            <div class="tab-pane fade" id="tab-coverage" role="tabpanel">
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
+                    <div>
+                        <label for="coverageMode" class="mb-1"><strong>View mode:</strong></label>
+                        <select id="coverageMode" class="form-control form-control-sm" style="width:180px">
+                            <option value="single" selected>Single jurisdiction</option>
+                            <option value="compare">Compare (up to 5)</option>
+                        </select>
+                    </div>
+                    <div id="coverageSingleWrap" style="min-width:260px;max-width:360px">
+                        <label for="coverageJurisdiction" class="mb-1"><strong>Jurisdiction:</strong></label>
+                        <select id="coverageJurisdiction" class="form-control form-control-sm" style="width:100%"></select>
+                    </div>
+                    <div id="coverageCompareWrap" style="min-width:260px;max-width:420px;display:none">
+                        <label for="coverageJurisdictions" class="mb-1"><strong>Compare jurisdictions:</strong></label>
+                        <select id="coverageJurisdictions" class="form-control form-control-sm" style="width:100%" multiple size="4"></select>
+                        <small class="text-muted">Tip: hold Cmd/Ctrl to select multiple (max 5).</small>
+                    </div>
+                    <div>
+                        <label for="coverageCategoryFilter" class="mb-1"><strong>Topic:</strong></label>
+                        <select id="coverageCategoryFilter" class="form-control form-control-sm" style="width:170px">
+                            <option value="">All topics</option>
+                        </select>
+                    </div>
+                    <div style="min-width:220px;max-width:320px;flex:1">
+                        <label for="coverageTopicFilter" class="mb-1"><strong>Topic filter:</strong></label>
+                        <input id="coverageTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosures">
+                    </div>
+                </div>
+                <div id="coverageSummary" class="d-flex flex-wrap mb-3" style="gap:10px"></div>
+                <div class="text-muted lp-legend">
+                    Each cell shows what's available for a topic in a jurisdiction:
+                    <span class="lp-legend-item"><span class="lp-cell level-local"></span><span>local jurisdiction</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell level-us-default"></span><span>nation/default fallback</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell level-global-default"></span><span>global/default fallback</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none.</span></span>
+                </div>
+                <div id="coverageWrap" class="lp-loading">Loading…</div>
+            </div>
+
+            <!-- ====== EDIT CONTENT TAB ====== -->
+            <div class="tab-pane fade show active" id="tab-edit-content" role="tabpanel">
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
+                    <div style="min-width:130px;max-width:180px;flex:1">
+                        <label for="ecJurisdiction" class="mb-1"><strong>Specific jurisdiction:</strong></label>
+                        <select id="ecJurisdiction" class="form-control form-control-sm" style="width:100%"></select>
+                    </div>
+                    <div>
+                        <label for="ecCategoryFilter" class="mb-1"><strong>Topic:</strong></label>
+                        <select id="ecCategoryFilter" class="form-control form-control-sm" style="width:170px">
+                            <option value="">All topics</option>
+                        </select>
+                    </div>
+                    <div style="min-width:220px;max-width:320px;flex:1">
+                        <label for="ecTopicFilter" class="mb-1"><strong>Topic filter:</strong></label>
+                        <input id="ecTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosures">
+                    </div>
+                    <div class="ml-auto d-flex" style="gap:6px">
+                        <button class="btn btn-sm btn-outline-primary" data-toggle="modal" data-target="#addTopicSubtopicModal" title="Add a new Topic/Subtopic identifier to the Jurisdiction Context Engine taxonomy and seed optional composition guidance.">
+                            <i class="fa fa-plus"></i> Add Topic/Subtopic
+                        </button>
+                        <button class="btn btn-sm" style="background:transparent;border-color:#8b5e3c;color:#8b5e3c" data-toggle="modal" data-target="#topicMutationModal" id="btnOpenRenameTopicSubtopic" title="Rename an existing Topic/Subtopic identifier with previewed impact checks before applying changes.">
+                            <i class="fa fa-edit"></i> Rename Topic/Subtopic
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#topicMutationModal" id="btnOpenRetireTopicSubtopic" title="Retire an existing Topic/Subtopic identifier with previewed impact checks before applying changes.">
+                            <i class="fa fa-archive"></i> Retire Topic/Subtopic
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnUpdateAfterTopicChange" title="Required after adding, renaming, retiring, or moving Topic/Subtopic identifiers (or adding jurisdictions) so system records and research lists reflect your change.">
+                            <i class="fa fa-refresh"></i> Update System Records
+                        </button>
+                    </div>
+                    <div id="updateSystemRecordsInlineStatus" class="text-muted" style="width:100%;font-size:0.85em;display:none;"></div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-stretch mb-3" style="gap:12px">
+                    <div class="border rounded p-2" style="background:#f8f9fb; min-width:200px; flex:1">
+                        <div><strong>Display:</strong></div>
+                        <label class="mb-0 d-flex align-items-center" for="ecDisplayAllEntries" style="gap:8px;cursor:pointer">
+                            <input type="radio" name="ecDisplayMode" id="ecDisplayAllEntries" value="all" checked>
+                            <span>All Entries</span>
+                        </label>
+                        <label class="mb-0 d-flex align-items-center" for="ecDisplayTemplateEntries" style="gap:8px;cursor:pointer">
+                            <input type="radio" name="ecDisplayMode" id="ecDisplayTemplateEntries" value="template">
+                            <span id="ecDisplayTemplateEntriesLabel">All Entries in Template</span>
+                        </label>
+                        <div class="mt-1">
+                            <label for="ecTemplateSelect" class="mb-1" style="font-size:0.85em;color:#495057"><strong>Template:</strong></label>
+                            <select id="ecTemplateSelect" class="form-control form-control-sm">
+                                <option value="">Auto (inferred from current context)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="border rounded p-2" style="background:#f8f9fb; width:200px; flex-shrink:0">
+                        <div><strong>Sort:</strong></div>
+                        <label class="mb-0 d-flex align-items-center" for="ecSortByTopic" style="gap:8px;cursor:pointer">
+                            <input type="radio" name="ecSortMode" id="ecSortByTopic" value="topic" checked>
+                            <span>By Topic</span>
+                        </label>
+                        <label class="mb-0 d-flex align-items-center" for="ecSortInTemplateOrder" style="gap:8px;cursor:pointer">
+                            <input type="radio" name="ecSortMode" id="ecSortInTemplateOrder" value="template">
+                            <span>In Template Order</span>
+                        </label>
+                    </div>
+
+                    <div class="border rounded p-2" style="background:#f8f9fb; flex:1">
+                        <div><strong>Display Jurisdiction Levels:</strong></div>
+                        <div class="text-muted" style="font-weight:600;">Legend:</div>
+                        <label class="mb-0" for="ecLevelSpecific">
+                            <input type="checkbox" id="ecLevelSpecific" checked>
+                            <span id="ecLevelSpecificLabel">Local jurisdiction</span>
+                        </label>
+                        <label class="mb-0" for="ecLevelUsDefault">
+                            <input type="checkbox" id="ecLevelUsDefault" checked>
+                            <span id="ecLevelUsDefaultLabel">Nation default</span>
+                        </label>
+                        <label class="mb-0" for="ecLevelGlobalDefault">
+                            <input type="checkbox" id="ecLevelGlobalDefault" checked>
+                            <span>Global default</span>
+                        </label>
+                        <div id="ecTemplateContextStatus" class="text-muted mt-1" style="font-size:0.82em"></div>
+                    </div>
+                </div>
+
+                <!-- Mode controls bar -->
+                <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
+                    <div class="d-flex flex-wrap align-items-center" style="gap:18px">
+                        <div class="form-check" title="Unchecked means edits apply directly to the shared system base and require system permission. Checked means edits create or update only your author-layer override.">
+                            <input class="form-check-input" type="checkbox" id="ecEditAuthorLevel">
+                            <label class="form-check-label" for="ecEditAuthorLevel">
+                                <strong>Edit Author Override</strong>
+                                <span id="ecEditAuthorLevelHint" class="text-muted" style="font-size:0.85em">(unchecked = edit System base)</span>
+                            </label>
+                        </div>
+                        <div class="form-check" title="When enabled, clicking a cell opens an AI Review and Edit workflow before manual editing begins. This preference is remembered between sessions.">
+                            <input class="form-check-input" type="checkbox" id="ecAIReview">
+                            <label class="form-check-label" for="ecAIReview">
+                                <strong>Precede Edits with AI Review</strong>
+                                <span class="text-muted" style="font-size:0.85em">(slower)</span>
+                            </label>
+                        </div>
+                        <div class="ml-auto">
+                            <span class="badge badge-info" id="ecModeBadge" style="font-size:0.9em;padding:6px 10px">Mode: System &middot; Direct Edit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ecSummary" class="d-flex flex-wrap mb-2" style="gap:10px"></div>
+
+                <div class="border rounded p-2 mb-3" id="ecLangSynthesisSection" style="background:#fff7ec">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:12px">
+                        <div>
+                            <strong><i class="fa fa-magic"></i> Language Synthesis</strong>
+                            <small class="text-muted d-block mt-1">Generate AI-drafted Context Entry text for this jurisdiction's topics using verified, currently configured sources, then review and approve results below.</small>
+                        </div>
+                        <div class="d-flex" style="gap:6px">
+                            <select id="ecSynthesisScope" class="form-control form-control-sm" style="width:190px">
+                                <option value="all">All</option>
+                                <option value="topic">Topic</option>
+                                <option value="topic_key">Topic/Subtopic</option>
+                            </select>
+                            <select id="ecSynthesisTarget" class="form-control form-control-sm" style="width:240px;display:none">
+                                <option value="">Select…</option>
+                            </select>
+                            <button class="btn btn-sm btn-outline-info" id="ecBtnGenerateLanguage" title="Run AI synthesis for this jurisdiction's topics using currently configured sources. This does not re-check source relevance." onclick="_ecRunSynthesisForCurrentJurisdiction()">
+                                <i class="fa fa-magic"></i> Generate Jurisdiction-aligned Language
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="ecBtnToggleLanguageReview" title="Show or hide the review panel with recommended text, decisions, and apply controls for this jurisdiction." onclick="_ecToggleLanguageReview()">
+                                <i class="fa fa-list"></i> View Language Review
+                            </button>
+                        </div>
+                    </div>
+                    <div id="ecSynthesisScopeSummary" class="text-muted mt-2" style="font-size:0.85em">Scope: All (0 Topic/Subtopics)</div>
+                    <div id="ecLangStatus" style="font-size:0.85em;margin-top:6px"></div>
+                    <div id="ecLangLoadNote" class="text-muted" style="font-size:0.82em;margin-top:2px"></div>
+                    <div id="ecLangCheckPanelHostWrap" style="margin-top:8px; margin-left:14px;"></div>
+                </div>
+
+                <div class="text-muted lp-legend mb-2">
+                    <span style="font-weight:600; color:#495057; margin-right:4px;">Legend:</span>
+                    <span class="lp-legend-item"><span class="lp-cell level-local"></span><span>local jurisdiction</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell level-us-default"></span><span>nation/default fallback</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell level-global-default"></span><span>global/default fallback</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none</span></span>
+                </div>
+
+                <div id="ecGridWrap" class="lp-loading" style="margin-left:-999px; margin-right:-999px; padding-left:999px; padding-right:999px;">Select a jurisdiction to load content.</div>
+            </div>
+
+            <!-- ====== SOURCES TAB ====== -->
+            <div class="tab-pane fade" id="tab-sources" role="tabpanel">
+                <div id="sourcesManagementSections" style="display:block">
+                    <div class="border rounded p-2 mb-3" style="background:#f0f8ff">
+                        <div class="d-flex flex-wrap align-items-start justify-content-between mb-2" style="gap:12px">
+                            <div style="flex:1">
+                                <strong><i class="fa fa-cogs"></i> Update System Records</strong>
+                                <small class="text-muted d-block mt-1">Use this required step after Topic/Subtopic or jurisdiction changes so system records and research lists are updated.</small>
+                            </div>
+                        </div>
+                        <div id="rolloutStatusWrap" class="d-flex flex-wrap align-items-end" style="gap:12px; margin-bottom:12px">
+                            <div>
+                                <label for="rolloutBatchProfile" class="mb-1"><strong>Batch Size Profile:</strong></label>
+                                <select id="rolloutBatchProfile" class="form-control form-control-sm" style="width:200px">
+                                    <option value="75">Compact (75 rows/batch) — easier review</option>
+                                    <option value="150" selected>Standard (150 rows/batch) — balanced</option>
+                                    <option value="250">Large (250 rows/batch) — faster throughput</option>
+                                </select>
+                                <small class="text-muted d-block mt-1">Choose a profile or leave custom:</small>
+                                <input type="number" id="rolloutBatchCustom" class="form-control form-control-sm mt-1" placeholder="Custom size (25–5000)" min="25" max="5000" style="width:160px">
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-outline-primary" id="btnRegenerateRollout" title="Required after Topic/Subtopic or jurisdiction changes. Updates system records and research lists from current manifest and jurisdictions. Requires system permission.">
+                                    <i class="fa fa-refresh"></i> Update System Records
+                                </button>
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-outline-info" id="btnBuildSourceBatches" title="Create US source-research batch files from the main ai_research_queue.csv for iterative source research execution.">
+                                    <i class="fa fa-cubes"></i> Build Source Batches
+                                </button>
+                            </div>
+                        </div>
+                        <div id="rolloutResultWrap" class="text-muted" style="font-size:0.85em; display:none"></div>
+                    </div>
+
+                    <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">
+                            <div>
+                                <strong>AI Phase 0 Status</strong>
+                                <small class="text-muted ml-2">Provider/model/config + connection test</small>
+                            </div>
+                            <div class="d-flex" style="gap:6px">
+                                <button class="btn btn-sm btn-outline-secondary" id="btnAIRefreshStatus">
+                                    <i class="fa fa-sync"></i> Refresh Status
+                                </button>
+                                <button class="btn btn-sm btn-outline-primary" id="btnAITestConnection">
+                                    <i class="fa fa-plug"></i> Test Connection
+                                </button>
+                            </div>
+                        </div>
+                        <div id="aiPhase0StatusWrap" class="text-muted mt-2" style="font-size:0.9em">Not loaded.</div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:14px">
+                    <div>
+                        <label for="sourcesLayer" class="mb-1"><strong>Level:</strong></label>
+                        <select id="sourcesLayer" class="form-control form-control-sm" style="width:170px">
+                            <option value="system">System base</option>
+                            <option value="author">Author override</option>
+                        </select>
+                    </div>
+                    <div style="flex:1;min-width:120px;max-width:180px">
+                        <label for="sourcesFilter" class="mb-1"><strong>Filter jurisdictions:</strong></label>
+                        <input type="text" id="sourcesFilter" class="form-control form-control-sm"
+                            placeholder="Type to filter (e.g., us, global, ca)…">
+                    </div>
+                </div>
+                <div id="sourcesWrap" class="lp-loading">Loading…</div>
+            </div>
+
+            <!-- ====== MANIFEST GUIDANCE TAB ====== -->
+            <div class="tab-pane fade" id="tab-manifest-guidance" role="tabpanel">
+                <p class="text-muted mb-3">
+                    Manage Context Entry guidance defaults and topic category defaults, and open topic-level override editing
+                    for any Topic/Subtopic.
+                </p>
+                <div id="mgStatus" class="alert alert-light py-2 px-3" style="display:none;font-size:0.9em"></div>
+
+                <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:10px">
+                        <strong><i class="fa fa-sliders-h"></i> Guidance Defaults Editor</strong>
+                    </div>
+                    <small class="text-muted d-block mb-3">Left column is Global Defaults. Right column is Topic Category Defaults. Matching fields are aligned row-by-row for easier comparison and editing.</small>
+
+                    <div class="row" style="font-size:0.82em;color:#6c757d;margin-bottom:4px">
+                        <div class="col-md-6 d-flex align-items-center justify-content-between" style="gap:8px">
+                            <strong>Global Defaults</strong>
+                            <button class="btn btn-sm btn-primary" id="btnMgSaveGlobalDefaults" title="Save global guidance defaults (system-level).">
+                                <i class="fa fa-save"></i> Save Global Defaults
+                            </button>
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center justify-content-between" style="gap:8px">
+                            <strong>Topic Category Defaults</strong>
+                            <button class="btn btn-sm btn-primary" id="btnMgSaveCategoryDefaults" title="Save defaults for selected topic category (system-level).">
+                                <i class="fa fa-save"></i> Save Topic Category Defaults
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Scope</strong></label>
+                            <input type="text" class="form-control form-control-sm" value="All topic categories" readonly>
+                        </div>
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Topic Category</strong></label>
+                            <select id="mgCategorySelect" class="form-control form-control-sm"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Entry Purpose</strong></label>
+                            <textarea id="mgGlobalPurpose" class="form-control form-control-sm" rows="2"></textarea>
+                        </div>
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Entry Purpose</strong></label>
+                            <textarea id="mgCategoryPurpose" class="form-control form-control-sm" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Placement Mode</strong></label>
+                            <select id="mgGlobalPlacement" class="form-control form-control-sm">
+                                <option value="">(unset)</option>
+                                <option value="inline">inline</option>
+                                <option value="standalone">standalone</option>
+                                <option value="flexible">flexible</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Structure Hint</strong></label>
+                            <select id="mgGlobalStructure" class="form-control form-control-sm">
+                                <option value="">(unset)</option>
+                                <option value="single_sentence">single_sentence</option>
+                                <option value="single_paragraph">single_paragraph</option>
+                                <option value="multi_paragraph">multi_paragraph</option>
+                                <option value="list">list</option>
+                                <option value="mixed">mixed</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Placement Mode</strong></label>
+                            <select id="mgCategoryPlacement" class="form-control form-control-sm">
+                                <option value="">(unset)</option>
+                                <option value="inline">inline</option>
+                                <option value="standalone">standalone</option>
+                                <option value="flexible">flexible</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Structure Hint</strong></label>
+                            <select id="mgCategoryStructure" class="form-control form-control-sm">
+                                <option value="">(unset)</option>
+                                <option value="single_sentence">single_sentence</option>
+                                <option value="single_paragraph">single_paragraph</option>
+                                <option value="multi_paragraph">multi_paragraph</option>
+                                <option value="list">list</option>
+                                <option value="mixed">mixed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Length Min</strong></label>
+                            <input id="mgGlobalMinWords" type="number" min="0" class="form-control form-control-sm">
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Length Max</strong></label>
+                            <input id="mgGlobalMaxWords" type="number" min="0" class="form-control form-control-sm">
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Length Min</strong></label>
+                            <input id="mgCategoryMinWords" type="number" min="0" class="form-control form-control-sm">
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Length Max</strong></label>
+                            <input id="mgCategoryMaxWords" type="number" min="0" class="form-control form-control-sm">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgGlobalMustInclude" class="form-control form-control-sm" rows="3"></textarea>
+                        </div>
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgCategoryMustInclude" class="form-control form-control-sm" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgGlobalMustAvoid" class="form-control form-control-sm" rows="3"></textarea>
+                        </div>
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgCategoryMustAvoid" class="form-control form-control-sm" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row mb-0">
+                        <div class="form-group col-md-6 mb-0">
+                            <label class="mb-1"><strong>Variable Focus</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgGlobalVariableFocus" class="form-control form-control-sm" rows="3"></textarea>
+                        </div>
+                        <div class="form-group col-md-6 mb-0">
+                            <label class="mb-1"><strong>Variable Focus</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgCategoryVariableFocus" class="form-control form-control-sm" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border rounded p-2 mb-3" style="background:#fff">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:10px">
+                        <strong><i class="fa fa-search"></i> Preview Effective Guidance</strong>
+                        <div class="d-flex align-items-center" style="gap:8px">
+                            <small class="text-muted">Computed as Global Defaults + Topic Category Defaults + Topic Override.</small>
+                            <button class="btn btn-sm btn-outline-secondary" id="btnMgCopyPreviewToCategory" title="Copy currently previewed effective guidance values into Topic Category Defaults fields.">
+                                <i class="fa fa-arrow-up"></i> Copy Preview -> Topic Category Defaults
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-row mb-2">
+                        <div class="form-group col-md-6 mb-2">
+                            <label for="mgPreviewTopicKey" class="mb-1"><strong>Topic/Subtopic</strong></label>
+                            <select id="mgPreviewTopicKey" class="form-control form-control-sm"></select>
+                        </div>
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Preview Source Summary</strong></label>
+                            <input id="mgPreviewSourceSummary" type="text" class="form-control form-control-sm" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Entry Purpose</strong></label>
+                            <textarea id="mgPreviewPurpose" class="form-control form-control-sm" rows="2" readonly></textarea>
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Placement Mode</strong></label>
+                            <input id="mgPreviewPlacement" type="text" class="form-control form-control-sm" readonly>
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Structure Hint</strong></label>
+                            <input id="mgPreviewStructure" type="text" class="form-control form-control-sm" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Length Min</strong></label>
+                            <input id="mgPreviewMinWords" type="text" class="form-control form-control-sm" readonly>
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Length Max</strong></label>
+                            <input id="mgPreviewMaxWords" type="text" class="form-control form-control-sm" readonly>
+                        </div>
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Variable Focus</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgPreviewVariableFocus" class="form-control form-control-sm" rows="2" readonly></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row mb-0">
+                        <div class="form-group col-md-6 mb-0">
+                            <label class="mb-1"><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgPreviewMustInclude" class="form-control form-control-sm" rows="3" readonly></textarea>
+                        </div>
+                        <div class="form-group col-md-6 mb-0">
+                            <label class="mb-1"><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgPreviewMustAvoid" class="form-control form-control-sm" rows="3" readonly></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
+                    <div style="min-width:220px;max-width:360px;flex:1">
+                        <label for="mgTopicFilter" class="mb-1"><strong>Filter topic keys:</strong></label>
+                        <input id="mgTopicFilter" class="form-control form-control-sm" placeholder="e.g. assessments, fiduciary, disclosures">
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnMgRefresh" title="Reload manifest categories and Topic/Subtopic entries.">
+                            <i class="fa fa-sync"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div id="mgSummary" class="text-muted mb-2" style="font-size:0.9em"></div>
+                <div id="mgWrap" class="lp-loading">Loading…</div>
+            </div>
+
+            <!-- ====== CACHE TAB ====== -->
+            <div class="tab-pane fade" id="tab-cache" role="tabpanel">
+                <div id="cacheStatsWrap" class="lp-loading">Loading…</div>
+                <div class="mt-3">
+                    <button class="btn btn-warning btn-sm" id="btnClearCache">
+                        <i class="fa fa-trash"></i> Clear All Cache Entries
+                    </button>
+                    <span class="text-muted ml-2" style="font-size:0.85em">
+                        Removes AI zone cache only. Context Entry files are not affected.
+                    </span>
+                </div>
+
+                <hr>
+                <div class="d-flex flex-wrap align-items-end" style="gap:10px">
+                    <div style="min-width:220px">
+                        <label for="occCacheTemplateFilter" class="mb-1"><strong>Template path contains:</strong></label>
+                        <input type="text" id="occCacheTemplateFilter" class="form-control form-control-sm" placeholder="Directors_Handbook/core.md">
+                    </div>
+                    <div style="min-width:160px">
+                        <label for="occCacheJurisdictionFilter" class="mb-1"><strong>Jurisdiction:</strong></label>
+                        <input type="text" id="occCacheJurisdictionFilter" class="form-control form-control-sm" placeholder="us/ca">
+                    </div>
+                    <div style="min-width:180px">
+                        <label for="occCacheTopicFilter" class="mb-1"><strong>Topic/Subtopic:</strong></label>
+                        <input type="text" id="occCacheTopicFilter" class="form-control form-control-sm" placeholder="disclosures/annual_disclosure">
+                    </div>
+                    <div style="min-width:90px">
+                        <label for="occCacheLimit" class="mb-1"><strong>Limit:</strong></label>
+                        <input type="number" id="occCacheLimit" class="form-control form-control-sm" value="200" min="1" step="1">
+                    </div>
+                    <div>
+                        <button class="btn btn-info btn-sm" id="btnListOccurrenceCache">
+                            <i class="fa fa-list"></i> List Occurrence Cache
+                        </button>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline-primary btn-sm" id="btnUsePreviewOccurrenceCache">
+                            <i class="fa fa-bullseye"></i> Use Current Preview
+                        </button>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline-danger btn-sm" id="btnClearOccurrenceCache">
+                            <i class="fa fa-trash"></i> Clear Filtered
+                        </button>
+                    </div>
+                    <div class="form-check mb-1">
+                        <input class="form-check-input" type="checkbox" id="occCacheDryRun" checked>
+                        <label class="form-check-label" for="occCacheDryRun" style="font-size:0.9em">Dry run</label>
+                    </div>
+                </div>
+                <div id="occurrenceCacheWrap" class="lp-loading mt-2">Not loaded.</div>
+            </div>
+
+            <!-- ====== AUDIT LOG TAB ====== -->
+            <div class="tab-pane fade" id="tab-audit" role="tabpanel">
+                <div id="auditStorageStatsWrap" class="mb-3 lp-loading">Loading audit storage stats…</div>
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:10px">
+                    <div style="min-width:260px;max-width:340px">
+                        <label for="auditJurisdiction" class="mb-1">
+                            <strong>Filter by jurisdiction</strong> <small class="text-muted">(optional)</small>:
+                        </label>
+                        <select id="auditJurisdiction" class="form-control" style="width:100%">
+                            <option value="">— All —</option>
+                        </select>
+                    </div>
+                    <div style="width:90px">
+                        <label for="auditLimit" class="mb-1"><strong>Limit:</strong></label>
+                        <select id="auditLimit" class="form-control" style="width:100%">
+                            <option>50</option>
+                            <option selected>100</option>
+                            <option>250</option>
+                            <option>500</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary btn-sm" id="btnRefreshAudit">Refresh</button>
+                    </div>
+                </div>
+                <div id="auditWrap" class="lp-loading">Loading…</div>
+            </div>
+
+            <!-- ====== DEPENDENCIES TAB ====== -->
+            <div class="tab-pane fade" id="tab-deps" role="tabpanel">
+                <p class="text-muted">
+                    Bidirectional mapping of legal-resource usage:
+                    <strong>Document → Resources</strong> and <strong>Resource → Documents</strong>.
+                </p>
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:10px">
+                    <div style="min-width:280px;max-width:420px;flex:1">
+                        <label for="depsDocFilter" class="mb-1"><strong>Filter documents/resources:</strong></label>
+                        <input id="depsDocFilter" class="form-control form-control-sm" placeholder="e.g. Directors_Handbook, fiduciary, meetings">
+                    </div>
+                    <div class="form-check mb-0" style="padding-left:1.5rem;min-width:180px">
+                        <input class="form-check-input" type="checkbox" id="depsSortByTopic" checked>
+                        <label class="form-check-label" for="depsSortByTopic">
+                            Sorted by Topic
+                        </label>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-primary" id="btnRefreshDeps">
+                            <i class="fa fa-sync"></i> Refresh
+                        </button>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnExportDepsDocsCsv">
+                            <i class="fa fa-download"></i> Export Docs CSV
+                        </button>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnExportDepsResCsv">
+                            <i class="fa fa-download"></i> Export Resources CSV
+                        </button>
+                    </div>
+                </div>
+                <div id="depsSummary" class="text-muted mb-2"></div>
+                <div class="mb-3">
+                    <h5 class="mb-2">Document → Resources</h5>
+                    <div class="border rounded p-2 mb-2" style="background:#f8f9fb">
+                        <div style="font-weight:600;margin-bottom:4px">Line Link Level Legend</div>
+                        <div class="lp-legend">
+                            <span class="lp-legend-item"><span class="lp-cell dep-level-specific"></span><span>specific jurisdiction</span></span>
+                            <span class="lp-legend-item"><span class="lp-cell dep-level-us-default"></span><span>nation/default fallback</span></span>
+                            <span class="lp-legend-item"><span class="lp-cell dep-level-global-default"></span><span>global/default fallback</span></span>
+                        </div>
+                    </div>
+                    <div id="depsDocWrap" class="lp-loading">Loading…</div>
+                </div>
+                <div>
+                    <h5 class="mb-2">Resource → Documents</h5>
+                    <div id="depsResWrap" class="lp-loading">Loading…</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="refPreviewOverlay" class="lp-ref-preview-overlay" onclick="closeReferencePreview()"></div>
+    <aside id="refPreviewPane" class="lp-ref-preview-pane" aria-hidden="true">
+        <div class="lp-ref-preview-header">
+            <div>
+                <h5 class="lp-ref-preview-title">Template Reference Preview</h5>
+                <div id="refPreviewMeta" class="lp-ref-preview-meta">Click a line marker to preview context.</div>
+            </div>
+            <button class="btn btn-sm" id="btnRefPreviewClose" onclick="closeReferencePreview()" aria-label="Close preview" title="Close this reference preview and return to the dependency view without leaving the current page."><i class="fa fa-times"></i></button>
+        </div>
+        <div id="refPreviewBody" class="lp-ref-preview-body">
+            <div class="text-muted px-3">No reference selected.</div>
+        </div>
+        <div class="lp-ref-preview-footer">
+            <div class="d-flex ml-auto" style="gap:8px;justify-content:flex-end">
+                <button class="btn btn-sm btn-outline-secondary" id="btnRefCancel" onclick="closeReferencePreview()">Cancel</button>
+                <button class="btn btn-sm btn-outline-primary" id="btnRefCopyLocator" onclick="copyReferenceLocator()">Copy Locator</button>
+                <button class="btn btn-sm btn-success" id="btnRefOpenEditor" onclick="openReferenceInEditor()">Edit Template</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ============ ADD TOPIC/SUBTOPIC MODAL ============ -->
+    <div class="modal fade" id="addTopicSubtopicModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document" style="max-width:800px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Topic/Subtopic</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <small class="text-muted d-block mb-2">
+                        Adds a new Topic/Subtopic identifier to <code>manifest.json</code> and optional
+                        composition guidance to <code>context_entry_catalog.json</code>.
+                    </small>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label>Topic <span class="text-danger">*</span></label>
+                            <input type="text" id="newTopicCategory" class="form-control" placeholder="meetings" style="text-transform:lowercase">
+                            <small class="text-muted">lowercase letters, numbers, underscore, hyphen</small>
+                        </div>
+                        <div class="form-group col-6">
+                            <label>Subtopic <span class="text-danger">*</span></label>
+                            <input type="text" id="newTopicSubKey" class="form-control" placeholder="notice_requirement" style="text-transform:lowercase">
+                            <small class="text-muted">lowercase letters, numbers, underscore, hyphen</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Subtopic description <span class="text-danger">*</span></label>
+                        <textarea id="newTopicDescription" class="form-control" rows="2" placeholder="e.g., Required advance notice period and delivery method for board meetings"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Topic description <small class="text-muted">(required for a new topic)</small></label>
+                        <textarea id="newTopicCategoryDescription" class="form-control" rows="2" placeholder="e.g., Board meeting transparency, notice, executive session rules"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Seed topic defaults from <small class="text-muted">(optional)</small></label>
+                        <input type="text" id="newTopicSeedCategory" class="form-control" placeholder="e.g. meetings">
+                    </div>
+
+                    <div class="border rounded p-2" style="background:#f8f9fb">
+                        <div class="mb-2"><strong>Optional Topic Guidance</strong></div>
+                        <p class="mb-2 text-muted" style="font-size:0.9em">These optional settings influence future generated recommendations for this Topic/Subtopic. They do not regenerate the current recommendation automatically.</p>
+                        <div class="form-group mb-2">
+                            <label>Entry purpose</label>
+                            <textarea id="newTopicEntryPurpose" class="form-control" rows="2" placeholder="e.g., Explain board meeting notice, agenda, and open meeting transparency obligations."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-4 mb-2">
+                                <label>Placement mode</label>
+                                <select id="newTopicPlacementMode" class="form-control">
+                                    <option value="">(inherit defaults)</option>
+                                    <option value="inline">inline</option>
+                                    <option value="standalone">standalone</option>
+                                    <option value="flexible">flexible</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-4 mb-2">
+                                <label>Min words</label>
+                                <input type="number" min="0" id="newTopicMinWords" class="form-control" placeholder="100">
+                            </div>
+                            <div class="form-group col-4 mb-2">
+                                <label>Max words</label>
+                                <input type="number" min="0" id="newTopicMaxWords" class="form-control" placeholder="250">
+                            </div>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label>Structure hint</label>
+                            <select id="newTopicStructureHint" class="form-control">
+                                <option value="">(inherit defaults)</option>
+                                <option value="single_sentence">single_sentence</option>
+                                <option value="single_paragraph">single_paragraph</option>
+                                <option value="multi_paragraph">multi_paragraph</option>
+                                <option value="list">list</option>
+                                <option value="mixed">mixed</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label>Must include <small class="text-muted">(one per line)</small></label>
+                            <textarea id="newTopicMustInclude" class="form-control" rows="4" placeholder="e.g., Notice deadline (e.g., 7 days before meeting)&#10;Delivery method (email, mail, or hand delivery)&#10;Public access details"></textarea>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label>Must avoid <small class="text-muted">(one per line)</small></label>
+                            <textarea id="newTopicMustAvoid" class="form-control" rows="4" placeholder="e.g., Vague language like 'may' or 'should'&#10;Contradicting state law requirements&#10;Assuming knowledge of internal procedures"></textarea>
+                        </div>
+                        <div class="form-group mb-0 mt-2">
+                            <label>Variable focus <small class="text-muted">(one per line — profile fields the AI should treat as most relevant to this entry)</small></label>
+                            <textarea id="newTopicVariableFocus" class="form-control" rows="4" placeholder="e.g., &#10;state&#10;assn_name&#10;num_directors"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group mb-0 mt-2">
+                        <small class="text-muted">Resolved Topic/Subtopic: <code id="newTopicKeyPreview">—</code></small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary" id="btnCreateTopicSubtopic">
+                        <i class="fa fa-plus"></i> Create
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TOPIC RENAME/RETIRE MODAL ============ -->
+    <div class="modal fade" id="topicMutationModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document" style="max-width:900px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tmModalTitle">Topic/Subtopic Mutation</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger py-2 px-3 mb-2" role="alert" style="font-weight:600">
+                        WARNING: Any templates that rely upon a Topic or Subtopic that has been renamed, moved or retired will be invalidated and no longer work.
+                    </div>
+                    <p class="text-muted mb-2" style="font-size:0.9em">Apply runs validation checks automatically before any mutation is written.</p>
+                    <div class="border rounded p-2 mb-2" style="background:#fff">
+                        <div class="mb-2"><strong>Operate on:</strong></div>
+                        <div class="d-flex flex-wrap align-items-center" style="gap:16px">
+                            <label class="mb-0 d-flex align-items-center" for="tmScopeSubtopic" style="gap:8px;cursor:pointer">
+                                <input type="radio" name="tmMutationScope" id="tmScopeSubtopic" value="subtopic" checked>
+                                <span>Subtopic</span>
+                            </label>
+                            <label class="mb-0 d-flex align-items-center" for="tmScopeTopic" style="gap:8px;cursor:pointer">
+                                <input type="radio" name="tmMutationScope" id="tmScopeTopic" value="topic">
+                                <span>Topic</span>
+                            </label>
+                        </div>
+                        <div id="tmScopeWarning" class="text-danger mt-2" style="display:none;font-weight:600">WARNING: Any subtopics under this topic will be affected.</div>
+                    </div>
+                    <div class="form-row align-items-end">
+                        <div class="form-group col-md-3" style="max-width:100px;flex:0 0 100px">
+                            <label><strong>Operation</strong></label>
+                            <input id="tmOperationDisplay" class="form-control" readonly>
+                            <input id="tmOperation" type="hidden" value="rename">
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label><strong>Source topic</strong></label>
+                            <select id="tmFromTopicKey" class="form-control">
+                                <option value="">Select a subtopic…</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-2" id="tmToTopicCategoryWrap" style="min-width:200px;max-width:200px;flex:0 0 200px">
+                            <label><strong>Topic</strong></label>
+                            <input id="tmNewDestinationCategory" class="form-control" readonly>
+                        </div>
+                        <div class="form-group col-md-3" id="tmToTopicSubKeyWrap">
+                            <label><strong>Destination subtopic</strong></label>
+                            <input id="tmToTopicKey" class="form-control" style="text-transform:lowercase;width:200px;max-width:200px;">
+                        </div>
+                    </div>
+
+                    <div id="tmMoveCategoryRow" class="form-row align-items-center mb-2">
+                        <div class="form-group col-md-3 mb-0" style="max-width:100px;flex:0 0 100px"></div>
+                        <div class="form-group col-md-4 mb-0"></div>
+                        <div class="form-group col-md-2 mb-0" style="min-width:200px;max-width:200px;flex:0 0 200px">
+                            <div class="form-check mb-0" id="tmMoveCategoryWrap">
+                                <input class="form-check-input" type="checkbox" id="tmMoveCategory">
+                                <label class="form-check-label" for="tmMoveCategory" style="white-space:nowrap">Move to different topic</label>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-3 mb-0">
+                            <select id="tmTargetCategory" class="form-control form-control-sm" style="display:none;width:200px;max-width:200px">
+                                <option value="">Select target topic…</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <small id="tmScopeHelper" class="text-muted d-block mb-2">Subtopic is locked to the source by default. Enable move only when changing topics.</small>
+
+                    <div class="border rounded p-2 mb-2" style="background:#f8f9fb">
+                        <div class="mb-1"><strong>Safety Options</strong></div>
+                        <div class="form-row mb-0">
+                            <div class="form-group col-md-3 mb-0">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="tmAllowOverwriteManifest">
+                                    <label class="form-check-label" for="tmAllowOverwriteManifest">Allow manifest overwrite</label>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-3 mb-0">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="tmAllowOverwriteCatalog">
+                                    <label class="form-check-label" for="tmAllowOverwriteCatalog">Allow catalog overwrite</label>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-3 mb-0">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="tmAllowOverwriteFiles">
+                                    <label class="form-check-label" for="tmAllowOverwriteFiles">Allow file overwrite</label>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-3 mb-0" id="tmDeleteFilesWrap" style="display:none">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="tmDeleteFiles">
+                                    <label class="form-check-label" for="tmDeleteFiles">Delete files on retire</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tmStatusWrap" style="display:none" class="mt-2">
+                        <div id="tmStatusAnnouncement" class="alert py-2 px-3 mb-2" role="status" aria-live="polite"></div>
+                        <pre id="tmStatusDetails" class="border rounded p-2" style="display:none;background:#111;color:#e8e8e8;max-height:300px;overflow:auto;font-size:12px"></pre>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-between flex-wrap" style="gap:8px">
+                    <div class="text-muted" style="font-size:0.85em">Apply first validates blockers/collisions, then performs the mutation when safe.</div>
+                    <div class="d-flex flex-wrap" style="gap:6px">
+                        <button class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button class="btn btn-primary" id="btnApplyTopicMutation"><i class="fa fa-check"></i> Apply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ADD JURISDICTION MODAL ============ -->
+    <!--
+        This modal does double duty:
+        1. The Country / Region dropdowns are populated live from the
+           jurisdiction registry (docs_factory/jurisdictions/registry.json) via
+           the listRegistry endpoint.
+        2. If the user picks "+ Add new …" from either dropdown, the
+           corresponding hidden mini-form appears. On Create, the modal first
+           calls registerJurisdiction (writing to the registry + auto-syncing
+           profile form dropdowns) and only then calls createJurisdiction to
+           create the content folder.
+        This keeps the registry and the legal-package content folders in sync —
+        no orphaned folders for jurisdictions the profile form cannot select.
+    -->
+    <div class="modal fade" id="addJurisdictionModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Jurisdiction</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <!-- COUNTRY -->
+                    <div class="form-group">
+                        <label>Country</label>
+                        <select id="newJCountrySelect" class="form-control">
+                            <option value="">— Loading registry —</option>
+                        </select>
+                    </div>
+
+                    <!-- New-country inline form (hidden until "+ Add new country" is picked) -->
+                    <div id="newJCountryNewForm" class="form-group p-2" style="display:none; border: 1px dashed #6c757d; background: #f8f9fa;">
+                        <small class="text-muted d-block mb-2">
+                            <strong>Registering a new country.</strong> This adds an entry to the
+                            jurisdiction registry and is visible to all profile forms.
+                        </small>
+                        <div class="form-row">
+                            <div class="col-3">
+                                <label class="small mb-1">Code <small class="text-muted">(ISO 3166-1 alpha-2)</small></label>
+                                <input type="text" id="newJCountryNewCode" class="form-control" placeholder="it" maxlength="2" style="text-transform:lowercase">
+                            </div>
+                            <div class="col-9">
+                                <label class="small mb-1">Country name</label>
+                                <input type="text" id="newJCountryNewLabel" class="form-control" placeholder="Italy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REGION -->
+                    <div class="form-group" id="newJSubdivisionGroup">
+                        <label>Region / State / Province</label>
+                        <select id="newJSubdivisionSelect" class="form-control">
+                            <option value="">— Select a country first —</option>
+                        </select>
+                    </div>
+
+                    <!-- New-subdivision inline form (hidden until "+ Add new region" is picked) -->
+                    <div id="newJSubdivisionNewForm" class="form-group p-2" style="display:none; border: 1px dashed #6c757d; background: #f8f9fa;">
+                        <small class="text-muted d-block mb-2">
+                            <strong>Registering a new region.</strong> This adds a subdivision under
+                            the selected country.
+                        </small>
+                        <div class="form-row">
+                            <div class="col-3">
+                                <label class="small mb-1">Code</label>
+                                <input type="text" id="newJSubdivisionNewCode" class="form-control" placeholder="lz" maxlength="4" style="text-transform:lowercase">
+                            </div>
+                            <div class="col-6">
+                                <label class="small mb-1">Region name</label>
+                                <input type="text" id="newJSubdivisionNewLabel" class="form-control" placeholder="Lazio">
+                            </div>
+                            <div class="col-3">
+                                <label class="small mb-1">ISO 3166-2 <small class="text-muted">(opt.)</small></label>
+                                <input type="text" id="newJSubdivisionNewIso" class="form-control" placeholder="IT-LZ" maxlength="6" style="text-transform:uppercase">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DISPLAY LABEL -->
+                    <div class="form-group">
+                        <label>Display label <small class="text-muted">(shown in admin dashboards)</small></label>
+                        <input type="text" id="newJLabel" class="form-control" placeholder="Auto-filled from selection">
+                    </div>
+
+                    <!-- LAYER -->
+                    <div class="form-group">
+                        <label>Layer</label>
+                        <select id="newJLayer" class="form-control">
+                            <option value="system">System base (kit-wide)</option>
+                            <option value="author">Author layer (just for me)</option>
+                        </select>
+                    </div>
+
+                    <!-- SEED -->
+                    <div class="form-group">
+                        <label>Seed content from <small class="text-muted">(optional)</small></label>
+                        <select id="newJSeed" class="form-control">
+                            <option value="">— Start empty —</option>
+                            <option value="global/default">global/default (generic principles)</option>
+                        </select>
+                        <small class="form-text text-muted">
+                            If selected, copies all Context Entry files from the chosen jurisdiction
+                            as a starting point for the new one. Edit them to add jurisdiction-specific
+                            statute citations.
+                        </small>
+                    </div>
+
+                    <!-- Resolved key preview -->
+                    <div class="form-group mb-0">
+                        <small class="text-muted">Resolved jurisdiction key:
+                            <code id="newJKeyPreview">—</code>
+                        </small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-success" id="btnCreateJurisdiction">
+                        <i class="fa fa-plus"></i> Create
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ATTORNEY REVIEW MODAL ============ -->
+    <div class="modal fade" id="attorneyReviewModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Stamp Attorney Reviewed</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted">
+                        Stamps an attorney's external review of this jurisdiction's package
+                        in the audit log. Does not modify package files or bump the version.
+                    </p>
+                    <input type="hidden" id="arJurisdiction">
+                    <input type="hidden" id="arLayer">
+                    <p><strong>Jurisdiction:</strong> <span id="arJDisplay"></span></p>
+                    <div class="form-group">
+                        <label>Attorney name <span class="text-danger">*</span></label>
+                        <input type="text" id="arName" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Bar number <small class="text-muted">(optional)</small></label>
+                        <input type="text" id="arBar" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Notes <small class="text-muted">(optional)</small></label>
+                        <textarea id="arNote" class="form-control" rows="3"
+                            placeholder="Scope of review, conditions, follow-ups…"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary" id="btnSubmitAttorneyReview">Stamp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ AI CHECK REVIEW MODAL ============ -->
+    <div class="modal fade" id="checkReviewModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-xl" role="document" style="max-width:90vw;width:90vw;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Review Suggested Update</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="crJurisdiction">
+                    <input type="hidden" id="crRecordId">
+                    <p class="mb-2"><strong>Topic:</strong> <span id="crTopicDisplay"></span></p>
+                    <input type="hidden" id="crContextKey" value="">
+                    <datalist id="crContextKeyList"></datalist>
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label><strong>Previous Text</strong></label>
+                            <textarea id="crPreviousText" class="form-control" rows="12" readonly></textarea>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label><strong>Recommended Text</strong></label>
+                            <textarea id="crRecommendedText" class="form-control" rows="12" readonly></textarea>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label id="crAcceptedLabel"><strong>Accepted Text</strong></label>
+                            <textarea id="crAcceptedText" class="form-control" rows="12"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label><strong>Review Notes</strong> <small class="text-muted">(optional)</small></label>
+                        <textarea id="crDecisionNotes" class="form-control" rows="3" placeholder="Reason for acceptance, edits, rejection, or pending review…"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-between flex-wrap" style="gap:8px">
+                    <div class="text-muted" style="font-size:0.85em">Accepted text may match the recommendation or include operator edits.</div>
+                    <div class="d-flex flex-wrap" style="gap:6px">
+                        <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button class="btn btn-outline-secondary" id="btnCRDefer">Defer</button>
+                        <button class="btn btn-outline-danger" id="btnCRReject">Reject</button>
+                        <button class="btn btn-outline-success" id="btnCRAccept">Accept</button>
+                        <button class="btn btn-success" id="btnCRAcceptEdits">Accept With Edits</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ OPTIONAL GENERATED LANGUAGE PARAMETERS MODAL ============ -->
+    <div class="modal fade" id="contextEntryParamsModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Topic — Language Synthesis Guidance</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="cepJurisdiction">
+                    <input type="hidden" id="cepLayer">
+                    <input type="hidden" id="cepTopicKey">
+                    <input type="hidden" id="cepContextKey">
+
+                    <div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:8px">
+                        <p class="mb-0"><strong>Topic/Subtopic:</strong> <span id="cepTopicDisplay"></span></p>
+                        <div class="d-flex" style="gap:6px">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCepPrev" disabled>&lt; Previous</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCepNext" disabled>Next &gt;</button>
+                        </div>
+                    </div>
+
+                    <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
+                        <div class="mb-2"><strong>Topic Baseline Context</strong></div>
+                        <div class="text-muted mb-2" style="font-size:0.85em">These values come from manifest taxonomy and always apply to this topic/subtopic.</div>
+                        <div class="row" style="font-size:0.82em;color:#6c757d;margin-bottom:4px">
+                            <div class="col-md-6"><strong>Current</strong></div>
+                            <div class="col-md-6"><strong>Edit</strong></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-6 mb-2">
+                                <label><strong>Subtopic Description</strong></label>
+                                <textarea id="cepEffectiveTopicDescription" class="form-control" rows="2" readonly></textarea>
+                            </div>
+                            <div class="form-group col-md-6 mb-2">
+                                <label><strong>Subtopic Description</strong></label>
+                                <textarea id="cepEditTopicDescription" class="form-control" rows="2"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row mb-0">
+                            <div class="form-group col-md-6 mb-0">
+                                <label><strong>Topic Description</strong></label>
+                                <textarea id="cepEffectiveCategoryDescription" class="form-control" rows="2" readonly></textarea>
+                            </div>
+                            <div class="form-group col-md-6 mb-0">
+                                <label><strong>Topic Description</strong></label>
+                                <textarea id="cepEditCategoryDescription" class="form-control" rows="2"></textarea>
+                                <div id="cepTopicImpactWarning" class="text-danger mt-1" style="display:none;font-weight:600;">WARNING: All subtopics under this topic will be affected</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end mt-2">
+                            <button class="btn btn-sm btn-outline-primary" id="btnSaveTopicCategoryDescriptions" title="Save edited topic/subtopic descriptions back to manifest taxonomy." disabled>
+                                <i class="fa fa-save"></i> Save Topic/Subtopic Descriptions
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="border rounded p-2" style="background:#fff">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:8px">
+                            <div style="font-size:calc(1em + 1pt)"><strong>Optional Language Synthesis Guidance</strong></div>
+                            <div class="text-muted" style="font-size:0.82em">Left: effective value currently in force. Right: explicit override for this topic/subtopic.</div>
+                        </div>
+
+                        <div class="row" style="font-size:0.82em;color:#6c757d;margin-bottom:4px">
+                            <div class="col-md-6"><strong>Effective (Inherited + Override)</strong></div>
+                            <div class="col-md-6"><strong>Override (Optional)</strong></div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Entry Purpose</strong></label>
+                                <textarea id="cepEffectivePurpose" class="form-control" rows="2" readonly></textarea>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Entry Purpose</strong></label>
+                                <textarea id="cepParamPurpose" class="form-control" rows="2"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Placement Mode</strong></label>
+                                <input id="cepEffectivePlacement" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Placement Mode</strong></label>
+                                <select id="cepParamPlacement" class="form-control">
+                                    <option value="">(no override)</option>
+                                    <option value="inline">inline</option>
+                                    <option value="standalone">standalone</option>
+                                    <option value="flexible">flexible</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Length Min (words)</strong></label>
+                                <input id="cepEffectiveMinWords" type="number" class="form-control" readonly>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Length Min (words)</strong></label>
+                                <input id="cepParamMinWords" type="number" min="0" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Length Max (words)</strong></label>
+                                <input id="cepEffectiveMaxWords" type="number" class="form-control" readonly>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Length Max (words)</strong></label>
+                                <input id="cepParamMaxWords" type="number" min="0" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Structure Hint</strong></label>
+                                <input id="cepEffectiveStructure" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Structure Hint</strong></label>
+                                <select id="cepParamStructure" class="form-control">
+                                    <option value="">(no override)</option>
+                                    <option value="single_sentence">single_sentence</option>
+                                    <option value="single_paragraph">single_paragraph</option>
+                                    <option value="multi_paragraph">multi_paragraph</option>
+                                    <option value="list">list</option>
+                                    <option value="mixed">mixed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
+                                <textarea id="cepEffectiveMustInclude" class="form-control" rows="4" readonly></textarea>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
+                                <textarea id="cepParamMustInclude" class="form-control" rows="4"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
+                                <textarea id="cepEffectiveMustAvoid" class="form-control" rows="4" readonly></textarea>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
+                                <textarea id="cepParamMustAvoid" class="form-control" rows="4"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-row mb-0">
+                            <div class="form-group col-md-6 mb-0">
+                                <label><strong>Variable Focus</strong> <small class="text-muted">(one per line — profile fields the AI should treat as most relevant to this topic/subtopic)</small></label>
+                                <textarea id="cepEffectiveVariableFocus" class="form-control" rows="4" readonly></textarea>
+                            </div>
+                            <div class="form-group col-md-6 mb-0">
+                                <label><strong>Variable Focus</strong> <small class="text-muted">(one per line — profile fields the AI should treat as most relevant to this topic/subtopic)</small></label>
+                                <textarea id="cepParamVariableFocus" class="form-control" rows="4"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-between flex-wrap" style="gap:8px">
+                    <div class="text-muted" style="font-size:0.85em">Parameters are saved per topic/subtopic override for future generation runs.</div>
+                    <div class="d-flex flex-wrap" style="gap:6px">
+                        <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button class="btn btn-primary" id="btnSaveContextEntryParams" disabled>Save Parameters</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/jquery-3.5.1.min.js"></script>
+    <script src="../js/popper.min.js"></script>
+    <script src="../js/bootstrap-4.4.1.js"></script>
+    <script>
+        // ===========================================================================
+        // Legal Packages Admin — client logic
+        // ===========================================================================
+        const ENDPOINT = <?php echo json_encode($endpoint); ?>;
+        const CURRENT_ADMIN_UID = <?php echo (int)($_SESSION['uid'] ?? 0); ?>;
+        const CURRENT_USER_STATE_ABBR = <?php echo json_encode($current_user_state_abbr); ?>;
+        const DEP_PATH_ROOTS = <?php echo json_encode($depPathRoots, JSON_UNESCAPED_SLASHES); ?>;
+        const LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT = <?php echo json_encode((float)($legal_check_auto_apply['min_confidence_default'] ?? 0.7)); ?>;
+        const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_default'] ?? 2000)); ?>;
+        const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_limit'] ?? 5000)); ?>;
+        const LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD = <?php echo json_encode((int)($legal_check_auto_apply['previous_text_short_threshold'] ?? 5)); ?>;
+        const REFERENCE_PREVIEW_TARGET_ANCHOR_PX = <?php echo json_encode((int)($reference_preview_target_anchor_px ?? 200)); ?>;
+        let _activeReferencePreview = null;
+        let _activeDependencyLinkKey = '';
+        let _previewJurisdiction = '';
+        let _activeContextEntryParamsEditor = null;
+        const _previewLevelExistsCache = new Map();
+        const PREVIEW_LEVEL_EXISTS_TTL_MS = 5000;
+        let _pendingPreviewReturnAfterSourceReview = null;
+        const _defaultContextKeyProfiles = [];
+        let _contextKeyProfiles = _defaultContextKeyProfiles.slice();
+        let _contextKeyCatalogLoaded = false;
+
+        async function call(action, params = {}, options = {}) {
+            const body = Object.assign({
+                action
+            }, params);
+            const resp = await fetch(ENDPOINT, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body),
+                signal: options.signal || undefined
+            });
+            const text = await resp.text();
+            let data;
+            try {
+                data = JSON.parse(text);
+            } catch (e) {
+                throw new Error('Bad JSON from server: ' + text.substring(0, 200));
+            }
+            if (!resp.ok) throw new Error(data.error || ('HTTP ' + resp.status));
+            return data;
+        }
+
+        function escapeHtml(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        // Mirrors HOAKit\AI\AbstractAiClient::looksTruncated() so the badge and the
+        // server-side acceptance block always agree.
+        function looksTruncatedText(text) {
+            const trimmed = String(text == null ? '' : text).replace(/\s+$/, '');
+            if (trimmed === '' || trimmed.endsWith('-->')) return false;
+            if (((trimmed.match(/\*/g) || []).length % 2) !== 0) return true;
+            return !['.', '!', '?', ')', ']', '"', '\u201d', '\u2019', ':', ';'].includes(trimmed.slice(-1));
+        }
+
+        function fmtDate(s) {
+            if (!s) return '<span class="text-muted">—</span>';
+            const raw = String(s).trim();
+            if (!raw) return '<span class="text-muted">—</span>';
+
+            // Preserve plain YYYY-MM-DD values as-is to avoid timezone date shifts.
+            if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+                return escapeHtml(raw);
+            }
+
+            // For full timestamps (ISO/other parseable formats), show local time.
+            const dt = new Date(raw);
+            if (!Number.isNaN(dt.getTime())) {
+                const localText = dt.toLocaleString(undefined, {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false,
+                    timeZoneName: 'short'
+                });
+                return escapeHtml(localText);
+            }
+
+            return escapeHtml(raw);
+        }
+
+        function fmtDateText(s) {
+            if (!s) return '—';
+            const raw = String(s).trim();
+            if (!raw) return '—';
+            if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+            const dt = new Date(raw);
+            if (!Number.isNaN(dt.getTime())) {
+                return dt.toLocaleString(undefined, {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false,
+                    timeZoneName: 'short'
+                });
+            }
+            return raw;
+        }
+
+        function getCurrentUserStateAbbr() {
+            const fromFields = (window.fields && window.fields.state_abbr) ?
+                String(window.fields.state_abbr.value ?? window.fields.state_abbr).trim() : '';
+            if (fromFields) return fromFields;
+            return String(CURRENT_USER_STATE_ABBR || '').trim();
+        }
+
+        function _jurisdictionLabelFromList(list, jKey) {
+            const key = String(jKey || '').toLowerCase();
+            const match = (list || []).find(j => String(j?.key || '').toLowerCase() === key);
+            if (!match) return String(jKey || '');
+            return String(match.label || match.key || jKey || '');
+        }
+
+        function renderInitializedJurisdictionIndicator(jKey, list = []) {
+            const el = document.getElementById('initializedJurisdictionIndicator');
+            if (!el) return;
+
+            const key = String(jKey || '').trim();
+            if (!key) {
+                el.className = 'alert alert-warning py-2 px-3 mb-2';
+                el.innerHTML = '<strong>Initialized jurisdiction:</strong> unavailable (using server fallback).';
+                el.style.display = '';
+                return;
+            }
+
+            const label = _jurisdictionLabelFromList(list, key);
+            const loweredKey = key.toLowerCase();
+            const isGlobalDefault = loweredKey === 'global/default';
+            const isCountryDefault = !isGlobalDefault && loweredKey.endsWith('/default');
+            const isFallback = isGlobalDefault || isCountryDefault;
+
+            el.className = 'alert ' + (isFallback ? 'alert-warning' : 'alert-success') + ' py-2 px-3 mb-2';
+            el.innerHTML = '<strong>Initialized jurisdiction:</strong> ' +
+                escapeHtml(label) + ' ' +
+                '<span class="text-muted">(' + escapeHtml(key) + ')</span>' +
+                (isFallback ? ' <span class="ml-2"><strong>Fallback</strong></span>' : ' <span class="ml-2"><strong>Specific</strong></span>');
+            el.style.display = '';
+        }
+
+        function _normalizeTooltipText(text) {
+            return String(text || '').replace(/\s+/g, ' ').trim();
+        }
+
+        const _controlTooltipOverrides = {
+            coverageMode: 'Pick whether you want to look at one jurisdiction or compare several at once.',
+            coverageJurisdiction: 'Choose the single jurisdiction to inspect in coverage mode.',
+            coverageJurisdictions: 'Choose up to five jurisdictions to compare side by side.',
+            coverageCategoryFilter: 'Narrow the coverage matrix to one topic.',
+            coverageTopicFilter: 'Search the coverage matrix by Topic/Subtopic, description, or keyword.',
+            ecJurisdiction: 'Choose which specific jurisdiction appears in the Edit by Topic grid when the Specific jurisdiction level is enabled.',
+            ecCategoryFilter: 'Limit the Edit by Topic grid to one topic so you can work through a narrower slice of content.',
+            ecTopicFilter: 'Filter the Edit by Topic grid by Topic/Subtopic, description, or keyword to jump straight to the legal content you want to inspect.',
+            ecLevelSpecific: 'Show or hide the column group for the currently selected specific jurisdiction.',
+            ecLevelUsDefault: 'Show or hide the nation-level default fallback for the selected jurisdiction (for example us/default or ca/default).',
+            ecLevelGlobalDefault: 'Show or hide the fallback content from global/default so you can compare jurisdiction-specific text against the global baseline.',
+            ecEditAuthorLevel: 'Toggle between editing the shared system baseline and creating or updating your personal author-layer override.',
+            ecAIReview: 'When enabled, opening a content cell starts with an AI review before you edit. Normally, this is unnecessary if you already have generated jurisdiction-aligned language for that topic/subtopic.',
+            ecSynthesisScope: 'Choose whether to generate language for all Topic/Subtopics, one Topic, or one specific Topic/Subtopic.',
+            ecSynthesisTarget: 'Select the Topic or Topic/Subtopic to generate when scope is not All.',
+            btnAIRefreshStatus: 'Reload the AI provider and connection status.',
+            btnAITestConnection: 'Run a live connection test against the AI provider.',
+            sourcesLayer: 'Choose whether you are viewing the system base or the author override layer.',
+            sourcesFilter: 'Filter the Sources accordion by jurisdiction name or code.',
+            reviewLayer: 'Choose whether Sources & Review shows system base rows or author override rows.',
+            reviewJurisdictionFilter: 'Filter the Sources & Review table by jurisdiction name or code.',
+            reviewAuthorUid: 'When Level is Author override, enter the author user_ID whose override layer you want to inspect.',
+            btnClearCache: 'Clear AI cache entries without touching the legal content files.',
+            occCacheTemplateFilter: 'Filter occurrence-cache entries by template path substring.',
+            occCacheJurisdictionFilter: 'Filter occurrence-cache entries by jurisdiction key (for example us/ca).',
+            occCacheTopicFilter: 'Filter occurrence-cache entries by exact Topic/Subtopic.',
+            occCacheLimit: 'Maximum number of occurrence-cache rows to load.',
+            btnListOccurrenceCache: 'Load occurrence-scoped cache entries using the current filters.',
+            btnUsePreviewOccurrenceCache: 'Populate occurrence-cache filters from the active dependency preview context, then load matching rows.',
+            btnClearOccurrenceCache: 'Delete occurrence-cache entries matching current filters. Use dry run first to preview.',
+            occCacheDryRun: 'When enabled, shows what would be deleted without deleting files.',
+            rolloutBatchProfile: 'Select how many items should be processed per batch when finalizing system updates, or leave empty to use a custom value.',
+            rolloutBatchCustom: 'Enter a custom batch size (25–5000 rows per batch). Overrides any selected profile. Leave empty to use the profile.',
+            btnRegenerateRollout: 'Required after adding, renaming, retiring, or moving Topic/Subtopic identifiers (or adding jurisdictions). This updates system records and research lists so your change is recognized everywhere.',
+            btnUpdateAfterTopicChange: 'Required after adding, renaming, retiring, or moving Topic/Subtopic identifiers (or adding jurisdictions). This updates system records and research lists so your change is recognized everywhere.',
+            btnBuildSourceBatches: 'Create US-specific source research batch files from the main ai_research_queue.csv for iterative source research. Requires ai_research_queue.csv to exist.',
+            auditJurisdiction: 'Filter the audit log down to one jurisdiction.',
+            auditLimit: 'Choose how many audit log entries to show at once.',
+            btnRefreshAudit: 'Reload the audit log using the current filters.',
+            depsDocFilter: 'Filter both dependency tables by document name, Topic/Subtopic, or keyword so you can focus on a smaller set of references.',
+            depsSortByTopic: 'Re-group the Document → Resources table by topic instead of keeping references in document line order.',
+            btnRefreshDeps: 'Rebuild the dependency view from the current files so recent template or legal-content changes are reflected here.',
+            btnExportDepsDocsCsv: 'Download the current Document → Resources dependency table as a CSV file for review or spreadsheet analysis.',
+            btnExportDepsResCsv: 'Download the current Resource → Documents dependency table as a CSV file for review or spreadsheet analysis.',
+            btnRefCancel: 'Close the reference preview and return to the dependency tables without opening any editor or changing tabs.',
+            btnRefCopyLocator: 'Copy the current file-and-line locator so you can paste it into notes, chat, or another review workflow.',
+            btnRefEditLegal: 'Open the matching Context Entry in Edit by Topic so you can modify the resolved legal content behind this reference.',
+            btnRefOpenEditor: 'Open the referenced template file in the editor at the relevant location so you can inspect or edit the calling template.',
+            btnRefPreviewClose: 'Close the side preview pane and return to the dependency view without navigating away from this page.',
+            newJCountrySelect: 'Choose an existing country or start adding a new one.',
+            newJCountryNewCode: 'Enter a two-letter ISO 3166-1 country code.',
+            newJCountryNewLabel: 'Enter the display name for the new country.',
+            newJSubdivisionSelect: 'Choose an existing region or start adding a new one.',
+            newJSubdivisionNewCode: 'Enter a short region or state code.',
+            newJSubdivisionNewLabel: 'Enter the display name for the new region.',
+            newJSubdivisionNewIso: 'Enter the ISO 3166-2 subdivision code if you have one.',
+            newJLabel: 'Review or edit the display label for this new jurisdiction.',
+            newJLayer: 'Choose whether this jurisdiction belongs in the system base or your author layer.',
+            newJSeed: 'Optionally seed the new jurisdiction from an existing fallback jurisdiction.',
+            btnCreateJurisdiction: 'Create the jurisdiction entry and its content folder.',
+            arJurisdiction: 'Hidden jurisdiction key for the attorney review stamp.',
+            arLayer: 'Hidden layer value for the attorney review stamp.',
+            arJDisplay: 'Shown jurisdiction name for the attorney review stamp.',
+            arName: 'Enter the attorney name for this review stamp.',
+            arBar: 'Enter the bar number for this attorney, if available.',
+            arNote: 'Add optional notes describing the attorney review.',
+            btnSubmitAttorneyReview: 'Record the attorney review in the audit log.',
+            crJurisdiction: 'Hidden jurisdiction key for the suggested-update review.',
+            crRecordId: 'Hidden record ID for the suggested-update review.',
+            crPreviousText: 'Original text before the suggested change.',
+            crRecommendedText: 'Text recommended by the AI review.',
+            crAcceptedText: 'Edit the text to accept it, or keep the recommendation as-is.',
+            crDecisionNotes: 'Add notes explaining why you accepted, edited, deferred, or rejected the suggestion.',
+            btnCRDefer: 'Leave this suggestion pending for later review. Use this when you need more research or want to revisit the recommendation later.',
+            btnCRReject: 'Reject this suggested update and record that the recommendation should not be applied in its current form.',
+            btnCRAccept: 'Accept the suggested update exactly as recommended and mark the record as settled for this review cycle.',
+            btnCRAcceptEdits: 'Accept this suggestion with operator edits. Use this when the recommendation is directionally correct but needs wording changes before approval.',
+            btnSaveTopicCategoryDescriptions: 'Save edited topic and subtopic descriptions to manifest taxonomy.',
+            btnOpenRenameTopicSubtopic: 'Open the rename workflow for an existing Topic/Subtopic with preview checks.',
+            btnOpenRetireTopicSubtopic: 'Open the retire workflow for an existing Topic/Subtopic with preview checks.',
+            tmOperation: 'Choose whether to rename a Topic/Subtopic or retire it.',
+            tmFromTopicKey: 'Enter the existing Topic/Subtopic in topic/subtopic format.',
+            tmToTopicKey: 'Enter the replacement subtopic (topic is inherited from Source topic unless Move to different topic is enabled).',
+            tmAllowOverwriteManifest: 'Replace an existing destination Topic/Subtopic in the master taxonomy if it already exists.',
+            tmAllowOverwriteCatalog: 'Replace existing destination guidance settings if they already exist.',
+            tmAllowOverwriteFiles: 'Replace existing destination content files during rename or move.',
+            tmDeleteFiles: 'Also delete related content files from storage when retiring this Topic/Subtopic.',
+            btnPreviewTopicMutation: 'Preview blockers, collisions, and impact before applying a mutation.',
+            btnApplyTopicMutation: 'Apply the currently previewed mutation if no blockers remain.',
+        };
+
+        function applyControlTooltips(root = document) {
+            const scope = root && root.querySelectorAll ? root : document;
+            scope.querySelectorAll('button, input, select, textarea').forEach(el => {
+                if (!el || el.type === 'hidden') return;
+
+                let tip = '';
+                if (el.id && _controlTooltipOverrides[el.id]) {
+                    tip = _controlTooltipOverrides[el.id];
+                }
+
+                // Preserve authored explanatory titles unless an explicit override exists.
+                if (!tip && el.getAttribute('title')) {
+                    tip = el.getAttribute('title');
+                }
+
+                if (!tip && el.getAttribute('aria-label')) {
+                    tip = el.getAttribute('aria-label');
+                }
+
+                if (!tip && el.id) {
+                    const byFor = document.querySelector('label[for="' + el.id.replace(/"/g, '\\"') + '"]');
+                    if (byFor) tip = byFor.textContent || '';
+                }
+
+                if (!tip) {
+                    const parentLabel = el.closest('label');
+                    if (parentLabel) tip = parentLabel.textContent || '';
+                }
+
+                if (!tip && el.tagName === 'BUTTON') {
+                    tip = el.textContent || '';
+                }
+
+                if (!tip && el.placeholder) {
+                    tip = el.placeholder;
+                }
+
+                tip = _normalizeTooltipText(tip);
+                if (tip) el.title = tip;
+            });
+        }
+
+        function _friendlyActionError(context, rawMessage = '') {
+            const msg = String(rawMessage || '').toLowerCase();
+            if (msg.includes('permission required') || msg.includes('permission denied') || msg.includes('403')) {
+                return 'You do not currently have access to perform this action.';
+            }
+            if (msg.includes('not authenticated') || msg.includes('401')) {
+                return 'Your session may have expired. Please sign in again.';
+            }
+            if (msg.includes('timeout') || msg.includes('network') || msg.includes('failed to fetch')) {
+                return 'The request timed out or could not reach the server. Please try again.';
+            }
+            switch (context) {
+                case 'review_status':
+                    return 'Unable to load review status right now.';
+                case 'coverage':
+                    return 'Unable to load coverage details right now.';
+                case 'sources_load':
+                    return 'Unable to load sources for this jurisdiction right now.';
+                case 'source_save':
+                    return 'Unable to save source changes right now.';
+                case 'source_stamp':
+                    return 'Unable to stamp source review right now.';
+                case 'check_run':
+                    return rawMessage ? ('Unable to run source verification right now.\n\nDetails: ' + rawMessage) : 'Unable to run source verification right now.';
+                case 'check_results':
+                    return rawMessage ?
+                        ('Unable to load verification results right now.\n\nDetails: ' + rawMessage) :
+                        'Unable to load verification results right now.';
+                case 'check_dismiss':
+                    return 'Unable to dismiss this result right now.';
+                case 'check_review':
+                    return 'Unable to save your review decision right now.';
+                case 'author_stamp':
+                    return 'Unable to stamp author review right now.';
+                case 'attorney_stamp':
+                    return 'Unable to stamp attorney review right now.';
+                case 'cache_stats':
+                    return 'Unable to load cache status right now.';
+                case 'cache_clear':
+                    return 'Unable to clear cache right now.';
+                case 'audit_load':
+                    return 'Unable to load audit history right now.';
+                case 'create_jurisdiction':
+                    return 'Unable to create this jurisdiction right now.';
+                case 'apply_changes':
+                    return 'Unable to apply accepted changes to legal content files right now.';
+                case 'dependency_index':
+                    return 'Unable to load dependency index right now.';
+                case 'template_preview':
+                    return 'Unable to load template preview right now.';
+                case 'save_topic_descriptions':
+                    return 'Unable to save topic/subtopic descriptions right now.';
+                case 'topic_mutation_preview':
+                    return rawMessage ? ('Unable to preview topic mutation right now.\n\nDetails: ' + rawMessage) : 'Unable to preview topic mutation right now.';
+                case 'topic_mutation_apply':
+                    return rawMessage ? ('Unable to apply topic mutation right now.\n\nDetails: ' + rawMessage) : 'Unable to apply topic mutation right now.';
+                default:
+                    return 'Something went wrong. Please try again.';
+            }
+        }
+
+        // Size a <select> to fit its longest option text (bounded by min/max px).
+        function autoSizeSelectByOptions(selectEl, minPx = 180, maxPx = 520, extraPx = 44) {
+            if (!selectEl) return;
+            const cs = window.getComputedStyle(selectEl);
+            const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.font = font;
+
+            let widest = 0;
+            for (const opt of selectEl.options) {
+                const w = ctx.measureText(opt.text || '').width;
+                if (w > widest) widest = w;
+            }
+            const target = Math.max(minPx, Math.min(maxPx, Math.ceil(widest + extraPx)));
+            selectEl.style.width = target + 'px';
+            selectEl.style.maxWidth = target + 'px';
+        }
+
+        // -- ANNUAL REVIEW BANNER + TABLE -----------------------------------------
+        let _reviewRows = [];
+        let _coverageData = null;
+
+        function _reviewStatusFilterParams() {
+            const layer = String(document.getElementById('reviewLayer')?.value || 'system');
+            const uidRaw = String(document.getElementById('reviewAuthorUid')?.value || '').trim();
+            const uid = uidRaw === '' ? CURRENT_ADMIN_UID : parseInt(uidRaw, 10);
+            return {
+                review_layer: (layer === 'author') ? 'author' : 'system',
+                author_uid: Number.isFinite(uid) && uid > 0 ? uid : CURRENT_ADMIN_UID,
+            };
+        }
+
+        async function loadReviewStatus() {
+            try {
+                const data = await call('getReviewStatus', _reviewStatusFilterParams());
+                _reviewRows = data.rows || [];
+                renderReviewBanner(data.rows);
+                renderReviewTable(data.rows);
+                populateJurisdictionDropdowns(data.rows);
+                applyControlTooltips(document.getElementById('tab-review'));
+            } catch (e) {
+                document.getElementById('reviewTableWrap').innerHTML =
+                    '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('review_status', e.message)) + '</div>';
+            }
+        }
+
+        async function initPreviewJurisdiction() {
+            try {
+                const stateAbbr = getCurrentUserStateAbbr();
+                const data = await call('listJurisdictions', {
+                    state_abbr: stateAbbr
+                });
+                const list = (data.jurisdictions || []).slice();
+                const own = data.own ? String(data.own) : '';
+                const picked = _ecPickSpecificJurisdiction(list, own);
+                if (picked) {
+                    _previewJurisdiction = picked;
+                    renderInitializedJurisdictionIndicator(picked, list);
+                    depsLoaded = false;
+                    _depsLastLoadedAt = 0;
+                } else {
+                    renderInitializedJurisdictionIndicator('', list);
+                }
+            } catch (e) {
+                // Non-fatal: backend will fall back to ownJurisdiction() when needed.
+                renderInitializedJurisdictionIndicator('', []);
+            }
+        }
+
+        let _unknownReviewListExpanded = false;
+
+        function _toggleUnknownReviewList() {
+            _unknownReviewListExpanded = !_unknownReviewListExpanded;
+            const body = document.getElementById('unknown-review-list-body');
+            const btn = document.getElementById('unknown-review-list-toggle');
+            if (body) {
+                body.style.display = _unknownReviewListExpanded ? 'block' : 'none';
+            }
+            if (btn) {
+                btn.setAttribute('aria-expanded', _unknownReviewListExpanded ? 'true' : 'false');
+                btn.innerHTML = _unknownReviewListExpanded ?
+                    '<i class="fa fa-caret-down"></i> Hide list' :
+                    '<i class="fa fa-caret-right"></i> Show list';
+            }
+        }
+
+        function renderReviewBanner(rows) {
+            const overdue = rows.filter(r => r.status === 'overdue');
+            const dueSoon = rows.filter(r => r.status === 'due_soon');
+            const unknown = rows.filter(r => r.status === 'unknown');
+            const banner = document.getElementById('reviewBanner');
+            if (overdue.length === 0 && dueSoon.length === 0 && unknown.length === 0) {
+                banner.innerHTML = '<div class="lp-banner current"><i class="fa fa-check-circle"></i> ' +
+                    'All jurisdictions are current.</div>';
+                return;
+            }
+            let html = '';
+            if (overdue.length) {
+                html += '<div class="lp-banner overdue"><strong><i class="fa fa-exclamation-triangle"></i> ' +
+                    overdue.length + ' jurisdiction(s) overdue for review:</strong> ' +
+                    overdue.map(r => escapeHtml(r.jurisdiction_label) + ' (' + r.layer + ')').join(', ') +
+                    '</div>';
+            }
+            if (dueSoon.length) {
+                html += '<div class="lp-banner due_soon"><strong><i class="fa fa-clock"></i> ' +
+                    dueSoon.length + ' jurisdiction(s) due within 30 days:</strong> ' +
+                    dueSoon.map(r => escapeHtml(r.jurisdiction_label) + ' (' + r.layer + ')').join(', ') +
+                    '</div>';
+            }
+            if (unknown.length) {
+                const unknownList = unknown.map(r => escapeHtml(r.jurisdiction_label) + ' (' + r.layer + ')').join(', ');
+                html += '<div class="lp-banner upcoming"><strong><i class="fa fa-question-circle"></i> ' +
+                    unknown.length + ' jurisdiction(s) have no review record yet.</strong> ' +
+                    '<button id="unknown-review-list-toggle" class="btn btn-link btn-sm p-0 ml-1 align-baseline" ' +
+                    'type="button" aria-expanded="' + (_unknownReviewListExpanded ? 'true' : 'false') + '" ' +
+                    'onclick="_toggleUnknownReviewList()">' +
+                    (_unknownReviewListExpanded ? '<i class="fa fa-caret-down"></i> Hide list' : '<i class="fa fa-caret-right"></i> Show list') +
+                    '</button>' +
+                    '<div id="unknown-review-list-body" style="display:' + (_unknownReviewListExpanded ? 'block' : 'none') + ';margin-top:6px">' +
+                    unknownList +
+                    '</div>' +
+                    '</div>';
+            }
+            banner.innerHTML = html;
+        }
+
+        function renderReviewTable(rows) {
+            const filterText = String(document.getElementById('reviewJurisdictionFilter')?.value || '').trim().toLowerCase();
+            let filteredRows = rows;
+            if (filterText) {
+                filteredRows = rows.filter(r => {
+                    const haystack = [
+                        r.jurisdiction,
+                        r.jurisdiction_label,
+                        r.jurisdiction_title,
+                        r.country_label,
+                        r.region_label,
+                    ].map(v => String(v || '').toLowerCase()).join(' ');
+                    return haystack.includes(filterText);
+                });
+            }
+
+            if (!filteredRows.length) {
+                document.getElementById('reviewTableWrap').innerHTML =
+                    '<p class="text-muted">No jurisdictions found for current filter.</p>';
+                return;
+            }
+
+            function rowTooltip(r) {
+                const layerText = r.layer === 'system' ?
+                    'System layer (kit-wide baseline).' :
+                    'Author layer (your overrides on top of system baseline).';
+
+                const countryRegion = (r.jurisdiction_title && String(r.jurisdiction_title).trim()) ?
+                    String(r.jurisdiction_title).trim() :
+                    String(r.jurisdiction_label || r.jurisdiction || '').trim();
+
+                const dayText = r.days_until_due === null ?
+                    'Next review date not set.' :
+                    (r.days_until_due < 0 ?
+                        'Overdue by ' + Math.abs(r.days_until_due) + ' day(s).' :
+                        'Due in ' + r.days_until_due + ' day(s).');
+
+                let statusText = '';
+                switch (r.status) {
+                    case 'overdue':
+                        statusText = 'Status: Overdue. Immediate legal source review is recommended.';
+                        break;
+                    case 'due_soon':
+                        statusText = 'Status: Due soon (within 30 days). Plan source review now.';
+                        break;
+                    case 'upcoming':
+                        statusText = 'Status: Upcoming review window (31-90 days).';
+                        break;
+                    case 'current':
+                        statusText = 'Status: Current. No immediate review required.';
+                        break;
+                    default:
+                        statusText = 'Status: Unknown. Check rules.json review dates.';
+                }
+
+                return [
+                    countryRegion + ' (' + r.jurisdiction + ')',
+                    layerText,
+                    'Version ' + (r.version || 'n/a') + '.',
+                    dayText,
+                    statusText,
+                    'Sources registered: ' + (r.source_count ?? 0) + '.'
+                ].join(' ');
+            }
+
+            let h = '<table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
+                '<th>Jurisdiction</th><th>Layer</th><th>Version</th><th>Last verified</th>' +
+                '<th>Next review</th><th>Days</th><th>Status</th><th>Sources</th><th></th></tr></thead><tbody>';
+            for (const r of filteredRows) {
+                const rowAuthorUid = Number.isFinite(parseInt(r.author_uid, 10)) ? parseInt(r.author_uid, 10) : null;
+                const nonSelfAuthorRow = r.layer === 'author' && rowAuthorUid !== null && rowAuthorUid !== CURRENT_ADMIN_UID;
+                const disabledAttr = nonSelfAuthorRow ? ' disabled' : '';
+                const actionTitle = nonSelfAuthorRow ?
+                    ('Read-only while viewing author ' + rowAuthorUid + ' overrides. Switch Author user_ID to your own (' + CURRENT_ADMIN_UID + ') to apply stamps.') :
+                    'Record that you have personally reviewed this jurisdiction package today. This updates the package review date and bumps its version.';
+                const countryLabel = String(r.country_label || '').trim();
+                const regionLabel = String(r.region_label || '').trim();
+                const primaryLine = (countryLabel && regionLabel) ? (countryLabel + ' — ' + regionLabel) : String(r.jurisdiction_label || r.jurisdiction || '');
+                const isNationBoundary = r.jurisdiction !== 'global/default' && /\/default$/.test(String(r.jurisdiction || ''));
+                h += '<tr class="' + (isNationBoundary ? 'nation-boundary' : '') + '" title="' + escapeHtml(rowTooltip(r)) + '">' +
+                    '<td style="cursor:pointer" onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')">' +
+                    '<strong style="color:#007bff">' + escapeHtml(primaryLine) + '</strong><br>' +
+                    '<small class="text-muted">' + escapeHtml(r.jurisdiction) + '</small></td>' +
+                    '<td>' + escapeHtml(r.layer) + (rowAuthorUid ? (' <small class="text-muted">uid ' + rowAuthorUid + '</small>') : '') + '</td>' +
+                    '<td>' + escapeHtml(r.version) + '</td>' +
+                    '<td>' + fmtDate(r.last_verified) + '</td>' +
+                    '<td>' + fmtDate(r.next_review_due) + '</td>' +
+                    '<td>' + (r.days_until_due === null ? '—' : r.days_until_due) + '</td>' +
+                    '<td><span class="lp-status-pill lp-status-' + r.status + '">' +
+                    r.status.replace('_', ' ') + '</span></td>' +
+                    '<td>' + r.source_count + '</td>' +
+                    '<td>' +
+                    '<button class="btn btn-sm btn-outline-success mr-1" ' +
+                    'title="' + escapeHtml(actionTitle) + '" ' + disabledAttr + ' ' +
+                    'onclick="markVerified(\'' + r.jurisdiction + '\',\'' + r.layer + '\')">' +
+                    '<i class="fa fa-check"></i> Stamp Author Reviewed</button>' +
+                    '<button class="btn btn-sm btn-outline-primary" ' +
+                    'title="' + escapeHtml(nonSelfAuthorRow ? ('Read-only while viewing author ' + rowAuthorUid + ' overrides.') : 'Record an attorney review event in the audit log without changing package files or bumping the package version.') + '" ' + disabledAttr + ' ' +
+                    'onclick="openAttorneyReview(\'' + r.jurisdiction + '\',\'' + r.layer +
+                    '\',\'' + escapeHtml(r.jurisdiction_label).replace(/'/g, "\\'") + '\')">' +
+                    '<i class="fa fa-gavel"></i> Stamp Attorney Reviewed</button>' +
+                    '</td></tr>';
+            }
+            h += '</tbody></table>';
+            document.getElementById('reviewTableWrap').innerHTML = h;
+            applyControlTooltips(document.getElementById('tab-review'));
+        }
+
+        function showSourcesDetailPane() {
+            const reviewPane = document.getElementById('tab-review');
+            const sourcesPane = document.getElementById('tab-sources');
+            if (reviewPane) {
+                reviewPane.classList.remove('show', 'active');
+            }
+            if (sourcesPane) {
+                sourcesPane.classList.add('show', 'active');
+            }
+
+            // Keep the visible "Sources" tab highlighted while showing source details.
+            const reviewTabLink = document.querySelector('#lpTabs a[data-toggle="tab"][href="#tab-review"]');
+            if (reviewTabLink) {
+                document.querySelectorAll('#lpTabs a[data-toggle="tab"]').forEach(link => {
+                    link.classList.remove('active');
+                    link.setAttribute('aria-selected', 'false');
+                });
+                reviewTabLink.classList.add('active');
+                reviewTabLink.setAttribute('aria-selected', 'true');
+            }
+        }
+
+        function openJurisdictionInSources(jKey) {
+            showSourcesDetailPane();
+            setTimeout(() => {
+                document.getElementById('sourcesFilter').value = jKey;
+                renderSourcesAccordion();
+                _loadJurisdictionSources(jKey);
+                const acc = document.getElementById(_safeId(jKey));
+                if (acc) acc.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 80);
+        }
+
+        async function markVerified(jKey, layer) {
+            if (!confirm('Stamp Author Reviewed for ' + jKey + ' (' + layer + ')?\n\n' +
+                    'This stamps last_verified to today and bumps the version (1.x → 1.x+1).')) return;
+            try {
+                const r = await call('markJurisdictionVerified', {
+                    jurisdiction: jKey,
+                    layer
+                });
+                alert('Stamped Author Reviewed. New version: ' + r.version);
+                loadReviewStatus();
+            } catch (e) {
+                alert(_friendlyActionError('author_stamp', e.message));
+            }
+        }
+
+        function openAttorneyReview(jKey, layer, label) {
+            document.getElementById('arJurisdiction').value = jKey;
+            document.getElementById('arLayer').value = layer;
+            document.getElementById('arJDisplay').textContent = label + ' (' + layer + ')';
+            document.getElementById('arName').value = '';
+            document.getElementById('arBar').value = '';
+            document.getElementById('arNote').value = '';
+            $('#attorneyReviewModal').modal('show');
+        }
+
+        document.getElementById('btnSubmitAttorneyReview').addEventListener('click', async () => {
+            const name = document.getElementById('arName').value.trim();
+            if (!name) {
+                alert('Attorney name is required.');
+                return;
+            }
+            try {
+                await call('recordAttorneyReview', {
+                    jurisdiction: document.getElementById('arJurisdiction').value,
+                    layer: document.getElementById('arLayer').value,
+                    attorney_name: name,
+                    attorney_bar: document.getElementById('arBar').value.trim(),
+                    note: document.getElementById('arNote').value.trim()
+                });
+                $('#attorneyReviewModal').modal('hide');
+                alert('Stamped Attorney Reviewed in audit log.');
+            } catch (e) {
+                alert(_friendlyActionError('attorney_stamp', e.message));
+            }
+        });
+
+        document.getElementById('reviewLayer').addEventListener('change', () => {
+            const enabled = document.getElementById('reviewLayer').value === 'author';
+            const authorInput = document.getElementById('reviewAuthorUid');
+            authorInput.disabled = !enabled;
+            if (!enabled) authorInput.value = String(CURRENT_ADMIN_UID || '');
+            loadReviewStatus();
+        });
+
+        document.getElementById('btnReviewRefreshFilters').addEventListener('click', () => {
+            loadReviewStatus();
+        });
+
+        document.getElementById('reviewAuthorUid').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                loadReviewStatus();
+            }
+        });
+
+        document.getElementById('reviewJurisdictionFilter').addEventListener('input', () => {
+            renderReviewTable(_reviewRows || []);
+        });
+
+        // -- COVERAGE MATRIX -------------------------------------------------------
+        let coverageLoaded = false;
+        async function loadCoverage() {
+            if (coverageLoaded) return;
+            try {
+                const data = await call('getCoverageMatrix');
+                _coverageData = data;
+                initCoverageControls(data);
+                refreshCoverageView();
+                coverageLoaded = true;
+            } catch (e) {
+                document.getElementById('coverageWrap').innerHTML =
+                    '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('coverage', e.message)) + '</div>';
+            }
+        }
+
+        function _preferredCoverageJurisdiction(jurisdictions) {
+            const validKeys = new Set((jurisdictions || []).map(j => j.key));
+
+            const fromSourcesFilter = (document.getElementById('sourcesFilter')?.value || '').trim();
+            if (fromSourcesFilter && validKeys.has(fromSourcesFilter)) return fromSourcesFilter;
+
+            // Prefer first non-default jurisdiction as a practical "current" working context.
+            const firstSpecific = (jurisdictions || []).find(j => {
+                const key = String(j.key || '');
+                return key && !key.endsWith('/default');
+            });
+            if (firstSpecific) return firstSpecific.key;
+
+            return (jurisdictions && jurisdictions.length) ? jurisdictions[0].key : '';
+        }
+
+        function _nationDefaultForJurisdiction(jKey, jurisdictions = []) {
+            const key = String(jKey || '').toLowerCase();
+            const country = (key.split('/')[0] || 'us').trim();
+            const candidate = (country || 'us') + '/default';
+            const hasCandidate = (jurisdictions || []).some(j => String(j.key || '').toLowerCase() === candidate);
+            if (hasCandidate) return candidate;
+            return 'us/default';
+        }
+
+        function initCoverageControls({
+            jurisdictions,
+            matrix
+        }) {
+            const modeSel = document.getElementById('coverageMode');
+            const single = document.getElementById('coverageJurisdiction');
+            const multi = document.getElementById('coverageJurisdictions');
+            const category = document.getElementById('coverageCategoryFilter');
+
+            single.innerHTML = '';
+            multi.innerHTML = '';
+            for (const j of jurisdictions) {
+                const o1 = document.createElement('option');
+                o1.value = j.key;
+                o1.textContent = j.label + ' (' + j.key + ')';
+                single.appendChild(o1);
+
+                const o2 = document.createElement('option');
+                o2.value = j.key;
+                o2.textContent = j.label + ' (' + j.key + ')';
+                multi.appendChild(o2);
+            }
+
+            const currentKey = _preferredCoverageJurisdiction(jurisdictions);
+            const storedSingle = String(_getAdminPref('coverageJurisdiction', '') || '').trim();
+            const storedMode = String(_getAdminPref('coverageMode', '') || '').trim();
+            const storedMulti = Array.isArray(_getAdminPref('coverageJurisdictions', [])) ? _getAdminPref('coverageJurisdictions', []) : [];
+            const storedCategory = String(_getAdminPref('coverageCategoryFilter', '') || '').trim();
+
+            if (storedSingle && jurisdictions.some(j => String(j.key || '') === storedSingle)) {
+                single.value = storedSingle;
+            } else if (currentKey) {
+                single.value = currentKey;
+            }
+
+            // Default to compare mode using: current jurisdiction, nation default, Global default.
+            if (modeSel) modeSel.value = (storedMode === 'single' || storedMode === 'compare') ? storedMode : 'compare';
+            const defaults = [currentKey, _nationDefaultForJurisdiction(currentKey, jurisdictions), 'global/default']
+                .filter((k, idx, arr) => k && arr.indexOf(k) === idx);
+            const desiredMulti = storedMulti
+                .map(v => String(v || '').trim())
+                .filter(v => v && jurisdictions.some(j => String(j.key || '') === v))
+                .slice(0, 5);
+            for (const opt of multi.options) {
+                opt.selected = (desiredMulti.length ? desiredMulti : defaults).includes(opt.value);
+            }
+
+            const cats = Array.from(new Set((matrix || []).map(r => r.category))).sort();
+            category.innerHTML = '<option value="">All topics</option>';
+            for (const c of cats) {
+                const o = document.createElement('option');
+                o.value = c;
+                o.textContent = c;
+                category.appendChild(o);
+            }
+            if (storedCategory && cats.includes(storedCategory)) {
+                category.value = storedCategory;
+            }
+            applyControlTooltips(document.getElementById('tab-coverage'));
+        }
+
+        function getFilteredCoverageData({
+            jurisdictions,
+            matrix
+        }) {
+            const mode = (document.getElementById('coverageMode').value || 'single');
+            const singleKey = document.getElementById('coverageJurisdiction').value || '';
+            const selectedMulti = Array.from(document.getElementById('coverageJurisdictions').selectedOptions || []).map(o => o.value).slice(0, 5);
+            const category = (document.getElementById('coverageCategoryFilter').value || '').trim();
+            const topicFilter = (document.getElementById('coverageTopicFilter').value || '').trim().toLowerCase();
+
+            const selectedKeys = mode === 'single' ?
+                (singleKey ? [singleKey] : []) :
+                (selectedMulti.length ? selectedMulti : jurisdictions.slice(0, 2).map(j => j.key));
+
+            const selectedJurisdictions = jurisdictions.filter(j => selectedKeys.includes(j.key));
+            const filteredMatrix = (matrix || []).filter(row => {
+                if (category && row.category !== category) return false;
+                if (!topicFilter) return true;
+                const hay = (row.topic_key + ' ' + row.sub + ' ' + (row.description || '')).toLowerCase();
+                return hay.includes(topicFilter);
+            });
+
+            return {
+                jurisdictions: selectedJurisdictions,
+                matrix: filteredMatrix,
+            };
+        }
+
+        function _coverageHasAnyContextEntry(cellPayload) {
+            // Backend payload still exposes legacy keys (snippet/section).
+            // UI semantics are now unified: any present entry means "Context Entry exists".
+            return !!(cellPayload && (cellPayload.snippet || cellPayload.section));
+        }
+
+        function renderCoverageSummary({
+            jurisdictions,
+            matrix
+        }) {
+            let missingEntries = 0;
+
+            for (const row of matrix) {
+                for (const j of jurisdictions) {
+                    const cellPayload = row.cells[j.key] || {
+                        snippet: null,
+                        section: null
+                    };
+                    if (!_coverageHasAnyContextEntry(cellPayload)) missingEntries++;
+                }
+            }
+
+            const totalCells = matrix.length * jurisdictions.length;
+            const summary = document.getElementById('coverageSummary');
+            summary.innerHTML =
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Jurisdictions:</strong> ' + jurisdictions.length + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Topics:</strong> ' + matrix.length + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Context Entries:</strong> ' + missingEntries + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Total cells:</strong> ' + totalCells + '</div>';
+        }
+
+        function refreshCoverageView() {
+            if (!_coverageData) return;
+            const mode = document.getElementById('coverageMode').value || 'single';
+            document.getElementById('coverageSingleWrap').style.display = mode === 'single' ? 'block' : 'none';
+            document.getElementById('coverageCompareWrap').style.display = mode === 'compare' ? 'block' : 'none';
+
+            const filtered = getFilteredCoverageData(_coverageData);
+            renderCoverageSummary(filtered);
+            renderCoverage(filtered);
+        }
+
+        function renderCoverage({
+            jurisdictions,
+            matrix
+        }) {
+            if (!jurisdictions || jurisdictions.length === 0) {
+                document.getElementById('coverageWrap').innerHTML = '<p class="text-muted">Select at least one jurisdiction.</p>';
+                return;
+            }
+            if (!matrix.length) {
+                document.getElementById('coverageWrap').innerHTML = '<p class="text-muted">No topics in manifest.</p>';
+                return;
+            }
+
+            let h = '<div class="table-responsive"><table class="table table-sm lp-coverage-table"><thead>' +
+                '<tr><th class="topic-cell" rowspan="2">Topic</th>';
+            for (let i = 0; i < jurisdictions.length; i++) {
+                const j = jurisdictions[i];
+                const dividerClass = i < jurisdictions.length - 1 ? ' jurisdiction-divider' : '';
+                h += '<th class="jurisdiction-col' + dividerClass + '" colspan="1">' + escapeHtml(j.label) + '</th>';
+            }
+            h += '</tr></thead><tbody>';
+            let lastCat = null;
+            for (const row of matrix) {
+                if (row.category !== lastCat) {
+                    h += '<tr style="background:#ecf0f1"><td class="topic-cell" colspan="' + (jurisdictions.length + 1) +
+                        '"><strong>' + escapeHtml(row.category) + '</strong></td></tr>';
+                    lastCat = row.category;
+                }
+                h += '<tr><td class="topic-cell" title="' + escapeHtml(row.description) + '">' +
+                    '<code>' + escapeHtml(row.sub) + '</code></td>';
+                for (let i = 0; i < jurisdictions.length; i++) {
+                    const j = jurisdictions[i];
+                    const cellPayload = row.cells[j.key] || {
+                        snippet: null,
+                        section: null
+                    };
+                    const hasContent = _coverageHasAnyContextEntry(cellPayload);
+                    const tierClass = (() => {
+                        const key = String(j.key || '').toLowerCase().trim();
+                        if (key === 'global/default') return 'level-global-default';
+                        if (key.endsWith('/default')) return 'level-us-default';
+                        return 'level-local';
+                    })();
+
+                    h += '<td class="sub-col' + (i < jurisdictions.length - 1 ? ' group-end' : '') + '">' +
+                        '<span class="lp-cell ' + (hasContent ? tierClass : 'empty') + '" title="' + escapeHtml(j.label + ' ' + (hasContent ? 'Context Entry exists for this topic.' : 'has no Context Entry for this topic.')) + '"></span>' +
+                        '</td>';
+                }
+                h += '</tr>';
+            }
+            h += '</tbody></table></div>';
+            document.getElementById('coverageWrap').innerHTML = h;
+            applyControlTooltips(document.getElementById('tab-coverage'));
+        }
+
+        // -- SOURCES (rules.json editor) -------------------------------------------
+        // Custom jurisdiction sort: global/default first, us/default second,
+        // us states next, then other nations' defaults and subdivisions.
+        // This mirrors the shared backend order used by Sources & Review.
+        function _jurisdictionSortBucket(jKey) {
+            const parts = String(jKey || '').toLowerCase().split('/', 2);
+            const country = parts[0] || '';
+            const region = parts[1] || '';
+            if (country === 'global' && region === 'default') return [0, '', 0, ''];
+            if (country === 'us' && region === 'default') return [1, 'us', 0, ''];
+            if (country === 'us' && region !== 'default') return [1, 'us', 1, ''];
+            if (region === 'default') return [2, country, 0, ''];
+            return [2, country, 1, ''];
+        }
+
+        function _sortJurisdictionsForSources(list, titleMap = null) {
+            return (list || []).slice().sort((a, b) => {
+                const ra = _jurisdictionSortBucket(a);
+                const rb = _jurisdictionSortBucket(b);
+                for (let i = 0; i < ra.length; i++) {
+                    if (ra[i] === rb[i]) continue;
+                    return String(ra[i]).localeCompare(String(rb[i]));
+                }
+
+                const map = titleMap && typeof titleMap.get === 'function' ? titleMap : null;
+                const ta = map ? String(map.get(String(a || '')) || '') : '';
+                const tb = map ? String(map.get(String(b || '')) || '') : '';
+                if (ta || tb) {
+                    const cmp = ta.localeCompare(tb);
+                    if (cmp !== 0) return cmp;
+                }
+
+                return String(a || '').localeCompare(String(b || ''));
+            });
+        }
+
+        // Populate audit-tab dropdown only; Sources tab uses an accordion now.
+        function populateJurisdictionDropdowns(reviewRows) {
+            const list = Array.from(new Set(reviewRows.map(r => r.jurisdiction)));
+            const titleMap = new Map();
+            (reviewRows || []).forEach(r => {
+                const key = String((r && r.jurisdiction) || '');
+                if (!key || titleMap.has(key)) return;
+                const title = String((r && (r.jurisdiction_title || r.jurisdiction_label || r.jurisdiction)) || key);
+                titleMap.set(key, title);
+            });
+            _allJurisdictions = _sortJurisdictionsForSources(list, titleMap);
+
+            // Audit tab dropdown still uses a select.
+            const aJ = document.getElementById('auditJurisdiction');
+            aJ.innerHTML = '<option value="">— All —</option>';
+            for (const j of _allJurisdictions) {
+                const opt = document.createElement('option');
+                opt.value = j;
+                opt.textContent = j;
+                aJ.appendChild(opt);
+            }
+            _restoreValuePref('auditJurisdiction');
+            autoSizeSelectByOptions(aJ, 220, 520, 48);
+
+            // Sources tab: render accordion.
+            renderSourcesAccordion();
+        }
+
+        let _allJurisdictions = [];
+        // Per-jurisdiction state: { rules, sources, openInDOM } keyed by jurisdiction
+        let _srcAccordionState = {};
+        let _aiPhase0Loaded = false;
+        let _activeCheckReview = null;
+        const _checkProgressIntervals = {};
+        const _checkAbortControllers = {};
+
+        function _safeStorageGet(key) {
+            try {
+                return window.localStorage ? localStorage.getItem(key) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function _safeStorageSet(key, value) {
+            try {
+                if (window.localStorage) localStorage.setItem(key, value);
+            } catch (e) {
+                // Ignore storage failures (private mode, blocked storage, etc.)
+            }
+        }
+
+        const _adminPrefsPrefix = 'legalPackagesAdminPrefs:v1:' + String(CURRENT_ADMIN_UID || 0) + ':';
+
+        function _adminPrefKey(name) {
+            return _adminPrefsPrefix + String(name || '').trim();
+        }
+
+        function _getAdminPref(name, fallback = null) {
+            const raw = _safeStorageGet(_adminPrefKey(name));
+            if (raw === null || raw === undefined || raw === '') return fallback;
+            try {
+                return JSON.parse(raw);
+            } catch (e) {
+                return raw;
+            }
+        }
+
+        function _setAdminPref(name, value) {
+            _safeStorageSet(_adminPrefKey(name), JSON.stringify(value));
+        }
+
+        function _restoreValuePref(id, prefName = id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const stored = _getAdminPref(prefName, null);
+            if (stored === null || stored === undefined) return;
+            el.value = String(stored);
+        }
+
+        function _restoreCheckboxPref(id, prefName = id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const stored = _getAdminPref(prefName, null);
+            if (stored === null || stored === undefined) return;
+            el.checked = !!stored;
+        }
+
+        function _restoreRadioPref(groupName, prefName = groupName) {
+            const stored = String(_getAdminPref(prefName, '') || '').trim();
+            if (!stored) return;
+            const radios = Array.from(document.querySelectorAll('input[name="' + groupName + '"]'));
+            const hit = radios.find(r => String(r.value || '') === stored);
+            if (hit) hit.checked = true;
+        }
+
+        function _restoreMultiSelectPref(id, prefName = id, maxItems = 0) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const stored = _getAdminPref(prefName, []);
+            if (!Array.isArray(stored)) return;
+            const wanted = maxItems > 0 ? stored.slice(0, maxItems) : stored;
+            const allowed = new Set(Array.from(el.options || []).map(opt => String(opt.value || '')));
+            const selected = new Set(wanted.map(v => String(v || '')).filter(v => allowed.has(v)));
+            Array.from(el.options || []).forEach(opt => {
+                opt.selected = selected.has(String(opt.value || ''));
+            });
+        }
+
+        function _bindValuePref(id, prefName = id, eventName = 'change') {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener(eventName, () => _setAdminPref(prefName, el.value));
+        }
+
+        function _bindCheckboxPref(id, prefName = id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('change', () => _setAdminPref(prefName, !!el.checked));
+        }
+
+        function _bindRadioPref(groupName, prefName = groupName) {
+            Array.from(document.querySelectorAll('input[name="' + groupName + '"]')).forEach(el => {
+                el.addEventListener('change', () => {
+                    if (el.checked) _setAdminPref(prefName, el.value);
+                });
+            });
+        }
+
+        function _bindMultiSelectPref(id, prefName = id, maxItems = 0) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('change', () => {
+                const values = Array.from(el.selectedOptions || []).map(opt => String(opt.value || ''));
+                _setAdminPref(prefName, maxItems > 0 ? values.slice(0, maxItems) : values);
+            });
+        }
+
+        function _restoreAdminUiPrefs() {
+            _restoreValuePref('coverageMode');
+            _restoreValuePref('coverageTopicFilter');
+            _restoreValuePref('ecTopicFilter');
+            _restoreRadioPref('ecDisplayMode');
+            _restoreRadioPref('ecSortMode');
+            _restoreCheckboxPref('ecLevelSpecific');
+            _restoreCheckboxPref('ecLevelUsDefault');
+            _restoreCheckboxPref('ecLevelGlobalDefault');
+            _restoreValuePref('ecSynthesisScope');
+            _restoreValuePref('sourcesLayer');
+            _restoreValuePref('sourcesFilter');
+            _restoreValuePref('occCacheTemplateFilter');
+            _restoreValuePref('occCacheJurisdictionFilter');
+            _restoreValuePref('occCacheTopicFilter');
+            _restoreValuePref('occCacheLimit');
+            _restoreCheckboxPref('occCacheDryRun');
+            _restoreValuePref('auditLimit');
+            _restoreValuePref('depsDocFilter');
+        }
+
+        function _bindAdminUiPrefs() {
+            _bindValuePref('coverageMode');
+            _bindValuePref('coverageJurisdiction');
+            _bindMultiSelectPref('coverageJurisdictions', 'coverageJurisdictions', 5);
+            _bindValuePref('coverageCategoryFilter');
+            _bindValuePref('coverageTopicFilter', 'coverageTopicFilter', 'input');
+            _bindValuePref('ecJurisdiction');
+            _bindValuePref('ecCategoryFilter');
+            _bindValuePref('ecTopicFilter', 'ecTopicFilter', 'input');
+            _bindRadioPref('ecDisplayMode');
+            _bindValuePref('ecTemplateSelect');
+            _bindRadioPref('ecSortMode');
+            _bindCheckboxPref('ecLevelSpecific');
+            _bindCheckboxPref('ecLevelUsDefault');
+            _bindCheckboxPref('ecLevelGlobalDefault');
+            _bindValuePref('ecSynthesisScope');
+            _bindValuePref('ecSynthesisTarget');
+            _bindValuePref('sourcesLayer');
+            _bindValuePref('sourcesFilter', 'sourcesFilter', 'input');
+            _bindValuePref('occCacheTemplateFilter', 'occCacheTemplateFilter', 'input');
+            _bindValuePref('occCacheJurisdictionFilter', 'occCacheJurisdictionFilter', 'input');
+            _bindValuePref('occCacheTopicFilter', 'occCacheTopicFilter', 'input');
+            _bindValuePref('occCacheLimit', 'occCacheLimit', 'input');
+            _bindCheckboxPref('occCacheDryRun');
+            _bindValuePref('auditJurisdiction');
+            _bindValuePref('auditLimit');
+            _bindValuePref('depsDocFilter', 'depsDocFilter', 'input');
+        }
+
+        function _showVerificationWarningDialog(opts) {
+            const options = opts || {};
+            const title = String(options.title || 'Verification Warning');
+            const message = String(options.message || 'This operation may take a while.');
+            const showCheckbox = !!options.showCheckbox;
+            const checkboxLabel = String(options.checkboxLabel || "Don't show in the future.");
+            const suppressKey = String(options.suppressKey || '');
+
+            if (showCheckbox && suppressKey && _safeStorageGet(suppressKey) === '1') {
+                return Promise.resolve(true);
+            }
+
+            return new Promise(resolve => {
+                const modalId = 'lpVerifyWarningModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+                const checkboxHtml = showCheckbox ?
+                    '<div class="form-check mt-2">' +
+                    '<input class="form-check-input" type="checkbox" id="' + modalId + '-dontshow">' +
+                    '<label class="form-check-label" for="' + modalId + '-dontshow">' + escapeHtml(checkboxLabel) + '</label>' +
+                    '</div>' : '';
+
+                const html =
+                    '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true">' +
+                    '<div class="modal-dialog modal-dialog-centered" role="document">' +
+                    '<div class="modal-content">' +
+                    '<div class="modal-header">' +
+                    '<h5 class="modal-title">' + escapeHtml(title) + '</h5>' +
+                    '<button type="button" class="close" data-dismiss="modal" aria-label="Close">' +
+                    '<span aria-hidden="true">&times;</span></button></div>' +
+                    '<div class="modal-body">' +
+                    '<p class="mb-2">' + escapeHtml(message) + '</p>' +
+                    checkboxHtml +
+                    '</div>' +
+                    '<div class="modal-footer">' +
+                    '<button type="button" class="btn btn-secondary" data-role="cancel">Cancel</button>' +
+                    '<button type="button" class="btn btn-primary" data-role="continue">Continue</button>' +
+                    '</div></div></div></div>';
+
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html;
+                const modalEl = wrapper.firstChild;
+                document.body.appendChild(modalEl);
+
+                let resolved = false;
+                const done = proceed => {
+                    if (resolved) return;
+                    resolved = true;
+                    if (proceed && showCheckbox && suppressKey) {
+                        const cb = document.getElementById(modalId + '-dontshow');
+                        if (cb && cb.checked) _safeStorageSet(suppressKey, '1');
+                    }
+                    $('#' + modalId).modal('hide');
+                    resolve(!!proceed);
+                };
+
+                modalEl.querySelector('[data-role="cancel"]').addEventListener('click', () => done(false));
+                modalEl.querySelector('[data-role="continue"]').addEventListener('click', () => done(true));
+
+                $('#' + modalId).on('hidden.bs.modal', function() {
+                    if (!resolved) resolve(false);
+                    $(this).remove();
+                });
+
+                $('#' + modalId).modal({
+                    backdrop: 'static',
+                    keyboard: false,
+                    show: true
+                });
+            });
+        }
+
+        function _showSourceReverifyDialog() {
+            return new Promise(resolve => {
+                const modalId = 'lpSourceReverifyModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+                const html =
+                    '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true">' +
+                    '<div class="modal-dialog modal-dialog-centered" role="document">' +
+                    '<div class="modal-content">' +
+                    '<div class="modal-header">' +
+                    '<h5 class="modal-title">Verify Source Again?</h5>' +
+                    '<button type="button" class="close" data-dismiss="modal" aria-label="Close">' +
+                    '<span aria-hidden="true">&times;</span></button></div>' +
+                    '<div class="modal-body">' +
+                    '<p class="mb-2">Existing source verification results from today are already available for this source. Verify again?</p>' +
+                    '<p class="mb-0 text-muted" style="font-size:0.9em">Choose <strong>No</strong> to reopen existing results without rerunning.</p>' +
+                    '</div>' +
+                    '<div class="modal-footer">' +
+                    '<button type="button" class="btn btn-secondary" data-role="cancel">Cancel</button>' +
+                    '<button type="button" class="btn btn-outline-primary" data-role="no">No</button>' +
+                    '<button type="button" class="btn btn-primary" data-role="yes">Yes</button>' +
+                    '</div></div></div></div>';
+
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html;
+                const modalEl = wrapper.firstChild;
+                document.body.appendChild(modalEl);
+
+                let resolved = false;
+                const done = choice => {
+                    if (resolved) return;
+                    resolved = true;
+                    $('#' + modalId).modal('hide');
+                    resolve(choice);
+                };
+
+                modalEl.querySelector('[data-role="cancel"]').addEventListener('click', () => done('cancel'));
+                modalEl.querySelector('[data-role="no"]').addEventListener('click', () => done('no'));
+                modalEl.querySelector('[data-role="yes"]').addEventListener('click', () => done('yes'));
+
+                $('#' + modalId).on('hidden.bs.modal', function() {
+                    if (!resolved) resolve('cancel');
+                    $(this).remove();
+                });
+
+                $('#' + modalId).modal({
+                    backdrop: 'static',
+                    keyboard: false,
+                    show: true
+                });
+            });
+        }
+
+        function _showVerifyAllResumeDialog(runInfo = {}) {
+            return new Promise(resolve => {
+                const modalId = 'lpVerifyAllResumeModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+                const checkedAtText = runInfo && runInfo.checked_at ? fmtDate(runInfo.checked_at) : 'today';
+                const statusText = runInfo && runInfo.status ? String(runInfo.status) : 'incomplete';
+                const recordCount = Number(runInfo && runInfo.record_count || 0);
+                const html =
+                    '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true">' +
+                    '<div class="modal-dialog modal-dialog-centered" role="document">' +
+                    '<div class="modal-content">' +
+                    '<div class="modal-header">' +
+                    '<h5 class="modal-title">Resume Verify All?</h5>' +
+                    '<button type="button" class="close" data-dismiss="modal" aria-label="Close">' +
+                    '<span aria-hidden="true">&times;</span></button></div>' +
+                    '<div class="modal-body">' +
+                    '<p class="mb-2">An unfinished Verify All run was found for this same scope.</p>' +
+                    '<p class="mb-2 text-muted" style="font-size:0.9em">Status: <strong>' + escapeHtml(statusText) + '</strong> &middot; Checked: <strong>' + escapeHtml(checkedAtText) + '</strong> &middot; Saved records: <strong>' + escapeHtml(String(recordCount)) + '</strong></p>' +
+                    '<p class="mb-0">Choose <strong>Resume</strong> to continue from saved progress, or <strong>Restart</strong> to discard this run and start over.</p>' +
+                    '</div>' +
+                    '<div class="modal-footer">' +
+                    '<button type="button" class="btn btn-secondary" data-role="cancel">Cancel</button>' +
+                    '<button type="button" class="btn btn-outline-primary" data-role="restart">Restart</button>' +
+                    '<button type="button" class="btn btn-primary" data-role="resume">Resume</button>' +
+                    '</div></div></div></div>';
+
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html;
+                const modalEl = wrapper.firstChild;
+                document.body.appendChild(modalEl);
+
+                let resolved = false;
+                const done = choice => {
+                    if (resolved) return;
+                    resolved = true;
+                    $('#' + modalId).modal('hide');
+                    resolve(choice);
+                };
+
+                modalEl.querySelector('[data-role="cancel"]').addEventListener('click', () => done('cancel'));
+                modalEl.querySelector('[data-role="restart"]').addEventListener('click', () => done('restart'));
+                modalEl.querySelector('[data-role="resume"]').addEventListener('click', () => done('resume'));
+
+                $('#' + modalId).on('hidden.bs.modal', function() {
+                    if (!resolved) resolve('cancel');
+                    $(this).remove();
+                });
+
+                $('#' + modalId).modal({
+                    backdrop: 'static',
+                    keyboard: false,
+                    show: true
+                });
+            });
+        }
+
+        async function _confirmVerifyRun(jKey, mode, sourceIndex = null) {
+            if (mode === 'source') {
+                return _showVerificationWarningDialog({
+                    title: 'Verify Source',
+                    message: 'This checks how this source relates to each topic (fast, no AI, no generated text). Use "Generate Jurisdiction-aligned Language" afterward to synthesize Context Entry text with AI.',
+                    showCheckbox: true,
+                    checkboxLabel: "Don't show in the future.",
+                    suppressKey: 'lp_verify_source_warning_suppress',
+                });
+            }
+
+            return _showVerificationWarningDialog({
+                title: 'Verify All Sources',
+                message: 'This checks how each source relates to every topic (fast, no AI, no generated text). Use "Generate Jurisdiction-aligned Language" afterward to synthesize Context Entry text with AI.',
+                showCheckbox: false,
+            });
+        }
+
+        function _formatElapsed(ms) {
+            const totalSec = Math.max(0, Math.floor(ms / 1000));
+            const min = Math.floor(totalSec / 60);
+            const sec = totalSec % 60;
+            return String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+        }
+
+        function _formatRelativeAge(ms) {
+            if (!Number.isFinite(ms) || ms < 0) return 'unknown';
+            if (ms < 1000) return 'just now';
+            if (ms < 60000) return Math.max(1, Math.floor(ms / 1000)) + 's ago';
+            if (ms < 3600000) return Math.max(1, Math.floor(ms / 60000)) + 'm ago';
+            return Math.max(1, Math.floor(ms / 3600000)) + 'h ago';
+        }
+
+        function _currentActivityLabel(activity) {
+            if (!activity || typeof activity !== 'object') return '';
+            const topicKey = String(activity.topic_key || '').trim();
+            if (!topicKey) return '';
+            const stage = String(activity.stage || '').trim();
+            if (stage === 'synthesis') {
+                return 'Currently synthesizing: ' + topicKey;
+            }
+            if (stage === 'evidence') {
+                return 'Currently checking sources for: ' + topicKey;
+            }
+            return 'Currently working on: ' + topicKey;
+        }
+
+        function _progressBadgeForSnapshot(snapshot) {
+            if (!snapshot) return '';
+            const processed = Number(snapshot.processed_count || 0);
+            const total = Number(snapshot.total_count || 0);
+            const stageCounts = snapshot.stage_counts || {};
+            const pieces = [];
+            if (Number.isFinite(processed) && Number.isFinite(total) && total > 0) {
+                pieces.push(processed + ' of ' + total + ' topics synthesized');
+            } else if (Number.isFinite(processed) && processed > 0) {
+                pieces.push(processed + ' topics synthesized');
+            }
+            if (Number(stageCounts.evidence || 0) > 0) {
+                pieces.push('evidence checks ' + Number(stageCounts.evidence || 0));
+            }
+            const activityLabel = _currentActivityLabel(snapshot.current_activity);
+            if (activityLabel) {
+                pieces.push(activityLabel);
+            }
+            if (pieces.length === 0) return '';
+            return '<span class="text-muted" style="margin-left:6px">' + escapeHtml(pieces.join(' · ')) + '</span>';
+        }
+
+        function _synthesisProgressLabel(processed, total, scopeMeta = null) {
+            const expected = Number(scopeMeta && scopeMeta.expected_total || 0);
+            const effectiveTotal = expected > 0 ? expected : total;
+            const itemLabel = (scopeMeta && scopeMeta.scope === 'topic_key') ? 'Topic/Subtopic synthesized' : 'Topic/Subtopics synthesized';
+
+            if (Number.isFinite(processed) && Number.isFinite(effectiveTotal) && effectiveTotal > 0) {
+                return processed + ' of ' + effectiveTotal + ' ' + itemLabel;
+            }
+            if (Number.isFinite(processed) && processed > 0) {
+                return processed + ' ' + itemLabel;
+            }
+            if (Number.isFinite(effectiveTotal) && effectiveTotal > 0) {
+                return '0 of ' + effectiveTotal + ' ' + itemLabel;
+            }
+            return '';
+        }
+
+        function _phaseLabelFromActivity(mode, progress, sourceLabel) {
+            const activity = progress && progress.current_activity;
+            const topicKey = (activity && typeof activity === 'object') ? String(activity.topic_key || '').trim() : '';
+            const stage = (activity && typeof activity === 'object') ? String(activity.stage || '').trim() : '';
+
+            if (topicKey) {
+                if (stage === 'synthesis') {
+                    return 'Synthesizing topic: ' + topicKey;
+                }
+                if (stage === 'evidence') {
+                    return 'Checking topic against sources: ' + topicKey;
+                }
+                return 'Processing topic: ' + topicKey;
+            }
+
+            // No real per-topic activity has been observed yet (e.g. the very
+            // first second or two of the run). Do not guess a fake phase from
+            // elapsed time; a short, honest placeholder is more accurate.
+            return mode === 'all' ?
+                'Starting verification of all sources\u2026' :
+                ('Starting verification of ' + sourceLabel + '\u2026');
+        }
+
+        function _runningNarrativeForTicker(mode, phase, elapsed, progress, sourceLabel, opLabel = null, scopeMeta = null) {
+            const lines = [];
+            const lead = opLabel || (mode === 'all' ?
+                'Verifying all sources' :
+                ('Verifying ' + sourceLabel));
+            lines.push('<strong>' + escapeHtml(lead) + '</strong>');
+            const phaseText = (opLabel && String(phase || '').toLowerCase().startsWith('starting verification')) ?
+                'Starting synthesis…' : phase;
+            lines.push(escapeHtml(phaseText) + ' · ' + _formatElapsed(elapsed) + ' elapsed');
+
+            if (progress) {
+                const processed = Number(progress.processed_count || 0);
+                const total = Number(progress.total_count || 0);
+                const stageCounts = progress.stage_counts || {};
+                const stageParts = [];
+                if (Number(stageCounts.evidence || 0) > 0) {
+                    stageParts.push('Evidence checks ' + Number(stageCounts.evidence || 0));
+                }
+
+                const progressLine = _synthesisProgressLabel(processed, total, scopeMeta);
+
+                const meta = [];
+                if (progressLine) meta.push(progressLine);
+                if (stageParts.length) meta.push(stageParts.join(' · '));
+                if (meta.length) {
+                    lines.push('<span class="text-muted">' + escapeHtml(meta.join(' · ')) + '</span>');
+                }
+            }
+
+            return '<div class="verify-narrative">' +
+                '<i class="fa fa-spinner fa-spin verify-spinner text-info"></i>' +
+                '<div style="text-align:right;line-height:1.25">' + lines.join('<br>') + '</div>' +
+                '</div>';
+        }
+
+        function _resolveRunningSourceLabel(jKey, sourceIndex) {
+            const state = _srcAccordionState[jKey] || {};
+            const src = Array.isArray(state.sources) ? state.sources[sourceIndex] : null;
+            if (src && src.citation) {
+                return String(src.citation);
+            }
+            return 'selected source';
+        }
+
+        function _clearSourceActiveFrame(jKey) {
+            const safeId = _safeId(jKey);
+            document.querySelectorAll('[id^="source-card-' + safeId + '-"]').forEach(el => {
+                el.classList.remove('verify-active');
+            });
+        }
+
+        function _setSourceActiveFrame(jKey, sourceIndex) {
+            const safeId = _safeId(jKey);
+            _clearSourceActiveFrame(jKey);
+            if (sourceIndex === null || sourceIndex === undefined) return;
+            const card = document.getElementById('source-card-' + safeId + '-' + sourceIndex);
+            if (card) {
+                card.classList.add('verify-active');
+            }
+        }
+
+        function _setCheckStatusTicker(jKey, running, mode = 'all', sourceIndex = null, opts = null) {
+            const safeId = _safeId(jKey);
+            const ids = (opts && opts.ids) ? opts.ids : {
+                status: 'verify-status-' + safeId,
+                allHead: 'verify-all-status-head-' + safeId,
+                allPane: 'verify-all-status-pane-' + safeId,
+            };
+            const opLabel = (opts && opts.opLabel) ? opts.opLabel : null;
+            const status = document.getElementById(ids.status);
+            const allHeadStatus = ids.allHead ? document.getElementById(ids.allHead) : null;
+            const allPaneStatus = ids.allPane ? document.getElementById(ids.allPane) : null;
+            const key = String(jKey || '');
+
+            if (_checkProgressIntervals[key]) {
+                clearInterval(_checkProgressIntervals[key]);
+                delete _checkProgressIntervals[key];
+            }
+
+            if (!status) return;
+            if (!running) {
+                status.innerHTML = '';
+                if (allHeadStatus) allHeadStatus.innerHTML = '';
+                if (allPaneStatus) allPaneStatus.innerHTML = '';
+                _clearSourceActiveFrame(jKey);
+                // Clear any per-source inline activity labels.
+                document.querySelectorAll('[id^="verify-source-status-' + safeId + '-"]').forEach(el => {
+                    el.innerHTML = '';
+                });
+                return;
+            }
+
+            const startedAt = Date.now();
+            const sourceLabel = mode === 'source' ? _resolveRunningSourceLabel(jKey, sourceIndex) : '';
+
+            const render = () => {
+                const elapsed = Date.now() - startedAt;
+                const state = _srcAccordionState[jKey] || {};
+                const progress = state.checkRunProgress || null;
+                const scopeMeta = state.synthesisScopeMeta || null;
+                // Phase text is derived entirely from the real per-topic activity
+                // reported by the backend (which topic, evidence vs synthesis),
+                // not from an elapsed-time guess. Evidence-checking and synthesis
+                // happen interleaved per topic (repeated once per topic), not as
+                // one global "review all sources" pass followed by a separate
+                // synthesis phase, so an elapsed-time-based two-phase narrative
+                // would misrepresent what is actually happening.
+                const phase = _phaseLabelFromActivity(mode, progress, sourceLabel);
+                const where = mode === 'all' ?
+                    'all sources in ' + escapeHtml(jKey) :
+                    'source: ' + escapeHtml(sourceLabel);
+                const cancelBtn = '<button type="button" class="btn btn-sm btn-outline-danger" onclick="_cancelCheckRun(\'' + jKey + '\')">Cancel</button>';
+
+                let progressBadge = _progressBadgeForSnapshot(progress);
+                if (progress) {
+                    const processed = Number(progress.processed_count || 0);
+                    const total = Number(progress.total_count || 0);
+                    const scopedLine = _synthesisProgressLabel(processed, total, scopeMeta);
+                    if (scopedLine) {
+                        progressBadge = '<span class="text-muted" style="margin-left:6px">' + escapeHtml(scopedLine) + '</span>';
+                    }
+                }
+                const runSummary = progress ? ('<span class="text-muted">' + escapeHtml(where) + progressBadge + '</span>') : '';
+                const progressDetail = _runningNarrativeForTicker(
+                    mode,
+                    phase,
+                    elapsed,
+                    progress,
+                    sourceLabel,
+                    opLabel,
+                    scopeMeta
+                );
+
+                // Status text should read like a live progress report, not just a spinner.
+                status.innerHTML = progressDetail + '<div style="text-align:right;margin-top:6px">' + cancelBtn + '</div>';
+
+                if (mode === 'all') {
+                    // There is no discrete "currently checking source N" step in
+                    // 'verify all' mode: each topic is checked against every
+                    // configured source in one fast local pass, then that topic
+                    // is synthesized. No single source card reflects "current"
+                    // work, so don't highlight one.
+                    _clearSourceActiveFrame(jKey);
+
+                    const allMsg = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> ' + escapeHtml(phase) + ' · ' + _formatElapsed(elapsed) + '</span>';
+                    if (allHeadStatus) allHeadStatus.innerHTML = allMsg + progressBadge;
+                    if (allPaneStatus) allPaneStatus.innerHTML = allMsg + progressBadge;
+
+                    document.querySelectorAll('[id^="verify-source-status-' + safeId + '-"]').forEach(el => {
+                        el.innerHTML = '';
+                    });
+                }
+
+                // If running a single source, also show concise activity beside that source's button.
+                if (mode === 'source' && sourceIndex !== null) {
+                    _setSourceActiveFrame(jKey, sourceIndex);
+                    const srcStatus = document.getElementById('verify-source-status-' + safeId + '-' + sourceIndex);
+                    if (srcStatus) {
+                        srcStatus.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> ' +
+                            phase + ' · ' + _formatElapsed(elapsed) + '</span>' + progressBadge;
+                    }
+                }
+
+                if (status && runSummary) {
+                    status.insertAdjacentHTML('beforeend', '<div class="text-muted" style="font-size:0.82em;text-align:right;margin-top:4px">' + runSummary + '</div>');
+                }
+            };
+
+            render();
+            _checkProgressIntervals[key] = setInterval(render, 1000);
+        }
+
+        function _isCheckRunning(jKey) {
+            return !!(_srcAccordionState[jKey] && _srcAccordionState[jKey].checkRunning);
+        }
+
+        function _isSameDayIso(dateText) {
+            const text = String(dateText || '').trim();
+            if (text === '') return false;
+            const dt = new Date(text);
+            if (Number.isNaN(dt.getTime())) return false;
+            const now = new Date();
+            return dt.getFullYear() === now.getFullYear() &&
+                dt.getMonth() === now.getMonth() &&
+                dt.getDate() === now.getDate();
+        }
+
+        function _hasFreshSourceScopedResults(jKey, sourceIndex) {
+            const state = _srcAccordionState[jKey] || {};
+            const run = state.checkRun || null;
+            if (!run || String(run.status || '') !== 'completed') return false;
+
+            const records = Array.isArray(run.records) ? run.records : [];
+            if (records.length === 0) return false;
+
+            const scoped = records.filter(r => Number.isInteger(r && r.source_index) && r.source_index === sourceIndex);
+            if (scoped.length === 0) {
+                return Number.isInteger(run.source_index) && run.source_index === sourceIndex && _isSameDayIso(run.checked_at);
+            }
+
+            return scoped.some(r => _isSameDayIso(r && r.checked_at)) || _isSameDayIso(run.checked_at);
+        }
+
+        function _isCheckRunningAll(jKey) {
+            return !!(
+                _srcAccordionState[jKey] &&
+                _srcAccordionState[jKey].checkRunning &&
+                _srcAccordionState[jKey].checkRunMode === 'all'
+            );
+        }
+
+        function _setCheckRunning(jKey, running, mode = 'all', sourceIndex = null, opts = null) {
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].checkRunning = !!running;
+            _srcAccordionState[jKey].checkRunMode = running ? mode : '';
+            _srcAccordionState[jKey].checkRunSourceIndex = running ? sourceIndex : null;
+
+            const safeId = _safeId(jKey);
+
+            if (!(opts && opts.skipVerifyButtons)) {
+                const headBtn = document.getElementById('verify-all-head-' + safeId);
+                const paneBtn = document.getElementById('verify-all-' + safeId);
+                const srcBtns = document.querySelectorAll('[data-verify-source-j="' + safeId + '"]');
+
+                const runAll = !!running && mode === 'all';
+                const runSource = !!running && mode === 'source';
+
+                const allLabel = runAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources';
+                if (headBtn) {
+                    headBtn.disabled = runAll;
+                    headBtn.innerHTML = allLabel;
+                }
+                if (paneBtn) {
+                    paneBtn.disabled = runAll;
+                    paneBtn.innerHTML = allLabel;
+                }
+                srcBtns.forEach(btn => {
+                    const btnIndex = parseInt(btn.getAttribute('data-verify-source-i'), 10);
+                    const thisSourceRunning = runSource && btnIndex === sourceIndex;
+                    const disable = runAll || thisSourceRunning;
+                    btn.disabled = disable;
+                    btn.innerHTML = thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source';
+                });
+            }
+
+            _setCheckStatusTicker(jKey, !!running, mode, sourceIndex, opts ? {
+                ids: opts.tickerIds || null,
+                opLabel: opts.tickerOpLabel || null,
+            } : null);
+        }
+
+        function _setSynthesisRunning(jKey, running, scopeLabel = '') {
+            // Language synthesis is a distinct operation from source relevance
+            // checking (Verify Source / Verify All Sources). It must not disable
+            // or relabel the Sources tab's Verify buttons, and it renders its own
+            // status in the Topics tab rather than the Sources tab's ticker
+            // elements.
+            const opLabel = scopeLabel ? ('Generating jurisdiction-aligned language (' + scopeLabel + ')') : 'Generating jurisdiction-aligned language';
+            _setCheckRunning(jKey, running, 'all', null, {
+                skipVerifyButtons: true,
+                tickerIds: {
+                    status: 'ecLangStatus',
+                    allHead: null,
+                    allPane: null,
+                },
+                tickerOpLabel: opLabel,
+            });
+
+            if (String((_ecState && _ecState.jurisdiction) || '') === String(jKey || '')) {
+                const btn = document.getElementById('ecBtnGenerateLanguage');
+                if (btn) {
+                    btn.disabled = !!running;
+                    btn.innerHTML = running ?
+                        '<i class="fa fa-spinner fa-spin verify-spinner"></i> Generating…' :
+                        '<i class="fa fa-magic"></i> Generate Jurisdiction-aligned Language';
+                }
+            }
+        }
+
+        function _cancelCheckRun(jKey) {
+            const controller = _checkAbortControllers[jKey];
+            if (controller) {
+                controller.abort();
+            }
+        }
+
+        function renderAIPhase0Status(data) {
+            const wrap = document.getElementById('aiPhase0StatusWrap');
+            const configured = data.configured ?
+                '<span class="badge badge-success">Configured</span>' :
+                '<span class="badge badge-warning">Missing API key</span>';
+            wrap.innerHTML =
+                configured +
+                ' <strong class="ml-2">Provider:</strong> ' + escapeHtml(data.provider || '—') +
+                ' <strong class="ml-2">Model:</strong> ' + escapeHtml(data.model || '—') +
+                ' <strong class="ml-2">Effective:</strong> ' + escapeHtml(data.effective_model || data.model || '—') +
+                ' <strong class="ml-2">Legal model:</strong> ' + escapeHtml(data.legal_model || '—') +
+                ' <strong class="ml-2">Effective legal:</strong> ' + escapeHtml(data.effective_legal_model || data.legal_model || data.model || '—') +
+                ' <strong class="ml-2">Prompt:</strong> ' + escapeHtml(data.prompt_version || '—') +
+                '<br><span class="text-muted">API base: ' + escapeHtml(data.api_base || '—') +
+                ' · timeout: ' + escapeHtml(String(data.timeout_secs ?? '—')) + 's' +
+                ' · schedule: ' + escapeHtml(data.default_schedule || '—') + '</span>';
+        }
+
+        function _friendlyAIError(context, rawMessage = '') {
+            const msg = String(rawMessage || '').toLowerCase();
+            if (msg.includes('permission required') || msg.includes('permission denied') || msg.includes('403')) {
+                return context === 'test' ?
+                    'You do not currently have access to run the connection test.' :
+                    'AI status is not available for this account.';
+            }
+            if (context === 'test') {
+                return 'Connection test failed. Please check API settings and network, then try again.';
+            }
+            return 'Unable to load AI status right now. Please try again.';
+        }
+
+        async function loadAIPhase0Status(force = false) {
+            if (_aiPhase0Loaded && !force) return;
+            const wrap = document.getElementById('aiPhase0StatusWrap');
+            wrap.textContent = 'Loading AI status...';
+            try {
+                const data = await call('getAIPhase0Status');
+                renderAIPhase0Status(data);
+                _aiPhase0Loaded = true;
+            } catch (e) {
+                wrap.innerHTML = '<span class="text-danger">' +
+                    escapeHtml(_friendlyAIError('status', e.message)) +
+                    '</span>';
+            }
+        }
+
+        async function testAIPhase0Connection() {
+            const wrap = document.getElementById('aiPhase0StatusWrap');
+            const prev = wrap.innerHTML;
+            wrap.textContent = 'Testing connection...';
+            try {
+                const data = await call('testAIPhase0Connection');
+                const statusBadge = data.ok ?
+                    '<span class="badge badge-success">Connection OK</span>' :
+                    '<span class="badge badge-danger">Connection failed</span>';
+                wrap.innerHTML =
+                    statusBadge +
+                    ' <strong class="ml-2">HTTP:</strong> ' + escapeHtml(String(data.http_status || 0)) +
+                    ' <strong class="ml-2">Configured model:</strong> ' + escapeHtml(String(data.configured_model || '—')) +
+                    ' <strong class="ml-2">Effective model:</strong> ' + escapeHtml(String(data.model || '—')) +
+                    (data.request_id ? ' <strong class="ml-2">Request ID:</strong> ' + escapeHtml(data.request_id) : '') +
+                    (data.error ? '<br><span class="text-danger">Connection test failed.</span>' : '');
+            } catch (e) {
+                wrap.innerHTML = prev + '<br><span class="text-danger">' +
+                    escapeHtml(_friendlyAIError('test', e.message)) +
+                    '</span>';
+            }
+        }
+
+        function renderSourcesAccordion() {
+            const wrap = document.getElementById('sourcesWrap');
+            const filter = (document.getElementById('sourcesFilter').value || '').trim().toLowerCase();
+            const mgmtSections = document.getElementById('sourcesManagementSections');
+
+            // Hide management sections when a jurisdiction filter is applied
+            if (mgmtSections) {
+                mgmtSections.style.display = filter ? 'none' : 'block';
+            }
+
+            const visible = filter ?
+                _allJurisdictions.filter(j => {
+                    const jLower = j.toLowerCase();
+                    // Exact match or prefix match (e.g., "us/" to get all US jurisdictions)
+                    return jLower === filter || jLower.startsWith(filter + '/');
+                }) :
+                _allJurisdictions.slice();
+
+            if (visible.length === 0) {
+                wrap.innerHTML = '<p class="text-muted">No jurisdictions match the filter.</p>';
+                return;
+            }
+
+            let h = '';
+            for (const j of visible) {
+                const safeId = 'lp-acc-' + j.replace(/[^a-z0-9]/gi, '-');
+                const isRunningAll = _isCheckRunningAll(j);
+                h += '<div id="' + safeId + '" data-jurisdiction="' + escapeHtml(j) + '" style="margin-bottom:16px">' +
+                    '<div style="margin-bottom:8px">' +
+                    '<span id="verify-all-status-head-' + safeId + '" style="font-size:0.82em;min-width:260px;text-align:right;display:inline-block;margin-right:6px">' +
+                    (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
+                    '</span>' +
+                    '<button class="btn btn-sm btn-outline-info" ' +
+                    'id="verify-all-head-' + safeId + '" ' + (isRunningAll ? 'disabled ' : '') +
+                    'title="Run a fast, no-AI relevance check for every source under this level, matching each source to the topics it likely applies to. This does not generate any Context Entry text; use \'Generate Jurisdiction-aligned Language\' in the Topics tab afterward to synthesize text with AI." ' +
+                    'onclick="_runJurisdictionCheck(\'' + j + '\')">' +
+                    (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
+                    '</div>' +
+                    '<div id="' + safeId + '-body">' +
+                    '<div class="lp-loading">Loading…</div>' +
+                    '</div></div>';
+            }
+            wrap.innerHTML = h;
+            applyControlTooltips(document.getElementById('tab-sources'));
+
+            // Load sources for all visible jurisdictions
+            for (const j of visible) {
+                _loadJurisdictionSources(j);
+            }
+        }
+
+        function _toggleJurisdiction(jKey) {
+            const safeId = 'lp-acc-' + jKey.replace(/[^a-z0-9]/gi, '-');
+            const el = document.getElementById(safeId);
+            if (!el) return;
+            const isOpen = el.classList.toggle('open');
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].open = isOpen;
+            if (isOpen) {
+                _loadJurisdictionSources(jKey);
+            }
+        }
+
+        async function _loadJurisdictionSources(jKey) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const safeId = 'lp-acc-' + jKey.replace(/[^a-z0-9]/gi, '-');
+            const body = document.getElementById(safeId + '-body');
+            if (!body) return;
+            body.innerHTML = '<div class="lp-loading">Loading…</div>';
+            try {
+                const data = await call('getRulesJson', {
+                    jurisdiction: jKey,
+                    layer
+                });
+                const rules = data.rules || {};
+                _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+                _srcAccordionState[jKey].rules = rules;
+                _srcAccordionState[jKey].sources = Array.isArray(rules.sources) ?
+                    rules.sources.map(s => Object.assign({
+                        citation: '',
+                        url: '',
+                        notes: '',
+                        last_verified: '',
+                        last_change_check: ''
+                    }, s)) : [];
+                _renderJurisdictionBody(jKey);
+                await _loadCheckResults(jKey, false);
+            } catch (e) {
+                body.innerHTML = '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('sources_load', e.message)) + '</div>';
+            }
+        }
+
+        function _renderJurisdictionBody(jKey) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const safeId = 'lp-acc-' + jKey.replace(/[^a-z0-9]/gi, '-');
+            const body = document.getElementById(safeId + '-body');
+            const meta = document.getElementById(safeId + '-meta');
+            const state = _srcAccordionState[jKey] || {};
+            const rules = state.rules || {};
+            const sources = state.sources || [];
+            const isRunning = _isCheckRunning(jKey);
+            const runMode = state.checkRunMode || '';
+            const runSourceIndex = state.checkRunSourceIndex;
+            const isRunningAll = isRunning && runMode === 'all';
+            if (!body) return;
+
+            if (meta) {
+                meta.textContent = (rules.jurisdiction_label ? rules.jurisdiction_label + ' · ' : '') +
+                    'v' + (rules.version || '?') + ' · ' +
+                    'verified: ' + fmtDateText(rules.last_verified) + ' · ' +
+                    sources.length + ' source' + (sources.length === 1 ? '' : 's');
+            }
+
+            if (!rules.jurisdiction && sources.length === 0) {
+                body.innerHTML = '<div class="alert alert-warning mb-0">' +
+                    'No <code>rules.json</code> found for ' + escapeHtml(jKey) + ' in ' + escapeHtml(layer) + ' level.</div>';
+                return;
+            }
+
+            let h = '<div class="lp-jurisdiction-block">' +
+                '<p class="text-muted mb-1">' +
+                '<strong>Version:</strong> ' + escapeHtml(rules.version || '') + '  &middot;  ' +
+                '<strong>Last verified:</strong> ' + fmtDate(rules.last_verified) + '  &middot;  ' +
+                '<strong>Next review:</strong> ' + fmtDate(rules.next_review_due) +
+                '</p>';
+            if (rules.notes) h += '<p class="mb-0">' + escapeHtml(rules.notes) + '</p>';
+            h += '</div>';
+
+            const checkRun = state.checkRun || null;
+            const checkedAt = checkRun ? (checkRun.checked_at || '') : '';
+            const checkRunRecords = checkRun && Array.isArray(checkRun.records) ? checkRun.records : [];
+            const hasAnyCheckEvidence = checkRunRecords.length > 0;
+            const checkRunSourceIndex = (checkRun && Number.isInteger(checkRun.source_index)) ? checkRun.source_index : null;
+            const recordsCarrySourceIndex = hasAnyCheckEvidence && checkRunRecords.some(r => Number.isInteger(r && r.source_index));
+            const pendingCount = checkRun && Array.isArray(checkRun.records) ?
+                checkRun.records.filter(r => (r.decision || '') === 'deferred').length :
+                0;
+            const totalCount = checkRun && Array.isArray(checkRun.records) ? checkRun.records.length : 0;
+            const runStatus = checkRun && checkRun.status ? String(checkRun.status) : '';
+            const matchedCategory = checkRun && checkRun.category ? String(checkRun.category) : '';
+            const hasResumableRun = !!(checkRun && ['running', 'canceled', 'failed'].includes(runStatus) && _isSameDayIso(checkedAt) && totalCount > 0 && matchedCategory === 'all');
+            const canVerifyAll = sources.length > 0;
+            const resumableHint = hasResumableRun ? '<span class="badge badge-info ml-2">Resume available</span>' : '';
+            const verifyAllTitle = canVerifyAll ?
+                'Run a fast, no-AI relevance check for every source under this level, matching each source to the topics it likely applies to. This does not generate any Context Entry text; use "Generate Jurisdiction-aligned Language" afterward to synthesize text with AI.' :
+                'No sources are configured for this jurisdiction in the selected level. Add a source first.';
+
+            h += '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
+                '<div style="font-size:0.9em">' +
+                '<strong>Relevance check:</strong> ' +
+                (checkedAt ? ('last run ' + fmtDate(checkedAt)) : 'no run yet') +
+                (runStatus ? (' &middot; status: ' + escapeHtml(runStatus)) : '') +
+                (matchedCategory ? (' &middot; matched category: ' + escapeHtml(matchedCategory)) : '') +
+                (totalCount ? (' &middot; ' + pendingCount + ' pending of ' + totalCount) : '') +
+                resumableHint +
+                '</div>' +
+                '<div class="d-flex align-items-center" style="gap:6px;margin-top:8px">' +
+                '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(verifyAllTitle) + '" id="verify-all-' + safeId + '" ' + ((isRunningAll || !canVerifyAll) ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
+                (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
+                '<span id="verify-all-status-pane-' + safeId + '" style="font-size:0.82em;margin-left:12px;text-align:left">' +
+                (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
+                '</span>' +
+                '</div>' +
+                '<div class="text-muted" style="font-size:0.82em;margin-top:4px">Reviewing and approving AI-generated language now happens in the <strong>Topics</strong> tab. Use "Generate Jurisdiction-aligned Language" there once relevant sources are identified here.</div>' +
+                '</div>' +
+                '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Verification in progress…</span>' : '') + '</div>';
+
+            h += '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
+                '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
+                '<button class="btn btn-sm btn-outline-success" title="Add a new citation source entry for this jurisdiction so it can be reviewed and verified later." onclick="_srcAddNew(\'' + jKey + '\')">' +
+                '<i class="fa fa-plus"></i> Add Source</button>' +
+                '</div>';
+
+            if (sources.length === 0) {
+                h += '<p class="text-muted">No sources registered. Use <em>Add Source</em> to add one.</p>';
+            }
+
+            sources.forEach((s, i) => {
+                const st = staleness(s.last_verified);
+                const hasVerifiedDate = !!String(s.last_verified || '').trim();
+                const sourceTopicKeys = Array.isArray(s.topic_keys) ? s.topic_keys.filter(Boolean) : [];
+                const sourcePanelOpen = state.activeSourcePanel === i;
+                const sourceHasCheckEvidence = (() => {
+                    if (!hasAnyCheckEvidence) return false;
+
+                    if (recordsCarrySourceIndex) {
+                        return checkRunRecords.some(r => Number.isInteger(r && r.source_index) && r.source_index === i);
+                    }
+
+                    if (Number.isInteger(checkRunSourceIndex)) {
+                        return checkRunSourceIndex === i;
+                    }
+
+                    return true;
+                })();
+
+                let stateKey = st || 'not-verified';
+                if (stateKey === 'verified' && hasVerifiedDate && !sourceHasCheckEvidence) {
+                    stateKey = 'timestamp-only';
+                }
+                const formId = 'src-' + safeId + '-' + i;
+                const thisSourceRunning = isRunning && runMode === 'source' && runSourceIndex === i;
+                const sessionVerified = !!((state.sessionVerifiedSources || {})[String(i)]);
+                const sessionVerifyMode = _sessionVerifiedSourceMode(jKey, i);
+                const verifyModeLabel = sessionVerifyMode === 'ai' ? 'Verified by AI' : 'Verified manually';
+                const verificationStateLabel = stateKey === 'overdue' ? 'Overdue' :
+                    (stateKey === 'stale' ? 'Stale' :
+                        (stateKey === 'verified' ? 'Verified current' :
+                            (stateKey === 'timestamp-only' ? 'Timestamp only (no check result yet)' : 'Not verified yet')));
+                const verificationStateBadge = '<span class="lp-source-status-badge ' + stateKey + '">' +
+                    escapeHtml(verificationStateLabel) +
+                    '</span>';
+                const provenanceBadge = sessionVerified ?
+                    '<span class="lp-source-provenance ' + (sessionVerifyMode === 'ai' ? 'ai' : 'manual') + '">' +
+                    escapeHtml(verifyModeLabel) +
+                    '</span>' :
+                    '';
+                const disableSourceButton = isRunningAll || thisSourceRunning || sessionVerified;
+                const verifySourceLabel = sessionVerified ? 'Verified' : 'Mark as Verified';
+                const verifySourceTitle = sessionVerified ?
+                    'This source has already been marked verified in this session. Edit the source to re-enable manual verification.' :
+                    'Mark this source as manually verified for this session without running AI verification. Use this after you personally review the source.';
+                h += '<div id="source-card-' + safeId + '-' + i + '" class="lp-source-card ' + stateKey + (sourcePanelOpen ? ' source-open' : '') + '">' +
+                    '<div class="d-flex align-items-center justify-content-between mb-1" style="gap:8px">' +
+                    '<div class="d-flex align-items-center lp-source-toggle" style="gap:8px;flex:1;cursor:pointer" title="Show or hide this source\'s verification results." onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">' +
+                    '<i class="fa source-caret fa-caret-right"></i>' +
+                    '<strong>' + escapeHtml(s.citation) + '</strong>' +
+                    '</div>' +
+                    '</div>' +
+                    '<div id="' + formId + '-view">' +
+                    '<div class="d-flex justify-content-between align-items-start" style="gap:12px;flex-wrap:wrap;align-items:flex-start">' +
+                    '<div style="flex:1;min-width:300px">' +
+                    '';
+                if (s.url) {
+                    const urlParts = String(s.url || '')
+                        .split(/\s*\|\s*/)
+                        .map(u => String(u || '').trim())
+                        .filter(Boolean);
+                    const urlLinks = (urlParts.length ? urlParts : [String(s.url || '').trim()])
+                        .filter(Boolean)
+                        .map(u => '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener">' +
+                            escapeHtml(u) + ' <i class="fa fa-external-link-alt" style="font-size:0.8em"></i></a>')
+                        .join('<span class="text-muted"> | </span>');
+                    h += '<div class="url">' + urlLinks + '</div>';
+                }
+                h += '<div class="meta">verified: ' + fmtDate(s.last_verified) +
+                    ' &middot; last change-check: ' + fmtDate(s.last_change_check);
+                if (s.notes) h += ' &middot; ' + escapeHtml(s.notes);
+                if (sourceTopicKeys.length) h += ' &middot; Expected topics: ' + sourceTopicKeys.map(t => '<code>' + escapeHtml(t) + '</code>').join(', ');
+                h += verificationStateBadge + provenanceBadge + '</div></div>' +
+                    '<div class="d-flex align-items-center flex-wrap" style="gap:6px;width:100%;justify-content:flex-end">' +
+                    '<span id="verify-source-status-' + safeId + '-' + i + '" style="font-size:0.82em;min-width:260px;text-align:right">' +
+                    (thisSourceRunning ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
+                    '</span>' +
+                    '<button class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableSourceButton ? 'disabled ' : '') + 'title="Run a fast, no-AI relevance check for only this source, matching it to the topics it likely applies to. This does not generate any Context Entry text; use \'Generate Jurisdiction-aligned Language\' afterward to synthesize text with AI." ' +
+                    'onclick="_runSourceCheck(\'' + jKey + '\',' + i + ')">' +
+                    (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source') + '</button>' +
+                    '<button class="btn btn-sm btn-outline-success" ' + (sessionVerified ? 'disabled ' : '') + 'title="' + verifySourceTitle + '" ' +
+                    'onclick="_srcMarkVerified(\'' + jKey + '\',' + i + ')"><i class="fa fa-check"></i> ' + verifySourceLabel + '</button>' +
+                    '<button class="btn btn-sm btn-outline-primary" title="Edit this source citation, URL, or notes. Saving changes will re-enable manual verification for this source in the current session." ' +
+                    'onclick="_srcStartEdit(\'' + jKey + '\',' + i + ')"><i class="fa fa-edit"></i> Edit</button>' +
+                    '<button class="btn btn-sm btn-outline-danger" title="Delete this source from this jurisdiction\'s rules file. This cannot be undone from the current screen." ' +
+                    'onclick="_srcDelete(\'' + jKey + '\',' + i + ')"><i class="fa fa-trash"></i></button>' +
+                    '</div></div></div>' +
+                    '<div id="' + formId + '-edit" style="display:none;margin-top:8px">' +
+                    '<div class="d-flex justify-content-end mb-2" style="gap:6px">' +
+                    '<button class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">Cancel</button>' +
+                    '<button class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
+                    '<i class="fa fa-save"></i> Save</button>' +
+                    '</div>' +
+                    '<div class="form-group mb-2">' +
+                    '<label style="font-size:0.82em;font-weight:600">Citation <span class="text-danger">*</span></label>' +
+                    '<input type="text" class="form-control form-control-sm" id="' + formId + '-citation" value="' +
+                    escapeHtml(s.citation) + '" placeholder="Full citation text">' +
+                    '</div>' +
+                    '<div class="form-group mb-2">' +
+                    '<label style="font-size:0.82em;font-weight:600">URL <small class="text-muted">(optional)</small></label>' +
+                    '<input type="url" class="form-control form-control-sm" id="' + formId + '-url" value="' +
+                    escapeHtml(s.url || '') + '" placeholder="https://…">' +
+                    '</div>' +
+                    '<div class="form-group mb-2">' +
+                    '<label style="font-size:0.82em;font-weight:600">Notes <small class="text-muted">(optional)</small></label>' +
+                    '<input type="text" class="form-control form-control-sm" id="' + formId + '-notes" value="' +
+                    escapeHtml(s.notes || '') + '" placeholder="Scope, conditions…">' +
+                    '</div>' +
+                    '<div class="d-flex" style="gap:6px">' +
+                    '<button class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">' +
+                    'Cancel</button>' +
+                    '<button class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
+                    '<i class="fa fa-save"></i> Save</button>' +
+                    '</div></div>' +
+                    '</div>' +
+                    '<div id="' + formId + '-results" style="display:none;margin-top:8px;margin-left:10pt;padding-left:10pt;padding-bottom:8px;border-bottom:1px solid #000"></div>' +
+                    '</div>';
+            });
+
+            h += '<div id="check-panel-' + safeId + '" style="display:none;margin-top:8px"></div>';
+
+            // New-source form (hidden until + Add Source clicked)
+            h += '<div id="src-new-' + safeId + '" style="display:none;margin-top:12px" class="lp-source-card">' +
+                '<strong style="font-size:0.9em">New Source</strong>' +
+                '<div class="form-group mt-2 mb-2">' +
+                '<label style="font-size:0.82em;font-weight:600">Citation <span class="text-danger">*</span></label>' +
+                '<input type="text" class="form-control form-control-sm" id="src-new-' + safeId + '-citation" placeholder="Full citation text">' +
+                '</div>' +
+                '<div class="form-group mb-2">' +
+                '<label style="font-size:0.82em;font-weight:600">URL <small class="text-muted">(optional)</small></label>' +
+                '<input type="url" class="form-control form-control-sm" id="src-new-' + safeId + '-url" placeholder="https://…">' +
+                '</div>' +
+                '<div class="form-group mb-2">' +
+                '<label style="font-size:0.82em;font-weight:600">Notes <small class="text-muted">(optional)</small></label>' +
+                '<input type="text" class="form-control form-control-sm" id="src-new-' + safeId + '-notes" placeholder="Scope, conditions…">' +
+                '</div>' +
+                '<div class="d-flex" style="gap:6px">' +
+                '<button class="btn btn-sm btn-success" onclick="_srcSaveNew(\'' + jKey + '\')"><i class="fa fa-plus"></i> Add Source</button>' +
+                '<button class="btn btn-sm btn-secondary" onclick="_srcCancelNew(\'' + jKey + '\')">Cancel</button>' +
+                '</div></div>';
+
+            body.innerHTML = h;
+            const stateAfter = _srcAccordionState[jKey] || {};
+            if (stateAfter.activeSourcePanel !== undefined && stateAfter.activeSourcePanel !== null) {
+                _moveCheckPanelToHost(jKey, stateAfter.activeSourcePanel);
+            } else {
+                _moveCheckPanelToHost(jKey, null);
+            }
+            applyControlTooltips(document.getElementById('tab-sources'));
+        }
+
+        function staleness(s) {
+            if (!s) return '';
+            const d = new Date(s);
+            if (isNaN(d)) return '';
+            const days = (Date.now() - d) / 86400000;
+            if (days > 365) return 'overdue';
+            if (days > 180) return 'stale';
+            return 'verified';
+        }
+
+        // -- per-source actions -----------------------------------------------------
+        function _safeId(jKey) {
+            return 'lp-acc-' + jKey.replace(/[^a-z0-9]/gi, '-');
+        }
+
+        function _normalizeContextKey(raw) {
+            return '';
+        }
+
+        function _contextKeyProfilesNormalized() {
+            const seen = new Set();
+            const out = [];
+            const source = Array.isArray(_contextKeyProfiles) && _contextKeyProfiles.length ? _contextKeyProfiles : _defaultContextKeyProfiles;
+            source.forEach(p => {
+                const key = _normalizeContextKey(p && p.key ? p.key : '');
+                if (!key || seen.has(key)) return;
+                seen.add(key);
+                out.push({
+                    key,
+                    label: String((p && p.label) || key),
+                    description: String((p && p.description) || '')
+                });
+            });
+            return out;
+        }
+
+        function _contextKeyDatalistOptionsHtml(extraValue = '') {
+            const options = _contextKeyProfilesNormalized();
+            const extra = _normalizeContextKey(extraValue);
+            if (extra && !options.some(o => o.key === extra)) {
+                options.push({
+                    key: extra,
+                    label: extra,
+                    description: ''
+                });
+            }
+            return options.map(o => {
+                const label = o.description ? (o.label + ' — ' + o.description) : o.label;
+                return '<option value="' + escapeHtml(o.key) + '" label="' + escapeHtml(label) + '"></option>';
+            }).join('');
+        }
+
+        function _renderModalContextKeyDatalist(extraValue = '') {
+            const el = document.getElementById('crContextKeyList');
+            if (!el) return;
+            el.innerHTML = _contextKeyDatalistOptionsHtml(extraValue);
+        }
+
+        async function _loadContextKeyCatalog(force = false) {
+            if (_contextKeyCatalogLoaded && !force) return _contextKeyProfiles;
+            try {
+                const data = await call('getContextKeyCatalog', {});
+                const profiles = Array.isArray(data && data.profiles) ? data.profiles : [];
+                if (profiles.length) {
+                    _contextKeyProfiles = profiles;
+                }
+                _contextKeyCatalogLoaded = true;
+            } catch (e) {
+                _contextKeyProfiles = _defaultContextKeyProfiles.slice();
+            }
+            _renderModalContextKeyDatalist();
+            return _contextKeyProfiles;
+        }
+
+        function _getCheckContextKey(jKey) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const safeId = _safeId(jKey);
+            const input = document.getElementById('check-context-' + safeId);
+            const preferred = input ? input.value : (state.checkContext || state.checkRun?.context_key || '');
+            const normalized = _normalizeContextKey(preferred);
+            state.checkContext = normalized;
+            if (input) input.value = normalized;
+            return normalized;
+        }
+
+        function _getSessionVerifiedSources(jKey) {
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].sessionVerifiedSources = _srcAccordionState[jKey].sessionVerifiedSources || {};
+            return _srcAccordionState[jKey].sessionVerifiedSources;
+        }
+
+        function _getSessionVerifiedSourceModes(jKey) {
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].sessionVerifiedSourceModes = _srcAccordionState[jKey].sessionVerifiedSourceModes || {};
+            return _srcAccordionState[jKey].sessionVerifiedSourceModes;
+        }
+
+        function _markSessionVerifiedSources(jKey, indexes = [], mode = 'manual') {
+            const map = _getSessionVerifiedSources(jKey);
+            const modeMap = _getSessionVerifiedSourceModes(jKey);
+            const verifiedMode = mode === 'ai' ? 'ai' : 'manual';
+            indexes.forEach(idx => {
+                map[String(idx)] = true;
+                modeMap[String(idx)] = verifiedMode;
+            });
+        }
+
+        function _sessionVerifiedSourceMode(jKey, index) {
+            const modeMap = _getSessionVerifiedSourceModes(jKey);
+            return String(modeMap[String(index)] || '').trim();
+        }
+
+        function _clearSessionVerifiedSource(jKey, index) {
+            const map = _getSessionVerifiedSources(jKey);
+            const modeMap = _getSessionVerifiedSourceModes(jKey);
+            delete map[String(index)];
+            delete modeMap[String(index)];
+        }
+
+        function _isRecordSettledForSession(record) {
+            if (!record || !record.decision) return false;
+            if (!['accepted', 'accepted_with_edits', 'rejected'].includes(String(record.decision))) return false;
+            const reviewedAt = String(record.reviewed_at || '').trim();
+            const checkedAt = String(record.checked_at || '').trim();
+            if (!reviewedAt) return false;
+            if (!checkedAt) return true;
+            const reviewedTs = Date.parse(reviewedAt);
+            const checkedTs = Date.parse(checkedAt);
+            if (Number.isNaN(reviewedTs) || Number.isNaN(checkedTs)) return true;
+            return reviewedTs >= checkedTs;
+        }
+
+        function _setCheckReviewActionState(record) {
+            const settled = _isRecordSettledForSession(record);
+            const accepted = record && ['accepted', 'accepted_with_edits'].includes(String(record.decision || ''));
+            const acceptedLabel = document.getElementById('crAcceptedLabel');
+            const acceptedText = document.getElementById('crAcceptedText');
+            const btnDefer = document.getElementById('btnCRDefer');
+            const btnReject = document.getElementById('btnCRReject');
+            const btnAccept = document.getElementById('btnCRAccept');
+            const btnAcceptEdits = document.getElementById('btnCRAcceptEdits');
+            const defaultTitles = {
+                btnCRDefer: 'Leave this suggestion pending for later review. Use this when you need more research or want to revisit the recommendation later.',
+                btnCRReject: 'Reject this suggested update and record that the recommendation should not be applied in its current form.',
+                btnCRAccept: 'Accept the suggested update exactly as recommended and mark the record as settled for this review cycle.',
+                btnCRAcceptEdits: 'Accept this suggestion with operator edits. Use this when the recommendation is directionally correct but needs wording changes before approval.'
+            };
+
+            if (acceptedLabel) {
+                acceptedLabel.innerHTML = accepted ?
+                    '<span class="text-success mr-2" style="font-size:1.35em;font-weight:700;vertical-align:-1px">✓</span><strong>Accepted Text</strong>' :
+                    '<strong>Accepted Text</strong>';
+            }
+
+            if (acceptedText) {
+                acceptedText.readOnly = !!settled;
+            }
+
+            [btnDefer, btnReject, btnAccept, btnAcceptEdits].forEach(btn => {
+                if (!btn) return;
+                btn.disabled = !!settled;
+                btn.title = settled ? 'This review result is already settled for the current session because no newer verification has changed it.' : (defaultTitles[btn.id] || '');
+            });
+        }
+
+        function _srcAddNew(jKey) {
+            const safeId = _safeId(jKey);
+            const f = document.getElementById('src-new-' + safeId);
+            if (f) {
+                f.style.display = 'block';
+                document.getElementById('src-new-' + safeId + '-citation').focus();
+            }
+        }
+
+        function _srcCancelNew(jKey) {
+            const safeId = _safeId(jKey);
+            const f = document.getElementById('src-new-' + safeId);
+            if (f) {
+                f.style.display = 'none';
+                ['citation', 'url', 'notes'].forEach(field => {
+                    const el = document.getElementById('src-new-' + safeId + '-' + field);
+                    if (el) el.value = '';
+                });
+            }
+        }
+
+        async function _srcSaveNew(jKey) {
+            const safeId = _safeId(jKey);
+            const citation = (document.getElementById('src-new-' + safeId + '-citation').value || '').trim();
+            if (!citation) {
+                alert('Citation is required.');
+                return;
+            }
+            const state = _srcAccordionState[jKey];
+            state.sources.push({
+                citation,
+                url: (document.getElementById('src-new-' + safeId + '-url').value || '').trim(),
+                notes: (document.getElementById('src-new-' + safeId + '-notes').value || '').trim(),
+                last_verified: '',
+                last_change_check: ''
+            });
+            await _srcPersist(jKey);
+        }
+
+        function _srcStartEdit(jKey, i) {
+            const formId = 'src-' + _safeId(jKey) + '-' + i;
+            document.getElementById(formId + '-view').style.display = 'none';
+            document.getElementById(formId + '-edit').style.display = 'block';
+            document.getElementById(formId + '-citation').focus();
+        }
+
+        function _srcCancelEdit(jKey, i) {
+            const formId = 'src-' + _safeId(jKey) + '-' + i;
+            document.getElementById(formId + '-edit').style.display = 'none';
+            document.getElementById(formId + '-view').style.display = 'block';
+        }
+
+        async function _srcSaveEdit(jKey, i) {
+            const formId = 'src-' + _safeId(jKey) + '-' + i;
+            const citation = (document.getElementById(formId + '-citation').value || '').trim();
+            if (!citation) {
+                alert('Citation is required.');
+                return;
+            }
+            const state = _srcAccordionState[jKey];
+            state.sources[i] = Object.assign({}, state.sources[i], {
+                citation,
+                url: (document.getElementById(formId + '-url').value || '').trim(),
+                notes: (document.getElementById(formId + '-notes').value || '').trim(),
+            });
+            _clearSessionVerifiedSource(jKey, i);
+            await _srcPersist(jKey);
+        }
+
+        async function _srcDelete(jKey, i) {
+            const state = _srcAccordionState[jKey];
+            const s = state.sources[i];
+            if (!confirm('Delete source "' + (s.citation || '(unnamed)') + '"?\nThis cannot be undone.')) return;
+            state.sources.splice(i, 1);
+            state.sessionVerifiedSources = {};
+            state.sessionVerifiedSourceModes = {};
+            await _srcPersist(jKey);
+        }
+
+        async function _srcMarkVerified(jKey, i) {
+            const layer = document.getElementById('sourcesLayer').value;
+            try {
+                await call('markSourceVerified', {
+                    jurisdiction: jKey,
+                    layer,
+                    source_index: i
+                });
+                _markSessionVerifiedSources(jKey, [i], 'manual');
+                await _loadJurisdictionSources(jKey);
+            } catch (e) {
+                alert(_friendlyActionError('source_stamp', e.message));
+            }
+        }
+
+        async function _srcPersist(jKey) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const state = _srcAccordionState[jKey];
+            try {
+                const updated = await call('saveRulesJson', {
+                    jurisdiction: jKey,
+                    layer,
+                    rules: Object.assign({}, state.rules, {
+                        sources: state.sources
+                    })
+                });
+                state.rules = updated.rules;
+                state.sources = Array.isArray(updated.rules.sources) ? updated.rules.sources : state.sources;
+                _renderJurisdictionBody(jKey);
+            } catch (e) {
+                alert(_friendlyActionError('source_save', e.message));
+            }
+        }
+
+        function _renderCheckPanelContent(jKey) {
+            const safeId = _safeId(jKey);
+            const panel = document.getElementById('check-panel-' + safeId);
+            if (!panel) return;
+            const state = _srcAccordionState[jKey] || {};
+            const run = state.checkRun || null;
+            if (!run || !Array.isArray(run.records) || run.records.length === 0) {
+                panel.innerHTML = '<div class="text-muted" style="font-size:0.9em">No verification results yet.</div>';
+                return;
+            }
+
+            const filterVal = state.checkFilter || '';
+            const stageFilter = (state.checkStageFilter === 'evidence' || state.checkStageFilter === 'synthesis') ? state.checkStageFilter : 'all';
+            const displayMode = (state.checkDisplayMode === 'source') ? 'source' : 'canonical';
+            const panelRecords = Array.isArray(state.checkPanelRecords) ? state.checkPanelRecords : run.records;
+            const stageFilteredPanelRecords = stageFilter === 'all' ? panelRecords : panelRecords.filter(r => String(r && r.record_stage || 'synthesis') === stageFilter);
+            const synthesisRecordsAll = stageFilteredPanelRecords.filter(r => String(r && r.record_stage || 'synthesis') !== 'evidence');
+            const evidenceRecordsAll = stageFilteredPanelRecords.filter(r => String(r && r.record_stage || 'synthesis') === 'evidence');
+            const activeSourceIndex = Number.isInteger(state.activeSourcePanel) ? state.activeSourcePanel : null;
+            const canFilterBySource = panelRecords.some(r => Number.isInteger(r && r.source_index));
+            const filteredRecords = (activeSourceIndex !== null && canFilterBySource) ?
+                synthesisRecordsAll.filter(r => Number.isInteger(r && r.source_index) && r.source_index === activeSourceIndex) :
+                synthesisRecordsAll;
+            const filteredEvidenceRecords = (activeSourceIndex !== null && canFilterBySource) ?
+                evidenceRecordsAll.filter(r => Number.isInteger(r && r.source_index) && r.source_index === activeSourceIndex) :
+                evidenceRecordsAll;
+
+            const groupKeyForRecord = r => {
+                const topic = String(r?.entity?.topic_key || '').trim() || '(unknown topic)';
+                const contextKey = _normalizeContextKey(String(r?.context_key || ''));
+                return topic + '|ctx:' + contextKey;
+            };
+
+            const decisionRank = decision => {
+                const d = String(decision || '').trim();
+                if (d === 'accepted_with_edits') return 4;
+                if (d === 'accepted') return 3;
+                if (d === 'deferred') return 2;
+                if (d === 'rejected') return 1;
+                return 0;
+            };
+
+            const canonicalRecordSort = (a, b) => {
+                const rankDiff = decisionRank(b?.decision) - decisionRank(a?.decision);
+                if (rankDiff !== 0) return rankDiff;
+
+                const confDiff = Number(b?.confidence || 0) - Number(a?.confidence || 0);
+                if (confDiff !== 0) return confDiff;
+
+                const bTs = Math.max(Date.parse(String(b?.reviewed_at || '')) || 0, Date.parse(String(b?.checked_at || '')) || 0);
+                const aTs = Math.max(Date.parse(String(a?.reviewed_at || '')) || 0, Date.parse(String(a?.checked_at || '')) || 0);
+                if (bTs !== aTs) return bTs - aTs;
+
+                const aSrc = Number.isInteger(a?.source_index) ? a.source_index : Number.MAX_SAFE_INTEGER;
+                const bSrc = Number.isInteger(b?.source_index) ? b.source_index : Number.MAX_SAFE_INTEGER;
+                if (aSrc !== bSrc) return aSrc - bSrc;
+
+                return String(a?.record_id || '').localeCompare(String(b?.record_id || ''));
+            };
+
+            const groups = [];
+            const groupMap = new Map();
+            for (const r of filteredRecords) {
+                const topic = String(r?.entity?.topic_key || '').trim() || '(unknown topic)';
+                const contextKey = _normalizeContextKey(String(r?.context_key || ''));
+                const key = groupKeyForRecord(r);
+                if (!groupMap.has(key)) {
+                    const group = {
+                        topic,
+                        contextKey,
+                        key,
+                        records: []
+                    };
+                    groupMap.set(key, group);
+                    groups.push(group);
+                }
+                groupMap.get(key).records.push(r);
+            }
+
+            const tableRows = [];
+            if (displayMode === 'canonical') {
+                for (const g of groups) {
+                    const sorted = g.records.slice().sort(canonicalRecordSort);
+                    const representative = sorted[0];
+                    if (!representative) continue;
+                    representative._canonical_source_count = g.records.length;
+                    representative._canonical_context_key = g.contextKey;
+                    representative._canonical_group_key = g.key;
+                    tableRows.push(representative);
+                }
+            } else {
+                tableRows.push(...filteredRecords);
+            }
+
+            const records = tableRows.slice(0, 100);
+            const decisionStats = {
+                deferred: records.filter(r => (r.decision || '') === 'deferred').length,
+                accepted: records.filter(r => (r.decision || '') === 'accepted').length,
+                accepted_with_edits: records.filter(r => (r.decision || '') === 'accepted_with_edits').length,
+                rejected: records.filter(r => (r.decision || '') === 'rejected').length,
+            };
+            const autoApplicableCount = records.filter(r => {
+                const conf = Number(r.confidence || 0);
+                const prevLen = String(r.previous_text || '').length;
+                const recLen = String(r.recommended_text || '').length;
+                const delta = Math.abs(recLen - prevLen);
+                const applyDeltaGate = prevLen <= LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD;
+                return conf >= LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT && (!applyDeltaGate || delta <= LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT);
+            }).length;
+
+            const grouped = [];
+            const groupedMap = new Map();
+            for (const r of records) {
+                const topic = String(r?.entity?.topic_key || '').trim() || '(unknown topic)';
+                const contextKey = _normalizeContextKey(String((r?._canonical_context_key || r?.context_key || '')));
+                const key = topic + '|ctx:' + contextKey;
+                if (!groupedMap.has(key)) {
+                    const group = {
+                        topic,
+                        contextKey,
+                        key,
+                        records: []
+                    };
+                    groupedMap.set(key, group);
+                    grouped.push(group);
+                }
+                groupedMap.get(key).records.push(r);
+            }
+
+            const sourceLabelForRecord = (r) => {
+                const state = _srcAccordionState[jKey] || {};
+                const idx = Number.isInteger(r && r.source_index) ? r.source_index : null;
+                if (idx !== null && Array.isArray(state.sources) && state.sources[idx] && state.sources[idx].citation) {
+                    return state.sources[idx].citation;
+                }
+                return idx !== null ? ('Source #' + (idx + 1)) : 'Source';
+            };
+
+            const evidenceByTopic = new Map();
+            for (const ev of filteredEvidenceRecords) {
+                const topic = String(ev?.entity?.topic_key || '').trim() || '(unknown topic)';
+                if (!evidenceByTopic.has(topic)) {
+                    evidenceByTopic.set(topic, []);
+                }
+                evidenceByTopic.get(topic).push(ev);
+            }
+
+            // Dashboard summary with statistics
+            let h = '<div class="border rounded p-2 mb-2" style="background:#f9f9f9;font-size:0.85em">' +
+                '<div class="font-weight-bold mb-2">Summary</div>' +
+                '<div class="mb-2">' +
+                '<strong>Matched category:</strong> ' + escapeHtml(String(run.category || 'n/a')) +
+                '</div>' +
+                (activeSourceIndex !== null ? '<div class="mb-2"><strong>Source scope:</strong> ' + escapeHtml(String((state.sources && state.sources[activeSourceIndex] && state.sources[activeSourceIndex].citation) ? state.sources[activeSourceIndex].citation : ('Source #' + (activeSourceIndex + 1)))) + '</div>' : '') +
+                '<div class="mb-2"><strong>View:</strong> ' + (displayMode === 'canonical' ? 'Canonical (one per topic/context)' : 'Source records (all)') + '</div>' +
+                '<div class="d-flex flex-wrap" style="gap:16px">' +
+                '<div><strong>Total:</strong> ' + (records.length || 0) + '</div>' +
+                '<div><strong>Evidence:</strong> ' + (Number(run.stage_counts && run.stage_counts.evidence || 0)) + '</div>' +
+                '<div><strong>Synthesis:</strong> ' + (Number(run.stage_counts && run.stage_counts.synthesis || 0)) + '</div>' +
+                '<div><strong>Pending:</strong> <span id="stat-deferred-' + safeId + '">—</span></div>' +
+                '<div><strong>Accepted:</strong> <span id="stat-accepted-' + safeId + '">—</span></div>' +
+                '<div><strong>Accepted w/ edits:</strong> <span id="stat-edited-' + safeId + '">—</span></div>' +
+                '<div><strong>Rejected:</strong> <span id="stat-rejected-' + safeId + '">—</span></div>' +
+                '</div>' +
+                '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
+                '<div><strong>Auto-applicable (conf ≥ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '; if previous text ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD)) + ' chars, delta ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '):</strong> <span id="stat-auto-' + safeId + '">Loading…</span></div>' +
+                '</div>' +
+                '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
+                '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="Write accepted text back to canonical Context Entry files, bump the package version, and mark applied records in this check run." onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
+                '<i class="fa fa-check-double"></i> Activate Approved Language</button>' +
+                '<span id="synthesis-status-' + safeId + '" style="font-size:0.82em;margin-left:12px;text-align:left"></span>' +
+                '</div>' +
+                '</div>';
+
+            // Evidence Review section (collapsible, default collapsed)
+            const relevantEvidenceRecords = filteredEvidenceRecords.filter(ev => !!(ev?.source_evidence?.is_relevant));
+            const relevantSourcesCount = relevantEvidenceRecords.length;
+            h += '<div class="border rounded p-2 mb-2" style="background:#fff7ec">' +
+                '<div style="cursor:pointer;user-select:none" onclick="const evt = document.getElementById(\'evidence-' + safeId + '\'); evt.style.display = evt.style.display === \'none\' ? \'block\' : \'none\'; const caret = event.currentTarget.querySelector(\'i.fa\'); if (caret) caret.classList.toggle(\'fa-caret-right\'); caret.classList.toggle(\'fa-caret-down\');">' +
+                '<i class="fa fa-caret-right" style="margin-right:6px"></i><span class="font-weight-bold">Evidence Review</span> <span class="text-muted" style="font-size:0.9em">[' + relevantSourcesCount + ' relevant sources]</span>' +
+                '</div>' +
+                '<div id="evidence-' + safeId + '" style="display:none;margin-top:8px">' +
+                '<div class="text-muted" style="font-size:0.82em;margin-bottom:6px">Source relevance records are read-only evidence traces. For each topic, each source was checked for relevance. They are not written back to Context Entry files.</div>';
+
+            if (relevantEvidenceRecords.length === 0) {
+                h += '<div class="text-muted" style="font-size:0.85em">No relevant evidence records in this view.</div>';
+            } else {
+                h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.84em">' +
+                    '<thead class="thead-light"><tr><th>Topic</th><th>Source</th><th>Relevance</th><th>Checked</th></tr></thead><tbody>';
+                for (const ev of relevantEvidenceRecords.slice(0, 200)) {
+                    const topic = String(ev?.entity?.topic_key || '(unknown topic)');
+                    const citation = String(ev?.source_evidence?.citation || (sourceLabelForRecord(ev) || 'Source'));
+                    const score = Number(ev?.source_evidence?.relevance_score || 0);
+                    h += '<tr>' +
+                        '<td><code>' + escapeHtml(topic) + '</code></td>' +
+                        '<td>' + escapeHtml(citation) + '</td>' +
+                        '<td>' + escapeHtml(String(score)) + '</td>' +
+                        '<td>' + fmtDate(ev?.checked_at || '') + '</td>' +
+                        '</tr>';
+                }
+                h += '</tbody></table></div>';
+            }
+            h += '</div></div>';
+
+            h += '<div class="font-weight-bold mb-1" style="font-size:0.95em">Draft Recommendation Review</div>';
+
+            // Bulk action buttons
+            const showBulkActions = records.length > 1;
+            h += '<div id="bulk-actions-' + safeId + '" class="d-flex flex-wrap mb-2" style="gap:6px;' + (showBulkActions ? '' : 'display:none;') + '">' +
+                '<label style="font-size:0.85em;margin-right:12px"><input type="checkbox" id="check-select-all-' + safeId + '" onchange="_toggleSelectAll(\'' + jKey + '\')" /> Select all in view</label>' +
+                '<button class="btn btn-sm btn-outline-secondary check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'deferred\')">Return Selected to Pending</button>' +
+                '<button class="btn btn-sm btn-outline-danger check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'rejected\')">Reject Selected</button>' +
+                '<button class="btn btn-sm btn-outline-success check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'accepted\')">Accept Selected</button>' +
+                '</div>';
+
+            // Auto-apply rules panel
+            h += '<div class="border rounded p-2 mb-2" style="background:#f0f8ff">' +
+                '<div class="font-weight-bold mb-1">Auto-apply Rules</div>' +
+                '<div class="d-flex flex-wrap align-items-center" style="gap:12px;font-size:0.9em">' +
+                '<div>' +
+                '<label>Min confidence: <input type="number" id="auto-conf-' + safeId + '" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '" /></label>' +
+                '</div>' +
+                '<div>' +
+                '<label>Max change size: <input type="number" id="auto-delta-' + safeId + '" class="form-control-sm" style="width:100px" min="0" max="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT)) + '" step="50" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '" /> chars</label>' +
+                '</div>' +
+                '<button class="btn btn-sm btn-primary" title="Automatically mark matching pending records as accepted using the confidence and max-change-size thresholds shown above." onclick="_autoApplyMatching(\'' + jKey + '\', \'' + safeId + '\')">Auto-apply matching records</button>' +
+                '</div>' +
+                '</div>';
+
+            // Filter controls
+            h += '<div class="d-flex flex-wrap align-items-center mb-2" style="gap:8px">' +
+                '<div class="text-muted" style="font-size:0.85em">Showing ' + records.length + ' result(s)' + (activeSourceIndex !== null && canFilterBySource ? ' for the selected source' : '') + '</div>' +
+                '<div class="d-flex align-items-center" style="gap:6px">' +
+                '<label class="mb-0" for="check-view-' + safeId + '" style="font-size:0.85em">Rows:</label>' +
+                '<select id="check-view-' + safeId + '" class="form-control form-control-sm" style="width:220px" onchange="_setCheckDisplayMode(\'' + jKey + '\', this.value)">' +
+                '<option value="canonical"' + (displayMode === 'canonical' ? ' selected' : '') + '>Canonical (1 per topic/context)</option>' +
+                '<option value="source"' + (displayMode === 'source' ? ' selected' : '') + '>Source records (all)</option>' +
+                '</select>' +
+                '<label class="mb-0" for="check-filter-' + safeId + '" style="font-size:0.85em">Decision:</label>' +
+                '<select id="check-filter-' + safeId + '" class="form-control form-control-sm" style="width:160px" onchange="_setCheckFilter(\'' + jKey + '\', this.value)">' +
+                '<option value=""' + (filterVal === '' ? ' selected' : '') + '>All</option>' +
+                '<option value="deferred"' + (filterVal === 'deferred' ? ' selected' : '') + '>Pending</option>' +
+                '<option value="accepted"' + (filterVal === 'accepted' ? ' selected' : '') + '>Accepted</option>' +
+                '<option value="accepted_with_edits"' + (filterVal === 'accepted_with_edits' ? ' selected' : '') + '>Accepted w/ edits</option>' +
+                '<option value="rejected"' + (filterVal === 'rejected' ? ' selected' : '') + '>Rejected</option>' +
+                '</select>' +
+                '<label class="mb-0" for="check-stage-' + safeId + '" style="font-size:0.85em">Stage:</label>' +
+                '<select id="check-stage-' + safeId + '" class="form-control form-control-sm" style="width:160px" onchange="_setCheckStageFilter(\'' + jKey + '\', this.value)">' +
+                '<option value="all"' + (stageFilter === 'all' ? ' selected' : '') + '>All stages</option>' +
+                '<option value="evidence"' + (stageFilter === 'evidence' ? ' selected' : '') + '>Evidence only</option>' +
+                '<option value="synthesis"' + (stageFilter === 'synthesis' ? ' selected' : '') + '>Synthesis only</option>' +
+                '</select>' +
+                '</div>' +
+                '</div>';
+
+            h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.88em">' +
+                '<thead class="thead-light"><tr>' +
+                '<th>Topic / Source</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
+                '</tr></thead><tbody>';
+            for (const group of grouped) {
+                const topic = group.topic;
+                const contextSuffix = group.contextKey ? (' · context: ' + group.contextKey) : '';
+                const sourceCount = group.records.reduce((sum, r) => sum + Number(r?._canonical_source_count || 1), 0);
+                const headerDetail = (displayMode === 'canonical') ?
+                    ('1 canonical row from ' + sourceCount + ' source record' + (sourceCount === 1 ? '' : 's')) :
+                    (group.records.length + ' review record' + (group.records.length === 1 ? '' : 's'));
+                if (displayMode === 'source') {
+                    h += '<tr class="table-active">' +
+                        '<td colspan="7" style="font-weight:700;font-size:1.04em;color:#111;">' +
+                        '<span>' + escapeHtml(topic) + '</span>' +
+                        '<span class="ml-2 text-muted" style="font-weight:500;font-size:0.96em;">' + escapeHtml(contextSuffix) + '</span>' +
+                        '<span class="ml-2 text-muted" style="font-weight:500;font-size:0.96em;">(' + escapeHtml(headerDetail) + ')</span>' +
+                        '</td></tr>';
+                }
+
+                group.records.forEach((r, idx) => {
+                    const dec = r.decision || '';
+                    const decLabel = dec === 'deferred' ? 'Pending' : dec.replace(/_/g, ' ');
+                    const stage = String(r.record_stage || 'synthesis');
+                    const isEvidence = stage === 'evidence';
+                    const changed = (r.previous_text || '') !== (r.recommended_text || '');
+                    const isAcceptedDecision = dec === 'accepted' || dec === 'accepted_with_edits';
+                    const showDecisionCheck = changed && (dec === 'accepted' || dec === 'accepted_with_edits');
+                    const decisionDisplay = (showDecisionCheck ? '<span class="text-success mr-1" title="Text changed">✓</span>' : '') + escapeHtml(decLabel);
+                    const changeBadge = changed ?
+                        (isAcceptedDecision ? '<span class="badge badge-light border">Change accepted</span>' : '<span class="badge badge-warning">Change recommended</span>') :
+                        '<span class="badge badge-secondary">Unchanged</span>';
+                    // Acceptance of truncated text is refused server-side; flag it here so the
+                    // reviewer sees why before trying.
+                    const truncatedBadge = looksTruncatedText(r.accepted_text || r.recommended_text || '') ?
+                        ' <span class="badge badge-danger" title="Text stops mid-sentence or leaves an emphasis marker unclosed. Regenerate before accepting.">Truncated</span>' : '';
+                    const recordId = r.record_id || '';
+                    const sourceLabel = sourceLabelForRecord(r);
+                    const contextKey = String(r.context_key || '');
+                    const contextLabel = contextKey ? (' · context: ' + contextKey) : '';
+                    const stageLabel = isEvidence ? ' · stage: evidence' : ' · stage: synthesis';
+                    const canonicalSourceCount = Number(r._canonical_source_count || 0);
+                    const sourceMeta = (displayMode === 'canonical' && canonicalSourceCount > 1) ? (' · representing ' + canonicalSourceCount + ' sources') : '';
+                    const topicLabel = '<strong>' + escapeHtml(topic) + '</strong>';
+                    h += '<tr data-record-id="' + escapeHtml(recordId) + '">' +
+                        '<td><input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" /></td>' +
+                        '<td><div>' + topicLabel + '</div>' +
+                        '<div class="text-muted" style="font-size:0.85em">' + escapeHtml(sourceLabel + contextLabel + stageLabel + sourceMeta) + '</div></td>' +
+                        '<td>' + changeBadge + truncatedBadge + '</td>' +
+                        '<td>' + decisionDisplay + '</td>' +
+                        '<td>' + escapeHtml(String(r.confidence ?? '')) + '</td>' +
+                        '<td>' + fmtDate(r.checked_at || '') + '</td>' +
+                        '<td>';
+                    if (isEvidence) {
+                        h += '<span class="text-muted" style="font-size:0.85em">Read-only evidence</span>';
+                    } else {
+                        h += '<button class="btn btn-sm btn-outline-primary mr-1" title="Open the full review dialog for this topic to compare previous vs recommended text, adjust accepted text, and set decision notes." ' +
+                            'onclick="_openCheckReview(\'' + jKey + '\',\'' + recordId + '\')">Review</button>';
+                    }
+                    if (!isEvidence && dec === 'deferred') {
+                        h += '<button class="btn btn-sm btn-outline-secondary" ' +
+                            'onclick="_dismissCheckRecord(\'' + jKey + '\',\'' + recordId + '\')">Dismiss</button>';
+                    }
+                    h += '</td></tr>';
+                });
+            }
+            h += '</tbody></table></div>';
+            panel.innerHTML = h;
+
+            document.getElementById('stat-deferred-' + safeId).textContent = decisionStats.deferred;
+            document.getElementById('stat-accepted-' + safeId).textContent = decisionStats.accepted;
+            document.getElementById('stat-edited-' + safeId).textContent = decisionStats.accepted_with_edits;
+            document.getElementById('stat-rejected-' + safeId).textContent = decisionStats.rejected;
+            document.getElementById('stat-auto-' + safeId).textContent = autoApplicableCount + ' record(s)';
+
+            // Wire up select-all checkbox
+            const selectAllCb = document.getElementById('check-select-all-' + safeId);
+            if (selectAllCb) {
+                selectAllCb.addEventListener('change', function() {
+                    const checks = panel.querySelectorAll('.check-row-cb');
+                    checks.forEach(cb => cb.checked = selectAllCb.checked);
+                    _updateCheckBulkActionState(safeId);
+                });
+            }
+
+            // Wire up individual checkboxes to update select-all state
+            panel.querySelectorAll('.check-row-cb').forEach(cb => {
+                cb.addEventListener('change', function() {
+                    const all = panel.querySelectorAll('.check-row-cb').length;
+                    const checked = panel.querySelectorAll('.check-row-cb:checked').length;
+                    if (selectAllCb) {
+                        selectAllCb.checked = (all > 0 && checked === all);
+                        selectAllCb.indeterminate = (checked > 0 && checked < all);
+                    }
+                    _updateCheckBulkActionState(safeId);
+                });
+            });
+
+            _updateCheckBulkActionState(safeId);
+        }
+
+        function _updateCheckBulkActionState(safeId) {
+            const panel = document.getElementById('check-panel-' + safeId);
+            if (!panel) return;
+            const checked = panel.querySelectorAll('.check-row-cb:checked').length;
+            panel.querySelectorAll('.check-bulk-btn[data-safeid="' + safeId + '"]').forEach(btn => {
+                btn.disabled = checked === 0;
+            });
+        }
+
+        function _toggleSelectAll(jKey) {
+            // This is wired via the HTML event handler
+        }
+
+        async function _bulkUpdateDecision(jKey, decision) {
+            const safeId = _safeId(jKey);
+            const panel = document.getElementById('check-panel-' + safeId);
+            if (!panel) return;
+
+            const checkboxes = panel.querySelectorAll('.check-row-cb:checked');
+            if (checkboxes.length === 0) {
+                alert('No records selected.');
+                return;
+            }
+
+            const recordIds = Array.from(checkboxes).map(cb => cb.getAttribute('data-record-id')).filter(Boolean);
+            const layer = document.getElementById('sourcesLayer').value;
+
+            if (!confirm('Apply "' + decision + '" decision to ' + recordIds.length + ' selected record(s)?')) {
+                return;
+            }
+
+            try {
+                await call('bulkUpdateCheckResultDecisions', {
+                    jurisdiction: jKey,
+                    layer,
+                    decision,
+                    record_ids: recordIds
+                });
+                await _loadCheckResults(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_review', e.message));
+            }
+        }
+
+        async function _autoApplyMatching(jKey, safeId) {
+            const state = _srcAccordionState[jKey] || {};
+            const run = state.checkRun || {};
+            const allRecords = run.records || [];
+
+            // Get thresholds from UI
+            const confInput = document.getElementById('auto-conf-' + safeId);
+            const deltaInput = document.getElementById('auto-delta-' + safeId);
+            const minConf = parseFloat(confInput.value) || LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT;
+            const maxDelta = parseInt(deltaInput.value, 10) || LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT;
+
+            // Find eligible records: deferred, meets confidence, change size within limit
+            const eligible = [];
+            for (const r of allRecords) {
+                if ((r.decision || '') !== 'deferred') continue;
+                if ((r.confidence || 0) < minConf) continue;
+
+                const prevLen = ((r.previous_text || '') || '').length;
+                const recLen = ((r.recommended_text || '') || '').length;
+                const delta = Math.abs(recLen - prevLen);
+                const applyDeltaGate = prevLen <= LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD;
+
+                if (!applyDeltaGate || delta <= maxDelta) {
+                    eligible.push(r.record_id);
+                }
+            }
+
+            if (eligible.length === 0) {
+                alert('No records match the auto-apply criteria (confidence ≥ ' + minConf + '; if previous text ≤ ' + LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD + ' chars, delta ≤ ' + maxDelta + ' chars).');
+                return;
+            }
+
+            if (!confirm('Auto-apply "accepted" decision to ' + eligible.length + ' matching record(s)?\n\nCriteria:\n- Decision: deferred\n- Confidence ≥ ' + minConf + '\n- If previous text length ≤ ' + LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD + ' chars, change size ≤ ' + maxDelta + ' chars')) {
+                return;
+            }
+
+            const layer = document.getElementById('sourcesLayer').value;
+            try {
+                await call('bulkUpdateCheckResultDecisions', {
+                    jurisdiction: jKey,
+                    layer,
+                    decision: 'accepted',
+                    record_ids: eligible
+                });
+                alert('Applied "accepted" decision to ' + eligible.length + ' record(s).');
+                await _loadCheckResults(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_review', e.message));
+            }
+        }
+
+        async function _applyAcceptedDecisions(jKey) {
+            const layer = document.getElementById('sourcesLayer').value;
+
+            // Dry run first to show preview
+            let preview;
+            try {
+                preview = await call('applyAcceptedDecisions', {
+                    jurisdiction: jKey,
+                    layer,
+                    dry_run: true,
+                });
+            } catch (e) {
+                alert(_friendlyActionError('apply_changes', e.message));
+                return;
+            }
+
+            if (preview.applied_count === 0) {
+                const skippedMsg = preview.skipped_count > 0 ?
+                    '\n\n' + preview.skipped_count + ' record(s) skipped: ' +
+                    preview.skipped.map(s => s.topic_key + ' — ' + s.reason).join('; ') :
+                    '';
+                alert('No accepted records are ready to apply.' + skippedMsg);
+                return;
+            }
+
+            // Build confirmation with file list and delta summary
+            let msg = 'Apply accepted text to ' + preview.applied_count + ' file(s)?\n\n';
+            for (const f of preview.applied) {
+                const delta = f.delta >= 0 ? ('+' + f.delta) : String(f.delta);
+                const ck = String(f.context_key || '');
+                msg += '• ' + f.topic_key + ' [' + ck + ']  [' + delta + ' chars]\n';
+            }
+            if (preview.skipped_count > 0) {
+                msg += '\n' + preview.skipped_count + ' record(s) will be skipped (already current or missing text).';
+            }
+            msg += '\n\nThis will overwrite the canonical Context Entry files on disk and bump the version in rules.json.';
+
+            if (!confirm(msg)) return;
+
+            // Real apply
+            let result;
+            try {
+                result = await call('applyAcceptedDecisions', {
+                    jurisdiction: jKey,
+                    layer,
+                    dry_run: false,
+                });
+            } catch (e) {
+                const details = String(e && e.message ? e.message : '').trim();
+                alert(details ? ('Unable to apply accepted changes to legal content files right now.\n\nDetails: ' + details) : _friendlyActionError('apply_changes', e.message));
+                return;
+            }
+
+            let summary = result.applied_count + ' file(s) updated.';
+            if (result.skipped_count) summary += '  ' + result.skipped_count + ' skipped.';
+            if (result.error_count) summary += '  ⚠ ' + result.error_count + ' error(s).';
+            if (result.errors && result.errors.length) {
+                summary += '\n\nErrors:\n' + result.errors.map(e => e.topic_key + ': ' + e.reason).join('\n');
+            }
+
+            alert(summary);
+
+            // Reload check results and jurisdiction body to reflect version bump.
+            // Keep this separate so a refresh issue does not masquerade as apply failure.
+            try {
+                await _loadCheckResults(jKey, true);
+                await _loadJurisdictionSources(jKey);
+            } catch (refreshErr) {
+                const details = String(refreshErr && refreshErr.message ? refreshErr.message : '').trim();
+                alert('Accepted changes were applied, but the Sources view did not refresh automatically.\n\n' +
+                    'Please reopen this jurisdiction in Sources to refresh the UI.' +
+                    (details ? ('\n\nDetails: ' + details) : ''));
+            }
+        }
+
+        function _findCheckRecord(jKey, recordId) {
+            const state = _srcAccordionState[jKey] || {};
+            const runRecords = Array.isArray(state.checkRun && state.checkRun.records) ? state.checkRun.records : [];
+            return runRecords.find(r => (r.record_id || '') === recordId) || null;
+        }
+
+        function _splitLinesToList(text) {
+            return String(text || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        }
+
+        // Shared field mapping for topic-guidance parameters across dialogs.
+        // This keeps Add Topic/Subtopic and Optional parameters in sync.
+        const _topicGuidanceFieldIds = Object.freeze({
+            addTopic: Object.freeze({
+                purpose: 'newTopicEntryPurpose',
+                placement: 'newTopicPlacementMode',
+                minWords: 'newTopicMinWords',
+                maxWords: 'newTopicMaxWords',
+                structure: 'newTopicStructureHint',
+                mustInclude: 'newTopicMustInclude',
+                mustAvoid: 'newTopicMustAvoid',
+                variableFocus: 'newTopicVariableFocus',
+            }),
+            contextEntry: Object.freeze({
+                purpose: 'cepParamPurpose',
+                placement: 'cepParamPlacement',
+                minWords: 'cepParamMinWords',
+                maxWords: 'cepParamMaxWords',
+                structure: 'cepParamStructure',
+                mustInclude: 'cepParamMustInclude',
+                mustAvoid: 'cepParamMustAvoid',
+                variableFocus: 'cepParamVariableFocus',
+            }),
+            contextEntryEffective: Object.freeze({
+                purpose: 'cepEffectivePurpose',
+                placement: 'cepEffectivePlacement',
+                minWords: 'cepEffectiveMinWords',
+                maxWords: 'cepEffectiveMaxWords',
+                structure: 'cepEffectiveStructure',
+                mustInclude: 'cepEffectiveMustInclude',
+                mustAvoid: 'cepEffectiveMustAvoid',
+                variableFocus: 'cepEffectiveVariableFocus',
+            }),
+        });
+
+        function _setTopicGuidanceParamsInForm(params, fieldIds) {
+            const p = params || {};
+            const ids = fieldIds || _topicGuidanceFieldIds.contextEntry;
+            const setValue = (id, value) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.value = String(value || '');
+            };
+            const setLines = (id, value) => {
+                const lines = Array.isArray(value) ? value.join('\n') : String(value || '');
+                setValue(id, lines);
+            };
+
+            setValue(ids.purpose, p.entry_purpose || '');
+            setValue(ids.placement, p.placement_mode || '');
+            setValue(ids.minWords, p.target_length_words_min || '');
+            setValue(ids.maxWords, p.target_length_words_max || '');
+            setValue(ids.structure, p.structure_hint || '');
+            setLines(ids.mustInclude, p.must_include);
+            setLines(ids.mustAvoid, p.must_avoid);
+            setLines(ids.variableFocus, p.variable_focus);
+        }
+
+        function _getTopicGuidanceParamsFromForm(fieldIds) {
+            const ids = fieldIds || _topicGuidanceFieldIds.contextEntry;
+            const out = {};
+            const getEl = id => document.getElementById(id);
+            const getTrimmed = id => {
+                const el = getEl(id);
+                return el ? String(el.value || '').trim() : '';
+            };
+            const getNumber = id => {
+                const el = getEl(id);
+                if (!el) return 0;
+                return Number(el.value || 0);
+            };
+
+            const purpose = getTrimmed(ids.purpose);
+            if (purpose) out.entry_purpose = purpose;
+
+            const placement = getTrimmed(ids.placement);
+            if (placement) out.placement_mode = placement;
+
+            const minWords = getNumber(ids.minWords);
+            if (minWords > 0) out.target_length_words_min = minWords;
+
+            const maxWords = getNumber(ids.maxWords);
+            if (maxWords > 0) out.target_length_words_max = maxWords;
+
+            const structure = getTrimmed(ids.structure);
+            if (structure) out.structure_hint = structure;
+
+            const mustInclude = _splitLinesToList(getEl(ids.mustInclude)?.value || '');
+            if (mustInclude.length) out.must_include = mustInclude;
+
+            const mustAvoid = _splitLinesToList(getEl(ids.mustAvoid)?.value || '');
+            if (mustAvoid.length) out.must_avoid = mustAvoid;
+
+            const variableFocus = _splitLinesToList(getEl(ids.variableFocus)?.value || '');
+            if (variableFocus.length) out.variable_focus = variableFocus;
+
+            return out;
+        }
+
+        function _setContextEntryParamsInForm(params) {
+            _setTopicGuidanceParamsInForm(params, _topicGuidanceFieldIds.contextEntry);
+        }
+
+        function _setContextEntryEffectiveInForm(effective) {
+            _setTopicGuidanceParamsInForm(effective || {}, _topicGuidanceFieldIds.contextEntryEffective);
+        }
+
+        // Note: allow_conditionals, conditional_max_per_entry, and
+        // require_branch_self_check are internal AI safety guardrails, not
+        // user-facing authoring decisions. They are intentionally not
+        // collected here; the server resolves them from the catalog baseline
+        // (context_entry_catalog.json) and preserves them regardless of what
+        // this form submits.
+        // Build a sparse override object containing only fields the operator
+        // actually set. Empty/unset fields are omitted entirely rather than
+        // submitted with placeholder defaults (e.g. 'flexible', 0 words),
+        // so saving does not silently populate every topic with default-like
+        // override values. The save handler replaces (not merges) the stored
+        // override with exactly this object, so clearing a field and saving
+        // again truly removes that override.
+        function _getContextEntryParamsFromForm() {
+            return _getTopicGuidanceParamsFromForm(_topicGuidanceFieldIds.contextEntry);
+        }
+
+        let _contextEntryParamsBaselineSig = '';
+
+        function _stableSerialize(value) {
+            if (Array.isArray(value)) {
+                return value.map(_stableSerialize);
+            }
+            if (value && typeof value === 'object') {
+                const out = {};
+                Object.keys(value).sort().forEach(k => {
+                    out[k] = _stableSerialize(value[k]);
+                });
+                return out;
+            }
+            return value;
+        }
+
+        function _contextEntryParamsSignature() {
+            const current = _getContextEntryParamsFromForm();
+            return JSON.stringify(_stableSerialize(current || {}));
+        }
+
+        function _contextEntryParamsChanged() {
+            if (_contextEntryParamsBaselineSig === '') return false;
+            return _contextEntryParamsSignature() !== _contextEntryParamsBaselineSig;
+        }
+
+        function _setContextEntryParamsBaseline() {
+            _contextEntryParamsBaselineSig = _contextEntryParamsSignature();
+        }
+
+        function _updateContextEntryParamsSaveButtonState() {
+            const btn = document.getElementById('btnSaveContextEntryParams');
+            if (!btn) return;
+            const paramsChanged = _contextEntryParamsChanged();
+            const descriptionsChanged = _topicCategoryDescriptionsChanged();
+            btn.disabled = !(paramsChanged || descriptionsChanged);
+        }
+
+        function _contextEntryDialogTopics() {
+            const rows = _ecSortRowsForDisplay(_ecFilteredRows());
+            const keys = [];
+            const seen = new Set();
+            for (const row of rows) {
+                const key = String(row?.topic_key || '').trim();
+                if (!key || seen.has(key)) continue;
+                seen.add(key);
+                keys.push(key);
+            }
+            return keys;
+        }
+
+        function _updateContextEntryNavButtons() {
+            const prevBtn = document.getElementById('btnCepPrev');
+            const nextBtn = document.getElementById('btnCepNext');
+            if (!prevBtn || !nextBtn) return;
+            const topicKey = String(document.getElementById('cepTopicKey')?.value || '').trim();
+            const list = _contextEntryDialogTopics();
+            const idx = list.indexOf(topicKey);
+            prevBtn.disabled = (idx <= 0);
+            nextBtn.disabled = (idx < 0 || idx >= (list.length - 1));
+        }
+
+        function _showContextEntryNavigateConfirmDialog() {
+            return new Promise(resolve => {
+                const modalId = 'lpContextEntryNavigateModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+                const html =
+                    '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true">' +
+                    '<div class="modal-dialog modal-dialog-centered" role="document">' +
+                    '<div class="modal-content">' +
+                    '<div class="modal-header">' +
+                    '<h5 class="modal-title">Keep Changes Before Navigating?</h5>' +
+                    '<button type="button" class="close" data-dismiss="modal" aria-label="Close">' +
+                    '<span aria-hidden="true">&times;</span></button></div>' +
+                    '<div class="modal-body">' +
+                    '<p class="mb-2">You have unsaved Language Synthesis Guidance changes for this Topic/Subtopic.</p>' +
+                    '<p class="mb-0 text-muted" style="font-size:0.9em">Choose <strong>Save Changes</strong> to keep your edits before moving, or <strong>Discard Changes</strong> to continue without saving.</p>' +
+                    '</div>' +
+                    '<div class="modal-footer">' +
+                    '<button type="button" class="btn btn-secondary" data-role="cancel">Cancel</button>' +
+                    '<button type="button" class="btn btn-outline-danger" data-role="discard">Discard Changes</button>' +
+                    '<button type="button" class="btn btn-primary" data-role="save">Save Changes</button>' +
+                    '</div></div></div></div>';
+
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html;
+                const modalEl = wrapper.firstChild;
+                document.body.appendChild(modalEl);
+
+                let resolved = false;
+                const done = choice => {
+                    if (resolved) return;
+                    resolved = true;
+                    $('#' + modalId).modal('hide');
+                    resolve(choice);
+                };
+
+                modalEl.querySelector('[data-role="cancel"]').addEventListener('click', () => done('cancel'));
+                modalEl.querySelector('[data-role="discard"]').addEventListener('click', () => done('discard'));
+                modalEl.querySelector('[data-role="save"]').addEventListener('click', () => done('save'));
+
+                $('#' + modalId).on('hidden.bs.modal', function() {
+                    if (!resolved) resolve('cancel');
+                    $(this).remove();
+                });
+
+                $('#' + modalId).modal({
+                    backdrop: 'static',
+                    keyboard: false,
+                    show: true
+                });
+            });
+        }
+
+        async function _contextEntryNavigate(offset) {
+            const topicKey = String(document.getElementById('cepTopicKey')?.value || '').trim();
+            if (!topicKey) return;
+            const list = _contextEntryDialogTopics();
+            const idx = list.indexOf(topicKey);
+            if (idx < 0) return;
+            const nextIdx = idx + Number(offset || 0);
+            if (nextIdx < 0 || nextIdx >= list.length) return;
+
+            const hasUnsavedChanges = _contextEntryParamsChanged() || _topicCategoryDescriptionsChanged();
+            if (hasUnsavedChanges) {
+                const navChoice = await _showContextEntryNavigateConfirmDialog();
+                if (navChoice === 'cancel') return;
+                if (navChoice === 'save') {
+                    await _saveContextEntryParamsFromDialog();
+                    if (_contextEntryParamsChanged() || _topicCategoryDescriptionsChanged()) {
+                        return;
+                    }
+                }
+            }
+
+            await _openContextEntryParamsForTopic(list[nextIdx], '');
+        }
+
+        function _topicCategoryDescriptionsChanged() {
+            const baselineTopic = String(_activeContextEntryParamsEditor?.topicDescriptionBaseline || '').trim();
+            const baselineCategory = String(_activeContextEntryParamsEditor?.categoryDescriptionBaseline || '').trim();
+            const topicNow = String(document.getElementById('cepEditTopicDescription')?.value || '').trim();
+            const categoryNow = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
+            return topicNow !== baselineTopic || categoryNow !== baselineCategory;
+        }
+
+        function _updateTopicCategorySaveButtonState() {
+            const btn = document.getElementById('btnSaveTopicCategoryDescriptions');
+            if (!btn) return;
+            btn.disabled = !_topicCategoryDescriptionsChanged();
+
+            const baselineCategory = String(_activeContextEntryParamsEditor?.categoryDescriptionBaseline || '').trim();
+            const categoryNow = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
+            const topicChanged = categoryNow !== baselineCategory;
+            const warningEl = document.getElementById('cepTopicImpactWarning');
+            if (warningEl) {
+                warningEl.style.display = topicChanged ? '' : 'none';
+            }
+        }
+
+        function _openContextEntryParamsDialog(jKey, topicKey, contextKey, payload) {
+            const layer = document.getElementById('sourcesLayer').value;
+            _activeContextEntryParamsEditor = {
+                jurisdiction: jKey,
+                layer,
+                topicKey,
+                contextKey: _normalizeContextKey(contextKey || ''),
+            };
+
+            const data = payload && typeof payload === 'object' ? payload : {};
+            const overrideParams = (data.topicOverride && typeof data.topicOverride === 'object') ? data.topicOverride : {};
+            const effectiveParams = (data.effectiveParams && typeof data.effectiveParams === 'object') ? data.effectiveParams : {};
+            const topicDescription = String(data.topicDescription || '');
+            const categoryDescription = String(data.categoryDescription || '');
+
+            document.getElementById('cepJurisdiction').value = jKey;
+            document.getElementById('cepLayer').value = layer;
+            document.getElementById('cepTopicKey').value = String(topicKey || '');
+            document.getElementById('cepContextKey').value = _activeContextEntryParamsEditor.contextKey;
+            document.getElementById('cepTopicDisplay').textContent = String(topicKey || '(unknown topic)') +
+                (_activeContextEntryParamsEditor.contextKey ? ('  [context: ' + _activeContextEntryParamsEditor.contextKey + ']') : '');
+
+            const topicDescEl = document.getElementById('cepEffectiveTopicDescription');
+            if (topicDescEl) topicDescEl.value = topicDescription;
+            const categoryDescEl = document.getElementById('cepEffectiveCategoryDescription');
+            if (categoryDescEl) categoryDescEl.value = categoryDescription;
+            const topicEditEl = document.getElementById('cepEditTopicDescription');
+            if (topicEditEl) topicEditEl.value = topicDescription;
+            const categoryEditEl = document.getElementById('cepEditCategoryDescription');
+            if (categoryEditEl) categoryEditEl.value = categoryDescription;
+
+            _activeContextEntryParamsEditor.topicDescriptionBaseline = topicDescription;
+            _activeContextEntryParamsEditor.categoryDescriptionBaseline = categoryDescription;
+
+            _setContextEntryEffectiveInForm(effectiveParams);
+            _setContextEntryParamsInForm(overrideParams);
+            _updateTopicCategorySaveButtonState();
+            _setContextEntryParamsBaseline();
+            _updateContextEntryParamsSaveButtonState();
+            _updateContextEntryNavButtons();
+            $('#contextEntryParamsModal').modal('show');
+        }
+
+        async function _saveTopicCategoryDescriptionsFromDialog() {
+            const topicKey = String(document.getElementById('cepTopicKey').value || '').trim();
+            if (!topicKey) {
+                alert('Missing Topic/Subtopic.');
+                return;
+            }
+
+            const topicDescription = String(document.getElementById('cepEditTopicDescription')?.value || '').trim();
+            const categoryDescription = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
+            if (!topicDescription) {
+                alert('Topic description is required.');
+                return;
+            }
+            if (!categoryDescription) {
+                alert('Topic description is required.');
+                return;
+            }
+
+            const btn = document.getElementById('btnSaveTopicCategoryDescriptions');
+            const prev = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Saving…';
+            }
+
+            try {
+                const result = await call('updateTopicSubtopicDescriptions', {
+                    topic_key: topicKey,
+                    topic_description: topicDescription,
+                    category_description: categoryDescription,
+                });
+
+                const nextTopicDescription = String(result && result.topic_description ? result.topic_description : topicDescription);
+                const nextCategoryDescription = String(result && result.category_description ? result.category_description : categoryDescription);
+
+                const topicEffectiveEl = document.getElementById('cepEffectiveTopicDescription');
+                if (topicEffectiveEl) topicEffectiveEl.value = nextTopicDescription;
+                const categoryEffectiveEl = document.getElementById('cepEffectiveCategoryDescription');
+                if (categoryEffectiveEl) categoryEffectiveEl.value = nextCategoryDescription;
+
+                if (_activeContextEntryParamsEditor) {
+                    _activeContextEntryParamsEditor.topicDescriptionBaseline = nextTopicDescription;
+                    _activeContextEntryParamsEditor.categoryDescriptionBaseline = nextCategoryDescription;
+                }
+
+                ecLoadContentGrid(_ecState.jurisdiction || _previewJurisdiction || '');
+                alert('Topic/Subtopic descriptions saved.');
+            } catch (e) {
+                alert(_friendlyActionError('save_topic_descriptions', e.message));
+            } finally {
+                if (btn) {
+                    btn.innerHTML = prev || '<i class="fa fa-save"></i> Save Topic/Subtopic Descriptions';
+                }
+                _updateTopicCategorySaveButtonState();
+                _updateContextEntryParamsSaveButtonState();
+            }
+        }
+
+        async function _saveContextEntryParamsFromDialog() {
+            if (!_activeContextEntryParamsEditor) return;
+            const jKey = String(document.getElementById('cepJurisdiction').value || '').trim();
+            const layer = String(document.getElementById('cepLayer').value || document.getElementById('sourcesLayer').value || 'system').trim();
+            const topicKey = String(document.getElementById('cepTopicKey').value || '').trim();
+            const contextKey = _normalizeContextKey(String(document.getElementById('cepContextKey').value || ''));
+            if (!jKey || !topicKey) {
+                alert('Missing jurisdiction or Topic/Subtopic.');
+                return;
+            }
+
+            const paramsChanged = _contextEntryParamsChanged();
+            const descriptionsChanged = _topicCategoryDescriptionsChanged();
+            if (!paramsChanged && !descriptionsChanged) {
+                _updateContextEntryParamsSaveButtonState();
+                return;
+            }
+
+            const contextEntryParams = _getContextEntryParamsFromForm();
+            try {
+                if (descriptionsChanged) {
+                    const topicDescription = String(document.getElementById('cepEditTopicDescription')?.value || '').trim();
+                    const categoryDescription = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
+                    if (!topicDescription || !categoryDescription) {
+                        alert('Both Subtopic Description and Topic Description are required.');
+                        return;
+                    }
+                    const descResult = await call('updateTopicSubtopicDescriptions', {
+                        topic_key: topicKey,
+                        topic_description: topicDescription,
+                        category_description: categoryDescription,
+                    });
+
+                    const nextTopicDescription = String(descResult && descResult.topic_description ? descResult.topic_description : topicDescription);
+                    const nextCategoryDescription = String(descResult && descResult.category_description ? descResult.category_description : categoryDescription);
+
+                    const topicEffectiveEl = document.getElementById('cepEffectiveTopicDescription');
+                    if (topicEffectiveEl) topicEffectiveEl.value = nextTopicDescription;
+                    const categoryEffectiveEl = document.getElementById('cepEffectiveCategoryDescription');
+                    if (categoryEffectiveEl) categoryEffectiveEl.value = nextCategoryDescription;
+
+                    if (_activeContextEntryParamsEditor) {
+                        _activeContextEntryParamsEditor.topicDescriptionBaseline = nextTopicDescription;
+                        _activeContextEntryParamsEditor.categoryDescriptionBaseline = nextCategoryDescription;
+                    }
+                }
+
+                let result = {};
+                if (paramsChanged) {
+                    result = await call('saveContextEntryParameters', {
+                        jurisdiction: jKey,
+                        layer,
+                        topic_key: topicKey,
+                        context_key: contextKey,
+                        context_entry_parameters: contextEntryParams,
+                    });
+                }
+
+                const updated = result.context_entry_parameters || contextEntryParams;
+                const state = _srcAccordionState[jKey] || {};
+                const targetContext = _normalizeContextKey(contextKey);
+                const updateRecords = (records) => {
+                    if (!Array.isArray(records)) return;
+                    records.forEach(r => {
+                        const rk = String((r?.entity?.topic_key || '')).trim();
+                        const rc = _normalizeContextKey(String(r?.context_key || ''));
+                        if (rk === topicKey && rc === targetContext) {
+                            if (paramsChanged) {
+                                r.context_entry_parameters = updated;
+                            }
+                        }
+                    });
+                };
+                updateRecords(state.checkRun && state.checkRun.records);
+                updateRecords(state.checkPanelRecords);
+
+                _setContextEntryParamsBaseline();
+                _updateContextEntryParamsSaveButtonState();
+                _updateTopicCategorySaveButtonState();
+
+                ecLoadContentGrid(_ecState.jurisdiction || jKey);
+            } catch (e) {
+                alert(_friendlyActionError('save_context_entry_params', e.message));
+            }
+        }
+
+        function _openCheckReview(jKey, recordId) {
+            const record = _findCheckRecord(jKey, recordId);
+            if (!record) {
+                alert('Unable to load that result for review.');
+                return;
+            }
+            _activeCheckReview = {
+                jurisdiction: jKey,
+                recordId,
+            };
+
+            document.getElementById('crJurisdiction').value = jKey;
+            document.getElementById('crRecordId').value = recordId;
+            // entity.type is an internal file-mechanics
+            // detail, not a user-facing distinction under the unified Context
+            // Entry model, so it is intentionally not shown here.
+            document.getElementById('crTopicDisplay').textContent =
+                (record.entity && record.entity.topic_key) ? record.entity.topic_key : '';
+            const acceptedBaseline = record.accepted_text || record.recommended_text || record.previous_text || '';
+            const previousForDisplay = (record.decision === 'accepted' || record.decision === 'accepted_with_edits') ? acceptedBaseline : (record.previous_text || '');
+            document.getElementById('crPreviousText').value = previousForDisplay;
+            document.getElementById('crRecommendedText').value = record.recommended_text || '';
+            document.getElementById('crAcceptedText').value = record.accepted_text || record.recommended_text || '';
+            document.getElementById('crDecisionNotes').value = record.decision_notes || '';
+            const recordContextKey = _normalizeContextKey(record.context_key || '');
+            _renderModalContextKeyDatalist(recordContextKey);
+            document.getElementById('crContextKey').value = recordContextKey;
+            _setCheckReviewActionState(record);
+            $('#checkReviewModal').modal('show');
+        }
+
+        async function _openContextEntryParamsForTopic(topicKey, subKey) {
+            const topic = String(topicKey || '').trim();
+            if (!topic) return;
+            const layer = _ecCurrentLayer();
+            const jKey = String(_ecState.jurisdiction || _previewJurisdiction || '').trim();
+            const contextKey = '';
+
+            try {
+                const result = await call('getContextEntryParameters', {
+                    jurisdiction: jKey,
+                    layer,
+                    topic_key: topic,
+                    context_key: contextKey,
+                });
+                const explicitOverride = (result && typeof result === 'object' && result.topic_override && typeof result.topic_override === 'object') ?
+                    result.topic_override : {};
+                const effectiveParams = (result && typeof result === 'object' && result.context_entry_parameters && typeof result.context_entry_parameters === 'object') ?
+                    result.context_entry_parameters : {};
+                _openContextEntryParamsDialog(jKey, topic, contextKey, {
+                    topicOverride: explicitOverride,
+                    effectiveParams,
+                    topicDescription: String(result && result.topic_description ? result.topic_description : ''),
+                    categoryDescription: String(result && result.category_description ? result.category_description : ''),
+                });
+                const display = document.getElementById('cepTopicDisplay');
+                if (display) {
+                    display.textContent = topic;
+                }
+            } catch (e) {
+                alert(_friendlyActionError('load_context_entry_params', e.message));
+            }
+        }
+
+        async function _saveCheckReview(decision) {
+            if (!_activeCheckReview) return;
+            const jKey = document.getElementById('crJurisdiction').value;
+            const recordId = document.getElementById('crRecordId').value;
+            const layer = document.getElementById('sourcesLayer').value;
+            const acceptedText = document.getElementById('crAcceptedText').value;
+            const decisionNotes = document.getElementById('crDecisionNotes').value;
+            const contextKey = _normalizeContextKey(document.getElementById('crContextKey').value);
+
+            if ((decision === 'accepted' || decision === 'accepted_with_edits') && !acceptedText.trim()) {
+                alert('Accepted text is required for accepted decisions.');
+                return;
+            }
+
+            try {
+                await call('updateCheckResultDecision', {
+                    jurisdiction: jKey,
+                    layer,
+                    record_id: recordId,
+                    decision,
+                    accepted_text: acceptedText,
+                    decision_notes: decisionNotes,
+                    context_key: contextKey,
+                });
+                $('#checkReviewModal').modal('hide');
+                await _loadCheckResults(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_review', e.message));
+            }
+        }
+
+        function _moveCheckPanelToHost(jKey, sourceIndex = null) {
+            const safeId = _safeId(jKey);
+            const panel = document.getElementById('check-panel-' + safeId);
+            if (!panel) return null;
+
+            const hostId = sourceIndex === null ?
+                'check-panel-host-' + safeId :
+                ('src-' + safeId + '-' + sourceIndex + '-results');
+            const host = document.getElementById(hostId);
+            if (!host) return panel;
+            if (panel.parentElement !== host) {
+                host.appendChild(panel);
+            }
+            return panel;
+        }
+
+        function _hideAllSourceResultHosts(jKey) {
+            const safeId = _safeId(jKey);
+            const hosts = document.querySelectorAll('[id^="src-' + safeId + '-"][id$="-results"]');
+            hosts.forEach(h => {
+                h.style.display = 'none';
+            });
+            const cards = document.querySelectorAll('[id^="source-card-' + safeId + '-"]');
+            cards.forEach(card => {
+                card.classList.remove('source-open');
+            });
+        }
+
+        function _setSourceCaretState(jKey, sourceIndex, isOpen) {
+            const safeId = _safeId(jKey);
+            const card = document.getElementById('source-card-' + safeId + '-' + sourceIndex);
+            if (!card) return;
+            if (isOpen) {
+                card.classList.add('source-open');
+            } else {
+                card.classList.remove('source-open');
+            }
+        }
+
+        function _toggleSourceResults(jKey, sourceIndex, scrollToPanel = false) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const safeId = _safeId(jKey);
+            const host = document.getElementById('src-' + safeId + '-' + sourceIndex + '-results');
+            const panel = _moveCheckPanelToHost(jKey, sourceIndex);
+            if (!host || !panel) return;
+
+            const isOpen = host.style.display !== 'none' && panel.style.display !== 'none' && state.activeSourcePanel === sourceIndex;
+            if (isOpen) {
+                host.style.display = 'none';
+                panel.style.display = 'none';
+                state.activeSourcePanel = null;
+                _setSourceCaretState(jKey, sourceIndex, false);
+                return;
+            }
+
+            _hideAllSourceResultHosts(jKey);
+            state.activeSourcePanel = sourceIndex;
+            host.style.display = 'block';
+            panel.style.display = 'block';
+            _setSourceCaretState(jKey, sourceIndex, true);
+            _refreshCheckPanel(jKey);
+            if (scrollToPanel) {
+                host.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest'
+                });
+            }
+        }
+
+        function _showSourceResults(jKey, sourceIndex, scrollToPanel = false) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const safeId = _safeId(jKey);
+            const host = document.getElementById('src-' + safeId + '-' + sourceIndex + '-results');
+            const panel = _moveCheckPanelToHost(jKey, sourceIndex);
+            if (!host || !panel) return;
+
+            _hideAllSourceResultHosts(jKey);
+            state.activeSourcePanel = sourceIndex;
+            host.style.display = 'block';
+            panel.style.display = 'block';
+            _setSourceCaretState(jKey, sourceIndex, true);
+            _refreshCheckPanel(jKey);
+
+            if (scrollToPanel) {
+                host.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest'
+                });
+            }
+        }
+
+        function _toggleCheckPanel(jKey, scrollToPanel = false) {
+            const safeId = _safeId(jKey);
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const panel = _moveCheckPanelToHost(jKey, null);
+            if (!panel) return;
+
+            _hideAllSourceResultHosts(jKey);
+            state.activeSourcePanel = null;
+
+            const show = panel.style.display === 'none';
+            panel.style.display = show ? 'block' : 'none';
+            if (show) {
+                _refreshCheckPanel(jKey);
+                if (scrollToPanel) {
+                    panel.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'nearest'
+                    });
+                }
+            }
+        }
+
+        function _showCheckPanel(jKey, scrollToPanel = false) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const panel = _moveCheckPanelToHost(jKey, null);
+            if (!panel) return;
+
+            _hideAllSourceResultHosts(jKey);
+            state.activeSourcePanel = null;
+            panel.style.display = 'block';
+            _refreshCheckPanel(jKey);
+
+            if (scrollToPanel) {
+                panel.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest'
+                });
+            }
+        }
+
+        async function _refreshCheckPanel(jKey) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const decision = state.checkFilter || '';
+            try {
+                const data = await call('getCheckResults', {
+                    jurisdiction: jKey,
+                    layer,
+                    context_key: _getCheckContextKey(jKey),
+                    decision,
+                    limit: 200
+                });
+                state.checkPanelRecords = data.records || [];
+                _renderCheckPanelContent(jKey);
+            } catch (e) {
+                alert(_friendlyActionError('check_results', e.message));
+            }
+        }
+
+        function _setCheckFilter(jKey, value) {
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].checkFilter = value || '';
+            _refreshCheckPanel(jKey);
+        }
+
+        function _setCheckDisplayMode(jKey, value) {
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].checkDisplayMode = (value === 'source') ? 'source' : 'canonical';
+            _refreshCheckPanel(jKey);
+        }
+
+        function _setCheckStageFilter(jKey, value) {
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            const v = String(value || '').toLowerCase();
+            _srcAccordionState[jKey].checkStageFilter = (v === 'evidence' || v === 'synthesis') ? v : 'all';
+            _refreshCheckPanel(jKey);
+        }
+
+        function _setCheckContext(jKey, value) {
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].checkContext = _normalizeContextKey(value);
+            _refreshCheckPanel(jKey);
+        }
+
+        async function _loadCheckResults(jKey, openPanel = false) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            try {
+                const requestedContextKey = _getCheckContextKey(jKey);
+                let loadedFallbackContextKey = '';
+                let data = await call('getCheckResults', {
+                    jurisdiction: jKey,
+                    layer,
+                    context_key: requestedContextKey,
+                    limit: 200
+                });
+
+                // If no results are found for the current context key (common after
+                // app restart when prior runs were saved under a different context),
+                // probe common alternatives and adopt the first that exists.
+                if (!data.exists) {
+                    // No fallback probing: the selected context should remain explicit.
+                }
+
+                state.checkRun = data.exists ? data : {
+                    exists: false,
+                    run_id: '',
+                    checked_at: '',
+                    records: []
+                };
+
+                const langLoadNote = document.getElementById('ecLangLoadNote');
+                if (langLoadNote) {
+                    langLoadNote.textContent = loadedFallbackContextKey ?
+                        ('Loaded saved review results from context: ' + loadedFallbackContextKey) :
+                        '';
+                }
+
+                _renderJurisdictionBody(jKey);
+                if (openPanel) {
+                    const stateAfter = _srcAccordionState[jKey] || {};
+                    if (stateAfter.activeSourcePanel !== undefined && stateAfter.activeSourcePanel !== null) {
+                        _showSourceResults(jKey, stateAfter.activeSourcePanel, true);
+                    } else {
+                        _showCheckPanel(jKey, true);
+                    }
+                }
+            } catch (e) {
+                alert(_friendlyActionError('check_results', e.message));
+            }
+        }
+
+        async function _runJurisdictionCheck(jKey) {
+            if (_isCheckRunning(jKey)) return;
+            if (!_srcAccordionState[jKey] || !Array.isArray(_srcAccordionState[jKey].sources)) {
+                await _loadJurisdictionSources(jKey);
+            }
+            const preState = _srcAccordionState[jKey] || {};
+            const preSources = Array.isArray(preState.sources) ? preState.sources : [];
+            if (preSources.length === 0) {
+                alert('No sources are configured for ' + jKey + ' in this level. Add at least one source before running verification.');
+                return;
+            }
+            const proceed = await _confirmVerifyRun(jKey, 'all');
+            if (!proceed) return;
+            const layer = document.getElementById('sourcesLayer').value;
+            const currentContextKey = _getCheckContextKey(jKey);
+
+            let forceRun = true;
+            try {
+                const existing = await call('getCheckResults', {
+                    jurisdiction: jKey,
+                    layer,
+                    context_key: currentContextKey,
+                    limit: 1
+                });
+                const hasResumableRun = !!(existing && existing.exists &&
+                    existing.status && existing.status !== 'completed' &&
+                    String(existing.category || '') === 'all');
+                if (hasResumableRun) {
+                    const resumeChoice = await _showVerifyAllResumeDialog(existing);
+                    if (resumeChoice === 'cancel') return;
+                    forceRun = resumeChoice === 'restart';
+                }
+            } catch (e) {
+                // If preflight fails, fall back to restart behavior.
+                forceRun = true;
+            }
+
+            const controller = new AbortController();
+            let timedOut = false;
+            let timeoutReason = '';
+            const startedAt = Date.now();
+            const idleTimeoutMs = 25 * 60 * 1000; // no progress for 25 minutes
+            const absoluteTimeoutMs = 90 * 60 * 1000; // hard cap 90 minutes
+            const pollIntervalMs = 8000;
+            let lastProgressAt = Date.now();
+            let lastProcessed = -1;
+            let lastUpdatedAt = '';
+            let pollInFlight = false;
+            const progressWatchdogId = setInterval(async () => {
+                if (pollInFlight || timedOut) return;
+                pollInFlight = true;
+                try {
+                    const snapshot = await call('getCheckResults', {
+                        jurisdiction: jKey,
+                        layer,
+                        context_key: currentContextKey,
+                        limit: 1
+                    });
+                    const processed = Number(snapshot && snapshot.processed_count || 0);
+                    const updatedAt = String(snapshot && snapshot.updated_at || '');
+                    const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+                    state.checkRunProgress = {
+                        processed_count: processed,
+                        total_count: Number(snapshot && snapshot.total_count || 0),
+                        updated_at: updatedAt,
+                        stage_counts: snapshot && snapshot.stage_counts ? snapshot.stage_counts : {},
+                        checked_at: String(snapshot && snapshot.checked_at || ''),
+                        status: String(snapshot && snapshot.status || ''),
+                        current_activity: (snapshot && snapshot.current_activity && typeof snapshot.current_activity === 'object') ? snapshot.current_activity : null,
+                    };
+                    if (processed > lastProcessed || (updatedAt !== '' && updatedAt !== lastUpdatedAt)) {
+                        lastProgressAt = Date.now();
+                    }
+                    if (processed > lastProcessed) {
+                        lastProcessed = processed;
+                    }
+                    if (updatedAt !== '') {
+                        lastUpdatedAt = updatedAt;
+                    }
+                } catch (ignore) {
+                    // Non-fatal: watchdog should not fail run on transient read errors.
+                } finally {
+                    pollInFlight = false;
+                }
+
+                const now = Date.now();
+                const elapsed = now - startedAt;
+                if (elapsed >= absoluteTimeoutMs) {
+                    timedOut = true;
+                    timeoutReason = 'absolute';
+                    controller.abort();
+                    return;
+                }
+
+                const idleFor = now - lastProgressAt;
+                if (idleFor >= idleTimeoutMs) {
+                    timedOut = true;
+                    timeoutReason = 'idle';
+                    controller.abort();
+                }
+            }, pollIntervalMs);
+            _checkAbortControllers[jKey] = controller;
+            _setCheckRunning(jKey, true, 'all', null);
+            let postRunMessage = '';
+            try {
+                // Source verification is a distinct concern from language
+                // synthesis: this checks source relevance only (fast, no AI
+                // calls, no generated text). Use "Generate Jurisdiction-aligned
+                // Language" to synthesize Context Entry text once relevance has
+                // been checked.
+                const r = await call('runSourceValidityCheck', {
+                    jurisdiction: jKey,
+                    layer,
+                    context_key: currentContextKey,
+                    force: forceRun,
+                    run_mode: 'evidence_only',
+                    verify_all: true
+                }, {
+                    signal: controller.signal
+                });
+                const count = (r.record_count || 0);
+                if (count > 0) {
+                    const stateBeforeReload = _srcAccordionState[jKey] || {};
+                    const sourceCount = Array.isArray(stateBeforeReload.sources) ? stateBeforeReload.sources.length : 0;
+                    _markSessionVerifiedSources(jKey, Array.from({
+                        length: sourceCount
+                    }, (_, idx) => idx), 'ai');
+                    // Stamp all source timestamps in parallel, then reload UI.
+                    await Promise.all([
+                        _stampVerifiedDatesAfterRun(jKey, 'all', null),
+                        _loadJurisdictionSources(jKey).then(() => _loadCheckResults(jKey, true)),
+                    ]);
+                } else {
+                    await _loadJurisdictionSources(jKey);
+                    await _loadCheckResults(jKey, true);
+                }
+                if (count === 0) {
+                    postRunMessage = 'Relevance check completed but found 0 matches.\n\nNo sources were auto-marked Verified in this run. Use Mark as Verified only after manual source review.';
+                } else {
+                    postRunMessage = 'Relevance check complete. ' + count + ' source-topic relevance record(s) saved. Use "Generate Jurisdiction-aligned Language" to synthesize Context Entry text for these topics.';
+                }
+            } catch (e) {
+                if (String(e && e.name || '') === 'AbortError') {
+                    if (timedOut) {
+                        if (timeoutReason === 'idle') {
+                            postRunMessage = 'Verification paused after no detected progress for 25 minutes. Your saved progress is preserved; choose Resume on the next run to continue from where it left off.';
+                        } else {
+                            postRunMessage = 'Verification reached the 90-minute safety cap and was paused. Your saved progress is preserved; choose Resume on the next run to continue.';
+                        }
+                    }
+                } else {
+                    postRunMessage = _friendlyActionError('check_run', e.message);
+                }
+            } finally {
+                clearInterval(progressWatchdogId);
+                delete _checkAbortControllers[jKey];
+                _setCheckRunning(jKey, false);
+                if (postRunMessage) {
+                    alert(postRunMessage);
+                }
+            }
+        }
+
+        async function _runSynthesisPass(jKey, synthesisScope = 'all', synthesisTarget = '') {
+            if (_isCheckRunning(jKey)) return;
+            if (!_srcAccordionState[jKey] || !Array.isArray(_srcAccordionState[jKey].sources)) {
+                await _loadJurisdictionSources(jKey);
+            }
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            const state = _srcAccordionState[jKey] || {};
+            const sources = Array.isArray(state.sources) ? state.sources : [];
+            if (sources.length === 0) {
+                alert('No sources are configured for ' + jKey + ' in this level. Add at least one source before running synthesis.');
+                return;
+            }
+
+            const scopeSummary = _ecSynthesisScopeLabel(synthesisScope, synthesisTarget);
+
+            const rows = _ecSortRowsForDisplay(_ecFilteredRows());
+            let expectedTotal = rows.length;
+            if (synthesisScope === 'topic') {
+                expectedTotal = rows.filter(r => String(r?.category || '').trim() === String(synthesisTarget || '').trim()).length;
+            } else if (synthesisScope === 'topic_key') {
+                expectedTotal = synthesisTarget ? 1 : 0;
+            }
+            _srcAccordionState[jKey].synthesisScopeMeta = {
+                scope: synthesisScope,
+                target: synthesisTarget,
+                scopeSummary,
+                expected_total: expectedTotal,
+            };
+
+            if (!confirm('Run synthesis pass now?\n\nScope: ' + scopeSummary + '\n\nThis generates draft topic/subtopic language from verified sources in the currently consulted source set.')) {
+                return;
+            }
+
+            const layer = document.getElementById('sourcesLayer').value;
+            const currentContextKey = _getCheckContextKey(jKey);
+            const controller = new AbortController();
+            let timedOut = false;
+            let timeoutReason = '';
+            const startedAt = Date.now();
+            const idleTimeoutMs = 25 * 60 * 1000;
+            const absoluteTimeoutMs = 90 * 60 * 1000;
+            const fastPollMs = 5000;
+            const slowPollMs = 9000;
+            const recentProgressWindowMs = 20000;
+            let lastProgressAt = Date.now();
+            let lastProcessed = -1;
+            let lastUpdatedAt = '';
+            let pollInFlight = false;
+            let pollTimerId = null;
+
+            const clearPollTimer = () => {
+                if (pollTimerId) {
+                    clearTimeout(pollTimerId);
+                    pollTimerId = null;
+                }
+            };
+
+            const scheduleNextPoll = (delayMs) => {
+                clearPollTimer();
+                if (timedOut) return;
+                pollTimerId = setTimeout(runProgressPoll, delayMs);
+            };
+
+            const runProgressPoll = async () => {
+                if (pollInFlight || timedOut) {
+                    scheduleNextPoll(slowPollMs);
+                    return;
+                }
+                pollInFlight = true;
+                try {
+                    const snapshot = await call('getCheckResults', {
+                        jurisdiction: jKey,
+                        layer,
+                        context_key: currentContextKey,
+                        limit: 1
+                    });
+                    const processed = Number(snapshot && snapshot.processed_count || 0);
+                    const updatedAt = String(snapshot && snapshot.updated_at || '');
+                    const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+                    state.checkRunProgress = {
+                        processed_count: processed,
+                        total_count: Number(snapshot && snapshot.total_count || 0),
+                        updated_at: updatedAt,
+                        stage_counts: snapshot && snapshot.stage_counts ? snapshot.stage_counts : {},
+                        checked_at: String(snapshot && snapshot.checked_at || ''),
+                        status: String(snapshot && snapshot.status || ''),
+                        current_activity: (snapshot && snapshot.current_activity && typeof snapshot.current_activity === 'object') ? snapshot.current_activity : null,
+                    };
+                    if (processed > lastProcessed || (updatedAt !== '' && updatedAt !== lastUpdatedAt)) {
+                        lastProgressAt = Date.now();
+                    }
+                    if (processed > lastProcessed) {
+                        lastProcessed = processed;
+                    }
+                    if (updatedAt !== '') {
+                        lastUpdatedAt = updatedAt;
+                    }
+                } catch (ignore) {
+                    // Keep run alive on transient polling failures.
+                } finally {
+                    pollInFlight = false;
+                }
+
+                const now = Date.now();
+                const elapsed = now - startedAt;
+                if (elapsed >= absoluteTimeoutMs) {
+                    timedOut = true;
+                    timeoutReason = 'absolute';
+                    controller.abort();
+                    return;
+                }
+
+                const idleFor = now - lastProgressAt;
+                if (idleFor >= idleTimeoutMs) {
+                    timedOut = true;
+                    timeoutReason = 'idle';
+                    controller.abort();
+                    return;
+                }
+
+                const nextDelay = idleFor <= recentProgressWindowMs ? fastPollMs : slowPollMs;
+                scheduleNextPoll(nextDelay);
+            };
+
+            scheduleNextPoll(fastPollMs);
+
+            _checkAbortControllers[jKey] = controller;
+            _setSynthesisRunning(jKey, true, scopeSummary);
+            let postRunMessage = '';
+            try {
+                const payload = {
+                    jurisdiction: jKey,
+                    layer,
+                    context_key: currentContextKey,
+                    force: true,
+                    run_mode: 'synthesis_only',
+                    verify_all: synthesisScope === 'all'
+                };
+                if (synthesisScope === 'topic' && synthesisTarget) {
+                    payload.category = synthesisTarget;
+                } else if (synthesisScope === 'topic_key' && synthesisTarget) {
+                    payload.topic_key = synthesisTarget;
+                }
+
+                const r = await call('runSourceValidityCheck', payload, {
+                    signal: controller.signal
+                });
+                const count = (r.record_count || 0);
+                const safeId = _safeId(jKey);
+                const statusEl = document.getElementById('synthesis-status-' + safeId);
+                if (statusEl) statusEl.innerHTML = '<span class="text-muted">Saving results…</span>';
+                await Promise.all([
+                    _loadJurisdictionSources(jKey).then(() => _loadCheckResults(jKey, true)),
+                ]);
+                if (statusEl) statusEl.innerHTML = '';
+                postRunMessage = 'Synthesis pass complete for ' + scopeSummary + '. ' + count + ' synthesis record(s) ready for review.';
+
+                // One-time operator note: if an update recently scaffolded missing
+                // Context Entry files, surface that here so users understand why
+                // a rerun may now succeed for previously missing topic keys.
+                if (_lastSystemRecordsUpdateSummary && !_lastSystemRecordsUpdateSummary.notedInSynthesisAlert) {
+                    const stamp = String(_lastSystemRecordsUpdateSummary.completed_at || '').trim();
+                    const stampText = stamp ? (' at ' + stamp) : '';
+                    const created = Number(_lastSystemRecordsUpdateSummary.scaffold_created || 0);
+                    postRunMessage += '\n\nUpdate note: Update System Records completed' + stampText +
+                        ' and created ' + created + ' Context Entry scaffold file(s).';
+                    _lastSystemRecordsUpdateSummary.notedInSynthesisAlert = true;
+                }
+
+                if (count === 0) {
+                    postRunMessage += '\n\nNo synthesis records were created for this scope. ' +
+                        'Most often this means there is still no resolvable Context Entry file at this level/fallback chain, ' +
+                        'or no sources are configured for this jurisdiction and layer.';
+                }
+            } catch (e) {
+                if (String(e && e.name || '') === 'AbortError') {
+                    if (timedOut) {
+                        if (timeoutReason === 'idle') {
+                            postRunMessage = 'Synthesis pass for ' + scopeSummary + ' paused after no detected progress for 25 minutes. Saved progress is preserved; rerun synthesis pass to continue.';
+                        } else {
+                            postRunMessage = 'Synthesis pass for ' + scopeSummary + ' reached the 90-minute safety cap and was paused. Saved progress is preserved; rerun synthesis pass to continue.';
+                        }
+                    }
+                } else {
+                    postRunMessage = _friendlyActionError('check_run', e.message);
+                }
+            } finally {
+                clearPollTimer();
+                delete _checkAbortControllers[jKey];
+                _setSynthesisRunning(jKey, false);
+                if (postRunMessage) {
+                    alert(postRunMessage);
+                }
+            }
+        }
+
+        async function _runSourceCheck(jKey, sourceIndex) {
+            if (_isCheckRunning(jKey)) return;
+            if (_hasFreshSourceScopedResults(jKey, sourceIndex)) {
+                const reverifyChoice = await _showSourceReverifyDialog();
+                if (reverifyChoice === 'cancel') {
+                    return;
+                }
+                if (reverifyChoice === 'no') {
+                    _showSourceResults(jKey, sourceIndex, true);
+                    return;
+                }
+            }
+            const proceed = await _confirmVerifyRun(jKey, 'source', sourceIndex);
+            if (!proceed) return;
+            const layer = document.getElementById('sourcesLayer').value;
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            const priorState = _srcAccordionState[jKey];
+            const priorCheckRun = priorState.checkRun ? JSON.parse(JSON.stringify(priorState.checkRun)) : null;
+            const priorCheckPanelRecords = Array.isArray(priorState.checkPanelRecords) ? JSON.parse(JSON.stringify(priorState.checkPanelRecords)) : null;
+            _srcAccordionState[jKey].activeSourcePanel = sourceIndex;
+            const controller = new AbortController();
+            let timedOut = false;
+            const timeoutMs = 180000; // 3 minutes for single-source verify
+            const timeoutId = setTimeout(() => {
+                timedOut = true;
+                controller.abort();
+            }, timeoutMs);
+            _checkAbortControllers[jKey] = controller;
+            _setCheckRunning(jKey, true, 'source', sourceIndex);
+            let postRunMessage = '';
+            try {
+                // Fast, no-AI relevance check for this one source only. Text
+                // generation is a separate action ("Generate Jurisdiction-
+                // aligned Language").
+                const r = await call('runSourceValidityCheck', {
+                    jurisdiction: jKey,
+                    layer,
+                    context_key: _getCheckContextKey(jKey),
+                    source_index: sourceIndex,
+                    run_mode: 'evidence_only'
+                }, {
+                    signal: controller.signal
+                });
+                const count = (r.record_count || 0);
+                if (count > 0) {
+                    await _stampVerifiedDatesAfterRun(jKey, 'source', sourceIndex);
+                    _markSessionVerifiedSources(jKey, [sourceIndex], 'ai');
+                }
+                if (count === 0) {
+                    const state = _srcAccordionState[jKey] || {};
+                    let restored = false;
+
+                    const preservedRun = priorCheckRun && Array.isArray(priorCheckRun.records) && priorCheckRun.records.length > 0 ? priorCheckRun : null;
+                    if (preservedRun) {
+                        state.checkRun = preservedRun;
+                        state.checkPanelRecords = priorCheckPanelRecords && priorCheckPanelRecords.length > 0 ? priorCheckPanelRecords : preservedRun.records;
+                        restored = true;
+                    } else {
+                        try {
+                            const existing = await call('getCheckResults', {
+                                jurisdiction: jKey,
+                                layer,
+                                context_key: _getCheckContextKey(jKey),
+                                limit: 200
+                            });
+                            if (existing && existing.exists && Array.isArray(existing.records) && existing.records.length > 0) {
+                                state.checkRun = existing;
+                                state.checkPanelRecords = existing.records;
+                                restored = true;
+                            }
+                        } catch (ignore) {
+                            // Fall through to neutral no-records notice.
+                        }
+                    }
+
+                    state.checkFilter = state.checkFilter || '';
+                    state.activeSourcePanel = sourceIndex;
+                    _renderJurisdictionBody(jKey);
+
+                    if (restored) {
+                        _toggleSourceResults(jKey, sourceIndex, true);
+                        postRunMessage = 'Relevance check completed with 0 new matches. Showing existing topic/subtopic results for this source where available.';
+                    } else {
+                        postRunMessage = 'Relevance check completed with 0 new matches.\n\nThis source currently did not map to any Topic/Subtopic identifiers, and there are no existing records stored for this source yet.';
+                    }
+                } else {
+                    await _loadJurisdictionSources(jKey);
+                    await _loadCheckResults(jKey, true);
+                    postRunMessage = 'Relevance check complete. ' + count + ' source-topic relevance record(s) saved. Use "Generate Jurisdiction-aligned Language" to synthesize Context Entry text for these topics.';
+                }
+            } catch (e) {
+                if (String(e && e.name || '') === 'AbortError') {
+                    if (timedOut) {
+                        postRunMessage = 'Source verification timed out after 3 minutes. The request was canceled so the UI does not remain stuck. Please retry or use Verify All for a full pass.';
+                    }
+                } else {
+                    postRunMessage = _friendlyActionError('check_run', e.message);
+                }
+            } finally {
+                clearTimeout(timeoutId);
+                delete _checkAbortControllers[jKey];
+                _setCheckRunning(jKey, false);
+                if (postRunMessage) {
+                    alert(postRunMessage);
+                }
+            }
+        }
+
+        async function _stampVerifiedDatesAfterRun(jKey, mode = 'all', sourceIndex = null) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const state = _srcAccordionState[jKey] || {};
+            const sources = Array.isArray(state.sources) ? state.sources : [];
+
+            const indexes = [];
+            if (mode === 'source' && Number.isInteger(sourceIndex)) {
+                indexes.push(sourceIndex);
+            } else {
+                for (let i = 0; i < sources.length; i++) indexes.push(i);
+            }
+
+            // Stamp all sources in parallel to avoid sequential round-trips.
+            const results = await Promise.allSettled(
+                indexes.map(idx => call('markSourceVerified', {
+                    jurisdiction: jKey,
+                    layer,
+                    source_index: idx
+                }))
+            );
+
+            const stamped = results.filter(r => r.status === 'fulfilled').length;
+            const failed = results.filter(r => r.status === 'rejected').length;
+
+            return {
+                attempted: indexes.length,
+                stamped,
+                failed,
+            };
+        }
+
+        async function _dismissCheckRecord(jKey, recordId) {
+            const layer = document.getElementById('sourcesLayer').value;
+            if (!recordId) return;
+            try {
+                await call('dismissCheckResult', {
+                    jurisdiction: jKey,
+                    layer,
+                    record_id: recordId,
+                    note: 'Dismissed by operator from Sources tab.'
+                });
+                await _loadCheckResults(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_dismiss', e.message));
+            }
+        }
+
+        // -- Level dropdown + filter wiring ----------------------------------------
+        document.getElementById('sourcesLayer').addEventListener('change', () => {
+            // Re-load any open jurisdictions under the new level.
+            for (const j of Object.keys(_srcAccordionState)) {
+                if (_srcAccordionState[j].open) _loadJurisdictionSources(j);
+            }
+        });
+        document.getElementById('sourcesFilter').addEventListener('input', renderSourcesAccordion);
+        document.getElementById('btnAIRefreshStatus').addEventListener('click', () => loadAIPhase0Status(true));
+        document.getElementById('btnAITestConnection').addEventListener('click', testAIPhase0Connection);
+        document.getElementById('coverageMode').addEventListener('change', refreshCoverageView);
+        document.getElementById('coverageJurisdiction').addEventListener('change', refreshCoverageView);
+        document.getElementById('coverageJurisdictions').addEventListener('change', refreshCoverageView);
+        document.getElementById('coverageCategoryFilter').addEventListener('change', refreshCoverageView);
+        document.getElementById('coverageTopicFilter').addEventListener('input', refreshCoverageView);
+        document.getElementById('ecJurisdiction').addEventListener('change', (e) => {
+            const next = String(e.target.value || '').trim();
+            if (!next || next === _ecState.jurisdiction) return;
+            _ecState.jurisdiction = next;
+            _previewJurisdiction = next;
+            _ecSyncLevelLabels(next);
+            ecLoadContentGrid(next);
+            _ecRenderLanguageSynthesisHost();
+        });
+        document.getElementById('ecCategoryFilter').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecTopicFilter').addEventListener('input', _renderEcGrid);
+        document.getElementById('ecSynthesisScope').addEventListener('change', _ecRefreshSynthesisScopeControls);
+        document.getElementById('ecSynthesisTarget').addEventListener('change', () => {
+            // Keep tooltip/title text current after selection changes.
+            applyControlTooltips(document.getElementById('tab-edit-content'));
+        });
+        document.getElementById('ecDisplayAllEntries').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecDisplayTemplateEntries').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecTemplateSelect').addEventListener('change', () => {
+            const hasManual = !!_ecManualTemplatePath();
+            if (hasManual) {
+                const rb = document.getElementById('ecDisplayTemplateEntries');
+                if (rb) rb.checked = true;
+            }
+            _renderEcGrid();
+        });
+        document.getElementById('ecSortByTopic').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecSortInTemplateOrder').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecLevelSpecific').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecLevelUsDefault').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecLevelGlobalDefault').addEventListener('change', _renderEcGrid);
+        document.getElementById('btnCRAccept').addEventListener('click', () => _saveCheckReview('accepted'));
+        document.getElementById('btnCRAcceptEdits').addEventListener('click', () => _saveCheckReview('accepted_with_edits'));
+        document.getElementById('btnCRReject').addEventListener('click', () => _saveCheckReview('rejected'));
+        document.getElementById('btnCRDefer').addEventListener('click', () => _saveCheckReview('deferred'));
+        document.getElementById('btnSaveContextEntryParams').addEventListener('click', _saveContextEntryParamsFromDialog);
+        document.getElementById('btnCepPrev').addEventListener('click', () => _contextEntryNavigate(-1));
+        document.getElementById('btnCepNext').addEventListener('click', () => _contextEntryNavigate(1));
+        document.getElementById('btnSaveTopicCategoryDescriptions').addEventListener('click', _saveTopicCategoryDescriptionsFromDialog);
+        document.getElementById('cepEditTopicDescription').addEventListener('input', () => {
+            _updateTopicCategorySaveButtonState();
+            _updateContextEntryParamsSaveButtonState();
+        });
+        document.getElementById('cepEditCategoryDescription').addEventListener('input', () => {
+            _updateTopicCategorySaveButtonState();
+            _updateContextEntryParamsSaveButtonState();
+        });
+        [
+            'cepParamPurpose',
+            'cepParamPlacement',
+            'cepParamMinWords',
+            'cepParamMaxWords',
+            'cepParamStructure',
+            'cepParamMustInclude',
+            'cepParamMustAvoid',
+            'cepParamVariableFocus',
+        ].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', _updateContextEntryParamsSaveButtonState);
+            el.addEventListener('change', _updateContextEntryParamsSaveButtonState);
+        });
+
+        $('#checkReviewModal').on('hidden.bs.modal', function() {
+            const rtn = _pendingPreviewReturnAfterSourceReview;
+            if (!rtn || !rtn.path) return;
+            _pendingPreviewReturnAfterSourceReview = null;
+            setTimeout(() => {
+                openReferencePreview(
+                    rtn.scope || 'author',
+                    rtn.path || '',
+                    parseInt(rtn.line || 1, 10) || 1,
+                    rtn.topic_key || '',
+                    rtn.source_tab || 'deps',
+                    rtn.jurisdiction || '',
+                    rtn.base_jurisdiction || ''
+                );
+            }, 80);
+        });
+
+        $('#contextEntryParamsModal').on('hidden.bs.modal', function() {
+            _activeContextEntryParamsEditor = null;
+            _contextEntryParamsBaselineSig = '';
+            _updateContextEntryParamsSaveButtonState();
+            _updateTopicCategorySaveButtonState();
+        });
+
+        // -- CACHE -----------------------------------------------------------------
+        let cacheLoaded = false;
+        let occurrenceCacheLoaded = false;
+        async function loadCacheStats() {
+            try {
+                const data = await call('getCacheStats');
+                document.getElementById('cacheStatsWrap').innerHTML =
+                    '<table class="table table-sm lp-admin-table" style="max-width:500px"><tbody>' +
+                    '<tr><th>Files</th><td>' + data.count + '</td></tr>' +
+                    '<tr><th>Total size</th><td>' + (data.bytes / 1024).toFixed(1) + ' KB</td></tr>' +
+                    '<tr><th>Oldest entry</th><td>' + fmtDate(data.oldest) + '</td></tr>' +
+                    '<tr><th>Newest entry</th><td>' + fmtDate(data.newest) + '</td></tr>' +
+                    '</tbody></table>';
+                cacheLoaded = true;
+            } catch (e) {
+                document.getElementById('cacheStatsWrap').innerHTML =
+                    '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('cache_stats', e.message)) + '</div>';
+            }
+        }
+
+        document.getElementById('btnClearCache').addEventListener('click', async () => {
+            if (!confirm('Clear ALL AI zone cache entries? Context Entry files are NOT affected.')) return;
+            try {
+                const r = await call('clearCache');
+                alert('Cleared ' + r.deleted_files + ' cache file(s).');
+                loadCacheStats();
+            } catch (e) {
+                alert(_friendlyActionError('cache_clear', e.message));
+            }
+        });
+
+        function _occCacheFilterParams() {
+            return {
+                template_path: (document.getElementById('occCacheTemplateFilter')?.value || '').trim(),
+                jurisdiction: (document.getElementById('occCacheJurisdictionFilter')?.value || '').trim(),
+                topic_key: (document.getElementById('occCacheTopicFilter')?.value || '').trim(),
+                limit: parseInt(document.getElementById('occCacheLimit')?.value || '0', 10) || 0,
+            };
+        }
+
+        function _applyActivePreviewToOccurrenceCacheFilters() {
+            const ap = _activeReferencePreview;
+            if (!ap) return false;
+
+            const selectedRef = ap.selected_ref || _findActivePreviewRef() || null;
+            const templatePath = String(ap.path || '').trim();
+            const topicKey = String((selectedRef && selectedRef.topic_key) || ap.topic_key || '').trim();
+            const jurisdiction = String((selectedRef && selectedRef.resolved_jurisdiction) || ap.jurisdiction || _previewJurisdiction || '').trim().toLowerCase();
+
+            if (!templatePath && !topicKey && !jurisdiction) {
+                return false;
+            }
+
+            const templateInput = document.getElementById('occCacheTemplateFilter');
+            const topicInput = document.getElementById('occCacheTopicFilter');
+            const jurisdictionInput = document.getElementById('occCacheJurisdictionFilter');
+            if (templateInput && templatePath) templateInput.value = templatePath;
+            if (topicInput && topicKey) topicInput.value = topicKey;
+            if (jurisdictionInput && jurisdiction) jurisdictionInput.value = jurisdiction;
+
+            return true;
+        }
+
+        function _renderOccurrenceCacheRows(entries) {
+            if (!Array.isArray(entries) || entries.length === 0) {
+                return '<div class="text-muted">No occurrence-cache entries matched current filters.</div>';
+            }
+            const rows = entries.map(row => {
+                const tpl = escapeHtml(String(row.template_path || ''));
+                const topic = escapeHtml(String(row.topic_key || ''));
+                const j = escapeHtml(String(row.jurisdiction || ''));
+                const ver = escapeHtml(String(row.version || ''));
+                const ts = fmtDate(String(row.generated_at || ''));
+                const line = Number(row.line || 0);
+                const key = escapeHtml(String(row.occurrence_key || ''));
+                return '<tr>' +
+                    '<td><code>' + key + '</code></td>' +
+                    '<td><code>' + topic + '</code></td>' +
+                    '<td><code>' + j + '</code></td>' +
+                    '<td><code>' + tpl + '</code>' + (line > 0 ? ' <span class="text-muted">#L' + line + '</span>' : '') + '</td>' +
+                    '<td><code>' + ver + '</code></td>' +
+                    '<td>' + ts + '</td>' +
+                    '</tr>';
+            }).join('');
+
+            return '<div class="table-responsive"><table class="table table-sm lp-admin-table">' +
+                '<thead><tr><th>Occurrence</th><th>Topic</th><th>Jurisdiction</th><th>Template</th><th>Version</th><th>Generated</th></tr></thead>' +
+                '<tbody>' + rows + '</tbody></table></div>';
+        }
+
+        async function loadOccurrenceCacheList() {
+            const wrap = document.getElementById('occurrenceCacheWrap');
+            if (!wrap) return;
+            wrap.innerHTML = '<div class="lp-loading">Loading occurrence-cache entries…</div>';
+            try {
+                const params = _occCacheFilterParams();
+                const data = await call('listOccurrenceCache', params);
+                wrap.innerHTML = '<div class="mb-2 text-muted">Matches: ' + escapeHtml(String(data.count || 0)) + '</div>' +
+                    _renderOccurrenceCacheRows(data.entries || []);
+                occurrenceCacheLoaded = true;
+            } catch (e) {
+                wrap.innerHTML = '<div class="alert alert-danger">' + escapeHtml(e.message || 'Failed to load occurrence cache.') + '</div>';
+            }
+        }
+
+        document.getElementById('btnListOccurrenceCache').addEventListener('click', async () => {
+            await loadOccurrenceCacheList();
+        });
+
+        document.getElementById('btnUsePreviewOccurrenceCache').addEventListener('click', async () => {
+            const applied = _applyActivePreviewToOccurrenceCacheFilters();
+            if (!applied) {
+                alert('No active preview context found. Open a dependency reference preview first.');
+                return;
+            }
+            await loadOccurrenceCacheList();
+        });
+
+        document.getElementById('btnClearOccurrenceCache').addEventListener('click', async () => {
+            const params = _occCacheFilterParams();
+            const dryRun = !!document.getElementById('occCacheDryRun')?.checked;
+            if (!dryRun && !confirm('Delete occurrence-cache entries matching current filters?')) return;
+            try {
+                const result = await call('clearOccurrenceCache', Object.assign({}, params, {
+                    dry_run: dryRun ? 1 : 0,
+                }));
+                const msg = dryRun ?
+                    ('Dry run: matched ' + (result.matched || 0) + ' file(s).') :
+                    ('Deleted ' + (result.deleted || 0) + ' of ' + (result.matched || 0) + ' matched file(s).');
+                alert(msg);
+                await loadOccurrenceCacheList();
+            } catch (e) {
+                alert(escapeHtml(e.message || 'Failed to clear occurrence cache.'));
+            }
+        });
+
+        // -- AUDIT LOG -------------------------------------------------------------
+        function _formatBytes(bytes) {
+            const n = Number(bytes || 0);
+            if (!Number.isFinite(n) || n <= 0) return '0 B';
+            const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+            let v = n;
+            let i = 0;
+            while (v >= 1024 && i < units.length - 1) {
+                v /= 1024;
+                i++;
+            }
+            return (i === 0 ? String(Math.round(v)) : v.toFixed(1)) + ' ' + units[i];
+        }
+
+        async function loadAuditStorageStats() {
+            const wrap = document.getElementById('auditStorageStatsWrap');
+            if (!wrap) return;
+            wrap.innerHTML = '<div class="lp-loading">Loading audit storage stats…</div>';
+            try {
+                const data = await call('getAuditStorageStats');
+                const years = Array.isArray(data.archived_years) && data.archived_years.length ?
+                    data.archived_years.join(', ') : 'none';
+
+                wrap.innerHTML =
+                    '<div class="border rounded p-2" style="background:#f8f9fb">' +
+                    '<div class="font-weight-bold mb-2">Audit Storage</div>' +
+                    '<div class="d-flex flex-wrap" style="gap:18px;font-size:0.9em">' +
+                    '<div><strong>Active monthly files:</strong> ' + escapeHtml(String(data.active_files || 0)) + '</div>' +
+                    '<div><strong>Active size:</strong> ' + escapeHtml(_formatBytes(data.active_bytes || 0)) + '</div>' +
+                    '<div><strong>Archived yearly files:</strong> ' + escapeHtml(String(data.archived_files || 0)) + '</div>' +
+                    '<div><strong>Archive size:</strong> ' + escapeHtml(_formatBytes(data.archived_bytes || 0)) + '</div>' +
+                    '<div><strong>Total:</strong> ' + escapeHtml(_formatBytes(data.total_bytes || 0)) + '</div>' +
+                    '</div>' +
+                    '<div class="text-muted mt-1" style="font-size:0.84em">' +
+                    'Active range: ' + fmtDate(data.active_oldest || '') + ' to ' + fmtDate(data.active_newest || '') +
+                    ' · Archived years: ' + escapeHtml(years) +
+                    '</div>' +
+                    '</div>';
+            } catch (e) {
+                wrap.innerHTML = '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('audit_load', e.message)) + '</div>';
+            }
+        }
+
+        // aiCheckStarted/aiCheckCompleted are emitted for three functionally
+        // different operations (fast no-AI relevance check, full legacy pass,
+        // and AI language synthesis) that otherwise look identical in the raw
+        // event name. Translate the run_mode captured in details into a clear
+        // label so the audit trail distinguishes them at a glance.
+        function _auditRunModeLabel(runMode) {
+            const mode = String(runMode || '').trim();
+            if (mode === 'evidence_only') return 'Source Relevance Check';
+            if (mode === 'synthesis_only') return 'Language Synthesis';
+            if (mode === 'full') return 'Full Check (legacy)';
+            return '';
+        }
+
+        async function loadAudit() {
+            const limit = parseInt(document.getElementById('auditLimit').value, 10) || 100;
+            const jKey = document.getElementById('auditJurisdiction').value;
+            const wrap = document.getElementById('auditWrap');
+            wrap.innerHTML = '<div class="lp-loading">Loading…</div>';
+            loadAuditStorageStats();
+            try {
+                const data = await call('getAuditLog', {
+                    limit,
+                    jurisdiction: jKey
+                });
+                if (!data.entries.length) {
+                    wrap.innerHTML = '<p class="text-muted">No audit entries' +
+                        (jKey ? ' for ' + escapeHtml(jKey) : '') + '.</p>';
+                    return;
+                }
+                let h = '<div style="max-height:60vh; overflow-y:auto; border:1px solid #dee2e6; border-radius:4px">';
+                for (const e of data.entries) {
+                    const isCheckEvent = e.event === 'aiCheckStarted' || e.event === 'aiCheckCompleted';
+                    const modeLabel = isCheckEvent ? _auditRunModeLabel(e.details && e.details.run_mode) : '';
+                    const modeBadge = modeLabel ? ' <span class="badge badge-light border">' + escapeHtml(modeLabel) + '</span>' : '';
+                    h += '<div class="lp-audit-row">' +
+                        '<span class="ts">' + fmtDate(e.ts) + '</span> ' +
+                        '<span class="event">' + escapeHtml(e.event) + '</span>' + modeBadge + ' ' +
+                        '<span>by uid=' + e.uid + ' (' + escapeHtml(e.email) + ')</span><br>' +
+                        '<span style="color:#666">' + escapeHtml(JSON.stringify(e.details)) + '</span>' +
+                        '</div>';
+                }
+                h += '</div><p class="text-muted mt-2">Showing ' + data.entries.length + ' entries.</p>';
+                wrap.innerHTML = h;
+            } catch (e) {
+                wrap.innerHTML = '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('audit_load', e.message)) + '</div>';
+            }
+        }
+        document.getElementById('btnRefreshAudit').addEventListener('click', loadAudit);
+
+        // -- ROLLOUT ARTIFACTS ----────────────────────────────────────────────
+        let _lastSystemRecordsUpdateSummary = null;
+
+        document.getElementById('rolloutBatchProfile').addEventListener('change', function() {
+            document.getElementById('rolloutBatchCustom').value = '';
+        });
+        document.getElementById('rolloutBatchCustom').addEventListener('input', function() {
+            document.getElementById('rolloutBatchProfile').value = '';
+        });
+
+        async function runRolloutArtifactsUpdate(buttonEl) {
+            const profileVal = document.getElementById('rolloutBatchProfile').value;
+            const customVal = document.getElementById('rolloutBatchCustom').value.trim();
+            let batchSize = 150;
+            if (customVal && /^\d+$/.test(customVal)) {
+                batchSize = Math.max(25, Math.min(5000, parseInt(customVal, 10)));
+            } else if (profileVal) {
+                batchSize = parseInt(profileVal, 10);
+            }
+
+            const resultWrap = document.getElementById('rolloutResultWrap');
+            const inlineStatus = document.getElementById('updateSystemRecordsInlineStatus');
+            const btn = buttonEl || document.getElementById('btnRegenerateRollout');
+            const btnSources = document.getElementById('btnRegenerateRollout');
+            const btnTopics = document.getElementById('btnUpdateAfterTopicChange');
+            const updateButtons = [btnSources, btnTopics].filter(Boolean);
+            const prevStates = updateButtons.map(b => ({
+                el: b,
+                html: b.innerHTML,
+                disabled: b.disabled
+            }));
+
+            updateButtons.forEach(b => {
+                b.disabled = true;
+                b.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Updating…';
+            });
+
+            if (inlineStatus) {
+                inlineStatus.className = 'text-info';
+                inlineStatus.style.display = 'block';
+                inlineStatus.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Updating system records…';
+            }
+            resultWrap.textContent = '';
+            resultWrap.style.display = 'none';
+
+            try {
+                const result = await call('regenerateRolloutArtifacts', {
+                    batch_size: batchSize
+                });
+                let msg = `<strong>✓ Update completed</strong><br>`;
+                msg += `Batch size: ${result.batch_size}<br>`;
+                msg += `Scope rows: ${result.scope_rows} | Queue rows: ${result.queue_rows} | Batches: ${result.batches_created}<br>`;
+                if (typeof result.scaffold_created !== 'undefined') {
+                    msg += `Context Entry scaffolds: created ${Number(result.scaffold_created || 0)}, already present ${Number(result.scaffold_existing || 0)}, errors ${Number(result.scaffold_error_count || 0)}<br>`;
+                }
+                msg += `Artifacts: ${(result.artifacts_updated || []).join(', ')}<br>`;
+                resultWrap.innerHTML = msg;
+                resultWrap.style.display = 'block';
+                resultWrap.className = 'text-success';
+
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                _lastSystemRecordsUpdateSummary = {
+                    scaffold_created: Number(result.scaffold_created || 0),
+                    scaffold_existing: Number(result.scaffold_existing || 0),
+                    scaffold_error_count: Number(result.scaffold_error_count || 0),
+                    completed_at: now.toISOString().slice(0, 10) + ' ' + hh + ':' + mm,
+                    notedInSynthesisAlert: false,
+                };
+
+                if (inlineStatus) {
+                    const scaffoldSummary = (typeof result.scaffold_created !== 'undefined') ?
+                        (', Scaffolds created: ' + Number(result.scaffold_created || 0)) :
+                        '';
+                    inlineStatus.className = 'text-success';
+                    inlineStatus.style.display = 'block';
+                    inlineStatus.innerHTML = '<i class="fa fa-check-circle"></i> System records updated. Scope rows: ' +
+                        Number(result.scope_rows || 0) + ', Queue rows: ' + Number(result.queue_rows || 0) +
+                        ', Batches: ' + Number(result.batches_created || 0) + scaffoldSummary + '.';
+                }
+
+                // Refresh Topics table so newly scaffolded default files are
+                // visible immediately without a manual page/table refresh.
+                try {
+                    // Template-mode display relies on dependency index metadata.
+                    // Force-refresh that cache first so newly added/renamed keys
+                    // can appear in template-filtered Topics views immediately.
+                    try {
+                        await loadDependencyIndex(true);
+                    } catch (_) {}
+
+                    if (_ecState && _ecState.initialised) {
+                        const topicJ = String((_ecState && _ecState.jurisdiction) || _previewJurisdiction || '').trim();
+                        if (topicJ) {
+                            await ecLoadContentGrid(topicJ);
+                        } else {
+                            await ecLoadJurisdictions();
+                        }
+                    }
+                } catch (_) {}
+            } catch (e) {
+                resultWrap.innerHTML = `<strong style="color:#dc3545">✗ Error:</strong> ${escapeHtml(e.message)}`;
+                resultWrap.style.display = 'block';
+                resultWrap.className = 'text-danger';
+
+                if (inlineStatus) {
+                    inlineStatus.className = 'text-danger';
+                    inlineStatus.style.display = 'block';
+                    inlineStatus.innerHTML = '<i class="fa fa-exclamation-triangle"></i> Update failed: ' + escapeHtml(e.message || 'Unknown error');
+                }
+            } finally {
+                prevStates.forEach(s => {
+                    s.el.disabled = s.disabled;
+                    s.el.innerHTML = '<i class="fa fa-refresh"></i> Update System Records';
+                });
+            }
+        }
+
+        function _showPostChangeUpdatePrompt(operationLabel) {
+            const op = String(operationLabel || 'Operation').trim() || 'Operation';
+            return new Promise((resolve) => {
+                _ecShowDialog({
+                    title: 'Update System Records Required',
+                    width: 'min(92vw, 700px)',
+                    bodyHtml: '<p class="mb-2"><strong>' + escapeHtml(op) + ' successful.</strong></p>' +
+                        '<p class="mb-2">You must now run the required update so the system recognizes this change.</p>' +
+                        '<p class="mb-0 text-muted" style="font-size:0.9em">If you skip this step, system records and research lists may remain out of date.</p>',
+                    buttons: [{
+                            text: 'Cancel',
+                            class: 'btn btn-outline-secondary',
+                            onClick: () => {
+                                const proceedWithoutUpdate = confirm(
+                                    'Warning: this change may not be fully recognized until you run the required update.\n\nContinue without updating now?'
+                                );
+                                if (!proceedWithoutUpdate) return;
+                                _ecDismissDialogOverlayOnly();
+                                resolve(false);
+                            },
+                        },
+                        {
+                            text: 'Update',
+                            class: 'btn btn-primary',
+                            default: true,
+                            onClick: async () => {
+                                _ecDismissDialogOverlayOnly();
+                                try {
+                                    const sourcesTab = document.querySelector('#lpTabs a[href="#tab-sources"]');
+                                    if (sourcesTab && window.jQuery) {
+                                        window.jQuery(sourcesTab).tab('show');
+                                    }
+                                    await runRolloutArtifactsUpdate(document.getElementById('btnRegenerateRollout'));
+                                    resolve(true);
+                                } catch (e) {
+                                    alert('Update failed: ' + (e && e.message ? e.message : String(e)));
+                                    resolve(false);
+                                }
+                            },
+                        },
+                    ],
+                });
+            });
+        }
+
+        document.getElementById('btnRegenerateRollout').addEventListener('click', async (evt) => {
+            await runRolloutArtifactsUpdate(evt.currentTarget);
+        });
+
+        const btnUpdateAfterTopicChange = document.getElementById('btnUpdateAfterTopicChange');
+        if (btnUpdateAfterTopicChange) {
+            btnUpdateAfterTopicChange.addEventListener('click', async (evt) => {
+                await runRolloutArtifactsUpdate(evt.currentTarget);
+            });
+        }
+
+        document.getElementById('btnBuildSourceBatches').addEventListener('click', async () => {
+            const profileVal = document.getElementById('rolloutBatchProfile').value;
+            const customVal = document.getElementById('rolloutBatchCustom').value.trim();
+            let batchSize = 150;
+            if (customVal && /^\d+$/.test(customVal)) {
+                batchSize = Math.max(25, Math.min(5000, parseInt(customVal, 10)));
+            } else if (profileVal) {
+                batchSize = parseInt(profileVal, 10);
+            }
+
+            const resultWrap = document.getElementById('rolloutResultWrap');
+            const btn = document.currentTarget || document.getElementById('btnBuildSourceBatches');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Building…';
+            resultWrap.textContent = '';
+            resultWrap.style.display = 'none';
+
+            try {
+                const result = await call('buildSourceResearchBatches', {
+                    batch_size: batchSize
+                });
+                let msg = `<strong>✓ Source batch files created</strong><br>`;
+                msg += `Batch size: ${result.batch_size}<br>`;
+                msg += `US rows: ${result.us_rows_total} | Batches generated: ${result.batches_generated}<br>`;
+                msg += `Artifacts: ${(result.artifacts_updated || []).join(', ')}<br>`;
+                resultWrap.innerHTML = msg;
+                resultWrap.style.display = 'block';
+                resultWrap.className = 'text-success';
+            } catch (e) {
+                resultWrap.innerHTML = `<strong style="color:#dc3545">✗ Error:</strong> ${escapeHtml(e.message)}`;
+                resultWrap.style.display = 'block';
+                resultWrap.className = 'text-danger';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa fa-cubes"></i> Build Source Batches';
+            }
+        });
+
+        // -- DEPENDENCY INDEX -----------------------------------------------------
+        let depsLoaded = false;
+        let _depsData = null;
+        let _depsLastLoadedAt = 0;
+        let _depsLoadInFlight = false;
+
+        function _depsTimedCall(force, timeoutMs = 12000) {
+            const depsJurisdiction = (_ecState && _ecState.jurisdiction) ? _ecState.jurisdiction : (_previewJurisdiction || '');
+            return Promise.race([
+                call('getDependencyIndex', {
+                    force: force ? 1 : 0,
+                    jurisdiction: depsJurisdiction,
+                }),
+                new Promise((_, reject) => {
+                    setTimeout(() => reject(new Error('Dependency index request timed out.')), timeoutMs);
+                })
+            ]);
+        }
+
+        function _getFilteredDepsData() {
+            const filter = (document.getElementById('depsDocFilter').value || '').trim().toLowerCase();
+            const docs = (_depsData && _depsData.documents ? _depsData.documents : []).filter(d => {
+                if (!filter) return true;
+                const topics = (d.topics || []).join(' ');
+                const refs = (d.references || []).map(r => (r.topic_key || '') + ' L' + String(r.line || '')).join(' ');
+                const hay = ((d.document_id || '') + ' ' + (d.path || '') + ' ' + topics + ' ' + refs).toLowerCase();
+                return hay.includes(filter);
+            });
+
+            const resources = (_depsData && _depsData.resources ? _depsData.resources : []).filter(r => {
+                if (!filter) return true;
+                const docs = (r.documents || []).map(d => (d.document_id || '') + ' ' + (d.path || '') + ' L' + (d.lines || []).join('|')).join(' ');
+                const hay = ((r.topic_key || '') + ' ' + docs).toLowerCase();
+                return hay.includes(filter);
+            });
+            return {
+                filter,
+                docs,
+                resources,
+            };
+        }
+
+        function _sortedUniquePositiveLines(values) {
+            const out = [];
+            const seen = new Set();
+            (Array.isArray(values) ? values : []).forEach(v => {
+                const n = Number(v || 0);
+                if (!Number.isFinite(n) || n <= 0) return;
+                if (seen.has(n)) return;
+                seen.add(n);
+                out.push(n);
+            });
+            out.sort((a, b) => a - b);
+            return out;
+        }
+
+        function _normalizeDependencyResources(resources) {
+            const list = Array.isArray(resources) ? resources : [];
+            return list.map(resource => {
+                const docs = Array.isArray(resource?.documents) ? resource.documents : [];
+                const byDoc = new Map();
+
+                docs.forEach(doc => {
+                    const scope = String(doc?.scope || 'author');
+                    const path = String(doc?.path || doc?.document_id || '').trim();
+                    const documentId = String(doc?.document_id || path || '').trim();
+                    const key = [scope, path, documentId].join('|');
+
+                    if (!byDoc.has(key)) {
+                        byDoc.set(key, {
+                            scope,
+                            path,
+                            document_id: documentId,
+                            linesSet: new Set(),
+                            referencesMap: new Map(),
+                            snippet_refs: 0,
+                            section_refs: 0,
+                        });
+                    }
+
+                    const entry = byDoc.get(key);
+                    _sortedUniquePositiveLines(doc?.lines || []).forEach(line => entry.linesSet.add(line));
+
+                    const refs = Array.isArray(doc?.references) ? doc.references : [];
+                    refs.forEach(ref => {
+                        const line = Number(ref?.line || 0);
+                        if (!Number.isFinite(line) || line <= 0) return;
+                        entry.linesSet.add(line);
+                        const refKey = [
+                            String(ref?.topic_key || ''),
+                            String(ref?.kind || ''),
+                            line,
+                            String(ref?.resolved_jurisdiction || ''),
+                        ].join('|');
+                        if (!entry.referencesMap.has(refKey)) {
+                            entry.referencesMap.set(refKey, {
+                                topic_key: String(ref?.topic_key || ''),
+                                kind: String(ref?.kind || ''),
+                                line,
+                                resolved_jurisdiction: String(ref?.resolved_jurisdiction || ''),
+                            });
+                        }
+                    });
+
+                    entry.snippet_refs = Math.max(entry.snippet_refs, Number(doc?.snippet_refs || 0));
+                    entry.section_refs = Math.max(entry.section_refs, Number(doc?.section_refs || 0));
+                });
+
+                const mergedDocs = Array.from(byDoc.values()).map(entry => {
+                    const lines = Array.from(entry.linesSet).sort((a, b) => a - b);
+                    const references = Array.from(entry.referencesMap.values()).sort((a, b) => {
+                        const lineDiff = Number(a?.line || 0) - Number(b?.line || 0);
+                        if (lineDiff !== 0) return lineDiff;
+                        return String(a?.topic_key || '').localeCompare(String(b?.topic_key || ''));
+                    });
+                    return {
+                        scope: entry.scope,
+                        path: entry.path,
+                        document_id: entry.document_id,
+                        lines,
+                        references,
+                        snippet_refs: entry.snippet_refs,
+                        section_refs: entry.section_refs,
+                    };
+                });
+
+                const normalized = {
+                    ...(resource || {}),
+                    documents: mergedDocs,
+                };
+
+                normalized.docs_count = mergedDocs.length;
+                normalized.ref_count = mergedDocs.reduce((sum, doc) => sum + ((doc?.lines || []).length), 0);
+                normalized.snippet_refs = mergedDocs.reduce((sum, doc) => sum + Number(doc?.snippet_refs || 0), 0);
+                normalized.section_refs = mergedDocs.reduce((sum, doc) => sum + Number(doc?.section_refs || 0), 0);
+
+                return normalized;
+            });
+        }
+
+        function _normalizeDependencyIndexData(data) {
+            if (!data || typeof data !== 'object') return data;
+            return {
+                ...data,
+                resources: _normalizeDependencyResources(data.resources || []),
+            };
+        }
+
+        function _csvEscape(v) {
+            const s = String(v == null ? '' : v);
+            if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+            return s;
+        }
+
+        function _downloadCsv(filename, headers, rows) {
+            const lines = [headers.map(_csvEscape).join(',')];
+            for (const row of rows) {
+                lines.push(row.map(_csvEscape).join(','));
+            }
+            const blob = new Blob([lines.join('\n')], {
+                type: 'text/csv;charset=utf-8;'
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function _joinPath(root, rel) {
+            const r = String(root || '').replace(/\/+$/, '');
+            const p = String(rel || '').replace(/^\/+/, '');
+            return r + '/' + p;
+        }
+
+        function _depRefKey(scope, relPath, line, topicKey) {
+            return btoa(encodeURIComponent([scope || 'author', relPath || '', line || 1, topicKey || ''].join('|'))).replace(/[^a-zA-Z0-9]/g, '_');
+        }
+
+        function _setActiveDependencyLink(depKey) {
+            document.querySelectorAll('.dep-link-active').forEach(el => el.classList.remove('dep-link-active'));
+            document.querySelectorAll('.dep-entry-active').forEach(el => el.classList.remove('dep-entry-active'));
+            const nextKey = String(depKey || '').trim();
+            _activeDependencyLinkKey = nextKey;
+            if (!nextKey) return;
+            document.querySelectorAll('a[data-dep-key="' + nextKey + '"]').forEach(el => el.classList.add('dep-link-active'));
+            document.querySelectorAll('[data-dep-row-key="' + nextKey + '"]').forEach(el => el.classList.add('dep-entry-active'));
+        }
+
+        function _dependencyLineLink(scope, relPath, line, topicKey = '', label = '', sourceTab = 'deps', jurisdictionKey = '') {
+            if (!relPath || !line) return '';
+            const text = label || ('L' + line);
+            const escScope = encodeURIComponent(String(scope || 'author'));
+            const escPath = encodeURIComponent(String(relPath || ''));
+            const escTopic = encodeURIComponent(String(topicKey || ''));
+            const escSourceTab = encodeURIComponent(String(sourceTab || 'deps'));
+            const escJurisdiction = encodeURIComponent(String(jurisdictionKey || ''));
+            const lineNum = parseInt(line, 10) || 1;
+            const depKey = _depRefKey(scope || 'author', relPath, lineNum, topicKey || '');
+            const linkId = _depLinkId(scope || 'author', relPath, lineNum, topicKey || '', sourceTab || 'deps');
+            const escDepKey = encodeURIComponent(depKey);
+            const jKey = String(jurisdictionKey || '').toLowerCase().trim();
+            const levelClass = (jKey.endsWith('/default') && jKey !== 'global/default') ? 'dep-link-us-default' : (jKey === 'global/default' ? 'dep-link-global-default' : 'dep-link-specific');
+            const activeClass = (_activeDependencyLinkKey && _activeDependencyLinkKey === depKey) ? ' dep-link-active' : '';
+            return '<a id="' + linkId + '" data-dep-key="' + depKey + '" class="' + levelClass + activeClass + '" href="#" onclick="return openReferencePreviewFromLink(\'' + escScope + '\',\'' + escPath + '\',' + lineNum + ',\'' + escTopic + '\',\'' + escSourceTab + '\',\'' + escJurisdiction + '\',\'' + escDepKey + '\');">' + escapeHtml(text) + '</a>';
+        }
+
+        // Generate a stable DOM id for a dependency link so we can return to it.
+        function _depLinkId(scope, relPath, line, topicKey, sourceTag = '') {
+            const base = _depRefKey(scope, relPath, line, topicKey);
+            const suffix = String(sourceTag || '').replace(/[^a-zA-Z0-9_-]/g, '_');
+            return 'deplink_' + base + (suffix ? '_' + suffix : '');
+        }
+
+        function _previewLevelDefs(baseJKey) {
+            const preferredBase = String(baseJKey || '').trim().toLowerCase();
+            const fallbackBase = String(_ecState.jurisdiction || _previewJurisdiction || '').trim().toLowerCase();
+            let keyText = preferredBase;
+            // If caller passed only a fallback-resolved key (often global/default),
+            // preserve the operator's working jurisdiction for Local/Nation cards.
+            if (!keyText || keyText === 'global/default') {
+                if (fallbackBase && fallbackBase !== 'global/default') {
+                    keyText = fallbackBase;
+                }
+            }
+            if (!keyText) keyText = 'us/default';
+
+            const parts = keyText.split('/');
+            const country = parts[0] || 'us';
+            const region = parts[1] || 'default';
+            const nationKey = (country === 'global') ? 'us/default' : (region === 'default' ? keyText : (country + '/default'));
+            return [{
+                    id: 'local',
+                    key: keyText,
+                    title: 'Local',
+                    cardClass: 'local',
+                },
+                {
+                    id: 'us_default',
+                    key: nationKey,
+                    title: 'Nation',
+                    cardClass: 'us-default',
+                },
+                {
+                    id: 'global_default',
+                    key: 'global/default',
+                    title: 'Global',
+                    cardClass: 'global-default',
+                },
+            ].filter(item => !!item.key);
+        }
+
+        async function _previewLevelExists(topicKey, levelKey) {
+            const cacheKey = `${levelKey}|${topicKey}`;
+            if (_previewLevelExistsCache.has(cacheKey)) {
+                const cached = _previewLevelExistsCache.get(cacheKey);
+                const validUntil = Number(cached?.expiresAt || 0);
+                if (validUntil > Date.now()) {
+                    return !!cached.value;
+                }
+                _previewLevelExistsCache.delete(cacheKey);
+            }
+
+            try {
+                const result = await call('listContent', {
+                    jurisdiction: levelKey,
+                    type: 'snippet',
+                    exact: 1,
+                });
+                const exists = Array.isArray(result?.items) && result.items.some(item => String(item.topic_key || '') === String(topicKey || '') && !!item.found);
+                _previewLevelExistsCache.set(cacheKey, {
+                    value: exists,
+                    expiresAt: Date.now() + PREVIEW_LEVEL_EXISTS_TTL_MS,
+                });
+                return exists;
+            } catch (e) {
+                _previewLevelExistsCache.set(cacheKey, {
+                    value: false,
+                    expiresAt: Date.now() + PREVIEW_LEVEL_EXISTS_TTL_MS,
+                });
+                return false;
+            }
+        }
+
+        async function showReferencePreviewLevel(levelKey) {
+            const ap = _activeReferencePreview;
+            if (!ap || !ap.path) return false;
+            await openReferencePreview(
+                ap.scope || 'author',
+                ap.path || '',
+                parseInt(ap.line || 1, 10) || 1,
+                ap.topic_key || '',
+                ap.source_tab || 'deps',
+                levelKey || '',
+                ap.base_jurisdiction || ap.jurisdiction || _previewJurisdiction || ''
+            );
+            return false;
+        }
+
+        function _previewTopicSequenceForTemplate(relPath, preferredScope = '') {
+            const targetPath = _ecNormalizeTemplatePath(relPath || '');
+            if (!targetPath || !_depsData || !Array.isArray(_depsData.docs)) return [];
+
+            const wantedScope = String(preferredScope || '').trim();
+            const docs = (wantedScope && _depsData.docs.some(doc => String(doc?.scope || 'author') === wantedScope)) ?
+                _depsData.docs.filter(doc => String(doc?.scope || 'author') === wantedScope) :
+                _depsData.docs;
+
+            const byTopic = new Map();
+            for (const doc of docs) {
+                const docPath = _ecNormalizeTemplatePath(doc?.path || doc?.document_id || '');
+                if (docPath !== targetPath) continue;
+                const refs = Array.isArray(doc?.references) ? doc.references : [];
+                for (const ref of refs) {
+                    const tk = String(ref?.topic_key || '').trim();
+                    const ln = Number(ref?.line || 0);
+                    if (!tk || !Number.isFinite(ln) || ln <= 0) continue;
+                    if (!byTopic.has(tk) || ln < byTopic.get(tk)) byTopic.set(tk, ln);
+                }
+            }
+
+            return Array.from(byTopic.entries())
+                .map(([topic_key, line]) => ({
+                    topic_key,
+                    line
+                }))
+                .sort((a, b) => (a.line - b.line) || String(a.topic_key || '').localeCompare(String(b.topic_key || '')));
+        }
+
+        function _previewTopicSequenceForEditContent(relPath, preferredScope = '') {
+            const targetPath = _ecNormalizeTemplatePath(relPath || '');
+            if (!targetPath) return [];
+
+            const wantedScope = String(preferredScope || '').trim();
+
+            const rows = _ecSortRowsForDisplay(_ecFilteredRows());
+            const sequence = [];
+            for (const row of rows) {
+                const dep = _ecDependencyForTopic(row.topic_key);
+                const depDocs = dep && Array.isArray(dep.documents) ? dep.documents : [];
+                const docs = (wantedScope && depDocs.some(doc => String(doc?.scope || 'author') === wantedScope)) ?
+                    depDocs.filter(doc => String(doc?.scope || 'author') === wantedScope) :
+                    depDocs;
+                let bestLine = null;
+
+                for (const doc of docs) {
+                    const docPath = _ecNormalizeTemplatePath(doc?.path || doc?.document_id || '');
+                    if (docPath !== targetPath) continue;
+                    const lines = Array.isArray(doc?.lines) ? doc.lines : [];
+                    for (const line of lines) {
+                        const numericLine = Number(line || 0);
+                        if (!Number.isFinite(numericLine) || numericLine <= 0) continue;
+                        bestLine = bestLine === null ? numericLine : Math.min(bestLine, numericLine);
+                    }
+                }
+
+                if (bestLine !== null) {
+                    sequence.push({
+                        topic_key: String(row.topic_key || ''),
+                        line: bestLine,
+                    });
+                }
+            }
+
+            return sequence;
+        }
+
+        function _previewTopicSequenceFromLines(lines) {
+            const byTopic = new Map();
+            const rows = Array.isArray(lines) ? lines : [];
+            for (const row of rows) {
+                const refs = _parseLegalRefsInLine(String(row?.text || ''), '');
+                for (const ref of refs) {
+                    const tk = String(ref?.topic_key || '').trim();
+                    const ln = Number(row?.line || 0);
+                    if (!tk || !Number.isFinite(ln) || ln <= 0) continue;
+                    if (!byTopic.has(tk) || ln < byTopic.get(tk)) byTopic.set(tk, ln);
+                }
+            }
+            return Array.from(byTopic.entries())
+                .map(([topic_key, line]) => ({
+                    topic_key,
+                    line
+                }))
+                .sort((a, b) => (a.line - b.line) || String(a.topic_key || '').localeCompare(String(b.topic_key || '')));
+        }
+
+        async function _getFreshDependencyIndexForPreview(jKey = '', force = false) {
+            try {
+                const data = await call('getDependencyIndex', {
+                    jurisdiction: jKey || _previewJurisdiction || '',
+                    force: force ? 1 : 0,
+                });
+                const normalized = _normalizeDependencyIndexData(data);
+                if (normalized && Array.isArray(normalized.docs)) {
+                    _depsData = normalized;
+                }
+                return normalized;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function _findTemplateTopicLineInDeps(depData, relPath, topicKey, preferredLine = 0, preferredScope = '') {
+            const docs = depData && Array.isArray(depData.docs) ? depData.docs : [];
+            const targetPath = _ecNormalizeTemplatePath(relPath || '');
+            const desiredTopic = String(topicKey || '').trim();
+            const preferred = Number(preferredLine || 0);
+            const wantedScope = String(preferredScope || '').trim();
+            if (!targetPath || !desiredTopic) return null;
+
+            let bestLine = null;
+            let bestDist = Number.MAX_SAFE_INTEGER;
+
+            const candidateDocs = (wantedScope && docs.some(doc => String(doc?.scope || 'author') === wantedScope)) ?
+                docs.filter(doc => String(doc?.scope || 'author') === wantedScope) :
+                docs;
+
+            for (const doc of candidateDocs) {
+                const docPath = _ecNormalizeTemplatePath(doc?.path || doc?.document_id || '');
+                if (docPath !== targetPath) continue;
+                const refs = Array.isArray(doc?.references) ? doc.references : [];
+                for (const ref of refs) {
+                    if (String(ref?.topic_key || '') !== desiredTopic) continue;
+                    const ln = Number(ref?.line || 0);
+                    if (!Number.isFinite(ln) || ln <= 0) continue;
+                    const dist = preferred > 0 ? Math.abs(ln - preferred) : ln;
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        bestLine = ln;
+                    }
+                }
+            }
+
+            return bestLine;
+        }
+
+        function _previewTargetHasTopicRef(row, topicKey) {
+            if (!row) return false;
+            const desiredTopic = String(topicKey || '').trim();
+            if (!desiredTopic) return true;
+
+            const resolvedRefs = Array.isArray(row.resolved_refs) ? row.resolved_refs : [];
+            if (resolvedRefs.some(ref => String(ref?.topic_key || '') === desiredTopic)) return true;
+
+            const parsed = _parseLegalRefsInLine(String(row.text || ''), desiredTopic);
+            return parsed.length > 0;
+        }
+
+        function _findTopicLineInPreviewLines(lines, topicKey, preferredLine = 0) {
+            const desiredTopic = String(topicKey || '').trim();
+            const rows = Array.isArray(lines) ? lines : [];
+            const preferred = Number(preferredLine || 0);
+            if (!desiredTopic || !rows.length) return null;
+
+            let bestLine = null;
+            let bestDist = Number.MAX_SAFE_INTEGER;
+
+            const checkRow = row => {
+                const lineNo = Number(row?.line || 0);
+                if (!Number.isFinite(lineNo) || lineNo <= 0) return;
+
+                const resolvedRefs = Array.isArray(row?.resolved_refs) ? row.resolved_refs : [];
+                const hasResolved = resolvedRefs.some(ref => String(ref?.topic_key || '') === desiredTopic);
+                const hasParsed = !hasResolved && _parseLegalRefsInLine(String(row?.text || ''), desiredTopic).length > 0;
+                if (!hasResolved && !hasParsed) return;
+
+                const dist = preferred > 0 ? Math.abs(lineNo - preferred) : lineNo;
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    bestLine = lineNo;
+                }
+            };
+
+            rows.forEach(checkRow);
+            return bestLine;
+        }
+
+        async function previewNavigateTopic(offset) {
+            const ap = _activeReferencePreview;
+            if (!ap || !Array.isArray(ap.topic_sequence) || !ap.topic_sequence.length) return false;
+            const cur = Number(ap.topic_index || 0);
+            const next = cur + Number(offset || 0);
+            if (next < 0 || next >= ap.topic_sequence.length) return false;
+            const item = ap.topic_sequence[next];
+            if (!item) return false;
+
+            await openReferencePreview(
+                ap.scope || 'author',
+                ap.path || '',
+                parseInt(item.line || ap.line || 1, 10) || 1,
+                item.topic_key || '',
+                ap.source_tab || 'deps',
+                ap.jurisdiction || '',
+                ap.base_jurisdiction || ap.jurisdiction || _previewJurisdiction || ''
+            );
+            return false;
+        }
+
+        async function openSourceReviewForPreviewLevel(levelKey) {
+            const ap = _activeReferencePreview;
+            const ref = _findActivePreviewRef();
+            const topicKey = String((ref && ref.topic_key) || ap?.topic_key || '').trim();
+            const jKey = String(levelKey || ap?.jurisdiction || '').trim().toLowerCase();
+
+            if (!ap || !jKey) {
+                alert('No preview context is currently active.');
+                return false;
+            }
+            if (!topicKey) {
+                alert('Unable to determine Topic/Subtopic for this preview line.');
+                return false;
+            }
+
+            showSourcesDetailPane();
+
+            const layerSel = document.getElementById('sourcesLayer');
+            if (layerSel) {
+                const desiredLayer = _ecCurrentLayer();
+                if (desiredLayer && layerSel.value !== desiredLayer) {
+                    layerSel.value = desiredLayer;
+                }
+            }
+
+            const filterInput = document.getElementById('sourcesFilter');
+            if (filterInput) {
+                filterInput.value = jKey;
+            }
+            renderSourcesAccordion();
+
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].open = true;
+
+            await _loadJurisdictionSources(jKey);
+            await _loadCheckResults(jKey, true);
+
+            const state = _srcAccordionState[jKey] || {};
+            const records = Array.isArray(state.checkRun?.records) ? state.checkRun.records : [];
+            const topicRecords = records.filter(r => String(r?.entity?.topic_key || '') === topicKey);
+
+            if (!topicRecords.length) {
+                _toggleCheckPanel(jKey, true);
+                alert('No review records found for topic "' + topicKey + '" at ' + jKey + '. Run source verification first, then review results.');
+                return false;
+            }
+
+            const preferred = topicRecords.find(r => String(r?.decision || '') === 'deferred') || topicRecords[0];
+            const sourceIndex = Number.isInteger(preferred?.source_index) ? preferred.source_index : null;
+            if (sourceIndex !== null) {
+                _showSourceResults(jKey, sourceIndex, true);
+            } else {
+                _toggleCheckPanel(jKey, true);
+            }
+
+            _pendingPreviewReturnAfterSourceReview = {
+                scope: ap.scope || 'author',
+                path: ap.path || '',
+                line: parseInt(ap.line || 1, 10) || 1,
+                topic_key: ap.topic_key || topicKey,
+                source_tab: ap.source_tab || 'deps',
+                jurisdiction: jKey,
+                base_jurisdiction: ap.base_jurisdiction || ap.jurisdiction || '',
+            };
+
+            // Close preview pane first so Bootstrap review modal is not
+            // visually blocked behind the custom preview overlay/pane.
+            closeReferencePreview();
+            _openCheckReview(jKey, String(preferred.record_id || ''));
+            return false;
+        }
+
+        async function editReferencePreviewLevel(levelKey) {
+            const ap = _activeReferencePreview;
+            const ref = _findActivePreviewRef();
+            if (!ap) {
+                alert('No reference preview is currently active.');
+                return false;
+            }
+
+            const topicKey = String((ref && ref.topic_key) || ap.topic_key || '').trim();
+            if (!topicKey) {
+                alert('Unable to determine Topic/Subtopic for this reference.');
+                return false;
+            }
+
+            const editTabLink = document.querySelector('#lpTabs a[href="#tab-edit-content"]');
+            if (editTabLink) {
+                $(editTabLink).tab('show');
+            }
+
+            ecInitTab();
+            if (!_ecState.jurisdiction) {
+                await ecLoadJurisdictions();
+            }
+
+            const selectedPreviewJurisdiction = String(levelKey || ap.jurisdiction || '').trim().toLowerCase();
+
+            _ecState.returnToPreviewAfterSave = {
+                scope: ap.scope || 'author',
+                path: ap.path || '',
+                line: parseInt(ap.line || 1, 10) || 1,
+                topic_key: ap.topic_key || topicKey,
+                source_tab: ap.source_tab || 'deps',
+                jurisdiction: selectedPreviewJurisdiction,
+                base_jurisdiction: ap.base_jurisdiction || ap.jurisdiction || '',
+            };
+            _ecState.returnToPreviewOnCancel = {
+                scope: ap.scope || 'author',
+                path: ap.path || '',
+                line: parseInt(ap.line || 1, 10) || 1,
+                topic_key: ap.topic_key || topicKey,
+                source_tab: ap.source_tab || 'deps',
+                jurisdiction: selectedPreviewJurisdiction,
+                base_jurisdiction: ap.base_jurisdiction || ap.jurisdiction || '',
+            };
+
+            await _ecOpenCell('snippet', topicKey, levelKey || _ecState.jurisdiction || _previewJurisdiction || '');
+            return false;
+        }
+
+        function closeReferencePreview() {
+            const pane = document.getElementById('refPreviewPane');
+            const overlay = document.getElementById('refPreviewOverlay');
+            pane.classList.remove('show');
+            overlay.classList.remove('show');
+            pane.setAttribute('aria-hidden', 'true');
+            _syncPreviewEditButton();
+        }
+
+        function _parseLegalRefsInLine(text, topicKeyFilter = '') {
+            const refs = [];
+            const line = String(text || '');
+            const regex = /\{legal(Snippet|Section)\("([^"]+)"\)\}/g;
+            let m;
+            while ((m = regex.exec(line)) !== null) {
+                const kind = String(m[1] || '').toLowerCase() === 'section' ? 'section' : 'snippet';
+                const topicKey = String(m[2] || '');
+                if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
+                refs.push({
+                    kind,
+                    topic_key: topicKey,
+                    expression: String(m[0] || ''),
+                });
+            }
+
+            const insertExpr = /\{contextTopic\("([^"]+)"(?:\s*,\s*"([^"]+)")?\)\}/g;
+            while ((m = insertExpr.exec(line)) !== null) {
+                const topicKey = String(m[1] || '');
+                if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
+                refs.push({
+                    kind: 'snippet',
+                    topic_key: topicKey,
+                    expression: String(m[0] || ''),
+                });
+            }
+
+            const canonical = /\{contextTopic\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/g;
+            while ((m = canonical.exec(line)) !== null) {
+                const topicKey = String(m[1] || '');
+                if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
+                refs.push({
+                    kind: 'snippet',
+                    topic_key: topicKey,
+                    expression: String(m[0] || ''),
+                });
+            }
+            return refs;
+        }
+
+        function _findActivePreviewRef() {
+            const ap = _activeReferencePreview;
+            if (!ap || !Array.isArray(ap.lines)) return null;
+            const topicFilter = String(ap.topic_key || '');
+
+            // Prefer the exact resolved reference captured for the clicked target line.
+            if (ap.selected_ref && (!topicFilter || String(ap.selected_ref.topic_key || '') === topicFilter)) {
+                return ap.selected_ref;
+            }
+
+            // Prefer backend-resolved metadata so Edit can target the actual
+            // source tier/jurisdiction that provided preview content.
+            const pickResolved = row => {
+                if (!row || !Array.isArray(row.resolved_refs)) return null;
+                const items = row.resolved_refs.filter(r => {
+                    if (!r) return false;
+                    if (topicFilter && String(r.topic_key || '') !== topicFilter) return false;
+                    return true;
+                });
+                if (!items.length) return null;
+                return items[0];
+            };
+
+            const targetLine = ap.lines.find(r => Number(r.line) === Number(ap.line));
+            if (targetLine) {
+                const resolvedRef = pickResolved(targetLine);
+                if (resolvedRef) return resolvedRef;
+                const refs = _parseLegalRefsInLine(targetLine.text || '', topicFilter);
+                if (refs.length) return refs[0];
+            }
+
+            for (const row of ap.lines) {
+                const resolvedRef = pickResolved(row);
+                if (resolvedRef) return resolvedRef;
+                const refs = _parseLegalRefsInLine(row.text || '', topicFilter);
+                if (refs.length) return refs[0];
+            }
+
+            return null;
+        }
+
+        function _syncPreviewEditButton() {
+            const btn = document.getElementById('btnRefEditLegal');
+            if (!btn) return;
+            const ref = _findActivePreviewRef();
+            if (!ref) {
+                btn.disabled = true;
+                btn.textContent = 'Edit';
+                btn.title = 'No contextTopic expression found in current preview selection.';
+                return;
+            }
+            btn.disabled = false;
+            btn.textContent = 'Edit Context Entry';
+            const kindLabel = 'Context Entry';
+            btn.title = 'Open ' + kindLabel + ' editor for ' + ref.topic_key;
+        }
+
+        async function openReferenceEditFromPreview() {
+            const ap = _activeReferencePreview;
+            const ref = _findActivePreviewRef();
+            if (!ap || !ref) {
+                alert('No editable legal reference was found in the current preview context.');
+                return;
+            }
+
+            const kind = ref.kind === 'section' ? 'section' : 'snippet';
+            const topicKey = String(ref.topic_key || '').trim();
+            if (!topicKey) {
+                alert('Unable to determine Topic/Subtopic for this reference.');
+                return;
+            }
+
+            const editTabLink = document.querySelector('#lpTabs a[href="#tab-edit-content"]');
+            if (editTabLink) {
+                $(editTabLink).tab('show');
+            }
+
+            ecInitTab();
+            if (!_ecState.jurisdiction) {
+                await ecLoadJurisdictions();
+            }
+            if (!_ecState.jurisdiction) {
+                alert('No jurisdiction is selected for Edit Content.');
+                return;
+            }
+
+            _ecState.returnToPreviewAfterSave = {
+                scope: ap.scope || 'author',
+                path: ap.path || '',
+                line: parseInt(ap.line || 1, 10) || 1,
+                topic_key: ap.topic_key || topicKey,
+                source_tab: ap.source_tab || 'deps',
+                jurisdiction: String(ap.jurisdiction || '').trim().toLowerCase(),
+            };
+            _ecState.returnToPreviewOnCancel = {
+                scope: ap.scope || 'author',
+                path: ap.path || '',
+                line: parseInt(ap.line || 1, 10) || 1,
+                topic_key: ap.topic_key || topicKey,
+                source_tab: ap.source_tab || 'deps',
+                jurisdiction: String(ap.jurisdiction || '').trim().toLowerCase(),
+            };
+
+            const resolvedJKey = String(ref.resolved_jurisdiction || '').trim();
+            const preferredJKey = _ecState.jurisdiction || _previewJurisdiction || '';
+            const targetJKey = preferredJKey || resolvedJKey;
+
+            await _ecOpenCell(kind, topicKey, targetJKey);
+        }
+
+        function openReferencePreviewFromLink(scopeEnc, pathEnc, line, topicEnc, sourceTabEnc, jurisdictionEnc = '', depKeyEnc = '') {
+            const scope = decodeURIComponent(scopeEnc || 'author');
+            const relPath = decodeURIComponent(pathEnc || '');
+            const topicKey = decodeURIComponent(topicEnc || '');
+            const sourceTab = decodeURIComponent(sourceTabEnc || 'deps');
+            const jurisdiction = decodeURIComponent(jurisdictionEnc || '');
+            const depKey = decodeURIComponent(depKeyEnc || '');
+            const baseJurisdiction = String(_ecState.jurisdiction || _previewJurisdiction || '').trim().toLowerCase();
+            _setActiveDependencyLink(depKey);
+            openReferencePreview(scope, relPath, line, topicKey, sourceTab, jurisdiction, baseJurisdiction);
+            return false;
+        }
+
+        async function openReferencePreview(scope, relPath, line, topicKey = '', sourceTab = 'deps', jurisdiction = '', baseJurisdiction = '', allowRelocate = true, anchorStatusHint = '') {
+            const pane = document.getElementById('refPreviewPane');
+            const overlay = document.getElementById('refPreviewOverlay');
+            const body = document.getElementById('refPreviewBody');
+            const meta = document.getElementById('refPreviewMeta');
+
+            // Always recompute level availability from fresh server checks when
+            // opening preview to avoid stale Local/Nation/Global "Show" state.
+            _previewLevelExistsCache.clear();
+
+            body.innerHTML = '<div class="lp-loading px-3">Loading reference preview…</div>';
+            pane.classList.add('show');
+            overlay.classList.add('show');
+            pane.setAttribute('aria-hidden', 'false');
+
+            try {
+                const data = await call('getTemplateReferencePreview', {
+                    scope,
+                    path: relPath,
+                    line,
+                    topic_key: topicKey,
+                    radius: 12,
+                    jurisdiction: jurisdiction || _previewJurisdiction || '',
+                });
+
+                const effectiveJurisdiction = String(data.jurisdiction || jurisdiction || '').trim();
+
+                _activeReferencePreview = {
+                    scope,
+                    path: relPath,
+                    line: data.line || line,
+                    topic_key: topicKey || data.topic_key || '',
+                    source_tab: sourceTab || 'deps',
+                    jurisdiction: effectiveJurisdiction,
+                    base_jurisdiction: String(baseJurisdiction || jurisdiction || _previewJurisdiction || _ecState.jurisdiction || effectiveJurisdiction || '').trim().toLowerCase(),
+                    selected_ref: null,
+                    anchor_status: 'valid',
+                    lines: Array.isArray(data.lines) ? data.lines : [],
+                };
+
+                // Keep parent-table row highlighting synchronized even when
+                // preview navigation occurs entirely inside this dialog.
+                const previewDepKey = _depRefKey(
+                    _activeReferencePreview.scope || 'author',
+                    _activeReferencePreview.path || '',
+                    parseInt(_activeReferencePreview.line || line || 1, 10) || 1,
+                    _activeReferencePreview.topic_key || ''
+                );
+                _setActiveDependencyLink(previewDepKey);
+
+                const targetRow = _activeReferencePreview.lines.find(r => Number(r.line) === Number(_activeReferencePreview.line));
+                if (targetRow && Array.isArray(targetRow.resolved_refs) && targetRow.resolved_refs.length) {
+                    const selected = targetRow.resolved_refs.find(r => !topicKey || String(r.topic_key || '') === String(topicKey)) || targetRow.resolved_refs[0];
+                    if (selected) {
+                        _activeReferencePreview.selected_ref = selected;
+                    }
+                }
+
+                const expectedTopic = String(topicKey || data.topic_key || '').trim();
+                const targetHasExpectedRef = _previewTargetHasTopicRef(targetRow, expectedTopic);
+                if (expectedTopic && !targetHasExpectedRef && allowRelocate) {
+                    // First, relocate using current preview payload so template edits
+                    // are reflected immediately without waiting on dependency refresh.
+                    const payloadRelocatedLine = _findTopicLineInPreviewLines(
+                        data.lines,
+                        expectedTopic,
+                        Number(data.line || line || 0)
+                    );
+                    if (payloadRelocatedLine && Number(payloadRelocatedLine) !== Number(data.line || line || 0)) {
+                        return await openReferencePreview(
+                            scope,
+                            relPath,
+                            payloadRelocatedLine,
+                            expectedTopic,
+                            sourceTab,
+                            jurisdiction,
+                            baseJurisdiction,
+                            false,
+                            'moved'
+                        );
+                    }
+
+                    const freshDeps = await _getFreshDependencyIndexForPreview(jurisdiction || _previewJurisdiction || '', true);
+                    const relocatedLine = _findTemplateTopicLineInDeps(
+                        freshDeps,
+                        relPath,
+                        expectedTopic,
+                        Number(data.line || line || 0),
+                        scope || 'author'
+                    );
+                    if (relocatedLine && Number(relocatedLine) !== Number(data.line || line || 0)) {
+                        return await openReferencePreview(
+                            scope,
+                            relPath,
+                            relocatedLine,
+                            expectedTopic,
+                            sourceTab,
+                            jurisdiction,
+                            baseJurisdiction,
+                            false,
+                            'moved'
+                        );
+                    }
+                    _activeReferencePreview.anchor_status = 'missing';
+                } else if (anchorStatusHint === 'moved') {
+                    _activeReferencePreview.anchor_status = 'moved';
+                } else {
+                    _activeReferencePreview.anchor_status = 'valid';
+                }
+
+                const anchorStatus = String(_activeReferencePreview.anchor_status || 'valid');
+                let anchorBadgeHtml = '';
+                if (anchorStatus === 'moved') {
+                    anchorBadgeHtml = ' <span class="ml-2 badge badge-warning" title="This reference moved since it was last opened.">Reference moved — re-anchored</span>';
+                } else if (anchorStatus === 'missing') {
+                    anchorBadgeHtml = ' <span class="ml-2 badge badge-danger" title="The expected topic insert is no longer on this line or in this template.">Reference missing</span>';
+                }
+
+                meta.innerHTML =
+                    '<strong>' + escapeHtml(relPath) + '</strong>' +
+                    (effectiveJurisdiction ? ' <span class="ml-2 badge badge-info" title="Jurisdiction key used for preview insert resolution">Resolved jurisdiction: ' + escapeHtml(effectiveJurisdiction) + '</span>' : '') +
+                    ' <span class="ml-2">Target line: ' + escapeHtml(String(data.line || line)) + '</span>' +
+                    anchorBadgeHtml;
+
+                if (!Array.isArray(data.lines) || !data.lines.length) {
+                    body.innerHTML = '<div class="text-muted px-3">No preview lines available.</div>';
+                    return;
+                }
+
+                const selectedRefForControls = _activeReferencePreview.selected_ref || null;
+                const topicKeyForControls = String((selectedRefForControls && selectedRefForControls.topic_key) || _activeReferencePreview.topic_key || '').trim();
+                const anchorMissing = String(_activeReferencePreview.anchor_status || '') === 'missing';
+                const levelDefs = _previewLevelDefs(_activeReferencePreview.base_jurisdiction || effectiveJurisdiction || _previewJurisdiction || _ecState.jurisdiction || '');
+                const isEditContentSource = String(sourceTab || 'deps') === 'edit-content';
+                let topicSequence = isEditContentSource ?
+                    _previewTopicSequenceForEditContent(relPath, scope || 'author') :
+                    _previewTopicSequenceForTemplate(relPath, scope || 'author');
+                if (isEditContentSource && topicSequence.length < 2) {
+                    // If Edit By Topic view context cannot provide a usable
+                    // sequence, fall back to template-wide dependency order.
+                    topicSequence = _previewTopicSequenceForTemplate(relPath, scope || 'author');
+                }
+                if (!topicSequence.length) {
+                    topicSequence = _previewTopicSequenceFromLines(data.lines || []);
+                }
+                let topicIndex = topicSequence.findIndex(t => String(t.topic_key || '') === topicKeyForControls);
+                if (topicIndex < 0 && topicSequence.length) {
+                    let bestIdx = 0;
+                    let bestDist = Number.MAX_SAFE_INTEGER;
+                    const targetLineNo = Number(_activeReferencePreview.line || line || 1);
+                    topicSequence.forEach((t, idx) => {
+                        const dist = Math.abs(Number(t.line || 0) - targetLineNo);
+                        if (dist < bestDist) {
+                            bestDist = dist;
+                            bestIdx = idx;
+                        }
+                    });
+                    topicIndex = bestIdx;
+                }
+                _activeReferencePreview.topic_sequence = topicSequence;
+                _activeReferencePreview.topic_index = topicIndex;
+                const activeLevelId = (() => {
+                    // Highlight the tier that actually resolved the content,
+                    // not merely the requested preview jurisdiction.
+                    const resolvedKey = String((selectedRefForControls && selectedRefForControls.resolved_jurisdiction) || '').trim().toLowerCase();
+                    const preferredKey = resolvedKey || String(effectiveJurisdiction || '').trim().toLowerCase();
+                    const exact = levelDefs.find(level => String(level.key || '').trim().toLowerCase() === preferredKey);
+                    return exact ? exact.id : (levelDefs[0] ? levelDefs[0].id : '');
+                })();
+                const levelExistence = {};
+                if (topicKeyForControls) {
+                    await Promise.all(levelDefs.map(async level => {
+                        levelExistence[level.key] = await _previewLevelExists(topicKeyForControls, level.key);
+                    }));
+                }
+
+                const renderResolvedRefs = refs => {
+                    const items = Array.isArray(refs) ? refs : [];
+                    if (!items.length) return '';
+                    let resolvedHtml = '';
+                    for (const ref of items) {
+                        const resolved = !!ref.resolved;
+                        const kind = String(ref.kind || 'snippet');
+                        const kindLabel = 'Context Entry';
+                        const classes = ['lp-ref-resolved', kind];
+                        if (!resolved) classes.push('missing');
+                        const version = String(ref.version || '').trim();
+                        const jurisdiction = String(ref.jurisdiction || '').trim();
+                        const metaBits = [
+                            'Resolved ' + kindLabel,
+                            ref.topic_key ? ('topic ' + ref.topic_key) : '',
+                            jurisdiction,
+                            version,
+                        ].filter(Boolean);
+                        const bodyText = resolved ? String(ref.resolved_content || '') : 'No resolved legal content found for this expression in the current jurisdiction chain.';
+                        resolvedHtml += '<div class="' + classes.join(' ') + '">' +
+                            '<div class="num">↳</div>' +
+                            '<div class="content">' +
+                            '<div class="meta">' + escapeHtml(metaBits.join(' • ')) + '</div>' +
+                            '<div class="body">' + escapeHtml(bodyText) + '</div>' +
+                            '</div>' +
+                            '</div>';
+                    }
+                    return resolvedHtml;
+                };
+
+                let html = '';
+                for (const row of data.lines) {
+                    const classes = ['lp-ref-line'];
+                    if (row.is_target) classes.push('target');
+                    if (row.has_topic_ref) classes.push('topic');
+                    let navHtml = '';
+                    if (row.is_target && Array.isArray(topicSequence) && topicSequence.length > 1) {
+                        const prevDisabled = (anchorMissing || topicIndex <= 0) ? ' disabled' : '';
+                        const nextDisabled = (anchorMissing || topicIndex >= (topicSequence.length - 1)) ? ' disabled' : '';
+                        navHtml = '<span class="lp-ref-topic-nav">' +
+                            '<button type="button" class="lp-ref-topic-nav-btn"' + prevDisabled + ' onclick="event.stopPropagation(); return previewNavigateTopic(-1)" ondblclick="event.stopPropagation(); return false;">\u2190 Prev</button>' +
+                            '<button type="button" class="lp-ref-topic-nav-btn"' + nextDisabled + ' onclick="event.stopPropagation(); return previewNavigateTopic(1)" ondblclick="event.stopPropagation(); return false;">Next \u2192</button>' +
+                            '</span>';
+                    }
+                    html += '<div class="' + classes.join(' ') + '" ondblclick="openReferenceInEditorAtLine(' + escapeHtml(String(row.line)) + ')" title="Double-click to open the template editor at this exact line so you can inspect or revise the reference in context.">' +
+                        '<div class="num">L' + escapeHtml(String(row.line)) + '</div>' +
+                        '<div class="lp-ref-line-main"><span class="text">' + escapeHtml(String(row.text || '')) + '</span>' + navHtml + '</div>' +
+                        '</div>';
+                    if (row.is_target && topicKeyForControls && levelDefs.length) {
+                        const stripHtml = levelDefs.map(level => {
+                            const exists = !!levelExistence[level.key];
+                            const isActiveLevel = String(level.id) === String(activeLevelId);
+                            const showDisabled = (anchorMissing || !exists) ? ' disabled' : '';
+                            const showClass = 'lp-ref-level-btn' + (isActiveLevel ? ' active' : '') + ((anchorMissing || !exists) ? ' disabled' : '');
+                            const editClass = 'lp-ref-level-btn';
+                            const sourceClass = 'lp-ref-level-btn';
+                            const showHandler = 'return showReferencePreviewLevel(' + JSON.stringify(level.key) + ')';
+                            const sourceHandler = 'return openSourceReviewForPreviewLevel(' + JSON.stringify(level.key) + ')';
+                            const editHandler = 'return editReferencePreviewLevel(' + JSON.stringify(level.key) + ')';
+                            const sourceDisabled = anchorMissing ? ' disabled' : '';
+                            const editDisabled = anchorMissing ? ' disabled' : '';
+                            return '<div class="lp-ref-level-card ' + escapeHtml(level.cardClass) + (isActiveLevel ? ' active-level' : '') + '">' +
+                                '<div class="title">' + escapeHtml(level.title) + '</div>' +
+                                '<div class="actions">' +
+                                '<button type="button" class="' + showClass + '" title="' + escapeHtml(anchorMissing ? 'Reference is stale. Re-open from a valid insert line.' : (exists ? ('Show the ' + level.title + ' preview for this topic.') : ('No ' + level.title + ' Context Entry exists for this topic.'))) + '"' + showDisabled + ' onclick=\'' + showHandler + '\'>Show</button>' +
+                                '<button type="button" class="' + sourceClass + '" title="' + escapeHtml(anchorMissing ? 'Reference is stale. Re-open from a valid insert line.' : ('Open Sources review for this topic at ' + level.key + '.')) + '"' + sourceDisabled + ' onclick=\'' + sourceHandler + '\'>Source</button>' +
+                                '<button type="button" class="' + editClass + '" title="' + escapeHtml(anchorMissing ? 'Reference is stale. Re-open from a valid insert line.' : (exists ? ('Edit the ' + level.title + ' Context Entry for this topic.') : ('No ' + level.title + ' Context Entry exists. Click to create one for this level.'))) + '"' + editDisabled + ' onclick=\'' + editHandler + '\'>Edit</button>' +
+                                '</div>' +
+                                '</div>';
+                        }).join('');
+                        html += '<div class="lp-ref-level-switch">' + stripHtml + '</div>';
+                    }
+                    html += renderResolvedRefs(row.resolved_refs || []);
+                }
+                body.innerHTML = html;
+                _anchorReferencePreviewTarget(body);
+                requestAnimationFrame(() => {
+                    _anchorReferencePreviewTarget(body);
+                });
+                _syncPreviewEditButton();
+            } catch (e) {
+                body.innerHTML = '<div class="alert alert-danger mx-3">' + escapeHtml(_friendlyActionError('template_preview', e.message)) + '</div>';
+                _syncPreviewEditButton();
+            }
+        }
+
+        function _anchorReferencePreviewTarget(bodyEl) {
+            const body = bodyEl || document.getElementById('refPreviewBody');
+            if (!body) return;
+
+            const target = body.querySelector('.lp-ref-line.target');
+            if (!target) return;
+
+            // Keep target line at a stable viewport position for rapid Prev/Next review.
+            // "line 10" equivalent in this pane is approximated as a fixed top offset.
+            const anchorPx = Number.isFinite(Number(REFERENCE_PREVIEW_TARGET_ANCHOR_PX)) ? Number(REFERENCE_PREVIEW_TARGET_ANCHOR_PX) : 200;
+            const desiredScrollTop = Math.max(0, target.offsetTop - anchorPx);
+            const maxScrollTop = Math.max(0, body.scrollHeight - body.clientHeight);
+            body.scrollTop = Math.min(desiredScrollTop, maxScrollTop);
+        }
+
+        async function copyReferenceLocator() {
+            if (!_activeReferencePreview) {
+                alert('No reference preview is currently active.');
+                return;
+            }
+            const loc = (_activeReferencePreview.path || '') + ':' + (_activeReferencePreview.line || 1);
+            try {
+                await navigator.clipboard.writeText(loc);
+                alert('Copied locator: ' + loc);
+            } catch (e) {
+                alert('Unable to copy locator right now.');
+            }
+        }
+
+        async function _resolveAuthorEditorLine(relPath, topicKey, currentLine, jurisdiction = '') {
+            const cleanPath = String(relPath || '').replace(/^\/+/, '');
+            const desiredTopic = String(topicKey || '').trim();
+            const fallbackLine = parseInt(currentLine || 1, 10) || 1;
+
+            if (!cleanPath || !desiredTopic) {
+                return fallbackLine;
+            }
+
+            try {
+                // First, use a fresh full-file dependency index (author scope preferred)
+                // so jumps are based on complete template references, not windowed previews.
+                const freshDeps = await _getFreshDependencyIndexForPreview(jurisdiction || _previewJurisdiction || '', true);
+                const depLine = _findTemplateTopicLineInDeps(
+                    freshDeps,
+                    cleanPath,
+                    desiredTopic,
+                    fallbackLine,
+                    'author'
+                );
+                if (depLine && Number.isFinite(Number(depLine)) && Number(depLine) > 0) {
+                    return parseInt(depLine, 10);
+                }
+
+                const preview = await call('getTemplateReferencePreview', {
+                    scope: 'author',
+                    path: cleanPath,
+                    line: fallbackLine,
+                    topic_key: desiredTopic,
+                    radius: 60,
+                    jurisdiction: jurisdiction || _previewJurisdiction || '',
+                });
+
+                const previewLine = parseInt(preview?.line || fallbackLine, 10) || fallbackLine;
+                const relocated = _findTopicLineInPreviewLines(preview?.lines || [], desiredTopic, previewLine);
+                return parseInt(relocated || previewLine, 10) || fallbackLine;
+            } catch (e) {
+                return fallbackLine;
+            }
+        }
+
+        async function openReferenceInEditor() {
+            if (!_activeReferencePreview) {
+                alert('No reference preview is currently active.');
+                return;
+            }
+
+            // Even when previewing a system-scoped dependency, attempt to open the
+            // corresponding author template path in the editor workflow. This keeps
+            // "Edit Template" usable after preview relocation across scopes.
+
+            const relPath = String(_activeReferencePreview.path || '').replace(/^\/+/, '');
+            const fullPath = 'templates/' + relPath;
+            const currentLine = parseInt(_activeReferencePreview.line || 1, 10) || 1;
+            const topicKey = String(_activeReferencePreview.topic_key || '').trim();
+            const targetLine = await _resolveAuthorEditorLine(
+                relPath,
+                topicKey,
+                currentLine,
+                String(_activeReferencePreview.jurisdiction || '').trim().toLowerCase()
+            );
+
+            const request = {
+                id: 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+                pathFile: fullPath,
+                line: targetLine,
+                scope: 'author',
+                source: 'legal_packages_dependencies',
+                ts: Date.now()
+            };
+
+            localStorage.setItem('isAuthorMode', 'true');
+            localStorage.setItem('editorOpenRequest', JSON.stringify(request));
+
+            // Store return context so the editor can show a "Return to Legal Packages" button.
+            _storeReturnContext(targetLine);
+
+            // Navigate in-app so the editor can prompt save/discard/cancel when needed.
+            _lpNavigatingAway = true; // suppress the back-nav guard for this intentional navigation
+            window.location.href = 'profiler_form.php';
+        }
+
+        // Store the context so the editor can show a "Return to Legal Packages" button.
+        function _storeReturnContext(overrideLine = null) {
+            if (!_activeReferencePreview) return;
+            const {
+                scope,
+                path,
+                line,
+                topic_key,
+                source_tab
+            } = _activeReferencePreview;
+            const returnLine = parseInt(overrideLine || line || 1, 10) || 1;
+            const linkId = _depLinkId(scope || 'author', path || '', line || 1, topic_key || '', source_tab || 'deps');
+            const depKey = _depRefKey(scope || 'author', path || '', line || 1, topic_key || '');
+            const ctx = {
+                returnUrl: '/pages/admin_legal_packages.php',
+                tab: (source_tab === 'edit-content') ? 'edit-content' : 'deps',
+                linkId,
+                depKey,
+                label: (path || '') + ':' + returnLine,
+                previewContext: {
+                    // After "Edit Template", return preview should prefer author scope
+                    // so newly edited template content is reflected immediately.
+                    scope: 'author',
+                    path: path || '',
+                    line: returnLine,
+                    topic_key: topic_key || '',
+                    source_tab: source_tab || 'deps',
+                    jurisdiction: String(_activeReferencePreview.jurisdiction || '').trim().toLowerCase(),
+                    base_jurisdiction: _activeReferencePreview.base_jurisdiction || _activeReferencePreview.jurisdiction || '',
+                },
+            };
+            if (ctx.tab === 'edit-content') {
+                const editorContext = _ecCaptureReturnEditorContext();
+                if (editorContext) {
+                    ctx.editorContext = editorContext;
+                }
+            }
+            localStorage.setItem('legalPackagesReturnContext', JSON.stringify(ctx));
+        }
+
+        function openReferenceInEditorAtLine(line) {
+            if (!_activeReferencePreview) return;
+            _activeReferencePreview.line = parseInt(line, 10) || _activeReferencePreview.line || 1;
+            openReferenceInEditor();
+        }
+
+        function _renderDepsTables() {
+            const docWrap = document.getElementById('depsDocWrap');
+            const resWrap = document.getElementById('depsResWrap');
+            const summary = document.getElementById('depsSummary');
+            if (!_depsData) {
+                docWrap.innerHTML = '<p class="text-muted">No dependency data loaded.</p>';
+                resWrap.innerHTML = '<p class="text-muted">No dependency data loaded.</p>';
+                summary.textContent = '';
+                return;
+            }
+
+            const {
+                docs,
+                resources
+            } = _getFilteredDepsData();
+            const sortByTopic = !!document.getElementById('depsSortByTopic')?.checked;
+            const displayResources = resources.slice().sort((a, b) => {
+                const aKey = String(a.topic_key || '');
+                const bKey = String(b.topic_key || '');
+                const aCat = aKey.split('/')[0] || '';
+                const bCat = bKey.split('/')[0] || '';
+                const catCmp = aCat.localeCompare(bCat);
+                if (catCmp !== 0) return catCmp;
+                const topicCmp = aKey.localeCompare(bKey);
+                if (topicCmp !== 0) return topicCmp;
+                return (b.docs_count || 0) - (a.docs_count || 0);
+            });
+
+            summary.innerHTML =
+                '<strong>Documents:</strong> ' + docs.length +
+                ' <span class="ml-3"><strong>Resources:</strong> ' + resources.length + '</span>';
+
+            if (!docs.length) {
+                docWrap.innerHTML = '<p class="text-muted">No matching documents.</p>';
+            } else {
+                const resolvedJForDocLine = (doc, topicKey, lineNum) => {
+                    const refs = Array.isArray(doc?.references) ? doc.references : [];
+                    const hit = refs.find(r => String(r.topic_key || '') === String(topicKey || '') && Number(r.line || 0) === Number(lineNum || 0));
+                    return String(hit?.resolved_jurisdiction || '').trim();
+                };
+
+                let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
+                    '<th>Document</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Context Entries</th><th>Topics (with lines)</th></tr></thead><tbody>';
+                for (const d of docs) {
+                    const topicLinesHtml = sortByTopic ?
+                        (d.topics_summary || []).map(t => {
+                            return (t.lines || []).map(line => {
+                                const resolvedJ = resolvedJForDocLine(d, t.topic_key || '', line);
+                                const depKey = _depRefKey(d.scope || 'author', d.path || '', line, t.topic_key || '');
+                                const link = _dependencyLineLink(d.scope || '', d.path || '', line, t.topic_key || '', 'L' + line, 'deps', resolvedJ || _previewJurisdiction || '');
+                                const activeClass = (_activeDependencyLinkKey && _activeDependencyLinkKey === depKey) ? ' dep-entry-active' : '';
+                                return '<div class="dep-entry-line' + activeClass + '" data-dep-row-key="' + depKey + '"><code>' + escapeHtml(t.topic_key || '') + '</code>@' + (link || escapeHtml('L' + line)) + '</div>';
+                            }).join('');
+                        }).join('') :
+                        (d.references || []).map(ref => {
+                            const topicKey = ref.topic_key || '';
+                            const line = parseInt(ref.line || 0, 10) || 0;
+                            const resolvedJ = String(ref.resolved_jurisdiction || '').trim();
+                            const link = line ? _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'deps', resolvedJ || _previewJurisdiction || '') : '';
+                            const depKey = _depRefKey(d.scope || 'author', d.path || '', line, topicKey || '');
+                            const activeClass = (_activeDependencyLinkKey && _activeDependencyLinkKey === depKey) ? ' dep-entry-active' : '';
+                            return '<div class="dep-entry-line' + activeClass + '" data-dep-row-key="' + depKey + '"><code>' + escapeHtml(topicKey) + '</code>@' + (link || escapeHtml('L' + line)) + '</div>';
+                        }).join('');
+                    h += '<tr>' +
+                        '<td>' + escapeHtml(d.path || d.document_id || '') + '</td>' +
+                        '<td class="dep-metric-col">' + escapeHtml(String(d.reference_count || 0)) + '</td>' +
+                        '<td class="dep-metric-col">' + escapeHtml(String((d.snippet_refs || 0) + (d.section_refs || 0))) + '</td>' +
+                        '<td style="font-size:0.85em">' + topicLinesHtml + '</td>' +
+                        '</tr>';
+                }
+                h += '</tbody></table></div>';
+                docWrap.innerHTML = h;
+                applyControlTooltips(document.getElementById('tab-deps'));
+            }
+
+            if (!displayResources.length) {
+                resWrap.innerHTML = '<p class="text-muted">No matching resources.</p>';
+            } else {
+                let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
+                    '<th>Topic/Subtopic</th><th class="dep-metric-col">Docs</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Context Entries</th><th>Documents</th></tr></thead><tbody>';
+                let lastCategory = null;
+                for (const r of displayResources) {
+                    const topicKey = String(r.topic_key || '');
+                    const category = topicKey.split('/')[0] || '';
+                    if (category !== lastCategory) {
+                        h += '<tr style="background:#ecf0f1"><td colspan="5"><strong>' + escapeHtml(category || 'Uncategorized') + '</strong></td></tr>';
+                        lastCategory = category;
+                    }
+                    const docLinesHtml = (r.documents || []).map(d => {
+                        return (d.lines || []).map(line => {
+                            const refs = Array.isArray(d?.references) ? d.references : [];
+                            const hit = refs.find(ref => String(ref.topic_key || '') === String(r.topic_key || '') && Number(ref.line || 0) === Number(line || 0));
+                            const resolvedJ = String(hit?.resolved_jurisdiction || '').trim();
+                            const depKey = _depRefKey(d.scope || 'author', d.path || '', line, r.topic_key || '');
+                            const link = _dependencyLineLink(d.scope || '', d.path || '', line, r.topic_key || '', 'L' + line, 'deps', resolvedJ || _previewJurisdiction || '');
+                            const activeClass = (_activeDependencyLinkKey && _activeDependencyLinkKey === depKey) ? ' dep-entry-active' : '';
+                            return '<div class="dep-entry-line' + activeClass + '" data-dep-row-key="' + depKey + '">' + escapeHtml(d.path || d.document_id || '') + '@' + (link || escapeHtml('L' + line)) + '</div>';
+                        }).join('');
+                    }).join('');
+                    h += '<tr>' +
+                        '<td><code>' + escapeHtml(r.topic_key || '') + '</code></td>' +
+                        '<td class="dep-metric-col">' + escapeHtml(String(r.docs_count || 0)) + '</td>' +
+                        '<td class="dep-metric-col">' + escapeHtml(String(r.ref_count || 0)) + '</td>' +
+                        '<td class="dep-metric-col">' + escapeHtml(String((r.snippet_refs || 0) + (r.section_refs || 0))) + '</td>' +
+                        '<td style="font-size:0.85em">' + docLinesHtml + '</td>' +
+                        '</tr>';
+                }
+                h += '</tbody></table></div>';
+                resWrap.innerHTML = h;
+                applyControlTooltips(document.getElementById('tab-deps'));
+            }
+        }
+
+        async function loadDependencyIndex(force = false) {
+            const maxAgeMs = 3 * 60 * 1000;
+            if (depsLoaded && !force && _depsLastLoadedAt > 0 && (Date.now() - _depsLastLoadedAt) <= maxAgeMs) return;
+            if (depsLoaded && !force && _depsLastLoadedAt > 0 && (Date.now() - _depsLastLoadedAt) > maxAgeMs) {
+                force = true;
+            }
+            if (_depsLoadInFlight) return;
+
+            _depsLoadInFlight = true;
+            const docWrap = document.getElementById('depsDocWrap');
+            const resWrap = document.getElementById('depsResWrap');
+            docWrap.innerHTML = '<div class="lp-loading">Loading…</div>';
+            resWrap.innerHTML = '<div class="lp-loading">Loading…</div>';
+            try {
+                try {
+                    _depsData = _normalizeDependencyIndexData(await _depsTimedCall(force));
+                } catch (firstErr) {
+                    // Automatic self-heal path: if the first attempt stalls/fails,
+                    // retry once with a forced rebuild so users are not stuck.
+                    _depsData = _normalizeDependencyIndexData(await _depsTimedCall(true));
+                }
+                depsLoaded = true;
+                _depsLastLoadedAt = Date.now();
+                _renderDepsTables();
+            } catch (e) {
+                const msg = '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('dependency_index', e.message)) + '</div>';
+                docWrap.innerHTML = msg;
+                resWrap.innerHTML = msg;
+            } finally {
+                _depsLoadInFlight = false;
+            }
+        }
+
+        const _depsSortPrefKey = 'legalPackagesDepsSortByTopic';
+        const _depsSortCheckbox = document.getElementById('depsSortByTopic');
+        try {
+            const storedDepsSort = localStorage.getItem(_depsSortPrefKey);
+            if (storedDepsSort === '0' || storedDepsSort === '1') {
+                _depsSortCheckbox.checked = storedDepsSort === '1';
+            }
+        } catch (e) {
+            // localStorage unavailable; keep default checkbox state.
+        }
+
+        document.getElementById('btnRefreshDeps').addEventListener('click', () => loadDependencyIndex(true));
+        document.getElementById('depsDocFilter').addEventListener('input', _renderDepsTables);
+        document.getElementById('depsSortByTopic').addEventListener('change', () => {
+            try {
+                localStorage.setItem(_depsSortPrefKey, _depsSortCheckbox.checked ? '1' : '0');
+            } catch (e) {
+                // localStorage unavailable; ignore.
+            }
+            _renderDepsTables();
+        });
+        document.getElementById('btnExportDepsDocsCsv').addEventListener('click', () => {
+            if (!_depsData) {
+                alert('Dependency data is not loaded yet.');
+                return;
+            }
+            const {
+                docs
+            } = _getFilteredDepsData();
+            const rows = docs.map(d => [
+                d.document_id || '',
+                d.scope || '',
+                d.path || '',
+                d.reference_count || 0,
+                (d.snippet_refs || 0) + (d.section_refs || 0),
+                d.unique_topics_count || 0,
+                (d.topics_summary || []).map(t => t.topic_key + '@L' + (t.lines || []).join('|')).join('; '),
+            ]);
+            _downloadCsv('dependency_document_to_resources.csv', [
+                'document_id', 'scope', 'path', 'reference_count', 'transformer_refs', 'unique_topics_count', 'topics_with_lines'
+            ], rows);
+        });
+        document.getElementById('btnExportDepsResCsv').addEventListener('click', () => {
+            if (!_depsData) {
+                alert('Dependency data is not loaded yet.');
+                return;
+            }
+            const {
+                resources
+            } = _getFilteredDepsData();
+            const rows = resources.map(r => [
+                r.topic_key || '',
+                r.docs_count || 0,
+                r.ref_count || 0,
+                (r.snippet_refs || 0) + (r.section_refs || 0),
+                (r.documents || []).map(d => (d.document_id || '') + '@L' + (d.lines || []).join('|')).join('; '),
+            ]);
+            _downloadCsv('dependency_resource_to_documents.csv', [
+                'topic_key', 'docs_count', 'ref_count', 'transformer_refs', 'documents_with_lines'
+            ], rows);
+        });
+
+        // Recompute widths on viewport/font changes.
+        window.addEventListener('resize', function() {
+            autoSizeSelectByOptions(document.getElementById('auditJurisdiction'), 220, 520, 48);
+        });
+
+        // -- CREATE JURISDICTION -----------------------------------------------
+        //
+        // Modal flow:
+        //   1. On modal show, load the jurisdiction registry into the country
+        //      dropdown. Selecting a country populates the subdivision dropdown
+        //      from the same registry payload (no second round-trip).
+        //   2. Selecting "+ Add new country" or "+ Add new region" reveals an
+        //      inline mini-form. Inputs there flow into registerJurisdiction.
+        //   3. On Create:
+        //        a. If anything new was entered, call registerJurisdiction first
+        //           (which auto-syncs the profile form's dropdowns).
+        //        b. Then call createJurisdiction with the resolved key (which
+        //           validates against the now-current registry).
+        //
+        // The legal-package content folder and the registry stay in sync — a
+        // jurisdiction can never have content without also being selectable in
+        // the profile form, and vice versa.
+
+        const SENTINEL_NEW = '__new__';
+        let _registryCache = null; // { countries: [{code, label, subdivisions: [{code,label}]}, ...] }
+
+        function _countryLabelFromRegistry(countryCode) {
+            const code = String(countryCode || '').toLowerCase();
+            const countries = (_registryCache && Array.isArray(_registryCache.countries)) ? _registryCache.countries : [];
+            const hit = countries.find(c => String(c.code || '').toLowerCase() === code);
+            if (hit && hit.label) return String(hit.label);
+            if (code === 'us') return 'United States';
+            if (code === 'ca') return 'Canada';
+            if (code === 'au') return 'Australia';
+            if (code === 'uk') return 'United Kingdom';
+            return code ? code.toUpperCase() : 'Selected country';
+        }
+
+        function _setNewJSeedOptions(countryCode) {
+            const sel = document.getElementById('newJSeed');
+            if (!sel) return;
+
+            const code = String(countryCode || '').toLowerCase();
+            const nationDefault = code ? (code + '/default') : '';
+            const nationLabel = _countryLabelFromRegistry(code);
+
+            let html = '<option value="">— Start empty —</option>';
+            if (nationDefault && code !== 'global') {
+                html += '<option value="' + nationDefault + '">' + nationDefault + ' (' + nationLabel + ' general fallback)</option>';
+            }
+            html += '<option value="global/default">global/default (generic principles)</option>';
+            sel.innerHTML = html;
+
+            if (nationDefault && code !== 'global') {
+                sel.value = nationDefault;
+            } else {
+                sel.value = 'global/default';
+            }
+        }
+
+        async function loadRegistryIntoModal() {
+            const csel = document.getElementById('newJCountrySelect');
+            csel.innerHTML = '<option value="">— Loading registry —</option>';
+            try {
+                _registryCache = await call('listRegistry', {});
+            } catch (e) {
+                csel.innerHTML = '<option value="">— Could not load registry —</option>';
+                console.warn('listRegistry failed:', e);
+                return;
+            }
+            const countries = _registryCache.countries || [];
+            const opts = ['<option value="">— Select a country —</option>'];
+            for (const c of countries) {
+                opts.push(`<option value="${c.code}">${c.label} (${c.code})</option>`);
+            }
+            opts.push(`<option value="${SENTINEL_NEW}">+ Add new country…</option>`);
+            csel.innerHTML = opts.join('');
+            // Reset state
+            document.getElementById('newJCountryNewForm').style.display = 'none';
+            document.getElementById('newJCountryNewCode').value = '';
+            document.getElementById('newJCountryNewLabel').value = '';
+            document.getElementById('newJSubdivisionSelect').innerHTML =
+                '<option value="">— Select a country first —</option>';
+            document.getElementById('newJSubdivisionNewForm').style.display = 'none';
+            document.getElementById('newJSubdivisionNewCode').value = '';
+            document.getElementById('newJSubdivisionNewLabel').value = '';
+            document.getElementById('newJSubdivisionNewIso').value = '';
+            document.getElementById('newJLabel').value = '';
+            document.getElementById('newJKeyPreview').textContent = '—';
+            _setNewJSeedOptions('us');
+        }
+
+        function onCountryChange() {
+            const csel = document.getElementById('newJCountrySelect');
+            const code = csel.value;
+            const newForm = document.getElementById('newJCountryNewForm');
+            const subSel = document.getElementById('newJSubdivisionSelect');
+            const subNewForm = document.getElementById('newJSubdivisionNewForm');
+
+            // Reset subdivision UI
+            subNewForm.style.display = 'none';
+
+            if (code === SENTINEL_NEW) {
+                newForm.style.display = 'block';
+                // For a brand-new country there are no existing subdivisions.
+                // Allow the user to add the first one directly or pick country-level default.
+                subSel.innerHTML =
+                    '<option value="default">Country-level fallback (no specific region)</option>' +
+                    `<option value="${SENTINEL_NEW}">+ Add new region…</option>`;
+                document.getElementById('newJCountryNewCode').focus();
+                _setNewJSeedOptions('');
+            } else {
+                newForm.style.display = 'none';
+                if (!code) {
+                    subSel.innerHTML = '<option value="">— Select a country first —</option>';
+                    _setNewJSeedOptions('');
+                } else {
+                    const country = (_registryCache?.countries || []).find(c => c.code === code);
+                    const subs = country ? (country.subdivisions || []) : [];
+                    const opts = [
+                        '<option value="">— Select a region —</option>',
+                        '<option value="default">Country-level fallback (no specific region)</option>',
+                    ];
+                    for (const s of subs) {
+                        opts.push(`<option value="${s.code}">${s.label} (${s.code})</option>`);
+                    }
+                    opts.push(`<option value="${SENTINEL_NEW}">+ Add new region…</option>`);
+                    subSel.innerHTML = opts.join('');
+                    _setNewJSeedOptions(code);
+                }
+            }
+            updateKeyPreview();
+        }
+
+        function onSubdivisionChange() {
+            const subSel = document.getElementById('newJSubdivisionSelect');
+            const newForm = document.getElementById('newJSubdivisionNewForm');
+            const labelInput = document.getElementById('newJLabel');
+
+            if (subSel.value === SENTINEL_NEW) {
+                newForm.style.display = 'block';
+                document.getElementById('newJSubdivisionNewCode').focus();
+            } else {
+                newForm.style.display = 'none';
+                // Auto-fill display label from the picked subdivision label
+                const selectedText = subSel.options[subSel.selectedIndex]?.text || '';
+                if (!labelInput.value && selectedText && !selectedText.startsWith('—')) {
+                    // Strip the trailing " (code)" suffix for a cleaner default.
+                    labelInput.value = selectedText.replace(/\s*\([^)]+\)\s*$/, '');
+                }
+            }
+            updateKeyPreview();
+        }
+
+        function updateKeyPreview() {
+            const cVal = document.getElementById('newJCountrySelect').value;
+            const sVal = document.getElementById('newJSubdivisionSelect').value;
+            const cNew = document.getElementById('newJCountryNewCode').value.trim().toLowerCase();
+            const sNew = document.getElementById('newJSubdivisionNewCode').value.trim().toLowerCase();
+
+            const country = cVal === SENTINEL_NEW ? cNew : cVal;
+            const region = sVal === SENTINEL_NEW ? sNew : sVal;
+            const key = (country && region) ? `${country}/${region}` : '—';
+            document.getElementById('newJKeyPreview').textContent = key;
+        }
+
+        function updateTopicKeyPreview() {
+            const category = String(document.getElementById('newTopicCategory')?.value || '').trim().toLowerCase();
+            const sub = String(document.getElementById('newTopicSubKey')?.value || '').trim().toLowerCase();
+            const key = (category && sub) ? `${category}/${sub}` : '—';
+            const el = document.getElementById('newTopicKeyPreview');
+            if (el) el.textContent = key;
+        }
+
+        function _tmTopicCatalogRows() {
+            return Array.isArray(_ecState?.contentRows) ? _ecState.contentRows.slice() : [];
+        }
+
+        function _tmBuildTopicOptions(selectedValue = '') {
+            const rows = _tmTopicCatalogRows();
+            const cats = new Map();
+            for (const row of rows) {
+                const category = String(row?.category || '').trim();
+                const topicKey = String(row?.topic_key || '').trim();
+                const subKey = String(row?.sub_key || '').trim();
+                if (!category || !topicKey || !subKey) continue;
+                if (!cats.has(category)) cats.set(category, []);
+                cats.get(category).push({
+                    topic_key: topicKey,
+                    sub_key: subKey,
+                    label: String(row?.description || subKey)
+                });
+            }
+
+            const sortedCats = Array.from(cats.keys()).sort((a, b) => a.localeCompare(b));
+            let html = '<option value="">Select a subtopic…</option>';
+            for (const category of sortedCats) {
+                const items = cats.get(category).slice().sort((a, b) => a.sub_key.localeCompare(b.sub_key));
+                html += '<optgroup label="' + escapeHtml(category) + '">';
+                for (const item of items) {
+                    html += '<option value="' + escapeHtml(item.topic_key) + '">' + escapeHtml(item.topic_key) + '</option>';
+                }
+                html += '</optgroup>';
+            }
+            return html;
+        }
+
+        function _tmBuildTopicCategoryOptions(selectedValue = '') {
+            const rows = _tmTopicCatalogRows();
+            const cats = new Map();
+            for (const row of rows) {
+                const category = String(row?.category || '').trim();
+                if (!category) continue;
+                if (!cats.has(category)) cats.set(category, true);
+            }
+
+            const sortedCats = Array.from(cats.keys()).sort((a, b) => a.localeCompare(b));
+            const selected = String(selectedValue || '').trim().toLowerCase();
+            let html = '<option value="">Select a topic…</option>';
+            for (const category of sortedCats) {
+                const sel = (category === selected) ? ' selected' : '';
+                html += '<option value="' + escapeHtml(category) + '"' + sel + '>' + escapeHtml(category) + '</option>';
+            }
+            return html;
+        }
+
+        function _tmSourceCategoryFromKey(topicKey) {
+            const key = String(topicKey || '').trim().toLowerCase();
+            return key.includes('/') ? key.split('/')[0] : key;
+        }
+
+        function _tmBuildCategoryOptions(sourceCategory = '', selectedCategory = '') {
+            const source = String(sourceCategory || '').trim().toLowerCase();
+            const selected = String(selectedCategory || '').trim().toLowerCase();
+            const set = new Set();
+            for (const row of _tmTopicCatalogRows()) {
+                const c = String(row?.category || '').trim().toLowerCase();
+                if (c) set.add(c);
+            }
+            const cats = Array.from(set).sort((a, b) => a.localeCompare(b));
+            let html = '<option value="">Select target topic…</option>';
+            for (const c of cats) {
+                if (c === source) continue;
+                const sel = (c === selected) ? ' selected' : '';
+                html += '<option value="' + escapeHtml(c) + '"' + sel + '>' + escapeHtml(c) + '</option>';
+            }
+            return html;
+        }
+
+        let _topicMutationPreviewState = null;
+
+        function _topicMutationCurrentOperation() {
+            return String(document.getElementById('tmOperation')?.value || 'rename').trim().toLowerCase() === 'retire' ? 'retire' : 'rename';
+        }
+
+        function _topicMutationCurrentScope() {
+            return String(document.querySelector('input[name="tmMutationScope"]:checked')?.value || 'subtopic').trim().toLowerCase() === 'topic' ? 'topic' : 'subtopic';
+        }
+
+        function _topicMutationSourceLabel() {
+            return _topicMutationCurrentScope() === 'topic' ? 'Source topic' : 'Source subtopic';
+        }
+
+        function _topicMutationToggleModeUI() {
+            const op = _topicMutationCurrentOperation();
+            const scope = _topicMutationCurrentScope();
+            const toCatWrap = document.getElementById('tmToTopicCategoryWrap');
+            const toSubWrap = document.getElementById('tmToTopicSubKeyWrap');
+            const moveRow = document.getElementById('tmMoveCategoryRow');
+            if (scope === 'topic') {
+                if (toCatWrap) toCatWrap.style.display = 'none';
+                if (toSubWrap) {
+                    toSubWrap.style.display = (op === 'rename') ? '' : 'none';
+                    const label = toSubWrap.querySelector('label strong');
+                    if (label) label.textContent = 'Destination topic';
+                }
+                if (moveRow) moveRow.style.display = 'none';
+            } else {
+                if (toCatWrap) toCatWrap.style.display = (op === 'rename') ? '' : 'none';
+                if (toSubWrap) {
+                    toSubWrap.style.display = (op === 'rename') ? '' : 'none';
+                    const label = toSubWrap.querySelector('label strong');
+                    if (label) label.textContent = 'Destination subtopic';
+                }
+                if (moveRow) moveRow.style.display = (op === 'rename') ? '' : 'none';
+            }
+            const delWrap = document.getElementById('tmDeleteFilesWrap');
+            if (delWrap) delWrap.style.display = (op === 'retire') ? '' : 'none';
+
+            const sourceSelect = document.getElementById('tmFromTopicKey');
+            const sourceLabel = sourceSelect ? sourceSelect.closest('.form-group')?.querySelector('label strong') : null;
+            if (sourceLabel) sourceLabel.textContent = _topicMutationSourceLabel();
+
+            const toInput = document.getElementById('tmToTopicKey');
+            if (toInput) {
+                toInput.placeholder = '';
+            }
+
+            const scopeWarning = document.getElementById('tmScopeWarning');
+            if (scopeWarning) scopeWarning.style.display = (scope === 'topic') ? '' : 'none';
+
+            const scopeHelper = document.getElementById('tmScopeHelper');
+            if (scopeHelper) {
+                scopeHelper.textContent = (scope === 'topic') ?
+                    'Changing the topic affects all subtopics under it.' :
+                    'Subtopic is locked to the source by default. Enable move only when changing topics.';
+            }
+
+            const sourceKey = String(document.getElementById('tmFromTopicKey')?.value || '').trim().toLowerCase();
+            const categoryEl = document.getElementById('tmNewDestinationCategory');
+            if (categoryEl) {
+                categoryEl.value = _tmSourceCategoryFromKey(sourceKey);
+            }
+
+            const moveWrap = document.getElementById('tmMoveCategoryWrap');
+            const moveChk = document.getElementById('tmMoveCategory');
+            const targetSel = document.getElementById('tmTargetCategory');
+            if (moveWrap && moveChk && targetSel) {
+                const showMove = (op === 'rename');
+                moveWrap.style.display = showMove ? '' : 'none';
+                if (!showMove) {
+                    moveChk.checked = false;
+                    targetSel.style.display = 'none';
+                    targetSel.value = '';
+                } else {
+                    targetSel.style.display = moveChk.checked ? '' : 'none';
+                }
+            }
+        }
+
+        function _topicMutationReset(initialOp = 'rename') {
+            const op = String(initialOp || 'rename').trim().toLowerCase() === 'retire' ? 'retire' : 'rename';
+            const scopeElSub = document.getElementById('tmScopeSubtopic');
+            const scopeElTopic = document.getElementById('tmScopeTopic');
+            if (scopeElSub) scopeElSub.checked = true;
+            if (scopeElTopic) scopeElTopic.checked = false;
+            const opSel = document.getElementById('tmOperation');
+            if (opSel) opSel.value = op;
+            const opDisplay = document.getElementById('tmOperationDisplay');
+            if (opDisplay) opDisplay.value = op;
+            const titleEl = document.getElementById('tmModalTitle');
+            if (titleEl) {
+                titleEl.textContent = (op === 'retire') ? 'Delete Topic/Subtopic' : 'Rename Topic/Subtopic';
+            }
+
+            const fromEl = document.getElementById('tmFromTopicKey');
+            if (fromEl) fromEl.value = '';
+            const scopeWarning = document.getElementById('tmScopeWarning');
+            if (scopeWarning) scopeWarning.style.display = 'none';
+            const toEl = document.getElementById('tmToTopicKey');
+            if (toEl) {
+                toEl.value = '';
+                toEl.style.display = '';
+                toEl.placeholder = '';
+            }
+            const newCategoryEl = document.getElementById('tmNewDestinationCategory');
+            if (newCategoryEl) newCategoryEl.value = '';
+            const moveChk = document.getElementById('tmMoveCategory');
+            const targetSel = document.getElementById('tmTargetCategory');
+            if (moveChk) moveChk.checked = false;
+            if (targetSel) {
+                targetSel.value = '';
+                targetSel.style.display = 'none';
+            }
+            ['tmAllowOverwriteManifest', 'tmAllowOverwriteCatalog', 'tmAllowOverwriteFiles', 'tmDeleteFiles'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.checked = false;
+            });
+
+            _topicMutationPreviewState = null;
+            const statusWrap = document.getElementById('tmStatusWrap');
+            const statusAnn = document.getElementById('tmStatusAnnouncement');
+            const statusDetails = document.getElementById('tmStatusDetails');
+            if (statusWrap) statusWrap.style.display = 'none';
+            if (statusAnn) {
+                statusAnn.className = 'alert py-2 px-3 mb-2';
+                statusAnn.textContent = '';
+            }
+            if (statusDetails) {
+                statusDetails.style.display = 'none';
+                statusDetails.textContent = '';
+            }
+            const applyBtn = document.getElementById('btnApplyTopicMutation');
+            if (applyBtn) applyBtn.disabled = false;
+
+            _topicMutationToggleModeUI();
+        }
+
+        function _topicMutationPayload() {
+            const op = _topicMutationCurrentOperation();
+            const scope = _topicMutationCurrentScope();
+            const payload = {
+                from_topic_key: String(document.getElementById('tmFromTopicKey')?.value || '').trim().toLowerCase(),
+                mutation_scope: scope,
+                allow_overwrite_manifest: !!document.getElementById('tmAllowOverwriteManifest')?.checked,
+                allow_overwrite_catalog: !!document.getElementById('tmAllowOverwriteCatalog')?.checked,
+                allow_overwrite_files: !!document.getElementById('tmAllowOverwriteFiles')?.checked,
+                delete_files: !!document.getElementById('tmDeleteFiles')?.checked,
+                layer: _ecCurrentLayer(),
+                jurisdiction: String(_ecState?.jurisdiction || _previewJurisdiction || '').trim(),
+            };
+            if (op === 'rename') {
+                const customTarget = String(document.getElementById('tmToTopicKey')?.value || '').trim().toLowerCase();
+                const sourceCategory = _tmSourceCategoryFromKey(payload.from_topic_key);
+                const moveCategory = !!document.getElementById('tmMoveCategory')?.checked;
+                if (scope === 'topic') {
+                    payload.to_topic_key = customTarget || '';
+                } else {
+                    const targetCategory = moveCategory ? String(document.getElementById('tmTargetCategory')?.value || '').trim().toLowerCase() : sourceCategory;
+                    payload.to_topic_key = (targetCategory && customTarget) ? `${targetCategory}/${customTarget}` : '';
+                }
+            }
+            return payload;
+        }
+
+        function _topicMutationActionName(kind = 'preview') {
+            const op = _topicMutationCurrentOperation();
+            if (op === 'retire') {
+                return kind === 'apply' ? 'retireTopicSubtopicApply' : 'retireTopicSubtopicPreview';
+            }
+            return kind === 'apply' ? 'renameTopicSubtopicApply' : 'renameTopicSubtopicPreview';
+        }
+
+        function _topicMutationRenderPreview(data) {
+            _topicMutationPreviewState = data;
+        }
+
+        function _topicMutationSetStatus(kind = 'info', message = '', detailsObj = null) {
+            const wrap = document.getElementById('tmStatusWrap');
+            const ann = document.getElementById('tmStatusAnnouncement');
+            const details = document.getElementById('tmStatusDetails');
+            if (!wrap || !ann || !details) return;
+
+            wrap.style.display = '';
+            ann.className = 'alert py-2 px-3 mb-2 ' +
+                (kind === 'success' ? 'alert-success' : kind === 'error' ? 'alert-danger' : kind === 'warning' ? 'alert-warning' : 'alert-info');
+            ann.textContent = String(message || '').trim();
+
+            if (detailsObj) {
+                details.style.display = '';
+                details.textContent = JSON.stringify(detailsObj, null, 2);
+            } else {
+                details.style.display = 'none';
+                details.textContent = '';
+            }
+        }
+
+        function _topicMutationRefreshOptions() {
+            const fromSel = document.getElementById('tmFromTopicKey');
+            const categoryEl = document.getElementById('tmNewDestinationCategory');
+            const targetSel = document.getElementById('tmTargetCategory');
+            const scope = _topicMutationCurrentScope();
+            if (fromSel) {
+                const currentFrom = String(fromSel.value || '');
+                fromSel.innerHTML = (scope === 'topic') ? _tmBuildTopicCategoryOptions(currentFrom) : _tmBuildTopicOptions(currentFrom);
+                if (currentFrom) fromSel.value = currentFrom;
+            }
+            if (categoryEl) {
+                categoryEl.value = _tmSourceCategoryFromKey(String(fromSel?.value || ''));
+            }
+            if (targetSel) {
+                const sourceCategory = _tmSourceCategoryFromKey(String(fromSel?.value || ''));
+                const currentTarget = String(targetSel.value || '').trim().toLowerCase();
+                targetSel.innerHTML = _tmBuildCategoryOptions(sourceCategory, currentTarget);
+                if (currentTarget) targetSel.value = currentTarget;
+            }
+        }
+
+        // =====================================================================
+        // MANIFEST GUIDANCE TAB
+        // =====================================================================
+        let _mgState = {
+            loaded: false,
+            rows: [],
+            catalogDefaults: {},
+            categoryDefaults: {},
+            topicOverrides: {},
+            manifestCategories: [],
+        };
+
+        const _mgFieldIds = Object.freeze({
+            global: Object.freeze({
+                purpose: 'mgGlobalPurpose',
+                placement: 'mgGlobalPlacement',
+                minWords: 'mgGlobalMinWords',
+                maxWords: 'mgGlobalMaxWords',
+                structure: 'mgGlobalStructure',
+                mustInclude: 'mgGlobalMustInclude',
+                mustAvoid: 'mgGlobalMustAvoid',
+                variableFocus: 'mgGlobalVariableFocus',
+            }),
+            category: Object.freeze({
+                purpose: 'mgCategoryPurpose',
+                placement: 'mgCategoryPlacement',
+                minWords: 'mgCategoryMinWords',
+                maxWords: 'mgCategoryMaxWords',
+                structure: 'mgCategoryStructure',
+                mustInclude: 'mgCategoryMustInclude',
+                mustAvoid: 'mgCategoryMustAvoid',
+                variableFocus: 'mgCategoryVariableFocus',
+            }),
+            preview: Object.freeze({
+                purpose: 'mgPreviewPurpose',
+                placement: 'mgPreviewPlacement',
+                minWords: 'mgPreviewMinWords',
+                maxWords: 'mgPreviewMaxWords',
+                structure: 'mgPreviewStructure',
+                mustInclude: 'mgPreviewMustInclude',
+                mustAvoid: 'mgPreviewMustAvoid',
+                variableFocus: 'mgPreviewVariableFocus',
+            }),
+        });
+
+        function _mgGuidanceClone(value) {
+            return JSON.parse(JSON.stringify(value || {}));
+        }
+
+        function _mgMergeGuidance(base, overlay) {
+            const out = _mgGuidanceClone(base || {});
+            const src = overlay || {};
+            Object.keys(src).forEach(k => {
+                out[k] = src[k];
+            });
+            return out;
+        }
+
+        function _mgSetStatus(message, kind = 'info') {
+            const el = document.getElementById('mgStatus');
+            if (!el) return;
+            const text = String(message || '').trim();
+            if (!text) {
+                el.style.display = 'none';
+                el.textContent = '';
+                el.className = 'alert alert-light py-2 px-3';
+                return;
+            }
+            el.style.display = '';
+            el.textContent = text;
+            el.className = 'alert py-2 px-3 ' + (kind === 'success' ? 'alert-success' : (kind === 'error' ? 'alert-danger' : 'alert-info'));
+        }
+
+        function _mgCategoryList() {
+            const fromManifest = Array.isArray(_mgState.manifestCategories) ? _mgState.manifestCategories : [];
+            const fromCatalog = Object.keys(_mgState.categoryDefaults || {});
+            return Array.from(new Set([].concat(fromManifest, fromCatalog).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+        }
+
+        function _mgPopulateCategorySelect(selected = '') {
+            const sel = document.getElementById('mgCategorySelect');
+            if (!sel) return;
+
+            const categories = _mgCategoryList();
+            let html = '<option value="">Select category…</option>';
+            categories.forEach(cat => {
+                const isSelected = String(cat) === String(selected);
+                html += '<option value="' + escapeHtml(cat) + '"' + (isSelected ? ' selected' : '') + '>' + escapeHtml(cat) + '</option>';
+            });
+            sel.innerHTML = html;
+
+            if (!selected && categories.length) {
+                sel.value = categories[0];
+            }
+        }
+
+        function _mgLoadFormsFromState() {
+            _setTopicGuidanceParamsInForm(_mgState.catalogDefaults || {}, _mgFieldIds.global);
+
+            const sel = document.getElementById('mgCategorySelect');
+            const selectedCategory = String(sel?.value || '');
+            const categoryParams = (_mgState.categoryDefaults && _mgState.categoryDefaults[selectedCategory]) ? _mgState.categoryDefaults[selectedCategory] : {};
+            _setTopicGuidanceParamsInForm(categoryParams, _mgFieldIds.category);
+            _mgRenderEffectivePreview();
+        }
+
+        async function _mgSaveGlobalDefaults() {
+            const payload = _getTopicGuidanceParamsFromForm(_mgFieldIds.global);
+            try {
+                const res = await call('saveContextEntryCatalogDefaults', {
+                    defaults: payload
+                });
+                _mgState.catalogDefaults = (res && typeof res.defaults === 'object' && res.defaults) ? res.defaults : {};
+                _setTopicGuidanceParamsInForm(_mgState.catalogDefaults, _mgFieldIds.global);
+                _mgRenderEffectivePreview();
+                _mgSetStatus('Global defaults saved.', 'success');
+            } catch (e) {
+                _mgSetStatus(_friendlyActionError('save_guidance_defaults', e.message), 'error');
+            }
+        }
+
+        function _mgLoadSelectedCategoryDefaults() {
+            const sel = document.getElementById('mgCategorySelect');
+            const categoryKey = String(sel?.value || '');
+            const params = (_mgState.categoryDefaults && _mgState.categoryDefaults[categoryKey]) ? _mgState.categoryDefaults[categoryKey] : {};
+            _setTopicGuidanceParamsInForm(params, _mgFieldIds.category);
+            _mgRenderEffectivePreview();
+        }
+
+        async function _mgSaveCategoryDefaults() {
+            const sel = document.getElementById('mgCategorySelect');
+            const categoryKey = String(sel?.value || '').trim();
+            if (!categoryKey) {
+                _mgSetStatus('Select a topic category before saving topic category defaults.', 'error');
+                return;
+            }
+
+            const payload = _getTopicGuidanceParamsFromForm(_mgFieldIds.category);
+            try {
+                const res = await call('saveContextEntryCatalogCategoryDefaults', {
+                    category_key: categoryKey,
+                    defaults: payload,
+                });
+                if (!_mgState.categoryDefaults || typeof _mgState.categoryDefaults !== 'object') {
+                    _mgState.categoryDefaults = {};
+                }
+                _mgState.categoryDefaults[categoryKey] = (res && typeof res.defaults === 'object' && res.defaults) ? res.defaults : {};
+                _mgLoadSelectedCategoryDefaults();
+                _mgSetStatus('Topic category defaults saved for ' + categoryKey + '.', 'success');
+            } catch (e) {
+                _mgSetStatus(_friendlyActionError('save_category_guidance_defaults', e.message), 'error');
+            }
+        }
+
+        function _mgTopicKeysList() {
+            return _mgState.rows.map(r => String(r.topic_key || '')).filter(Boolean).sort((a, b) => a.localeCompare(b));
+        }
+
+        function _mgPopulatePreviewTopicSelect(selected = '') {
+            const sel = document.getElementById('mgPreviewTopicKey');
+            if (!sel) return;
+
+            const keys = _mgTopicKeysList();
+            let html = '<option value="">Select topic/subtopic…</option>';
+            keys.forEach(key => {
+                const isSelected = String(key) === String(selected);
+                html += '<option value="' + escapeHtml(key) + '"' + (isSelected ? ' selected' : '') + '>' + escapeHtml(key) + '</option>';
+            });
+            sel.innerHTML = html;
+            if (!selected && keys.length) {
+                sel.value = keys[0];
+            }
+        }
+
+        function _mgTopicCategory(topicKey) {
+            const key = String(topicKey || '');
+            return key.includes('/') ? key.split('/')[0] : '';
+        }
+
+        function _mgRenderEffectivePreview() {
+            const sel = document.getElementById('mgPreviewTopicKey');
+            const summaryEl = document.getElementById('mgPreviewSourceSummary');
+            if (!sel || !summaryEl) return;
+
+            const topicKey = String(sel.value || '');
+            if (!topicKey) {
+                _setTopicGuidanceParamsInForm({}, _mgFieldIds.preview);
+                summaryEl.value = 'Select a topic/subtopic to preview effective guidance.';
+                return;
+            }
+
+            const category = _mgTopicCategory(topicKey);
+            const globalDefaults = _mgState.catalogDefaults || {};
+            const categoryDefaults = (_mgState.categoryDefaults && _mgState.categoryDefaults[category]) ? _mgState.categoryDefaults[category] : {};
+            const topicOverride = (_mgState.topicOverrides && _mgState.topicOverrides[topicKey]) ? _mgState.topicOverrides[topicKey] : {};
+
+            const merged = _mgMergeGuidance(_mgMergeGuidance(globalDefaults, categoryDefaults), topicOverride);
+            _setTopicGuidanceParamsInForm(merged, _mgFieldIds.preview);
+
+            const src = [
+                'Global Defaults',
+                categoryDefaults && Object.keys(categoryDefaults).length ? ('Topic Category Defaults (' + category + ')') : 'Topic Category Defaults (none)',
+                topicOverride && Object.keys(topicOverride).length ? ('Topic Override (' + topicKey + ')') : 'Topic Override (none)',
+            ];
+            summaryEl.value = src.join(' + ');
+        }
+
+        function _mgCopyPreviewToCategoryDefaults() {
+            const topicSel = document.getElementById('mgPreviewTopicKey');
+            const categorySel = document.getElementById('mgCategorySelect');
+            const topicKey = String(topicSel?.value || '').trim();
+            const categoryKey = String(categorySel?.value || '').trim();
+
+            if (!topicKey) {
+                _mgSetStatus('Select a preview Topic/Subtopic first, then copy.', 'error');
+                return;
+            }
+            if (!categoryKey) {
+                _mgSetStatus('Select a topic category first, then copy preview values.', 'error');
+                return;
+            }
+
+            const topicCategory = _mgTopicCategory(topicKey);
+            if (topicCategory !== categoryKey) {
+                if (!confirm('The preview topic belongs to topic category "' + topicCategory + '", but the selected topic category is "' + categoryKey + '".\n\nCopy anyway?')) {
+                    return;
+                }
+            }
+
+            const effective = _getTopicGuidanceParamsFromForm(_mgFieldIds.preview);
+            _setTopicGuidanceParamsInForm(effective, _mgFieldIds.category);
+            _mgSetStatus('Copied preview values into Topic Category Defaults editor. Review and click Save Topic Category Defaults to persist.', 'info');
+        }
+
+        function _mgBuildRowsFromManifest(manifest) {
+            const categories = (manifest && typeof manifest === 'object' && manifest.topic_categories && typeof manifest.topic_categories === 'object') ?
+                manifest.topic_categories : {};
+
+            const rows = [];
+            Object.keys(categories).forEach(categoryKey => {
+                const category = categories[categoryKey] || {};
+                const categoryDescription = String(category.description || '');
+                const topicKeys = (category.topic_keys && typeof category.topic_keys === 'object') ? category.topic_keys : {};
+                Object.keys(topicKeys).forEach(subKey => {
+                    const topicDescription = String(topicKeys[subKey] || '');
+                    rows.push({
+                        category_key: String(categoryKey || ''),
+                        sub_key: String(subKey || ''),
+                        topic_key: String(categoryKey || '') + '/' + String(subKey || ''),
+                        topic_description: topicDescription,
+                        category_description: categoryDescription,
+                    });
+                });
+            });
+
+            rows.sort((a, b) => String(a.topic_key).localeCompare(String(b.topic_key)));
+            return rows;
+        }
+
+        function _mgFilteredRows() {
+            const q = String(document.getElementById('mgTopicFilter')?.value || '').trim().toLowerCase();
+            if (!q) return _mgState.rows.slice();
+            return _mgState.rows.filter(row => {
+                return String(row.topic_key || '').toLowerCase().includes(q) ||
+                    String(row.topic_description || '').toLowerCase().includes(q) ||
+                    String(row.category_description || '').toLowerCase().includes(q);
+            });
+        }
+
+        function _mgOpenTopicEditor(topicKey) {
+            const parts = String(topicKey || '').split('/');
+            const subKey = parts.length > 1 ? String(parts[1] || '') : '';
+            _openContextEntryParamsForTopic(String(topicKey || ''), subKey);
+        }
+
+        function _mgRender() {
+            const wrap = document.getElementById('mgWrap');
+            const summary = document.getElementById('mgSummary');
+            if (!wrap || !summary) return;
+
+            const rows = _mgFilteredRows();
+            summary.textContent = rows.length + ' Topic/Subtopic row(s) shown' + (rows.length !== _mgState.rows.length ? (' (filtered from ' + _mgState.rows.length + ')') : '');
+
+            if (!rows.length) {
+                wrap.innerHTML = '<div class="text-muted">No Topic/Subtopic rows match the current filter.</div>';
+                return;
+            }
+
+            let h = '';
+            h += '<div class="table-responsive">';
+            h += '<table class="table table-sm table-bordered mb-0" style="font-size:0.9em">';
+            h += '<thead class="thead-light"><tr>';
+            h += '<th style="width:24%">Topic/Subtopic key</th>';
+            h += '<th style="width:28%">Topic description (manifest)</th>';
+            h += '<th style="width:28%">Topic description (category)</th>';
+            h += '<th style="width:20%">Actions</th>';
+            h += '</tr></thead><tbody>';
+
+            rows.forEach(row => {
+                const topicKey = String(row.topic_key || '');
+                const safeTopic = topicKey.replace(/"/g, '&quot;');
+                h += '<tr>';
+                h += '<td><code>' + escapeHtml(topicKey) + '</code></td>';
+                h += '<td>' + escapeHtml(String(row.topic_description || '')) + '</td>';
+                h += '<td>' + escapeHtml(String(row.category_description || '')) + '</td>';
+                h += '<td>' +
+                    '<button class="btn btn-sm btn-outline-primary mg-open-btn" data-topic-key="' + safeTopic + '" ' +
+                    'title="Edit Topic/Subtopic description and Context Entry guidance fields (must_include, must_avoid, etc.).">' +
+                    '<i class="fa fa-sliders-h"></i> Edit Descriptions & Guidance</button>' +
+                    '</td>';
+                h += '</tr>';
+            });
+
+            h += '</tbody></table></div>';
+            wrap.innerHTML = h;
+
+            wrap.querySelectorAll('.mg-open-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const topicKey = String(this.getAttribute('data-topic-key') || '').trim();
+                    if (!topicKey) return;
+                    _mgOpenTopicEditor(topicKey);
+                });
+            });
+        }
+
+        async function loadManifestGuidanceTab(force = false) {
+            const wrap = document.getElementById('mgWrap');
+            if (!wrap) return;
+            if (_mgState.loaded && !force) {
+                _mgRender();
+                return;
+            }
+
+            wrap.className = 'lp-loading';
+            wrap.textContent = 'Loading…';
+            _mgSetStatus('');
+
+            try {
+                const [manifestRes, guidanceRes] = await Promise.all([
+                    call('getManifest', {}),
+                    call('getContextEntryCatalogGuidance', {}),
+                ]);
+
+                _mgState.rows = _mgBuildRowsFromManifest((manifestRes && manifestRes.manifest) || {});
+                _mgState.catalogDefaults = (guidanceRes && typeof guidanceRes.defaults === 'object' && guidanceRes.defaults) ? guidanceRes.defaults : {};
+                _mgState.categoryDefaults = (guidanceRes && typeof guidanceRes.category_defaults === 'object' && guidanceRes.category_defaults) ? guidanceRes.category_defaults : {};
+                _mgState.topicOverrides = (guidanceRes && typeof guidanceRes.topic_overrides === 'object' && guidanceRes.topic_overrides) ? guidanceRes.topic_overrides : {};
+                _mgState.manifestCategories = Array.isArray(guidanceRes?.manifest_categories) ? guidanceRes.manifest_categories : [];
+
+                _mgPopulateCategorySelect(document.getElementById('mgCategorySelect')?.value || '');
+                _mgPopulatePreviewTopicSelect(document.getElementById('mgPreviewTopicKey')?.value || '');
+                _mgLoadFormsFromState();
+                _mgState.loaded = true;
+                wrap.className = '';
+                _mgRender();
+            } catch (e) {
+                wrap.className = '';
+                wrap.innerHTML = '<div class="alert alert-danger mb-0">' + escapeHtml(_friendlyActionError('load_manifest', e.message)) + '</div>';
+            }
+        }
+
+        async function _topicMutationPreviewRequest(payloadArg = null, silent = false) {
+            const action = _topicMutationActionName('preview');
+            const payload = payloadArg || _topicMutationPayload();
+            const scope = _topicMutationCurrentScope();
+            if (!payload.from_topic_key) {
+                if (!silent) _topicMutationSetStatus('error', 'Source topic is required.');
+                return null;
+            }
+            if (_topicMutationCurrentOperation() === 'rename' && !payload.to_topic_key) {
+                if (!silent) {
+                    _topicMutationSetStatus('error', scope === 'topic' ? 'Destination topic is required for rename.' : 'Destination subtopic is required for rename.');
+                }
+                return null;
+            }
+
+            try {
+                const res = await call(action, payload);
+                _topicMutationRenderPreview(res);
+                return res;
+            } catch (e) {
+                if (!silent) _topicMutationSetStatus('error', _friendlyActionError('topic_mutation_preview', e.message));
+                return null;
+            }
+        }
+
+        async function _topicMutationApplyRequest() {
+            const payload = _topicMutationPayload();
+            const preview = await _topicMutationPreviewRequest(payload, true);
+            if (!preview) {
+                _topicMutationSetStatus('error', 'Could not run validation checks. Please verify your inputs.');
+                return;
+            }
+            if (!preview.can_apply) {
+                _topicMutationSetStatus('warning', 'Cannot apply due to blockers. Review details below.', preview);
+                return;
+            }
+
+            const action = _topicMutationActionName('apply');
+
+            const op = _topicMutationCurrentOperation();
+            const scope = _topicMutationCurrentScope();
+            const fromKey = String(payload.from_topic_key || '');
+            const toKey = String(payload.to_topic_key || '');
+            const confirmMsg = op === 'rename' ?
+                (scope === 'topic' ? `Apply topic rename ${fromKey} -> ${toKey}?` : `Apply rename ${fromKey} -> ${toKey}?`) :
+                (scope === 'topic' ? `Apply topic retire for ${fromKey}?` : `Apply retire for ${fromKey}?`);
+            if (!confirm(confirmMsg)) return;
+
+            const btn = document.getElementById('btnApplyTopicMutation');
+            const prev = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Applying…';
+            }
+
+            try {
+                const res = await call(action, payload);
+                _topicMutationRenderPreview(res.preview || _topicMutationPreviewState);
+                _topicMutationSetStatus('success', 'Successful: topic/subtopic mutation applied.', null);
+
+                // Close dialog on successful apply (rename/retire).
+                $('#topicMutationModal').modal('hide');
+
+                coverageLoaded = false;
+                try {
+                    if (document.querySelector('#tab-coverage.active, #tab-coverage.show')) {
+                        await loadCoverage();
+                    }
+                } catch (_) {}
+
+                // Force-refresh Topics table data and UI after mutation.
+                try {
+                    if (_ecState) {
+                        _ecState.initialised = false;
+                    }
+                    const topicJ = String((_ecState && _ecState.jurisdiction) || _previewJurisdiction || '').trim();
+                    if (topicJ) {
+                        await ecLoadContentGrid(topicJ);
+                    } else {
+                        await ecLoadJurisdictions();
+                    }
+                    _topicMutationRefreshOptions();
+                    if (typeof _renderEcGrid === 'function') {
+                        _renderEcGrid();
+                    }
+                } catch (refreshErr) {
+                    _topicMutationSetStatus(
+                        'warning',
+                        'Mutation applied, but Topics table refresh did not complete. Please refresh the Topics tab.', {
+                            error: String(refreshErr && (refreshErr.message || refreshErr) || 'Unknown refresh error')
+                        }
+                    );
+                }
+
+                const opLabel = (op === 'retire') ?
+                    (scope === 'topic' ? 'Retire Topic' : 'Retire Topic/Subtopic') :
+                    (scope === 'topic' ? 'Rename Topic' : 'Rename Topic/Subtopic');
+                await _showPostChangeUpdatePrompt(opLabel);
+            } catch (e) {
+                _topicMutationSetStatus('error', _friendlyActionError('topic_mutation_apply', e.message));
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = prev || '<i class="fa fa-check"></i> Apply';
+                }
+            }
+        }
+
+        function _splitNewTopicLines(text) {
+            return _splitLinesToList(text);
+        }
+
+        // Wire up dropdown events
+        document.getElementById('newJCountrySelect').addEventListener('change', onCountryChange);
+        document.getElementById('newJSubdivisionSelect').addEventListener('change', onSubdivisionChange);
+        ['newJCountryNewCode', 'newJSubdivisionNewCode']
+        .forEach(id => document.getElementById(id).addEventListener('input', updateKeyPreview));
+        document.getElementById('newJCountryNewCode').addEventListener('input', () => {
+            const cSel = document.getElementById('newJCountrySelect').value;
+            if (cSel === SENTINEL_NEW) {
+                const cNew = document.getElementById('newJCountryNewCode').value.trim().toLowerCase();
+                _setNewJSeedOptions(cNew);
+            }
+        });
+        $('#addJurisdictionModal').on('show.bs.modal', loadRegistryIntoModal);
+
+        ['newTopicCategory', 'newTopicSubKey'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', () => {
+                    el.value = el.value.toLowerCase();
+                    updateTopicKeyPreview();
+                });
+            }
+        });
+        $('#addTopicSubtopicModal').on('show.bs.modal', () => {
+            updateTopicKeyPreview();
+        });
+
+        document.getElementById('btnOpenRenameTopicSubtopic').addEventListener('click', () => {
+            _topicMutationReset('rename');
+            _topicMutationRefreshOptions();
+        });
+        document.getElementById('btnOpenRetireTopicSubtopic').addEventListener('click', () => {
+            _topicMutationReset('retire');
+            _topicMutationRefreshOptions();
+        });
+        const tmFromTopicKey = document.getElementById('tmFromTopicKey');
+        if (tmFromTopicKey) {
+            tmFromTopicKey.addEventListener('change', () => {
+                _topicMutationRefreshOptions();
+                _topicMutationToggleModeUI();
+                _topicMutationPreviewState = null;
+            });
+        }
+        document.querySelectorAll('input[name="tmMutationScope"]').forEach(el => {
+            el.addEventListener('change', () => {
+                _topicMutationRefreshOptions();
+                _topicMutationToggleModeUI();
+                _topicMutationPreviewState = null;
+            });
+        });
+        const tmMoveCategory = document.getElementById('tmMoveCategory');
+        if (tmMoveCategory) {
+            tmMoveCategory.addEventListener('change', () => {
+                const targetSel = document.getElementById('tmTargetCategory');
+                if (targetSel) {
+                    targetSel.style.display = tmMoveCategory.checked ? '' : 'none';
+                    if (!tmMoveCategory.checked) targetSel.value = '';
+                }
+                _topicMutationPreviewState = null;
+            });
+        }
+        const tmTargetCategory = document.getElementById('tmTargetCategory');
+        if (tmTargetCategory) {
+            tmTargetCategory.addEventListener('change', () => {
+                _topicMutationPreviewState = null;
+            });
+        }
+        ['tmFromTopicKey', 'tmToTopicKey'].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', () => {
+                el.value = String(el.value || '').toLowerCase();
+                _topicMutationPreviewState = null;
+            });
+        });
+        const tmNewDestinationCategory = document.getElementById('tmNewDestinationCategory');
+        if (tmNewDestinationCategory) {
+            tmNewDestinationCategory.addEventListener('focus', () => tmNewDestinationCategory.blur());
+        }
+        document.getElementById('btnApplyTopicMutation').addEventListener('click', _topicMutationApplyRequest);
+        $('#topicMutationModal').on('hidden.bs.modal', function() {
+            _topicMutationReset('rename');
+        });
+
+        document.getElementById('btnCreateTopicSubtopic').addEventListener('click', async () => {
+            const categoryKey = document.getElementById('newTopicCategory').value.trim().toLowerCase();
+            const subKey = document.getElementById('newTopicSubKey').value.trim().toLowerCase();
+            const topicDescription = document.getElementById('newTopicDescription').value.trim();
+            const categoryDescription = document.getElementById('newTopicCategoryDescription').value.trim();
+            const seedCategoryKey = document.getElementById('newTopicSeedCategory').value.trim().toLowerCase();
+            const topicGuidance = _getTopicGuidanceParamsFromForm(_topicGuidanceFieldIds.addTopic);
+
+            if (!/^[a-z0-9_-]+$/.test(categoryKey)) {
+                alert('Topic category key is required and must use lowercase letters, numbers, underscore, or hyphen.');
+                return;
+            }
+            if (!/^[a-z0-9_-]+$/.test(subKey)) {
+                alert('Subtopic is required and must use lowercase letters, numbers, underscore, or hyphen.');
+                return;
+            }
+            if (!topicDescription) {
+                alert('Topic description is required.');
+                return;
+            }
+            const minWords = Number(topicGuidance.target_length_words_min || 0);
+            const maxWords = Number(topicGuidance.target_length_words_max || 0);
+            if (minWords > 0 && maxWords > 0 && minWords > maxWords) {
+                alert('Min words cannot be greater than max words.');
+                return;
+            }
+
+            const topicKey = `${categoryKey}/${subKey}`;
+            const ok = confirm(
+                `Create new Topic/Subtopic ${topicKey}?\n\n` +
+                `This updates manifest taxonomy (system-wide) and may update context entry catalog guidance.`
+            );
+            if (!ok) return;
+
+            const btn = document.getElementById('btnCreateTopicSubtopic');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Working…';
+
+            try {
+                const payload = {
+                    category_key: categoryKey,
+                    sub_key: subKey,
+                    topic_description: topicDescription,
+                    category_description: categoryDescription,
+                    seed_category_key: seedCategoryKey,
+                };
+                Object.assign(payload, topicGuidance);
+
+                await call('createTopicSubtopic', payload);
+                $('#addTopicSubtopicModal').modal('hide');
+
+                // Refresh active views that depend on manifest taxonomy.
+                coverageLoaded = false;
+                try {
+                    if (document.querySelector('#tab-coverage.active, #tab-coverage.show')) {
+                        await loadCoverage();
+                    }
+                } catch (_) {}
+
+                // Force-refresh Topics table data and option lists after add.
+                try {
+                    if (_ecState) {
+                        _ecState.initialised = false;
+                    }
+                    const topicJ = String((_ecState && _ecState.jurisdiction) || _previewJurisdiction || '').trim();
+                    if (topicJ) {
+                        await ecLoadContentGrid(topicJ);
+                    } else {
+                        await ecLoadJurisdictions();
+                    }
+                    _topicMutationRefreshOptions();
+                    if (typeof _renderEcGrid === 'function') {
+                        _renderEcGrid();
+                    }
+                } catch (_) {}
+
+                await _showPostChangeUpdatePrompt('Add Topic/Subtopic');
+            } catch (e) {
+                alert(_friendlyActionError('create_topic_subtopic', e.message));
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa fa-plus"></i> Create';
+            }
+        });
+
+        document.getElementById('btnCreateJurisdiction').addEventListener('click', async () => {
+            const cSel = document.getElementById('newJCountrySelect').value;
+            const sSel = document.getElementById('newJSubdivisionSelect').value;
+            const cNewCode = document.getElementById('newJCountryNewCode').value.trim().toLowerCase();
+            const cNewLabel = document.getElementById('newJCountryNewLabel').value.trim();
+            const sNewCode = document.getElementById('newJSubdivisionNewCode').value.trim().toLowerCase();
+            const sNewLabel = document.getElementById('newJSubdivisionNewLabel').value.trim();
+            const sNewIso = document.getElementById('newJSubdivisionNewIso').value.trim().toUpperCase();
+            const label = document.getElementById('newJLabel').value.trim();
+            const layer = document.getElementById('newJLayer').value;
+            const seed = document.getElementById('newJSeed').value;
+
+            // Resolve final country/region codes
+            const countryCode = (cSel === SENTINEL_NEW) ? cNewCode : cSel;
+            const regionCode = (sSel === SENTINEL_NEW) ? sNewCode : sSel;
+
+            // ---- Validation ----
+            if (!countryCode) {
+                alert('Please select a country (or add a new one).');
+                return;
+            }
+            if (cSel === SENTINEL_NEW) {
+                if (!/^[a-z]{2}$/.test(countryCode)) {
+                    alert('New country code must be exactly 2 letters (ISO 3166-1 alpha-2), e.g. "it".');
+                    return;
+                }
+                if (!cNewLabel) {
+                    alert('Please provide the new country\'s display name.');
+                    return;
+                }
+            }
+            if (!regionCode) {
+                alert('Please select a region (or choose "Country-level fallback").');
+                return;
+            }
+            if (sSel === SENTINEL_NEW) {
+                if (!/^[a-z0-9]{1,4}$/.test(regionCode)) {
+                    alert('New region code must be 1–4 letters or digits, e.g. "lz".');
+                    return;
+                }
+                if (!sNewLabel) {
+                    alert('Please provide the new region\'s display name.');
+                    return;
+                }
+                if (sNewIso && !/^[A-Z]{2}-[A-Z0-9]{1,4}$/.test(sNewIso)) {
+                    alert('ISO 3166-2 must look like "US-CA" or "SA-01". Leave blank to skip.');
+                    return;
+                }
+            }
+
+            // ---- Confirm registry changes (country additions are kit-wide) ----
+            const willAddCountry = (cSel === SENTINEL_NEW);
+            const willAddSub = (sSel === SENTINEL_NEW);
+            if (willAddCountry) {
+                const ok = confirm(
+                    `Add new country "${cNewLabel}" (${countryCode}) to the registry?\n\n` +
+                    `This change is system-wide and visible to every user. It will be audit-logged.`
+                );
+                if (!ok) return;
+            }
+
+            const jKey = `${countryCode}/${regionCode}`;
+            const btn = document.getElementById('btnCreateJurisdiction');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Working…';
+
+            try {
+                // Step 1: register (if needed). Auto-syncs profile form dropdowns.
+                if (willAddCountry || willAddSub) {
+                    await call('registerJurisdiction', {
+                        country_code: countryCode,
+                        country_label: willAddCountry ? cNewLabel : '',
+                        subdivision_code: willAddSub ? regionCode : '',
+                        subdivision_label: willAddSub ? sNewLabel : '',
+                        iso_3166_2: willAddSub ? sNewIso : '',
+                    });
+                }
+
+                // Step 2: create the legal-package content folder.
+                await call('createJurisdiction', {
+                    jurisdiction: jKey,
+                    label,
+                    layer,
+                    seed_from: seed,
+                });
+
+                $('#addJurisdictionModal').modal('hide');
+                coverageLoaded = false;
+                loadReviewStatus();
+
+                await _showPostChangeUpdatePrompt('Add Jurisdiction');
+            } catch (e) {
+                alert(_friendlyActionError('create_jurisdiction', e.message));
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa fa-plus"></i> Create';
+            }
+        });
+
+        const mgFilterEl = document.getElementById('mgTopicFilter');
+        if (mgFilterEl) {
+            mgFilterEl.addEventListener('input', function() {
+                if (_mgState.loaded) _mgRender();
+            });
+        }
+        const mgRefreshEl = document.getElementById('btnMgRefresh');
+        if (mgRefreshEl) {
+            mgRefreshEl.addEventListener('click', function() {
+                loadManifestGuidanceTab(true);
+            });
+        }
+        const mgCategorySelectEl = document.getElementById('mgCategorySelect');
+        if (mgCategorySelectEl) {
+            mgCategorySelectEl.addEventListener('change', function() {
+                _mgLoadSelectedCategoryDefaults();
+            });
+        }
+        const mgPreviewTopicKeyEl = document.getElementById('mgPreviewTopicKey');
+        if (mgPreviewTopicKeyEl) {
+            mgPreviewTopicKeyEl.addEventListener('change', function() {
+                _mgRenderEffectivePreview();
+            });
+        }
+        const mgCopyPreviewToCategoryEl = document.getElementById('btnMgCopyPreviewToCategory');
+        if (mgCopyPreviewToCategoryEl) {
+            mgCopyPreviewToCategoryEl.addEventListener('click', _mgCopyPreviewToCategoryDefaults);
+        }
+        const mgSaveGlobalDefaultsEl = document.getElementById('btnMgSaveGlobalDefaults');
+        if (mgSaveGlobalDefaultsEl) {
+            mgSaveGlobalDefaultsEl.addEventListener('click', _mgSaveGlobalDefaults);
+        }
+        const mgSaveCategoryDefaultsEl = document.getElementById('btnMgSaveCategoryDefaults');
+        if (mgSaveCategoryDefaultsEl) {
+            mgSaveCategoryDefaultsEl.addEventListener('click', _mgSaveCategoryDefaults);
+        }
+
+        // -- TAB CHANGE WIRING -----------------------------------------------------
+        $('#lpTabs a[data-toggle="tab"][title]').tooltip({
+            container: 'body',
+            trigger: 'hover focus',
+            placement: 'bottom',
+            delay: {
+                show: 350,
+                hide: 120
+            },
+            template: '<div class="tooltip lpkg-tab-tooltip" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
+        });
+
+        // NOTE: keep '#tab-coverage' loader branch until Coverage Matrix is fully removed.
+        // The tab button may be hidden via $show_coverage_matrix_tab, but this branch and
+        // related functions remain intentionally for soft-deprecation rollback safety.
+        $('#lpTabs a[data-toggle="tab"]').on('shown.bs.tab', function(e) {
+            const target = e.target.getAttribute('href');
+            if (target === '#tab-coverage') loadCoverage();
+            else if (target === '#tab-edit-content') ecInitTab();
+            else if (target === '#tab-manifest-guidance') loadManifestGuidanceTab(false);
+            else if (target === '#tab-cache') {
+                if (!cacheLoaded) loadCacheStats();
+                if (!occurrenceCacheLoaded) loadOccurrenceCacheList();
+            } else if (target === '#tab-audit') loadAudit();
+            else if (target === '#tab-sources') loadAIPhase0Status();
+            else if (target === '#tab-deps') loadDependencyIndex();
+        });
+
+        // Initialize Topics tab since it's active on page load
+        // (moved after _ecState declaration below)
+
+        // =====================================================================
+        // EDIT CONTENT TAB — mode controls + grid (Steps 1+; see SKILL plan)
+        // =====================================================================
+        const HAS_SYSTEM_LEGAL = <?php echo $has_system_legal_maint ? 'true' : 'false'; ?>;
+        const _ecAuthoritativeVariableGroups = <?php echo $ecVariableGroupsJson; ?>;
+        const _ecState = {
+            initialised: false,
+            jurisdictions: [],
+            jurisdiction: '',
+            contentRows: [],
+            contentCategories: [],
+            contentByLevel: {},
+            depByTopic: new Map(),
+            pendingCreate: null,
+            pendingTransfer: null,
+            pendingFallbackCreate: null,
+            editor: null,
+            returnToPreviewAfterSave: null,
+            returnToPreviewOnCancel: null,
+            suppressReturnOnClose: false,
+        };
+
+        // Initialize Topics tab now that _ecState is declared
+        ecInitTab();
+
+        function ecUpdateModeBadge() {
+            const authorLevel = document.getElementById('ecEditAuthorLevel').checked;
+            const aiReview = document.getElementById('ecAIReview').checked;
+            const layerLabel = authorLevel ? 'Author Override' : 'System';
+            const flowLabel = aiReview ? 'AI Review &amp; Edit' : 'Direct Edit';
+            const badge = document.getElementById('ecModeBadge');
+            badge.innerHTML = 'Mode: ' + layerLabel + ' &middot; ' + flowLabel;
+            badge.className = 'badge ' + (authorLevel ? 'badge-warning' : 'badge-info');
+            badge.style.fontSize = '0.9em';
+            badge.style.padding = '6px 10px';
+
+            const hint = document.getElementById('ecEditAuthorLevelHint');
+            if (hint) hint.textContent = authorLevel ?
+                '(checked = edit Author overrides only)' :
+                '(unchecked = edit System base)';
+        }
+
+        function ecInitTab() {
+            if (_ecState.initialised) {
+                _ecUpdateTemplateLabels();
+                _renderEcGrid();
+                return;
+            }
+            _ecState.initialised = true;
+
+            // Restore sticky preferences.
+            const aiReviewPref = _getAdminPref('ecAIReview', null);
+            if (aiReviewPref !== null) {
+                document.getElementById('ecAIReview').checked = !!aiReviewPref;
+            } else {
+                try {
+                    const legacy = localStorage.getItem('ecAIReview');
+                    if (legacy === '1') document.getElementById('ecAIReview').checked = true;
+                } catch (e) {
+                    /* localStorage unavailable — ignore */
+                }
+            }
+
+            const authorLevelPref = _getAdminPref('ecEditAuthorLevel', null);
+            if (authorLevelPref !== null) {
+                document.getElementById('ecEditAuthorLevel').checked = !!authorLevelPref;
+            }
+
+            // If the user lacks system-legal permission, force Author-level on
+            // and disable the toggle.
+            if (!HAS_SYSTEM_LEGAL) {
+                const cb = document.getElementById('ecEditAuthorLevel');
+                cb.checked = true;
+                cb.disabled = true;
+                cb.parentElement.setAttribute(
+                    'title',
+                    'You have author-level permission only. System editing requires additional access.'
+                );
+            }
+
+            // Wire mode controls.
+            document.getElementById('ecEditAuthorLevel').addEventListener('change', function(e) {
+                const goingToAuthor = e.target.checked;
+                const msg = goingToAuthor ?
+                    'Switch to Author Override mode?\n\n' +
+                    'Edits will create or modify author-layer overrides only and will not affect ' +
+                    'system base content.' :
+                    'Switch to System mode?\n\n' +
+                    'Edits will modify system base content directly. This requires system ' +
+                    'maintenance permission and is visible to all users.';
+                if (!confirm(msg)) {
+                    // Revert without re-firing change.
+                    e.target.checked = !goingToAuthor;
+                    return;
+                }
+                if (!goingToAuthor && !HAS_SYSTEM_LEGAL) {
+                    alert('You do not have system maintenance permission. Staying in Author Override mode.');
+                    e.target.checked = true;
+                }
+                _setAdminPref('ecEditAuthorLevel', !!e.target.checked);
+                ecUpdateModeBadge();
+            });
+            document.getElementById('ecAIReview').addEventListener('change', function(e) {
+                _setAdminPref('ecAIReview', !!e.target.checked);
+                try {
+                    localStorage.setItem('ecAIReview', e.target.checked ? '1' : '0');
+                } catch (err) {}
+                ecUpdateModeBadge();
+            });
+
+            ecUpdateModeBadge();
+            applyControlTooltips(document.getElementById('tab-edit-content'));
+
+            // Initialize jurisdiction context for level display.
+            ecLoadJurisdictions();
+        }
+
+        function _ecPickSpecificJurisdiction(list, ownKey) {
+            const validKeys = new Set((list || []).map(j => j && j.key).filter(Boolean));
+            if (ownKey && validKeys.has(ownKey) && !String(ownKey).endsWith('/default')) {
+                return ownKey;
+            }
+
+            const firstSpecific = (list || []).find(j => {
+                const key = j && j.key ? String(j.key) : '';
+                return key && !key.endsWith('/default');
+            });
+            if (firstSpecific && firstSpecific.key) return String(firstSpecific.key);
+
+            return (list && list.length && list[0].key) ? String(list[0].key) : '';
+        }
+
+        async function ecLoadJurisdictions() {
+            try {
+                const stateAbbr = getCurrentUserStateAbbr();
+                const data = await call('listJurisdictions', {
+                    state_abbr: stateAbbr
+                });
+                const list = (data.jurisdictions || []).slice();
+                _ecState.jurisdictions = list;
+                if (list.length) {
+                    const storedJurisdiction = String(_getAdminPref('ecJurisdiction', '') || '').trim();
+                    const validStored = storedJurisdiction && list.some(j => String(j?.key || '') === storedJurisdiction && !String(j?.key || '').endsWith('/default'));
+                    _ecState.jurisdiction = validStored ? storedJurisdiction : _ecPickSpecificJurisdiction(list, data.own ? String(data.own) : '');
+                    _previewJurisdiction = _ecState.jurisdiction || _previewJurisdiction;
+                    renderInitializedJurisdictionIndicator(_previewJurisdiction, list);
+                    _ecPopulateJurisdictionSelector();
+                    _ecSyncLevelLabels(_ecState.jurisdiction);
+                    ecLoadContentGrid(_ecState.jurisdiction);
+                    _ecRenderLanguageSynthesisHost();
+                }
+            } catch (e) {
+                document.getElementById('ecGridWrap').innerHTML =
+                    '<div class="alert alert-danger">Failed to load jurisdictions: ' + escapeHtml(e.message || String(e)) + '</div>';
+            }
+        }
+
+        // -- Language Synthesis (Topics tab) ---------------------------------------
+        // Generating AI-drafted Context Entry text and reviewing/approving it are
+        // distinct concerns from checking source relevance (Sources tab, fast,
+        // no AI). This section wires the Topics tab's "Generate Jurisdiction-
+        // aligned Language" / "View Language Review" controls to the existing,
+        // jurisdiction-keyed synthesis + review machinery (_runSynthesisPass,
+        // _toggleCheckPanel, _renderCheckPanelContent), reusing it rather than
+        // duplicating it.
+        function _ecCurrentSynthesisJurisdiction() {
+            return String((_ecState && _ecState.jurisdiction) || _previewJurisdiction || '').trim();
+        }
+
+        function _ecRenderLanguageSynthesisHost() {
+            const hostWrap = document.getElementById('ecLangCheckPanelHostWrap');
+            if (!hostWrap) return;
+            const jKey = _ecCurrentSynthesisJurisdiction();
+            if (!jKey) {
+                hostWrap.innerHTML = '';
+                return;
+            }
+            const safeId = _safeId(jKey);
+            const hostId = 'check-panel-host-' + safeId;
+            const existingHost = document.getElementById(hostId);
+            if (existingHost && existingHost.parentElement === hostWrap) {
+                return;
+            }
+
+            hostWrap.innerHTML = '<div id="' + hostId + '" style="margin-top:8px"></div>';
+        }
+
+        // The synthesis/review machinery (_renderCheckPanelContent,
+        // _toggleCheckPanel) relies on a hidden panel element and per-source
+        // result hosts that are normally created when a jurisdiction's Sources
+        // accordion entry is rendered. Ensure that scaffolding exists for this
+        // jurisdiction even if the user has never opened it in the Sources tab.
+        async function _ecEnsureLanguageSynthesisScaffolding(jKey) {
+            const safeId = _safeId(jKey);
+            if (!document.getElementById(safeId + '-body')) {
+                const filterInput = document.getElementById('sourcesFilter');
+                const previousFilter = filterInput ? filterInput.value : '';
+                if (filterInput) filterInput.value = jKey;
+                renderSourcesAccordion();
+                if (filterInput) filterInput.value = previousFilter;
+            }
+            if (!_srcAccordionState[jKey] || !Array.isArray(_srcAccordionState[jKey].sources)) {
+                await _loadJurisdictionSources(jKey);
+            }
+        }
+
+        function _ecCurrentSynthesisScope() {
+            return String(document.getElementById('ecSynthesisScope')?.value || 'all').trim();
+        }
+
+        function _ecCurrentSynthesisTarget() {
+            return String(document.getElementById('ecSynthesisTarget')?.value || '').trim();
+        }
+
+        function _ecSynthesisScopeLabel(scope, target) {
+            const s = String(scope || 'all').trim();
+            const t = String(target || '').trim();
+            if (s === 'topic') return t ? ('Topic: ' + t) : 'Topic';
+            if (s === 'topic_key') return t ? ('Topic/Subtopic: ' + t) : 'Topic/Subtopic';
+            return 'All Topic/Subtopics';
+        }
+
+        function _ecRefreshSynthesisScopeControls() {
+            const scopeSel = document.getElementById('ecSynthesisScope');
+            const targetSel = document.getElementById('ecSynthesisTarget');
+            const summaryEl = document.getElementById('ecSynthesisScopeSummary');
+            if (!scopeSel || !targetSel) return;
+
+            const scope = _ecCurrentSynthesisScope();
+            const rows = _ecSortRowsForDisplay(_ecFilteredRows());
+            const total = rows.length;
+
+            const setSummary = (text) => {
+                if (summaryEl) summaryEl.textContent = text;
+            };
+
+            if (scope === 'all') {
+                targetSel.style.display = 'none';
+                targetSel.innerHTML = '<option value="">Select…</option>';
+                setSummary('Scope: All (' + total + ' Topic/Subtopics)');
+                return;
+            }
+
+            targetSel.style.display = '';
+            const current = String(targetSel.value || _getAdminPref('ecSynthesisTarget', '') || '');
+
+            if (scope === 'topic') {
+                const topics = Array.from(new Set(rows.map(r => String(r?.category || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+                let html = '<option value="">Select topic…</option>';
+                for (const t of topics) {
+                    const sel = (t === current) ? ' selected' : '';
+                    html += '<option value="' + escapeHtml(t) + '"' + sel + '>' + escapeHtml(t) + '</option>';
+                }
+                targetSel.innerHTML = html;
+                if (current) targetSel.value = current;
+                const selectedTopic = String(targetSel.value || '').trim();
+                if (!selectedTopic) {
+                    setSummary('Scope: Topic (select one topic)');
+                } else {
+                    const topicCount = rows.filter(r => String(r?.category || '').trim() === selectedTopic).length;
+                    setSummary('Scope: Topic -> ' + selectedTopic + ' (' + topicCount + ' Topic/Subtopics)');
+                }
+                return;
+            }
+
+            let html = '<option value="">Select Topic/Subtopic…</option>';
+            for (const row of rows) {
+                const key = String(row?.topic_key || '').trim();
+                if (!key) continue;
+                const sel = (key === current) ? ' selected' : '';
+                html += '<option value="' + escapeHtml(key) + '"' + sel + '>' + escapeHtml(key) + '</option>';
+            }
+            targetSel.innerHTML = html;
+            if (current) targetSel.value = current;
+            const selectedKey = String(targetSel.value || '').trim();
+            if (!selectedKey) {
+                setSummary('Scope: Topic/Subtopic (select one)');
+            } else {
+                setSummary('Scope: Topic/Subtopic -> ' + selectedKey + ' (1 item)');
+            }
+        }
+
+        async function _ecRunSynthesisForCurrentJurisdiction() {
+            const jKey = _ecCurrentSynthesisJurisdiction();
+            if (!jKey) {
+                alert('Select a jurisdiction first.');
+                return;
+            }
+
+            const scope = _ecCurrentSynthesisScope();
+            const target = _ecCurrentSynthesisTarget();
+            if (scope !== 'all' && !target) {
+                alert(scope === 'topic' ? 'Select a Topic for synthesis.' : 'Select a Topic/Subtopic for synthesis.');
+                return;
+            }
+
+            await _ecEnsureLanguageSynthesisScaffolding(jKey);
+            _ecRenderLanguageSynthesisHost();
+            await _runSynthesisPass(jKey, scope, target);
+        }
+
+        async function _ecToggleLanguageReview() {
+            const jKey = _ecCurrentSynthesisJurisdiction();
+            if (!jKey) {
+                alert('Select a jurisdiction first.');
+                return;
+            }
+            await _ecEnsureLanguageSynthesisScaffolding(jKey);
+            _ecRenderLanguageSynthesisHost();
+            _toggleCheckPanel(jKey, true);
+        }
+
+        function _ecPopulateJurisdictionSelector() {
+            const sel = document.getElementById('ecJurisdiction');
+            if (!sel) return;
+
+            const jurisdictionMap = new Map(((_ecState.jurisdictions || [])
+                .filter(j => j && j.key)
+                .map(j => [String(j.key), j])));
+
+            const countryNameFromLabel = (labelText, countryCode) => {
+                const label = String(labelText || '').trim();
+                if (!label) return '';
+                const parts = label.split(/\s+[—-]\s+/);
+                if (parts.length > 1) {
+                    const first = String(parts[0] || '').trim();
+                    if (first && first.toLowerCase() !== String(countryCode || '').toLowerCase()) {
+                        return first;
+                    }
+                }
+                return '';
+            };
+
+            const countryNameForCode = (countryCode) => {
+                const code = String(countryCode || '').toLowerCase();
+                if (code === 'global') return 'Global';
+
+                const defaultEntry = jurisdictionMap.get(code + '/default');
+                const fromDefault = countryNameFromLabel(defaultEntry && defaultEntry.label, code);
+                if (fromDefault) return fromDefault;
+
+                for (const [jKey, entry] of jurisdictionMap.entries()) {
+                    if (!jKey.startsWith(code + '/')) continue;
+                    const fromEntry = countryNameFromLabel(entry && entry.label, code);
+                    if (fromEntry) return fromEntry;
+                }
+
+                const fallbackMap = {
+                    us: 'United States',
+                    ca: 'Canada',
+                    au: 'Australia',
+                    uk: 'United Kingdom'
+                };
+                if (fallbackMap[code]) return fallbackMap[code];
+
+                // Prefer full country names from ISO code when available.
+                try {
+                    if (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
+                        const regionCode = code === 'uk' ? 'GB' : code.toUpperCase();
+                        const display = new Intl.DisplayNames(['en'], {
+                            type: 'region'
+                        }).of(regionCode);
+                        if (display && display !== regionCode) {
+                            return display;
+                        }
+                    }
+                } catch (e) {
+                    // Ignore and fall back.
+                }
+
+                // Last-resort fallback: title-case the code instead of raw uppercase.
+                return code ? (code.charAt(0).toUpperCase() + code.slice(1).toLowerCase()) : 'Unknown';
+            };
+
+            const optionLabelForKey = (key) => {
+                const textKey = String(key || '');
+                const usStateMatch = textKey.match(/^us\/([a-z]{2})$/i);
+                if (usStateMatch) {
+                    return String(usStateMatch[1] || '').toUpperCase();
+                }
+
+                if (/\/default$/i.test(textKey)) {
+                    return 'Default';
+                }
+
+                let label = _ecJurisdictionLabel(textKey) || textKey;
+                const parts = String(label).split(/\s+[—-]\s+/);
+                if (parts.length > 1) {
+                    label = String(parts[parts.length - 1] || label).trim() || label;
+                }
+                return label;
+            };
+
+            const sortedKeys = _sortJurisdictionsForSources((_ecState.jurisdictions || []).map(j => j && j.key).filter(Boolean));
+            sel.innerHTML = '';
+
+            const groups = new Map();
+            sortedKeys.forEach(key => {
+                const countryCode = String(key || '').split('/')[0] || 'unknown';
+                if (!groups.has(countryCode)) {
+                    const group = document.createElement('optgroup');
+                    group.label = countryNameForCode(countryCode);
+                    groups.set(countryCode, group);
+                }
+
+                const opt = document.createElement('option');
+                opt.value = key;
+                const label = optionLabelForKey(key);
+                opt.textContent = label + ' (' + key + ')';
+                groups.get(countryCode).appendChild(opt);
+            });
+
+            groups.forEach(group => sel.appendChild(group));
+
+            if (_ecState.jurisdiction) {
+                sel.value = _ecState.jurisdiction;
+            }
+        }
+
+        function _mergeEcInventory(snippets, sections) {
+            const rowsByKey = new Map();
+            const upsert = (item, kind) => {
+                if (!item || !item.topic_key) return;
+                const existing = rowsByKey.get(item.topic_key) || {
+                    topic_key: item.topic_key,
+                    category: item.category || '',
+                    sub_key: item.sub_key || '',
+                    description: item.description || '',
+                    snippet: {
+                        found: false,
+                        tier: '',
+                        has_author: false
+                    },
+                    section: {
+                        found: false,
+                        tier: '',
+                        has_author: false
+                    },
+                };
+                existing.category = existing.category || item.category || '';
+                existing.sub_key = existing.sub_key || item.sub_key || '';
+                existing.description = existing.description || item.description || '';
+                existing[kind] = {
+                    found: !!item.found,
+                    tier: item.tier || '',
+                    has_author: !!item.has_author,
+                };
+                rowsByKey.set(item.topic_key, existing);
+            };
+
+            (snippets || []).forEach(item => upsert(item, 'snippet'));
+            (sections || []).forEach(item => upsert(item, 'section'));
+
+            return Array.from(rowsByKey.values()).sort((a, b) => {
+                const catCmp = String(a.category || '').localeCompare(String(b.category || ''));
+                if (catCmp !== 0) return catCmp;
+                return String(a.sub_key || '').localeCompare(String(b.sub_key || ''));
+            });
+        }
+
+        function _ecJurisdictionLevelClass(jKey) {
+            const key = String(jKey || '').toLowerCase().trim();
+            if (!key) return 'empty';
+            if (key === 'global/default') return 'level-global-default';
+            if (key.endsWith('/default')) return 'level-us-default';
+            return 'level-local';
+        }
+
+        function _ecCellTitle(cell, levelDef) {
+            if (!cell || !cell.found) return 'No Context Entry found';
+            return String(levelDef?.label || levelDef?.key || 'Jurisdiction') + ' Context Entry';
+        }
+
+        function _ecCurrentLayer() {
+            return document.getElementById('ecEditAuthorLevel').checked ? 'author' : 'system';
+        }
+
+        function _ecJurisdictionLabel(jKey) {
+            const match = (_ecState.jurisdictions || []).find(j => (j && j.key) === jKey);
+            if (match && match.label) return String(match.label);
+            return jKey || '';
+        }
+
+        function _ecDisplayNameForJKey(jKey) {
+            const key = String(jKey || '').trim().toLowerCase();
+            const parts = key.split('/');
+            const country = String(parts[0] || 'global');
+            const region = String(parts[1] || 'default');
+            const countryCode = country === 'global' ? 'GLOBAL' : country.toUpperCase();
+
+            const countryNames = {
+                us: 'United States',
+                au: 'Australia',
+                ca: 'Canada',
+                uk: 'United Kingdom'
+            };
+
+            const usStateNames = {
+                al: 'Alabama',
+                ak: 'Alaska',
+                az: 'Arizona',
+                ar: 'Arkansas',
+                ca: 'California',
+                co: 'Colorado',
+                ct: 'Connecticut',
+                de: 'Delaware',
+                fl: 'Florida',
+                ga: 'Georgia',
+                hi: 'Hawaii',
+                id: 'Idaho',
+                il: 'Illinois',
+                in: 'Indiana',
+                ia: 'Iowa',
+                ks: 'Kansas',
+                ky: 'Kentucky',
+                la: 'Louisiana',
+                me: 'Maine',
+                md: 'Maryland',
+                ma: 'Massachusetts',
+                mi: 'Michigan',
+                mn: 'Minnesota',
+                ms: 'Mississippi',
+                mo: 'Missouri',
+                mt: 'Montana',
+                ne: 'Nebraska',
+                nv: 'Nevada',
+                nh: 'New Hampshire',
+                nj: 'New Jersey',
+                nm: 'New Mexico',
+                ny: 'New York',
+                nc: 'North Carolina',
+                nd: 'North Dakota',
+                oh: 'Ohio',
+                ok: 'Oklahoma',
+                or: 'Oregon',
+                pa: 'Pennsylvania',
+                ri: 'Rhode Island',
+                sc: 'South Carolina',
+                sd: 'South Dakota',
+                tn: 'Tennessee',
+                tx: 'Texas',
+                ut: 'Utah',
+                vt: 'Vermont',
+                va: 'Virginia',
+                wa: 'Washington',
+                wv: 'West Virginia',
+                wi: 'Wisconsin',
+                wy: 'Wyoming',
+                dc: 'District of Columbia'
+            };
+
+            const auSubdivisionNames = {
+                nsw: 'New South Wales',
+                vic: 'Victoria',
+                qld: 'Queensland',
+                sa: 'South Australia',
+                wa: 'Western Australia',
+                tas: 'Tasmania',
+                nt: 'Northern Territory',
+                act: 'Australian Capital Territory'
+            };
+
+            const caSubdivisionNames = {
+                ab: 'Alberta',
+                bc: 'British Columbia',
+                mb: 'Manitoba',
+                nb: 'New Brunswick',
+                nl: 'Newfoundland and Labrador',
+                ns: 'Nova Scotia',
+                nt: 'Northwest Territories',
+                nu: 'Nunavut',
+                on: 'Ontario',
+                pe: 'Prince Edward Island',
+                qc: 'Quebec',
+                sk: 'Saskatchewan',
+                yt: 'Yukon'
+            };
+
+            const subdivisionMaps = {
+                us: usStateNames,
+                au: auSubdivisionNames,
+                ca: caSubdivisionNames
+            };
+
+            const countryName = country === 'global' ? 'Global' : (countryNames[country] || country.toUpperCase());
+
+            if (country === 'global' && region === 'default') {
+                return 'Global default (' + countryCode + ')';
+            }
+
+            if (region === 'default') {
+                return countryName + ' default (' + countryCode + ')';
+            }
+
+            const subdivisionName = subdivisionMaps[country] && subdivisionMaps[country][region] ? subdivisionMaps[country][region] : '';
+            if (subdivisionName) {
+                return subdivisionName + ' (' + countryCode + ')';
+            }
+
+            const rawLabel = _ecJurisdictionLabel(key) || key;
+            const partsLabel = String(rawLabel).split(/\s+[—-]\s+/);
+            const normalized = partsLabel.length > 1 ? String(partsLabel[partsLabel.length - 1] || '').trim() : String(rawLabel).trim();
+            if (normalized && normalized.toLowerCase() !== key) {
+                return normalized + ' (' + countryCode + ')';
+            }
+
+            return region.toUpperCase() + ' (' + countryCode + ')';
+        }
+
+        function _ecAllLevelDefs(selectedJKey) {
+            const keyText = String(selectedJKey || '');
+            const countryCode = (keyText.split('/')[0] || 'us').toLowerCase();
+            const nationDefaultKey = countryCode + '/default';
+
+            return [{
+                    id: 'specific',
+                    key: selectedJKey,
+                    label: _ecDisplayNameForJKey(selectedJKey) || 'Specific jurisdiction',
+                    checkboxId: 'ecLevelSpecific',
+                },
+                {
+                    id: 'us_default',
+                    key: nationDefaultKey,
+                    label: _ecDisplayNameForJKey(nationDefaultKey),
+                    checkboxId: 'ecLevelUsDefault',
+                },
+                {
+                    id: 'global_default',
+                    key: 'global/default',
+                    label: _ecDisplayNameForJKey('global/default'),
+                    checkboxId: 'ecLevelGlobalDefault',
+                },
+            ];
+        }
+
+        function _ecSelectedLevelDefs(selectedJKey) {
+            return _ecAllLevelDefs(selectedJKey).filter(level => {
+                const cb = document.getElementById(level.checkboxId);
+                return !!(cb && cb.checked);
+            });
+        }
+
+        function _ecSyncLevelLabels(selectedJKey) {
+            const specificLabel = document.getElementById('ecLevelSpecificLabel');
+            if (specificLabel) {
+                const lbl = _ecDisplayNameForJKey(selectedJKey) || 'Local jurisdiction';
+                specificLabel.textContent = 'Local: ' + lbl;
+            }
+
+            const nationDefaultLabel = document.getElementById('ecLevelUsDefaultLabel');
+            if (nationDefaultLabel) {
+                const nation = _ecAllLevelDefs(selectedJKey).find(level => level.id === 'us_default');
+                if (nation) {
+                    nationDefaultLabel.textContent = nation.label;
+                }
+            }
+        }
+
+        function _ecCloseDialog() {
+            const existing = document.getElementById('ecDialogOverlay');
+            if (existing) existing.remove();
+            _ecState.pendingCreate = null;
+            _ecState.pendingTransfer = null;
+            _ecState.pendingFallbackCreate = null;
+
+            const rtnOnCancel = _ecState.returnToPreviewOnCancel;
+            const suppress = !!_ecState.suppressReturnOnClose;
+            _ecState.returnToPreviewOnCancel = null;
+            _ecState.suppressReturnOnClose = false;
+
+            if (!suppress && rtnOnCancel && rtnOnCancel.path) {
+                const tabTarget = (rtnOnCancel.source_tab === 'edit-content') ? '#tab-edit-content' : '#tab-deps';
+                const tabLink = document.querySelector('#lpTabs a[href="' + tabTarget + '"]');
+                if (tabLink) {
+                    $(tabLink).tab('show');
+                }
+                setTimeout(() => {
+                    openReferencePreview(
+                        rtnOnCancel.scope || 'author',
+                        rtnOnCancel.path || '',
+                        parseInt(rtnOnCancel.line || 1, 10) || 1,
+                        rtnOnCancel.topic_key || '',
+                        rtnOnCancel.source_tab || 'deps',
+                        rtnOnCancel.jurisdiction || '',
+                        rtnOnCancel.base_jurisdiction || ''
+                    );
+                }, 140);
+            }
+        }
+
+        function _ecDismissDialogOverlayOnly() {
+            const existing = document.getElementById('ecDialogOverlay');
+            if (existing) existing.remove();
+        }
+
+        function _ecShowDialog({
+            title,
+            bodyHtml,
+            buttons,
+            width = 'min(96vw, 1100px)'
+        }) {
+            // Replace any currently-open dialog frame without triggering
+            // cancel-flow side effects or clearing pending create state.
+            _ecDismissDialogOverlayOnly();
+
+            const overlay = document.createElement('div');
+            overlay.id = 'ecDialogOverlay';
+            overlay.style.position = 'fixed';
+            overlay.style.inset = '0';
+            overlay.style.zIndex = '3000';
+            overlay.style.background = 'rgba(0, 0, 0, 0.45)';
+            overlay.style.display = 'flex';
+            overlay.style.alignItems = 'center';
+            overlay.style.justifyContent = 'center';
+            overlay.style.padding = '24px';
+
+            const panel = document.createElement('div');
+            panel.style.background = '#fff';
+            panel.style.borderRadius = '8px';
+            panel.style.boxShadow = '0 12px 40px rgba(0,0,0,0.28)';
+            panel.style.width = width;
+            panel.style.maxHeight = '92vh';
+            panel.style.display = 'flex';
+            panel.style.flexDirection = 'column';
+            panel.style.overflow = 'hidden';
+
+            const header = document.createElement('div');
+            header.style.display = 'flex';
+            header.style.alignItems = 'center';
+            header.style.justifyContent = 'space-between';
+            header.style.padding = '12px 16px';
+            header.style.borderBottom = '1px solid #dee2e6';
+
+            const titleEl = document.createElement('h4');
+            titleEl.className = 'modal-title';
+            titleEl.style.margin = '0';
+            titleEl.textContent = title;
+
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'close';
+            closeBtn.innerHTML = '&times;';
+            closeBtn.addEventListener('click', _ecCloseDialog);
+
+            header.appendChild(titleEl);
+            header.appendChild(closeBtn);
+
+            const body = document.createElement('div');
+            body.style.padding = '16px';
+            body.style.overflow = 'auto';
+            body.innerHTML = bodyHtml;
+
+            const footer = document.createElement('div');
+            footer.style.display = 'flex';
+            footer.style.justifyContent = 'space-between';
+            footer.style.alignItems = 'center';
+            footer.style.gap = '8px';
+            footer.style.padding = '12px 16px';
+            footer.style.borderTop = '1px solid #dee2e6';
+            const leftButtons = document.createElement('div');
+            leftButtons.style.display = 'flex';
+            leftButtons.style.gap = '8px';
+            leftButtons.style.flexWrap = 'wrap';
+            const rightButtons = document.createElement('div');
+            rightButtons.style.display = 'flex';
+            rightButtons.style.gap = '8px';
+            rightButtons.style.flexWrap = 'wrap';
+            let defaultBtn = null;
+            (buttons || []).forEach(button => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = button.class || 'btn btn-secondary';
+                btn.textContent = button.text || 'OK';
+                if (button.title) btn.title = String(button.title);
+                if (button.ariaLabel) btn.setAttribute('aria-label', String(button.ariaLabel));
+                btn.addEventListener('click', button.onClick);
+                (button.align === 'left' ? leftButtons : rightButtons).appendChild(btn);
+                if (!defaultBtn && button.default) {
+                    defaultBtn = btn;
+                }
+            });
+
+            footer.appendChild(leftButtons);
+            footer.appendChild(rightButtons);
+
+            panel.appendChild(header);
+            panel.appendChild(body);
+            panel.appendChild(footer);
+            overlay.appendChild(panel);
+            overlay.addEventListener('click', event => {
+                if (event.target === overlay) _ecCloseDialog();
+            });
+            document.body.appendChild(overlay);
+            if (defaultBtn) {
+                setTimeout(() => defaultBtn.focus(), 0);
+            }
+            return overlay;
+        }
+
+        function _ecCellActionText(kind, isExisting) {
+            const label = 'Context Entry';
+            return isExisting ? 'Edit ' + label : 'Create ' + label;
+        }
+
+        function _ecOtherKind(kind) {
+            return kind === 'snippet' ? 'section' : 'snippet';
+        }
+
+        function _ecFindRow(topicKey) {
+            return (_ecState.contentRows || []).find(row => row.topic_key === topicKey) || null;
+        }
+
+        function _ecNormalizeTemplatePath(pathValue) {
+            return String(pathValue || '')
+                .replace(/^\/+/, '')
+                .replace(/^(author|system):/i, '')
+                .replace(/^templates\//, '')
+                .trim();
+        }
+
+        function _ecManualTemplatePath() {
+            const sel = document.getElementById('ecTemplateSelect');
+            if (!sel) return '';
+            return _ecNormalizeTemplatePath(sel.value || '');
+        }
+
+        function _ecAvailableTemplatePaths() {
+            const set = new Set();
+
+            if (_depsData && Array.isArray(_depsData.docs)) {
+                for (const doc of _depsData.docs) {
+                    const path = _ecNormalizeTemplatePath(doc?.path || doc?.document_id || '');
+                    if (path) set.add(path);
+                }
+            }
+
+            if (_ecState.depByTopic && typeof _ecState.depByTopic.values === 'function') {
+                for (const res of _ecState.depByTopic.values()) {
+                    const docs = Array.isArray(res?.documents) ? res.documents : [];
+                    for (const doc of docs) {
+                        const path = _ecNormalizeTemplatePath(doc?.path || doc?.document_id || '');
+                        if (path) set.add(path);
+                    }
+                }
+            }
+
+            return Array.from(set).sort((a, b) => a.localeCompare(b));
+        }
+
+        function _ecPopulateTemplateSelect() {
+            const sel = document.getElementById('ecTemplateSelect');
+            if (!sel) return;
+
+            const current = _ecNormalizeTemplatePath(sel.value || '');
+            const options = _ecAvailableTemplatePaths();
+
+            sel.innerHTML = '<option value="">Auto (inferred from current context)</option>' +
+                options.map(path => '<option value="' + escapeHtml(path) + '">' + escapeHtml(path) + '</option>').join('');
+
+            if (current && options.includes(current)) {
+                sel.value = current;
+                return;
+            }
+
+            const stored = _ecNormalizeTemplatePath(_getAdminPref('ecTemplateSelect', '') || '');
+            if (stored && options.includes(stored)) {
+                sel.value = stored;
+            }
+        }
+
+        function _ecInferredTemplatePath() {
+            // Primary source: first document currently shown in
+            // Edit By Dependencies table 1 (Document -> Resources).
+            try {
+                if (typeof _getFilteredDepsData === 'function') {
+                    const filtered = _getFilteredDepsData();
+                    const docs = filtered && Array.isArray(filtered.docs) ? filtered.docs : [];
+                    if (docs.length) {
+                        const fromDeps = _ecNormalizeTemplatePath(docs[0].path || docs[0].document_id || '');
+                        if (fromDeps) return fromDeps;
+                    }
+                }
+            } catch (e) {}
+
+            const candidates = [];
+            try {
+                const requestRaw = localStorage.getItem('editorOpenRequest');
+                if (requestRaw) {
+                    const request = JSON.parse(requestRaw);
+                    if (request && request.pathFile) candidates.push(request.pathFile);
+                }
+            } catch (e) {}
+
+            try {
+                const returnRaw = localStorage.getItem('legalPackagesReturnContext');
+                if (returnRaw) {
+                    const ctx = JSON.parse(returnRaw);
+                    const preview = ctx && ctx.previewContext ? ctx.previewContext : null;
+                    if (preview && preview.path) candidates.push(preview.path);
+                    if (ctx && ctx.editorContext && ctx.editorContext.pathFile) candidates.push(ctx.editorContext.pathFile);
+                }
+            } catch (e) {}
+
+            const normalized = candidates.map(_ecNormalizeTemplatePath).filter(Boolean);
+            return normalized[0] || '';
+        }
+
+        function _ecCurrentTemplatePath() {
+            const manual = _ecManualTemplatePath();
+            if (manual) return manual;
+            return _ecInferredTemplatePath();
+        }
+
+        function _ecCurrentTemplateLabel() {
+            const path = _ecCurrentTemplatePath();
+            if (!path) return 'current template';
+            return path;
+        }
+
+        function _ecTemplateEntryOrderMap() {
+            const templatePath = _ecCurrentTemplatePath();
+            const orderMap = new Map();
+            if (!templatePath || !_ecState.depByTopic || typeof _ecState.depByTopic.get !== 'function') {
+                return orderMap;
+            }
+
+            for (const row of (_ecState.contentRows || [])) {
+                const dep = _ecDependencyForTopic(row.topic_key);
+                const docs = dep && Array.isArray(dep.documents) ? dep.documents : [];
+                let bestLine = null;
+
+                for (const doc of docs) {
+                    const docPath = _ecNormalizeTemplatePath(doc.path || doc.document_id || '');
+                    if (docPath !== templatePath) continue;
+                    const lines = Array.isArray(doc.lines) ? doc.lines : [];
+                    for (const line of lines) {
+                        const numericLine = Number(line || 0);
+                        if (!Number.isFinite(numericLine) || numericLine <= 0) continue;
+                        bestLine = bestLine === null ? numericLine : Math.min(bestLine, numericLine);
+                    }
+                }
+
+                if (bestLine !== null) {
+                    orderMap.set(row.topic_key, bestLine);
+                }
+            }
+
+            return orderMap;
+        }
+
+        function _ecDisplayMode() {
+            return (document.querySelector('input[name="ecDisplayMode"]:checked')?.value || 'all');
+        }
+
+        function _ecSortMode() {
+            return (document.querySelector('input[name="ecSortMode"]:checked')?.value || 'topic');
+        }
+
+        function _ecUpdateTemplateLabels() {
+            const label = document.getElementById('ecDisplayTemplateEntriesLabel');
+            if (!label) return;
+            const templatePath = _ecCurrentTemplatePath();
+            const manualPath = _ecManualTemplatePath();
+            label.textContent = 'All Entries in Template';
+
+            const status = document.getElementById('ecTemplateContextStatus');
+            if (status) {
+                if (templatePath) {
+                    status.textContent = 'Template context: ' + templatePath + (manualPath ? ' (manual)' : ' (auto)');
+                    status.className = 'text-muted mt-1';
+                } else {
+                    status.textContent = 'No current template context detected. Template-only display/sort uses the editor return path when available.';
+                    status.className = 'text-warning mt-1';
+                }
+            }
+        }
+
+        function _ecSortRowsForDisplay(rows) {
+            const mode = _ecSortMode();
+            const copy = Array.isArray(rows) ? rows.slice() : [];
+            if (mode !== 'template') {
+                return copy.sort((a, b) => {
+                    const catCmp = String(a.category || '').localeCompare(String(b.category || ''));
+                    if (catCmp !== 0) return catCmp;
+                    return String(a.sub_key || '').localeCompare(String(b.sub_key || ''));
+                });
+            }
+
+            const orderMap = _ecTemplateEntryOrderMap();
+            return copy.sort((a, b) => {
+                const aHas = orderMap.has(a.topic_key);
+                const bHas = orderMap.has(b.topic_key);
+                if (aHas !== bHas) return aHas ? -1 : 1;
+
+                if (aHas && bHas) {
+                    const aLine = orderMap.get(a.topic_key);
+                    const bLine = orderMap.get(b.topic_key);
+                    if (aLine !== bLine) return aLine - bLine;
+                }
+
+                const catCmp = String(a.category || '').localeCompare(String(b.category || ''));
+                if (catCmp !== 0) return catCmp;
+                return String(a.sub_key || '').localeCompare(String(b.sub_key || ''));
+            });
+        }
+
+        async function _ecLoadCellFile(kind, topicKey, layer, jKey) {
+            const data = await call('getFile', {
+                jurisdiction: jKey,
+                topic_key: topicKey,
+                type: kind,
+                layer,
+            });
+            return {
+                exists: !!data.exists,
+                content: String(data.content || ''),
+            };
+        }
+
+        function _ecCellButtonHtml(row, kind, cell, levelDef) {
+            const isExisting = !!(cell && cell.found);
+            const label = isExisting ? _ecCellActionText(kind, true) : _ecCellActionText(kind, false);
+            const className = 'lp-cell lp-cell-button ' + _ecCellClass(cell, kind);
+            const title = label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (levelDef.label || levelDef.key);
+            const handler = '_ecOpenCell(' + JSON.stringify(kind) + ',' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(levelDef.key) + ')';
+            return '<button type="button" class="' + className + '" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(title) + '" onclick=\'' + handler + '\'></button>';
+        }
+
+        function _ecDependencyForTopic(topicKey) {
+            if (!_ecState.depByTopic || typeof _ecState.depByTopic.get !== 'function') return null;
+            return _ecState.depByTopic.get(topicKey) || null;
+        }
+
+        function _ecDependencyEntriesForTopic(topicKey) {
+            const dep = _ecDependencyForTopic(topicKey);
+            const allDocs = (dep && Array.isArray(dep.documents)) ? dep.documents : [];
+            const displayMode = _ecDisplayMode();
+            const templatePath = _ecCurrentTemplatePath();
+
+            const docsPreScope = (displayMode === 'template' && templatePath) ?
+                allDocs.filter(d => _ecNormalizeTemplatePath(d?.path || d?.document_id || '') === templatePath) :
+                allDocs;
+
+            // "Templates for author <uid>" should not combine author + system lines.
+            // Prefer author-scope references, and only fall back to non-author when
+            // no author docs are available for this topic/template.
+            const authorDocs = docsPreScope.filter(d => String(d?.scope || 'author') === 'author');
+            const docs = authorDocs.length ? authorDocs : docsPreScope;
+
+            const byPathLine = new Map();
+
+            docs.forEach(d => {
+                const scope = String(d?.scope || 'author');
+                const path = String(d?.path || d?.document_id || '').trim();
+                const refs = Array.isArray(d?.references) ? d.references : [];
+                const marker = ((Number(d?.snippet_refs || 0) + Number(d?.section_refs || 0)) > 0);
+
+                (Array.isArray(d?.lines) ? d.lines : []).forEach(lineRaw => {
+                    const line = Number(lineRaw || 0);
+                    if (!Number.isFinite(line) || line <= 0) return;
+
+                    const hit = refs.find(ref => String(ref.topic_key || '') === String(topicKey || '') && Number(ref.line || 0) === line);
+                    const resolvedJ = String(hit?.resolved_jurisdiction || '').trim();
+
+                    const normalizedPath = _ecNormalizeTemplatePath(path);
+                    const key = [normalizedPath, line].join('|');
+                    const existing = byPathLine.get(key);
+                    if (!existing) {
+                        byPathLine.set(key, {
+                            scope,
+                            path,
+                            normalized_path: normalizedPath,
+                            line,
+                            resolved_jurisdiction: resolvedJ,
+                            has_transformer: marker,
+                        });
+                        return;
+                    }
+
+                    // Merge duplicate path+line entries from different source variants.
+                    // Prefer author scope, non-empty resolved jurisdiction, and keep
+                    // Context Entry marker if any duplicate has it.
+                    existing.has_transformer = !!(existing.has_transformer || marker);
+                    if (!existing.resolved_jurisdiction && resolvedJ) {
+                        existing.resolved_jurisdiction = resolvedJ;
+                    }
+                    if (existing.scope !== 'author' && scope === 'author') {
+                        existing.scope = scope;
+                        existing.path = path || existing.path;
+                    }
+                });
+            });
+
+            const out = Array.from(byPathLine.values());
+            out.sort((a, b) => {
+                const pathCmp = String(a.path || '').localeCompare(String(b.path || ''));
+                if (pathCmp !== 0) return pathCmp;
+                return Number(a.line || 0) - Number(b.line || 0);
+            });
+
+            return out;
+        }
+
+        function _ecDependencyMetrics(topicKey) {
+            const entries = _ecDependencyEntriesForTopic(topicKey);
+            const docSet = new Set(entries.map(e => _ecNormalizeTemplatePath(e.path || '')));
+            const transformerRefs = entries.filter(e => !!e.has_transformer).length;
+            return {
+                entries,
+                docs_count: docSet.size,
+                ref_count: entries.length,
+                transformer_refs: transformerRefs,
+            };
+        }
+
+        function _ecDependencyDocsHtml(topicKey) {
+            const entries = _ecDependencyEntriesForTopic(topicKey);
+            if (!entries.length) return '<span class="text-muted">—</span>';
+
+            return entries.map(item => {
+                const link = _dependencyLineLink(
+                    item.scope || '',
+                    item.path || '',
+                    item.line,
+                    topicKey,
+                    'L' + item.line,
+                    'edit-content',
+                    item.resolved_jurisdiction || _ecState.jurisdiction || _previewJurisdiction || ''
+                );
+                const depKey = _depRefKey(item.scope || 'author', item.path || '', item.line, topicKey || '');
+                const activeClass = (depKey && _activeDependencyLinkKey && _activeDependencyLinkKey === depKey) ? ' dep-entry-active' : '';
+                const marker = item.has_transformer ? '<span class="badge badge-light border mr-1">Context Entry</span> ' : '';
+
+                return '<div class="dep-entry-line' + activeClass + '" data-dep-row-key="' + depKey + '" style="margin:1px 0">' +
+                    escapeHtml(item.path || '') + ' ' + marker + '@' + (link || escapeHtml('L' + item.line)) +
+                    '</div>';
+            }).join('');
+        }
+
+        function _ecEscapeHtml(text) {
+            return String(text || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function _ecInsertAtCursor(textarea, textToInsert) {
+            if (!textarea) return;
+            const start = textarea.selectionStart ?? textarea.value.length;
+            const end = textarea.selectionEnd ?? textarea.value.length;
+            const before = textarea.value.substring(0, start);
+            const after = textarea.value.substring(end);
+            textarea.value = before + textToInsert + after;
+            const nextPos = start + textToInsert.length;
+            textarea.selectionStart = nextPos;
+            textarea.selectionEnd = nextPos;
+            textarea.focus();
+        }
+
+        function _ecCaptureReturnEditorContext() {
+            if (!_ecState || !_ecState.editor) return null;
+            const ta = document.getElementById('ecCellEditorText');
+            return {
+                ..._ecState.editor,
+                content: ta ? ta.value : String(_ecState.editor.content || ''),
+            };
+        }
+
+        function _ecGetVariableInsertGroups() {
+            try {
+                if (typeof getProfileVariables === 'function') {
+                    const sections = getProfileVariables();
+                    const groups = [];
+                    (sections || []).forEach(section => {
+                        const sectionKey = String(section && (section.key || section.id || section.section_key || section.sectionName) || '').trim();
+                        const label = String(section && (section.title || section.name || section.section_descrip || section.sectionName) || 'Variables').trim();
+                        if (sectionKey.toLowerCase() === 'setup' || label.toLowerCase() === 'setup') return;
+                        const varsByValue = new Map();
+                        (section.variables || []).forEach(v => {
+                            const key = String(v && v.key ? v.key : '').trim();
+                            if (!key) return;
+                            const normalized = key.startsWith('{') ? key : '{' + key.replace(/^\{/, '').replace(/\}$/, '') + '}';
+                            const desc = String(v && (v.helpMsg || v.hlpMsg || v.description) ? (v.helpMsg || v.hlpMsg || v.description) : '').trim();
+                            let example = '';
+                            if (v && Object.prototype.hasOwnProperty.call(v, 'value')) {
+                                example = String(v.value == null ? '' : v.value).trim();
+                            }
+                            varsByValue.set(normalized, {
+                                value: normalized,
+                                description: desc,
+                                example,
+                            });
+                        });
+                        const uniq = Array.from(varsByValue.values()).sort((a, b) => String(a.value || '').localeCompare(String(b.value || '')));
+                        if (uniq.length) groups.push({
+                            label,
+                            options: uniq,
+                        });
+                    });
+                    if (groups.length) return groups;
+                }
+            } catch (e) {
+                // Fall through to authoritative server-provided groups.
+            }
+
+            if (Array.isArray(_ecAuthoritativeVariableGroups) && _ecAuthoritativeVariableGroups.length) {
+                return _ecAuthoritativeVariableGroups;
+            }
+
+            return [];
+        }
+
+        function _ecGetFunctionInsertGroups(topicKey) {
+            const tk = String(topicKey || 'topic/subtopic').trim() || 'topic/subtopic';
+            const fn = (value, description, example = '') => ({
+                value,
+                description,
+                example,
+            });
+            return [{
+                    label: 'Text',
+                    options: [
+                        fn('{upperCase("text")}', 'Convert text to uppercase.', 'Example: {upperCase("annual meeting")}'),
+                        fn('{lowerCase("TEXT")}', 'Convert text to lowercase.', 'Example: {lowerCase("BOARD")}'),
+                        fn('{titleCase("sample title")}', 'Convert text to title case.', 'Example: {titleCase("annual budget committee")}'),
+                        fn('{contains("text","term")}', 'Case-insensitive alias for hasText().', 'Example: {contains(notes, "quorum")}'),
+                        fn('{hasText("text","term")}', 'Return true when a value contains the target text.', 'Example: {ifThen(hasText(city_name, "San"), "Yes", "No")}'),
+                        fn('{lengthOf(variable)}', 'Return character length of a value.', 'Example: {lengthOf(assn_name)}'),
+                        fn('{valueExists(variable)}', 'Return true when value is present/non-empty.', 'Example: {ifThen(valueExists(manager_email), manager_email, "TBD")}'),
+                    ],
+                },
+                {
+                    label: 'Logic & Grammar',
+                    options: [
+                        fn('{ifThen(condition, "yes", "no")}', 'Readable conditional helper.', 'Example: {ifThen(num_directors > 4, "Large board", "Small board")}'),
+                        fn('{(condition ? "value_if_true" : "value_if_false")}', 'Ternary conditional expression.', 'Example: {(state_abbr == "CA" ? "California" : "Other state")}'),
+                        fn('{pluralize(count, "item", "items")}', 'Choose singular/plural term from count.', 'Example: {num_homes} {pluralize(num_homes, "home", "homes")}'),
+                        fn('{conditionalPlural(count, "withNumber", "home")}', 'Advanced plural formatting with optional number display.', 'Example: {conditionalPlural(num_homes, "withNumber", "home")}'),
+                        fn('{objJoined(options, ", ")}', 'Join selected checklist options with a delimiter.', 'Example: {objJoined(amenities, ", ")}'),
+                        fn('{let("varName", value)}', 'Store an intermediate value for reuse in later expressions.', 'Example: {let("deadline", annual_meeting_month)}'),
+                        fn('{typeOf(value)}', 'Return runtime type (string, number, boolean, etc.).', 'Example: {typeOf(num_homes)}'),
+                    ],
+                },
+                {
+                    label: 'Numbers & Dates',
+                    options: [
+                        fn('{number(value)}', 'Convert value to numeric form.', 'Example: {number(num_homes)}'),
+                        fn('{commafy(number)}', 'Format integer with thousands separators.', 'Example: {commafy(num_homes)}'),
+                        fn('{numberToWords(number)}', 'Convert number to words.', 'Example: {numberToWords(12)}'),
+                        fn('{yearsSince(year)}', 'Compute elapsed years from a given year.', 'Example: {yearsSince(1998)}'),
+                        fn('{monthify(month_num, true)}', 'Convert month number to month name.', 'Example: {monthify(3, true)}'),
+                        fn('{monthNum("January")}', 'Convert month name to 1-12.', 'Example: {monthNum("October")}'),
+                        fn('{round(number, 2)}', 'Round to a precision.', 'Example: {round(assessment_amount, 2)}'),
+                        fn('{floor(number)}', 'Round down.', 'Example: {floor(3.9)}'),
+                        fn('{ceil(number)}', 'Round up.', 'Example: {ceil(3.1)}'),
+                        fn('{abs(number)}', 'Absolute value.', 'Example: {abs(balance_delta)}'),
+                        fn('{min(a, b)}', 'Smaller of two values.', 'Example: {min(num_directors, 7)}'),
+                        fn('{max(a, b)}', 'Larger of two values.', 'Example: {max(num_directors, 3)}'),
+                    ],
+                },
+                {
+                    label: 'Validation',
+                    options: [
+                        fn('{requireFieldLength(value, 2, "Too short")}', 'Emit message when text is shorter than required.', 'Example: {requireFieldLength(city_name, 2, "Please enter city")}'),
+                        fn('{requireFieldMin(value, 1, "Below minimum")}', 'Emit message when value is below minimum.', 'Example: {requireFieldMin(num_directors, 3, "Need at least 3 directors")}'),
+                        fn('{requireFieldRange(value, 1, 100, "Out of range")}', 'Emit message when value is outside range.', 'Example: {requireFieldRange(quorum_pct, 1, 100, "Enter 1-100")}'),
+                    ],
+                },
+                {
+                    label: 'Includes',
+                    options: [
+                        fn('{contextTopic("' + tk + '")}', 'Insert a Context Entry resolved by topic/subtopic. Single parameter only.', 'Example: {contextTopic("' + tk + '")}'),
+                        fn('{include("path/to/file.md")}', 'Include file contents by relative path.', 'Example: {include("shared/disclaimer.md")}'),
+                        fn('{includeOnce("path/to/file.md")}', 'Include once; silently skip duplicates/missing.', 'Example: {includeOnce("shared/definitions.md")}'),
+                        fn('{require("path/to/file.md")}', 'Include file; treat missing file as error.', 'Example: {require("shared/required_clause.md")}'),
+                        fn('{requireOnce("path/to/file.md")}', 'Require file once; missing file is error.', 'Example: {requireOnce("shared/required_clause.md")}'),
+                    ],
+                },
+            ];
+        }
+
+        function _ecPopulateGroupedSelect(selectEl, placeholder, groups) {
+            if (!selectEl) return;
+            let html = '<option value="">' + _ecEscapeHtml(placeholder) + '</option>';
+            (groups || []).forEach(group => {
+                const label = String(group && group.label ? group.label : '').trim() || 'Options';
+                const rawOptions = Array.isArray(group && group.options) ? group.options : [];
+                const optionByValue = new Map();
+                rawOptions.forEach(opt => {
+                    if (typeof opt === 'string') {
+                        const val = String(opt).trim();
+                        if (!val) return;
+                        optionByValue.set(val, {
+                            value: val,
+                            description: '',
+                            example: '',
+                            label: val,
+                        });
+                        return;
+                    }
+                    const val = String(opt && opt.value ? opt.value : '').trim();
+                    if (!val) return;
+                    optionByValue.set(val, {
+                        value: val,
+                        description: String(opt && opt.description ? opt.description : ''),
+                        example: String(opt && opt.example ? opt.example : ''),
+                        label: String(opt && opt.label ? opt.label : val),
+                    });
+                });
+                const options = Array.from(optionByValue.values());
+                if (!options.length) return;
+                html += '<optgroup label="' + _ecEscapeHtml(label) + '">';
+                html += options.map(opt =>
+                    '<option value="' + _ecEscapeHtml(opt.value) + '" data-desc="' + _ecEscapeHtml(opt.description) + '" data-example="' + _ecEscapeHtml(opt.example) + '" title="' + _ecEscapeHtml((opt.description || '').trim() + (((opt.description || '').trim() && (opt.example || '').trim()) ? ' | ' : '') + ((opt.example || '').trim() || opt.label)) + '">' + _ecEscapeHtml(opt.label) + '</option>'
+                ).join('');
+                html += '</optgroup>';
+            });
+            selectEl.innerHTML = html;
+        }
+
+        function _ecFilterGroups(groups, query) {
+            const q = String(query || '').trim().toLowerCase();
+            if (!q) return groups || [];
+            return (groups || []).map(group => {
+                const options = (group.options || []).filter(opt => {
+                    if (typeof opt === 'string') {
+                        return String(opt || '').toLowerCase().includes(q);
+                    }
+                    const value = String(opt && opt.value ? opt.value : '').toLowerCase();
+                    const desc = String(opt && opt.description ? opt.description : '').toLowerCase();
+                    const example = String(opt && opt.example ? opt.example : '').toLowerCase();
+                    return value.includes(q) || desc.includes(q) || example.includes(q);
+                });
+                return {
+                    label: group.label,
+                    options,
+                };
+            }).filter(group => (group.options || []).length > 0);
+        }
+
+        function _ecUpdateInsertHelp(selectEl, helpEl, emptyHint) {
+            if (!selectEl || !helpEl) return;
+            const opt = selectEl.options[selectEl.selectedIndex];
+            const value = selectEl.value;
+            if (!value || !opt) {
+                helpEl.innerHTML = '<span class="text-muted">' + _ecEscapeHtml(emptyHint) + '</span>';
+                return;
+            }
+
+            const desc = String(opt.getAttribute('data-desc') || '').trim();
+            const example = String(opt.getAttribute('data-example') || '').trim();
+            let html = '<div><strong>' + _ecEscapeHtml(value) + '</strong></div>';
+            if (desc) html += '<div class="text-muted">' + _ecEscapeHtml(desc) + '</div>';
+            if (value.startsWith('{contextTopic(')) {
+                html += '<div style="margin-top:6px"><strong>Parameter meanings:</strong></div>';
+                html += '<div class="text-muted">1) <code>topic/subtopic</code> = the Context Entry key to resolve.</div>';
+            }
+            if (example) html += '<div style="margin-top:4px"><span class="text-muted">Example:</span> <code>' + _ecEscapeHtml(example) + '</code></div>';
+            helpEl.innerHTML = html;
+        }
+
+        function _ecWireInsertToolbar(ctx) {
+            const ta = document.getElementById('ecCellEditorText');
+            const fnSel = document.getElementById('ecInsertFunctionSelect');
+            const varSel = document.getElementById('ecInsertVariableSelect');
+            const fnFilter = document.getElementById('ecInsertFunctionFilter');
+            const varFilter = document.getElementById('ecInsertVariableFilter');
+            const fnHelp = document.getElementById('ecFunctionHelp');
+            const varHelp = document.getElementById('ecVariableHelp');
+            const fnBtn = document.getElementById('ecInsertFunctionBtn');
+            const varBtn = document.getElementById('ecInsertVariableBtn');
+            if (!ta || !fnSel || !varSel || !fnBtn || !varBtn || !fnFilter || !varFilter || !fnHelp || !varHelp) return;
+
+            const fnGroups = _ecGetFunctionInsertGroups(ctx.topicKey);
+            const varGroups = _ecGetVariableInsertGroups();
+
+            const renderFnOptions = () => {
+                _ecPopulateGroupedSelect(fnSel, 'Insert function…', _ecFilterGroups(fnGroups, fnFilter.value));
+                _ecUpdateInsertHelp(fnSel, fnHelp, 'Select a function to see guidance and an example.');
+            };
+
+            const renderVarOptions = () => {
+                const filtered = _ecFilterGroups(varGroups, varFilter.value);
+                _ecPopulateGroupedSelect(varSel, 'Insert Profile variable…', filtered);
+                if (!filtered.length) {
+                    varSel.innerHTML = '<option value="">No variables available</option>';
+                }
+                _ecUpdateInsertHelp(varSel, varHelp, 'Select a profile variable to see helpful context.');
+            };
+
+            renderFnOptions();
+            renderVarOptions();
+
+            fnFilter.addEventListener('input', renderFnOptions);
+            varFilter.addEventListener('input', renderVarOptions);
+            fnSel.addEventListener('change', () => _ecUpdateInsertHelp(fnSel, fnHelp, 'Select a function to see guidance and an example.'));
+            varSel.addEventListener('change', () => _ecUpdateInsertHelp(varSel, varHelp, 'Select a profile variable to see helpful context.'));
+
+            fnBtn.addEventListener('click', () => {
+                if (!fnSel.value) return;
+                _ecInsertAtCursor(ta, fnSel.value);
+                fnSel.value = '';
+            });
+
+            varBtn.addEventListener('click', () => {
+                if (!varSel.value) return;
+                _ecInsertAtCursor(ta, varSel.value);
+                varSel.value = '';
+            });
+        }
+
+        function _ecFilteredRows() {
+            const category = (document.getElementById('ecCategoryFilter')?.value || '').trim();
+            const topicFilter = (document.getElementById('ecTopicFilter')?.value || '').trim().toLowerCase();
+            const displayMode = _ecDisplayMode();
+            const templatePath = _ecCurrentTemplatePath();
+            const templateTopicSet = new Set();
+
+            if (displayMode === 'template' && templatePath) {
+                for (const row of (_ecState.contentRows || [])) {
+                    const dep = _ecDependencyForTopic(row.topic_key);
+                    const docs = dep && Array.isArray(dep.documents) ? dep.documents : [];
+                    const matched = docs.some(doc => _ecNormalizeTemplatePath(doc.path || doc.document_id || '') === templatePath);
+                    if (matched) templateTopicSet.add(row.topic_key);
+                }
+            }
+
+            return (_ecState.contentRows || []).filter(row => {
+                if (category && row.category !== category) return false;
+                if (displayMode === 'template') {
+                    if (!templatePath) return false;
+                    if (!templateTopicSet.has(row.topic_key)) return false;
+                }
+                if (!topicFilter) return true;
+                const hay = (row.topic_key + ' ' + row.sub_key + ' ' + (row.description || '')).toLowerCase();
+                return hay.includes(topicFilter);
+            });
+        }
+
+        function _renderEcSummary(rows, selectedLevels) {
+            const summary = document.getElementById('ecSummary');
+            if (!summary) return;
+
+            const levels = Array.isArray(selectedLevels) ? selectedLevels : [];
+            const topicRows = Array.isArray(rows) ? rows : [];
+
+            let missingTransformer = 0;
+            let authorOverrides = 0;
+
+            for (const row of topicRows) {
+                for (const level of levels) {
+                    const byLevel = _ecState.contentByLevel[level.id] || {};
+                    const levelMap = byLevel.map || new Map();
+                    const levelRow = levelMap.get(row.topic_key) || {
+                        snippet: {
+                            found: false,
+                            tier: ''
+                        },
+                        section: {
+                            found: false,
+                            tier: ''
+                        },
+                    };
+                    const snippet = levelRow.snippet || {
+                        found: false,
+                        tier: ''
+                    };
+                    const section = levelRow.section || {
+                        found: false,
+                        tier: ''
+                    };
+
+                    const hasTransformer = !!(snippet.found || section.found);
+                    if (!hasTransformer) missingTransformer++;
+
+                    const hasAuthorOverride =
+                        (snippet.found && String(snippet.tier || '').indexOf('author:') === 0) ||
+                        (section.found && String(section.tier || '').indexOf('author:') === 0);
+                    if (hasAuthorOverride) authorOverrides++;
+                }
+            }
+
+            const totalCells = topicRows.length * levels.length;
+
+            summary.innerHTML =
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Jurisdiction levels:</strong> ' + levels.length + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:150px"><strong>Topics:</strong> ' + topicRows.length + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Context Entry:</strong> ' + missingTransformer + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Total cells:</strong> ' + totalCells + '</div>';
+        }
+
+        function _renderEcGrid() {
+            const wrap = document.getElementById('ecGridWrap');
+            _ecUpdateTemplateLabels();
+            if (!_ecState.jurisdiction) {
+                _renderEcSummary([], []);
+                wrap.innerHTML = '<p class="text-muted">Select a jurisdiction to load content.</p>';
+                _ecRefreshSynthesisScopeControls();
+                return;
+            }
+
+            const _ecFormatLevelHeader = (level) => _ecDisplayNameForJKey(String(level && level.key ? level.key : ''));
+
+            const selectedLevels = _ecSelectedLevelDefs(_ecState.jurisdiction);
+            const rows = _ecSortRowsForDisplay(_ecFilteredRows());
+            _renderEcSummary(rows, selectedLevels);
+
+            if (!selectedLevels.length) {
+                wrap.innerHTML = '<p class="text-muted">Select at least one jurisdiction level.</p>';
+                _ecRefreshSynthesisScopeControls();
+                return;
+            }
+
+            if (!rows.length) {
+                if (_ecDisplayMode() === 'template' && !_ecCurrentTemplatePath()) {
+                    wrap.innerHTML = '<p class="text-muted">No template context available for template-only display. Open a template from Dependencies first, or switch Display to All Entries.</p>';
+                } else {
+                    wrap.innerHTML = '<p class="text-muted">No matching content items found.</p>';
+                }
+                _ecRefreshSynthesisScopeControls();
+                return;
+            }
+
+            const templateColumnLabel = 'Templates for author <?php echo (int)($_SESSION['uid'] ?? 0); ?>';
+
+            let h = '<div class="table-responsive"><table class="table table-sm lp-coverage-table"><thead class="thead-light"><tr>' +
+                '<th class="topic-cell" rowspan="2">Topic</th>' +
+                '<th class="ec-metric-col" rowspan="2">Docs</th><th class="ec-metric-col" rowspan="2">Refs</th><th class="ec-metric-col" rowspan="2">Context Entries</th><th rowspan="2">' + escapeHtml(templateColumnLabel) + '</th>';
+            h += '<th class="jurisdiction-col ec-jurisdiction-group-head" colspan="' + String(selectedLevels.length) + '">Jurisdiction Context Entries</th>';
+            h += '</tr><tr>';
+            selectedLevels.forEach((level, idx) => {
+                const dividerClass = idx < selectedLevels.length - 1 ? ' jurisdiction-divider' : '';
+                const displayLabel = _ecFormatLevelHeader(level);
+                const titleLabel = String(level.label || level.key || displayLabel);
+                h += '<th class="jurisdiction-col' + dividerClass + '" title="' + escapeHtml(titleLabel) + '">' + escapeHtml(displayLabel) + '</th>';
+            });
+            h += '</tr></thead><tbody>';
+
+            let lastCat = null;
+            for (const row of rows) {
+                if (row.category !== lastCat) {
+                    h += '<tr style="background:#ecf0f1"><td colspan="' + String(5 + selectedLevels.length) + '"><strong>' + escapeHtml(row.category || '') + '</strong></td></tr>';
+                    lastCat = row.category;
+                }
+
+                const depMetrics = _ecDependencyMetrics(row.topic_key);
+                const depDocs = depMetrics.docs_count || 0;
+                const depRefs = depMetrics.ref_count || 0;
+                const depTransformer = depMetrics.transformer_refs || 0;
+                const subtopicClick = ' onclick="_openContextEntryParamsForTopic(\'' + escapeHtml(row.topic_key).replace(/'/g, "\\'") + '\',\'' + escapeHtml(row.sub_key || '').replace(/'/g, "\\'") + '\')"';
+
+                h += '<tr>' +
+                    '<td class="topic-cell" title="' + escapeHtml(row.description || 'Click the subtopic to edit optional generated-language parameters.') + '"><code style="color:#007bff;cursor:pointer"' + subtopicClick + '>' + escapeHtml(row.sub_key || '') + '</code></td>' +
+                    '<td class="ec-metric-col">' + escapeHtml(String(depDocs)) + '</td>' +
+                    '<td class="ec-metric-col">' + escapeHtml(String(depRefs)) + '</td>' +
+                    '<td class="ec-metric-col">' + escapeHtml(String(depTransformer)) + '</td>' +
+                    '<td style="font-size:0.85em">' + _ecDependencyDocsHtml(row.topic_key) + '</td>';
+
+                selectedLevels.forEach((level, idx) => {
+                    const byLevel = _ecState.contentByLevel[level.id] || {};
+                    const levelMap = byLevel.map || new Map();
+                    const levelRow = levelMap.get(row.topic_key) || {
+                        topic_key: row.topic_key,
+                        sub_key: row.sub_key,
+                        category: row.category,
+                        description: row.description,
+                        snippet: {
+                            found: false,
+                            tier: ''
+                        },
+                        section: {
+                            found: false,
+                            tier: ''
+                        },
+                    };
+                    const snippet = levelRow.snippet || {
+                        found: false,
+                        tier: ''
+                    };
+                    const section = levelRow.section || {
+                        found: false,
+                        tier: ''
+                    };
+                    const preferredCell = snippet.found ? snippet : section;
+                    const isExisting = !!(preferredCell && preferredCell.found);
+                    const levelClass = isExisting ? _ecJurisdictionLevelClass(level.key) : 'empty';
+                    const title = _ecCellTitle(preferredCell, level);
+                    const label = isExisting ? 'Edit Context Entry' : 'Create Context Entry';
+                    const handler = '_ecOpenCell(' + JSON.stringify('snippet') + ',' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(level.key) + ')';
+                    h += '<td class="sub-col ec-box-cell' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">' +
+                        '<button type="button" class="lp-cell lp-cell-button ' + levelClass + '" title="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" aria-label="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" onclick=\'' + handler + '\'></button>' +
+                        '</td>';
+                });
+
+                h += '</tr>';
+            }
+            h += '</tbody></table></div>';
+            wrap.innerHTML = h;
+            _ecRefreshSynthesisScopeControls();
+        }
+
+        async function _ecOpenCell(kind, topicKey, targetJKey) {
+            const jKey = targetJKey || _ecState.jurisdiction;
+            const layer = _ecCurrentLayer();
+            const label = 'Context Entry';
+            const otherKind = _ecOtherKind(kind);
+            const otherLabel = 'Context Entry';
+
+            const fallbackTargets = (() => {
+                const parts = String(jKey || '').split('/');
+                const country = parts[0] || 'us';
+                const region = parts[1] || 'default';
+                const list = [];
+                if (region !== 'default') list.push(country + '/default');
+                if ((country + '/default') !== 'global/default') list.push('global/default');
+                return list;
+            })();
+
+            try {
+                const current = await _ecLoadCellFile(kind, topicKey, layer, jKey);
+                const content = current.content;
+
+                if (!current.exists) {
+                    const other = await _ecLoadCellFile(otherKind, topicKey, layer, jKey);
+                    if (other.exists) {
+                        // Unified model: if content exists at this level in the alternate
+                        // legacy slot, open that existing Context Entry directly rather than
+                        // showing the old transfer/create dialog.
+                        _ecLaunchEditor({
+                            kind: otherKind,
+                            topicKey,
+                            jurisdiction: jKey,
+                            layer,
+                            content: other.content || '',
+                            isNew: false,
+                        });
+                        return;
+                    }
+
+                    _ecState.pendingCreate = {
+                        kind,
+                        topicKey,
+                        jurisdiction: jKey,
+                        layer,
+                    };
+
+                    let fallbackSeed = null;
+                    for (const fbJKey of fallbackTargets) {
+                        const fb = await _ecLoadCellFile(kind, topicKey, layer, fbJKey);
+                        if (fb.exists) {
+                            fallbackSeed = {
+                                sourceJurisdiction: fbJKey,
+                                content: fb.content || '',
+                            };
+                            break;
+                        }
+                    }
+
+                    if (fallbackSeed) {
+                        _ecState.pendingFallbackCreate = {
+                            kind,
+                            topicKey,
+                            jurisdiction: jKey,
+                            layer,
+                            sourceJurisdiction: fallbackSeed.sourceJurisdiction,
+                            content: fallbackSeed.content,
+                        };
+                    } else {
+                        _ecState.pendingFallbackCreate = null;
+                    }
+
+                    const createButtons = [{
+                        text: 'Cancel',
+                        class: 'btn btn-secondary',
+                        onClick: _ecCloseDialog,
+                    }];
+
+                    if (_ecState.pendingFallbackCreate) {
+                        createButtons.push({
+                            text: 'Create Blank',
+                            class: 'btn btn-outline-secondary',
+                            onClick: _ecBeginCellEdit,
+                        });
+                        createButtons.push({
+                            text: 'Create from Fallback',
+                            class: 'btn btn-primary',
+                            onClick: _ecBeginCellCreateFromFallback,
+                            default: true,
+                        });
+                    } else {
+                        createButtons.push({
+                            text: 'Create Blank',
+                            class: 'btn btn-primary',
+                            onClick: _ecBeginCellEdit,
+                            default: true,
+                        });
+                    }
+
+                    _ecShowDialog({
+                        title: 'Create ' + label + ' Insert?',
+                        bodyHtml: '<p>No <strong>' + escapeHtml(label) + '</strong> Insert exists for <strong>' + escapeHtml(topicKey) + '</strong> in <strong>' + escapeHtml(jKey) + '</strong> (' + escapeHtml(layer) + ' layer).</p>' +
+                            (_ecState.pendingFallbackCreate ?
+                                '<p class="mb-0">A fallback <strong>' + escapeHtml(label) + '</strong> Insert is available in <strong>' + escapeHtml(_ecState.pendingFallbackCreate.sourceJurisdiction) + '</strong>.</p>' :
+                                '<p class="mb-0">Create one now?</p>'),
+                        buttons: createButtons
+                    });
+                    return;
+                }
+
+                _ecLaunchEditor({
+                    kind,
+                    topicKey,
+                    jurisdiction: jKey,
+                    layer,
+                    content,
+                    isNew: false,
+                });
+            } catch (e) {
+                alert('Failed to load ' + label + ' Insert: ' + (e.message || String(e)));
+            }
+        }
+
+        function _ecBeginCellEdit() {
+            const pending = _ecState.pendingCreate ? Object.assign({}, _ecState.pendingCreate) : null;
+            _ecState.suppressReturnOnClose = true;
+            _ecCloseDialog();
+            if (!pending) return;
+            _ecLaunchEditor({
+                kind: pending.kind,
+                topicKey: pending.topicKey,
+                jurisdiction: pending.jurisdiction,
+                layer: pending.layer,
+                content: '',
+                isNew: true,
+            });
+        }
+
+        function _ecBeginCellEditExisting() {
+            const pending = _ecState.pendingTransfer ? Object.assign({}, _ecState.pendingTransfer) : null;
+            _ecState.suppressReturnOnClose = true;
+            _ecCloseDialog();
+            if (!pending) return;
+            _ecLaunchEditor({
+                kind: pending.sourceKind,
+                topicKey: pending.topicKey,
+                jurisdiction: pending.jurisdiction,
+                layer: pending.layer,
+                content: pending.content || '',
+                isNew: false,
+            });
+        }
+
+        function _ecBeginCellTransfer() {
+            const pending = _ecState.pendingTransfer ? Object.assign({}, _ecState.pendingTransfer) : null;
+            _ecState.suppressReturnOnClose = true;
+            _ecCloseDialog();
+            if (!pending) return;
+            _ecLaunchEditor({
+                kind: pending.targetKind,
+                topicKey: pending.topicKey,
+                jurisdiction: pending.jurisdiction,
+                layer: pending.layer,
+                content: pending.content || '',
+                isNew: true,
+                transferFromKind: pending.sourceKind,
+            });
+        }
+
+        function _ecBeginCellCreateFromFallback() {
+            const pending = _ecState.pendingFallbackCreate ? Object.assign({}, _ecState.pendingFallbackCreate) : null;
+            _ecState.suppressReturnOnClose = true;
+            _ecCloseDialog();
+            if (!pending) return;
+            _ecLaunchEditor({
+                kind: pending.kind,
+                topicKey: pending.topicKey,
+                jurisdiction: pending.jurisdiction,
+                layer: pending.layer,
+                content: pending.content || '',
+                isNew: true,
+            });
+        }
+
+        function _ecInsertEditorTopicList() {
+            return _contextEntryDialogTopics();
+        }
+
+        function _ecUpdateInsertEditorNavButtons(topicKeyOverride = '') {
+            const prevBtn = document.getElementById('btnEcEditorPrev');
+            const nextBtn = document.getElementById('btnEcEditorNext');
+            if (!prevBtn || !nextBtn) return;
+
+            const ctx = _ecState.editor || {};
+            const topicKey = String(topicKeyOverride || ctx.topicKey || '').trim();
+            const list = _ecInsertEditorTopicList();
+            const idx = list.indexOf(topicKey);
+
+            prevBtn.disabled = (idx <= 0);
+            nextBtn.disabled = (idx < 0 || idx >= (list.length - 1));
+        }
+
+        function _showInsertEditorNavigateConfirmDialog(directionLabel) {
+            return new Promise(resolve => {
+                const modalId = 'lpInsertEditorNavigateModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+                const html =
+                    '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true">' +
+                    '<div class="modal-dialog modal-dialog-centered" role="document">' +
+                    '<div class="modal-content">' +
+                    '<div class="modal-header">' +
+                    '<h5 class="modal-title">Keep Changes Before Navigating?</h5>' +
+                    '<button type="button" class="close" data-dismiss="modal" aria-label="Close">' +
+                    '<span aria-hidden="true">&times;</span></button></div>' +
+                    '<div class="modal-body">' +
+                    '<p class="mb-2">You have unsaved Context Entry Insert changes for this Topic/Subtopic.</p>' +
+                    '<p class="mb-0 text-muted" style="font-size:0.9em">Choose <strong>Save Changes</strong> to keep your edits before moving ' + escapeHtml(directionLabel) + ', or <strong>Discard Changes</strong> to continue without saving.</p>' +
+                    '</div>' +
+                    '<div class="modal-footer">' +
+                    '<button type="button" class="btn btn-secondary" data-role="cancel">Cancel</button>' +
+                    '<button type="button" class="btn btn-outline-danger" data-role="discard">Discard Changes</button>' +
+                    '<button type="button" class="btn btn-primary" data-role="save">Save Changes</button>' +
+                    '</div></div></div></div>';
+
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html;
+                const modalEl = wrapper.firstChild;
+                document.body.appendChild(modalEl);
+
+                let resolved = false;
+                const done = choice => {
+                    if (resolved) return;
+                    resolved = true;
+                    $('#' + modalId).modal('hide');
+                    resolve(choice);
+                };
+
+                modalEl.querySelector('[data-role="cancel"]').addEventListener('click', () => done('cancel'));
+                modalEl.querySelector('[data-role="discard"]').addEventListener('click', () => done('discard'));
+                modalEl.querySelector('[data-role="save"]').addEventListener('click', () => done('save'));
+
+                $('#' + modalId).on('hidden.bs.modal', function() {
+                    if (!resolved) resolve('cancel');
+                    $(this).remove();
+                });
+
+                $('#' + modalId).modal({
+                    backdrop: 'static',
+                    keyboard: false,
+                    show: true
+                });
+            });
+        }
+
+        async function _ecNavigateInsertEditor(offset) {
+            const ctx = _ecState.editor;
+            const ta = document.getElementById('ecCellEditorText');
+            if (!ctx || !ta) return;
+
+            const list = _ecInsertEditorTopicList();
+            const idx = list.indexOf(String(ctx.topicKey || '').trim());
+            if (idx < 0) return;
+
+            const nextIdx = idx + Number(offset || 0);
+            if (nextIdx < 0 || nextIdx >= list.length) return;
+
+            const hasUnsaved = ta.value !== String(ctx.content || '');
+            if (hasUnsaved) {
+                const navDirection = Number(offset || 0) < 0 ? 'to the previous Topic/Subtopic' : 'to the next Topic/Subtopic';
+                const navChoice = await _showInsertEditorNavigateConfirmDialog(navDirection);
+                if (navChoice === 'cancel') return;
+                if (navChoice === 'save') {
+                    const saved = await _ecSaveCurrentCell({
+                        closeDialog: false,
+                        returnToPreview: false,
+                    });
+                    if (!saved) {
+                        return;
+                    }
+                }
+            }
+
+            const nextTopicKey = list[nextIdx];
+            const nextJKey = String(ctx.jurisdiction || _ecState.jurisdiction || '').trim();
+
+            try {
+                const loaded = await _ecLoadCellFile(ctx.kind, nextTopicKey, ctx.layer, nextJKey);
+                _ecLaunchEditor({
+                    kind: ctx.kind,
+                    topicKey: nextTopicKey,
+                    jurisdiction: nextJKey,
+                    layer: ctx.layer,
+                    content: loaded.content || '',
+                    isNew: !loaded.exists,
+                    transferFromKind: null,
+                });
+            } catch (e) {
+                alert('Failed to navigate to ' + nextTopicKey + ': ' + (e.message || String(e)));
+            }
+        }
+
+        function _ecLaunchEditor(ctx) {
+            _ecState.editor = ctx;
+            const label = 'Context Entry';
+            const title = (ctx.isNew ? 'Create ' : 'Edit ') + label + ' Insert • ' + ctx.topicKey;
+            const levels = _ecAllLevelDefs(_ecState.jurisdiction);
+            const levelOptions = levels.map(level => {
+                const selected = String(level.key || '') === String(ctx.jurisdiction || '') ? ' selected' : '';
+                return '<option value="' + escapeHtml(level.key || '') + '"' + selected + '>' + escapeHtml(level.label || level.key || '') + '</option>';
+            }).join('');
+            const dialogMsg =
+                '<div class="mb-2 d-flex flex-wrap align-items-center" style="gap:8px">' +
+                '<label for="ecEditorJurisdictionSelect" class="mb-0" style="font-weight:600">Edit level:</label>' +
+                '<select id="ecEditorJurisdictionSelect" class="form-control form-control-sm" style="max-width:420px">' + levelOptions + '</select>' +
+                '<span id="ecEditorJurisdictionStatus" class="text-muted" style="font-size:0.85em"></span>' +
+                '</div>' +
+                '<div class="mb-2 text-muted d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">' +
+                '<div>' +
+                '<strong>Jurisdiction:</strong> <span id="ecEditorJurisdictionLabel">' + escapeHtml(ctx.jurisdiction || _ecState.jurisdiction) + '</span> &middot; ' +
+                '<strong>Layer:</strong> ' + escapeHtml(ctx.layer) + ' &middot; ' +
+                '<strong>Topic:</strong> <span id="ecEditorTopicLabel">' + escapeHtml(ctx.topicKey) + '</span>' +
+                '</div>' +
+                '<span style="display:inline-flex;gap:6px;justify-content:flex-end">' +
+                '<button type="button" class="btn btn-sm btn-outline-secondary" id="btnEcEditorPrev" disabled>&lt; Previous</button>' +
+                '<button type="button" class="btn btn-sm btn-outline-secondary" id="btnEcEditorNext" disabled>Next &gt;</button>' +
+                '</span>' +
+                '</div>' +
+                '<div class="mb-2 d-flex flex-wrap" style="gap:8px;align-items:center">' +
+                '<div style="width:360px;max-width:100%">' +
+                '<input id="ecInsertVariableFilter" class="form-control form-control-sm" placeholder="Filter variables..." style="margin-bottom:4px">' +
+                '<div class="input-group input-group-sm">' +
+                '<select id="ecInsertVariableSelect" class="custom-select"></select>' +
+                '<div class="input-group-append"><button type="button" class="btn btn-outline-secondary" id="ecInsertVariableBtn">Insert</button></div>' +
+                '</div>' +
+                '<div id="ecVariableHelp" class="small border rounded p-2 mt-1" style="background:#fafafa;min-height:56px"></div>' +
+                '</div>' +
+                '<div style="width:420px;max-width:100%">' +
+                '<input id="ecInsertFunctionFilter" class="form-control form-control-sm" placeholder="Filter functions..." style="margin-bottom:4px">' +
+                '<div class="input-group input-group-sm">' +
+                '<select id="ecInsertFunctionSelect" class="custom-select"></select>' +
+                '<div class="input-group-append"><button type="button" class="btn btn-outline-secondary" id="ecInsertFunctionBtn">Insert</button></div>' +
+                '</div>' +
+                '<div id="ecFunctionHelp" class="small border rounded p-2 mt-1" style="background:#fafafa;min-height:56px"></div>' +
+                '</div>' +
+                '</div>' +
+                '<textarea id="ecCellEditorText" class="form-control" style="min-height:55vh;font-family:monospace;white-space:pre-wrap;">' +
+                '</textarea>';
+
+            _ecShowDialog({
+                title,
+                bodyHtml: dialogMsg,
+                width: 'min(96vw, 1100px)',
+                buttons: [{
+                        text: 'Delete',
+                        class: 'btn btn-danger',
+                        align: 'left',
+                        onClick: _ecDeleteCurrentCell,
+                    }, {
+                        text: 'Done',
+                        class: 'btn btn-secondary',
+                        onClick: _ecCloseDialog,
+                    },
+                    {
+                        text: 'Save',
+                        class: 'btn btn-primary',
+                        onClick: () => _ecSaveCurrentCell({
+                            closeDialog: false,
+                            returnToPreview: false,
+                        }),
+                    },
+                ]
+            });
+
+            setTimeout(() => {
+                const ta = document.getElementById('ecCellEditorText');
+                const sel = document.getElementById('ecEditorJurisdictionSelect');
+                const status = document.getElementById('ecEditorJurisdictionStatus');
+                const lbl = document.getElementById('ecEditorJurisdictionLabel');
+                const prevTopicBtn = document.getElementById('btnEcEditorPrev');
+                const nextTopicBtn = document.getElementById('btnEcEditorNext');
+                if (ta) {
+                    ta.value = ctx.content || '';
+                    _ecWireInsertToolbar(ctx);
+                    _ecUpdateInsertEditorNavButtons(ctx.topicKey || '');
+
+                    if (prevTopicBtn) {
+                        prevTopicBtn.addEventListener('click', () => _ecNavigateInsertEditor(-1));
+                    }
+                    if (nextTopicBtn) {
+                        nextTopicBtn.addEventListener('click', () => _ecNavigateInsertEditor(1));
+                    }
+
+                    const updateMeta = (exists) => {
+                        if (lbl) lbl.textContent = String(ctx.jurisdiction || _ecState.jurisdiction || '');
+                        if (status) {
+                            status.textContent = exists ? '' : 'No existing Context Entry at this level; saving will create one.';
+                        }
+                    };
+
+                    updateMeta(!ctx.isNew);
+
+                    if (sel) {
+                        sel.value = String(ctx.jurisdiction || _ecState.jurisdiction || '');
+                        sel.addEventListener('change', async () => {
+                            const nextJKey = String(sel.value || '').trim();
+                            const currentJKey = String(ctx.jurisdiction || _ecState.jurisdiction || '').trim();
+                            if (!nextJKey || nextJKey === currentJKey) return;
+
+                            const hasUnsaved = ta.value !== String(ctx.content || '');
+                            if (hasUnsaved) {
+                                const ok = confirm('Switch edit level and discard unsaved changes in this dialog?');
+                                if (!ok) {
+                                    sel.value = currentJKey;
+                                    return;
+                                }
+                            }
+
+                            sel.disabled = true;
+                            try {
+                                const loaded = await _ecLoadCellFile(ctx.kind, ctx.topicKey, ctx.layer, nextJKey);
+                                ctx.jurisdiction = nextJKey;
+                                ctx.content = loaded.content || '';
+                                ctx.isNew = !loaded.exists;
+                                ctx.transferFromKind = null;
+                                ta.value = ctx.content;
+                                updateMeta(loaded.exists);
+                            } catch (e) {
+                                alert('Failed to switch level: ' + (e.message || String(e)));
+                                sel.value = currentJKey;
+                            } finally {
+                                sel.disabled = false;
+                                ta.focus();
+                            }
+                        });
+                    }
+                    ta.focus();
+                }
+            }, 0);
+        }
+
+        async function _ecSaveCurrentCell(options = {}) {
+            const closeDialog = options.closeDialog !== false;
+            const returnToPreview = options.returnToPreview !== false;
+            const ctx = _ecState.editor;
+            const ta = document.getElementById('ecCellEditorText');
+            if (!ctx || !ta) return false;
+            const status = document.getElementById('ecEditorJurisdictionStatus');
+
+            try {
+                await call('saveFile', {
+                    jurisdiction: ctx.jurisdiction || _ecState.jurisdiction,
+                    topic_key: ctx.topicKey,
+                    type: ctx.kind,
+                    layer: ctx.layer,
+                    content: ta.value,
+                });
+                if (ctx.transferFromKind) {
+                    await call('deleteFile', {
+                        jurisdiction: ctx.jurisdiction || _ecState.jurisdiction,
+                        topic_key: ctx.topicKey,
+                        type: ctx.transferFromKind,
+                        layer: ctx.layer,
+                    });
+                }
+                ctx.content = ta.value;
+                ctx.isNew = false;
+                ctx.transferFromKind = null;
+
+                ecLoadContentGrid(_ecState.jurisdiction);
+
+                if (closeDialog) {
+                    _ecState.suppressReturnOnClose = true;
+                    _ecCloseDialog();
+                } else if (status) {
+                    status.textContent = 'Saved.';
+                    setTimeout(() => {
+                        if (status.textContent === 'Saved.') {
+                            status.textContent = '';
+                        }
+                    }, 1500);
+                }
+
+                if (returnToPreview) {
+                    const rtn = _ecState.returnToPreviewAfterSave;
+                    _ecState.returnToPreviewAfterSave = null;
+                    if (rtn && rtn.path) {
+                        const tabTarget = (rtn.source_tab === 'edit-content') ? '#tab-edit-content' : '#tab-deps';
+                        const tabLink = document.querySelector('#lpTabs a[href="' + tabTarget + '"]');
+                        if (tabLink) {
+                            $(tabLink).tab('show');
+                        }
+                        setTimeout(() => {
+                            openReferencePreview(
+                                rtn.scope || 'author',
+                                rtn.path || '',
+                                parseInt(rtn.line || 1, 10) || 1,
+                                rtn.topic_key || '',
+                                rtn.source_tab || 'deps',
+                                rtn.jurisdiction || '',
+                                rtn.base_jurisdiction || ''
+                            );
+                        }, 160);
+                    }
+                }
+                return true;
+            } catch (e) {
+                alert('Save failed: ' + (e.message || String(e)));
+                return false;
+            }
+        }
+
+        async function _ecDeleteCurrentCell() {
+            const ctx = _ecState.editor;
+            const ta = document.getElementById('ecCellEditorText');
+            if (!ctx || !ta) return false;
+
+            const jKey = String(ctx.jurisdiction || _ecState.jurisdiction || '').trim();
+            const levelLabel = _ecDisplayNameForJKey(jKey) || jKey || 'selected level';
+            const topicLabel = String(ctx.topicKey || '(unknown topic)');
+            const kindLabel = (ctx.kind === 'section') ? 'section' : 'snippet';
+            const confirmMsg =
+                'Delete this Context Entry from ' + levelLabel + '?\n\n' +
+                'This will remove the ' + kindLabel + ' file for ' + topicLabel + ' at this specific jurisdiction tier only.\n' +
+                'Other jurisdiction levels, if any, will remain unchanged.\n\n' +
+                'This cannot be undone from this screen.';
+
+            if (!confirm(confirmMsg)) {
+                return false;
+            }
+
+            try {
+                await call('deleteFile', {
+                    jurisdiction: jKey,
+                    topic_key: ctx.topicKey,
+                    type: ctx.kind,
+                    layer: ctx.layer,
+                });
+
+                ctx.content = '';
+                ctx.isNew = true;
+                ctx.transferFromKind = null;
+
+                ecLoadContentGrid(_ecState.jurisdiction);
+
+                _ecState.suppressReturnOnClose = true;
+                _ecCloseDialog();
+                return true;
+            } catch (e) {
+                alert('Delete failed: ' + (e.message || String(e)));
+                return false;
+            }
+        }
+
+        async function ecLoadContentGrid(jKey) {
+            const wrap = document.getElementById('ecGridWrap');
+            if (!jKey) {
+                wrap.innerHTML = '<p class="text-muted">Select a jurisdiction to load content.</p>';
+                return;
+            }
+
+            const jSel = document.getElementById('ecJurisdiction');
+            if (jSel && jSel.value !== jKey) {
+                jSel.value = jKey;
+            }
+
+            wrap.innerHTML = '<div class="lp-loading">Loading content inventory…</div>';
+            try {
+                const levels = _ecAllLevelDefs(jKey);
+                const levelResults = await Promise.all(levels.map(async level => {
+                    const [snippetData, sectionData] = await Promise.all([
+                        call('listContent', {
+                            jurisdiction: level.key,
+                            type: 'snippet',
+                            exact: 1
+                        }),
+                        call('listContent', {
+                            jurisdiction: level.key,
+                            type: 'section',
+                            exact: 1
+                        }),
+                    ]);
+                    const rows = _mergeEcInventory(snippetData.items || [], sectionData.items || []);
+                    const map = new Map(rows.map(r => [r.topic_key, r]));
+                    return {
+                        id: level.id,
+                        rows,
+                        map,
+                    };
+                }));
+
+                _ecState.contentByLevel = {};
+                levelResults.forEach(levelData => {
+                    _ecState.contentByLevel[levelData.id] = levelData;
+                });
+
+                _ecState.contentRows = (levelResults.find(r => r.id === 'specific') || levelResults[0] || {
+                    rows: []
+                }).rows;
+                _ecState.contentCategories = Array.from(new Set(_ecState.contentRows.map(row => row.category).filter(Boolean)));
+
+                if (!_depsData) {
+                    try {
+                        const depsRaw = await call('getDependencyIndex', {
+                            jurisdiction: _ecState.jurisdiction || _previewJurisdiction || ''
+                        });
+                        _depsData = _normalizeDependencyIndexData(depsRaw);
+                        depsLoaded = true;
+                    } catch (err) {
+                        _depsData = null;
+                    }
+                }
+                _ecState.depByTopic = new Map(((_depsData && _depsData.resources) ? _depsData.resources : []).map(r => [r.topic_key, r]));
+                _ecPopulateTemplateSelect();
+
+                const categorySel = document.getElementById('ecCategoryFilter');
+                const currentCategory = (categorySel.value || '').trim();
+                const storedCategory = String(_getAdminPref('ecCategoryFilter', '') || '').trim();
+                categorySel.innerHTML = '<option value="">All topics</option>' +
+                    _ecState.contentCategories.map(cat => '<option value="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</option>').join('');
+                if (currentCategory && _ecState.contentCategories.includes(currentCategory)) {
+                    categorySel.value = currentCategory;
+                } else if (storedCategory && _ecState.contentCategories.includes(storedCategory)) {
+                    categorySel.value = storedCategory;
+                }
+
+                _renderEcGrid();
+                _ecRefreshSynthesisScopeControls();
+                applyControlTooltips(document.getElementById('tab-edit-content'));
+            } catch (e) {
+                wrap.innerHTML = '<div class="alert alert-danger">Failed to load content inventory: ' + escapeHtml(e.message || String(e)) + '</div>';
+            }
+        }
+
+        // Initial load
+        applyControlTooltips(document);
+        _restoreAdminUiPrefs();
+        _bindAdminUiPrefs();
+        _loadContextKeyCatalog();
+        initPreviewJurisdiction();
+        loadReviewStatus();
+
+        // -- BACK-NAVIGATION GUARD -------------------------------------------
+        // Fires only when the user might lose real work (an AI check in flight,
+        // an open modal, or rules.json edits). Pure read-only browsing leaves
+        // silently. Intentional programmatic navigations set _lpNavigatingAway
+        // before changing location, bypassing the guard.
+        let _lpNavigatingAway = false;
+
+        function _lpDirty() {
+            // 1. Any AI source-check in flight?
+            for (const jKey in _srcAccordionState) {
+                if (_srcAccordionState[jKey] && _srcAccordionState[jKey].checkRunning) return true;
+            }
+            // 2. Any Bootstrap modal currently visible?
+            if (document.querySelector('.modal.show, .modal[style*="display: block"]')) return true;
+            return false;
+        }
+
+        window.addEventListener('beforeunload', function(e) {
+            if (_lpNavigatingAway) return; // intentional — let it through
+            if (!_lpDirty()) return; // nothing to lose — let it through
+            // Modern browsers ignore the custom message and show their own.
+            e.preventDefault();
+            e.returnValue = '';
+        });
+
+        // -- RETURN FROM EDITOR RESTORE -------------------------------------------
+        // When the user clicks "Return to Legal Packages" in the editor, we stored
+        // the active tab and link id before navigating.  Restore that state now.
+        (function restoreReturnContext() {
+            const raw = localStorage.getItem('legalPackagesReturnContext');
+            if (!raw) return;
+            try {
+                const ctx = JSON.parse(raw);
+                localStorage.removeItem('legalPackagesReturnContext');
+                if (!ctx || (ctx.tab !== 'deps' && ctx.tab !== 'edit-content')) return;
+
+                // Activate the recorded tab.
+                const tabTarget = ctx.tab === 'edit-content' ? '#tab-edit-content' : '#tab-deps';
+                const tabLink = document.querySelector('#lpTabs a[href="' + tabTarget + '"]');
+                if (tabLink) {
+                    $(tabLink).tab('show');
+                }
+
+                // After the tab is shown and dependency data is loaded, scroll to and
+                // highlight the originating link.
+                const linkId = ctx.linkId || '';
+                const depKey = ctx.depKey || '';
+
+                function _findReturnLinkEl() {
+                    if (linkId) {
+                        const byId = document.getElementById(linkId);
+                        if (byId) return byId;
+                    }
+                    if (depKey) {
+                        const byKey = document.querySelector('a[data-dep-key="' + String(depKey).replace(/"/g, '\\"') + '"]');
+                        if (byKey) return byKey;
+                    }
+                    return null;
+                }
+
+                function scrollToLink() {
+                    const el = _findReturnLinkEl();
+                    if (!el) return;
+                    _setActiveDependencyLink(depKey || (el.getAttribute('data-dep-key') || ''));
+                    el.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                    // Briefly highlight the link so the user can see where they were.
+                    el.style.transition = 'background 0.3s';
+                    el.style.background = '#fff3cd';
+                    el.style.borderRadius = '3px';
+                    el.style.padding = '1px 3px';
+                    setTimeout(() => {
+                        el.style.background = '';
+                        el.style.padding = '';
+                    }, 2500);
+                }
+
+                function restoreEditContentEditor() {
+                    if (ctx.tab !== 'edit-content' || !ctx.editorContext) return false;
+                    if (document.getElementById('ecCellEditorText')) return true;
+                    _ecLaunchEditor(ctx.editorContext);
+                    return true;
+                }
+
+                function restoreReferencePreview() {
+                    const preview = ctx.previewContext;
+                    if (!preview || !preview.path) return false;
+                    if (_activeReferencePreview &&
+                        _activeReferencePreview.path === preview.path &&
+                        String(_activeReferencePreview.line || '') === String(preview.line || '') &&
+                        (_activeReferencePreview.topic_key || '') === (preview.topic_key || '')) {
+                        return true;
+                    }
+                    openReferencePreview(
+                        preview.scope || 'author',
+                        preview.path || '',
+                        parseInt(preview.line || 1, 10) || 1,
+                        preview.topic_key || '',
+                        preview.source_tab || ctx.tab || 'deps',
+                        preview.jurisdiction || '',
+                        preview.base_jurisdiction || ''
+                    );
+                    return true;
+                }
+
+                if (!linkId && !depKey && ctx.tab !== 'edit-content') return;
+
+                // Deps data may still be loading; poll briefly until the link appears.
+                let attempts = 0;
+                const poll = setInterval(() => {
+                    attempts++;
+                    const editorRestored = restoreEditContentEditor();
+                    const previewRestored = restoreReferencePreview();
+                    if (_findReturnLinkEl()) {
+                        clearInterval(poll);
+                        scrollToLink();
+                    } else if ((editorRestored || previewRestored) && !linkId && !depKey) {
+                        clearInterval(poll);
+                    } else if (attempts > 40) {
+                        clearInterval(poll);
+                        restoreEditContentEditor();
+                        restoreReferencePreview();
+                    }
+                }, 150);
+
+            } catch (e) {
+                /* malformed context — ignore */
+            }
+        })();
+    </script>
+</body>
+
+</html>

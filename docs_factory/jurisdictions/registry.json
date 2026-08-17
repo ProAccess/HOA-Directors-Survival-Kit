@@ -1,0 +1,150 @@
+{
+  "_comment": "HOA Kit jurisdiction registry — single source of truth for country/subdivision identifiers. Country keys: ISO 3166-1 alpha-2 (lowercase). Subdivision keys: ISO 3166-2 subdivision code with country prefix stripped (lowercase). The path '{country}/{subdivision}' is the jurisdiction key used by legal_packages/jurisdictions/ and by HOAKit\\Jurisdictions::keyFromProfile().",
+  "iso_version": "ISO 3166-1 alpha-2 + ISO 3166-2",
+  "countries": {
+    "us": {
+      "label": "United States",
+      "subdivisions": {
+        "al": { "label": "Alabama",              "iso_3166_2": "US-AL" },
+        "ak": { "label": "Alaska",               "iso_3166_2": "US-AK" },
+        "az": { "label": "Arizona",              "iso_3166_2": "US-AZ" },
+        "ar": { "label": "Arkansas",             "iso_3166_2": "US-AR" },
+        "ca": { "label": "California",           "iso_3166_2": "US-CA" },
+        "co": { "label": "Colorado",             "iso_3166_2": "US-CO" },
+        "ct": { "label": "Connecticut",          "iso_3166_2": "US-CT" },
+        "de": { "label": "Delaware",             "iso_3166_2": "US-DE" },
+        "dc": { "label": "District of Columbia", "iso_3166_2": "US-DC" },
+        "fl": { "label": "Florida",              "iso_3166_2": "US-FL" },
+        "ga": { "label": "Georgia",              "iso_3166_2": "US-GA" },
+        "hi": { "label": "Hawaii",               "iso_3166_2": "US-HI" },
+        "id": { "label": "Idaho",                "iso_3166_2": "US-ID" },
+        "il": { "label": "Illinois",             "iso_3166_2": "US-IL" },
+        "in": { "label": "Indiana",              "iso_3166_2": "US-IN" },
+        "ia": { "label": "Iowa",                 "iso_3166_2": "US-IA" },
+        "ks": { "label": "Kansas",               "iso_3166_2": "US-KS" },
+        "ky": { "label": "Kentucky",             "iso_3166_2": "US-KY" },
+        "la": { "label": "Louisiana",            "iso_3166_2": "US-LA" },
+        "me": { "label": "Maine",                "iso_3166_2": "US-ME" },
+        "md": { "label": "Maryland",             "iso_3166_2": "US-MD" },
+        "ma": { "label": "Massachusetts",        "iso_3166_2": "US-MA" },
+        "mi": { "label": "Michigan",             "iso_3166_2": "US-MI" },
+        "mn": { "label": "Minnesota",            "iso_3166_2": "US-MN" },
+        "ms": { "label": "Mississippi",          "iso_3166_2": "US-MS" },
+        "mo": { "label": "Missouri",             "iso_3166_2": "US-MO" },
+        "mt": { "label": "Montana",              "iso_3166_2": "US-MT" },
+        "ne": { "label": "Nebraska",             "iso_3166_2": "US-NE" },
+        "nv": { "label": "Nevada",               "iso_3166_2": "US-NV" },
+        "nh": { "label": "New Hampshire",        "iso_3166_2": "US-NH" },
+        "nj": { "label": "New Jersey",           "iso_3166_2": "US-NJ" },
+        "nm": { "label": "New Mexico",           "iso_3166_2": "US-NM" },
+        "ny": { "label": "New York",             "iso_3166_2": "US-NY" },
+        "nc": { "label": "North Carolina",       "iso_3166_2": "US-NC" },
+        "nd": { "label": "North Dakota",         "iso_3166_2": "US-ND" },
+        "oh": { "label": "Ohio",                 "iso_3166_2": "US-OH" },
+        "ok": { "label": "Oklahoma",             "iso_3166_2": "US-OK" },
+        "or": { "label": "Oregon",               "iso_3166_2": "US-OR" },
+        "pa": { "label": "Pennsylvania",         "iso_3166_2": "US-PA" },
+        "ri": { "label": "Rhode Island",         "iso_3166_2": "US-RI" },
+        "sc": { "label": "South Carolina",       "iso_3166_2": "US-SC" },
+        "sd": { "label": "South Dakota",         "iso_3166_2": "US-SD" },
+        "tn": { "label": "Tennessee",            "iso_3166_2": "US-TN" },
+        "tx": { "label": "Texas",                "iso_3166_2": "US-TX" },
+        "ut": { "label": "Utah",                 "iso_3166_2": "US-UT" },
+        "vt": { "label": "Vermont",              "iso_3166_2": "US-VT" },
+        "va": { "label": "Virginia",             "iso_3166_2": "US-VA" },
+        "wa": { "label": "Washington",           "iso_3166_2": "US-WA" },
+        "wv": { "label": "West Virginia",        "iso_3166_2": "US-WV" },
+        "wi": { "label": "Wisconsin",            "iso_3166_2": "US-WI" },
+        "wy": { "label": "Wyoming",              "iso_3166_2": "US-WY" }
+      }
+    },
+    "au": {
+      "label": "Australia",
+      "subdivisions": {
+        "nsw": { "label": "New South Wales",              "iso_3166_2": "AU-NSW" },
+        "vic": { "label": "Victoria",                     "iso_3166_2": "AU-VIC" },
+        "qld": { "label": "Queensland",                   "iso_3166_2": "AU-QLD" },
+        "wa":  { "label": "Western Australia",            "iso_3166_2": "AU-WA"  },
+        "sa":  { "label": "South Australia",              "iso_3166_2": "AU-SA"  },
+        "tas": { "label": "Tasmania",                     "iso_3166_2": "AU-TAS" },
+        "act": { "label": "Australian Capital Territory", "iso_3166_2": "AU-ACT" },
+        "nt":  { "label": "Northern Territory",           "iso_3166_2": "AU-NT"  }
+      }
+    },
+    "ca": {
+      "label": "Canada",
+      "subdivisions": {
+        "ab": { "label": "Alberta",                   "iso_3166_2": "CA-AB" },
+        "bc": { "label": "British Columbia",          "iso_3166_2": "CA-BC" },
+        "mb": { "label": "Manitoba",                  "iso_3166_2": "CA-MB" },
+        "nb": { "label": "New Brunswick",             "iso_3166_2": "CA-NB" },
+        "nl": { "label": "Newfoundland and Labrador", "iso_3166_2": "CA-NL" },
+        "ns": { "label": "Nova Scotia",               "iso_3166_2": "CA-NS" },
+        "nt": { "label": "Northwest Territories",     "iso_3166_2": "CA-NT" },
+        "nu": { "label": "Nunavut",                   "iso_3166_2": "CA-NU" },
+        "on": { "label": "Ontario",                   "iso_3166_2": "CA-ON" },
+        "pe": { "label": "Prince Edward Island",      "iso_3166_2": "CA-PE" },
+        "qc": { "label": "Quebec",                    "iso_3166_2": "CA-QC" },
+        "sk": { "label": "Saskatchewan",              "iso_3166_2": "CA-SK" },
+        "yt": { "label": "Yukon",                     "iso_3166_2": "CA-YT" }
+      }
+    },
+    "za": {
+      "label": "South Africa",
+      "subdivisions": {
+        "ec":  { "label": "Eastern Cape",   "iso_3166_2": "ZA-EC"  },
+        "fs":  { "label": "Free State",     "iso_3166_2": "ZA-FS"  },
+        "gp":  { "label": "Gauteng",        "iso_3166_2": "ZA-GP"  },
+        "kzn": { "label": "KwaZulu-Natal",  "iso_3166_2": "ZA-KZN" },
+        "lp":  { "label": "Limpopo",        "iso_3166_2": "ZA-LP"  },
+        "mp":  { "label": "Mpumalanga",     "iso_3166_2": "ZA-MP"  },
+        "nc":  { "label": "Northern Cape",  "iso_3166_2": "ZA-NC"  },
+        "nw":  { "label": "North West",     "iso_3166_2": "ZA-NW"  },
+        "wc":  { "label": "Western Cape",   "iso_3166_2": "ZA-WC"  }
+      }
+    },
+    "ae": {
+      "label": "United Arab Emirates",
+      "subdivisions": {
+        "az": { "label": "Abu Dhabi",       "iso_3166_2": "AE-AZ" },
+        "aj": { "label": "Ajman",           "iso_3166_2": "AE-AJ" },
+        "du": { "label": "Dubai",           "iso_3166_2": "AE-DU" },
+        "fu": { "label": "Fujairah",        "iso_3166_2": "AE-FU" },
+        "rk": { "label": "Ras al-Khaimah",  "iso_3166_2": "AE-RK" },
+        "sh": { "label": "Sharjah",         "iso_3166_2": "AE-SH" },
+        "uq": { "label": "Umm al-Quwain",   "iso_3166_2": "AE-UQ" }
+      }
+    },
+    "sa": {
+      "label": "Saudi Arabia",
+      "_note": "ISO 3166-2 subdivision codes for Saudi Arabia are numeric (e.g. 'SA-01' for Riyadh). Keys below follow that standard.",
+      "subdivisions": {
+        "01": { "label": "Riyadh",            "iso_3166_2": "SA-01" },
+        "02": { "label": "Makkah",            "iso_3166_2": "SA-02" },
+        "03": { "label": "Madinah",           "iso_3166_2": "SA-03" },
+        "04": { "label": "Eastern Province",  "iso_3166_2": "SA-04" },
+        "05": { "label": "Qassim",            "iso_3166_2": "SA-05" },
+        "06": { "label": "Hail",              "iso_3166_2": "SA-06" },
+        "07": { "label": "Tabuk",             "iso_3166_2": "SA-07" },
+        "08": { "label": "Northern Borders",  "iso_3166_2": "SA-08" },
+        "09": { "label": "Jazan",             "iso_3166_2": "SA-09" },
+        "10": { "label": "Najran",            "iso_3166_2": "SA-10" },
+        "11": { "label": "Al Bahah",          "iso_3166_2": "SA-11" },
+        "12": { "label": "Al Jouf",           "iso_3166_2": "SA-12" },
+        "14": { "label": "Asir",              "iso_3166_2": "SA-14" }
+      }
+    },
+    "qa": {
+      "label": "Qatar",
+      "subdivisions": {
+        "da": { "label": "Doha",                "iso_3166_2": "QA-DA" },
+        "kh": { "label": "Al Khor",             "iso_3166_2": "QA-KH" },
+        "ms": { "label": "Madinat ash Shamal",  "iso_3166_2": "QA-MS" },
+        "rn": { "label": "Al Rayyan",           "iso_3166_2": "QA-RA" },
+        "us": { "label": "Umm Salal",           "iso_3166_2": "QA-US" },
+        "ws": { "label": "Al Wakrah",           "iso_3166_2": "QA-WA" },
+        "zh": { "label": "Al Daayen",           "iso_3166_2": "QA-ZA" }
+      }
+    }
+  }
+}

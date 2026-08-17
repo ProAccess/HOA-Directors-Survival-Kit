@@ -1,0 +1,13 @@
+    "${state_abbr}": {
+        "option_labels": [
+            "${state}",
+            "${_column[0]} - ${_column[1]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },

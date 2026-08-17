@@ -1,0 +1,7 @@
+California Civil Code §5105 requires our board to adopt election operating rules that preserve fairness and ballot integrity. Those rules must, among other things, ensure equal access to association media and common meeting space for candidates and for members advocating a point of view during campaigns, specify the qualifications for candidates and voters, set the voting procedures (including the method of selecting an independent third-party inspector of elections), and provide for the retention of election materials.
+
+Because our elections must be conducted by secret ballot under §5100, these operating rules work hand-in-hand with the detailed balloting and inspector procedures in the broader election statutes (§§5100–5145).
+
+Separately, when a provision of the Davis-Stirling Act calls for delivery by "individual delivery" or "individual notice"—as several election notices do—§4040 directs us to deliver that document using the delivery method each member has chosen under §4041, and specifies a default method when a member has not designated one.
+
+As a best practice, we should review and refresh our election rules, our member-delivery preference records, and our notice templates before each election cycle to confirm they remain consistent with current statutory requirements.

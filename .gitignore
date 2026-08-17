@@ -1,3 +1,11 @@
+# Environment secrets (never commit)
+.env
+.env.local
+.env.*.local
+
+# TLS certs/keys (local MAMP PRO dev cert, never commit)
+certs/
+
 # Compiled source #
 ###################
 *.com
@@ -35,3 +43,61 @@
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Custom for Homeowners Association Directors Survival Kit
+###################
+_Archived items/
+ copy 
+ copy.*
+/.Rhistory
+.Rmd
+~$*.*
+*deprecated*.*
+Documentation
+
+# Additional patterns for test and copy files
+*copy*.php
+*copy*.html
+*copy*.lua
+*copy*.yaml
+*copy*.json
+*copy*.csv
+*copy*.md
+*copy*.docx
+* copy.*
+*exper*.php
+*nocopy*/
+Debug*.txt
+.vscode/
+_notes/
+
+# All .DS_Store files recursively
+**/.DS_Store
+
+# Backup and temporary files
+*.backup
+*.bak
+*.tmp
+~*
+
+# User data directories (per-deployment runtime data, not app source)
+docs_factory/userfiles/
+
+# Test/dev author accounts — keep only the canonical template library (author 1, OUR_AUTHOR_ID)
+docs_factory/authorfiles/*
+!docs_factory/authorfiles/1/
+
+# Composer dependencies (server runs `composer install --no-dev --optimize-autoloader`)
+/vendor/
+composer.phar
+
+# Node dependencies
+/node_modules/
+
+# Generated/compiled files
+*.Rhistory
+*_files/
+html_dependencies_*
+
+# Cover builder generated assets (per-author/per-project output)
+docs_factory/authorfiles/*/templates/*/cover/

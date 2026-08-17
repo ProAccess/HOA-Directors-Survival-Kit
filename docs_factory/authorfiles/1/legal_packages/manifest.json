@@ -1,0 +1,15 @@
+{
+  "_comment": "HOA Kit Legal Package Manifest — author layer for author ID 1 (George Markle). This layer overrides the system base for any topic/jurisdiction where a file is provided here. See docs_factory/gendocs/legal_packages/manifest.json for full topic key taxonomy.",
+
+  "schema_version": "1.0",
+  "layer": "author",
+  "author_id": "1",
+  "author_name": "George Markle",
+
+  "notes": "Place jurisdiction-specific overrides or additions in the jurisdictions/ subfolder following the same structure as the system base. Files here take priority over the system base for the same topic key and jurisdiction. Leave a topic out of this layer to fall back to the system base automatically.",
+
+  "overridden_topics": {
+    "_comment": "Document any intentional overrides here for clarity",
+    "example": "us/ca/corp_structure/quasi_government — customized narrative for Directors Handbook tone"
+  }
+}

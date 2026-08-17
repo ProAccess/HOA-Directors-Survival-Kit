@@ -1,0 +1,16 @@
+{
+    "name": "hoa-directors-survival-kit/template-engine",
+    "description": "Template processing engine for HOA Directors' Survival Kit",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "symfony/expression-language": "^6.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "HOAKit\\": "docs_factory/src/"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

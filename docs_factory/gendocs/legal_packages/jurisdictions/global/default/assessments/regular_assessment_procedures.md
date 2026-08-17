@@ -1,0 +1,1 @@
+Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by governing documents and applicable law before the rate takes effect.

@@ -1,0 +1,6819 @@
+<?php
+
+/**
+ * legal_maint.php  —  Legal Package Maintenance AJAX Endpoint
+ *
+ * All read actions require: session login + is_author + enable_legal_maint
+ * All write actions require: the above + target layer ownership
+ *   Author layer writes: enable_legal_maint
+ *   System base writes:  enable_system_legal_maint
+ *
+ * Supported actions (POST JSON body: { "action": "...", ... }):
+ *   listContent       – inventory of all topic keys for a jurisdiction
+ *   getFile           – read a Context Entry file
+ *   saveFile          – write to author layer (or system base if permitted)
+ *   deleteFile        – delete from author layer (or system base)
+ *   getRulesJson      – read rules.json for a jurisdiction
+ *   saveRulesJson     – write rules.json
+ *   listJurisdictions – all known jurisdictions
+ *   listCacheEntries  – AI cache summary
+ *   clearCache        – delete AI cache entries
+ *   syncManifest      – compare manifest.json to disk; return delta
+ *   getManifest       – return full manifest.json
+ *   getContextEntryCatalogGuidance – return defaults/category-default guidance catalog (editable fields only)
+ *   saveContextEntryCatalogDefaults – save global guidance defaults (editable fields only)
+ *   saveContextEntryCatalogCategoryDefaults – save one category guidance defaults entry
+ *   getDependencyIndex – bidirectional mapping: document->resources and resource->documents
+ *   getTemplateReferencePreview – read-only contextual preview lines for a template file/line
+ *   createJurisdiction      – create a new jurisdiction (optionally seeded from another)
+ *   createTopicSubtopic     – add a new manifest topic/subtopic and optional catalog guidance
+ *
+ *   --- Admin dashboard (Phase 1) ---
+ *   getReviewStatus         – per-jurisdiction last_verified / next_review_due summary
+ *   getCoverageMatrix       – topic_key × jurisdiction matrix of Context Entry presence
+ *   markSourceVerified      – stamp one source's last_verified date
+ *   markJurisdictionVerified – stamp top-level last_verified, bump version
+ *   recordAttorneyReview    – append attorney-review event to audit log
+ *   getAuditLog             – read recent audit log entries
+ *   getCacheStats           – cache file count / total bytes / oldest&newest mtime
+ *
+ *   --- AI verification (Phase 0 foundations) ---
+ *   getAIPhase0Status       – non-secret runtime AI config status
+ *   testAIPhase0Connection  – run a minimal AI provider connectivity check
+ *
+ *   --- AI verification (Phase 1 skeleton) ---
+ *   runSourceValidityCheck  – create a placeholder check run + records for one category
+ *   getCheckResults         – fetch persisted check run records for a jurisdiction
+ *   dismissCheckResult      – mark one record as dismissed (decision=rejected)
+ *   updateCheckResultDecision – save operator review decision/text for one check record
+ *   saveContextEntryParameters – save optional generation-parameter overrides for one topic/subtopic
+ *
+ *   --- Rollout maintenance (Phase 2) ---
+ *   regenerateRolloutArtifacts – rebuild jurisdiction_research_scope.csv, ai_research_queue.csv, ai_research_batch_manifest.csv
+ *   buildSourceResearchBatches – generate us_source_research_queue.csv and batch slice files from ai_research_queue.csv
+ */
+
+session_start();
+error_reporting(0);
+ini_set('display_errors', 0);
+@set_time_limit(0);
+
+include_once('../config.php');
+require_once __DIR__ . '/../../vendor/autoload.php';
+
+require_once __DIR__ . '/../src/LegalPackageResolver.php';
+
+use HOAKit\LegalPackageResolver;
+use HOAKit\Jurisdictions;
+use HOAKit\JurisdictionSync;
+use HOAKit\OccurrenceCache;
+use HOAKit\TemplateExpressionHandler;
+
+header('Content-Type: application/json; charset=utf-8');
+
+// ============================================================================
+// AUTH GUARDS
+// ============================================================================
+
+function requireLogin(): void
+{
+    if (empty($_SESSION['login']) || empty($_SESSION['uid'])) {
+        jsonExit(['error' => 'Not authenticated.'], 401);
+    }
+}
+
+function requireLegalMaint(): void
+{
+    requireLogin();
+    if (empty($_SESSION['enable_legal_maint'])) {
+        jsonExit(['error' => 'Legal maintenance permission required.'], 403);
+    }
+}
+
+function requireSystemLegalMaint(): void
+{
+    requireLogin();
+    if (empty($_SESSION['enable_system_legal_maint'])) {
+        jsonExit(['error' => 'System legal maintenance permission required.'], 403);
+    }
+}
+
+function jsonExit(array $data, int $status = 200): never
+{
+    http_response_code($status);
+    echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    exit;
+}
+
+// ============================================================================
+// PATH HELPERS
+// ============================================================================
+
+/** Absolute path to system-base legal packages */
+function systemBase(): string
+{
+    return realpath(__DIR__ . '/../gendocs/legal_packages') ?: '';
+}
+
+/** Absolute path to this author's legal packages layer */
+function authorBase(): string
+{
+    $uid = (int)($_SESSION['uid'] ?? 0);
+    if ($uid <= 0) return '';
+    // Legal packages live at /authorfiles/{uid}/legal_packages/ (sibling to /templates/),
+    // because they are an author-level resource, not a template artifact.
+    $path = __DIR__ . '/../authorfiles/' . $uid . '/legal_packages';
+
+    if (!is_dir($path)) {
+        mkdir($path, 0775, true);
+    }
+    return realpath($path) ?: $path;
+}
+
+/** Absolute path to a specific author's legal packages layer (read-only helper). */
+function authorBaseForUid(int $uid): string
+{
+    if ($uid <= 0) return '';
+    $path = __DIR__ . '/../authorfiles/' . $uid . '/legal_packages';
+    if (!is_dir($path)) return '';
+    return realpath($path) ?: $path;
+}
+
+/**
+ * Resolve a relative topic path (e.g. "jurisdictions/us/ca/fiduciary/standard_of_care.md")
+ * against a layer base and verify it stays within that base.
+ */
+function safePath(string $base, string $relative): string|false
+{
+    // Strip traversal characters
+    $relative = str_replace('..', '', $relative);
+    $relative = ltrim($relative, '/');
+    $full = $base . '/' . $relative;
+    $real = realpath($full);
+    // For files that don't exist yet, check the directory is safe
+    if ($real === false) {
+        $dir = realpath(dirname($full));
+        if ($dir === false) return false;
+        $real = $dir . '/' . basename($full);
+    }
+    // Must start with base
+    $realBase = realpath($base);
+    if ($realBase === false || strpos($real, $realBase) !== 0) return false;
+    return $real;
+}
+
+// ============================================================================
+// MANIFEST & JURISDICTION HELPERS
+// ============================================================================
+
+function loadManifest(): array
+{
+    $path = systemBase() . '/manifest.json';
+    if (!file_exists($path)) return [];
+    $data = json_decode(file_get_contents($path), true);
+    return is_array($data) ? $data : [];
+}
+
+function saveManifest(array $manifest): bool
+{
+    $path = systemBase() . '/manifest.json';
+    $json = json_encode($manifest, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    if (!is_string($json) || $json === '') {
+        return false;
+    }
+    return @file_put_contents($path, $json . "\n") !== false;
+}
+
+function ensureCatalogCategoryDefaults(string $categoryKey, string $categoryDescription = '', string $seedCategoryKey = ''): bool
+{
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    $raw = @file_get_contents($catalogPath);
+    $catalog = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($catalog)) {
+        return false;
+    }
+
+    if (!is_array($catalog['defaults'] ?? null)) {
+        $catalog['defaults'] = [];
+    }
+    if (!is_array($catalog['category_defaults'] ?? null)) {
+        $catalog['category_defaults'] = [];
+    }
+
+    if (!isset($catalog['category_defaults'][$categoryKey]) || !is_array($catalog['category_defaults'][$categoryKey])) {
+        $seed = [];
+        if ($seedCategoryKey !== '' && isset($catalog['category_defaults'][$seedCategoryKey]) && is_array($catalog['category_defaults'][$seedCategoryKey])) {
+            $seed = $catalog['category_defaults'][$seedCategoryKey];
+        }
+
+        $entry = array_merge($catalog['defaults'], $seed);
+        if ($categoryDescription !== '' && empty($entry['entry_purpose'])) {
+            $entry['entry_purpose'] = $categoryDescription;
+        }
+        $catalog['category_defaults'][$categoryKey] = $entry;
+    }
+
+    $encoded = json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    if (!is_string($encoded) || $encoded === '') {
+        return false;
+    }
+    return @file_put_contents($catalogPath, $encoded . "\n") !== false;
+}
+
+function performRolloutArtifactRegeneration(int $batchSize = 150): array
+{
+    $base = systemBase();
+    $docsFactoryBase = realpath(__DIR__ . '/..') ?: '';
+    $registryPath = $base . '/jurisdictions/registry.json';
+    $manifestPath = $base . '/manifest.json';
+    $catalogPath = $base . '/context_entry_catalog.json';
+    $docDir = $docsFactoryBase . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
+    $scopePath = $docDir . '/jurisdiction_research_scope.csv';
+    $queuePath = $docDir . '/ai_research_queue.csv';
+    $batchManifestPath = $docDir . '/ai_research_batch_manifest.csv';
+
+    if ($base === '' || $docsFactoryBase === '') {
+        return ['error' => 'Unable to resolve legal package base paths'];
+    }
+
+    if (!is_dir($docDir) && !mkdir($docDir, 0775, true)) {
+        return ['error' => 'Unable to create output directory'];
+    }
+
+    $registryRaw = @file_get_contents($registryPath);
+    $registry = is_string($registryRaw) ? json_decode($registryRaw, true) : null;
+    $countries = is_array($registry['countries'] ?? null) ? $registry['countries'] : [];
+
+    // Build scope rows
+    $scopeCountries = [
+        'us' => 'United States',
+        'ca' => 'Canada',
+        'za' => 'South Africa',
+        'au' => 'Australia',
+        'ae' => 'United Arab Emirates',
+        'es' => 'Spain',
+        'gb' => 'United Kingdom',
+    ];
+
+    $scopeRows = [
+        [
+            'jurisdiction_key',
+            'country_code',
+            'region_code',
+            'country_label',
+            'region_label',
+            'in_registry',
+            'source_research_status',
+            'fallback_policy',
+            'notes'
+        ]
+    ];
+    $scopeRows[] = [
+        'global/default',
+        'global',
+        'default',
+        'Global',
+        'Default',
+        'yes',
+        'best_practice',
+        'n/a',
+        'Global best-practice fallback'
+    ];
+    $scopeRows[] = [
+        'us/default',
+        'us',
+        'default',
+        'United States',
+        'Default',
+        'yes',
+        'federal_or_us_wide_only',
+        'fallback_to_global_default_when_blank',
+        'Middle fallback layer for US'
+    ];
+
+    foreach ($scopeCountries as $countryCode => $countryLabel) {
+        if ($countryCode === 'us') {
+            continue;
+        } elseif (!isset($countries[$countryCode])) {
+            $scopeRows[] = [
+                $countryCode . '/default',
+                $countryCode,
+                'default',
+                $countryLabel,
+                'Default',
+                'no',
+                'pending_registry_setup',
+                'fallback_to_global_default_when_blank',
+                'Country requested but not present in registry'
+            ];
+            continue;
+        }
+
+        $resolvedCountryLabel = (string)($countries[$countryCode]['label'] ?? $countryLabel);
+        $scopeRows[] = [
+            $countryCode . '/default',
+            $countryCode,
+            'default',
+            $resolvedCountryLabel,
+            'Default',
+            'yes',
+            'country_default_review',
+            'fallback_to_global_default_when_blank',
+            'Country-level fallback row'
+        ];
+
+        $subdivisions = $countries[$countryCode]['subdivisions'] ?? [];
+        if (!is_array($subdivisions)) {
+            continue;
+        }
+        ksort($subdivisions);
+
+        foreach ($subdivisions as $subCode => $entry) {
+            $regionLabel = (string)($entry['label'] ?? $subCode);
+            $status = $countryCode === 'us' ? 'research_required' : 'research_optional_by_priority';
+            $notes = $countryCode === 'us'
+                ? 'Include state even when no authority found; rely on fallbacks if blank'
+                : 'Include because country is in CAI scope list';
+
+            $scopeRows[] = [
+                $countryCode . '/' . $subCode,
+                $countryCode,
+                (string)$subCode,
+                (string)($countries[$countryCode]['label'] ?? $countryLabel),
+                $regionLabel,
+                'yes',
+                $status,
+                'local_blank_falls_to_country_default_then_global_default',
+                $notes,
+            ];
+        }
+    }
+
+    $scopeFile = @fopen($scopePath, 'w');
+    if (!$scopeFile) {
+        return ['error' => 'Unable to write scope file'];
+    }
+    foreach ($scopeRows as $row) {
+        fputcsv($scopeFile, $row, ',', '"', '');
+    }
+    fclose($scopeFile);
+
+    // Load manifest and catalog
+    $manifestRaw = @file_get_contents($manifestPath);
+    $manifest = is_string($manifestRaw) ? json_decode($manifestRaw, true) : null;
+    $topicCategories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
+
+    // Ensure every Topic/Subtopic has at least one canonical Context Entry file.
+    // If a topic key has no canonical "sub.md" file anywhere in system jurisdictions,
+    // create an empty scaffold at system global/default so synthesis has a resolvable
+    // file target and operators can review generated language.
+    $scaffoldCreated = 0;
+    $scaffoldExisting = 0;
+    $scaffoldErrors = [];
+    $existingCanonicalTopics = [];
+    foreach (glob($base . '/jurisdictions/*/*/*/*.md') ?: [] as $file) {
+        $rel = str_replace($base . '/jurisdictions/', '', (string)$file);
+        $parts = explode('/', $rel);
+        if (count($parts) < 4) {
+            continue;
+        }
+        $category = (string)$parts[2];
+        $name = (string)$parts[3];
+        if (!str_ends_with($name, '.md')) {
+            continue;
+        }
+        $sub = preg_replace('/\.md$/', '', $name);
+        if ($category !== '' && $sub !== '') {
+            $existingCanonicalTopics[$category . '/' . $sub] = true;
+        }
+    }
+
+    $globalDefaultBase = $base . '/jurisdictions/global/default';
+    if (!is_dir($globalDefaultBase) && !@mkdir($globalDefaultBase, 0775, true)) {
+        return ['error' => 'Unable to create global/default scaffold directory'];
+    }
+
+    foreach ($topicCategories as $category => $categoryData) {
+        $topicKeys = is_array($categoryData['topic_keys'] ?? null) ? $categoryData['topic_keys'] : [];
+        foreach ($topicKeys as $subKey => $_description) {
+            $topicKey = (string)$category . '/' . (string)$subKey;
+            if (isset($existingCanonicalTopics[$topicKey])) {
+                $scaffoldExisting++;
+                continue;
+            }
+
+            $topicDir = $globalDefaultBase . '/' . $category;
+            if (!is_dir($topicDir) && !@mkdir($topicDir, 0775, true)) {
+                $scaffoldErrors[] = 'mkdir failed: ' . $topicDir;
+                continue;
+            }
+
+            $targetFile = $topicDir . '/' . $subKey . '.md';
+            if (file_exists($targetFile)) {
+                $scaffoldExisting++;
+                $existingCanonicalTopics[$topicKey] = true;
+                continue;
+            }
+
+            $stub = "<!-- Context Entry scaffold created by Update System Records\n"
+                . "Topic/Subtopic: " . $topicKey . "\n"
+                . "Created: " . date('Y-m-d') . "\n"
+                . "Replace this placeholder with finalized language.\n"
+                . "-->\n";
+
+            if (@file_put_contents($targetFile, $stub) === false) {
+                $scaffoldErrors[] = 'write failed: ' . $targetFile;
+                continue;
+            }
+
+            $scaffoldCreated++;
+            $existingCanonicalTopics[$topicKey] = true;
+        }
+    }
+
+    $catalogRaw = @file_get_contents($catalogPath);
+    $catalog = is_string($catalogRaw) ? json_decode($catalogRaw, true) : null;
+    $catalogDefaults = is_array($catalog['defaults'] ?? null) ? $catalog['defaults'] : [];
+    $catalogCategoryDefaults = is_array($catalog['category_defaults'] ?? null) ? $catalog['category_defaults'] : [];
+    $catalogTopicOverrides = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
+
+    $resolveParams = static function (string $topicKey, string $category) use ($catalogDefaults, $catalogCategoryDefaults, $catalogTopicOverrides): array {
+        $params = $catalogDefaults;
+        if (isset($catalogCategoryDefaults[$category]) && is_array($catalogCategoryDefaults[$category])) {
+            $params = array_merge($params, $catalogCategoryDefaults[$category]);
+        }
+        if (isset($catalogTopicOverrides[$topicKey]) && is_array($catalogTopicOverrides[$topicKey])) {
+            $params = array_merge($params, $catalogTopicOverrides[$topicKey]);
+        }
+        $mustInclude = implode('; ', array_values(array_filter(array_map('strval', is_array($params['must_include'] ?? null) ? $params['must_include'] : []), static function ($v) {
+            return trim((string)$v) !== '';
+        })));
+        $mustAvoid = implode('; ', array_values(array_filter(array_map('strval', is_array($params['must_avoid'] ?? null) ? $params['must_avoid'] : []), static function ($v) {
+            return trim((string)$v) !== '';
+        })));
+        $varFocus = implode('; ', array_values(array_filter(array_map('strval', is_array($params['variable_focus'] ?? null) ? $params['variable_focus'] : []), static function ($v) {
+            return trim((string)$v) !== '';
+        })));
+
+        return [
+            'entry_purpose' => (string)($params['entry_purpose'] ?? ''),
+            'placement_mode' => (string)($params['placement_mode'] ?? ''),
+            'target_length_words_min' => (string)((int)($params['target_length_words_min'] ?? 0)),
+            'target_length_words_max' => (string)((int)($params['target_length_words_max'] ?? 0)),
+            'structure_hint' => (string)($params['structure_hint'] ?? ''),
+            'must_include' => $mustInclude,
+            'must_avoid' => $mustAvoid,
+            'allow_conditionals' => isset($params['allow_conditionals']) ? (!empty($params['allow_conditionals']) ? 'yes' : 'no') : '',
+            'conditional_max_per_entry' => (string)((int)($params['conditional_max_per_entry'] ?? 0)),
+            'require_branch_self_check' => isset($params['require_branch_self_check']) ? (!empty($params['require_branch_self_check']) ? 'yes' : 'no') : '',
+            'variable_focus' => $varFocus,
+        ];
+    };
+
+    $topics = [];
+    foreach ($topicCategories as $category => $categoryData) {
+        $topicKeys = is_array($categoryData['topic_keys'] ?? null) ? $categoryData['topic_keys'] : [];
+        foreach ($topicKeys as $subKey => $description) {
+            $topics[] = [
+                'topic_key' => $category . '/' . $subKey,
+                'category' => (string)$category,
+                'topic_description' => (string)$description,
+                'category_description' => (string)($categoryData['description'] ?? ''),
+                'context_params' => $resolveParams($category . '/' . $subKey, (string)$category),
+            ];
+        }
+    }
+
+    $queueHeader = [
+        'jurisdiction_key',
+        'country_code',
+        'region_code',
+        'country_label',
+        'region_label',
+        'in_registry',
+        'topic_key',
+        'category',
+        'topic_description',
+        'category_description',
+        'entry_purpose',
+        'placement_mode',
+        'target_length_words_min',
+        'target_length_words_max',
+        'structure_hint',
+        'must_include',
+        'must_avoid',
+        'allow_conditionals',
+        'conditional_max_per_entry',
+        'require_branch_self_check',
+        'variable_focus',
+        'ai_research_status',
+        'ai_research_priority',
+        'authority_type_expected',
+        'source_found',
+        'source_citation',
+        'source_url',
+        'source_notes',
+        'draft_context_entry_status',
+        'target_layer',
+        'fallback_policy',
+        'review_status',
+        'owner',
+        'last_updated'
+    ];
+
+    $today = date('Y-m-d');
+    $queueRows = [];
+
+    foreach (array_slice($scopeRows, 1) as $scopeRow) {
+        $scopeRecord = array_combine($scopeRows[0], $scopeRow);
+        if (!is_array($scopeRecord)) {
+            continue;
+        }
+
+        $jKey = (string)$scopeRecord['jurisdiction_key'];
+        $countryCode = (string)$scopeRecord['country_code'];
+        $regionCode = (string)$scopeRecord['region_code'];
+        if ($jKey === '' || $jKey === 'global/default') {
+            continue;
+        }
+
+        $targetLayer = 'local';
+        $expectedAuthority = 'local_or_subnational';
+        $priority = 'medium';
+
+        if ($jKey === 'us/default') {
+            $targetLayer = 'us_default';
+            $expectedAuthority = 'us_federal_or_us_wide';
+            $priority = 'high';
+        } elseif ($regionCode === 'default') {
+            $targetLayer = 'country_default';
+            $expectedAuthority = 'country_wide_or_best_practice';
+        } elseif ($countryCode === 'us') {
+            $targetLayer = 'local';
+            $expectedAuthority = 'state_or_local';
+            $priority = 'high';
+        }
+
+        foreach ($topics as $topic) {
+            $queueRows[] = [
+                $jKey,
+                $countryCode,
+                $regionCode,
+                (string)$scopeRecord['country_label'],
+                (string)$scopeRecord['region_label'],
+                (string)$scopeRecord['in_registry'],
+                $topic['topic_key'],
+                $topic['category'],
+                $topic['topic_description'],
+                $topic['category_description'],
+                (string)($topic['context_params']['entry_purpose'] ?? ''),
+                (string)($topic['context_params']['placement_mode'] ?? ''),
+                (string)($topic['context_params']['target_length_words_min'] ?? ''),
+                (string)($topic['context_params']['target_length_words_max'] ?? ''),
+                (string)($topic['context_params']['structure_hint'] ?? ''),
+                (string)($topic['context_params']['must_include'] ?? ''),
+                (string)($topic['context_params']['must_avoid'] ?? ''),
+                (string)($topic['context_params']['allow_conditionals'] ?? ''),
+                (string)($topic['context_params']['conditional_max_per_entry'] ?? ''),
+                (string)($topic['context_params']['require_branch_self_check'] ?? ''),
+                (string)($topic['context_params']['variable_focus'] ?? ''),
+                'ready_for_ai_research',
+                $priority,
+                $expectedAuthority,
+                '',
+                '',
+                '',
+                '',
+                'pending',
+                $targetLayer,
+                (string)$scopeRecord['fallback_policy'],
+                'pending_human_review',
+                '',
+                $today,
+            ];
+        }
+    }
+
+    $queueFile = @fopen($queuePath, 'w');
+    if (!$queueFile) {
+        return ['error' => 'Unable to write queue file'];
+    }
+    fputcsv($queueFile, $queueHeader, ',', '"', '');
+    foreach ($queueRows as $row) {
+        fputcsv($queueFile, $row, ',', '"', '');
+    }
+    fclose($queueFile);
+
+    // Sort and batch
+    $priorityOrder = ['high' => 1, 'medium' => 2, 'low' => 3];
+    usort($queueRows, static function (array $a, array $b) use ($priorityOrder): int {
+        $pa = $priorityOrder[$a[22] ?? ''] ?? 9;
+        $pb = $priorityOrder[$b[22] ?? ''] ?? 9;
+        if ($pa !== $pb) return $pa <=> $pb;
+        if (($a[0] ?? '') !== ($b[0] ?? '')) return strcmp((string)($a[0] ?? ''), (string)($b[0] ?? ''));
+        return strcmp((string)($a[6] ?? ''), (string)($b[6] ?? ''));
+    });
+
+    $batches = [];
+    foreach ($queueRows as $index => $row) {
+        $batchNumber = intdiv($index, $batchSize) + 1;
+        if (!isset($batches[$batchNumber])) {
+            $batches[$batchNumber] = [];
+        }
+        $batches[$batchNumber][] = $row;
+    }
+
+    $batchManifestRows = [
+        ['batch_id', 'batch_number', 'row_count', 'jurisdictions', 'topics', 'start_priority', 'end_priority']
+    ];
+    foreach ($batches as $batchNum => $batchRows) {
+        $jurisdictions = array_unique(array_map(static fn($r) => $r[0], $batchRows));
+        $topicKeys = array_unique(array_map(static fn($r) => $r[6], $batchRows));
+        $priorities = array_unique(array_map(static fn($r) => $r[22], $batchRows));
+        $batchManifestRows[] = [
+            'batch_' . str_pad((string)$batchNum, 3, '0', STR_PAD_LEFT),
+            (string)$batchNum,
+            (string)count($batchRows),
+            (string)count($jurisdictions),
+            (string)count($topicKeys),
+            (string)(min($priorities) ?? 'unknown'),
+            (string)(max($priorities) ?? 'unknown'),
+        ];
+    }
+
+    $batchManifestFile = @fopen($batchManifestPath, 'w');
+    if (!$batchManifestFile) {
+        return ['error' => 'Unable to write batch manifest'];
+    }
+    foreach ($batchManifestRows as $row) {
+        fputcsv($batchManifestFile, $row, ',', '"', '');
+    }
+    fclose($batchManifestFile);
+
+    return [
+        'ok' => true,
+        'scope_rows' => count($scopeRows) - 1,
+        'queue_rows' => count($queueRows),
+        'batches_created' => count($batches),
+        'scaffold_created' => $scaffoldCreated,
+        'scaffold_existing' => $scaffoldExisting,
+        'scaffold_error_count' => count($scaffoldErrors),
+        'scaffold_errors' => $scaffoldErrors,
+        'artifacts' => [
+            'jurisdiction_research_scope.csv',
+            'ai_research_queue.csv',
+            'ai_research_batch_manifest.csv'
+        ]
+    ];
+}
+
+/**
+ * Human-friendly labels for a jurisdiction key.
+ * Returns [country_label, region_label, title_label].
+ */
+function jurisdictionDisplayParts(string $jKey): array
+{
+    $parts = explode('/', strtolower(trim($jKey)), 2);
+    $country = $parts[0] ?? '';
+    $region = $parts[1] ?? '';
+
+    if ($country === 'global' && $region === 'default') {
+        return ['Global', 'All jurisdictions', 'Global — all jurisdictions'];
+    }
+
+    $countryLabel = Jurisdictions::countryLabel($country);
+    if ($countryLabel === '') {
+        $countryLabel = strtoupper($country ?: 'unknown');
+    }
+    if ($country === 'us') {
+        $countryLabel = 'United States';
+    }
+
+    if ($region === 'default') {
+        $regionLabel = 'General';
+        return [$countryLabel, $regionLabel, $countryLabel . ' — ' . $regionLabel];
+    }
+
+    $regionLabel = Jurisdictions::subdivisionLabel($country, $region);
+    if ($regionLabel === '') {
+        $regionLabel = strtoupper($region ?: 'default');
+    }
+
+    return [$countryLabel, $regionLabel, $countryLabel . ' — ' . $regionLabel];
+}
+
+function loadRulesJson(string $jKey, string $layer): array
+{
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    return loadRulesJsonFromBase($jKey, $base);
+}
+
+/** Load and normalize rules.json from an explicit base path. */
+function loadRulesJsonFromBase(string $jKey, string $base): array
+{
+    if ($base === '') return [];
+    $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+    if (!file_exists($path)) return [];
+    $data = json_decode(file_get_contents($path), true);
+    if (!is_array($data)) return [];
+
+    // Normalize sources to the canonical object schema.
+    // Source entries are object-only: { citation, url, last_verified,
+    // last_change_check, content_hash, notes, topic_keys[] }.
+    if (isset($data['sources']) && is_array($data['sources'])) {
+        $data['sources'] = array_map(function ($s) {
+            if (is_array($s)) {
+                $topicKeys = [];
+                if (isset($s['topic_keys']) && is_array($s['topic_keys'])) {
+                    $topicKeys = array_values(array_filter(array_map(static function ($key) {
+                        return trim((string)$key);
+                    }, $s['topic_keys']), static function ($key) {
+                        return $key !== '';
+                    }));
+                }
+                return [
+                    'citation'          => (string)($s['citation'] ?? ''),
+                    'url'               => (string)($s['url'] ?? ''),
+                    'last_verified'     => (string)($s['last_verified'] ?? ''),
+                    'last_change_check' => (string)($s['last_change_check'] ?? ''),
+                    'content_hash'      => (string)($s['content_hash'] ?? ''),
+                    'notes'             => (string)($s['notes'] ?? ''),
+                    'topic_keys'        => $topicKeys,
+                ];
+            }
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => []];
+        }, $data['sources']);
+    }
+
+    return $data;
+}
+
+/** Return list of all known jurisdiction keys from manifest + authorfiles on disk */
+function allJurisdictions(): array
+{
+    $manifest = loadManifest();
+    $known = array_keys($manifest['supported_jurisdictions'] ?? []);
+
+    // The manifest only describes package readiness. For admin visibility,
+    // also include the registry-backed jurisdiction universe so newly added
+    // states/provinces appear immediately even before their package folders
+    // are populated.
+    foreach (Jurisdictions::countries() as $countryCode => $countryLabel) {
+        $known[] = $countryCode . '/default';
+        foreach (array_keys(Jurisdictions::subdivisions($countryCode)) as $subCode) {
+            $known[] = $countryCode . '/' . $subCode;
+        }
+    }
+
+    // Also scan author layer for any additional jurisdictions the author has
+    $aBase = authorBase();
+    if ($aBase && is_dir($aBase . '/jurisdictions')) {
+        foreach (glob($aBase . '/jurisdictions/*/*', GLOB_ONLYDIR) as $dir) {
+            $parts = array_slice(explode('/', str_replace($aBase . '/jurisdictions/', '', $dir)), 0, 2);
+            if (count($parts) === 2) {
+                $jKey = $parts[0] . '/' . $parts[1];
+                if (!in_array($jKey, $known)) $known[] = $jKey;
+            }
+        }
+    }
+
+    $result = [];
+    $labels = $manifest['supported_jurisdictions'] ?? [];
+    foreach ($known as $jKey) {
+        [$countryLabel, $regionLabel, $titleLabel] = jurisdictionDisplayParts($jKey);
+        $manifestLabel = trim((string)($labels[$jKey] ?? ''));
+        $useCanonical = ($manifestLabel === '' || $manifestLabel === $jKey || strpos($manifestLabel, '/') !== false);
+
+        $result[] = [
+            'key'   => $jKey,
+            'label' => $useCanonical ? $titleLabel : $manifestLabel,
+        ];
+    }
+
+    // Sort: 'global/default' first, then any '*/default' fallbacks (alphabetized
+    // by country), then specific jurisdictions alphabetized by display label.
+    // New ordering:
+    //   global/default
+    //   us/default
+    //   us/{states}
+    //   {nation}/default
+    //   {nation}/{states/provinces}
+    // This keeps US jurisdictions near the top while still grouping all other
+    // nations consistently for easy filtering and review.
+    usort($result, function ($a, $b) {
+        $rank = function ($k) {
+            $parts = explode('/', strtolower((string)$k), 2);
+            $country = $parts[0] ?? '';
+            $region = $parts[1] ?? '';
+
+            if ($country === 'global' && $region === 'default') return [0, '', 0, ''];
+            if ($country === 'us' && $region === 'default') return [1, 'us', 0, ''];
+            if ($country === 'us' && $region !== 'default') return [1, 'us', 1, $region];
+            if ($region === 'default') return [2, $country, 0, ''];
+            return [2, $country, 1, $region];
+        };
+        $ra = $rank($a['key']);
+        $rb = $rank($b['key']);
+        for ($i = 0; $i < 4; $i++) {
+            if ($ra[$i] === $rb[$i]) continue;
+            return strcasecmp((string)$ra[$i], (string)$rb[$i]);
+        }
+
+        // Tie-break: keep the canonical key order stable for identical ranks.
+        return strcasecmp($a['key'], $b['key']);
+    });
+
+    // Remove duplicate jurisdiction keys while preserving the first sorted row.
+    $unique = [];
+    $seen = [];
+    foreach ($result as $row) {
+        if (isset($seen[$row['key']])) continue;
+        $seen[$row['key']] = true;
+        $unique[] = $row;
+    }
+
+    return $unique;
+}
+
+/** Derive the user's "own" jurisdiction from their profile state */
+function ownJurisdiction(array $params = []): string
+{
+    // 1. state_abbr passed directly from JS (most reliable — profile already loaded client-side).
+    $stateAbbr = trim((string)($params['state_abbr'] ?? $params['state_abr'] ?? ''));
+    if ($stateAbbr !== '') {
+        $jKey = LegalPackageResolver::jurisdictionKey($stateAbbr);
+        $_SESSION['state_abbr'] = strtolower($stateAbbr);
+        $_SESSION['state_abr'] = strtolower($stateAbbr);
+        $_SESSION['own_jurisdiction'] = $jKey;
+        return $jKey;
+    }
+
+    // 2. Cached in session from a previous save or call.
+    if (!empty($_SESSION['own_jurisdiction'])) {
+        return $_SESSION['own_jurisdiction'];
+    }
+
+    // 3. state_abbr already in session (set by convert_md.php or save_json_profile.php).
+    $sessionStateAbbr = trim((string)($_SESSION['state_abbr'] ?? $_SESSION['state_abr'] ?? ''));
+    if ($sessionStateAbbr !== '') {
+        $jKey = LegalPackageResolver::jurisdictionKey($sessionStateAbbr);
+        $_SESSION['state_abbr'] = strtolower($sessionStateAbbr);
+        $_SESSION['state_abr'] = strtolower($sessionStateAbbr);
+        $_SESSION['own_jurisdiction'] = $jKey;
+        return $jKey;
+    }
+
+    // 4. No jurisdiction data available — default.
+    return 'us/default';
+}
+
+// ============================================================================
+// CONTENT INVENTORY
+// ============================================================================
+
+/**
+ * For a given jurisdiction key, return the full inventory of all topic keys
+ * defined in the manifest, annotated with which tier provides the winning file.
+ */
+function buildContentInventory(string $jKey, string $variant, bool $includeFallback = true): array
+{
+    $manifest  = loadManifest();
+    $categories = $manifest['topic_categories'] ?? [];
+    $sBase = systemBase() . '/jurisdictions';
+    $aBase = authorBase() . '/jurisdictions';
+
+    // Resolution chain (author preferred). For exact matrix views, callers can
+    // disable fallback so only the explicit jurisdiction key is considered.
+    [$country, $region] = explode('/', $jKey . '/') + ['', ''];
+    if ($includeFallback) {
+        $chain = [
+            'author:'   . $jKey                            => $aBase . '/' . $jKey,
+            'author:'   . ($country ? $country . '/default' : '') => $aBase . '/' . ($country ? $country . '/default' : ''),
+            'author:global/default'                        => $aBase . '/global/default',
+            'system:'   . $jKey                            => $sBase . '/' . $jKey,
+            'system:'   . ($country ? $country . '/default' : '') => $sBase . '/' . ($country ? $country . '/default' : ''),
+            'system:global/default'                        => $sBase . '/global/default',
+        ];
+    } else {
+        $chain = [
+            'author:' . $jKey => $aBase . '/' . $jKey,
+            'system:' . $jKey => $sBase . '/' . $jKey,
+        ];
+    }
+
+    // Context Entry storage is canonical {sub_key}.md.
+    $inventory = [];
+    foreach ($categories as $cat => $catData) {
+        $keys = array_keys($catData['topic_keys'] ?? []);
+        foreach ($keys as $sub) {
+            $topicKey = $cat . '/' . $sub;
+            $found    = null;
+            $tier     = null;
+            foreach ($chain as $tierLabel => $dir) {
+                if (!$dir) continue;
+                $baseCandidate = $dir . '/' . $cat . '/' . $sub . '.md';
+                if (file_exists($baseCandidate)) {
+                    $found = $baseCandidate;
+                    $tier  = $tierLabel;
+                    break;
+                }
+            }
+            $inventory[] = [
+                'topic_key'   => $topicKey,
+                'category'    => $cat,
+                'sub_key'     => $sub,
+                'description' => $catData['topic_keys'][$sub] ?? '',
+                'found'       => $found !== null,
+                'tier'        => $tier,          // e.g. "author:us/ca" or "system:global/default"
+                'full_path'   => $found,         // absolute path on server (not sent to client)
+                'has_author'  => file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $sub . '.md'),
+            ];
+        }
+    }
+    return $inventory;
+}
+
+/**
+ * Build exactly one canonical Context Entry per topic key for a jurisdiction.
+ */
+function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = true): array
+{
+    $manifest  = loadManifest();
+    $categories = $manifest['topic_categories'] ?? [];
+    $sBase = systemBase() . '/jurisdictions';
+    $aBase = authorBase() . '/jurisdictions';
+
+    [$country] = explode('/', $jKey . '/') + [''];
+    if ($includeFallback) {
+        $chain = [
+            'author:'   . $jKey                            => $aBase . '/' . $jKey,
+            'author:'   . ($country ? $country . '/default' : '') => $aBase . '/' . ($country ? $country . '/default' : ''),
+            'author:global/default'                        => $aBase . '/global/default',
+            'system:'   . $jKey                            => $sBase . '/' . $jKey,
+            'system:'   . ($country ? $country . '/default' : '') => $sBase . '/' . ($country ? $country . '/default' : ''),
+            'system:global/default'                        => $sBase . '/global/default',
+        ];
+    } else {
+        $chain = [
+            'author:' . $jKey => $aBase . '/' . $jKey,
+            'system:' . $jKey => $sBase . '/' . $jKey,
+        ];
+    }
+
+    $inventory = [];
+    foreach ($categories as $cat => $catData) {
+        $keys = array_keys($catData['topic_keys'] ?? []);
+        foreach ($keys as $sub) {
+            $topicKey = $cat . '/' . $sub;
+            $found  = null;
+            $tier   = null;
+
+            foreach ($chain as $tierLabel => $dir) {
+                if (!$dir) continue;
+                $baseCandidate = $dir . '/' . $cat . '/' . $sub . '.md';
+                if (file_exists($baseCandidate)) {
+                    $found = $baseCandidate;
+                    $tier  = $tierLabel;
+                    break;
+                }
+            }
+
+            $inventory[] = [
+                'topic_key'   => $topicKey,
+                'category'    => $cat,
+                'sub_key'     => $sub,
+                'description' => $catData['topic_keys'][$sub] ?? '',
+                'found'       => $found !== null,
+                'tier'        => $tier,
+                'full_path'   => $found,
+                'type'        => $found !== null ? 'context_entry' : null,
+                'has_author'  => file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $sub . '.md'),
+            ];
+        }
+    }
+    return $inventory;
+}
+
+function legalCanonicalFilename(string $sub, string $type, string $contextKey = ''): string
+{
+    // Canonical current model: single Context Entry file per topic key.
+    // Type argument is ignored for canonical Context Entry files.
+    return $sub . '.md';
+}
+
+function resolveLegalFilePath(string $base, string $jKey, string $topicKey, string $type, string $contextKey = ''): array
+{
+    $parts = explode('/', $topicKey);
+    if (count($parts) !== 2) {
+        return ['error' => 'Invalid topic_key format.'];
+    }
+
+    [$cat, $sub] = $parts;
+
+    $canonicalRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type, '');
+    $canonicalFull = safePath($base, $canonicalRel);
+    if ($canonicalFull !== false && file_exists($canonicalFull)) {
+        return ['full' => $canonicalFull, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => ''];
+    }
+
+    return ['full' => null, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => ''];
+}
+
+/** Return template roots to scan for insert usage. */
+function dependencyTemplateRoots(): array
+{
+    $roots = [];
+
+    $uid = (int)($_SESSION['uid'] ?? 0);
+    if ($uid > 0) {
+        $authorTemplates = __DIR__ . '/../authorfiles/' . $uid . '/templates';
+        if (is_dir($authorTemplates)) {
+            $roots[] = ['scope' => 'author', 'path' => realpath($authorTemplates) ?: $authorTemplates];
+        }
+    }
+
+    $systemTemplates = __DIR__ . '/../publications/authors/' . OUR_AUTHOR_ID . '/templates';
+    if (is_dir($systemTemplates)) {
+        $roots[] = ['scope' => 'system', 'path' => realpath($systemTemplates) ?: $systemTemplates];
+    }
+
+    return $roots;
+}
+
+/** Parse legal content references from markdown-like content. */
+function parseLegalReferences(string $content): array
+{
+    $refs = [];
+    $lines = preg_split('/\r\n|\n|\r/', $content);
+    foreach ($lines as $idx => $line) {
+        // Context-topic references.
+        if (preg_match_all('/\{contextTopic\("([^"]+)"\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
+            foreach ($mInsert as $hit) {
+                $refs[] = [
+                    // Keep stable field names used by reporting records.
+                    'kind' => 'snippet',
+                    'topic_key' => (string)$hit[1],
+                    'line' => $idx + 1,
+                    'variant' => 'insert',
+                    'fallback_key' => '',
+                    'context_key' => '',
+                ];
+            }
+        }
+    }
+    return $refs;
+}
+
+/** Parse legal content references from a single line of template text. */
+function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = ''): array
+{
+    $refs = [];
+    if (preg_match_all('/\{contextTopic\("([^"]+)"\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
+        foreach ($mInsert as $hit) {
+            $hitTopic = (string)($hit[1] ?? '');
+            if ($topicKeyFilter !== '' && $hitTopic !== $topicKeyFilter) {
+                continue;
+            }
+            $refs[] = [
+                // Keep stable field names used by reporting records.
+                'kind' => 'snippet',
+                'topic_key' => $hitTopic,
+                'expression' => (string)($hit[0] ?? ''),
+                'variant' => 'insert',
+                'fallback_key' => '',
+                'context_key' => '',
+            ];
+        }
+    }
+
+    return $refs;
+}
+
+/** Parse legal references from one line and attach a stable occurrence key. */
+function parseLegalReferencesFromLineWithOccurrence(string $line, string $documentId, int $lineNumber, string $jurisdiction = '', string $topicKeyFilter = ''): array
+{
+    $refs = parseLegalReferencesFromLine($line, $topicKeyFilter);
+    foreach ($refs as &$ref) {
+        $topic = (string)($ref['topic_key'] ?? '');
+        $contextKey = normalizeContextKey((string)($ref['context_key'] ?? ''));
+        $ref['occurrence_key'] = buildInsertOccurrenceKey($documentId, $lineNumber, $topic, $contextKey, $jurisdiction);
+    }
+    unset($ref);
+    return $refs;
+}
+
+/** Build resolved legal content previews for references embedded in preview lines. */
+function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = '', string $forcedJurisdiction = '', string $documentId = 'preview:unknown', string $templatePath = ''): array
+{
+    $author = authorBase();
+    $system = systemBase();
+    if ($author === '' && $system === '') {
+        return $rows;
+    }
+
+    $resolver = new LegalPackageResolver($author, $system);
+    $forcedJKey = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim($forcedJurisdiction)));
+    $jKey = $forcedJKey !== '' ? $forcedJKey : ownJurisdiction();
+
+    foreach ($rows as &$row) {
+        $lineText = (string)($row['text'] ?? '');
+        $lineNo = (int)($row['line'] ?? 0);
+        $refs = parseLegalReferencesFromLineWithOccurrence($lineText, $documentId, $lineNo, $jKey, $topicKeyFilter);
+        if (empty($refs)) {
+            $row['resolved_refs'] = [];
+            continue;
+        }
+
+        $resolved = [];
+        foreach ($refs as $ref) {
+            $kind = (string)($ref['kind'] ?? 'snippet');
+            $hitTopic = (string)($ref['topic_key'] ?? '');
+            $occurrenceKey = (string)($ref['occurrence_key'] ?? '');
+            $refContextKey = normalizeContextKey((string)($ref['context_key'] ?? ''));
+            $fallbackKey = (string)($ref['fallback_key'] ?? '');
+            $resolvedMeta = null;
+            if ($refContextKey === 'occurrence') {
+                $resolvedMeta = $resolver->contentWithMeta($hitTopic, $jKey, 'insert', $fallbackKey);
+            }
+            $currentVersion = ($resolvedMeta !== null)
+                ? (string)($resolvedMeta['version'] ?? $resolver->version($hitTopic, $jKey))
+                : $resolver->version($hitTopic, $jKey);
+            $currentSourceHash = ($resolvedMeta !== null)
+                ? (string)($resolvedMeta['source_hash'] ?? '')
+                : '';
+
+            $cacheHit = false;
+            $cached = [];
+            if ($refContextKey === 'occurrence' && $occurrenceKey !== '') {
+                $cached = loadOccurrenceCache($occurrenceKey);
+                $cacheHit = isOccurrenceCacheUsable($cached, [
+                    'topic_key' => $hitTopic,
+                    'jurisdiction' => $jKey,
+                    'line_hash' => hash('sha256', $lineText),
+                    'template_path' => $templatePath,
+                    'context_key' => 'occurrence',
+                    'version' => $currentVersion,
+                    'source_hash' => $currentSourceHash,
+                ]);
+            }
+
+            if ($cacheHit) {
+                $content = (string)($cached['resolved_content'] ?? '');
+                $version = (string)($cached['version'] ?? $currentVersion);
+            } else {
+                if ($resolvedMeta !== null) {
+                    $content = (string)($resolvedMeta['content'] ?? '');
+                    $version = $currentVersion;
+                } else {
+                    $content = $kind === 'section'
+                        ? $resolver->section($hitTopic, $jKey)
+                        : $resolver->snippet($hitTopic, $jKey);
+                    $version = $currentVersion;
+                }
+
+                if ($refContextKey === 'occurrence' && $occurrenceKey !== '') {
+                    saveOccurrenceCache($occurrenceKey, [
+                        'occurrence_key' => $occurrenceKey,
+                        'document_id' => $documentId,
+                        'template_path' => $templatePath,
+                        'line' => $lineNo,
+                        'line_hash' => hash('sha256', $lineText),
+                        'topic_key' => $hitTopic,
+                        'context_key' => 'occurrence',
+                        'jurisdiction' => $jKey,
+                        'resolved_content' => (string)$content,
+                        'resolved_content_hash' => hash('sha256', (string)$content),
+                        'version' => (string)$version,
+                        'source_hash' => $currentSourceHash,
+                        'resolved_path' => (string)($resolvedMeta['resolved_path'] ?? ''),
+                        'generated_at' => date('c'),
+                        'generator' => 'resolver-fallback',
+                        'cache_schema' => 'occ-v1',
+                    ]);
+                }
+            }
+
+            // Derive actual resolved jurisdiction from version label when available,
+            // e.g. "us.default v1.0 eff.2025-01-01" -> "us/default".
+            $resolvedJurisdiction = $jKey;
+            if (preg_match('/^([a-z0-9]+)\.([a-z0-9_\-]+)\s+v/i', (string)$version, $vm)) {
+                $resolvedJurisdiction = strtolower($vm[1] . '/' . $vm[2]);
+            }
+
+            $resolved[] = [
+                'kind' => $kind,
+                'topic_key' => $hitTopic,
+                'expression' => (string)($ref['expression'] ?? ''),
+                'occurrence_key' => (string)($ref['occurrence_key'] ?? ''),
+                'resolved_content' => (string)$content,
+                'resolved' => trim((string)$content) !== '',
+                'cache_hit' => $cacheHit,
+                'jurisdiction' => $jKey,
+                'resolved_jurisdiction' => $resolvedJurisdiction,
+                'version' => $version,
+            ];
+        }
+        $row['resolved_refs'] = $resolved;
+    }
+    unset($row);
+
+    return $rows;
+}
+
+/** Build bidirectional dependency index for templates and legal resources. */
+function buildDependencyIndex(string $jurisdiction = ''): array
+{
+    $documents = [];
+    $resources = []; // topic_key => aggregate
+
+    $author = authorBase();
+    $system = systemBase();
+    $activeJKey = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim($jurisdiction)));
+    if ($activeJKey === '') {
+        $activeJKey = ownJurisdiction();
+    }
+
+    $fallbackChainFor = static function (string $jKey): array {
+        $jKey = strtolower(trim($jKey));
+        if ($jKey === '') $jKey = 'global/default';
+        $chain = [$jKey];
+        $parts = explode('/', $jKey, 2);
+        $country = $parts[0] ?? 'global';
+        $region = $parts[1] ?? 'default';
+        if ($region !== 'default') {
+            $chain[] = $country . '/default';
+        }
+        if (!in_array('global/default', $chain, true)) {
+            $chain[] = 'global/default';
+        }
+        return array_values(array_unique($chain));
+    };
+
+    $resolveReferenceJurisdiction = static function (string $topicKey, string $kind, string $jKey) use ($author, $system, $fallbackChainFor): string {
+        // Resolve by jurisdiction tier only.
+        $cleanTopic = preg_replace('/[^a-zA-Z0-9_\-\/]/', '', (string)$topicKey);
+        if ($cleanTopic === '' || str_contains($cleanTopic, '..') || str_starts_with($cleanTopic, '/')) {
+            return $jKey;
+        }
+
+        $suffixes = [
+            ['topic' => $cleanTopic, 'suffix' => '.md'],
+        ];
+
+        $layers = [];
+        if ($author !== '') $layers[] = rtrim($author, '/');
+        if ($system !== '') $layers[] = rtrim($system, '/');
+        if (empty($layers)) return $jKey;
+
+        foreach ($layers as $base) {
+            foreach ($fallbackChainFor($jKey) as $fKey) {
+                $dir = $base . '/jurisdictions/' . $fKey . '/';
+                foreach ($suffixes as $def) {
+                    $path = $dir . $def['topic'] . $def['suffix'];
+                    if (is_readable($path)) {
+                        return $fKey;
+                    }
+                }
+            }
+        }
+
+        return $jKey;
+    };
+
+    foreach (dependencyTemplateRoots() as $rootInfo) {
+        $scope = $rootInfo['scope'];
+        $root = $rootInfo['path'];
+        if (!is_dir($root)) continue;
+
+        $it = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)
+        );
+
+        foreach ($it as $file) {
+            if (!$file->isFile()) continue;
+            $ext = strtolower(pathinfo($file->getFilename(), PATHINFO_EXTENSION));
+            if (!in_array($ext, ['md', 'rmd'], true)) continue;
+
+            $base = $file->getBasename();
+            if (preg_match('/copy|exper/i', $base)) continue;
+
+            $fullPath = $file->getPathname();
+            $content = @file_get_contents($fullPath);
+            if ($content === false || $content === '') continue;
+
+            $refs = parseLegalReferences($content);
+            if (count($refs) === 0) continue;
+
+            $rel = ltrim(str_replace($root, '', $fullPath), '/');
+            $docId = $scope . ':' . str_replace('\\', '/', $rel);
+
+            $linesByNumber = preg_split('/\r\n|\n|\r/', $content);
+            if (!is_array($linesByNumber)) {
+                $linesByNumber = [];
+            }
+
+            $snippetRefs = 0;
+            $sectionRefs = 0;
+            $references = [];
+            $topics = [];
+            $topicsMeta = [];
+            foreach ($refs as $r) {
+                $resolvedJurisdiction = $resolveReferenceJurisdiction((string)($r['topic_key'] ?? ''), (string)($r['kind'] ?? 'snippet'), $activeJKey);
+
+                if ($r['kind'] === 'section') $sectionRefs++;
+                else $snippetRefs++;
+                $topics[$r['topic_key']] = true;
+
+                $references[] = [
+                    'topic_key' => $r['topic_key'],
+                    'kind' => $r['kind'],
+                    'line' => (int)($r['line'] ?? 0),
+                    'context_key' => normalizeContextKey((string)($r['context_key'] ?? '')),
+                    'occurrence_key' => buildInsertOccurrenceKey(
+                        $docId,
+                        (int)($r['line'] ?? 0),
+                        (string)($r['topic_key'] ?? ''),
+                        normalizeContextKey((string)($r['context_key'] ?? '')),
+                        $activeJKey
+                    ),
+                    'resolved_jurisdiction' => $resolvedJurisdiction,
+                ];
+
+                if (!isset($topicsMeta[$r['topic_key']])) {
+                    $topicsMeta[$r['topic_key']] = [
+                        'topic_key' => $r['topic_key'],
+                        'lines' => [],
+                        'snippet_refs' => 0,
+                        'section_refs' => 0,
+                    ];
+                }
+                $topicsMeta[$r['topic_key']]['lines'][] = (int)($r['line'] ?? 0);
+                if ($r['kind'] === 'section') $topicsMeta[$r['topic_key']]['section_refs']++;
+                else $topicsMeta[$r['topic_key']]['snippet_refs']++;
+
+                if (!isset($resources[$r['topic_key']])) {
+                    $resources[$r['topic_key']] = [
+                        'topic_key' => $r['topic_key'],
+                        'docs' => [],
+                        'ref_count' => 0,
+                        'snippet_refs' => 0,
+                        'section_refs' => 0,
+                    ];
+                }
+                $resources[$r['topic_key']]['ref_count']++;
+                if ($r['kind'] === 'section') $resources[$r['topic_key']]['section_refs']++;
+                else $resources[$r['topic_key']]['snippet_refs']++;
+
+                if (!isset($resources[$r['topic_key']]['docs'][$docId])) {
+                    $resources[$r['topic_key']]['docs'][$docId] = [
+                        'document_id' => $docId,
+                        'scope' => $scope,
+                        'path' => str_replace('\\', '/', $rel),
+                        'lines' => [],
+                        'references' => [],
+                        'ref_count' => 0,
+                        'snippet_refs' => 0,
+                        'section_refs' => 0,
+                    ];
+                }
+                $resources[$r['topic_key']]['docs'][$docId]['lines'][] = (int)($r['line'] ?? 0);
+                $resources[$r['topic_key']]['docs'][$docId]['references'][] = [
+                    'topic_key' => $r['topic_key'],
+                    'kind' => $r['kind'],
+                    'line' => (int)($r['line'] ?? 0),
+                    'context_key' => normalizeContextKey((string)($r['context_key'] ?? '')),
+                    'occurrence_key' => buildInsertOccurrenceKey(
+                        $docId,
+                        (int)($r['line'] ?? 0),
+                        (string)($r['topic_key'] ?? ''),
+                        normalizeContextKey((string)($r['context_key'] ?? '')),
+                        $activeJKey
+                    ),
+                    'resolved_jurisdiction' => $resolvedJurisdiction,
+                ];
+                $resources[$r['topic_key']]['docs'][$docId]['ref_count']++;
+                if ($r['kind'] === 'section') $resources[$r['topic_key']]['docs'][$docId]['section_refs']++;
+                else $resources[$r['topic_key']]['docs'][$docId]['snippet_refs']++;
+            }
+
+            foreach ($topicsMeta as &$tm) {
+                $tm['lines'] = array_values(array_unique(array_filter($tm['lines'])));
+                sort($tm['lines'], SORT_NUMERIC);
+            }
+            unset($tm);
+
+            usort($references, function ($a, $b) {
+                $r = ($a['line'] ?? 0) <=> ($b['line'] ?? 0);
+                if ($r !== 0) return $r;
+                return strcasecmp($a['topic_key'] ?? '', $b['topic_key'] ?? '');
+            });
+
+            $topicSummaries = array_values($topicsMeta);
+            usort($topicSummaries, function ($a, $b) {
+                return strcasecmp($a['topic_key'] ?? '', $b['topic_key'] ?? '');
+            });
+
+            $documents[] = [
+                'document_id' => $docId,
+                'scope' => $scope,
+                'path' => str_replace('\\', '/', $rel),
+                'reference_count' => count($refs),
+                'snippet_refs' => $snippetRefs,
+                'section_refs' => $sectionRefs,
+                'unique_topics_count' => count($topics),
+                'topics' => array_values(array_keys($topics)),
+                'references' => $references,
+                'topics_summary' => $topicSummaries,
+            ];
+        }
+    }
+
+    // Normalize resources docs set into sorted arrays and add docs_count.
+    $resourceRows = [];
+    foreach ($resources as $r) {
+        $docs = array_values($r['docs']);
+        foreach ($docs as &$doc) {
+            $doc['lines'] = array_values(array_unique(array_filter($doc['lines'] ?? [])));
+            sort($doc['lines'], SORT_NUMERIC);
+            if (!empty($doc['references']) && is_array($doc['references'])) {
+                usort($doc['references'], static function ($a, $b) {
+                    $r = ((int)($a['line'] ?? 0)) <=> ((int)($b['line'] ?? 0));
+                    if ($r !== 0) return $r;
+                    return strcasecmp((string)($a['topic_key'] ?? ''), (string)($b['topic_key'] ?? ''));
+                });
+            }
+        }
+        unset($doc);
+
+        usort($docs, function ($a, $b) {
+            return strcasecmp($a['document_id'] ?? '', $b['document_id'] ?? '');
+        });
+
+        $r['documents'] = $docs;
+        $r['document_ids'] = array_values(array_map(function ($d) {
+            return (string)($d['document_id'] ?? '');
+        }, $docs));
+        $r['docs_count'] = count($docs);
+        unset($r['docs']);
+        $resourceRows[] = $r;
+    }
+
+    usort($documents, function ($a, $b) {
+        $r = ($b['reference_count'] ?? 0) <=> ($a['reference_count'] ?? 0);
+        if ($r !== 0) return $r;
+        return strcasecmp($a['document_id'] ?? '', $b['document_id'] ?? '');
+    });
+
+    usort($resourceRows, function ($a, $b) {
+        $r = ($b['docs_count'] ?? 0) <=> ($a['docs_count'] ?? 0);
+        if ($r !== 0) return $r;
+        return strcasecmp($a['topic_key'] ?? '', $b['topic_key'] ?? '');
+    });
+
+    return [
+        'documents' => $documents,
+        'resources' => $resourceRows,
+        'summary' => [
+            'documents_count' => count($documents),
+            'resources_count' => count($resourceRows),
+        ],
+    ];
+}
+
+/** Return dependency index with lightweight file cache to avoid repeated full scans. */
+function getDependencyIndexCached(bool $force = false, string $jurisdiction = ''): array
+{
+    $cacheDir = systemBase() . '/cache';
+    if (!is_dir($cacheDir)) {
+        @mkdir($cacheDir, 0775, true);
+    }
+
+    $uid = (int)($_SESSION['uid'] ?? 0);
+    $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim($jurisdiction)));
+    if ($jKey === '') {
+        $jKey = ownJurisdiction();
+    }
+    $cacheFile = $cacheDir . '/dependency_index_uid_' . $uid . '_j_' . str_replace('/', '__', $jKey) . '.json';
+    $ttlSeconds = 300; // 5 minutes
+
+    if (!$force && is_file($cacheFile)) {
+        $age = time() - (int)@filemtime($cacheFile);
+        if ($age >= 0 && $age <= $ttlSeconds) {
+            $raw = @file_get_contents($cacheFile);
+            if ($raw !== false) {
+                $decoded = json_decode($raw, true);
+                if (is_array($decoded)) {
+                    return $decoded;
+                }
+            }
+        }
+    }
+
+    $data = buildDependencyIndex($jKey);
+    @file_put_contents($cacheFile, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    return $data;
+}
+
+function getDependencyScopeRoot(string $scope): string
+{
+    foreach (dependencyTemplateRoots() as $rootInfo) {
+        if (($rootInfo['scope'] ?? '') === $scope) {
+            return (string)($rootInfo['path'] ?? '');
+        }
+    }
+    return '';
+}
+
+function getTemplateReferencePreview(string $scope, string $relPath, int $line, string $topicKey = '', int $radius = 8, string $jurisdiction = ''): array
+{
+    $scope = ($scope === 'system') ? 'system' : 'author';
+
+    $cleanRel = ltrim(str_replace('..', '', str_replace('\\', '/', $relPath)), '/');
+
+    // Tolerate document_id-shaped input like "author:path/to/file.md".
+    if (preg_match('/^(author|system):(.*)$/i', $cleanRel, $m)) {
+        $cleanRel = ltrim((string)($m[2] ?? ''), '/');
+    }
+
+    // Tolerate callers that include "templates/" prefix.
+    if (str_starts_with($cleanRel, 'templates/')) {
+        $cleanRel = ltrim(substr($cleanRel, strlen('templates/')), '/');
+    }
+
+    if ($cleanRel === '') {
+        return ['error' => 'Invalid template path.'];
+    }
+
+    $ext = strtolower(pathinfo($cleanRel, PATHINFO_EXTENSION));
+    if (!in_array($ext, ['md', 'rmd'], true)) {
+        error_log('legal_maint preview rejected non-markdown path: ' . $cleanRel);
+        return ['error' => 'Only markdown templates can be previewed.'];
+    }
+
+    // Resolve requested scope first, then alternate scope, then all known
+    // template roots. This avoids stale link/session-root mismatches while
+    // preserving strict path containment checks.
+    $realPath = false;
+    $resolvedScope = $scope;
+
+    $candidateRoots = [];
+    $seenRoots = [];
+
+    $appendRoot = static function (string $rootPath, string $rootScope) use (&$candidateRoots, &$seenRoots): void {
+        $realRoot = realpath($rootPath);
+        if ($realRoot === false || !is_dir($realRoot)) {
+            return;
+        }
+        if (isset($seenRoots[$realRoot])) {
+            return;
+        }
+        $seenRoots[$realRoot] = true;
+        $candidateRoots[] = ['scope' => $rootScope, 'root' => $realRoot];
+    };
+
+    $primaryRoot = getDependencyScopeRoot($scope);
+    if ($primaryRoot !== '') {
+        $appendRoot($primaryRoot, $scope);
+    }
+
+    $altScope = $scope === 'author' ? 'system' : 'author';
+    $altRoot = getDependencyScopeRoot($altScope);
+    if ($altRoot !== '') {
+        $appendRoot($altRoot, $altScope);
+    }
+
+    // Session-independent discovery for robustness in admin flows.
+    foreach (glob(__DIR__ . '/../authorfiles/*/templates', GLOB_ONLYDIR) ?: [] as $root) {
+        $appendRoot($root, 'author');
+    }
+    foreach (glob(__DIR__ . '/../publications/authors/*/templates', GLOB_ONLYDIR) ?: [] as $root) {
+        $appendRoot($root, 'system');
+    }
+
+    foreach ($candidateRoots as $entry) {
+        $root = (string)($entry['root'] ?? '');
+        if ($root === '') {
+            continue;
+        }
+        $candidate = $root . '/' . $cleanRel;
+        $candidateRealPath = realpath($candidate);
+        if ($candidateRealPath !== false && strpos($candidateRealPath, $root) === 0 && is_file($candidateRealPath)) {
+            $realPath = $candidateRealPath;
+            $resolvedScope = (string)($entry['scope'] ?? $scope);
+            break;
+        }
+    }
+
+    if ($realPath === false) {
+        error_log('legal_maint preview file not found: scope=' . $scope . ', relPath=' . $relPath . ', normalized=' . $cleanRel);
+        return ['error' => 'Template file not found.'];
+    }
+
+    $content = @file_get_contents($realPath);
+    if ($content === false) {
+        return ['error' => 'Unable to read template file.'];
+    }
+
+    $rows = preg_split('/\r\n|\n|\r/', $content);
+    $total = count($rows);
+    $line = max(1, min(max(1, $total), $line));
+    $radius = max(2, min(60, $radius));
+    $start = max(1, $line - $radius);
+    $end = min($total, $line + $radius);
+
+    $lines = [];
+    for ($n = $start; $n <= $end; $n++) {
+        $text = (string)($rows[$n - 1] ?? '');
+        $isTarget = ($n === $line);
+        $hasTopicRef = false;
+        if ($topicKey !== '') {
+            $hasTopicRef = (bool)preg_match(
+                '/\{(?:legal(?:Snippet|Section)\("' . preg_quote($topicKey, '/') . '"\)|contextTopic\("' . preg_quote($topicKey, '/') . '"(?:\s*,\s*"[^"]+")?(?:\s*,\s*"[^"]+")?\))\}/',
+                $text
+            );
+        }
+        $lines[] = [
+            'line' => $n,
+            'text' => $text,
+            'is_target' => $isTarget,
+            'has_topic_ref' => $hasTopicRef,
+        ];
+    }
+
+    $previewDocId = $resolvedScope . ':' . str_replace('\\', '/', $cleanRel);
+    $lines = buildResolvedLegalPreviews($lines, $topicKey, $jurisdiction, $previewDocId, str_replace('\\', '/', $cleanRel));
+
+    return [
+        'ok' => true,
+        'scope' => $resolvedScope,
+        'path' => str_replace('\\', '/', $cleanRel),
+        'topic_key' => $topicKey,
+        'jurisdiction' => $jurisdiction !== '' ? strtolower($jurisdiction) : ownJurisdiction(),
+        'line' => $line,
+        'start_line' => $start,
+        'end_line' => $end,
+        'total_lines' => $total,
+        'lines' => $lines,
+    ];
+}
+
+// ============================================================================
+// AI CHECK RUN STORAGE (Phase 1 skeleton)
+// ============================================================================
+
+function aiChecksDir(): string
+{
+    $dir = systemBase() . '/cache/ai_checks';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0775, true);
+    }
+    return $dir;
+}
+
+function aiChecksFile(string $jKey, string $layer): string
+{
+    $safeJ = str_replace('/', '__', $jKey);
+    $safeL = $layer === 'author' ? 'author' : 'system';
+    return aiChecksDir() . '/' . $safeJ . '__' . $safeL . '.json';
+}
+
+function loadCheckRun(string $jKey, string $layer): array
+{
+    $path = aiChecksFile($jKey, $layer);
+    if (!file_exists($path)) return [];
+    $data = json_decode(file_get_contents($path), true);
+    return is_array($data) ? $data : [];
+}
+
+function saveCheckRun(string $jKey, string $layer, array $run): void
+{
+    $path = aiChecksFile($jKey, $layer);
+    @file_put_contents($path, json_encode($run, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+}
+
+function checkRunIsSameDay(array $run): bool
+{
+    $checkedAt = trim((string)($run['checked_at'] ?? ''));
+    if ($checkedAt === '') return false;
+
+    try {
+        $runDate = new DateTimeImmutable($checkedAt);
+        return $runDate->format('Y-m-d') === (new DateTimeImmutable('now'))->format('Y-m-d');
+    } catch (Exception $e) {
+        return false;
+    }
+}
+
+function buildCheckRecordKey(array $item, string $type, ?int $sourceIndex = null, string $contextKey = '', string $recordStage = 'synthesis'): string
+{
+    $key = (string)($item['topic_key'] ?? '') . '|' . $type;
+    $key .= '|ctx:' . normalizeContextKey($contextKey);
+    $stage = strtolower(trim($recordStage));
+    if ($stage !== 'evidence') {
+        $stage = 'synthesis';
+    }
+    $key .= '|stage:' . $stage;
+    if ($sourceIndex !== null) {
+        $key .= '|src:' . $sourceIndex;
+    }
+    return $key;
+}
+
+function normalizeContextKey(string $contextKey): string
+{
+    $clean = strtolower(trim($contextKey));
+    if ($clean === '') return '';
+    $clean = preg_replace('/[^a-z0-9._\-]/', '', $clean);
+    if ($clean === '' || $clean === '.' || $clean === '-') {
+        return '';
+    }
+    return $clean;
+}
+
+function contextKeySlug(string $contextKey): string
+{
+    $normalized = normalizeContextKey($contextKey);
+    $slug = preg_replace('/[^a-z0-9]+/', '-', $normalized);
+    $slug = trim((string)$slug, '-');
+    return $slug === '' ? 'general-standard' : $slug;
+}
+
+/** Build a stable occurrence key for an insert reference location. */
+function buildInsertOccurrenceKey(string $documentId, int $lineNumber, string $topicKey, string $contextKey = '', string $jurisdiction = ''): string
+{
+    $jKey = strtolower(trim($jurisdiction));
+    if ($jKey === '') {
+        $jKey = ownJurisdiction();
+    }
+    return OccurrenceCache::buildOccurrenceKey($documentId, $lineNumber, $topicKey, $contextKey, $jKey, $jKey);
+}
+
+function occurrenceCacheDir(): string
+{
+    return OccurrenceCache::cacheDir(systemBase());
+}
+
+function occurrenceCacheFile(string $occurrenceKey): string
+{
+    return OccurrenceCache::cacheFile(systemBase(), $occurrenceKey);
+}
+
+/** Read a cached occurrence-scoped composition record. */
+function loadOccurrenceCache(string $occurrenceKey): array
+{
+    return OccurrenceCache::load(systemBase(), $occurrenceKey);
+}
+
+/** Validate occurrence cache record against current reference context. */
+function isOccurrenceCacheUsable(array $cached, array $expected): bool
+{
+    return OccurrenceCache::isUsable($cached, $expected);
+}
+
+/** Persist a cached occurrence-scoped composition record. */
+function saveOccurrenceCache(string $occurrenceKey, array $record): void
+{
+    OccurrenceCache::save(systemBase(), $occurrenceKey, $record);
+}
+
+/** List occurrence-cache records with optional filters. */
+function listOccurrenceCacheRecords(array $filters = []): array
+{
+    $dir = occurrenceCacheDir();
+    if (!is_dir($dir)) {
+        return [];
+    }
+
+    $templatePathFilter = trim((string)($filters['template_path'] ?? ''));
+    $jurisdictionFilter = strtolower(trim((string)($filters['jurisdiction'] ?? '')));
+    $topicKeyFilter = strtolower(trim((string)($filters['topic_key'] ?? '')));
+    $limit = (int)($filters['limit'] ?? 0);
+    if ($limit < 0) $limit = 0;
+
+    $rows = [];
+    $files = glob($dir . '/*.json') ?: [];
+    foreach ($files as $file) {
+        $raw = @file_get_contents($file);
+        $row = is_string($raw) ? json_decode($raw, true) : null;
+        if (!is_array($row)) continue;
+
+        $tpl = (string)($row['template_path'] ?? '');
+        $jKey = strtolower((string)($row['jurisdiction'] ?? ''));
+        $topic = strtolower((string)($row['topic_key'] ?? ''));
+
+        if ($templatePathFilter !== '' && stripos($tpl, $templatePathFilter) === false) continue;
+        if ($jurisdictionFilter !== '' && $jKey !== $jurisdictionFilter) continue;
+        if ($topicKeyFilter !== '' && $topic !== $topicKeyFilter) continue;
+
+        $rows[] = [
+            'occurrence_key' => (string)($row['occurrence_key'] ?? basename($file, '.json')),
+            'template_path' => $tpl,
+            'line' => (int)($row['line'] ?? 0),
+            'topic_key' => (string)($row['topic_key'] ?? ''),
+            'jurisdiction' => (string)($row['jurisdiction'] ?? ''),
+            'context_key' => (string)($row['context_key'] ?? ''),
+            'version' => (string)($row['version'] ?? ''),
+            'source_hash' => (string)($row['source_hash'] ?? ''),
+            'generated_at' => (string)($row['generated_at'] ?? ''),
+            'cache_schema' => (string)($row['cache_schema'] ?? ''),
+            'file' => basename($file),
+        ];
+    }
+
+    usort($rows, static function ($a, $b) {
+        return strcmp((string)($b['generated_at'] ?? ''), (string)($a['generated_at'] ?? ''));
+    });
+
+    if ($limit > 0 && count($rows) > $limit) {
+        $rows = array_slice($rows, 0, $limit);
+    }
+
+    return $rows;
+}
+
+/** Delete occurrence-cache records by optional filters. */
+function clearOccurrenceCacheRecords(array $filters = [], bool $dryRun = false): array
+{
+    $dir = occurrenceCacheDir();
+    if (!is_dir($dir)) {
+        return ['matched' => 0, 'deleted' => 0, 'files' => []];
+    }
+
+    $templatePathFilter = trim((string)($filters['template_path'] ?? ''));
+    $jurisdictionFilter = strtolower(trim((string)($filters['jurisdiction'] ?? '')));
+    $topicKeyFilter = strtolower(trim((string)($filters['topic_key'] ?? '')));
+
+    $matched = 0;
+    $deleted = 0;
+    $deletedFiles = [];
+
+    $files = glob($dir . '/*.json') ?: [];
+    foreach ($files as $file) {
+        $raw = @file_get_contents($file);
+        $row = is_string($raw) ? json_decode($raw, true) : null;
+        if (!is_array($row)) continue;
+
+        $tpl = (string)($row['template_path'] ?? '');
+        $jKey = strtolower((string)($row['jurisdiction'] ?? ''));
+        $topic = strtolower((string)($row['topic_key'] ?? ''));
+
+        if ($templatePathFilter !== '' && stripos($tpl, $templatePathFilter) === false) continue;
+        if ($jurisdictionFilter !== '' && $jKey !== $jurisdictionFilter) continue;
+        if ($topicKeyFilter !== '' && $topic !== $topicKeyFilter) continue;
+
+        $matched++;
+        if (!$dryRun && @unlink($file)) {
+            $deleted++;
+            $deletedFiles[] = basename($file);
+        }
+        if ($dryRun) {
+            $deletedFiles[] = basename($file);
+        }
+    }
+
+    return ['matched' => $matched, 'deleted' => $deleted, 'files' => $deletedFiles];
+}
+
+/**
+ * Collapse check records to at most one per topic key (+ source index) under
+ * the unified Context Entry model. Legacy runs generated before this model
+ * (when 'snippet' and 'section' variants were tracked as separate records)
+ * may still contain duplicates for the same topic key; this keeps only the
+ * most recently reviewed/checked record for each, so the review UI always
+ * shows exactly one entry per topic key regardless of when the run was
+ * originally created.
+ */
+function dedupeCheckRecordsByTopicKey(array $records): array
+{
+    $bestByKey = [];
+    $order = [];
+    foreach ($records as $record) {
+        if (!is_array($record)) continue;
+        $topicKey = (string)($record['entity']['topic_key'] ?? '');
+        if ($topicKey === '') continue;
+        $sourceIndex = isset($record['source_index']) && is_numeric($record['source_index']) ? (int)$record['source_index'] : null;
+        $contextKey = normalizeContextKey((string)($record['context_key'] ?? ''));
+        $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+        if ($recordStage !== 'evidence') {
+            $recordStage = 'synthesis';
+        }
+        $dedupeKey = $topicKey . '|' . $contextKey . '|' . $recordStage . '|' . ($sourceIndex ?? '');
+
+        if (!isset($bestByKey[$dedupeKey])) {
+            $bestByKey[$dedupeKey] = $record;
+            $order[] = $dedupeKey;
+            continue;
+        }
+
+        $currentTs = strtotime((string)($record['reviewed_at'] ?? $record['checked_at'] ?? '')) ?: 0;
+        $bestTs = strtotime((string)($bestByKey[$dedupeKey]['reviewed_at'] ?? $bestByKey[$dedupeKey]['checked_at'] ?? '')) ?: 0;
+        if ($currentTs > $bestTs) {
+            $bestByKey[$dedupeKey] = $record;
+        }
+    }
+
+    $out = [];
+    foreach ($order as $dedupeKey) {
+        $out[] = $bestByKey[$dedupeKey];
+    }
+    return $out;
+}
+
+function sourcePriorityMap(array $rules): array
+{
+    $sources = normalizeSourcesForCheck($rules);
+    $priority = [];
+    foreach ($sources as $idx => $source) {
+        $priority[(int)$idx] = (int)$idx;
+    }
+    return $priority;
+}
+
+function parseTimestampForSort(mixed $value): int
+{
+    $ts = strtotime((string)$value);
+    return $ts === false ? 0 : $ts;
+}
+
+function compareAcceptedCandidates(array $a, array $b, array $sourcePriority): int
+{
+    $aRec = $a['record'] ?? [];
+    $bRec = $b['record'] ?? [];
+
+    $aEdited = ((string)($aRec['decision'] ?? '') === 'accepted_with_edits') ? 1 : 0;
+    $bEdited = ((string)($bRec['decision'] ?? '') === 'accepted_with_edits') ? 1 : 0;
+    if ($aEdited !== $bEdited) return $bEdited <=> $aEdited;
+
+    $aPriority = PHP_INT_MAX;
+    $bPriority = PHP_INT_MAX;
+    if (isset($aRec['source_index']) && is_numeric($aRec['source_index'])) {
+        $idx = (int)$aRec['source_index'];
+        $aPriority = $sourcePriority[$idx] ?? $idx;
+    }
+    if (isset($bRec['source_index']) && is_numeric($bRec['source_index'])) {
+        $idx = (int)$bRec['source_index'];
+        $bPriority = $sourcePriority[$idx] ?? $idx;
+    }
+    if ($aPriority !== $bPriority) return $aPriority <=> $bPriority;
+
+    $aConf = (float)($aRec['confidence'] ?? 0);
+    $bConf = (float)($bRec['confidence'] ?? 0);
+    if ($aConf !== $bConf) return $bConf <=> $aConf;
+
+    $aTs = max(parseTimestampForSort($aRec['reviewed_at'] ?? ''), parseTimestampForSort($aRec['checked_at'] ?? ''));
+    $bTs = max(parseTimestampForSort($bRec['reviewed_at'] ?? ''), parseTimestampForSort($bRec['checked_at'] ?? ''));
+    if ($aTs !== $bTs) return $bTs <=> $aTs;
+
+    return strcmp((string)($aRec['record_id'] ?? ''), (string)($bRec['record_id'] ?? ''));
+}
+
+function pickPilotCategory(array $manifest, string $requested = ''): string
+{
+    $cats = array_keys($manifest['topic_categories'] ?? []);
+    if ($requested !== '' && in_array($requested, $cats, true)) {
+        return $requested;
+    }
+    return $cats[0] ?? 'fiduciary';
+}
+
+function normalizeSourceContextText(array $source): string
+{
+    $parts = [];
+    foreach (['citation', 'notes', 'url'] as $key) {
+        $value = trim((string)($source[$key] ?? ''));
+        if ($value !== '') {
+            $parts[] = $value;
+        }
+    }
+    $text = strtolower(trim(implode(' ', $parts)));
+    $text = preg_replace('/\s+/', ' ', $text);
+    return trim((string)$text);
+}
+
+function sourceTopicKeysForSource(array $source): array
+{
+    $keys = $source['topic_keys'] ?? [];
+    if (!is_array($keys) || empty($keys)) {
+        return [];
+    }
+
+    $clean = [];
+    foreach ($keys as $key) {
+        $value = preg_replace('/[^a-z0-9_\-\/]/i', '', strtolower(trim((string)$key)));
+        if ($value !== '') {
+            $clean[] = $value;
+        }
+    }
+
+    return array_values(array_unique($clean));
+}
+
+function normalizeSourceSignalText(array $source): string
+{
+    $parts = [];
+    foreach (['citation', 'url'] as $key) {
+        $value = trim((string)($source[$key] ?? ''));
+        if ($value !== '') {
+            $parts[] = $value;
+        }
+    }
+    $text = strtolower(trim(implode(' ', $parts)));
+    $text = preg_replace('/\s+/', ' ', $text);
+    return trim((string)$text);
+}
+
+function tokenizeSourceContext(string $text): array
+{
+    $tokens = preg_split('/[^a-z0-9]+/', strtolower($text), -1, PREG_SPLIT_NO_EMPTY);
+    if (!is_array($tokens)) return [];
+    $stop = array_flip(['and', 'or', 'the', 'of', 'for', 'with', 'common', 'interest', 'development', 'act', 'code', 'civil', 'section', 'se', 'seq', 'law', 'california']);
+    $filtered = [];
+    foreach ($tokens as $token) {
+        if (strlen($token) < 3) continue;
+        if (isset($stop[$token])) continue;
+        $filtered[] = $token;
+    }
+    return array_values(array_unique($filtered));
+}
+
+function inferCategoryForSourceContext(array $manifest, string $sourceContext, string $fallbackCategory = ''): string
+{
+    $categories = $manifest['topic_categories'] ?? [];
+    if (empty($categories)) {
+        return $fallbackCategory !== '' ? $fallbackCategory : '';
+    }
+
+    $context = strtolower($sourceContext);
+    $tokens = tokenizeSourceContext($context);
+    $section = '';
+    if (preg_match('/§\s*([0-9]{3,5}[a-z]?)/i', $sourceContext, $m)) {
+        $section = strtolower((string)$m[1]);
+    }
+
+    $bestCategory = $fallbackCategory;
+    $bestScore = -1;
+
+    foreach ($categories as $cat => $catData) {
+        $score = 0;
+        $catLabel = strtolower((string)($catData['label'] ?? $cat));
+        if ($catLabel !== '' && str_contains($context, $catLabel)) {
+            $score += 3;
+        }
+
+        foreach (($catData['topic_keys'] ?? []) as $subKey => $desc) {
+            $haystack = strtolower($cat . ' ' . $subKey . ' ' . (string)$desc);
+            if ($section !== '' && preg_match('/\b' . preg_quote($section, '/') . '\b/', $haystack)) {
+                $score += 4;
+            }
+            foreach ($tokens as $token) {
+                if (str_contains($haystack, $token)) {
+                    $score++;
+                }
+            }
+        }
+
+        if ($score > $bestScore) {
+            $bestScore = $score;
+            $bestCategory = (string)$cat;
+        }
+    }
+
+    return $bestScore > 0 ? $bestCategory : ($fallbackCategory !== '' ? $fallbackCategory : pickPilotCategory($manifest));
+}
+
+function scoreInventoryItemAgainstSource(array $item, array $tokens, string $context): int
+{
+    $haystack = strtolower(trim((string)($item['topic_key'] ?? '') . ' ' . (string)($item['sub_key'] ?? '') . ' ' . (string)($item['description'] ?? '')));
+    $score = 0;
+
+    if ($haystack === '') {
+        return 0;
+    }
+
+    if (preg_match('/§\s*([0-9]{3,5}[a-z]?)/i', $context, $m)) {
+        $section = strtolower((string)$m[1]);
+        if ($section !== '' && str_contains($context, $section) && str_contains($haystack, $section)) {
+            $score += 4;
+        }
+    }
+
+    foreach ($tokens as $token) {
+        if (str_contains($haystack, $token)) {
+            $score++;
+        }
+    }
+
+    return $score;
+}
+
+function filterInventoryForSourceContext(array $inventory, string $sourceContext, string $fallbackCategory = ''): array
+{
+    $context = normalizeSourceContextText(['citation' => $sourceContext]);
+    $tokens = tokenizeSourceContext($context);
+    if ($context === '' || empty($tokens)) {
+        return $inventory;
+    }
+
+    $scored = [];
+    foreach ($inventory as $item) {
+        $score = scoreInventoryItemAgainstSource($item, $tokens, $context);
+        if ($fallbackCategory !== '' && (string)($item['category'] ?? '') !== $fallbackCategory) {
+            continue;
+        }
+        if ($score > 0) {
+            $item['source_match_score'] = $score;
+            $scored[] = $item;
+        }
+    }
+
+    if (!empty($scored)) {
+        usort($scored, function ($a, $b) {
+            $r = ((int)($b['source_match_score'] ?? 0)) <=> ((int)($a['source_match_score'] ?? 0));
+            if ($r !== 0) return $r;
+            return strcasecmp((string)($a['topic_key'] ?? ''), (string)($b['topic_key'] ?? ''));
+        });
+        return $scored;
+    }
+
+    if ($fallbackCategory !== '') {
+        $categoryOnly = array_values(array_filter($inventory, static function ($item) use ($fallbackCategory) {
+            return (string)($item['category'] ?? '') === $fallbackCategory;
+        }));
+        if (!empty($categoryOnly)) {
+            return $categoryOnly;
+        }
+    }
+
+    return $inventory;
+}
+
+function normalizeSourcesForCheck(array $rules): array
+{
+    $sources = $rules['sources'] ?? [];
+    if (!is_array($sources) || empty($sources)) {
+        return [[
+            'citation' => 'No source listed',
+            'consulted_at' => date('c'),
+            'notes' => 'Placeholder source for Phase 1 skeleton run.'
+        ]];
+    }
+
+    $normalized = [];
+    foreach ($sources as $sourceIndex => $s) {
+        $entry = [
+            'citation' => (string)($s['citation'] ?? ''),
+            'consulted_at' => date('c'),
+            'source_index' => is_numeric($sourceIndex) ? (int)$sourceIndex : null,
+        ];
+        if (!empty($s['url'])) $entry['url'] = (string)$s['url'];
+        if (!empty($rules['effective_date'])) $entry['change_effective_date'] = (string)$rules['effective_date'];
+        if (!empty($s['content_hash'])) $entry['snapshot_hash'] = (string)$s['content_hash'];
+        if (!empty($s['notes'])) $entry['notes'] = (string)$s['notes'];
+        if (!empty($s['topic_keys']) && is_array($s['topic_keys'])) {
+            $entry['topic_keys'] = array_values(array_filter(array_map(static function ($key) {
+                return trim((string)$key);
+            }, $s['topic_keys']), static function ($key) {
+                return $key !== '';
+            }));
+        }
+        $normalized[] = $entry;
+    }
+
+    return $normalized;
+}
+
+function enrichSourcesForCheck(string $jKey, string $layer, array $sources): array
+{
+    if ($jKey === '' || empty($sources)) {
+        return $sources;
+    }
+
+    // Author layer often has citation-only placeholders. Borrow system URLs for
+    // matching citations so AI can perform a real source-grounded comparison.
+    if ($layer !== 'author') {
+        return $sources;
+    }
+
+    $systemRules = loadRulesJson($jKey, 'system');
+    $systemSources = is_array($systemRules['sources'] ?? null) ? $systemRules['sources'] : [];
+    if (empty($systemSources)) {
+        return $sources;
+    }
+
+    $normalizeCitation = static function (string $citation): string {
+        $c = strtolower(trim($citation));
+        $c = preg_replace('/\([^)]*\)/', '', $c);
+        $c = preg_replace('/\s+/', ' ', (string)$c);
+        return trim((string)$c);
+    };
+
+    $extractSection = static function (string $citation): string {
+        if (preg_match('/§\s*([0-9][0-9a-z\-]*)/i', $citation, $m)) {
+            return strtolower((string)$m[1]);
+        }
+        return '';
+    };
+
+    $byCitation = [];
+    $bySection = [];
+    foreach ($systemSources as $sys) {
+        if (!is_array($sys)) continue;
+        $sysCitation = (string)($sys['citation'] ?? '');
+        $sysUrl = trim((string)($sys['url'] ?? ''));
+        if ($sysCitation === '' || $sysUrl === '') continue;
+
+        $norm = $normalizeCitation($sysCitation);
+        if ($norm !== '' && !isset($byCitation[$norm])) {
+            $byCitation[$norm] = $sys;
+        }
+
+        $sec = $extractSection($sysCitation);
+        if ($sec !== '' && !isset($bySection[$sec])) {
+            $bySection[$sec] = $sys;
+        }
+    }
+
+    foreach ($sources as &$src) {
+        if (!is_array($src)) continue;
+        $url = trim((string)($src['url'] ?? ''));
+        if ($url !== '') continue;
+
+        $citation = (string)($src['citation'] ?? '');
+        $match = null;
+
+        $norm = $normalizeCitation($citation);
+        if ($norm !== '' && isset($byCitation[$norm])) {
+            $match = $byCitation[$norm];
+        }
+
+        if ($match === null) {
+            $sec = $extractSection($citation);
+            if ($sec !== '' && isset($bySection[$sec])) {
+                $match = $bySection[$sec];
+            }
+        }
+
+        if ($match !== null) {
+            $src['url'] = (string)($match['url'] ?? '');
+            if (empty($src['notes'])) {
+                $src['notes'] = 'URL inherited from system source for AI authority comparison.';
+            }
+        }
+    }
+    unset($src);
+
+    return $sources;
+}
+
+/**
+ * Stamp source-level verification fields in rules.json.
+ *
+ * - verifyAll=true stamps all sources
+ * - otherwise stamps sourceIndex when provided
+ * - when sourceIndex is null and verifyAll=false, stamps all sources
+ *   (safe default for jurisdiction-wide checks)
+ */
+function stampRulesSourceVerificationDates(string $jKey, string $layer, ?int $sourceIndex = null, bool $verifyAll = false): int
+{
+    if ($jKey === '') return 0;
+    $basePath = $layer === 'system' ? systemBase() : authorBase();
+    $rulesPath = $basePath . '/jurisdictions/' . $jKey . '/rules.json';
+    if (!is_file($rulesPath)) return 0;
+
+    $rulesDoc = json_decode((string)@file_get_contents($rulesPath), true);
+    if (!is_array($rulesDoc) || !is_array($rulesDoc['sources'] ?? null)) {
+        return 0;
+    }
+
+    $timestamp = date('c');
+    $updated = 0;
+    foreach ($rulesDoc['sources'] as $idx => &$src) {
+        if (!is_array($src)) continue;
+        $shouldStamp = $verifyAll || $sourceIndex === null || $idx === $sourceIndex;
+        if (!$shouldStamp) continue;
+        $src['last_change_check'] = $timestamp;
+        $src['last_verified'] = $timestamp;
+        $updated++;
+    }
+    unset($src);
+
+    @file_put_contents($rulesPath, json_encode($rulesDoc, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    return $updated;
+}
+
+function fetchSourceExcerptForRecommendation(array $source, int $maxChars = 4000): string
+{
+    $rawUrl = trim((string)($source['url'] ?? ''));
+    if ($rawUrl === '') {
+        return '';
+    }
+
+    $urlCandidates = array_values(array_filter(array_map(static function ($u) {
+        return trim((string)$u);
+    }, preg_split('/\s*\|\s*/', $rawUrl) ?: []), static function ($u) {
+        return $u !== '' && preg_match('~^https?://~i', $u);
+    }));
+
+    if (empty($urlCandidates) && preg_match('~^https?://~i', $rawUrl)) {
+        $urlCandidates = [$rawUrl];
+    }
+
+    if (empty($urlCandidates)) {
+        return '';
+    }
+
+    $context = stream_context_create([
+        'http' => [
+            'timeout' => 8,
+            'user_agent' => 'HOA-Directors-Survival-Kit/1.0',
+        ],
+        'https' => [
+            'timeout' => 8,
+            'user_agent' => 'HOA-Directors-Survival-Kit/1.0',
+        ],
+    ]);
+
+    $raw = '';
+    foreach ($urlCandidates as $url) {
+        $candidate = @file_get_contents($url, false, $context);
+        if ($candidate !== false && trim((string)$candidate) !== '') {
+            $raw = (string)$candidate;
+            break;
+        }
+    }
+    if ($raw === '') {
+        return '';
+    }
+
+    $text = strip_tags($raw);
+    $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = preg_replace('/[ \t]+/', ' ', $text);
+    $text = preg_replace('/\s*\n\s*/', "\n", $text);
+    $text = trim((string)$text);
+
+    if ($text === '') {
+        return '';
+    }
+
+    $limit = max(200, $maxChars);
+    return function_exists('mb_substr') ? mb_substr($text, 0, $limit) : substr($text, 0, $limit);
+}
+
+function loadTemplateVariableCatalogForAIContext(): array
+{
+    static $catalog = null;
+    if ($catalog !== null) {
+        return $catalog;
+    }
+
+    $catalog = [];
+    $path = __DIR__ . '/../formfields.json';
+    if (!is_file($path)) {
+        return $catalog;
+    }
+
+    $json = @file_get_contents($path);
+    $data = json_decode((string)$json, true);
+    if (!is_array($data)) {
+        return $catalog;
+    }
+
+    foreach ($data as $sectionKey => $sectionDef) {
+        if ((string)$sectionKey === 'setup') {
+            // Ignore app setup/config section for template-brief synthesis context.
+            continue;
+        }
+        if (!is_array($sectionDef)) continue;
+
+        foreach ($sectionDef as $fieldKey => $fieldDef) {
+            if (!is_string($fieldKey) || !is_array($fieldDef)) continue;
+            if ($fieldKey === 'setup' || str_starts_with($fieldKey, 'section_') || str_starts_with($fieldKey, '_')) continue;
+            if (!array_key_exists('type', $fieldDef)) continue;
+
+            if (isset($catalog[$fieldKey])) continue;
+
+            $label = trim((string)($fieldDef['label'] ?? $fieldKey));
+            $help = trim((string)($fieldDef['hlpMsg'] ?? $fieldDef['helpMsg'] ?? $fieldDef['description'] ?? ''));
+            $type = trim((string)($fieldDef['type'] ?? ''));
+
+            if ($help !== '' && function_exists('mb_substr') && mb_strlen($help) > 300) {
+                $help = mb_substr($help, 0, 300) . '...';
+            } elseif ($help !== '' && strlen($help) > 300) {
+                $help = substr($help, 0, 300) . '...';
+            }
+
+            $catalog[$fieldKey] = [
+                'label' => $label,
+                'description' => $help,
+                'type' => $type,
+            ];
+        }
+    }
+
+    ksort($catalog);
+
+    return $catalog;
+}
+
+function loadTemplateFunctionCatalogForAIContext(): array
+{
+    static $catalog = null;
+    if ($catalog !== null) {
+        return $catalog;
+    }
+
+    $catalog = [];
+    try {
+        $handler = new TemplateExpressionHandler();
+        $functions = array_values(array_unique(array_filter(array_map('strval', $handler->getAvailableFunctions()), static function ($name) {
+            return trim((string)$name) !== '';
+        })));
+        sort($functions, SORT_NATURAL | SORT_FLAG_CASE);
+        $catalog = $functions;
+    } catch (\Throwable $e) {
+        // Keep recommendation context resilient even if function catalog discovery fails.
+        $catalog = [];
+    }
+
+    return $catalog;
+}
+
+function topicContextFieldMap(): array
+{
+    // Legacy fallback map retained for safety if catalog parameters are missing.
+    return [
+        'assessments' => ['annual_budget', 'dues_monthly', 'dues_frequency', 'num_homes'],
+        'reserves' => ['reserve_amount', 'annual_budget', 'num_homes'],
+        'election' => ['num_directors', 'quorum', 'num_homes', 'board_elections'],
+        'meetings' => ['meeting_frequency', 'board_meeting_schedule', 'num_directors'],
+        'architectural' => ['assn_type', 'dwelling_type', 'num_homes'],
+        'enforcement' => ['assn_type', 'num_homes'],
+        'disclosures' => ['assn_type', 'state_abbr', 'num_homes'],
+        'corp_structure' => ['assn_type', 'incorporated', 'num_directors'],
+        'fiduciary' => ['assn_type', 'num_directors'],
+        'rules' => ['assn_type', 'num_homes'],
+    ];
+}
+
+function loadContextEntryCatalog(): array
+{
+    static $catalog = null;
+    if ($catalog !== null) {
+        return $catalog;
+    }
+
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    if (!is_file($catalogPath)) {
+        $catalog = [];
+        return $catalog;
+    }
+
+    $raw = @file_get_contents($catalogPath);
+    $data = is_string($raw) ? json_decode($raw, true) : null;
+    $catalog = is_array($data) ? $data : [];
+    return $catalog;
+}
+
+function loadContextKeyCatalog(): array
+{
+    $defaultProfiles = [];
+
+    $path = __DIR__ . '/../gendocs/legal_packages/context_key_catalog.json';
+    if (!is_file($path)) {
+        return $defaultProfiles;
+    }
+
+    $raw = @file_get_contents($path);
+    $decoded = is_string($raw) ? json_decode($raw, true) : null;
+    $profiles = is_array($decoded['profiles'] ?? null) ? $decoded['profiles'] : [];
+    if (empty($profiles)) {
+        return $defaultProfiles;
+    }
+
+    $out = [];
+    foreach ($profiles as $profile) {
+        if (!is_array($profile)) continue;
+        $key = normalizeContextKey((string)($profile['key'] ?? ''));
+        if ($key === '') continue;
+        $out[] = [
+            'key' => $key,
+            'label' => trim((string)($profile['label'] ?? $key)),
+            'description' => trim((string)($profile['description'] ?? '')),
+        ];
+    }
+
+    if (empty($out)) {
+        return $defaultProfiles;
+    }
+
+    return $out;
+}
+
+function mergeContextEntryParams(array $base, array $overlay): array
+{
+    foreach ($overlay as $k => $v) {
+        $base[$k] = $v;
+    }
+    return $base;
+}
+
+function resolveContextEntryParameters(string $topicKey, string $category): array
+{
+    $catalog = loadContextEntryCatalog();
+    $defaults = is_array($catalog['defaults'] ?? null) ? $catalog['defaults'] : [];
+    $categoryDefaults = is_array($catalog['category_defaults'][$category] ?? null) ? $catalog['category_defaults'][$category] : [];
+    $topicOverrides = is_array($catalog['topic_overrides'][$topicKey] ?? null) ? $catalog['topic_overrides'][$topicKey] : [];
+
+    $resolved = mergeContextEntryParams($defaults, $categoryDefaults);
+    $resolved = mergeContextEntryParams($resolved, $topicOverrides);
+
+    // Normalize expected field types for downstream UI/editor behavior.
+    $resolved['entry_purpose'] = trim((string)($resolved['entry_purpose'] ?? ''));
+    $resolved['placement_mode'] = trim((string)($resolved['placement_mode'] ?? ''));
+    $resolved['target_length_words_min'] = (int)($resolved['target_length_words_min'] ?? 0);
+    $resolved['target_length_words_max'] = (int)($resolved['target_length_words_max'] ?? 0);
+    $resolved['structure_hint'] = trim((string)($resolved['structure_hint'] ?? ''));
+    $resolved['must_include'] = array_values(array_filter(array_map('strval', is_array($resolved['must_include'] ?? null) ? $resolved['must_include'] : []), static function ($v) {
+        return trim((string)$v) !== '';
+    }));
+    $resolved['must_avoid'] = array_values(array_filter(array_map('strval', is_array($resolved['must_avoid'] ?? null) ? $resolved['must_avoid'] : []), static function ($v) {
+        return trim((string)$v) !== '';
+    }));
+    $resolved['allow_conditionals'] = !empty($resolved['allow_conditionals']);
+    $resolved['conditional_max_per_entry'] = (int)($resolved['conditional_max_per_entry'] ?? 0);
+    $resolved['require_branch_self_check'] = !empty($resolved['require_branch_self_check']);
+    $resolved['variable_focus'] = array_values(array_filter(array_map('strval', is_array($resolved['variable_focus'] ?? null) ? $resolved['variable_focus'] : []), static function ($v) {
+        return trim((string)$v) !== '';
+    }));
+
+    return $resolved;
+}
+
+/**
+ * Fields the operator can edit through the review UI. allow_conditionals,
+ * conditional_max_per_entry, and require_branch_self_check are intentionally
+ * excluded: they are internal AI safety guardrails, not user-facing authoring
+ * decisions, so the UI never collects or overwrites them.
+ */
+function userEditableContextEntryParamKeys(): array
+{
+    return [
+        'entry_purpose',
+        'placement_mode',
+        'target_length_words_min',
+        'target_length_words_max',
+        'structure_hint',
+        'must_include',
+        'must_avoid',
+        'variable_focus',
+    ];
+}
+
+function filterUserEditableContextEntryParams(array $params): array
+{
+    $out = [];
+    foreach (userEditableContextEntryParamKeys() as $key) {
+        if (!array_key_exists($key, $params)) continue;
+        $out[$key] = $params[$key];
+    }
+    if (isset($out['target_length_words_min'])) {
+        $out['target_length_words_min'] = (int)$out['target_length_words_min'];
+    }
+    if (isset($out['target_length_words_max'])) {
+        $out['target_length_words_max'] = (int)$out['target_length_words_max'];
+    }
+    foreach (['must_include', 'must_avoid', 'variable_focus'] as $listKey) {
+        if (!isset($out[$listKey])) continue;
+        $out[$listKey] = array_values(array_filter(array_map(static function ($v) {
+            return trim((string)$v);
+        }, is_array($out[$listKey]) ? $out[$listKey] : []), static function ($v) {
+            return $v !== '';
+        }));
+    }
+    if (isset($out['entry_purpose'])) {
+        $out['entry_purpose'] = trim((string)$out['entry_purpose']);
+    }
+    if (isset($out['placement_mode'])) {
+        $out['placement_mode'] = trim((string)$out['placement_mode']);
+    }
+    if (isset($out['structure_hint'])) {
+        $out['structure_hint'] = trim((string)$out['structure_hint']);
+    }
+    return $out;
+}
+
+/**
+ * Return only meaningful user-editable topic-guidance values.
+ *
+ * This is the backend counterpart to the dialogs' sparse submit behavior: if a
+ * field is left blank/unset, it should not become an explicit topic override.
+ * Keeping this logic here gives Add Topic/Subtopic creation and later topic
+ * override editing a single source of truth for what counts as a real value.
+ */
+function sparseUserEditableContextEntryParams(array $params): array
+{
+    $out = filterUserEditableContextEntryParams($params);
+
+    foreach (['entry_purpose', 'placement_mode', 'structure_hint'] as $textKey) {
+        if (isset($out[$textKey]) && trim((string)$out[$textKey]) === '') {
+            unset($out[$textKey]);
+        }
+    }
+
+    foreach (['target_length_words_min', 'target_length_words_max'] as $numKey) {
+        if (isset($out[$numKey]) && (int)$out[$numKey] <= 0) {
+            unset($out[$numKey]);
+        }
+    }
+
+    foreach (['must_include', 'must_avoid', 'variable_focus'] as $listKey) {
+        if (isset($out[$listKey]) && (!is_array($out[$listKey]) || count($out[$listKey]) === 0)) {
+            unset($out[$listKey]);
+        }
+    }
+
+    return $out;
+}
+
+function validateAndNormalizeCatalogGuidanceParams(array $params, ?string &$error = null): array
+{
+    $error = null;
+    $editable = sparseUserEditableContextEntryParams($params);
+
+    if (isset($editable['placement_mode'])) {
+        $allowedPlacement = ['inline', 'standalone', 'flexible'];
+        if (!in_array((string)$editable['placement_mode'], $allowedPlacement, true)) {
+            $error = 'placement_mode must be one of: inline, standalone, flexible.';
+            return [];
+        }
+    }
+
+    if (isset($editable['structure_hint'])) {
+        $allowedStructure = ['single_sentence', 'single_paragraph', 'multi_paragraph', 'list', 'mixed'];
+        if (!in_array((string)$editable['structure_hint'], $allowedStructure, true)) {
+            $error = 'structure_hint must be one of: single_sentence, single_paragraph, multi_paragraph, list, mixed.';
+            return [];
+        }
+    }
+
+    $minWords = isset($editable['target_length_words_min']) ? (int)$editable['target_length_words_min'] : 0;
+    $maxWords = isset($editable['target_length_words_max']) ? (int)$editable['target_length_words_max'] : 0;
+    if ($minWords > 0 && $maxWords > 0 && $minWords > $maxWords) {
+        $error = 'target_length_words_min cannot exceed target_length_words_max.';
+        return [];
+    }
+
+    foreach (['entry_purpose', 'structure_hint'] as $textKey) {
+        if (!isset($editable[$textKey])) continue;
+        if (strlen((string)$editable[$textKey]) > 2000) {
+            $error = $textKey . ' is too long (max 2000 characters).';
+            return [];
+        }
+    }
+
+    foreach (['must_include', 'must_avoid', 'variable_focus'] as $listKey) {
+        if (!isset($editable[$listKey])) continue;
+        $items = is_array($editable[$listKey]) ? $editable[$listKey] : [];
+        if (count($items) > 100) {
+            $error = $listKey . ' has too many entries (max 100).';
+            return [];
+        }
+        foreach ($items as $item) {
+            if (strlen((string)$item) > 500) {
+                $error = $listKey . ' contains an entry longer than 500 characters.';
+                return [];
+            }
+        }
+    }
+
+    return $editable;
+}
+
+function normalizeContextEntryParametersForStorage(array $params): array
+{
+    return [
+        'entry_purpose' => trim((string)($params['entry_purpose'] ?? '')),
+        'placement_mode' => trim((string)($params['placement_mode'] ?? '')),
+        'target_length_words_min' => (int)($params['target_length_words_min'] ?? 0),
+        'target_length_words_max' => (int)($params['target_length_words_max'] ?? 0),
+        'structure_hint' => trim((string)($params['structure_hint'] ?? '')),
+        'must_include' => array_values(array_filter(array_map(static function ($v) {
+            return trim((string)$v);
+        }, is_array($params['must_include'] ?? null) ? $params['must_include'] : []), static function ($v) {
+            return $v !== '';
+        })),
+        'must_avoid' => array_values(array_filter(array_map(static function ($v) {
+            return trim((string)$v);
+        }, is_array($params['must_avoid'] ?? null) ? $params['must_avoid'] : []), static function ($v) {
+            return $v !== '';
+        })),
+        'allow_conditionals' => !empty($params['allow_conditionals']),
+        'conditional_max_per_entry' => (int)($params['conditional_max_per_entry'] ?? 0),
+        'require_branch_self_check' => !empty($params['require_branch_self_check']),
+        'variable_focus' => array_values(array_filter(array_map(static function ($v) {
+            return trim((string)$v);
+        }, is_array($params['variable_focus'] ?? null) ? $params['variable_focus'] : []), static function ($v) {
+            return $v !== '';
+        })),
+    ];
+}
+
+/**
+ * Merge only user-editable fields into the topic's catalog override. Internal
+ * AI safety guardrail fields (allow_conditionals, conditional_max_per_entry,
+ * require_branch_self_check) are never written here, so they always continue
+ * to resolve from category/global defaults (or whatever an architect has set
+ * directly in the catalog file) regardless of what the review UI submits.
+ */
+function saveContextEntryCatalogTopicOverride(string $topicKey, array $editableParams): bool
+{
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    $raw = @file_get_contents($catalogPath);
+    $catalog = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($catalog)) {
+        $catalog = [
+            'schema_version' => '1.0',
+            'defaults' => [],
+            'category_defaults' => [],
+            'topic_overrides' => [],
+        ];
+    }
+    if (!is_array($catalog['topic_overrides'] ?? null)) {
+        $catalog['topic_overrides'] = [];
+    }
+
+    // Replace (not merge) the stored override with exactly what was
+    // submitted. The Optional Parameters dialog always loads and edits the
+    // complete override state for a topic, so a field the operator leaves
+    // blank/unset means "no override for this field" and must actually be
+    // removed here, not silently preserved from a prior save.
+    $editable = sparseUserEditableContextEntryParams($editableParams);
+    $catalog['topic_overrides'][$topicKey] = $editable;
+
+    $encoded = json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    if (!is_string($encoded) || $encoded === '') {
+        return false;
+    }
+    return @file_put_contents($catalogPath, $encoded . "\n") !== false;
+}
+
+function saveContextEntryCatalog(array $catalog): bool
+{
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    $encoded = json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    if (!is_string($encoded) || $encoded === '') {
+        return false;
+    }
+    return @file_put_contents($catalogPath, $encoded . "\n") !== false;
+}
+
+
+function loadFormfieldDescriptionsForKeys(array $keys): array
+{
+    $catalog = loadTemplateVariableCatalogForAIContext();
+
+    $result = [];
+    foreach ($keys as $key) {
+        if (!isset($catalog[$key])) continue;
+        $result[$key] = $catalog[$key];
+    }
+
+    return $result;
+}
+
+function buildRecommendationContext(array $item, array $rules, string $jKey, string $layer): array
+{
+    $category = (string)($item['category'] ?? '');
+    $topicKey = (string)($item['topic_key'] ?? '');
+    $resolvedParameters = resolveContextEntryParameters($topicKey, $category);
+
+    // AI-facing parameters are intentionally NOT the fully-resolved
+    // defaults/category_defaults/topic_overrides merge. The AI client's
+    // system prompt treats a non-empty "Context Entry Parameters" block as an
+    // overriding instruction that supersedes its own general length/style
+    // guidance (instruction 1). If we always sent the resolved merge, the
+    // catalog's global defaults or category defaults would silently override
+    // that guidance for every topic, even ones with no explicit operator
+    // override. So only forward the raw, explicit topic_overrides entry (if
+    // any) to the AI. defaults/category_defaults remain available via
+    // resolveContextEntryParameters() for review-UI display and queue
+    // generation, but are not sent to the model as overrides.
+    $entryCatalog = loadContextEntryCatalog();
+    $topicOverridesMap = is_array($entryCatalog['topic_overrides'] ?? null) ? $entryCatalog['topic_overrides'] : [];
+    $explicitOverride = is_array($topicOverridesMap[$topicKey] ?? null) ? $topicOverridesMap[$topicKey] : [];
+
+    $catalog = loadTemplateVariableCatalogForAIContext();
+    $allFieldDescriptions = $catalog;
+
+    $priorityKeys = [
+        'assn_ID',
+        'assn_name',
+        'formal_name',
+        'assn_type',
+        'dwelling_type',
+        'num_homes',
+        'num_directors',
+        'state_abbr',
+        'country',
+        'incorporated',
+    ];
+
+    $topicMap = topicContextFieldMap();
+    $topicKeys = $resolvedParameters['variable_focus'] ?? [];
+    if (!is_array($topicKeys) || empty($topicKeys)) {
+        $topicKeys = $topicMap[$category] ?? [];
+    }
+
+    $priorityFieldDescriptions = loadFormfieldDescriptionsForKeys(array_values(array_unique(array_merge($priorityKeys, $topicKeys))));
+    $topicFieldDescriptions = loadFormfieldDescriptionsForKeys($topicKeys);
+
+    return [
+        'jurisdiction' => $jKey,
+        'layer' => $layer,
+        'category' => $category,
+        'topic_key' => $topicKey,
+        'function_catalog' => loadTemplateFunctionCatalogForAIContext(),
+        'priority_field_descriptions' => $priorityFieldDescriptions,
+        'topic_field_descriptions' => $topicFieldDescriptions,
+        'field_descriptions' => $allFieldDescriptions,
+        'profile_values_included' => false,
+        'ignore_sections' => ['setup'],
+        'rules_effective_date' => (string)($rules['effective_date'] ?? ''),
+        'topic_description' => (string)($item['description'] ?? ''),
+        'context_entry_parameters' => $explicitOverride,
+    ];
+}
+
+function stripAuthorityUpdateGuidanceNotesFromEntry(string $content): string
+{
+    $text = str_replace(["\r\n", "\r"], "\n", (string)$content);
+    $text = preg_replace('/^\s*_?Suggested authority update for this\s+(?:context_entry|snippet):\s*review against[^\n]*\._?\s*$/imu', '', $text);
+    $text = preg_replace('/\n{3,}/', "\n\n", (string)$text);
+    return trim((string)$text);
+}
+
+function buildDeterministicRecommendation(string $previousText, array $item, array $sourcesConsulted, array $rules): array
+{
+    // Deterministic logic cannot complete a cut-off entry, so it must not report a
+    // clean "no change needed" that hides one.
+    $truncationWarning = \HOAKit\AI\AbstractAiClient::looksTruncated($previousText)
+        ? ' WARNING: the current text appears truncated and requires AI regeneration before acceptance.'
+        : '';
+    $text = stripAuthorityUpdateGuidanceNotesFromEntry($previousText);
+    $trimmed = trim($text);
+    $citations = [];
+    foreach ($sourcesConsulted as $source) {
+        if (!is_array($source)) continue;
+        $citation = trim((string)($source['citation'] ?? ''));
+        if ($citation !== '' && $citation !== 'No source listed') {
+            $citations[] = preg_replace('/\s+/', ' ', $citation);
+        }
+    }
+    $citations = array_values(array_unique(array_filter($citations, static function ($value) {
+        return trim((string)$value) !== '';
+    })));
+
+    $effectiveDate = trim((string)($rules['effective_date'] ?? ''));
+    if ($effectiveDate === '') {
+        foreach ($sourcesConsulted as $source) {
+            if (!is_array($source)) continue;
+            $sourceDate = trim((string)($source['change_effective_date'] ?? ''));
+            if ($sourceDate !== '') {
+                $effectiveDate = $sourceDate;
+                break;
+            }
+        }
+    }
+    $type = (string)($item['type'] ?? 'content');
+
+    if ($trimmed === '' || empty($citations)) {
+        return [
+            'text' => $previousText,
+            'changed' => false,
+            'confidence' => 0.35,
+            'risk' => 'low_risk',
+            'notes' => 'No deterministic change generated because source citation or content was unavailable.' . $truncationWarning,
+        ];
+    }
+
+    $missingCitations = array_values(array_filter($citations, static function ($citation) use ($trimmed) {
+        return stripos($trimmed, $citation) === false;
+    }));
+
+    if (empty($missingCitations)) {
+        return [
+            'text' => $previousText,
+            'changed' => false,
+            'confidence' => 0.45,
+            'risk' => 'low_risk',
+            'notes' => 'No deterministic change generated because the current text already appears to reference the consulted source citations.' . $truncationWarning,
+        ];
+    }
+
+    return [
+        'text' => $text,
+        'changed' => false,
+        'confidence' => 0.62,
+        'risk' => 'low_risk',
+        'notes' => 'Deterministic fallback kept text unchanged; consulted source citations were not explicitly present in the current text and should be reviewed in the Sources workflow.' . $truncationWarning,
+    ];
+}
+
+function buildRecommendationWithClaudeFallback(string $previousText, array $item, array $sourcesConsulted, array $rules, array $recommendationContext = []): array
+{
+    global $ai_provider, $ai_api_key, $ai_model, $ai_legal_model, $ai_model_strategy, $ai_api_base, $ai_timeout_secs;
+
+    $fallbackReason = '';
+
+    $modelForLegal = trim((string)($ai_legal_model ?? ''));
+    if ($modelForLegal === '') {
+        $modelForLegal = (string)$ai_model;
+    }
+
+    if (!empty($ai_api_key) && !empty($modelForLegal)) {
+        try {
+            $recommendationCalibrator = \HOAKit\AI\AiCallCalibrator::forFlow('recommendation', (string)$modelForLegal);
+            $client = makeConfiguredAiClient((string)$modelForLegal, $recommendationCalibrator->timeoutSecs(1));
+
+            $preparedSources = [];
+            foreach ($sourcesConsulted as $source) {
+                if (!is_array($source)) continue;
+                $candidate = $source;
+                $sourceExcerpt = fetchSourceExcerptForRecommendation($candidate);
+                if ($sourceExcerpt !== '') {
+                    $candidate['source_excerpt'] = $sourceExcerpt;
+                }
+                $preparedSources[] = $candidate;
+            }
+
+            if (empty($preparedSources)) {
+                $preparedSources = [['citation' => 'No source listed']];
+            }
+
+            $topicType = (string)($item['type'] ?? 'content');
+            $recommendationBudget = (int)($GLOBALS['ai_recommendation_max_tokens'] ?? 8000);
+            $claudeResult = $client->generateRecommendation($previousText, $preparedSources, $topicType, $recommendationBudget, $recommendationContext);
+
+            // A cut-off entry is a defect, not a state a reviewer should be asked to accept,
+            // so "no change needed" is not an allowed outcome while the source is truncated.
+            $sourceTruncated = \HOAKit\AI\AbstractAiClient::looksTruncated($previousText);
+            if ($sourceTruncated && !empty($claudeResult['ok']) && (string)$claudeResult['suggested_text'] === $previousText) {
+                $retryBudget = $recommendationCalibrator->maxTokens(mb_strlen($previousText), 2.5, $recommendationBudget);
+                $retryClient = makeConfiguredAiClient((string)$modelForLegal, $recommendationCalibrator->timeoutSecs(2));
+                $retry = $retryClient->generateRecommendation($previousText, $preparedSources, $topicType, $retryBudget, $recommendationContext);
+                if (!empty($retry['ok']) && (string)$retry['suggested_text'] !== $previousText) {
+                    $claudeResult = $retry;
+                }
+            }
+
+            if ($claudeResult['ok']) {
+                $notes = 'Claude-generated recommendation based on consulted source authority.';
+                if ($sourceTruncated) {
+                    $notes .= ' Current text was detected as truncated, so completion was required.';
+                }
+                if (!empty($claudeResult['still_truncated'])) {
+                    $notes .= ' WARNING: the generated text still appears truncated and needs review before acceptance.';
+                }
+                if ($sourceTruncated && (string)$claudeResult['suggested_text'] === $previousText) {
+                    $notes .= ' WARNING: regeneration did not complete the truncated text.';
+                }
+
+                return [
+                    'text' => $claudeResult['suggested_text'],
+                    'changed' => ($claudeResult['suggested_text'] !== $previousText),
+                    'confidence' => $claudeResult['confidence'],
+                    'risk' => 'substantive',
+                    'notes' => $notes,
+                    'source' => 'claude',
+                    'source_text_truncated' => $sourceTruncated,
+                    'still_truncated' => !empty($claudeResult['still_truncated']),
+                    'provider' => $claudeResult['provider'] ?? (string)$ai_provider,
+                    'request_id' => $claudeResult['request_id'] ?? '',
+                ];
+            }
+            $fallbackReason = trim((string)($claudeResult['error'] ?? ''));
+        } catch (Exception $e) {
+            $fallbackReason = trim((string)$e->getMessage());
+        }
+    }
+
+    $deterministic = buildDeterministicRecommendation($previousText, $item, $sourcesConsulted, $rules);
+    $deterministic['source'] = 'deterministic';
+    if ($fallbackReason !== '') {
+        $deterministic['notes'] = trim((string)($deterministic['notes'] ?? '')) . ' Fallback reason: Claude comparison unavailable (' . $fallbackReason . ').';
+    }
+    return $deterministic;
+}
+
+/**
+ * Count distinct topic keys that have a synthesis-stage record. This is the
+ * meaningful "completed" unit for progress reporting: a 'verify all' run can
+ * accumulate far more total records than topics (one evidence record per
+ * consulted source, per topic, plus one synthesis record per topic), so
+ * count($records) is NOT a valid "completed" number against total topic
+ * count and can exceed it (e.g. "234/38"). Distinct synthesized topics is
+ * always <= the total topic count.
+ */
+function countDistinctSynthesizedTopics(array $records): int
+{
+    $topics = [];
+    foreach ($records as $r) {
+        if (!is_array($r)) continue;
+        $stage = strtolower(trim((string)($r['record_stage'] ?? 'synthesis')));
+        if ($stage !== 'synthesis') continue;
+        $topicKey = trim((string)($r['entity']['topic_key'] ?? ''));
+        if ($topicKey === '') continue;
+        $topics[$topicKey] = true;
+    }
+    return count($topics);
+}
+
+/**
+ * Count distinct topic keys that have at least one evidence-stage record.
+ * Used as the "completed" number for evidence_only (source relevance check)
+ * runs, which deliberately never create synthesis records.
+ */
+function countDistinctTopicsWithEvidence(array $records): int
+{
+    $topics = [];
+    foreach ($records as $r) {
+        if (!is_array($r)) continue;
+        $stage = strtolower(trim((string)($r['record_stage'] ?? 'synthesis')));
+        if ($stage !== 'evidence') continue;
+        $topicKey = trim((string)($r['entity']['topic_key'] ?? ''));
+        if ($topicKey === '') continue;
+        $topics[$topicKey] = true;
+    }
+    return count($topics);
+}
+
+function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = '', string $runMode = 'full'): array
+{
+    global $ai_provider, $ai_model, $ai_legal_model, $ai_prompt_version;
+
+    $modelForLegal = trim((string)($ai_legal_model ?? ''));
+    if ($modelForLegal === '') {
+        $modelForLegal = (string)$ai_model;
+    }
+
+    // Unified Context Entry model: exactly one record per topic key per
+    // jurisdiction.
+    $inv = buildUnifiedCanonicalInventory($jKey);
+
+    $sourcesConsulted = normalizeSourcesForCheck($rules);
+    $sourcesConsulted = enrichSourcesForCheck($jKey, $layer, $sourcesConsulted);
+    $sourceTopicKeys = [];
+    if ($sourceIndex !== null && array_key_exists($sourceIndex, $sourcesConsulted)) {
+        $selectedSource = $sourcesConsulted[$sourceIndex];
+        $sourcesConsulted = [$selectedSource];
+        $sourceTopicKeys = sourceTopicKeysForSource(is_array($selectedSource) ? $selectedSource : []);
+    }
+
+    if (!empty($sourceTopicKeys)) {
+        $allowedTopics = array_fill_keys($sourceTopicKeys, true);
+        $inv = array_values(array_filter($inv, static function ($item) use ($allowedTopics) {
+            $topicKey = strtolower(trim((string)($item['topic_key'] ?? '')));
+            return $topicKey !== '' && isset($allowedTopics[$topicKey]);
+        }));
+    } elseif ($sourceContext !== '') {
+        $inv = filterInventoryForSourceContext($inv, $sourceContext, $category);
+        if ($strictSourceMatch) {
+            $inv = array_values(array_filter($inv, static function ($item) {
+                return ((int)($item['source_match_score'] ?? 0)) > 0;
+            }));
+        }
+    }
+
+    $contextKey = normalizeContextKey($contextKey);
+    $occurrenceContext = ($contextKey === 'occurrence');
+    $records = [];
+    $runMode = strtolower(trim($runMode));
+    $runMode = in_array($runMode, ['full', 'synthesis_only', 'evidence_only'], true) ? $runMode : 'full';
+    $processed = [];
+    if (!empty($existingRun['records']) && is_array($existingRun['records'])) {
+        // Keep the most recently reviewed/checked record per topic key + source index.
+        $deduped = dedupeCheckRecordsByTopicKey($existingRun['records']);
+
+        foreach ($deduped as $existingRecord) {
+            $existingType = (string)($existingRecord['entity']['type'] ?? 'snippet');
+            $existingTopic = (string)($existingRecord['entity']['topic_key'] ?? '');
+            $existingSourceIndex = isset($existingRecord['source_index']) && is_numeric($existingRecord['source_index']) ? (int)$existingRecord['source_index'] : null;
+            $existingContextKey = normalizeContextKey((string)($existingRecord['context_key'] ?? ''));
+            $existingStage = strtolower(trim((string)($existingRecord['record_stage'] ?? 'synthesis')));
+            if ($existingStage !== 'evidence') {
+                $existingStage = 'synthesis';
+            }
+            $existingKey = buildCheckRecordKey(['topic_key' => $existingTopic], $existingType, $existingSourceIndex, $existingContextKey, $existingStage);
+            if ($existingKey !== '|') {
+                $processed[$existingKey] = true;
+                $records[] = $existingRecord;
+            }
+        }
+    }
+
+    $aborted = false;
+    $eligibleTotal = 0;
+    foreach ($inv as $item) {
+        if (($item['category'] ?? '') === $category && !empty($item['found']) && !empty($item['full_path'])) {
+            if ($topicKeyFilter === '' || (($item['topic_key'] ?? '') === $topicKeyFilter)) {
+                $eligibleTotal++;
+            }
+        }
+
+        if (function_exists('connection_aborted') && connection_aborted()) {
+            $aborted = true;
+            break;
+        }
+        if (($item['category'] ?? '') !== $category || empty($item['found']) || empty($item['full_path'])) {
+            continue;
+        }
+        if ($topicKeyFilter !== '' && (($item['topic_key'] ?? '') !== $topicKeyFilter)) {
+            continue;
+        }
+
+        $fullPath = (string)$item['full_path'];
+        $type = 'context_entry';
+        // Keep explicit occurrence-scoped mode on records. Canonical file writes are
+        // blocked for occurrence-scoped results at apply time.
+        $effectiveContextKey = $occurrenceContext
+            ? 'occurrence'
+            : $contextKey;
+        $synthesisSourceIndex = $sourceIndex;
+        $recordKey = buildCheckRecordKey($item, $type, $synthesisSourceIndex, $effectiveContextKey, 'synthesis');
+        if (isset($processed[$recordKey])) {
+            continue;
+        }
+        $previousText = @file_get_contents($item['full_path']);
+        if ($previousText === false) $previousText = '';
+        $previousText = stripAuthorityUpdateGuidanceNotesFromEntry((string)$previousText);
+        $item['type'] = $type;
+
+        // Announce exactly which topic is currently being worked on BEFORE
+        // doing any (possibly slow) work for it, so a concurrent status poll
+        // during the run sees real, specific progress instead of a frozen or
+        // meaningless counter.
+        $activityRun = $existingRun;
+        $activityRun['jurisdiction'] = $jKey;
+        $activityRun['level'] = $layer;
+        $activityRun['category'] = $category;
+        $activityRun['status'] = 'running';
+        $activityRun['records'] = $records;
+        $activityRun['record_count'] = count($records);
+        $activityRun['completed_count'] = countDistinctSynthesizedTopics($records);
+        $activityRun['total_count'] = count($inv);
+        $activityRun['current_activity'] = [
+            'stage' => 'evidence',
+            'topic_key' => (string)$item['topic_key'],
+            'category' => $category,
+        ];
+        $activityRun['updated_at'] = date('c');
+        saveCheckRun($jKey, $layer, $activityRun);
+
+        if ($runMode !== 'synthesis_only') {
+            foreach ($sourcesConsulted as $consultedSource) {
+                if (!is_array($consultedSource)) continue;
+                $consultedSourceIndex = isset($consultedSource['source_index']) && is_numeric($consultedSource['source_index']) ? (int)$consultedSource['source_index'] : $sourceIndex;
+                if ($consultedSourceIndex === null) continue;
+
+                $evidenceKey = buildCheckRecordKey($item, $type, $consultedSourceIndex, $effectiveContextKey, 'evidence');
+                if (isset($processed[$evidenceKey])) {
+                    continue;
+                }
+
+                $sourceTopicKeys = sourceTopicKeysForSource($consultedSource);
+                $topicKeyLower = strtolower(trim((string)($item['topic_key'] ?? '')));
+                $signalContext = normalizeSourceContextText($consultedSource);
+                $signalTokens = tokenizeSourceContext($signalContext);
+                $matchScore = 0;
+                if (!empty($sourceTopicKeys)) {
+                    $matchScore = in_array($topicKeyLower, $sourceTopicKeys, true) ? 10 : 0;
+                } elseif (!empty($signalTokens)) {
+                    $matchScore = scoreInventoryItemAgainstSource($item, $signalTokens, $signalContext);
+                }
+                $isRelevant = $matchScore > 0;
+
+                $evidenceCheckedAt = date('c');
+                $evidenceRecordId = 'chk_' . substr(hash('sha256', $jKey . '|' . $layer . '|evidence|' . $item['topic_key'] . '|' . $consultedSourceIndex . '|' . microtime(true)), 0, 20);
+                $records[] = [
+                    'record_id' => $evidenceRecordId,
+                    'record_stage' => 'evidence',
+                    'source_index' => $consultedSourceIndex,
+                    'context_key' => $effectiveContextKey,
+                    'checked_at' => $evidenceCheckedAt,
+                    'jurisdiction' => $jKey,
+                    'level' => $layer,
+                    'entity' => [
+                        'type' => $type,
+                        'topic_key' => (string)$item['topic_key'],
+                        'path' => (string)$item['full_path'],
+                    ],
+                    'source_evidence' => [
+                        'citation' => (string)($consultedSource['citation'] ?? ''),
+                        'url' => (string)($consultedSource['url'] ?? ''),
+                        'topic_keys' => $sourceTopicKeys,
+                        'relevance_score' => $matchScore,
+                        'is_relevant' => $isRelevant,
+                    ],
+                    'sources_consulted' => [$consultedSource],
+                    'previous_text' => $previousText,
+                    'recommended_text' => $previousText,
+                    'accepted_text' => $previousText,
+                    'context_entry_parameters' => [],
+                    'risk_classification' => 'low_risk',
+                    'confidence' => $isRelevant ? 0.9 : 0.3,
+                    'decision' => 'deferred',
+                    'decision_notes' => $isRelevant
+                        ? 'Evidence relevance identified for this topic/source pair.'
+                        : 'Evidence relevance uncertain; source did not clearly map to this topic.',
+                    'reviewed_by' => [
+                        'uid' => (int)($_SESSION['uid'] ?? 0),
+                        'email' => (string)($_SESSION['user_email'] ?? ''),
+                        'role' => 'system',
+                    ],
+                    'reviewed_at' => $evidenceCheckedAt,
+                    'provider' => (string)$ai_provider,
+                    'model' => (string)$modelForLegal,
+                    'prompt_version' => (string)$ai_prompt_version,
+                    'token_usage' => [
+                        'input_tokens' => 0,
+                        'output_tokens' => 0,
+                        'estimated_cost_usd' => 0,
+                    ],
+                    'auto_applied' => false,
+                    'evidence' => [[
+                        'type' => 'source',
+                        'path_or_url' => (string)($consultedSource['url'] ?? ''),
+                        'notes' => 'Evidence relevance scoring record generated during source verification.',
+                    ]],
+                ];
+                $processed[$evidenceKey] = true;
+            }
+        }
+
+        if ($runMode === 'evidence_only') {
+            // Source verification is a distinct concern from language
+            // synthesis: this is a fast, no-AI relevance-checking pass only.
+            // Persist progress and move on without generating any recommended
+            // text or creating a synthesis record for this topic.
+            $evidenceOnlyRun = $existingRun;
+            $evidenceOnlyRun['jurisdiction'] = $jKey;
+            $evidenceOnlyRun['level'] = $layer;
+            $evidenceOnlyRun['category'] = $category;
+            $evidenceOnlyRun['status'] = 'running';
+            $evidenceOnlyRun['records'] = $records;
+            $evidenceOnlyRun['record_count'] = count($records);
+            $evidenceOnlyRun['completed_count'] = countDistinctTopicsWithEvidence($records);
+            $evidenceOnlyRun['total_count'] = count($inv);
+            $evidenceOnlyRun['current_activity'] = [
+                'stage' => 'evidence',
+                'topic_key' => (string)$item['topic_key'],
+                'category' => $category,
+                'completed_at' => date('c'),
+            ];
+            $evidenceOnlyRun['updated_at'] = date('c');
+            saveCheckRun($jKey, $layer, $evidenceOnlyRun);
+            continue;
+        }
+
+        $recommendationContext = buildRecommendationContext($item, $rules, $jKey, $layer);
+
+        // This is the slow step (one AI request per topic). Save a marker
+        // naming the exact topic being synthesized right now so polling
+        // during the wait shows specific, real progress rather than a vague
+        // "still working" message.
+        $synthesizingRun = $existingRun;
+        $synthesizingRun['jurisdiction'] = $jKey;
+        $synthesizingRun['level'] = $layer;
+        $synthesizingRun['category'] = $category;
+        $synthesizingRun['status'] = 'running';
+        $synthesizingRun['records'] = $records;
+        $synthesizingRun['record_count'] = count($records);
+        $synthesizingRun['completed_count'] = countDistinctSynthesizedTopics($records);
+        $synthesizingRun['total_count'] = count($inv);
+        $synthesizingRun['current_activity'] = [
+            'stage' => 'synthesis',
+            'topic_key' => (string)$item['topic_key'],
+            'category' => $category,
+        ];
+        $synthesizingRun['updated_at'] = date('c');
+        saveCheckRun($jKey, $layer, $synthesizingRun);
+
+        $recommendation = buildRecommendationWithClaudeFallback($previousText, $item, $sourcesConsulted, $rules, $recommendationContext);
+        $recommendedTextClean = stripAuthorityUpdateGuidanceNotesFromEntry((string)($recommendation['text'] ?? ''));
+
+        $checkedAt = date('c');
+        $recordId = 'chk_' . substr(hash('sha256', $jKey . '|' . $layer . '|' . $item['topic_key'] . '|' . $type . '|' . microtime(true)), 0, 20);
+        $records[] = [
+            'record_id' => $recordId,
+            'record_stage' => 'synthesis',
+            'source_index' => $synthesisSourceIndex,
+            'context_key' => $effectiveContextKey,
+            'checked_at' => $checkedAt,
+            'jurisdiction' => $jKey,
+            'level' => $layer,
+            'entity' => [
+                'type' => $type,
+                'topic_key' => (string)$item['topic_key'],
+                'path' => (string)$item['full_path'],
+            ],
+            'sources_consulted' => $sourcesConsulted,
+            'previous_text' => $previousText,
+            'recommended_text' => $recommendedTextClean,
+            'accepted_text' => $recommendedTextClean,
+            'context_entry_parameters' => (array)($recommendationContext['context_entry_parameters'] ?? []),
+            'risk_classification' => $recommendation['risk'],
+            'confidence' => $recommendation['confidence'],
+            'decision' => 'deferred',
+            'decision_notes' => $recommendation['notes'],
+            'reviewed_by' => [
+                'uid' => (int)($_SESSION['uid'] ?? 0),
+                'email' => (string)($_SESSION['user_email'] ?? ''),
+                'role' => 'system',
+            ],
+            'reviewed_at' => $checkedAt,
+            'provider' => (string)$ai_provider,
+            'model' => (string)$modelForLegal,
+            'prompt_version' => (string)$ai_prompt_version,
+            'token_usage' => [
+                'input_tokens' => 0,
+                'output_tokens' => 0,
+                'estimated_cost_usd' => 0,
+            ],
+            'auto_applied' => false,
+            'evidence' => [[
+                'type' => 'other',
+                'path_or_url' => 'phase1-skeleton://placeholder',
+                'notes' => 'No external fetch performed in Phase 1 skeleton mode.'
+            ]],
+        ];
+
+        $processed[$recordKey] = true;
+        $currentRun = $existingRun;
+        $currentRun['run_id'] = (string)($currentRun['run_id'] ?? '');
+        $currentRun['checked_at'] = (string)($currentRun['checked_at'] ?? date('c'));
+        $currentRun['jurisdiction'] = $jKey;
+        $currentRun['level'] = $layer;
+        $currentRun['category'] = $category;
+        $currentRun['topic_key'] = $topicKeyFilter;
+        $currentRun['source_index'] = $existingRun['source_index'] ?? null;
+        $currentRun['context_key'] = $contextKey;
+        $currentRun['status'] = 'running';
+        $currentRun['records'] = $records;
+        $currentRun['record_count'] = count($records);
+        $currentRun['completed_count'] = countDistinctSynthesizedTopics($records);
+        $currentRun['total_count'] = count($inv);
+        $currentRun['current_activity'] = [
+            'stage' => 'synthesis',
+            'topic_key' => (string)$item['topic_key'],
+            'category' => $category,
+            'completed_at' => date('c'),
+        ];
+        $currentRun['updated_at'] = date('c');
+        saveCheckRun($jKey, $layer, $currentRun);
+    }
+
+    return [
+        'records' => $records,
+        'aborted' => $aborted,
+        'processed_count' => count($records),
+        'total_count' => $eligibleTotal,
+    ];
+}
+
+function tkmParseTopicKey(string $raw): array
+{
+    $key = strtolower(trim($raw));
+    if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', $key)) {
+        return ['ok' => false, 'error' => 'Invalid topic_key format. Expected category/subtopic.'];
+    }
+    [$category, $subKey] = explode('/', $key, 2);
+    return [
+        'ok' => true,
+        'topic_key' => $key,
+        'category' => $category,
+        'sub_key' => $subKey,
+    ];
+}
+
+function tkmParseTopicCategory(string $raw): array
+{
+    $category = strtolower(trim($raw));
+    if (!preg_match('/^[a-z0-9_\-]+$/', $category)) {
+        return ['ok' => false, 'error' => 'Invalid topic format. Expected a single topic/category key.'];
+    }
+    return [
+        'ok' => true,
+        'category' => $category,
+        'topic_key' => $category,
+    ];
+}
+
+function tkmCategoryFiles(string $base, string $jKey, string $category): array
+{
+    $dir = rtrim($base, '/') . '/jurisdictions/' . $jKey . '/' . $category;
+    if (!is_dir($dir)) return [];
+
+    $files = [];
+    foreach (scandir($dir) ?: [] as $name) {
+        if ($name === '.' || $name === '..') continue;
+        $full = $dir . '/' . $name;
+        if (!is_file($full)) continue;
+        $files[] = [
+            'full_path' => $full,
+            'rel_path' => 'jurisdictions/' . $jKey . '/' . $category . '/' . $name,
+            'name' => $name,
+            'jurisdiction' => $jKey,
+            'category' => $category,
+        ];
+    }
+
+    usort($files, static function ($a, $b) {
+        return strcmp((string)$a['name'], (string)$b['name']);
+    });
+
+    return $files;
+}
+
+function tkmRewriteRulesTopicPrefix(string $base, string $oldPrefix, ?string $newPrefix, bool $apply): array
+{
+    $result = [
+        'files_touched' => 0,
+        'references_changed' => 0,
+        'files' => [],
+        'errors' => [],
+    ];
+
+    $oldPrefix = strtolower(trim($oldPrefix));
+    $newPrefix = $newPrefix === null ? null : strtolower(trim($newPrefix));
+    if ($oldPrefix === '') return $result;
+
+    foreach (tkmJurisdictionsForBase($base) as $jKey) {
+        $path = rtrim($base, '/') . '/jurisdictions/' . $jKey . '/rules.json';
+        if (!is_file($path)) continue;
+
+        $raw = @file_get_contents($path);
+        $rules = is_string($raw) ? json_decode($raw, true) : null;
+        if (!is_array($rules)) continue;
+        if (!is_array($rules['sources'] ?? null)) continue;
+
+        $changed = false;
+        $localRefs = 0;
+
+        foreach ($rules['sources'] as $idx => $src) {
+            $keys = is_array($src['topic_keys'] ?? null) ? $src['topic_keys'] : [];
+            if (empty($keys)) continue;
+
+            $next = [];
+            foreach ($keys as $k) {
+                $kn = strtolower(trim((string)$k));
+                if ($kn === '') continue;
+                $replace = false;
+                $suffix = '';
+                if ($kn === $oldPrefix) {
+                    $replace = true;
+                } elseif (str_starts_with($kn, $oldPrefix . '/')) {
+                    $replace = true;
+                    $suffix = substr($kn, strlen($oldPrefix));
+                }
+
+                if ($replace) {
+                    $localRefs++;
+                    $changed = true;
+                    if ($newPrefix !== null) {
+                        $next[] = $newPrefix . $suffix;
+                    }
+                } else {
+                    $next[] = $kn;
+                }
+            }
+
+            $next = array_values(array_unique(array_filter(array_map(static function ($v) {
+                return trim((string)$v);
+            }, $next), static function ($v) {
+                return $v !== '';
+            })));
+            $rules['sources'][$idx]['topic_keys'] = $next;
+        }
+
+        if (!$changed) continue;
+
+        $result['files_touched']++;
+        $result['references_changed'] += $localRefs;
+        $result['files'][] = $path;
+
+        if ($apply) {
+            $encoded = json_encode($rules, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+            if (!is_string($encoded) || $encoded === '' || @file_put_contents($path, $encoded . "\n") === false) {
+                $result['errors'][] = 'Failed writing rules.json for ' . $jKey;
+            }
+        }
+    }
+
+    return $result;
+}
+
+function tkmMoveCategoryFiles(string $base, string $jKey, string $fromCategory, string $toCategory, bool $allowOverwriteFiles): array
+{
+    $result = [
+        'files_copied' => 0,
+        'files_deleted' => 0,
+        'file_skips' => [],
+        'files' => [],
+    ];
+
+    $fromDir = rtrim($base, '/') . '/jurisdictions/' . $jKey . '/' . $fromCategory;
+    $toDir = rtrim($base, '/') . '/jurisdictions/' . $jKey . '/' . $toCategory;
+    if (!is_dir($fromDir)) {
+        return $result;
+    }
+    if (!is_dir($toDir)) {
+        @mkdir($toDir, 0775, true);
+    }
+
+    foreach (tkmCategoryFiles($base, $jKey, $fromCategory) as $file) {
+        $src = (string)($file['full_path'] ?? '');
+        $name = (string)($file['name'] ?? '');
+        $dst = $toDir . '/' . $name;
+        if ($src === '' || $name === '') continue;
+
+        $result['files'][] = ['src' => $src, 'dst' => $dst];
+        if (is_file($dst) && !$allowOverwriteFiles) {
+            $result['file_skips'][] = ['src' => $src, 'dst' => $dst, 'reason' => 'exists'];
+            continue;
+        }
+        if (is_file($dst) && $allowOverwriteFiles) {
+            @unlink($dst);
+        }
+        if (@copy($src, $dst)) {
+            $result['files_copied']++;
+            if (@unlink($src)) {
+                $result['files_deleted']++;
+            }
+        } else {
+            $result['file_skips'][] = ['src' => $src, 'dst' => $dst, 'reason' => 'copy_failed'];
+        }
+    }
+
+    if (@is_dir($fromDir)) {
+        $remaining = array_diff(scandir($fromDir) ?: [], ['.', '..']);
+        if (empty($remaining)) {
+            @rmdir($fromDir);
+        }
+    }
+
+    return $result;
+}
+
+function tkmDeleteCategoryFiles(string $base, string $jKey, string $category): array
+{
+    $result = [
+        'files_deleted' => 0,
+        'files' => [],
+    ];
+
+    foreach (tkmCategoryFiles($base, $jKey, $category) as $file) {
+        $src = (string)($file['full_path'] ?? '');
+        if ($src === '') continue;
+        $result['files'][] = $src;
+        if (@unlink($src)) {
+            $result['files_deleted']++;
+        }
+    }
+
+    $dir = rtrim($base, '/') . '/jurisdictions/' . $jKey . '/' . $category;
+    if (@is_dir($dir)) {
+        $remaining = array_diff(scandir($dir) ?: [], ['.', '..']);
+        if (empty($remaining)) {
+            @rmdir($dir);
+        }
+    }
+
+    return $result;
+}
+
+function tkmFlag(array $params, string $key, bool $default = false): bool
+{
+    if (!array_key_exists($key, $params)) {
+        return $default;
+    }
+    $v = $params[$key];
+    if (is_bool($v)) return $v;
+    if (is_numeric($v)) return ((int)$v) !== 0;
+    $s = strtolower(trim((string)$v));
+    if ($s === '') return $default;
+    return in_array($s, ['1', 'true', 'yes', 'on', 'y'], true);
+}
+
+function tkmLayerBases(string $layer): array
+{
+    $resolved = ($layer === 'system') ? 'system' : 'author';
+    $writeBase = ($resolved === 'system') ? systemBase() : authorBase();
+    $readBases = [];
+
+    if ($resolved === 'author') {
+        if ($writeBase !== '') $readBases[] = $writeBase;
+        $sys = systemBase();
+        if ($sys !== '') $readBases[] = $sys;
+    } else {
+        if ($writeBase !== '') $readBases[] = $writeBase;
+    }
+
+    return [
+        'layer' => $resolved,
+        'write_base' => $writeBase,
+        'read_bases' => array_values(array_unique($readBases)),
+        'ok' => $writeBase !== '',
+        'error' => $writeBase !== '' ? '' : 'Layer base path is unavailable.',
+    ];
+}
+
+function tkmJurisdictionsForBase(string $base): array
+{
+    $root = rtrim($base, '/') . '/jurisdictions';
+    if (!is_dir($root)) return [];
+
+    $rows = [];
+    foreach (glob($root . '/*/*', GLOB_ONLYDIR) ?: [] as $path) {
+        $rel = str_replace($root . '/', '', $path);
+        $parts = explode('/', $rel, 3);
+        if (count($parts) !== 2) continue;
+        [$country, $region] = $parts;
+        if (!preg_match('/^[a-z0-9_\-]+$/', $country)) continue;
+        if (!preg_match('/^[a-z0-9_\-]+$/', $region)) continue;
+        $rows[] = $country . '/' . $region;
+    }
+
+    $rows = array_values(array_unique($rows));
+    sort($rows, SORT_STRING);
+    return $rows;
+}
+
+function tkmTopicFiles(string $base, string $jKey, string $topicKey): array
+{
+    $parsed = tkmParseTopicKey($topicKey);
+    if (empty($parsed['ok'])) return [];
+
+    $dir = rtrim($base, '/') . '/jurisdictions/' . $jKey . '/' . $parsed['category'];
+    if (!is_dir($dir)) return [];
+
+    $sub = $parsed['sub_key'];
+    $files = [];
+    foreach (scandir($dir) ?: [] as $name) {
+        if ($name === '.' || $name === '..') continue;
+        if (!preg_match('/^' . preg_quote($sub, '/') . '\.md$/', $name)) {
+            continue;
+        }
+        $full = $dir . '/' . $name;
+        if (!is_file($full)) continue;
+        $files[] = [
+            'full_path' => $full,
+            'rel_path' => 'jurisdictions/' . $jKey . '/' . $parsed['category'] . '/' . $name,
+            'name' => $name,
+            'jurisdiction' => $jKey,
+            'category' => $parsed['category'],
+        ];
+    }
+
+    usort($files, static function ($a, $b) {
+        return strcmp((string)$a['name'], (string)$b['name']);
+    });
+
+    return $files;
+}
+
+function tkmMutateRulesForBase(string $base, string $oldTopicKey, ?string $newTopicKey, bool $apply): array
+{
+    $result = [
+        'files_touched' => 0,
+        'references_changed' => 0,
+        'files' => [],
+        'errors' => [],
+    ];
+
+    foreach (tkmJurisdictionsForBase($base) as $jKey) {
+        $path = rtrim($base, '/') . '/jurisdictions/' . $jKey . '/rules.json';
+        if (!is_file($path)) continue;
+
+        $raw = @file_get_contents($path);
+        $rules = is_string($raw) ? json_decode($raw, true) : null;
+        if (!is_array($rules)) continue;
+        if (!is_array($rules['sources'] ?? null)) continue;
+
+        $changed = false;
+        $localRefs = 0;
+
+        foreach ($rules['sources'] as $idx => $src) {
+            $keys = is_array($src['topic_keys'] ?? null) ? $src['topic_keys'] : [];
+            if (empty($keys)) continue;
+
+            $next = [];
+            foreach ($keys as $k) {
+                $kn = strtolower(trim((string)$k));
+                if ($kn === $oldTopicKey) {
+                    $localRefs++;
+                    $changed = true;
+                    if ($newTopicKey !== null) {
+                        $next[] = $newTopicKey;
+                    }
+                } else {
+                    $next[] = (string)$k;
+                }
+            }
+            $next = array_values(array_unique(array_filter(array_map(static function ($v) {
+                return trim((string)$v);
+            }, $next), static function ($v) {
+                return $v !== '';
+            })));
+            $rules['sources'][$idx]['topic_keys'] = $next;
+        }
+
+        if (!$changed) continue;
+
+        $result['files_touched']++;
+        $result['references_changed'] += $localRefs;
+        $result['files'][] = $path;
+
+        if ($apply) {
+            $encoded = json_encode($rules, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+            if (!is_string($encoded) || $encoded === '' || @file_put_contents($path, $encoded . "\n") === false) {
+                $result['errors'][] = 'Failed writing rules.json for ' . $jKey;
+            }
+        }
+    }
+
+    return $result;
+}
+
+function tkmDependencySummary(string $topicKey, string $jurisdiction = ''): array
+{
+    $jKey = strtolower(trim($jurisdiction));
+    if ($jKey === '') $jKey = ownJurisdiction();
+    $dep = getDependencyIndexCached(false, $jKey);
+    $resources = is_array($dep['resources'] ?? null) ? $dep['resources'] : [];
+
+    foreach ($resources as $res) {
+        if ((string)($res['topic_key'] ?? '') !== $topicKey) continue;
+        return [
+            'topic_key' => $topicKey,
+            'refs' => (int)($res['ref_count'] ?? 0),
+            'docs_count' => (int)($res['docs_count'] ?? 0),
+        ];
+    }
+
+    return [
+        'topic_key' => $topicKey,
+        'refs' => 0,
+        'docs_count' => 0,
+    ];
+}
+
+function tkmPreviewMutation(array $params, string $operation): array
+{
+    $operation = ($operation === 'retire') ? 'retire' : 'rename';
+    $scope = (strtolower(trim((string)($params['mutation_scope'] ?? 'subtopic'))) === 'topic') ? 'topic' : 'subtopic';
+
+    $from = null;
+    $fromCategory = null;
+    if ($scope === 'topic') {
+        $fromCategory = tkmParseTopicCategory((string)($params['from_topic_key'] ?? $params['topic_key'] ?? ''));
+        if (empty($fromCategory['ok'])) return ['ok' => false, 'error' => $fromCategory['error'] ?? 'Invalid source topic key'];
+        $from = $fromCategory;
+    } else {
+        $from = tkmParseTopicKey((string)($params['from_topic_key'] ?? $params['topic_key'] ?? ''));
+        if (empty($from['ok'])) return ['ok' => false, 'error' => $from['error'] ?? 'Invalid source topic key'];
+    }
+
+    $to = null;
+    $toCategory = null;
+    if ($operation === 'rename') {
+        if ($scope === 'subtopic') {
+            $to = tkmParseTopicKey((string)($params['to_topic_key'] ?? ''));
+            if (empty($to['ok'])) return ['ok' => false, 'error' => $to['error'] ?? 'Invalid destination topic key'];
+        } else {
+            $toCategory = tkmParseTopicCategory((string)($params['to_topic_key'] ?? ''));
+            if (empty($toCategory['ok'])) return ['ok' => false, 'error' => $toCategory['error'] ?? 'Invalid destination topic key'];
+        }
+    }
+
+    $allowManifest = tkmFlag($params, 'allow_overwrite_manifest', false);
+    $allowCatalog = tkmFlag($params, 'allow_overwrite_catalog', false);
+    $allowFiles = tkmFlag($params, 'allow_overwrite_files', false);
+    $deleteFiles = tkmFlag($params, 'delete_files', false);
+
+    $manifest = loadManifest();
+    $topicCategories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
+    if ($scope === 'topic') {
+        $oldExists = isset($topicCategories[$from['category']]);
+        if (!$oldExists) {
+            return ['ok' => false, 'error' => 'Source topic not found in manifest: ' . $from['category']];
+        }
+    } else {
+        $oldExists = isset($topicCategories[$from['category']]['topic_keys'][$from['sub_key']]);
+        if (!$oldExists) {
+            return ['ok' => false, 'error' => 'Source topic key not found in manifest: ' . $from['topic_key']];
+        }
+    }
+
+    $newExists = false;
+    if ($operation === 'rename' && $scope === 'subtopic' && $to !== null) {
+        $newExists = isset($topicCategories[$to['category']]['topic_keys'][$to['sub_key']]);
+    }
+    if ($operation === 'rename' && $scope === 'topic' && $toCategory !== null) {
+        $newExists = isset($topicCategories[$toCategory['category']]);
+    }
+
+    $catalog = loadContextEntryCatalog();
+    $topicOverrides = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
+    $catalogCollision = $operation === 'rename' && $scope === 'subtopic' && $to !== null && isset($topicOverrides[$to['topic_key']]) && isset($topicOverrides[$from['topic_key']]) && !$allowCatalog;
+    if ($operation === 'rename' && $scope === 'topic' && $toCategory !== null && isset($topicOverrides[$toCategory['topic_key']]) && isset($topicOverrides[$from['category'] . '/' . $from['sub_key']]) && !$allowCatalog) {
+        $catalogCollision = true;
+    }
+
+    $layerInfo = tkmLayerBases((string)($params['layer'] ?? 'author'));
+    if (empty($layerInfo['ok'])) return ['ok' => false, 'error' => $layerInfo['error'] ?? 'Invalid layer'];
+
+    $jurisdictions = tkmJurisdictionsForBase((string)$layerInfo['write_base']);
+    $filePlan = [];
+    $fileCollisions = [];
+    if ($operation === 'rename' && $scope === 'subtopic' && $to !== null) {
+        foreach ($jurisdictions as $jKey) {
+            foreach (tkmTopicFiles((string)$layerInfo['write_base'], $jKey, $from['topic_key']) as $row) {
+                $suffix = substr((string)$row['name'], strlen($from['sub_key']));
+                $dstName = $to['sub_key'] . $suffix;
+                $dstDir = rtrim((string)$layerInfo['write_base'], '/') . '/jurisdictions/' . $jKey . '/' . $to['category'];
+                $dst = $dstDir . '/' . $dstName;
+                $exists = is_file($dst);
+                $filePlan[] = [
+                    'layer' => $layerInfo['layer'],
+                    'jurisdiction' => $jKey,
+                    'src' => $row['full_path'],
+                    'dst' => $dst,
+                    'dst_exists' => $exists,
+                ];
+                if ($exists && !$allowFiles) {
+                    $fileCollisions[] = $dst;
+                }
+            }
+        }
+    } elseif ($operation === 'rename' && $scope === 'topic' && $toCategory !== null) {
+        foreach ($jurisdictions as $jKey) {
+            foreach (tkmCategoryFiles((string)$layerInfo['write_base'], $jKey, $from['category']) as $row) {
+                $dstDir = rtrim((string)$layerInfo['write_base'], '/') . '/jurisdictions/' . $jKey . '/' . $toCategory['category'];
+                $dst = $dstDir . '/' . (string)$row['name'];
+                $exists = is_file($dst);
+                $filePlan[] = [
+                    'layer' => $layerInfo['layer'],
+                    'jurisdiction' => $jKey,
+                    'src' => $row['full_path'],
+                    'dst' => $dst,
+                    'dst_exists' => $exists,
+                ];
+                if ($exists && !$allowFiles) {
+                    $fileCollisions[] = $dst;
+                }
+            }
+        }
+    }
+
+    $blockers = [];
+    if ($operation === 'rename' && $scope === 'subtopic' && $newExists && !$allowManifest) {
+        $blockers[] = 'Target topic exists in manifest and allow_overwrite_manifest is false.';
+    }
+    if ($operation === 'rename' && $scope === 'topic' && $newExists && !$allowManifest) {
+        $blockers[] = 'Target topic exists in manifest and allow_overwrite_manifest is false.';
+    }
+    if ($catalogCollision) {
+        $blockers[] = 'Target topic override exists in catalog and allow_overwrite_catalog is false.';
+    }
+    if (!empty($fileCollisions)) {
+        $blockers[] = 'Target files exist and allow_overwrite_files is false.';
+    }
+
+    $rulesPlan = tkmMutateRulesForBase(
+        (string)$layerInfo['write_base'],
+        ($scope === 'topic') ? (string)$from['category'] : $from['topic_key'],
+        ($operation === 'rename' && $scope === 'subtopic' && $to !== null) ? $to['topic_key'] : null,
+        false
+    );
+    if ($operation === 'rename' && $scope === 'topic' && $toCategory !== null) {
+        $rulesPlan = tkmRewriteRulesTopicPrefix((string)$layerInfo['write_base'], $from['category'], $toCategory['category'], false);
+    } elseif ($operation === 'retire' && $scope === 'topic') {
+        $rulesPlan = tkmRewriteRulesTopicPrefix((string)$layerInfo['write_base'], $from['category'], null, false);
+    }
+
+    return [
+        'ok' => empty($blockers),
+        'can_apply' => empty($blockers),
+        'operation' => $operation,
+        'mutation_scope' => $scope,
+        'from_topic_key' => $from['topic_key'],
+        'to_topic_key' => ($operation === 'rename' && $scope === 'subtopic' && $to !== null) ? $to['topic_key'] : (($operation === 'rename' && $scope === 'topic' && $toCategory !== null) ? $toCategory['topic_key'] : null),
+        'flags' => [
+            'allow_overwrite_manifest' => $allowManifest,
+            'allow_overwrite_catalog' => $allowCatalog,
+            'allow_overwrite_files' => $allowFiles,
+            'delete_files' => $deleteFiles,
+        ],
+        'blockers' => $blockers,
+        'manifest' => [
+            'old_exists' => $oldExists,
+            'new_exists' => $newExists,
+        ],
+        'catalog' => [
+            'old_override_exists' => isset($topicOverrides[$from['topic_key']]),
+            'new_override_exists' => ($operation === 'rename' && $scope === 'subtopic' && $to !== null) ? isset($topicOverrides[$to['topic_key']]) : (($operation === 'rename' && $scope === 'topic' && $toCategory !== null) ? isset($topicOverrides[$toCategory['topic_key']]) : false),
+        ],
+        'file_plan' => $filePlan,
+        'rules_plan' => $rulesPlan,
+        'dependency' => [
+            'from' => tkmDependencySummary(($scope === 'topic') ? $from['category'] : $from['topic_key'], (string)($params['jurisdiction'] ?? '')),
+            'to' => ($operation === 'rename' && $scope === 'subtopic' && $to !== null) ? tkmDependencySummary($to['topic_key'], (string)($params['jurisdiction'] ?? '')) : (($operation === 'rename' && $scope === 'topic' && $toCategory !== null) ? tkmDependencySummary($toCategory['topic_key'], (string)($params['jurisdiction'] ?? '')) : null),
+        ],
+    ];
+}
+
+function tkmApplyMutation(array $params, string $operation): array
+{
+    $preview = tkmPreviewMutation($params, $operation);
+    if (empty($preview['ok']) || empty($preview['can_apply'])) {
+        return [
+            'ok' => false,
+            'error' => 'Mutation blocked by preview checks.',
+            'preview' => $preview,
+        ];
+    }
+
+    $operation = $preview['operation'];
+    $scope = (string)($preview['mutation_scope'] ?? 'subtopic');
+    $fromKey = (string)$preview['from_topic_key'];
+    $toKey = (string)($preview['to_topic_key'] ?? '');
+    $deleteFiles = !empty($preview['flags']['delete_files']);
+    $allowFiles = !empty($preview['flags']['allow_overwrite_files']);
+
+    $from = ($scope === 'topic') ? tkmParseTopicCategory($fromKey) : tkmParseTopicKey($fromKey);
+    $to = ($operation === 'rename' && $scope === 'subtopic') ? tkmParseTopicKey($toKey) : ['ok' => false];
+    $toCategory = ($operation === 'rename' && $scope === 'topic') ? tkmParseTopicCategory($toKey) : ['ok' => false];
+
+    $manifest = loadManifest();
+    $cats = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
+    $oldDesc = ($scope === 'topic')
+        ? (string)($cats[$from['category']]['description'] ?? '')
+        : (string)($cats[$from['category']]['topic_keys'][$from['sub_key']] ?? '');
+
+    if ($operation === 'rename' && $scope === 'subtopic' && !empty($to['ok'])) {
+        if (!isset($cats[$to['category']]) || !is_array($cats[$to['category']])) {
+            $targetCategoryDescription = trim((string)($params['target_category_description'] ?? ''));
+            $fallbackDescription = (string)($cats[$from['category']]['description'] ?? '');
+            $cats[$to['category']] = [
+                'description' => $targetCategoryDescription !== '' ? $targetCategoryDescription : $fallbackDescription,
+                'topic_keys' => [],
+            ];
+        }
+        if (!is_array($cats[$to['category']]['topic_keys'] ?? null)) {
+            $cats[$to['category']]['topic_keys'] = [];
+        }
+        $cats[$to['category']]['topic_keys'][$to['sub_key']] = $oldDesc;
+    }
+    if ($operation === 'rename' && $scope === 'topic' && !empty($toCategory['ok'])) {
+        if (!isset($cats[$toCategory['category']]) || !is_array($cats[$toCategory['category']])) {
+            $cats[$toCategory['category']] = [
+                'description' => (string)($cats[$from['category']]['description'] ?? ''),
+                'topic_keys' => [],
+            ];
+        }
+        if (!is_array($cats[$toCategory['category']]['topic_keys'] ?? null)) {
+            $cats[$toCategory['category']]['topic_keys'] = [];
+        }
+        foreach (($cats[$from['category']]['topic_keys'] ?? []) as $subKey => $desc) {
+            $cats[$toCategory['category']]['topic_keys'][$subKey] = $desc;
+        }
+        $cats[$toCategory['category']]['description'] = (string)($cats[$from['category']]['description'] ?? '');
+    }
+    if ($scope === 'topic') {
+        unset($cats[$from['category']]);
+    } else {
+        unset($cats[$from['category']]['topic_keys'][$from['sub_key']]);
+    }
+
+    if ($scope === 'subtopic' && is_array($cats[$from['category']]['topic_keys'] ?? null)) {
+        ksort($cats[$from['category']]['topic_keys']);
+    }
+    if ($operation === 'rename' && $scope === 'subtopic' && !empty($to['ok']) && is_array($cats[$to['category']]['topic_keys'] ?? null)) {
+        ksort($cats[$to['category']]['topic_keys']);
+    }
+    ksort($cats);
+    $manifest['topic_categories'] = $cats;
+
+    if (!saveManifest($manifest)) {
+        return ['ok' => false, 'error' => 'Failed to save manifest.json'];
+    }
+
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    $catalog = loadContextEntryCatalog();
+    if (!is_array($catalog)) {
+        $catalog = ['schema_version' => '1.0', 'defaults' => [], 'category_defaults' => [], 'topic_overrides' => []];
+    }
+    if (!is_array($catalog['topic_overrides'] ?? null)) {
+        $catalog['topic_overrides'] = [];
+    }
+    if (!is_array($catalog['category_defaults'] ?? null)) {
+        $catalog['category_defaults'] = [];
+    }
+
+    if ($scope === 'topic') {
+        if ($operation === 'rename' && !empty($toCategory['ok'])) {
+            if (isset($catalog['category_defaults'][$from['category']])) {
+                $catalog['category_defaults'][$toCategory['category']] = $catalog['category_defaults'][$from['category']];
+                unset($catalog['category_defaults'][$from['category']]);
+            }
+
+            $nextOverrides = [];
+            foreach ($catalog['topic_overrides'] as $topicKey => $override) {
+                $parsedTopic = tkmParseTopicKey((string)$topicKey);
+                if (empty($parsedTopic['ok']) || $parsedTopic['category'] !== $from['category']) {
+                    $nextOverrides[$topicKey] = $override;
+                    continue;
+                }
+                $nextOverrides[$toCategory['category'] . '/' . $parsedTopic['sub_key']] = $override;
+            }
+            $catalog['topic_overrides'] = $nextOverrides;
+        } elseif ($operation === 'retire') {
+            unset($catalog['category_defaults'][$from['category']]);
+            foreach (array_keys($catalog['topic_overrides']) as $topicKey) {
+                $parsedTopic = tkmParseTopicKey((string)$topicKey);
+                if (!empty($parsedTopic['ok']) && $parsedTopic['category'] === $from['category']) {
+                    unset($catalog['topic_overrides'][$topicKey]);
+                }
+            }
+        }
+    }
+
+    if ($operation === 'rename' && $scope === 'subtopic' && !empty($to['ok']) && isset($catalog['topic_overrides'][$fromKey])) {
+        $catalog['topic_overrides'][$toKey] = $catalog['topic_overrides'][$fromKey];
+    }
+    unset($catalog['topic_overrides'][$fromKey]);
+
+    $encodedCatalog = json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    if (!is_string($encodedCatalog) || $encodedCatalog === '' || @file_put_contents($catalogPath, $encodedCatalog . "\n") === false) {
+        return ['ok' => false, 'error' => 'Failed to save context_entry_catalog.json'];
+    }
+
+    $layerInfo = tkmLayerBases((string)($params['layer'] ?? 'author'));
+    $base = (string)$layerInfo['write_base'];
+    $filesCopied = 0;
+    $filesDeleted = 0;
+    $fileSkips = [];
+
+    if ($operation === 'rename' && $scope === 'subtopic' && !empty($to['ok'])) {
+        foreach ((array)$preview['file_plan'] as $f) {
+            $src = (string)($f['src'] ?? '');
+            $dst = (string)($f['dst'] ?? '');
+            if ($src === '' || $dst === '' || !is_file($src)) continue;
+            $dstDir = dirname($dst);
+            if (!is_dir($dstDir)) {
+                @mkdir($dstDir, 0775, true);
+            }
+            if (is_file($dst) && !$allowFiles) {
+                $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'exists'];
+                continue;
+            }
+            if (is_file($dst) && $allowFiles) {
+                @unlink($dst);
+            }
+            if (@copy($src, $dst)) {
+                $filesCopied++;
+            } else {
+                $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'copy_failed'];
+            }
+        }
+    } elseif ($operation === 'rename' && $scope === 'topic' && !empty($toCategory['ok'])) {
+        foreach ((array)$preview['file_plan'] as $f) {
+            $src = (string)($f['src'] ?? '');
+            $dst = (string)($f['dst'] ?? '');
+            if ($src === '' || $dst === '' || !is_file($src)) continue;
+            $dstDir = dirname($dst);
+            if (!is_dir($dstDir)) {
+                @mkdir($dstDir, 0775, true);
+            }
+            if (is_file($dst) && !$allowFiles) {
+                $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'exists'];
+                continue;
+            }
+            if (is_file($dst) && $allowFiles) {
+                @unlink($dst);
+            }
+            if (@copy($src, $dst)) {
+                $filesCopied++;
+                if (@unlink($src)) {
+                    $filesDeleted++;
+                }
+            } else {
+                $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'copy_failed'];
+            }
+        }
+    } elseif ($deleteFiles) {
+        foreach (tkmJurisdictionsForBase($base) as $jKey) {
+            if ($scope === 'topic') {
+                $deleted = tkmDeleteCategoryFiles($base, $jKey, $from['category']);
+                $filesDeleted += (int)($deleted['files_deleted'] ?? 0);
+            } else {
+                foreach (tkmTopicFiles($base, $jKey, $fromKey) as $f) {
+                    if (@unlink((string)$f['full_path'])) {
+                        $filesDeleted++;
+                    }
+                }
+            }
+        }
+    }
+
+    $rulesApplied = tkmMutateRulesForBase($base, ($scope === 'topic') ? $from['category'] : $fromKey, ($operation === 'rename' && $scope === 'subtopic' && !empty($to['ok'])) ? $toKey : null, true);
+    if ($operation === 'rename' && $scope === 'topic' && !empty($toCategory['ok'])) {
+        $rulesApplied = tkmRewriteRulesTopicPrefix($base, $from['category'], $toCategory['category'], true);
+    } elseif ($operation === 'retire' && $scope === 'topic') {
+        $rulesApplied = tkmRewriteRulesTopicPrefix($base, $from['category'], null, true);
+    }
+    if (!empty($rulesApplied['errors'])) {
+        return [
+            'ok' => false,
+            'error' => 'Rules update failed.',
+            'rules_errors' => $rulesApplied['errors'],
+        ];
+    }
+
+    $cacheClear = clearOccurrenceCacheRecords(['topic_key' => $fromKey], false);
+
+    appendAuditLog('topicMutationApply', [
+        'operation' => $operation,
+        'mutation_scope' => $scope,
+        'from_topic_key' => $fromKey,
+        'to_topic_key' => ($operation === 'rename' && $scope === 'subtopic') ? $toKey : (($operation === 'rename' && $scope === 'topic') ? $toCategory['topic_key'] : null),
+        'files_copied' => $filesCopied,
+        'files_deleted' => $filesDeleted,
+        'rules_files_touched' => (int)($rulesApplied['files_touched'] ?? 0),
+        'rules_refs_changed' => (int)($rulesApplied['references_changed'] ?? 0),
+        'cache_matched' => (int)($cacheClear['matched'] ?? 0),
+        'cache_deleted' => (int)($cacheClear['deleted'] ?? 0),
+    ]);
+
+    return [
+        'ok' => true,
+        'operation' => $operation,
+        'mutation_scope' => $scope,
+        'from_topic_key' => $fromKey,
+        'to_topic_key' => ($operation === 'rename' && $scope === 'subtopic') ? $toKey : (($operation === 'rename' && $scope === 'topic') ? $toCategory['topic_key'] : null),
+        'files_copied' => $filesCopied,
+        'files_deleted' => $filesDeleted,
+        'file_skips' => $fileSkips,
+        'rules' => $rulesApplied,
+        'cache_clear' => $cacheClear,
+        'preview' => $preview,
+    ];
+}
+
+// ============================================================================
+// REQUEST ROUTING
+// ============================================================================
+
+$raw    = file_get_contents('php://input');
+$params = json_decode($raw, true);
+if (!is_array($params)) $params = [];
+
+// Merge GET params too (for simple tests)
+$params = array_merge($_GET, $_POST, $params);
+
+$action = $params['action'] ?? '';
+
+switch ($action) {
+
+    // ── READ ACTIONS (require legal_maint) ───────────────────────────────────
+
+    case 'listJurisdictions':
+        requireLegalMaint();
+        jsonExit([
+            'jurisdictions' => allJurisdictions(),
+            'own'           => ownJurisdiction($params),
+        ]);
+
+    case 'getManifest':
+        requireLegalMaint();
+        jsonExit(['manifest' => loadManifest()]);
+
+    case 'getContextEntryCatalogGuidance': {
+            requireLegalMaint();
+
+            $catalog = loadContextEntryCatalog();
+            if (!is_array($catalog)) {
+                $catalog = [];
+            }
+
+            $defaults = filterUserEditableContextEntryParams(is_array($catalog['defaults'] ?? null) ? $catalog['defaults'] : []);
+            $categoryDefaultsRaw = is_array($catalog['category_defaults'] ?? null) ? $catalog['category_defaults'] : [];
+            $categoryDefaults = [];
+            foreach ($categoryDefaultsRaw as $categoryKey => $params) {
+                if (!preg_match('/^[a-z0-9_\-]+$/', (string)$categoryKey)) continue;
+                if (!is_array($params)) continue;
+                $categoryDefaults[(string)$categoryKey] = filterUserEditableContextEntryParams($params);
+            }
+            ksort($categoryDefaults);
+
+            $topicOverridesRaw = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
+            $topicOverrides = [];
+            foreach ($topicOverridesRaw as $topicKey => $params) {
+                if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', (string)$topicKey)) continue;
+                if (!is_array($params)) continue;
+                $topicOverrides[(string)$topicKey] = filterUserEditableContextEntryParams($params);
+            }
+            ksort($topicOverrides);
+
+            $manifest = loadManifest();
+            $manifestCategories = array_values(array_filter(array_map('strval', array_keys((array)($manifest['topic_categories'] ?? []))), static function ($k) {
+                return preg_match('/^[a-z0-9_\-]+$/', $k) === 1;
+            }));
+            sort($manifestCategories, SORT_STRING);
+
+            jsonExit([
+                'ok' => true,
+                'defaults' => $defaults,
+                'category_defaults' => $categoryDefaults,
+                'topic_overrides' => $topicOverrides,
+                'manifest_categories' => $manifestCategories,
+                'user_editable_keys' => userEditableContextEntryParamKeys(),
+            ]);
+        }
+
+    case 'getContextKeyCatalog':
+        requireLegalMaint();
+        jsonExit(['profiles' => loadContextKeyCatalog()]);
+
+    case 'getDependencyIndex': {
+            requireLegalMaint();
+            $force = !empty($params['force']) && (string)$params['force'] !== '0';
+            $jurisdiction = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim((string)($params['jurisdiction'] ?? ''))));
+            jsonExit(getDependencyIndexCached($force, $jurisdiction));
+        }
+
+    case 'getTemplateReferencePreview': {
+            requireLegalMaint();
+            $scope = (($params['scope'] ?? '') === 'system') ? 'system' : 'author';
+            $path = (string)($params['path'] ?? '');
+            $line = (int)($params['line'] ?? 1);
+            $topicKey = trim((string)($params['topic_key'] ?? ''));
+            $radius = (int)($params['radius'] ?? 10);
+            $jurisdiction = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim((string)($params['jurisdiction'] ?? ''))));
+
+            $preview = getTemplateReferencePreview($scope, $path, $line, $topicKey, $radius, $jurisdiction);
+            if (!empty($preview['error'])) {
+                jsonExit(['error' => $preview['error']], 400);
+            }
+            jsonExit($preview);
+        }
+
+    case 'getAIPhase0Status': {
+            requireLegalMaint();
+            global $ai_provider, $ai_model, $ai_prompt_version,
+                $ai_default_schedule, $ai_legal_model, $ai_model_strategy, $ai_api_key, $ai_api_base, $ai_timeout_secs;
+
+            $modelForLegal = trim((string)$ai_legal_model);
+            if ($modelForLegal === '') {
+                $modelForLegal = (string)$ai_model;
+            }
+
+            $defaultClient = makeConfiguredAiClient((string)$ai_model);
+            $effectiveDefaultModel = $defaultClient->resolveEffectiveModel();
+
+            $legalClient = makeConfiguredAiClient((string)$modelForLegal);
+            $effectiveLegalModel = $legalClient->resolveEffectiveModel();
+
+            jsonExit([
+                'provider' => (string)$ai_provider,
+                'model' => (string)$ai_model,
+                'legal_model' => (string)$ai_legal_model,
+                'model_strategy' => (string)$ai_model_strategy,
+                'effective_model' => $effectiveDefaultModel,
+                'effective_legal_model' => $effectiveLegalModel,
+                'prompt_version' => (string)$ai_prompt_version,
+                'default_schedule' => (string)$ai_default_schedule,
+                'configured' => !empty($ai_api_key),
+                'api_base' => (string)$ai_api_base,
+                'timeout_secs' => (int)$ai_timeout_secs,
+            ]);
+        }
+
+    case 'testAIPhase0Connection': {
+            // Restricted to system legal maintainers because this validates privileged infrastructure.
+            requireSystemLegalMaint();
+            global $ai_api_key, $ai_model, $ai_api_base, $ai_timeout_secs,
+                $ai_provider, $ai_prompt_version, $ai_model_strategy;
+
+            $client = makeConfiguredAiClient((string)$ai_model);
+
+            $result = $client->testConnection();
+            $result['configured_model'] = (string)$ai_model;
+            appendAuditLog('aiPhase0ConnectionTest', [
+                'provider' => (string)$ai_provider,
+                'model' => (string)$ai_model,
+                'prompt_version' => (string)$ai_prompt_version,
+                'ok' => !empty($result['ok']),
+                'http_status' => (int)($result['http_status'] ?? 0),
+                'request_id' => (string)($result['request_id'] ?? ''),
+                'error' => (string)($result['error'] ?? ''),
+            ]);
+
+            jsonExit($result, !empty($result['ok']) ? 200 : 502);
+        }
+
+    case 'runSourceValidityCheck': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $requestedCategory = preg_replace('/[^a-z0-9_\-]/', '', (string)($params['category'] ?? ''));
+            $topicKey = preg_replace('/[^a-z0-9_\-\/]/', '', (string)($params['topic_key'] ?? ''));
+            $sourceIndexRaw = $params['source_index'] ?? null;
+            $sourceIndex = is_numeric($sourceIndexRaw) ? (int)$sourceIndexRaw : null;
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
+            $runMode = strtolower(trim((string)($params['run_mode'] ?? 'full')));
+            if (!in_array($runMode, ['full', 'synthesis_only', 'evidence_only'], true)) {
+                $runMode = 'full';
+            }
+            $forceRun = !empty($params['force']);
+            $verifyAllRequested = !empty($params['verify_all']);
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            if ($topicKey !== '' && !preg_match('/^[a-z0-9_-]+\/[a-z0-9_-]+$/', $topicKey)) {
+                jsonExit(['error' => 'Invalid topic_key format.'], 400);
+            }
+
+            $manifest = loadManifest();
+            $category = pickPilotCategory($manifest, $requestedCategory);
+            if ($topicKey !== '') {
+                [$catFromTopic] = explode('/', $topicKey, 2);
+                if ($catFromTopic !== '') $category = $catFromTopic;
+            }
+            $rules = loadRulesJson($jKey, $layer);
+            $sourcesForRequest = normalizeSourcesForCheck($rules);
+            $sourcesForRequest = enrichSourcesForCheck($jKey, $layer, $sourcesForRequest);
+            $sourceContext = '';
+            if ($sourceIndex !== null && array_key_exists($sourceIndex, $sourcesForRequest) && is_array($sourcesForRequest[$sourceIndex])) {
+                $sourceContext = normalizeSourceContextText($sourcesForRequest[$sourceIndex]);
+                if ($sourceContext !== '') {
+                    $category = inferCategoryForSourceContext($manifest, $sourceContext, $category);
+                }
+            }
+
+            // If no explicit scope is provided (no source_index/topic/category), treat as Verify All.
+            // This keeps behavior correct even if a stale frontend omits verify_all.
+            $hasExplicitScope = !($sourceIndex === null && $topicKey === '' && $requestedCategory === '');
+            $verifyAll = !$hasExplicitScope || ($verifyAllRequested && !$hasExplicitScope);
+
+            // Fast-fail for empty jurisdictions: verify-all requires at least one source.
+            if ($verifyAll && count($sourcesForRequest) === 0) {
+                jsonExit(['error' => 'No sources are configured for this jurisdiction and level. Add at least one source before running verification.'], 400);
+            }
+
+            $runSingleSourceFullCoverage = !$verifyAll && $sourceIndex !== null && $topicKey === '';
+            $strictSourceMatch = $runSingleSourceFullCoverage;
+
+            $categoriesToRun = [];
+            if ($verifyAll || $runSingleSourceFullCoverage) {
+                $categoriesToRun = array_keys($manifest['topic_categories'] ?? []);
+            }
+            if (empty($categoriesToRun)) {
+                $categoriesToRun = [$category];
+            }
+
+            $sourceIndexesToRun = [$sourceIndex];
+            $sourceContextsByIndex = [$sourceIndex => $sourceContext];
+            if ($verifyAll && count($sourcesForRequest) > 0) {
+                // Aggregate synthesis mode for Verify All: build one topic-level
+                // recommendation per context key using all consulted sources.
+                $sourceIndexesToRun = [null];
+                $sourceContextsByIndex = [null => ''];
+            }
+
+            $scopeCategory = ($verifyAll || $runSingleSourceFullCoverage) ? 'all' : $category;
+            $existingRun = loadCheckRun($jKey, $layer);
+            $previousRunSnapshot = $existingRun;
+            $existingIsFresh = !empty($existingRun) && checkRunIsSameDay($existingRun);
+            $existingSourceIndex = (isset($existingRun['source_index']) && is_numeric($existingRun['source_index'])) ? (int)$existingRun['source_index'] : null;
+            $sameRunScope = !empty($existingRun)
+                && ((string)($existingRun['category'] ?? '') === $scopeCategory)
+                && ((string)($existingRun['topic_key'] ?? '') === $topicKey)
+                && (normalizeContextKey((string)($existingRun['context_key'] ?? '')) === $contextKey)
+                && ($existingSourceIndex === $sourceIndex);
+            $resuming = !$forceRun && $sameRunScope && (($existingRun['status'] ?? '') !== 'completed') && $existingIsFresh;
+
+            $existingCount = (int)($existingRun['record_count'] ?? 0);
+            if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingIsFresh && $existingCount > 0) {
+                $stamped = stampRulesSourceVerificationDates($jKey, $layer, $sourceIndex, $verifyAll);
+                jsonExit([
+                    'ok' => true,
+                    'run_id' => $existingRun['run_id'] ?? '',
+                    'checked_at' => $existingRun['checked_at'] ?? '',
+                    'status' => 'completed',
+                    'jurisdiction' => $jKey,
+                    'level' => $layer,
+                    'category' => $existingRun['category'] ?? $scopeCategory,
+                    'topic_key' => $existingRun['topic_key'] ?? $topicKey,
+                    'source_index' => $existingRun['source_index'] ?? $sourceIndex,
+                    'context_key' => $existingRun['context_key'] ?? $contextKey,
+                    'record_count' => (int)($existingRun['record_count'] ?? 0),
+                    'processed_count' => (int)($existingRun['completed_count'] ?? $existingRun['record_count'] ?? 0),
+                    'total_count' => (int)($existingRun['total_count'] ?? $existingRun['record_count'] ?? 0),
+                    'resumed' => false,
+                    'fresh' => true,
+                    'stamped_sources' => $stamped,
+                ]);
+            }
+
+            if (!$resuming) {
+                $existingRun = [
+                    'run_id' => 'run_' . substr(hash('sha256', $jKey . '|' . $layer . '|' . microtime(true)), 0, 16),
+                    'checked_at' => date('c'),
+                    'jurisdiction' => $jKey,
+                    'level' => $layer,
+                    'category' => $scopeCategory,
+                    'topic_key' => $topicKey,
+                    'source_index' => $sourceIndex,
+                    'context_key' => $contextKey,
+                    'record_count' => 0,
+                    'completed_count' => 0,
+                    'total_count' => 0,
+                    'status' => 'running',
+                    'records' => [],
+                ];
+            } else {
+                $existingRun['status'] = 'running';
+                $existingRun['category'] = $scopeCategory;
+                $existingRun['topic_key'] = $topicKey;
+                $existingRun['source_index'] = $sourceIndex;
+                $existingRun['context_key'] = $contextKey;
+                $existingRun['updated_at'] = date('c');
+            }
+
+            saveCheckRun($jKey, $layer, $existingRun);
+
+            appendAuditLog('aiCheckStarted', [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'category' => $scopeCategory,
+                'topic_key' => $topicKey,
+                'source_index' => $sourceIndex,
+                'context_key' => $contextKey,
+                'force' => $forceRun,
+                'verify_all' => $verifyAll,
+                'run_mode' => $runMode,
+            ]);
+
+            // Release the PHP session write-lock before starting the (potentially
+            // many-minutes-long) verification loop below. PHP's default session
+            // handler holds an exclusive file lock for the entire request; without
+            // closing it here, any concurrent request from the same browser
+            // session (e.g. the frontend's getCheckResults progress-polling calls)
+            // would block until this request finishes, making real-time progress
+            // polling silently useless. No further $_SESSION writes occur below in
+            // this action, so it is safe to close here. $_SESSION remains readable
+            // for the rest of this request; it just stops being persisted/locked.
+            if (session_status() === PHP_SESSION_ACTIVE) {
+                session_write_close();
+            }
+
+            $records = [];
+            if (!$verifyAll && $sourceIndex !== null && !empty($previousRunSnapshot['records']) && is_array($previousRunSnapshot['records'])) {
+                foreach ($previousRunSnapshot['records'] as $existingRecord) {
+                    if (!is_array($existingRecord)) continue;
+                    $existingRecordSourceIndex = isset($existingRecord['source_index']) && is_numeric($existingRecord['source_index']) ? (int)$existingRecord['source_index'] : null;
+                    if ($existingRecordSourceIndex === $sourceIndex) {
+                        continue;
+                    }
+                    $records[] = $existingRecord;
+                }
+            }
+            $totalCount = 0;
+            $aborted = false;
+            $runSeed = $existingRun;
+            $runSeed['records'] = $records;
+            foreach ($sourceIndexesToRun as $sourceIndexToRun) {
+                $sourceContextToRun = (string)($sourceContextsByIndex[$sourceIndexToRun] ?? '');
+                foreach ($categoriesToRun as $catToRun) {
+                    $runSeed['records'] = $records;
+                    $result = buildPlaceholderCheckRecords(
+                        $jKey,
+                        $layer,
+                        (string)$catToRun,
+                        $rules,
+                        $manifest,
+                        $topicKey,
+                        $runSeed,
+                        is_int($sourceIndexToRun) ? $sourceIndexToRun : null,
+                        $sourceContextToRun,
+                        $strictSourceMatch,
+                        $contextKey,
+                        $runMode
+                    );
+                    $records = $result['records'] ?? $records;
+                    $totalCount += (int)($result['total_count'] ?? 0);
+                    if (!empty($result['aborted'])) {
+                        $aborted = true;
+                        break 2;
+                    }
+                }
+            }
+
+            $run = $existingRun;
+            $run['record_count'] = count($records);
+            $run['completed_count'] = ($runMode === 'evidence_only')
+                ? countDistinctTopicsWithEvidence($records)
+                : countDistinctSynthesizedTopics($records);
+            $run['total_count'] = $totalCount > 0 ? $totalCount : count($records);
+            $run['records'] = $records;
+            unset($run['current_activity']);
+            if (!$verifyAll && !empty($records) && array_filter($records, static function ($record) {
+                return isset($record['source_index']) && $record['source_index'] !== null;
+            })) {
+                $run['source_index'] = null;
+                $run['last_source_index'] = $sourceIndex;
+            }
+            $run['status'] = $aborted ? 'canceled' : 'completed';
+            $run['updated_at'] = date('c');
+            if ($aborted) {
+                $run['canceled_at'] = date('c');
+            }
+
+            $preservedPreviousRun = false;
+            if (!$verifyAll && $sourceIndex !== null && count($records) === 0) {
+                if (!empty($previousRunSnapshot['records']) && is_array($previousRunSnapshot['records']) && count($previousRunSnapshot['records']) > 0) {
+                    $run = $previousRunSnapshot;
+                    $run['updated_at'] = date('c');
+                    $run['last_zero_source_check'] = [
+                        'checked_at' => date('c'),
+                        'source_index' => $sourceIndex,
+                        'context_key' => $contextKey,
+                        'category' => $scopeCategory,
+                        'topic_key' => $topicKey,
+                    ];
+                    $preservedPreviousRun = true;
+                }
+            }
+            saveCheckRun($jKey, $layer, $run);
+
+            // Stamp source-level verification metadata so source boxes reflect recent checks.
+            // For Verify All, stamp all sources; for Verify Source, stamp only that source index.
+            $stamped = 0;
+            if (!$preservedPreviousRun && $run['status'] === 'completed') {
+                $stamped = stampRulesSourceVerificationDates($jKey, $layer, $sourceIndex, $verifyAll);
+            }
+
+            appendAuditLog('aiCheckCompleted', [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'category' => $scopeCategory,
+                'topic_key' => $topicKey,
+                'source_index' => $sourceIndex,
+                'context_key' => $contextKey,
+                'record_count' => count($records),
+                'status' => $run['status'],
+                'force' => $forceRun,
+                'verify_all' => $verifyAll,
+                'run_mode' => $runMode,
+            ]);
+
+            $sourceRecordCount = count($records);
+            if (!$verifyAll && $sourceIndex !== null) {
+                $sourceRecordCount = count(array_filter($records, static function ($record) use ($sourceIndex) {
+                    return isset($record['source_index']) && is_numeric($record['source_index']) && (int)$record['source_index'] === $sourceIndex;
+                }));
+            }
+
+            jsonExit([
+                'ok' => true,
+                'run_id' => $run['run_id'],
+                'checked_at' => $run['checked_at'],
+                'status' => $run['status'],
+                'jurisdiction' => $jKey,
+                'level' => $layer,
+                'category' => $scopeCategory,
+                'topic_key' => $topicKey,
+                'source_index' => $sourceIndex,
+                'context_key' => $contextKey,
+                'record_count' => $sourceRecordCount,
+                'source_record_count' => $sourceRecordCount,
+                'processed_count' => $sourceRecordCount,
+                'total_count' => $sourceRecordCount,
+                'resumed' => $resuming,
+                'stamped_sources' => $stamped,
+            ]);
+        }
+
+    case 'getCheckResults': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $decisionFilter = trim((string)($params['decision'] ?? ''));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
+            $limit = max(1, min(500, (int)($params['limit'] ?? 200)));
+
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            $run = loadCheckRun($jKey, $layer);
+            if (!empty($run)) {
+                $runContextKey = normalizeContextKey((string)($run['context_key'] ?? ''));
+                if ($runContextKey !== $contextKey) {
+                    jsonExit([
+                        'exists' => false,
+                        'jurisdiction' => $jKey,
+                        'level' => $layer,
+                        'records' => [],
+                        'count' => 0,
+                        'context_key' => $contextKey,
+                    ]);
+                }
+            }
+            if (empty($run)) {
+                jsonExit([
+                    'exists' => false,
+                    'jurisdiction' => $jKey,
+                    'level' => $layer,
+                    'records' => [],
+                    'count' => 0,
+                    'context_key' => $contextKey,
+                ]);
+            }
+
+            // Accuracy guard: if a run has been "running" without updates for too long,
+            // mark it failed so the UI does not present a stale in-progress status.
+            if (($run['status'] ?? '') === 'running') {
+                $lastTouch = strtotime((string)($run['updated_at'] ?? $run['checked_at'] ?? ''));
+                if ($lastTouch !== false && (time() - $lastTouch) > 600) {
+                    $run['status'] = 'failed';
+                    $run['error'] = 'stale_run_timeout';
+                    $run['updated_at'] = date('c');
+                    saveCheckRun($jKey, $layer, $run);
+                }
+            }
+
+            $records = dedupeCheckRecordsByTopicKey($run['records'] ?? []);
+            foreach ($records as &$record) {
+                $record['context_key'] = normalizeContextKey((string)($record['context_key'] ?? ''));
+                $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                $record['record_stage'] = ($recordStage === 'evidence') ? 'evidence' : 'synthesis';
+                $hasParams = is_array($record['context_entry_parameters'] ?? null) && !empty($record['context_entry_parameters']);
+                if ($hasParams) continue;
+                $topicKey = (string)($record['entity']['topic_key'] ?? '');
+                if ($topicKey === '' || !str_contains($topicKey, '/')) continue;
+                $categoryFromTopic = explode('/', $topicKey, 2)[0];
+                $record['context_entry_parameters'] = resolveContextEntryParameters($topicKey, $categoryFromTopic);
+            }
+            unset($record);
+
+            $stageCounts = [
+                'evidence' => 0,
+                'synthesis' => 0,
+            ];
+            foreach ($records as $record) {
+                $stage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                if ($stage === 'evidence') {
+                    $stageCounts['evidence']++;
+                } else {
+                    $stageCounts['synthesis']++;
+                }
+            }
+
+            if ($decisionFilter !== '') {
+                $records = array_values(array_filter($records, function ($r) use ($decisionFilter) {
+                    return (($r['decision'] ?? '') === $decisionFilter);
+                }));
+            }
+            if (count($records) > $limit) {
+                $records = array_slice($records, 0, $limit);
+            }
+
+            jsonExit([
+                'exists' => true,
+                'run_id' => $run['run_id'] ?? '',
+                'checked_at' => $run['checked_at'] ?? '',
+                'updated_at' => $run['updated_at'] ?? ($run['checked_at'] ?? ''),
+                'status' => $run['status'] ?? 'completed',
+                'record_count' => (int)($run['record_count'] ?? count($records)),
+                'processed_count' => (int)($run['completed_count'] ?? count($records)),
+                'total_count' => (int)($run['total_count'] ?? count($records)),
+                'jurisdiction' => $jKey,
+                'level' => $layer,
+                'category' => $run['category'] ?? '',
+                'topic_key' => $run['topic_key'] ?? '',
+                'source_index' => $run['source_index'] ?? null,
+                'context_key' => $run['context_key'] ?? '',
+                'records' => $records,
+                'count' => count($records),
+                'stage_counts' => $stageCounts,
+                'current_activity' => (is_array($run['current_activity'] ?? null)) ? $run['current_activity'] : null,
+            ]);
+        }
+
+    case 'dismissCheckResult': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $recordId = trim((string)($params['record_id'] ?? ''));
+            $note = trim((string)($params['note'] ?? 'Dismissed by operator.'));
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '' || $recordId === '') jsonExit(['error' => 'Missing jurisdiction or record_id.'], 400);
+
+            $run = loadCheckRun($jKey, $layer);
+            if (empty($run) || !is_array($run['records'] ?? null)) {
+                jsonExit(['error' => 'No check results found for this jurisdiction.'], 404);
+            }
+
+            $found = false;
+            foreach ($run['records'] as &$record) {
+                if (($record['record_id'] ?? '') !== $recordId) continue;
+
+                $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                if ($recordStage === 'evidence') {
+                    jsonExit(['error' => 'Evidence-stage records are read-only in this workflow.'], 400);
+                }
+
+                $record['decision'] = 'rejected';
+                $record['decision_notes'] = $note;
+                $record['reviewed_by'] = [
+                    'uid' => (int)($_SESSION['uid'] ?? 0),
+                    'email' => (string)($_SESSION['user_email'] ?? ''),
+                    'role' => 'author',
+                ];
+                $record['reviewed_at'] = date('c');
+                $found = true;
+                break;
+            }
+            unset($record);
+
+            if (!$found) jsonExit(['error' => 'record_id not found.'], 404);
+
+            saveCheckRun($jKey, $layer, $run);
+            appendAuditLog('aiCheckRecordDismissed', [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'record_id' => $recordId,
+            ]);
+
+            jsonExit(['ok' => true, 'record_id' => $recordId]);
+        }
+
+    case 'updateCheckResultDecision': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $recordId = trim((string)($params['record_id'] ?? ''));
+            $decision = trim((string)($params['decision'] ?? ''));
+            $acceptedText = (string)($params['accepted_text'] ?? '');
+            $decisionNotes = trim((string)($params['decision_notes'] ?? ''));
+            $contextEntryParams = $params['context_entry_parameters'] ?? null;
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '' || $recordId === '') jsonExit(['error' => 'Missing jurisdiction or record_id.'], 400);
+            if (!in_array($decision, ['accepted', 'accepted_with_edits', 'rejected', 'deferred'], true)) {
+                jsonExit(['error' => 'Invalid decision.'], 400);
+            }
+
+            $run = loadCheckRun($jKey, $layer);
+            if (empty($run) || !is_array($run['records'] ?? null)) {
+                jsonExit(['error' => 'No check results found for this jurisdiction.'], 404);
+            }
+
+            $found = false;
+            foreach ($run['records'] as &$record) {
+                if (($record['record_id'] ?? '') !== $recordId) continue;
+
+                $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                if ($recordStage === 'evidence') {
+                    jsonExit(['error' => 'Evidence-stage records are read-only in this workflow.'], 400);
+                }
+
+                $recommendedText = (string)($record['recommended_text'] ?? '');
+                if ($decision === 'accepted' && trim($acceptedText) === '') {
+                    $acceptedText = $recommendedText;
+                }
+                if (($decision === 'accepted' || $decision === 'accepted_with_edits') && trim($acceptedText) === '') {
+                    jsonExit(['error' => 'accepted_text is required for accepted decisions.'], 400);
+                }
+                // Truncated legal text reads as authoritative but stops mid-thought, so it must
+                // never enter the library regardless of how the reviewer got here.
+                if (($decision === 'accepted' || $decision === 'accepted_with_edits')
+                    && \HOAKit\AI\AbstractAiClient::looksTruncated($acceptedText)
+                ) {
+                    jsonExit([
+                        'error' => 'This text appears truncated: it does not end with complete punctuation, or an emphasis marker is left unclosed. Regenerate the entry before accepting it.',
+                        'truncated' => true,
+                        'record_id' => $recordId,
+                        'text_ends_with' => mb_substr(rtrim($acceptedText), -60),
+                    ], 422);
+                }
+                if ($decision === 'accepted' && trim($acceptedText) !== trim($recommendedText)) {
+                    $decision = 'accepted_with_edits';
+                }
+
+                $record['decision'] = $decision;
+                $record['accepted_text'] = $acceptedText;
+                $record['decision_notes'] = $decisionNotes;
+                $record['context_key'] = $contextKey;
+                if (is_array($contextEntryParams)) {
+                    // The review UI only submits user-editable fields (purpose,
+                    // placement, length, structure, must-include/avoid, variable
+                    // focus). Internal AI safety guardrails (allow_conditionals,
+                    // conditional_max_per_entry, require_branch_self_check) are
+                    // resolved from the catalog baseline and never taken from
+                    // the client, so a form that no longer collects them can't
+                    // zero them out.
+                    $topicForOverride = (string)($record['entity']['topic_key'] ?? '');
+                    $categoryForOverride = ($topicForOverride !== '' && str_contains($topicForOverride, '/'))
+                        ? explode('/', $topicForOverride, 2)[0]
+                        : '';
+                    $baseline = resolveContextEntryParameters($topicForOverride, $categoryForOverride);
+                    $editable = filterUserEditableContextEntryParams($contextEntryParams);
+                    $merged = array_merge($baseline, $editable);
+                    $record['context_entry_parameters'] = normalizeContextEntryParametersForStorage($merged);
+                    if ($topicForOverride !== '') {
+                        saveContextEntryCatalogTopicOverride($topicForOverride, $editable);
+                    }
+                }
+                $record['reviewed_by'] = [
+                    'uid' => (int)($_SESSION['uid'] ?? 0),
+                    'email' => (string)($_SESSION['user_email'] ?? ''),
+                    'role' => 'author',
+                ];
+                $record['reviewed_at'] = date('c');
+                $found = true;
+                break;
+            }
+            unset($record);
+
+            if (!$found) jsonExit(['error' => 'record_id not found.'], 404);
+
+            saveCheckRun($jKey, $layer, $run);
+
+            $event = match ($decision) {
+                'accepted' => 'aiCheckRecordAccepted',
+                'accepted_with_edits' => 'aiCheckRecordAcceptedWithEdits',
+                'rejected' => 'aiCheckRecordRejected',
+                default => 'aiCheckRecordDeferred',
+            };
+
+            appendAuditLog($event, [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'record_id' => $recordId,
+                'decision' => $decision,
+            ]);
+
+            jsonExit(['ok' => true, 'record_id' => $recordId, 'decision' => $decision]);
+        }
+
+    case 'saveContextEntryParameters': {
+            requireLegalMaint();
+            $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $topicKey = trim((string)($params['topic_key'] ?? ''));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
+            $contextEntryParams = $params['context_entry_parameters'] ?? null;
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', $topicKey)) {
+                jsonExit(['error' => 'Invalid topic_key format. Expected category/subtopic.'], 400);
+            }
+            if (!is_array($contextEntryParams)) {
+                jsonExit(['error' => 'context_entry_parameters must be an object.'], 400);
+            }
+
+            $editable = filterUserEditableContextEntryParams($contextEntryParams);
+            if (!saveContextEntryCatalogTopicOverride($topicKey, $editable)) {
+                jsonExit(['error' => 'Failed to save context entry parameters.'], 500);
+            }
+
+            [$category] = explode('/', $topicKey, 2);
+            $resolved = resolveContextEntryParameters($topicKey, $category);
+
+            appendAuditLog('saveContextEntryParameters', [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'topic_key' => $topicKey,
+                'context_key' => $contextKey,
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'topic_key' => $topicKey,
+                'context_key' => $contextKey,
+                'context_entry_parameters' => $resolved,
+            ]);
+        }
+
+    case 'saveContextEntryCatalogDefaults': {
+            requireSystemLegalMaint();
+
+            $defaults = $params['defaults'] ?? null;
+            if (!is_array($defaults)) {
+                jsonExit(['error' => 'defaults must be an object.'], 400);
+            }
+
+            $error = null;
+            $normalized = validateAndNormalizeCatalogGuidanceParams($defaults, $error);
+            if ($error !== null) {
+                jsonExit(['error' => $error], 400);
+            }
+
+            $catalog = loadContextEntryCatalog();
+            if (!is_array($catalog)) {
+                $catalog = [
+                    'schema_version' => '1.0',
+                    'defaults' => [],
+                    'category_defaults' => [],
+                    'topic_overrides' => [],
+                ];
+            }
+            if (!is_array($catalog['category_defaults'] ?? null)) {
+                $catalog['category_defaults'] = [];
+            }
+            if (!is_array($catalog['topic_overrides'] ?? null)) {
+                $catalog['topic_overrides'] = [];
+            }
+
+            $catalog['defaults'] = $normalized;
+            if (!saveContextEntryCatalog($catalog)) {
+                jsonExit(['error' => 'Failed to save context_entry_catalog defaults.'], 500);
+            }
+
+            appendAuditLog('saveContextEntryCatalogDefaults', [
+                'updated_fields' => array_values(array_keys($normalized)),
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'defaults' => $normalized,
+            ]);
+        }
+
+    case 'saveContextEntryCatalogCategoryDefaults': {
+            requireSystemLegalMaint();
+
+            $categoryKey = strtolower(trim((string)($params['category_key'] ?? '')));
+            $defaults = $params['defaults'] ?? null;
+
+            if (!preg_match('/^[a-z0-9_\-]+$/', $categoryKey)) {
+                jsonExit(['error' => 'category_key is required and must be lowercase letters/numbers/_/-.'], 400);
+            }
+            if (!is_array($defaults)) {
+                jsonExit(['error' => 'defaults must be an object.'], 400);
+            }
+
+            $manifest = loadManifest();
+            $topicCategories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
+            if (!isset($topicCategories[$categoryKey])) {
+                jsonExit(['error' => 'Category not found in manifest: ' . $categoryKey], 404);
+            }
+
+            $error = null;
+            $normalized = validateAndNormalizeCatalogGuidanceParams($defaults, $error);
+            if ($error !== null) {
+                jsonExit(['error' => $error], 400);
+            }
+
+            $catalog = loadContextEntryCatalog();
+            if (!is_array($catalog)) {
+                $catalog = [
+                    'schema_version' => '1.0',
+                    'defaults' => [],
+                    'category_defaults' => [],
+                    'topic_overrides' => [],
+                ];
+            }
+            if (!is_array($catalog['defaults'] ?? null)) {
+                $catalog['defaults'] = [];
+            }
+            if (!is_array($catalog['category_defaults'] ?? null)) {
+                $catalog['category_defaults'] = [];
+            }
+            if (!is_array($catalog['topic_overrides'] ?? null)) {
+                $catalog['topic_overrides'] = [];
+            }
+
+            $catalog['category_defaults'][$categoryKey] = $normalized;
+            ksort($catalog['category_defaults']);
+
+            if (!saveContextEntryCatalog($catalog)) {
+                jsonExit(['error' => 'Failed to save context_entry_catalog category defaults.'], 500);
+            }
+
+            appendAuditLog('saveContextEntryCatalogCategoryDefaults', [
+                'category_key' => $categoryKey,
+                'updated_fields' => array_values(array_keys($normalized)),
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'category_key' => $categoryKey,
+                'defaults' => $normalized,
+            ]);
+        }
+
+    case 'getContextEntryParameters': {
+            requireLegalMaint();
+            $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $topicKey = trim((string)($params['topic_key'] ?? ''));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', $topicKey)) {
+                jsonExit(['error' => 'Invalid topic_key format. Expected category/subtopic.'], 400);
+            }
+
+            [$category] = explode('/', $topicKey, 2);
+            [, $subKey] = explode('/', $topicKey, 2);
+            $resolved = resolveContextEntryParameters($topicKey, $category);
+            $catalog = loadContextEntryCatalog();
+            $topicOverrides = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
+            $explicitOverride = is_array($topicOverrides[$topicKey] ?? null) ? $topicOverrides[$topicKey] : [];
+
+            $manifest = loadManifest();
+            $topicCategories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
+            $categoryData = is_array($topicCategories[$category] ?? null) ? $topicCategories[$category] : [];
+            $topicKeys = is_array($categoryData['topic_keys'] ?? null) ? $categoryData['topic_keys'] : [];
+            $topicDescription = trim((string)($topicKeys[$subKey] ?? ''));
+            $categoryDescription = trim((string)($categoryData['description'] ?? ''));
+
+            jsonExit([
+                'ok' => true,
+                'topic_key' => $topicKey,
+                'context_key' => $contextKey,
+                'topic_description' => $topicDescription,
+                'category_description' => $categoryDescription,
+                'context_entry_parameters' => $resolved,
+                'topic_override' => $explicitOverride,
+                'has_topic_override_values' => !empty($explicitOverride),
+            ]);
+        }
+
+    case 'applyAcceptedDecisions': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $dryRun = !empty($params['dry_run']);
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            $run = loadCheckRun($jKey, $layer);
+            if (empty($run) || !is_array($run['records'] ?? null)) {
+                jsonExit(['error' => 'No check results found for this jurisdiction.'], 404);
+            }
+
+            $base    = $layer === 'system' ? systemBase() : authorBase();
+            $rules   = loadRulesJson($jKey, $layer);
+            $sourcePriority = sourcePriorityMap($rules);
+            $applied = [];
+            $skipped = [];
+            $errors  = [];
+
+            $acceptedCandidates = [];
+            foreach ($run['records'] as $idx => $record) {
+                $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                if ($recordStage !== 'synthesis') continue;
+                $decision = (string)($record['decision'] ?? '');
+                if ($decision !== 'accepted' && $decision !== 'accepted_with_edits') continue;
+                $topicKey = (string)($record['entity']['topic_key'] ?? '');
+                $contextKey = normalizeContextKey((string)($record['context_key'] ?? ''));
+                if ($topicKey === '') continue;
+                $groupKey = $topicKey . '|' . $contextKey;
+                if (!isset($acceptedCandidates[$groupKey])) {
+                    $acceptedCandidates[$groupKey] = [];
+                }
+                $acceptedCandidates[$groupKey][] = [
+                    'index' => $idx,
+                    'record' => $record,
+                ];
+            }
+
+            $winningIndexes = [];
+            foreach ($acceptedCandidates as $groupKey => $candidates) {
+                usort($candidates, static function ($a, $b) use ($sourcePriority) {
+                    return compareAcceptedCandidates($a, $b, $sourcePriority);
+                });
+                $winner = $candidates[0] ?? null;
+                if ($winner !== null) {
+                    $winningIndexes[(int)$winner['index']] = true;
+                }
+
+                if (count($candidates) > 1) {
+                    foreach (array_slice($candidates, 1) as $loser) {
+                        $loserRecord = $loser['record'] ?? [];
+                        $skipped[] = [
+                            'topic_key' => (string)($loserRecord['entity']['topic_key'] ?? ''),
+                            'context_key' => normalizeContextKey((string)($loserRecord['context_key'] ?? '')),
+                            'record_id' => (string)($loserRecord['record_id'] ?? ''),
+                            'reason' => 'Superseded by higher-priority accepted record for the same topic/context key.',
+                        ];
+                    }
+                }
+            }
+
+            foreach ($run['records'] as $idx => &$record) {
+                $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                if ($recordStage !== 'synthesis') continue;
+                $decision = (string)($record['decision'] ?? '');
+                if ($decision !== 'accepted' && $decision !== 'accepted_with_edits') continue;
+                if (empty($winningIndexes[$idx])) continue;
+
+                $topicKey     = (string)($record['entity']['topic_key'] ?? '');
+                $type         = (string)($record['entity']['type'] ?? '');
+                $acceptedText = (string)($record['accepted_text'] ?? '');
+                $contextKey   = normalizeContextKey((string)($record['context_key'] ?? ''));
+
+                if ($topicKey === '' || $type === '' || $acceptedText === '') {
+                    $skipped[] = ['topic_key' => $topicKey, 'context_key' => $contextKey, 'reason' => 'Missing entity or accepted text.'];
+                    continue;
+                }
+
+                // Phase 1 architecture rule: do not persist occurrence-scoped
+                // output into canonical context entry files by default.
+                if ($contextKey === 'occurrence') {
+                    $skipped[] = [
+                        'topic_key' => $topicKey,
+                        'context_key' => $contextKey,
+                        'record_id' => (string)($record['record_id'] ?? ''),
+                        'reason' => 'Occurrence-scoped results are not written to canonical files by default.',
+                    ];
+                    continue;
+                }
+
+                $parts = explode('/', $topicKey);
+                if (count($parts) !== 2) {
+                    $skipped[] = ['topic_key' => $topicKey, 'context_key' => $contextKey, 'reason' => 'Invalid topic_key format.'];
+                    continue;
+                }
+                [$cat, $sub] = $parts;
+                $resolvedType = $type === 'section' ? 'section' : 'snippet';
+                $rel    = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $resolvedType, $contextKey);
+                $full   = safePath($base, $rel);
+
+                if ($full === false) {
+                    $errors[] = ['topic_key' => $topicKey, 'context_key' => $contextKey, 'reason' => 'Path validation failed.'];
+                    continue;
+                }
+
+                $previousContent = file_exists($full) ? (string)file_get_contents($full) : '';
+
+                if ($previousContent === $acceptedText) {
+                    $skipped[] = ['topic_key' => $topicKey, 'context_key' => $contextKey, 'reason' => 'Content already matches accepted text.'];
+                    continue;
+                }
+
+                if (\HOAKit\AI\AbstractAiClient::looksTruncated($acceptedText)) {
+                    $errors[] = [
+                        'topic_key' => $topicKey,
+                        'context_key' => $contextKey,
+                        'record_id' => (string)($record['record_id'] ?? ''),
+                        'reason' => 'Accepted text appears truncated; refused to write. Regenerate the entry.',
+                        'text_ends_with' => mb_substr(rtrim($acceptedText), -60),
+                    ];
+                    continue;
+                }
+
+                $entry = [
+                    'topic_key'       => $topicKey,
+                    'type'            => $type,
+                    'context_key'     => $contextKey,
+                    'file'            => $rel,
+                    'previous_length' => strlen($previousContent),
+                    'accepted_length' => strlen($acceptedText),
+                    'delta'           => strlen($acceptedText) - strlen($previousContent),
+                    'previous_hash'   => hash('sha256', $previousContent),
+                    'accepted_hash'   => hash('sha256', $acceptedText),
+                    'record_id'       => (string)($record['record_id'] ?? ''),
+                ];
+
+                if (!$dryRun) {
+                    $dir = dirname($full);
+                    if (!is_dir($dir)) mkdir($dir, 0775, true);
+
+                    if (file_put_contents($full, $acceptedText) === false) {
+                        $errors[] = array_merge($entry, ['reason' => 'Write failed.']);
+                        continue;
+                    }
+
+                    $record['auto_applied'] = true;
+                    $record['applied_at']   = date('c');
+                    $record['applied_by']   = [
+                        'uid'   => (int)($_SESSION['uid'] ?? 0),
+                        'email' => (string)($_SESSION['user_email'] ?? ''),
+                    ];
+                }
+
+                $applied[] = $entry;
+            }
+            unset($record);
+
+            if (!$dryRun && count($applied) > 0) {
+                // Bump rules.json minor version
+                $rules = loadRulesJson($jKey, $layer);
+                if ($rules) {
+                    $verParts = explode('.', (string)($rules['version'] ?? '1.0'));
+                    $verParts[count($verParts) - 1] = (int)($verParts[count($verParts) - 1]) + 1;
+                    $rules['version'] = implode('.', $verParts);
+                    $rules['last_verified'] = date('Y-m-d');
+                    $rBase = $layer === 'system' ? systemBase() : authorBase();
+                    $rPath = $rBase . '/jurisdictions/' . $jKey . '/rules.json';
+                    @file_put_contents($rPath, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                }
+
+                saveCheckRun($jKey, $layer, $run);
+
+                appendAuditLog('aiChangesApplied', [
+                    'jurisdiction'  => $jKey,
+                    'layer'         => $layer,
+                    'applied_count' => count($applied),
+                    'skipped_count' => count($skipped),
+                    'error_count'   => count($errors),
+                    'files'         => array_column($applied, 'file'),
+                ]);
+            }
+
+            jsonExit([
+                'ok'            => count($errors) === 0,
+                'dry_run'       => $dryRun,
+                'applied_count' => count($applied),
+                'skipped_count' => count($skipped),
+                'error_count'   => count($errors),
+                'applied'       => $applied,
+                'skipped'       => $skipped,
+                'errors'        => $errors,
+            ]);
+        }
+
+    case 'bulkUpdateCheckResultDecisions': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $decision = trim((string)($params['decision'] ?? ''));
+            $recordIds = (array)($params['record_ids'] ?? []);
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '' || !in_array($decision, ['accepted', 'accepted_with_edits', 'rejected', 'deferred'], true)) {
+                jsonExit(['error' => 'Missing jurisdiction or invalid decision.'], 400);
+            }
+            if (empty($recordIds)) jsonExit(['error' => 'No record_ids provided.'], 400);
+
+            $run = loadCheckRun($jKey, $layer);
+            if (empty($run) || !is_array($run['records'] ?? null)) {
+                jsonExit(['error' => 'No check results found for this jurisdiction.'], 404);
+            }
+
+            $updated = 0;
+            $blockedTruncated = [];
+            foreach ($run['records'] as &$record) {
+                $rId = (string)($record['record_id'] ?? '');
+                if (!in_array($rId, $recordIds)) continue;
+
+                $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                if ($recordStage === 'evidence') {
+                    continue;
+                }
+
+                if ($decision === 'accepted' || $decision === 'accepted_with_edits') {
+                    $candidateText = trim((string)($record['accepted_text'] ?? '')) !== ''
+                        ? (string)$record['accepted_text']
+                        : (string)($record['recommended_text'] ?? '');
+                    if (\HOAKit\AI\AbstractAiClient::looksTruncated($candidateText)) {
+                        $blockedTruncated[] = [
+                            'record_id' => $rId,
+                            'topic_key' => (string)($record['entity']['topic_key'] ?? ''),
+                            'text_ends_with' => mb_substr(rtrim($candidateText), -60),
+                        ];
+                        continue;
+                    }
+                }
+
+                $record['decision'] = $decision;
+                $record['reviewed_by'] = [
+                    'uid' => (int)($_SESSION['uid'] ?? 0),
+                    'email' => (string)($_SESSION['user_email'] ?? ''),
+                    'role' => 'author',
+                ];
+                $record['reviewed_at'] = date('c');
+                $updated++;
+            }
+            unset($record);
+
+            if ($updated > 0) {
+                saveCheckRun($jKey, $layer, $run);
+                appendAuditLog('aiCheckBulkUpdate', [
+                    'jurisdiction' => $jKey,
+                    'layer' => $layer,
+                    'decision' => $decision,
+                    'record_count' => $updated,
+                    'blocked_truncated_count' => count($blockedTruncated),
+                ]);
+            }
+
+            jsonExit([
+                'ok' => true,
+                'updated_count' => $updated,
+                'blocked_truncated_count' => count($blockedTruncated),
+                'blocked_truncated' => $blockedTruncated,
+            ]);
+        }
+
+    case 'getCheckStatistics': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            global $legal_check_auto_apply;
+            $autoMinConf = (float)($legal_check_auto_apply['min_confidence_default'] ?? 0.7);
+            $autoMaxDelta = (int)($legal_check_auto_apply['max_change_chars_default'] ?? 2000);
+            $autoPrevShortThreshold = (int)($legal_check_auto_apply['previous_text_short_threshold'] ?? 5);
+
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            $run = loadCheckRun($jKey, $layer);
+            if (empty($run)) {
+                jsonExit([
+                    'exists' => false,
+                    'statistics' => [
+                        'total' => 0,
+                        'by_decision' => [],
+                        'confidence_stats' => ['min' => 0, 'max' => 0, 'avg' => 0],
+                        'change_distribution' => ['changed' => 0, 'unchanged' => 0],
+                        'auto_applicable_count' => 0,
+                    ]
+                ]);
+            }
+
+            $records = $run['records'] ?? [];
+            $total = count($records);
+            $byDecision = [];
+            $confidences = [];
+            $changed = 0;
+            $unchanged = 0;
+            $autoApplicable = 0;
+
+            foreach ($records as $r) {
+                $dec = (string)($r['decision'] ?? 'deferred');
+                $byDecision[$dec] = ($byDecision[$dec] ?? 0) + 1;
+
+                $conf = (float)($r['confidence'] ?? 0);
+                $confidences[] = $conf;
+
+                $prevText = (string)($r['previous_text'] ?? '');
+                $recText = (string)($r['recommended_text'] ?? '');
+                if ($prevText !== $recText) {
+                    $changed++;
+                    $delta = strlen($recText) - strlen($prevText);
+                    $applyDeltaGate = strlen($prevText) <= $autoPrevShortThreshold;
+                    if ($dec === 'deferred' && $conf >= $autoMinConf && (!$applyDeltaGate || abs($delta) <= $autoMaxDelta)) {
+                        $autoApplicable++;
+                    }
+                } else {
+                    $unchanged++;
+                }
+            }
+
+            $confStats = [
+                'min' => min($confidences) ?? 0,
+                'max' => max($confidences) ?? 0,
+                'avg' => count($confidences) > 0 ? array_sum($confidences) / count($confidences) : 0,
+            ];
+
+            jsonExit([
+                'exists' => true,
+                'statistics' => [
+                    'total' => $total,
+                    'by_decision' => $byDecision,
+                    'confidence_stats' => $confStats,
+                    'change_distribution' => ['changed' => $changed, 'unchanged' => $unchanged],
+                    'auto_applicable_count' => $autoApplicable,
+                ],
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+            ]);
+        }
+
+    case 'listContent': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? 'us/default');
+            $type  = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
+            $exact = !empty($params['exact']) && (string)$params['exact'] !== '0';
+            $items = buildContentInventory($jKey, $type, !$exact);
+            // Strip server-side full_path before sending to client
+            $safe = array_map(function ($item) {
+                unset($item['full_path']);
+                return $item;
+            }, $items);
+            jsonExit(['items' => $safe, 'jurisdiction' => $jKey]);
+        }
+
+    case 'getFile': {
+            requireLegalMaint();
+            $jKey    = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $topicKey = $params['topic_key'] ?? '';       // e.g. fiduciary/standard_of_care
+            $contextKey = '';
+            $type    = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
+            $layer   = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
+
+            if ($layer === 'system' && empty($_SESSION['enable_system_legal_maint']) && empty($_SESSION['enable_legal_maint'])) {
+                jsonExit(['error' => 'Permission denied.'], 403);
+            }
+
+            $base  = $layer === 'system' ? systemBase() : authorBase();
+            $resolved = resolveLegalFilePath($base, $jKey, $topicKey, $type, $contextKey);
+            if (!empty($resolved['error'])) {
+                jsonExit(['error' => $resolved['error']], 400);
+            }
+
+            $full = $resolved['full'];
+            if ($full === null) {
+                jsonExit(['content' => '', 'exists' => false]);
+            }
+            jsonExit([
+                'content' => file_get_contents($full),
+                'exists' => true,
+                'layer' => $layer,
+                'isCanonical' => (bool)($resolved['isCanonical'] ?? false),
+                'context_key' => (string)($resolved['context_key'] ?? ''),
+            ]);
+        }
+
+    case 'getRulesJson': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            jsonExit(['rules' => loadRulesJson($jKey, $layer), 'jurisdiction' => $jKey, 'layer' => $layer]);
+        }
+
+        // ── WRITE ACTIONS (require legal_maint, system writes require system flag) ─
+
+    case 'saveFile': {
+            requireLegalMaint();
+            $jKey     = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $topicKey = $params['topic_key'] ?? '';
+            $contextKey = '';
+            $type     = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
+            $layer    = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
+            $content  = $params['content'] ?? '';
+
+            if ($layer === 'system') requireSystemLegalMaint();
+
+            if (!$jKey || !$topicKey) jsonExit(['error' => 'Missing jurisdiction or topic_key.'], 400);
+            $parts = explode('/', $topicKey);
+            if (count($parts) !== 2) jsonExit(['error' => 'Invalid topic_key format.'], 400);
+            [$cat, $sub] = $parts;
+
+            $base  = $layer === 'system' ? systemBase() : authorBase();
+            $dir   = $base . '/jurisdictions/' . $jKey . '/' . $cat;
+            if (!is_dir($dir)) mkdir($dir, 0775, true);
+            $rel   = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type, $contextKey);
+            $full  = safePath($base, $rel);
+            if ($full === false) jsonExit(['error' => 'Invalid path.'], 400);
+
+            if (file_put_contents($full, $content) === false) {
+                jsonExit(['error' => 'Write failed. Check directory permissions.'], 500);
+            }
+            jsonExit(['ok' => true, 'layer' => $layer, 'path' => $rel, 'context_key' => $contextKey]);
+        }
+
+    case 'deleteFile': {
+            requireLegalMaint();
+            $jKey     = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $topicKey = $params['topic_key'] ?? '';
+            $contextKey = '';
+            $type     = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
+            $layer    = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
+
+            if ($layer === 'system') requireSystemLegalMaint();
+
+            $base = $layer === 'system' ? systemBase() : authorBase();
+            $resolved = resolveLegalFilePath($base, $jKey, $topicKey, $type, $contextKey);
+            if (!empty($resolved['error'])) {
+                jsonExit(['error' => $resolved['error']], 400);
+            }
+            $full = $resolved['full'];
+            if ($full === null || !file_exists($full)) jsonExit(['error' => 'File not found.'], 404);
+
+            unlink($full);
+            jsonExit(['ok' => true]);
+        }
+
+    case 'saveRulesJson': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $rules = $params['rules'] ?? null;
+
+            if ($layer === 'system') requireSystemLegalMaint();
+
+            if (!$jKey || !is_array($rules)) jsonExit(['error' => 'Missing jurisdiction or rules.'], 400);
+
+            // Whitelist which fields the UI can update (prevents overwriting arbitrary JSON)
+            $allowed = [
+                'version',
+                'effective_date',
+                'last_verified',
+                'next_review_due',
+                'notes',
+                'sources',
+                'jurisdiction',
+                'jurisdiction_label'
+            ];
+            $base    = $layer === 'system' ? systemBase() : authorBase();
+            $dir     = $base . '/jurisdictions/' . $jKey;
+            if (!is_dir($dir)) mkdir($dir, 0775, true);
+            $path    = $dir . '/rules.json';
+
+            // Merge with existing (preserve fields we don't expose)
+            $existing = file_exists($path) ? (json_decode(file_get_contents($path), true) ?? []) : [];
+            foreach ($allowed as $k) {
+                if (array_key_exists($k, $rules)) $existing[$k] = $rules[$k];
+            }
+            file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            jsonExit(['ok' => true, 'rules' => $existing]);
+        }
+
+        // ── AI CACHE ─────────────────────────────────────────────────────────────
+
+    case 'listCacheEntries': {
+            requireLegalMaint();
+            $cacheDir = systemBase() . '/cache';
+            $entries  = [];
+            $today    = date('Y-m-d');
+            if (is_dir($cacheDir)) {
+                foreach (glob($cacheDir . '/*.meta.json') as $metaFile) {
+                    $meta = json_decode(file_get_contents($metaFile), true) ?? [];
+                    $entries[] = [
+                        'key'          => basename($metaFile, '.meta.json'),
+                        'jurisdiction' => $meta['jurisdiction'] ?? '?',
+                        'topic_hint'   => $meta['topic_hint']   ?? '?',
+                        'created'      => $meta['created']      ?? '',
+                        'review_due'   => $meta['next_review_due'] ?? '',
+                        'overdue'      => isset($meta['next_review_due']) && $meta['next_review_due'] < $today,
+                    ];
+                }
+            }
+            jsonExit(['entries' => $entries, 'count' => count($entries)]);
+        }
+
+    case 'clearCache': {
+            requireLegalMaint();
+            $jKeyFilter = $params['jurisdiction'] ?? null;
+            if ($jKeyFilter) $jKeyFilter = preg_replace('/[^a-z0-9_\-\/]/', '', $jKeyFilter);
+            $cacheDir = systemBase() . '/cache';
+            $deleted  = 0;
+            if (is_dir($cacheDir)) {
+                foreach (glob($cacheDir . '/*.meta.json') as $metaFile) {
+                    if ($jKeyFilter) {
+                        $meta = json_decode(file_get_contents($metaFile), true) ?? [];
+                        if (($meta['jurisdiction'] ?? '') !== $jKeyFilter) continue;
+                    }
+                    $sha = basename($metaFile, '.meta.json');
+                    foreach ([$cacheDir . '/' . $sha . '.md', $metaFile] as $f) {
+                        if (file_exists($f)) {
+                            unlink($f);
+                            $deleted++;
+                        }
+                    }
+                }
+            }
+            jsonExit(['ok' => true, 'deleted_files' => $deleted]);
+        }
+
+    case 'listAutoInferOccurrenceCache':
+    case 'listOccurrenceCache': {
+            requireLegalMaint();
+            $filters = [
+                'template_path' => (string)($params['template_path'] ?? ''),
+                'jurisdiction' => (string)($params['jurisdiction'] ?? ''),
+                'topic_key' => (string)($params['topic_key'] ?? ''),
+                'limit' => (int)($params['limit'] ?? 0),
+            ];
+            $rows = listOccurrenceCacheRecords($filters);
+            jsonExit([
+                'entries' => $rows,
+                'count' => count($rows),
+                'filters' => $filters,
+            ]);
+        }
+
+    case 'clearAutoInferOccurrenceCache':
+    case 'clearOccurrenceCache': {
+            requireLegalMaint();
+            $filters = [
+                'template_path' => (string)($params['template_path'] ?? ''),
+                'jurisdiction' => (string)($params['jurisdiction'] ?? ''),
+                'topic_key' => (string)($params['topic_key'] ?? ''),
+            ];
+            $dryRun = !empty($params['dry_run']) && (string)$params['dry_run'] !== '0';
+            $result = clearOccurrenceCacheRecords($filters, $dryRun);
+            jsonExit([
+                'ok' => true,
+                'dry_run' => $dryRun,
+                'matched' => (int)($result['matched'] ?? 0),
+                'deleted' => (int)($result['deleted'] ?? 0),
+                'files' => (array)($result['files'] ?? []),
+                'filters' => $filters,
+            ]);
+        }
+
+        // ── MANIFEST SYNC ─────────────────────────────────────────────────────────
+
+    case 'syncManifest': {
+            requireLegalMaint();
+            $manifest   = loadManifest();
+            $categories = $manifest['topic_categories'] ?? [];
+            $sBase = systemBase() . '/jurisdictions';
+            $aBase = authorBase() . '/jurisdictions';
+
+            // Keys in manifest
+            $manifestKeys = [];
+            foreach ($categories as $cat => $catData) {
+                foreach (array_keys($catData['topic_keys'] ?? []) as $sub) {
+                    $manifestKeys[] = $cat . '/' . $sub;
+                }
+            }
+
+            // Keys found on disk (any jurisdiction, either layer)
+            $diskKeys = [];
+            foreach ([$sBase, $aBase] as $base) {
+                if (!is_dir($base)) continue;
+                $candidates = glob($base . '/*/*/*.md') ?: [];
+                foreach ($candidates as $file) {
+                    $rel   = str_replace($base . '/', '', $file);
+                    if (str_ends_with($rel, '/rules.json')) continue;
+                    // rel = jurisdiction/cat/sub.md or country/region/cat/sub.md
+                    $parts = explode('/', $rel);
+                    if (count($parts) >= 4) {
+                        $cat = $parts[count($parts) - 2];
+                        $sub = preg_replace('/\.md$/', '', $parts[count($parts) - 1]);
+                        $k   = $cat . '/' . $sub;
+                        if (!in_array($k, $diskKeys)) $diskKeys[] = $k;
+                    }
+                }
+            }
+
+            $onDiskNotInManifest  = array_values(array_diff($diskKeys, $manifestKeys));
+            $inManifestNotOnDisk  = array_values(array_diff($manifestKeys, $diskKeys));
+
+            jsonExit([
+                'on_disk_not_in_manifest' => $onDiskNotInManifest,
+                'in_manifest_not_on_disk' => $inManifestNotOnDisk,
+                'manifest_count'          => count($manifestKeys),
+                'disk_count'              => count($diskKeys),
+            ]);
+        }
+
+    case 'createJurisdiction': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
+            if ($layer === 'system') requireSystemLegalMaint();
+
+            if (!$jKey || substr_count($jKey, '/') !== 1) {
+                jsonExit(['error' => 'jurisdiction must be in format country/region (e.g. us/tx)'], 400);
+            }
+
+            // Registry validation: the key must reference either
+            //   - a registered country + subdivision (the normal case), OR
+            //   - a fallback bucket: "{country}/default" or "global/default".
+            // This prevents orphaned content folders for jurisdictions the profile
+            // form can never request. Use registerJurisdiction first if you need
+            // a brand-new subdivision.
+            [$cc, $sub] = explode('/', $jKey, 2);
+            $isFallbackBucket = ($sub === 'default') || ($cc === 'global');
+            if (!$isFallbackBucket && !Jurisdictions::isKnownSubdivision($cc, $sub)) {
+                jsonExit([
+                    'error' => "Jurisdiction '$jKey' is not in the registry. "
+                        . "Add it via the 'Add new…' option in the country/region dropdowns, "
+                        . "or use the registerJurisdiction endpoint first.",
+                    'code'  => 'jurisdiction_not_registered',
+                ], 400);
+            }
+
+            $base = $layer === 'system' ? systemBase() : authorBase();
+            $dir  = $base . '/jurisdictions/' . $jKey;
+            if (is_dir($dir)) jsonExit(['error' => 'Jurisdiction already exists.'], 409);
+
+            mkdir($dir, 0775, true);
+            $rules = [
+                'jurisdiction'       => $jKey,
+                'jurisdiction_label' => $params['label'] ?? $jKey,
+                'version'            => '1.0',
+                'effective_date'     => date('Y-01-01'),
+                'last_verified'      => date('Y-m-d'),
+                'next_review_due'    => (date('Y') + 1) . '-01-01',
+                'sources'            => [],
+                'notes'              => 'Created ' . date('Y-m-d'),
+            ];
+            file_put_contents($dir . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+            // Optionally seed by copying from us/default (system layer only) when requested.
+            $seedFrom = preg_replace('/[^a-z0-9_\-\/]/', '', $params['seed_from'] ?? '');
+            if ($seedFrom) {
+                $sBase = systemBase() . '/jurisdictions/' . $seedFrom;
+                if (is_dir($sBase)) {
+                    $seedFiles = glob($sBase . '/*/*.md') ?: [];
+                    foreach ($seedFiles as $src) {
+                        $rel = str_replace($sBase . '/', '', $src);
+                        $dst = $dir . '/' . $rel;
+                        if (!is_dir(dirname($dst))) mkdir(dirname($dst), 0775, true);
+                        copy($src, $dst);
+                    }
+                }
+            }
+
+            appendAuditLog('createJurisdiction', [
+                'jurisdiction' => $jKey,
+                'layer'        => $layer,
+                'seed_from'    => $seedFrom ?: null,
+            ]);
+            jsonExit(['ok' => true, 'jurisdiction' => $jKey, 'layer' => $layer]);
+        }
+
+    case 'createTopicSubtopic': {
+            requireSystemLegalMaint();
+
+            $categoryKey = strtolower(trim((string)($params['category_key'] ?? '')));
+            $subKey = strtolower(trim((string)($params['sub_key'] ?? '')));
+            $topicDescription = trim((string)($params['topic_description'] ?? ''));
+            $categoryDescription = trim((string)($params['category_description'] ?? ''));
+            $seedCategoryKey = strtolower(trim((string)($params['seed_category_key'] ?? '')));
+
+            if (!preg_match('/^[a-z0-9_\-]+$/', $categoryKey)) {
+                jsonExit(['error' => 'category_key is required and must be lowercase letters/numbers/_/-.'], 400);
+            }
+            if (!preg_match('/^[a-z0-9_\-]+$/', $subKey)) {
+                jsonExit(['error' => 'sub_key is required and must be lowercase letters/numbers/_/-.'], 400);
+            }
+            if ($topicDescription === '') {
+                jsonExit(['error' => 'topic_description is required.'], 400);
+            }
+
+            $manifest = loadManifest();
+            if (!is_array($manifest) || !is_array($manifest['topic_categories'] ?? null)) {
+                jsonExit(['error' => 'manifest.json could not be loaded.'], 500);
+            }
+
+            $topicCategories = $manifest['topic_categories'];
+            $isNewCategory = !isset($topicCategories[$categoryKey]);
+            if ($isNewCategory && $categoryDescription === '') {
+                jsonExit(['error' => 'category_description is required when creating a new category.'], 400);
+            }
+
+            if ($isNewCategory) {
+                $topicCategories[$categoryKey] = [
+                    'description' => $categoryDescription,
+                    'topic_keys' => [],
+                ];
+            }
+
+            if (!is_array($topicCategories[$categoryKey]['topic_keys'] ?? null)) {
+                $topicCategories[$categoryKey]['topic_keys'] = [];
+            }
+
+            if (isset($topicCategories[$categoryKey]['topic_keys'][$subKey])) {
+                jsonExit(['error' => 'topic key already exists: ' . $categoryKey . '/' . $subKey], 409);
+            }
+
+            $topicCategories[$categoryKey]['topic_keys'][$subKey] = $topicDescription;
+
+            // Keep deterministic order for cleaner diffs.
+            ksort($topicCategories);
+            foreach ($topicCategories as &$catData) {
+                if (is_array($catData['topic_keys'] ?? null)) {
+                    ksort($catData['topic_keys']);
+                }
+            }
+            unset($catData);
+
+            $manifest['topic_categories'] = $topicCategories;
+            if (!saveManifest($manifest)) {
+                jsonExit(['error' => 'Failed to save manifest.json'], 500);
+            }
+
+            // Ensure category defaults exist in catalog for new categories.
+            if (!ensureCatalogCategoryDefaults($categoryKey, $categoryDescription, $seedCategoryKey)) {
+                jsonExit(['error' => 'Topic was added to manifest, but catalog defaults update failed.'], 500);
+            }
+
+            $topicKey = $categoryKey . '/' . $subKey;
+            $topicOverride = sparseUserEditableContextEntryParams($params);
+
+            if (!empty($topicOverride)) {
+                if (!saveContextEntryCatalogTopicOverride($topicKey, $topicOverride)) {
+                    jsonExit(['error' => 'Topic was added to manifest, but topic override update failed.'], 500);
+                }
+            }
+
+            appendAuditLog('createTopicSubtopic', [
+                'topic_key' => $topicKey,
+                'category_key' => $categoryKey,
+                'sub_key' => $subKey,
+                'category_created' => $isNewCategory,
+                'seed_category_key' => $seedCategoryKey !== '' ? $seedCategoryKey : null,
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'topic_key' => $topicKey,
+                'category_created' => $isNewCategory,
+            ]);
+        }
+
+    case 'updateTopicSubtopicDescriptions': {
+            requireSystemLegalMaint();
+
+            $topicKey = trim((string)($params['topic_key'] ?? ''));
+            $topicDescription = trim((string)($params['topic_description'] ?? ''));
+            $categoryDescription = trim((string)($params['category_description'] ?? ''));
+
+            if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', $topicKey)) {
+                jsonExit(['error' => 'Invalid topic_key format. Expected category/subtopic.'], 400);
+            }
+            if ($topicDescription === '') {
+                jsonExit(['error' => 'topic_description is required.'], 400);
+            }
+            if ($categoryDescription === '') {
+                jsonExit(['error' => 'category_description is required.'], 400);
+            }
+
+            [$categoryKey, $subKey] = explode('/', $topicKey, 2);
+            $manifest = loadManifest();
+            if (!is_array($manifest) || !is_array($manifest['topic_categories'] ?? null)) {
+                jsonExit(['error' => 'manifest.json could not be loaded.'], 500);
+            }
+
+            $topicCategories = $manifest['topic_categories'];
+            if (!isset($topicCategories[$categoryKey]) || !is_array($topicCategories[$categoryKey])) {
+                jsonExit(['error' => 'Category not found in manifest: ' . $categoryKey], 404);
+            }
+            if (!is_array($topicCategories[$categoryKey]['topic_keys'] ?? null) || !array_key_exists($subKey, $topicCategories[$categoryKey]['topic_keys'])) {
+                jsonExit(['error' => 'Topic key not found in manifest: ' . $topicKey], 404);
+            }
+
+            $topicCategories[$categoryKey]['description'] = $categoryDescription;
+            $topicCategories[$categoryKey]['topic_keys'][$subKey] = $topicDescription;
+
+            ksort($topicCategories);
+            foreach ($topicCategories as &$catData) {
+                if (is_array($catData['topic_keys'] ?? null)) {
+                    ksort($catData['topic_keys']);
+                }
+            }
+            unset($catData);
+
+            $manifest['topic_categories'] = $topicCategories;
+            if (!saveManifest($manifest)) {
+                jsonExit(['error' => 'Failed to save manifest.json'], 500);
+            }
+
+            appendAuditLog('updateTopicSubtopicDescriptions', [
+                'topic_key' => $topicKey,
+                'category_key' => $categoryKey,
+                'sub_key' => $subKey,
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'topic_key' => $topicKey,
+                'topic_description' => $topicDescription,
+                'category_description' => $categoryDescription,
+            ]);
+        }
+
+    case 'renameTopicSubtopicPreview': {
+            requireSystemLegalMaint();
+            $params['operation'] = 'rename';
+            $out = tkmPreviewMutation($params, 'rename');
+            if (empty($out['ok'])) {
+                jsonExit($out, 400);
+            }
+            jsonExit($out);
+        }
+
+    case 'renameTopicSubtopicApply': {
+            requireSystemLegalMaint();
+            $params['operation'] = 'rename';
+            $out = tkmApplyMutation($params, 'rename');
+            if (empty($out['ok'])) {
+                $status = 400;
+                if (!empty($out['preview']) && empty($out['preview']['can_apply'])) {
+                    $status = 409;
+                } elseif (!empty($out['rules_errors'])) {
+                    $status = 500;
+                }
+                jsonExit($out, $status);
+            }
+            jsonExit($out);
+        }
+
+    case 'retireTopicSubtopicPreview': {
+            requireSystemLegalMaint();
+            $params['operation'] = 'retire';
+            $out = tkmPreviewMutation($params, 'retire');
+            if (empty($out['ok'])) {
+                jsonExit($out, 400);
+            }
+            jsonExit($out);
+        }
+
+    case 'retireTopicSubtopicApply': {
+            requireSystemLegalMaint();
+            $params['operation'] = 'retire';
+            $out = tkmApplyMutation($params, 'retire');
+            if (empty($out['ok'])) {
+                $status = 400;
+                if (!empty($out['preview']) && empty($out['preview']['can_apply'])) {
+                    $status = 409;
+                } elseif (!empty($out['rules_errors'])) {
+                    $status = 500;
+                }
+                jsonExit($out, $status);
+            }
+            jsonExit($out);
+        }
+
+    case 'listRegistry': {
+            // Read-only view of the jurisdiction registry. Used by the admin UI
+            // to populate cascading country/subdivision dropdowns.
+            requireLegalMaint();
+
+            $countries = [];
+            foreach (Jurisdictions::countries() as $cc => $cLabel) {
+                $subs = [];
+                foreach (Jurisdictions::subdivisions($cc) as $sCode => $sLabel) {
+                    $subs[] = [
+                        'code'  => $sCode,
+                        'label' => $sLabel,
+                    ];
+                }
+                $countries[] = [
+                    'code'         => $cc,
+                    'label'        => $cLabel,
+                    'subdivisions' => $subs,
+                ];
+            }
+            jsonExit(['countries' => $countries]);
+        }
+
+    case 'registerJurisdiction': {
+            // Add a new country and/or subdivision to docs_factory/jurisdictions/
+            // registry.json. After a successful write, the dropdown option files
+            // (docs_factory/jurisdictions/generated/) and formfields.json are
+            // regenerated so the new entry appears in the profile form immediately.
+            //
+            // Modifying the registry is a system-wide change, hence requires
+            // enable_system_legal_maint.
+            //
+            // Params:
+            //   country_code         Required. ISO 3166-1 alpha-2 (e.g. "it").
+            //   country_label        Required iff the country is new.
+            //   subdivision_code     Optional. If present, also adds a subdivision.
+            //   subdivision_label    Required iff subdivision_code is present.
+            //   iso_3166_2           Optional. e.g. "IT-LZ". Stored for reference.
+            //
+            // Idempotent: re-registering an existing country with no subdivision
+            // is a no-op (returns ok=true, registered=false).
+            requireSystemLegalMaint();
+
+            $countryCode  = trim((string)($params['country_code']  ?? ''));
+            $countryLabel = trim((string)($params['country_label'] ?? ''));
+            $subCode      = trim((string)($params['subdivision_code']  ?? ''));
+            $subLabel     = trim((string)($params['subdivision_label'] ?? ''));
+            $iso          = trim((string)($params['iso_3166_2'] ?? ''));
+
+            if ($countryCode === '') {
+                jsonExit(['error' => 'country_code is required.'], 400);
+            }
+
+            $changes      = [];
+            $countryAdded = false;
+            $subAdded     = false;
+            try {
+                // Add country if it is new.
+                if (!Jurisdictions::isKnownCountry($countryCode)) {
+                    if ($countryLabel === '') {
+                        jsonExit([
+                            'error' => "Country '$countryCode' is new — country_label is required.",
+                        ], 400);
+                    }
+                    Jurisdictions::addCountry($countryCode, $countryLabel);
+                    $countryAdded = true;
+                    $changes[] = "added country '$countryCode'";
+                }
+
+                // Add subdivision if requested.
+                if ($subCode !== '') {
+                    if ($subLabel === '') {
+                        jsonExit([
+                            'error' => 'subdivision_label is required when subdivision_code is given.',
+                        ], 400);
+                    }
+                    if (Jurisdictions::isKnownSubdivision($countryCode, $subCode)) {
+                        jsonExit([
+                            'error' => "Subdivision '$countryCode/$subCode' is already registered.",
+                            'code'  => 'subdivision_exists',
+                        ], 409);
+                    }
+                    Jurisdictions::addSubdivision($countryCode, $subCode, $subLabel, $iso);
+                    $subAdded = true;
+                    $changes[] = "added subdivision '$countryCode/$subCode'";
+                }
+
+                // If nothing changed (country already existed, no subdivision requested),
+                // this is a benign no-op. Still report ok.
+                $registered = $countryAdded || $subAdded;
+
+                // Auto-sync: regenerate option files + splice into formfields.json so the
+                // profile form picks up the change without a separate manual step.
+                $syncReport = null;
+                if ($registered) {
+                    $syncReport = JurisdictionSync::syncAll();
+                }
+
+                appendAuditLog('registerJurisdiction', [
+                    'country_code'     => strtolower($countryCode),
+                    'country_label'    => $countryAdded ? $countryLabel : null,
+                    'subdivision_code' => $subCode !== '' ? strtolower($subCode) : null,
+                    'subdivision_label' => $subAdded ? $subLabel : null,
+                    'iso_3166_2'       => $subAdded && $iso !== '' ? $iso : null,
+                    'country_added'    => $countryAdded,
+                    'subdivision_added' => $subAdded,
+                ]);
+
+                jsonExit([
+                    'ok'             => true,
+                    'registered'     => $registered,
+                    'changes'        => $changes,
+                    'country_added'  => $countryAdded,
+                    'subdivision_added' => $subAdded,
+                    'sync'           => $syncReport ? [
+                        'generated_count' => count($syncReport['generated_files']),
+                        'formfields_backup' => basename($syncReport['formfields']['backup']),
+                    ] : null,
+                ]);
+            } catch (\InvalidArgumentException $e) {
+                jsonExit(['error' => $e->getMessage(), 'code' => 'invalid_input'], 400);
+            } catch (\RuntimeException $e) {
+                jsonExit(['error' => $e->getMessage(), 'code' => 'registry_write_failed'], 500);
+            }
+        }
+
+    case 'syncJurisdictionOptions': {
+            // Re-run the registry → option files → formfields.json pipeline.
+            // Useful for manual recovery if registry.json was hand-edited or if
+            // formfields.json got out of sync. System-layer change.
+            requireSystemLegalMaint();
+            try {
+                $report = JurisdictionSync::syncAll();
+                appendAuditLog('syncJurisdictionOptions', [
+                    'generated_count'   => count($report['generated_files']),
+                    'formfields_backup' => basename($report['formfields']['backup']),
+                ]);
+                jsonExit([
+                    'ok'                => true,
+                    'generated_count'   => count($report['generated_files']),
+                    'formfields_backup' => basename($report['formfields']['backup']),
+                ]);
+            } catch (\RuntimeException $e) {
+                jsonExit(['error' => $e->getMessage(), 'code' => 'sync_failed'], 500);
+            }
+        }
+
+        // ── ADMIN DASHBOARD ACTIONS (Phase 1: coverage, sources, audit, cache stats)
+
+    case 'getReviewStatus': {
+            requireLegalMaint();
+            $today = new DateTimeImmutable('today');
+            $rows  = [];
+            $reviewLayer = strtolower(trim((string)($params['review_layer'] ?? 'system')));
+            $includeSystem = ($reviewLayer !== 'author');
+            $includeAuthor = ($reviewLayer === 'author');
+            $selectedAuthorUid = isset($params['author_uid']) && is_numeric($params['author_uid'])
+                ? (int)$params['author_uid']
+                : (int)($_SESSION['uid'] ?? 0);
+            if ($selectedAuthorUid <= 0) {
+                $selectedAuthorUid = (int)($_SESSION['uid'] ?? 0);
+            }
+            $selectedAuthorBase = authorBaseForUid($selectedAuthorUid);
+            foreach (allJurisdictions() as $j) {
+                $jKey = $j['key'];
+                [$countryLabel, $regionLabel, $titleLabel] = jurisdictionDisplayParts($jKey);
+                $sys  = loadRulesJson($jKey, 'system');
+
+                // Include system rows when Sources & Review is in system level.
+                foreach ($includeSystem ? ['system' => $sys] : [] as $layer => $rules) {
+                    $hasRules = is_array($rules) && !empty($rules);
+                    $due = $rules['next_review_due'] ?? '';
+                    $daysUntilDue = null;
+                    $status = 'unknown';
+                    if ($hasRules && $due) {
+                        try {
+                            $dueDate      = new DateTimeImmutable($due);
+                            $daysUntilDue = (int)$today->diff($dueDate)->format('%r%a');
+                            if ($daysUntilDue < 0)         $status = 'overdue';
+                            else if ($daysUntilDue <= 30)  $status = 'due_soon';
+                            else if ($daysUntilDue <= 90)  $status = 'upcoming';
+                            else                            $status = 'current';
+                        } catch (\Exception $e) {
+                            // leave defaults
+                        }
+                    }
+                    $rows[] = [
+                        'jurisdiction'        => $jKey,
+                        'jurisdiction_label'  => $rules['jurisdiction_label'] ?? $j['label'],
+                        'country_label'       => $countryLabel,
+                        'region_label'        => $regionLabel,
+                        'jurisdiction_title'  => $titleLabel,
+                        'layer'               => $layer,
+                        'version'             => $rules['version'] ?? '',
+                        'last_verified'       => $rules['last_verified'] ?? '',
+                        'next_review_due'     => $due,
+                        'days_until_due'      => $daysUntilDue,
+                        'status'              => $status,
+                        'source_count'        => is_array($rules['sources'] ?? null) ? count($rules['sources']) : 0,
+                        'author_uid'          => null,
+                    ];
+                }
+
+                // Optional overlay: only show author rows when explicitly
+                // requested and only for jurisdictions with actual overrides.
+                if ($includeAuthor && $selectedAuthorBase !== '') {
+                    $auth = loadRulesJsonFromBase($jKey, $selectedAuthorBase);
+                    if (!empty($auth)) {
+                        $due = $auth['next_review_due'] ?? '';
+                        $daysUntilDue = null;
+                        $status = 'unknown';
+                        if ($due) {
+                            try {
+                                $dueDate      = new DateTimeImmutable($due);
+                                $daysUntilDue = (int)$today->diff($dueDate)->format('%r%a');
+                                if ($daysUntilDue < 0)         $status = 'overdue';
+                                else if ($daysUntilDue <= 30)  $status = 'due_soon';
+                                else if ($daysUntilDue <= 90)  $status = 'upcoming';
+                                else                            $status = 'current';
+                            } catch (\Exception $e) {
+                                // leave defaults
+                            }
+                        }
+                        $rows[] = [
+                            'jurisdiction'        => $jKey,
+                            'jurisdiction_label'  => $auth['jurisdiction_label'] ?? $j['label'],
+                            'country_label'       => $countryLabel,
+                            'region_label'        => $regionLabel,
+                            'jurisdiction_title'  => $titleLabel,
+                            'layer'               => 'author',
+                            'version'             => $auth['version'] ?? '',
+                            'last_verified'       => $auth['last_verified'] ?? '',
+                            'next_review_due'     => $due,
+                            'days_until_due'      => $daysUntilDue,
+                            'status'              => $status,
+                            'source_count'        => is_array($auth['sources'] ?? null) ? count($auth['sources']) : 0,
+                            'author_uid'          => $selectedAuthorUid,
+                        ];
+                    }
+                }
+            }
+            // Sort: jurisdiction-first so country/region ordering remains stable.
+            // Defaults (global/default, */default) come before specific jurisdictions.
+            // Status is used only as a late tie-breaker.
+            $statusRank = ['overdue' => 0, 'due_soon' => 1, 'upcoming' => 2, 'current' => 3, 'unknown' => 4];
+            $jurisRank  = function ($k) {
+                $parts = explode('/', strtolower((string)$k), 2);
+                $country = $parts[0] ?? '';
+                $region = $parts[1] ?? '';
+
+                if ($country === 'global' && $region === 'default') return [0, '', 0, ''];
+                if ($country === 'us' && $region === 'default') return [1, 'us', 0, ''];
+                if ($country === 'us' && $region !== 'default') return [1, 'us', 1, ''];
+                if ($region === 'default') return [2, $country, 0, ''];
+                return [2, $country, 1, ''];
+            };
+            usort($rows, function ($a, $b) use ($statusRank, $jurisRank) {
+                $ra = $jurisRank($a['jurisdiction']);
+                $rb = $jurisRank($b['jurisdiction']);
+                for ($i = 0; $i < 4; $i++) {
+                    if ($ra[$i] === $rb[$i]) continue;
+                    return strcasecmp((string)$ra[$i], (string)$rb[$i]);
+                }
+                $aTitle = (string)($a['jurisdiction_title'] ?? $a['jurisdiction_label'] ?? $a['jurisdiction'] ?? '');
+                $bTitle = (string)($b['jurisdiction_title'] ?? $b['jurisdiction_label'] ?? $b['jurisdiction'] ?? '');
+                $titleCmp = strcasecmp($aTitle, $bTitle);
+                if ($titleCmp !== 0) return $titleCmp;
+
+                $statusCmp = ($statusRank[$a['status']] ?? 9) <=> ($statusRank[$b['status']] ?? 9);
+                if ($statusCmp !== 0) return $statusCmp;
+
+                return strcasecmp((string)($a['layer'] ?? ''), (string)($b['layer'] ?? ''));
+            });
+            jsonExit(['rows' => $rows, 'as_of' => $today->format('Y-m-d')]);
+        }
+
+    case 'getCoverageMatrix': {
+            requireLegalMaint();
+            // Build a topic_key × jurisdiction matrix showing Context Entry presence.
+            $manifest   = loadManifest();
+            $categories = $manifest['topic_categories'] ?? [];
+            $topicKeys  = [];
+            foreach ($categories as $cat => $catData) {
+                foreach (($catData['topic_keys'] ?? []) as $sub => $desc) {
+                    $topicKeys[] = ['key' => $cat . '/' . $sub, 'category' => $cat, 'sub' => $sub, 'description' => $desc];
+                }
+            }
+
+            $jurisdictions = allJurisdictions();
+
+            $sBase = systemBase() . '/jurisdictions';
+            $aBase = authorBase() . '/jurisdictions';
+
+            $matrix = [];
+            foreach ($topicKeys as $t) {
+                $row = ['topic_key' => $t['key'], 'category' => $t['category'], 'sub' => $t['sub'], 'description' => $t['description'], 'cells' => []];
+                foreach ($jurisdictions as $j) {
+                    $jKey = $j['key'];
+                    $cell = ['snippet' => null, 'section' => null];
+                    foreach (['author' => $aBase, 'system' => $sBase] as $layer => $base) {
+                        foreach (['snippet', 'section'] as $kind) {
+                            if ($cell[$kind] !== null) continue;          // first hit wins
+                            $f = $base . '/' . $jKey . '/' . $t['category'] . '/' . $t['sub'] . '.' . $kind . '.md';
+                            if (file_exists($f)) {
+                                $cell[$kind] = $layer;
+                            }
+                        }
+                    }
+                    $row['cells'][$jKey] = $cell;
+                }
+                $matrix[] = $row;
+            }
+            jsonExit(['jurisdictions' => $jurisdictions, 'matrix' => $matrix]);
+        }
+
+    case 'markSourceVerified': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $idx   = (int)($params['source_index'] ?? -1);
+            if ($layer === 'system') requireSystemLegalMaint();
+            if (!$jKey || $idx < 0) jsonExit(['error' => 'Missing jurisdiction or source_index.'], 400);
+
+            $base = $layer === 'system' ? systemBase() : authorBase();
+            $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+            if (!file_exists($path)) jsonExit(['error' => 'rules.json not found.'], 404);
+
+            $existing = json_decode(file_get_contents($path), true) ?? [];
+            $sources  = $existing['sources'] ?? [];
+            if (!isset($sources[$idx])) jsonExit(['error' => 'Source index out of range.'], 400);
+
+            if (!is_array($sources[$idx])) {
+                jsonExit(['error' => 'Source entry must be an object.'], 400);
+            }
+            $timestamp = date('c');
+            $sources[$idx]['last_verified'] = $timestamp;
+            $sources[$idx]['last_change_check'] = $timestamp;
+            $existing['sources'] = $sources;
+            file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+            appendAuditLog('markSourceVerified', [
+                'jurisdiction' => $jKey,
+                'layer'        => $layer,
+                'source_index' => $idx,
+                'citation'     => $sources[$idx]['citation'] ?? '',
+            ]);
+            jsonExit([
+                'ok' => true,
+                'last_verified' => $sources[$idx]['last_verified'],
+                'last_change_check' => $sources[$idx]['last_change_check'] ?? '',
+            ]);
+        }
+
+    case 'markJurisdictionVerified': {
+            requireLegalMaint();
+            $jKey       = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer      = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $bumpMajor  = !empty($params['bump_major']);
+            if ($layer === 'system') requireSystemLegalMaint();
+            if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            $base = $layer === 'system' ? systemBase() : authorBase();
+            $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+            if (!file_exists($path)) jsonExit(['error' => 'rules.json not found.'], 404);
+
+            $existing = json_decode(file_get_contents($path), true) ?? [];
+            $existing['last_verified'] = date('Y-m-d');
+
+            // Bump version: 1.1 → 1.2 (minor) or 1.x → 2.0 (major)
+            $cur = (string)($existing['version'] ?? '1.0');
+            if (preg_match('/^(\d+)\.(\d+)/', $cur, $m)) {
+                $major = (int)$m[1];
+                $minor = (int)$m[2];
+                if ($bumpMajor) {
+                    $major++;
+                    $minor = 0;
+                } else {
+                    $minor++;
+                }
+                $existing['version'] = $major . '.' . $minor;
+            }
+            file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+            appendAuditLog('markJurisdictionVerified', [
+                'jurisdiction' => $jKey,
+                'layer'        => $layer,
+                'new_version'  => $existing['version'],
+            ]);
+            jsonExit(['ok' => true, 'version' => $existing['version'], 'last_verified' => $existing['last_verified']]);
+        }
+
+    case 'recordAttorneyReview': {
+            requireLegalMaint();
+            $jKey       = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer      = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $name       = trim((string)($params['attorney_name'] ?? ''));
+            $bar        = trim((string)($params['attorney_bar'] ?? ''));
+            $note       = trim((string)($params['note'] ?? ''));
+            if ($layer === 'system') requireSystemLegalMaint();
+            if (!$jKey || $name === '') {
+                jsonExit(['error' => 'jurisdiction and attorney_name are required.'], 400);
+            }
+
+            appendAuditLog('attorneyReview', [
+                'jurisdiction'  => $jKey,
+                'layer'         => $layer,
+                'attorney_name' => $name,
+                'attorney_bar'  => $bar,
+                'note'          => $note,
+            ]);
+            jsonExit(['ok' => true]);
+        }
+
+    case 'getAuditLog': {
+            requireLegalMaint();
+            $limit = max(1, min(500, (int)($params['limit'] ?? 100)));
+            $jKey  = trim((string)($params['jurisdiction'] ?? ''));
+            $entries = readAuditLog($limit, $jKey);
+            jsonExit(['entries' => $entries, 'count' => count($entries)]);
+        }
+
+    case 'getAuditStorageStats': {
+            requireLegalMaint();
+
+            maintainAuditLogArchives();
+
+            $auditDir = systemBase() . '/cache/audit';
+            $archiveDir = $auditDir . '/archive';
+
+            $activeFiles = 0;
+            $activeBytes = 0;
+            $activeOldest = null;
+            $activeNewest = null;
+
+            if (is_dir($auditDir)) {
+                foreach (glob($auditDir . '/*.jsonl') ?: [] as $f) {
+                    if (!preg_match('/\d{4}-\d{2}\.jsonl$/', basename($f))) continue;
+                    $activeFiles++;
+                    $sz = @filesize($f) ?: 0;
+                    $activeBytes += $sz;
+                    $mt = @filemtime($f);
+                    if ($mt) {
+                        if ($activeOldest === null || $mt < $activeOldest) $activeOldest = $mt;
+                        if ($activeNewest === null || $mt > $activeNewest) $activeNewest = $mt;
+                    }
+                }
+            }
+
+            $archivedFiles = 0;
+            $archivedBytes = 0;
+            $archivedOldest = null;
+            $archivedNewest = null;
+            $archivedYears = [];
+
+            if (is_dir($archiveDir)) {
+                foreach (glob($archiveDir . '/audit-*.jsonl*') ?: [] as $f) {
+                    $archivedFiles++;
+                    $sz = @filesize($f) ?: 0;
+                    $archivedBytes += $sz;
+                    $mt = @filemtime($f);
+                    if ($mt) {
+                        if ($archivedOldest === null || $mt < $archivedOldest) $archivedOldest = $mt;
+                        if ($archivedNewest === null || $mt > $archivedNewest) $archivedNewest = $mt;
+                    }
+                    if (preg_match('/audit-(\d{4})\.jsonl(?:\.gz)?$/', basename($f), $m)) {
+                        $archivedYears[] = (int)$m[1];
+                    }
+                }
+            }
+
+            $archivedYears = array_values(array_unique($archivedYears));
+            sort($archivedYears);
+
+            jsonExit([
+                'active_files' => $activeFiles,
+                'active_bytes' => $activeBytes,
+                'active_oldest' => $activeOldest ? date('c', $activeOldest) : '',
+                'active_newest' => $activeNewest ? date('c', $activeNewest) : '',
+                'archived_files' => $archivedFiles,
+                'archived_bytes' => $archivedBytes,
+                'archived_oldest' => $archivedOldest ? date('c', $archivedOldest) : '',
+                'archived_newest' => $archivedNewest ? date('c', $archivedNewest) : '',
+                'archived_years' => $archivedYears,
+                'total_files' => $activeFiles + $archivedFiles,
+                'total_bytes' => $activeBytes + $archivedBytes,
+            ]);
+        }
+
+    case 'getCacheStats': {
+            requireLegalMaint();
+            $cacheDir = systemBase() . '/cache';
+            $count    = 0;
+            $bytes    = 0;
+            $oldest   = null;
+            $newest   = null;
+            if (is_dir($cacheDir)) {
+                foreach (glob($cacheDir . '/*.{md,meta.json}', GLOB_BRACE) as $f) {
+                    $count++;
+                    $bytes += @filesize($f) ?: 0;
+                    $mt = @filemtime($f);
+                    if ($mt) {
+                        if ($oldest === null || $mt < $oldest) $oldest = $mt;
+                        if ($newest === null || $mt > $newest) $newest = $mt;
+                    }
+                }
+            }
+            jsonExit([
+                'count'  => $count,
+                'bytes'  => $bytes,
+                'oldest' => $oldest ? date('Y-m-d H:i', $oldest) : '',
+                'newest' => $newest ? date('Y-m-d H:i', $newest) : '',
+            ]);
+        }
+
+        // ── ROLLOUT MAINTENANCE (Phase 2) ────────────────────────────────────────
+
+    case 'regenerateRolloutArtifacts': {
+            requireSystemLegalMaint();
+            $batchSize = isset($params['batch_size']) && is_numeric($params['batch_size'])
+                ? max(25, (int)$params['batch_size'])
+                : 150;
+
+            $result = performRolloutArtifactRegeneration($batchSize);
+            if (!empty($result['error'])) {
+                jsonExit(['error' => $result['error']], 500);
+            }
+
+            appendAuditLog('regenerateRolloutArtifacts', [
+                'batch_size' => $batchSize,
+                'scope_rows' => $result['scope_rows'] ?? 0,
+                'queue_rows' => $result['queue_rows'] ?? 0,
+                'batches_created' => $result['batches_created'] ?? 0,
+                'scaffold_created' => $result['scaffold_created'] ?? 0,
+                'scaffold_existing' => $result['scaffold_existing'] ?? 0,
+                'scaffold_error_count' => $result['scaffold_error_count'] ?? 0,
+                'artifacts_updated' => $result['artifacts'] ?? [],
+            ]);
+        }
+
+    case 'buildSourceResearchBatches': {
+            requireSystemLegalMaint();
+            $batchSize = isset($params['batch_size']) && is_numeric($params['batch_size'])
+                ? max(25, (int)$params['batch_size'])
+                : 150;
+
+            $docsFactoryBase = realpath(__DIR__ . '/..') ?: '';
+            if ($docsFactoryBase === '') {
+                jsonExit(['error' => 'Unable to resolve docs_factory base path.'], 500);
+            }
+            $docDir = $docsFactoryBase . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
+            $inQueue = $docDir . '/ai_research_queue.csv';
+            if (!file_exists($inQueue)) {
+                jsonExit(['error' => 'ai_research_queue.csv not found. Regenerate rollout artifacts first.'], 404);
+            }
+
+            // Read main queue, filter US rows, batch them
+            $h = @fopen($inQueue, 'r');
+            if (!$h) {
+                jsonExit(['error' => 'Unable to read ai_research_queue.csv'], 500);
+            }
+
+            $header = @fgetcsv($h, 0, ',', '"', '');
+            if (!is_array($header)) {
+                @fclose($h);
+                jsonExit(['error' => 'Invalid CSV header in ai_research_queue.csv'], 400);
+            }
+
+            $rows = [];
+            while (($row = @fgetcsv($h, 0, ',', '"', '')) !== false) {
+                if (!is_array($row)) continue;
+                $rec = @array_combine($header, $row);
+                if (!is_array($rec)) continue;
+                if (($rec['country_code'] ?? '') !== 'us') continue;
+
+                $rec['draft_context_entry_status'] = 'pending';
+                $rec['review_status'] = 'pending_human_review';
+                $rec['ai_research_status'] = 'ready_for_ai_research';
+                $rows[] = $rec;
+            }
+            @fclose($h);
+
+            // Sort by priority
+            $priorityOrder = ['high' => 1, 'medium' => 2, 'low' => 3];
+            usort($rows, static function (array $a, array $b) use ($priorityOrder): int {
+                $pa = $priorityOrder[$a['ai_research_priority'] ?? ''] ?? 9;
+                $pb = $priorityOrder[$b['ai_research_priority'] ?? ''] ?? 9;
+                if ($pa !== $pb) return $pa <=> $pb;
+                if (($a['jurisdiction_key'] ?? '') !== ($b['jurisdiction_key'] ?? '')) {
+                    return strcmp((string)($a['jurisdiction_key'] ?? ''), (string)($b['jurisdiction_key'] ?? ''));
+                }
+                return strcmp((string)($a['topic_key'] ?? ''), (string)($b['topic_key'] ?? ''));
+            });
+
+            // Write US source research queue
+            $outQueue = $docDir . '/us_source_research_queue.csv';
+            $out = @fopen($outQueue, 'w');
+            if (!$out) {
+                jsonExit(['error' => 'Unable to write us_source_research_queue.csv'], 500);
+            }
+            @fputcsv($out, $header, ',', '"', '');
+            foreach ($rows as $rec) {
+                $outRow = [];
+                foreach ($header as $col) {
+                    $outRow[] = $rec[$col] ?? '';
+                }
+                @fputcsv($out, $outRow, ',', '"', '');
+            }
+            @fclose($out);
+
+            // Write batch slices
+            $outManifest = $docDir . '/us_source_research_batch_manifest.csv';
+            $batchManifestRows = [
+                ['batch_id', 'batch_number', 'row_count', 'jurisdictions', 'topics', 'start_priority', 'end_priority']
+            ];
+
+            $batches = [];
+            foreach ($rows as $index => $row) {
+                $batchNumber = intdiv($index, $batchSize) + 1;
+                if (!isset($batches[$batchNumber])) {
+                    $batches[$batchNumber] = [];
+                }
+                $batches[$batchNumber][] = $row;
+            }
+
+            foreach ($batches as $batchNum => $batchRows) {
+                $batchFileName = 'us_source_research_batch_' . str_pad((string)$batchNum, 3, '0', STR_PAD_LEFT) . '.csv';
+                $batchPath = $docDir . '/' . $batchFileName;
+                $batchFile = @fopen($batchPath, 'w');
+                if (!$batchFile) {
+                    jsonExit(['error' => "Unable to write batch file: $batchFileName"], 500);
+                }
+                @fputcsv($batchFile, $header, ',', '"', '');
+                foreach ($batchRows as $rec) {
+                    $outRow = [];
+                    foreach ($header as $col) {
+                        $outRow[] = $rec[$col] ?? '';
+                    }
+                    @fputcsv($batchFile, $outRow, ',', '"', '');
+                }
+                @fclose($batchFile);
+
+                $jurisdictions = count(array_unique(array_map(static fn($r) => $r['jurisdiction_key'] ?? '', $batchRows)));
+                $topics = count(array_unique(array_map(static fn($r) => $r['topic_key'] ?? '', $batchRows)));
+                $priorities = array_map(static fn($r) => $r['ai_research_priority'] ?? '', $batchRows);
+                $batchManifestRows[] = [
+                    'batch_' . str_pad((string)$batchNum, 3, '0', STR_PAD_LEFT),
+                    (string)$batchNum,
+                    (string)count($batchRows),
+                    (string)$jurisdictions,
+                    (string)$topics,
+                    (string)(min($priorities) ?? 'unknown'),
+                    (string)(max($priorities) ?? 'unknown'),
+                ];
+            }
+
+            $manifestFile = @fopen($outManifest, 'w');
+            if (!$manifestFile) {
+                jsonExit(['error' => 'Unable to write us_source_research_batch_manifest.csv'], 500);
+            }
+            foreach ($batchManifestRows as $row) {
+                @fputcsv($manifestFile, $row, ',', '"', '');
+            }
+            @fclose($manifestFile);
+
+            $batchFilesList = [];
+            for ($i = 1; $i <= count($batches); $i++) {
+                $batchFilesList[] = 'us_source_research_batch_' . str_pad((string)$i, 3, '0', STR_PAD_LEFT) . '.csv';
+            }
+
+            appendAuditLog('buildSourceResearchBatches', [
+                'batch_size' => $batchSize,
+                'us_rows_processed' => count($rows),
+                'batches_generated' => count($batches),
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'timestamp' => date('Y-m-d H:i:s'),
+                'batch_size' => $batchSize,
+                'us_rows_total' => count($rows),
+                'batches_generated' => count($batches),
+                'artifacts_updated' => array_merge([
+                    'us_source_research_queue.csv',
+                    'us_source_research_batch_manifest.csv'
+                ], $batchFilesList),
+            ]);
+        }
+
+    default:
+        jsonExit(['error' => 'Unknown action: ' . htmlspecialchars($action)], 400);
+}
+
+// ============================================================================
+// AUDIT LOG (append-only JSONL files, one per month)
+// ============================================================================
+
+/**
+ * Consolidate completed years of monthly audit logs into yearly archives.
+ *
+ * Active logs stay as monthly JSONL for the current year.
+ * Prior years are appended into /cache/audit/archive/audit-YYYY.jsonl.gz
+ * (or .jsonl when zlib is unavailable), then source monthly files are removed.
+ */
+function maintainAuditLogArchives(): void
+{
+    $dir = systemBase() . '/cache/audit';
+    if (!is_dir($dir)) return;
+
+    $monthlyFiles = glob($dir . '/*.jsonl');
+    if (!$monthlyFiles) return;
+
+    $currentYear = (int)date('Y');
+    $byYear = [];
+    foreach ($monthlyFiles as $f) {
+        $base = basename($f);
+        if (!preg_match('/^(\d{4})-\d{2}\.jsonl$/', $base, $m)) continue;
+        $year = (int)$m[1];
+        if ($year >= $currentYear) continue;
+        $byYear[$year][] = $f;
+    }
+    if (empty($byYear)) return;
+
+    $archiveDir = $dir . '/archive';
+    if (!is_dir($archiveDir)) {
+        @mkdir($archiveDir, 0775, true);
+    }
+
+    ksort($byYear);
+    foreach ($byYear as $year => $files) {
+        sort($files);
+        $ok = true;
+
+        if (function_exists('gzopen')) {
+            $archivePath = $archiveDir . '/audit-' . $year . '.jsonl.gz';
+            $gz = @gzopen($archivePath, 'ab9');
+            if ($gz === false) {
+                continue;
+            }
+
+            foreach ($files as $src) {
+                $in = @fopen($src, 'rb');
+                if ($in === false) {
+                    $ok = false;
+                    break;
+                }
+                while (!feof($in)) {
+                    $chunk = fgets($in);
+                    if ($chunk === false) break;
+                    if (@gzwrite($gz, $chunk) === false) {
+                        $ok = false;
+                        break;
+                    }
+                }
+                @fclose($in);
+                if (!$ok) break;
+            }
+            @gzclose($gz);
+        } else {
+            $archivePath = $archiveDir . '/audit-' . $year . '.jsonl';
+            $out = @fopen($archivePath, 'ab');
+            if ($out === false) {
+                continue;
+            }
+
+            foreach ($files as $src) {
+                $in = @fopen($src, 'rb');
+                if ($in === false) {
+                    $ok = false;
+                    break;
+                }
+                while (!feof($in)) {
+                    $chunk = fgets($in);
+                    if ($chunk === false) break;
+                    if (@fwrite($out, $chunk) === false) {
+                        $ok = false;
+                        break;
+                    }
+                }
+                @fclose($in);
+                if (!$ok) break;
+            }
+            @fclose($out);
+        }
+
+        if (!$ok) continue;
+
+        foreach ($files as $src) {
+            @unlink($src);
+        }
+    }
+}
+
+/**
+ * Read a single audit log file newest-first and append matching entries to $out.
+ */
+function readAuditFileNewestFirst(string $path, bool $isGzip, string $jurisdictionFilter, int $limit, array &$out): void
+{
+    if (count($out) >= $limit) return;
+
+    $lines = [];
+    if ($isGzip) {
+        if (!function_exists('gzfile')) return;
+        $tmp = @gzfile($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if (is_array($tmp)) $lines = $tmp;
+    } else {
+        $tmp = @file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if (is_array($tmp)) $lines = $tmp;
+    }
+    if (empty($lines)) return;
+
+    for ($i = count($lines) - 1; $i >= 0; $i--) {
+        $obj = json_decode($lines[$i], true);
+        if (!is_array($obj)) continue;
+        if ($jurisdictionFilter !== '') {
+            $j = $obj['details']['jurisdiction'] ?? '';
+            if ($j !== $jurisdictionFilter) continue;
+        }
+        $out[] = $obj;
+        if (count($out) >= $limit) return;
+    }
+}
+
+/** Append a single audit entry. Best-effort; never throws on failure. */
+function appendAuditLog(string $event, array $details): void
+{
+    $dir = systemBase() . '/cache/audit';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0775, true);
+    }
+    $path = $dir . '/' . date('Y-m') . '.jsonl';
+    $entry = [
+        'ts'      => date('c'),
+        'uid'     => (int)($_SESSION['uid'] ?? 0),
+        'email'   => (string)($_SESSION['user_email'] ?? ''),
+        'event'   => $event,
+        'details' => $details,
+    ];
+    @file_put_contents($path, json_encode($entry, JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
+
+    // Keep audit storage bounded by consolidating completed years.
+    maintainAuditLogArchives();
+}
+
+/**
+ * Read recent audit entries (most recent first), optionally filtered by jurisdiction.
+ * Walks back through monthly files until $limit entries are gathered or files run out.
+ */
+function readAuditLog(int $limit, string $jurisdictionFilter = ''): array
+{
+    $dir = systemBase() . '/cache/audit';
+    if (!is_dir($dir)) return [];
+
+    maintainAuditLogArchives();
+
+    $files = glob($dir . '/*.jsonl') ?: [];
+    rsort($files);  // most recent month first
+
+    $out = [];
+    foreach ($files as $f) {
+        readAuditFileNewestFirst($f, false, $jurisdictionFilter, $limit, $out);
+        if (count($out) >= $limit) return $out;
+    }
+
+    // If recent monthly files do not satisfy the limit, continue into yearly archives.
+    $archiveDir = $dir . '/archive';
+    if (is_dir($archiveDir)) {
+        $archives = glob($archiveDir . '/audit-*.jsonl*') ?: [];
+        rsort($archives); // newest year first
+        foreach ($archives as $a) {
+            $isGzip = str_ends_with($a, '.gz');
+            readAuditFileNewestFirst($a, $isGzip, $jurisdictionFilter, $limit, $out);
+            if (count($out) >= $limit) return $out;
+        }
+    }
+
+    return $out;
+}

@@ -1,0 +1,112 @@
+{
+    "_comment": "HOA Kit Legal Package Manifest — system base layer. This file documents the topic key taxonomy and supported jurisdictions. See README.md for full authoring guide.",
+    "schema_version": "1.0",
+    "layer": "system_base",
+    "annual_review_month": "January",
+    "annual_review_note": "Most US state statutes take effect January 1. Schedule annual review each December to catch changes effective the following January.",
+    "topic_categories": {
+        "architectural": {
+            "description": "Architectural review committee authority and procedures",
+            "topic_keys": {
+                "appeal_rights": "Member appeal rights for denied applications",
+                "approval_authority": "Statutory basis for architectural approval authority",
+                "decision_timeline": "Required decision timeframe after submission"
+            }
+        },
+        "assessments": {
+            "description": "Regular and special assessment procedures, increase limits, and member approvals",
+            "topic_keys": {
+                "general_and_notices": "Assessments purpose and notice requirements",
+                "regular_assessment_procedures": "Annual regular assessment authority, process, any dues increase percentage limits and member-vote triggers",
+                "special_assessment_procedures": "Special assessment authority, process, limits and member-vote triggers"
+            }
+        },
+        "corp_structure": {
+            "description": "HOA legal entity type, governing document hierarchy, quasi-government status",
+            "topic_keys": {
+                "entity_type": "Legal entity classification (mutual benefit corp, nonprofit, etc.)",
+                "governing_hierarchy": "Priority order: CC&Rs, Bylaws, Rules, and applicable statutes",
+                "quasi_government": "Quasi-government or mini-government legal characterization",
+                "transparency": "Openness and transparency obligations beyond open meeting law"
+            }
+        },
+        "disclosures": {
+            "description": "Member and buyer disclosure obligations",
+            "topic_keys": {
+                "annual_disclosure": "Required annual disclosure package contents and deadline",
+                "assessment_disclosure": "Assessment, special assessment, and lien disclosure rules",
+                "resale_disclosure": "Documents required at time of unit resale"
+            }
+        },
+        "election": {
+            "description": "Board election procedures, balloting, inspector of elections",
+            "topic_keys": {
+                "ballot_requirements": "Secret ballot, double-envelope, and mail ballot rules",
+                "candidate_eligibility": "Candidate qualification and disqualification rules",
+                "inspector": "Inspector of elections role, qualifications, duties",
+                "quorum": "Quorum thresholds for elections and owner votes",
+                "timeline": "Required election notice and preparation timeline"
+            }
+        },
+        "enforcement": {
+            "description": "Rule enforcement due process, fines, hearings",
+            "topic_keys": {
+                "adrs": "Alternative dispute resolution requirements before litigation",
+                "due_process": "Required notice and hearing procedures before imposing fines",
+                "fine_schedule": "Statutory limits or guidance on fine amounts",
+                "idrs": "Internal dispute resolution requirements"
+            }
+        },
+        "fiduciary": {
+            "description": "Director fiduciary duties, standard of care, due diligence obligations",
+            "topic_keys": {
+                "business_judgment": "Business judgment rule protection and its limits",
+                "due_diligence": "Investigation and informed-decision requirements",
+                "duty_of_loyalty": "Conflict-of-interest avoidance and self-dealing prohibitions",
+                "liability_exposure": "Personal liability risks and D&O insurance context",
+                "standard_of_care": "Applicable legal standard for director duty of care"
+            }
+        },
+        "meetings": {
+            "description": "Board meeting transparency, notice, executive session rules",
+            "topic_keys": {
+                "executive_session": "Permitted topics and procedures for closed executive sessions",
+                "member_participation": "Member rights to attend and speak at open meetings",
+                "minutes_requirement": "Minutes recording and availability obligations",
+                "notice_requirement": "Required advance notice period and delivery method for board meetings",
+                "virtual_meetings": "Authority and considerations for virtual and hybrid meetings"
+            }
+        },
+        "reserves": {
+            "description": "Reserve funding, studies, and disclosure requirements",
+            "topic_keys": {
+                "disclosures": "Reserve disclosure to members and prospective buyers",
+                "funding_standard": "Required funding level or percentage",
+                "study_requirement": "Mandatory reserve study frequency and scope"
+            }
+        },
+        "rules": {
+            "description": "Rules creation/modification standards and consistent enforcement obligations",
+            "topic_keys": {
+                "amendment_procedures": "Procedural requirements for adopting or amending operating rules",
+                "enforcement_consistency": "Requirement for uniform, non-arbitrary, non-capricious enforcement"
+            }
+        },
+        "test_topic": {
+            "description": "This is a test topic description",
+            "topic_keys": []
+        }
+    },
+    "supported_jurisdictions": {
+        "global/default": "Generic fallback for all jurisdictions — content should apply broadly",
+        "us/default": "US-wide fallback — content applicable to most US states",
+        "us/ca": "California"
+    },
+    "jurisdiction_key_mapping": {
+        "_comment": "Maps profile state_abbr values to jurisdiction folder paths. Maintained in LegalPackageResolver::$stateKeyMap in src/LegalPackageResolver.php",
+        "CA": "us/ca",
+        "TX": "us/tx",
+        "_unmapped_us_states": "us/default",
+        "_non_us": "global/default"
+    }
+}

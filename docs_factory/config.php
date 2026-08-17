@@ -1,0 +1,1544 @@
+<?php
+
+$site_name = "Directors' Survival Kit"; // Name of site
+define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
+$service_email = "service@proaccess.com"; // Service email
+$noreply_email = "no-reply@proaccess.com"; // No reply email
+$admin_email = "georgemarkle@icloud.com"; // Legacy contact/admin email (no longer used for role authorization).
+
+// Site globals used to set up the site and provide security.
+$app_version = "1.0.0"; // Version of the site
+$debug = false;   // Detailed technical debugging (Developer Mode)
+$verbose = false; // User-friendly status messages
+
+// Load .env file for environment configuration (local development and Docker)
+// When moving to Docker: copy the same .env to the server (keep it outside git)
+if (file_exists(__DIR__ . '/../.env')) {
+    $lines = file(__DIR__ . '/../.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        if (strpos(trim($line), '#') === 0) continue;  // Skip comments
+        if (strpos($line, '=') === false) continue;
+        [$key, $val] = explode('=', $line, 2);
+        $key = trim($key);
+        $val = trim($val);
+        if ($key && !getenv($key)) {
+            putenv("$key=$val");
+        }
+    }
+}
+
+// --- External binary paths (env-overridable for production/Docker; MAMP/Homebrew paths as fallback) ---
+// Resolution order: explicit env var -> `command -v` on PATH -> known install locations.
+// Set R_BIN/PANDOC_BIN/RSVG_BIN/GS_BIN in .env to override on hosts where none of this applies.
+function resolveExternalBinary(string $envVar, string $binaryName, array $fallbackPaths): string
+{
+    $envVal = trim((string)(getenv($envVar) ?: ''));
+    if ($envVal !== '' && is_executable($envVal)) {
+        return $envVal;
+    }
+    $found = trim((string)@shell_exec('command -v ' . escapeshellarg($binaryName) . ' 2>/dev/null'));
+    if ($found !== '' && is_executable($found)) {
+        return $found;
+    }
+    foreach ($fallbackPaths as $path) {
+        if (is_executable($path)) {
+            return $path;
+        }
+    }
+    return $binaryName; // Last resort: rely on PATH at call time
+}
+
+if (!defined('R_BIN')) {
+    define('R_BIN', resolveExternalBinary('R_BIN', 'R', ['/usr/local/bin/R', '/opt/homebrew/bin/R', '/usr/bin/R']));
+}
+if (!defined('PANDOC_BIN')) {
+    define('PANDOC_BIN', resolveExternalBinary('PANDOC_BIN', 'pandoc', ['/usr/local/bin/pandoc', '/opt/homebrew/bin/pandoc', '/usr/bin/pandoc']));
+}
+if (!defined('PANDOC_DIR')) {
+    define('PANDOC_DIR', dirname(PANDOC_BIN)); // Consumed via RSTUDIO_PANDOC env var by rmarkdown::render()
+}
+if (!defined('RSVG_BIN')) {
+    define('RSVG_BIN', resolveExternalBinary('RSVG_BIN', 'rsvg-convert', ['/usr/local/bin/rsvg-convert', '/opt/homebrew/bin/rsvg-convert', '/usr/bin/rsvg-convert']));
+}
+if (!defined('GS_BIN')) {
+    define('GS_BIN', resolveExternalBinary('GS_BIN', 'gs', ['/opt/homebrew/bin/gs', '/usr/local/bin/gs', '/usr/bin/gs']));
+}
+
+// --- Protocol/hostname resolution (env-overridable for production) ---
+// Set APP_URL (e.g. https://example.com) in .env on the production host to force protocol
+// unconditionally. APP_LOCAL_HTTPS_HOSTS (comma-separated substrings) preserves the local
+// MAMP dev behavior of forcing HTTPS for the dev hostname without hardcoding it elsewhere.
+if (!defined('APP_URL')) {
+    define('APP_URL', rtrim((string)(getenv('APP_URL') ?: ''), '/'));
+}
+if (!defined('APP_LOCAL_HTTPS_HOSTS')) {
+    define('APP_LOCAL_HTTPS_HOSTS', trim((string)(getenv('APP_LOCAL_HTTPS_HOSTS') ?: 'hoadirectorssurvivalkit')));
+}
+function resolveAppProtocol(?string $host): string
+{
+    $host = (string)$host; // Tolerate missing SERVER_NAME/HTTP_HOST under CLI, matching prior loose behavior
+    if (APP_URL !== '') {
+        $scheme = parse_url(APP_URL, PHP_URL_SCHEME);
+        if ($scheme) {
+            return $scheme;
+        }
+    }
+    foreach (array_filter(array_map('trim', explode(',', APP_LOCAL_HTTPS_HOSTS))) as $localHost) {
+        if (strpos($host, $localHost) !== false) {
+            return 'https';
+        }
+    }
+    return (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
+}
+
+// Cloudflare Turnstile (bot protection)
+if (!defined('TURNSTILE_SITE_KEY')) {
+    define('TURNSTILE_SITE_KEY', trim((string)(getenv('TURNSTILE_SITE_KEY') ?: '')));
+}
+if (!defined('TURNSTILE_SECRET_KEY')) {
+    define('TURNSTILE_SECRET_KEY', trim((string)(getenv('TURNSTILE_SECRET_KEY') ?: '')));
+}
+if (!defined('TURNSTILE_ENABLED')) {
+    define('TURNSTILE_ENABLED', TURNSTILE_SITE_KEY !== '' && TURNSTILE_SECRET_KEY !== '');
+}
+if (!defined('TURNSTILE_DEBUG')) {
+    $turnstile_debug_raw = strtolower(trim((string)(getenv('TURNSTILE_DEBUG') ?: '0')));
+    define('TURNSTILE_DEBUG', in_array($turnstile_debug_raw, ['1', 'true', 'yes', 'on'], true));
+}
+if (!defined('TURNSTILE_ALLOW_LOCAL_BYPASS')) {
+    $turnstile_bypass_raw = strtolower(trim((string)(getenv('TURNSTILE_ALLOW_LOCAL_BYPASS') ?: '0')));
+    define('TURNSTILE_ALLOW_LOCAL_BYPASS', in_array($turnstile_bypass_raw, ['1', 'true', 'yes', 'on'], true));
+}
+if (!defined('TURNSTILE_LOCAL_BYPASS_HOSTS')) {
+    define('TURNSTILE_LOCAL_BYPASS_HOSTS', trim((string)(getenv('TURNSTILE_LOCAL_BYPASS_HOSTS') ?: 'localhost,127.0.0.1,::1,hoadirectorssurvivalkit')));
+}
+
+// User role codes (users.user_type)
+if (!defined('USER_TYPE_USER')) define('USER_TYPE_USER', 0);
+if (!defined('USER_TYPE_ADMIN')) define('USER_TYPE_ADMIN', 1);
+if (!defined('USER_TYPE_MANAGER')) define('USER_TYPE_MANAGER', 2); // Reserved for future role expansion.
+
+/**
+ * Get a human-friendly label for a numeric user_type.
+ *
+ * @param mixed $userType Numeric role code from users.user_type
+ * @return string Human-readable role label
+ */
+function getUserTypeLabel($userType)
+{
+    $roleCode = (int)$userType;
+
+    switch ($roleCode) {
+        case USER_TYPE_ADMIN:
+            return 'Admin';
+        case USER_TYPE_MANAGER:
+            return 'Manager';
+        case USER_TYPE_USER:
+        default:
+            return 'User';
+    }
+}
+
+/**
+ * Get admin-screen role options with labels and descriptions.
+ *
+ * @return array<int, array{label:string, description:string}>
+ */
+function getUserTypeRoleOptions(): array
+{
+    return [
+        0 => [
+            'label' => '0 - User',
+            'description' => 'Standard account with normal app access.'
+        ],
+        1 => [
+            'label' => '1 - Admin',
+            'description' => 'Full site administration access.'
+        ],
+        2 => [
+            'label' => '2 - Manager',
+            'description' => 'Reserved for a future manager role.'
+        ],
+        3 => [
+            'label' => '3 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+        4 => [
+            'label' => '4 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+        5 => [
+            'label' => '5 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+        6 => [
+            'label' => '6 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+        7 => [
+            'label' => '7 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+        8 => [
+            'label' => '8 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+        9 => [
+            'label' => '9 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+    ];
+}
+
+$user_type_role_options = getUserTypeRoleOptions();
+
+// -----------------------------------------------------------------------------
+// AI verification (Phase 0 foundation)
+// -----------------------------------------------------------------------------
+$ai_provider = getenv('AI_PROVIDER') ?: "anthropic";
+$ai_model = getenv('AI_MODEL') ?: "claude-sonnet-4-6";
+$ai_legal_model = getenv('AI_LEGAL_MODEL') ?: "claude-opus-4-7";
+$ai_model_strategy = strtolower(trim((string)(getenv('AI_MODEL_STRATEGY') ?: 'latest_family')));
+if ($ai_model_strategy !== 'latest_family' && $ai_model_strategy !== 'configured') {
+    $ai_model_strategy = 'configured';
+}
+$ai_prompt_version = getenv('AI_PROMPT_VERSION') ?: "1.0";
+// Floor only. Actual budget and deadline are calibrated from measured behaviour by
+// HOAKit\AI\AiCallCalibrator, so a new model re-learns instead of inheriting stale caps.
+$ai_recommendation_max_tokens = (int)(getenv('AI_RECOMMENDATION_MAX_TOKENS') ?: 8000);
+if ($ai_recommendation_max_tokens < 2000) {
+    $ai_recommendation_max_tokens = 2000;
+} elseif ($ai_recommendation_max_tokens > 32000) {
+    $ai_recommendation_max_tokens = 32000;
+}
+$ai_soft_budget_alert_usd = (float)(getenv('AI_SOFT_BUDGET_ALERT_USD') ?: 10.0);
+$ai_default_schedule = "annual_jan_1";
+
+// Governing insert overlay refresh budget:
+// 0  => cache-first (default, fastest)
+// >0 => live-refresh first N contextTopic() evaluations per run
+// -1 => live-refresh all contextTopic() evaluations per run
+$overlay_refresh_budget_default = (int)(getenv('OVERLAY_REFRESH_BUDGET_DEFAULT') ?: 0);
+if ($overlay_refresh_budget_default < -1) {
+    $overlay_refresh_budget_default = -1;
+}
+
+// Generation report trace verbosity:
+// false => attorney-focused reports (conflicts + key summaries, minimal debug noise)
+// true  => include detailed development traces for AI/debug diagnostics
+$generation_report_detailed_trace_enabled_raw = strtolower(trim((string)(getenv('GENERATION_REPORT_DETAILED_TRACE_ENABLED') ?: '0')));
+$generation_report_detailed_trace_enabled = in_array(
+    $generation_report_detailed_trace_enabled_raw,
+    ['1', 'true', 'yes', 'on'],
+    true
+);
+
+// Centralized thresholds for legal-check auto-apply behavior (Topics/Sources UI + stats).
+$legal_check_auto_apply = [
+    'min_confidence_default' => (float)(getenv('LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE') ?: 0.75),
+    'max_change_chars_default' => (int)(getenv('LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS') ?: 100),
+    'max_change_chars_limit' => (int)(getenv('LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT') ?: 5000),
+    'previous_text_short_threshold' => (int)(getenv('LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD') ?: 5),
+];
+
+if ($legal_check_auto_apply['min_confidence_default'] < 0) {
+    $legal_check_auto_apply['min_confidence_default'] = 0.0;
+} elseif ($legal_check_auto_apply['min_confidence_default'] > 1) {
+    $legal_check_auto_apply['min_confidence_default'] = 1.0;
+}
+if ($legal_check_auto_apply['max_change_chars_default'] < 0) {
+    $legal_check_auto_apply['max_change_chars_default'] = 0;
+}
+if ($legal_check_auto_apply['max_change_chars_limit'] < 100) {
+    $legal_check_auto_apply['max_change_chars_limit'] = 100;
+}
+if ($legal_check_auto_apply['max_change_chars_default'] > $legal_check_auto_apply['max_change_chars_limit']) {
+    $legal_check_auto_apply['max_change_chars_default'] = $legal_check_auto_apply['max_change_chars_limit'];
+}
+if ($legal_check_auto_apply['previous_text_short_threshold'] < 0) {
+    $legal_check_auto_apply['previous_text_short_threshold'] = 0;
+}
+
+// Legal content alias enforcement (pre-release default is strict fail-fast).
+// Allowed values: "error" (block legacy aliases), "warn" (allow + deprecation warning)
+$legal_alias_mode = strtolower(trim((string)(getenv('LEGAL_ALIAS_MODE') ?: 'error')));
+if ($legal_alias_mode !== 'warn' && $legal_alias_mode !== 'error') {
+    $legal_alias_mode = 'error';
+}
+
+// -----------------------------------------------------------------------------
+// Composition tier — adjacency analysis for contextTopic() entries
+// -----------------------------------------------------------------------------
+// WHAT THIS DOES
+//   Library Context Entries are written to stand alone, so when several land close
+//   together in one document they can restate the same rule or cite the same statute
+//   twice. The composition tier records where every entry actually landed
+//   ("prescan"), groups near-neighbours into "windows", then scores each window for
+//   overlap ("screening"). When AI Enhance is on, flagged windows are sent to the
+//   AI to be recomposed as one continuous passage: redundancy removed, repeated
+//   citations reduced, and awkward seams between entries smoothed.
+//
+// HOW TO USE IT
+//   1. Set 'prescan_enabled' => true.
+//   2. Create a document. Two artifacts appear under:
+//        userfiles/{assn_id}/documents/{doc_folder}/.composition/
+//      and a readable summary lands in that document's reports/ folder.
+//   3. Read the summary. Too many windows flagged? Raise 'similarity_threshold' or
+//      lower 'adjacency_char_gap'. Real redundancy missed? Do the opposite.
+//   4. Change ONE value, regenerate, compare. Every report echoes the settings that
+//      produced it, so a report can always be matched back to its tuning.
+//   5. Rewrite stage is gated by Create-page AI Enhance + 'rewrite_enabled' and
+//      suppressed when 'dry_run' is true.
+//
+// TUNING QUICK REFERENCE
+//   adjacency_char_gap       higher => more entries counted as neighbours
+//   window_max_entries       higher => larger windows (costlier in later phases)
+//   similarity_threshold     higher => fewer windows flagged
+//   sentence_dup_threshold   higher => only near-identical sentences flagged
+//   flag_repeated_citations  true   => flag when 2+ entries cite the same statute
+//   flag_same_heading_proximity true => flag neighbours under one heading even when
+//                                    wording does not overlap (catches awkward seams,
+//                                    which the lexical signals cannot see)
+//   same_heading_gap_chars   higher => more of those neighbours flagged
+//
+// SAFETY
+//   'prescan_enabled' => false disables the whole tier, including sentinels.
+//   'dry_run' => true keeps harmonization diagnostics-only (no content rewrite).
+$composition_tuning = [
+    'prescan_enabled'        => in_array(strtolower(trim((string)(getenv('COMPOSITION_PRESCAN_ENABLED') ?: '0'))), ['1', 'true', 'yes', 'on'], true),
+    'rewrite_enabled'        => in_array(strtolower(trim((string)(getenv('COMPOSITION_REWRITE_ENABLED') ?: '1'))), ['1', 'true', 'yes', 'on'], true),
+    'dry_run'                => in_array(strtolower(trim((string)(getenv('COMPOSITION_DRY_RUN') ?: '0'))), ['1', 'true', 'yes', 'on'], true),
+    'harmonize_same_category_only' => !in_array(strtolower(trim((string)(getenv('COMPOSITION_HARMONIZE_SAME_CATEGORY_ONLY') ?: '1'))), ['0', 'false', 'no', 'off'], true),
+    'harmonize_timeout_secs' => (int)(getenv('COMPOSITION_HARMONIZE_TIMEOUT_SECS') ?: 90),
+    'adjacency_char_gap'     => (int)(getenv('COMPOSITION_ADJACENCY_CHAR_GAP') ?: 1200),
+    'window_max_entries'     => (int)(getenv('COMPOSITION_WINDOW_MAX_ENTRIES') ?: 4),
+    'window_max_chars'       => (int)(getenv('COMPOSITION_WINDOW_MAX_CHARS') ?: 8000),
+    'similarity_threshold'   => (float)(getenv('COMPOSITION_SIMILARITY_THRESHOLD') ?: 0.12),
+    'sentence_dup_threshold' => (float)(getenv('COMPOSITION_SENTENCE_DUP_THRESHOLD') ?: 0.60),
+    'flag_repeated_citations' => !in_array(strtolower(trim((string)(getenv('COMPOSITION_FLAG_REPEATED_CITATIONS') ?: '1'))), ['0', 'false', 'no', 'off'], true),
+    'flag_same_heading_proximity' => !in_array(strtolower(trim((string)(getenv('COMPOSITION_FLAG_SAME_HEADING_PROXIMITY') ?: '1'))), ['0', 'false', 'no', 'off'], true),
+    'same_heading_gap_chars' => (int)(getenv('COMPOSITION_SAME_HEADING_GAP_CHARS') ?: 600),
+];
+
+if ($composition_tuning['adjacency_char_gap'] < 0) {
+    $composition_tuning['adjacency_char_gap'] = 0;
+}
+if ($composition_tuning['window_max_entries'] < 2) {
+    $composition_tuning['window_max_entries'] = 2;
+}
+if ($composition_tuning['same_heading_gap_chars'] < 0) {
+    $composition_tuning['same_heading_gap_chars'] = 0;
+}
+if ($composition_tuning['window_max_chars'] < 1000) {
+    $composition_tuning['window_max_chars'] = 1000;
+}
+foreach (['similarity_threshold', 'sentence_dup_threshold'] as $compositionRatioKey) {
+    if ($composition_tuning[$compositionRatioKey] < 0) {
+        $composition_tuning[$compositionRatioKey] = 0.0;
+    } elseif ($composition_tuning[$compositionRatioKey] > 1) {
+        $composition_tuning[$compositionRatioKey] = 1.0;
+    }
+}
+
+// Derived so any tuning change invalidates downstream caches without manual edits.
+$composition_tuning['thresholds_version'] = 'thr-' . substr(hash('sha256', json_encode([
+    $composition_tuning['adjacency_char_gap'],
+    $composition_tuning['window_max_entries'],
+    $composition_tuning['window_max_chars'],
+    $composition_tuning['similarity_threshold'],
+    $composition_tuning['sentence_dup_threshold'],
+    $composition_tuning['flag_repeated_citations'],
+    $composition_tuning['flag_same_heading_proximity'],
+    $composition_tuning['same_heading_gap_chars'],
+])), 0, 10);
+
+// Secrets must come from environment variables, not source-controlled files.
+$ai_api_key = (string)getenv('AI_API_KEY');  // Required for AI features; set via .env or platform secrets
+$ai_api_base = getenv('AI_API_BASE') ?: "https://api.anthropic.com/v1";
+$ai_timeout_secs = (int)(getenv('AI_TIMEOUT_SECS') ?: 45);
+
+// Optional debug artifact: save raw AI extraction responses to
+// Govdoc_Modified/[topic].analysis.txt for inspection.
+$save_govdoc_analysis_raw = strtolower(trim((string)(getenv('SAVE_GOVDOC_ANALYSIS') ?: '0')));
+$save_govdoc_analysis = in_array($save_govdoc_analysis_raw, ['1', 'true', 'yes', 'on'], true);
+
+// Keep only the most recent N extraction run-history files per association.
+$govdoc_run_history_limit = (int)(getenv('GOVDOC_RUN_HISTORY_LIMIT') ?: 100);
+if ($govdoc_run_history_limit < 1) {
+    $govdoc_run_history_limit = 1;
+}
+
+// Optional governing-document conflict patterns used by govdoc extraction to
+// catch recurring defects even when AI output is incomplete.
+// Disabled by default until a truly jurisdiction-safe pattern set exists.
+$govdoc_conflict_patterns = [];
+$govdocConflictPatternsPath = __DIR__ . '/src/govdoc_conflict_patterns.json';
+if (is_file($govdocConflictPatternsPath)) {
+    $rawGovdocConflictPatterns = json_decode((string)@file_get_contents($govdocConflictPatternsPath), true);
+    if (is_array($rawGovdocConflictPatterns)) {
+        $govdoc_conflict_patterns = $rawGovdocConflictPatterns;
+    }
+}
+
+// Provider client loader.
+$providerClientClass = '\\HOAKit\\AI\\ProviderAiClient';
+if (!class_exists($providerClientClass)) {
+    $aiDependencyFiles = [
+        __DIR__ . '/src/AI/AiClientInterface.php',
+        __DIR__ . '/src/AI/AbstractAiClient.php',
+    ];
+    foreach ($aiDependencyFiles as $depPath) {
+        if (file_exists($depPath)) {
+            require_once $depPath;
+        }
+    }
+
+    $providerClientFallbacks = [
+        __DIR__ . '/src/AI/ProviderAiClient.php',
+    ];
+    foreach ($providerClientFallbacks as $fallbackPath) {
+        if (file_exists($fallbackPath)) {
+            require_once $fallbackPath;
+            if (class_exists($providerClientClass)) {
+                break;
+            }
+        }
+    }
+}
+
+/**
+ * Return the configured AI provider key used throughout the application.
+ */
+function getConfiguredAiProvider(): string
+{
+    global $ai_provider;
+
+    $provider = strtolower(trim((string)($ai_provider ?? 'anthropic')));
+    if ($provider !== '') {
+        return $provider;
+    }
+
+    $configs = getAiProviderRuntimeConfigs();
+    $firstProvider = array_key_first($configs);
+    return is_string($firstProvider) && $firstProvider !== '' ? $firstProvider : 'anthropic';
+}
+
+/**
+ * Runtime AI provider configuration keyed by provider name.
+ * Add new providers here so credential/base URL selection stays centralized.
+ */
+function getAiProviderRuntimeConfigs(): array
+{
+    global $ai_api_key, $ai_api_base, $ai_timeout_secs;
+
+    return [
+        'anthropic' => [
+            'client_class' => \HOAKit\AI\ProviderAiClient::class,
+            'api_key' => (string)$ai_api_key,
+            'base_url' => (string)$ai_api_base,
+            'timeout_secs' => (int)$ai_timeout_secs,
+        ],
+    ];
+}
+
+/**
+ * Provider-specific runtime settings for the active configured AI provider.
+ */
+function getConfiguredAiProviderConfig(?string $providerOverride = null): array
+{
+    $provider = strtolower(trim((string)($providerOverride ?? getConfiguredAiProvider())));
+    $configs = getAiProviderRuntimeConfigs();
+
+    if (isset($configs[$provider]) && is_array($configs[$provider])) {
+        return $configs[$provider];
+    }
+
+    $fallback = reset($configs);
+    if (!empty($fallback)) {
+        return $fallback;
+    }
+
+    return [
+        'client_class' => '',
+        'api_key' => '',
+        'base_url' => '',
+        'timeout_secs' => 30,
+    ];
+}
+
+/**
+ * Build the currently configured AI client using centralized provider config.
+ * Optional model override lets callers switch between default and legal models
+ * without hard-coding provider selection logic at the call site.
+ */
+function makeConfiguredAiClient(?string $modelOverride = null, ?int $timeoutOverride = null): \HOAKit\AI\AiClientInterface
+{
+    global $ai_model, $ai_model_strategy;
+
+    $provider = getConfiguredAiProvider();
+    $model = trim((string)($modelOverride ?? $ai_model ?? ''));
+    $providerConfig = getConfiguredAiProviderConfig($provider);
+
+    if ($timeoutOverride !== null && $timeoutOverride > 0) {
+        $providerConfig['timeout_secs'] = max((int)($providerConfig['timeout_secs'] ?? 30), $timeoutOverride);
+    }
+
+    return \HOAKit\AI\AiClientFactory::makeFromConfig(
+        $provider,
+        $providerConfig,
+        $model,
+        (string)$ai_model_strategy
+    );
+}
+
+$default_edu_org = "Community Associations Institute"; // Default educational organization
+$default_edu_org_abbrev = "CAI"; // Default educational organization abbreviation
+// Backward-compatible alias for legacy typo in variable name
+// $default_edut_org_abbrev = $default_edu_org_abbrev;
+
+$session_timeout = 2 * 60 * 60; // Logout timeout duration in seconds (2 hours)
+$timeout_duration = $session_timeout; // Legacy alias
+$min_password_length = 8; // Minimum password length
+$dlg_width_normal = "560px";    // For nominal messaging
+$fix_validation_debounce_ms = 500; // Debounce for live fix validation (ms)
+$enable_live_fix_validation = true; // Enable live validation while editing expressions
+$refresh_badges_on_apply_fix = true; // Refresh validation badges only after Apply Fix succeeds
+
+// Reference preview scroll anchoring (px from top of preview pane)
+// Used by Jurisdiction Context Engine Preview Prev/Next navigation.
+$reference_preview_target_anchor_px = (int)(getenv('REFERENCE_PREVIEW_TARGET_ANCHOR_PX') ?: 300);
+if ($reference_preview_target_anchor_px < 0) {
+    $reference_preview_target_anchor_px = 0;
+} elseif ($reference_preview_target_anchor_px > 1000) {
+    $reference_preview_target_anchor_px = 1000;
+}
+
+// Side-by-side editor/preview slows performance on large files; limit size for side-by-side
+$side_by_side_size_limit = 50; // Max file size in KB for side-by-side editor/preview;
+$search_highlight_limit = 100; // Max file size in KB for search highlighting; (larger files may be slow)
+define('MAX_FILE_SIZE_MB', 5); // Maximum file size in bytes (5 MB)
+$max_file_size_bytes = constant('MAX_FILE_SIZE_MB') * 1024 * 1024; // Maximum file size in bytes (5 MB)
+$max_expression_size = 1000; // Maximum size of expressions in characters
+$max_doc_eval_time_secs = 240; // Maximum time to evaluate document expressions in seconds (4 minutes)
+$auto_save_interval_mins = 0; // Auto-save interval in minutes; 0 to disable
+
+// Governing-document AI-assisted field completion (AI-only; regex extraction retired)
+$governing_suggestions_config = [
+    // Minimum AI confidence required to auto-complete an EMPTY field.
+    // The AI is instructed to omit unknowns, so anything it returns is a real
+    // reading; this floor simply guards against low-confidence guesses. Empty
+    // is safer than wrong — a field below this floor is left blank for the user.
+    'min_confidence' => 0.5,
+    // Prominent banner shown above the form once one or more empty fields have
+    // been completed from an AI analysis of the user's uploaded documents.
+    'banner_message' => 'Some fields below may have been completed from an AI analysis of your uploaded documents. AI can make mistakes so please review each completed field and make corrections as needed. Then proceed to complete the remaining fields. You may click the "Save Profile" button at any time to save your entries.',
+    // Uploaded governing docs retention window in months.
+    // 0 disables automatic deletion.
+    'retention_months' => 12,
+    // User-facing warning shown when previously uploaded governing docs were
+    // removed by retention and must be uploaded again.
+    'retention_warning_message' => 'Your previously uploaded CC&Rs/Bylaws files were removed after the retention period. Please upload them again if you want AI-assisted profile completion from governing documents.',
+];
+
+$template_hoainfo_simple = "{formal_name}; {assn_type} association with {num_homes} {dwelling_type}s; {num_directors} directors";
+$template_hoainfo = "{formal_name}{incorporated ? ', a ' + state + ' corporation' : ''}; {assn_type} association with {num_homes} {dwelling_type}s; {num_directors} directors";
+
+
+$untitledName = "untitled.md"; // Default name for new document
+$miscArea = "miscFiles/"; // Name of folder for user to create/edit files not established by publications
+$customYAMLfileEnding = "_YAML.yaml"; // Name of custom YAML file (new default)
+
+// Activity configuration - single source of truth
+// Enhanced structure with enabling conditions and mode-specific rules
+$app_activities = [
+    "profile" => [
+        "id" => "profile",
+        "position" => 0,
+        "enabled" => [
+            "normal" => true,    // Always enabled in normal mode
+            "author" => true     // Always enabled in author mode
+        ]
+    ],
+    "create" => [
+        "id" => "create",
+        "position" => 1,
+        "enabled" => [
+            "normal" => true,    // Always enabled in normal mode (Create Documents)
+            "author" => true     // Always enabled in author mode (Create Templates)
+        ]
+    ],
+    "edit" => [
+        "id" => "edit",
+        "position" => 2,
+        "enabled" => [
+            "normal" => true,    // Always enabled in normal mode (Edit Documents)
+            "author" => true     // Always enabled in author mode (Test & Publish)
+        ]
+    ],
+    "publish" => [
+        "id" => "publish",
+        "position" => 3,
+        "enabled" => [
+            "normal" => true,    // Always enabled in normal mode (Publish Documents)
+            "author" => "conditional"  // Conditional in author mode (Package & Publish Templates)
+        ],
+        "enable_condition" => [
+            "author" => "hasValidPackageForCurrentTemplate"  // Function name to check
+        ]
+    ],
+    "package-publish" => [
+        "id" => "package-publish",
+        "position" => 4,
+        "enabled" => [
+            "normal" => false,   // Not used in normal mode
+            "author" => "conditional"  // Conditional in author mode
+        ],
+        "enable_condition" => [
+            "author" => "hasValidPackageForCurrentTemplate"  // Function name to check
+        ]
+    ]
+];
+
+// Backward compatibility: Extract simple array for existing code
+$app_activities_simple = ["profile", "create", "edit", "publish", "package-publish"];
+
+define('APP_ROOT', dirname(__DIR__)); // This is app root, one level up from docs_factory
+// Other paths based on APP_ROOT
+$docs_factory_segment = "docs_factory/";
+$userfiles_segment = $docs_factory_segment . "userfiles/";
+$documents_area_segment = "documents/";
+$templates_area_segment = "templates/";
+$utilities_segment = $docs_factory_segment . "utilities/";
+$kit_images_segment = $docs_factory_segment . "images/";
+$publications_segment = $docs_factory_segment . "publications/";
+$pub_authors_segment = $publications_segment . "authors/";  // Contains author templates approved for sharing
+$authorfiles_segment = $docs_factory_segment . "authorfiles/";  // Contains author templates in ddevelopment
+$gendocs_segment = $docs_factory_segment . "gendocs/";
+$cover_templates_segment = $publications_segment . "cover_templates/"; // Global cover templates
+$css_folder_segment = $gendocs_segment . "css-md/"; // CSS folder
+$pub_images_common_segment = $publications_segment . "images-common/";
+$utilities_file = "file_functions.php"; // Name of utilities file
+
+// Absolute file system paths
+$path_userfiles = APP_ROOT . '/' . $userfiles_segment;
+$path_utilities = APP_ROOT . '/' . $utilities_segment;
+$path_kit_images = APP_ROOT . '/' . $kit_images_segment;
+$path_publications = APP_ROOT . '/' . $publications_segment;
+$path_pub_authors = APP_ROOT . '/' . $pub_authors_segment;
+$path_authorfiles = APP_ROOT . '/' . $authorfiles_segment;
+$path_pub_images_common = APP_ROOT . '/' . $pub_images_common_segment;
+$path_gendocs_abs = APP_ROOT . '/' . $gendocs_segment; // For server-side use
+$path_cover_templates_global = APP_ROOT . '/' . $cover_templates_segment;
+$path_css_folder_abs = APP_ROOT . '/' . $css_folder_segment; // CSS folder absolute path
+
+$path_file_utils = $path_utilities . $utilities_file; // This is an ABSOLUTE file system path
+
+// URL paths (relative to web root, or absolute if you have a base URL defined)
+// Use protocol-relative or absolute URLs for HTTPS compatibility
+$host = $_SERVER['HTTP_HOST'] ?? 'hoadirectorssurvivalkit:8890';
+$protocol = resolveAppProtocol($host);
+$url_base = $protocol . '://' . $host . '/'; // Full absolute URL with protocol
+$url_publications = $url_base . $publications_segment; // Base URL for publications
+$url_utilities_relative = $utilities_segment; // Relative to web root
+$url_kit_images_relative = $kit_images_segment;
+
+$url_path_file_utils = $url_base . $url_utilities_relative . $utilities_file;
+$url_path_kit_images = $url_base . $url_kit_images_relative; // Used by publications.php
+$url_cover_templates_global = $url_base . $cover_templates_segment;
+$convert_util = $url_base . $url_utilities_relative . "convert_md.php";
+$url_load_json_profile = $url_base . $url_utilities_relative . "load_json_profile.php";
+$url_save_json_profile = $url_base . $url_utilities_relative . "save_json_profile.php";
+$url_symfony_processor = $url_base . $url_utilities_relative . "symfony_expression_processor.php"; // Symfony expression processor
+
+// PUBLICATIONS author path helper functions
+// These functions create paths for published templates in /publications/authors/[author_ID]/
+// (Renamed from getAuthor* functions to clarify they're for publications, not authorfiles)
+function getPubAuthorBasePath($author_id)
+{
+    global $path_pub_authors;
+    return $path_pub_authors . $author_id . '/';
+}
+
+function getPubAuthorTemplatesPath($author_id)
+{
+    global $templates_area_segment;
+    return getPubAuthorBasePath($author_id) . $templates_area_segment;
+}
+
+function getPubAuthorTemplatePath($author_id, $template_name)
+{
+    return getPubAuthorTemplatesPath($author_id) . $template_name . '/';
+}
+
+function getPubAuthorTemplateUrl($author_id, $template_name)
+{
+    global $url_base, $pub_authors_segment, $templates_area_segment;
+    return $url_base . $pub_authors_segment . $author_id . '/' . $templates_area_segment . $template_name . '/';
+}
+
+// AUTHORFILES template path functions for Author mode
+// These functions create paths for templates under development in /authorfiles/[author_ID]/
+function getAuthorfilesTemplatesPath($author_id)
+{
+    global $path_authorfiles, $templates_area_segment;
+    return $path_authorfiles . $author_id . '/' . $templates_area_segment;
+}
+
+/**
+ * Author-level legal packages directory.
+ * Located at /authorfiles/{author_id}/legal_packages/ (sibling to /templates/, not nested
+ * inside it) because legal packages are an author-level resource, not a template artifact.
+ */
+function getAuthorfilesLegalPackagesPath($author_id)
+{
+    global $path_authorfiles;
+    return $path_authorfiles . $author_id . '/legal_packages/';
+}
+
+function getAuthorfilesTemplateBasePath($author_id, $template_name)
+{
+    return getAuthorfilesTemplatesPath($author_id) . $template_name . '/';
+}
+
+function getAuthorfilesTemplateBaseUrl($author_id, $template_name)
+{
+    global $url_base, $authorfiles_segment, $templates_area_segment;
+    return $url_base . $authorfiles_segment . $author_id . '/' . $templates_area_segment . $template_name . '/';
+}
+
+// Publication path resolution with Author Mode support  
+function resolvePublicationPathFromDB($conn, $pub_id)
+{
+    $query = "SELECT pub_filename, pub_author_ID FROM publications WHERE pub_id = ?";
+    $stmt = mysqli_prepare($conn, $query);
+    mysqli_stmt_bind_param($stmt, "s", $pub_id);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+
+    if ($row = mysqli_fetch_assoc($result)) {
+        // Extract folder name from pub_filename: remove .md extension, then replace spaces with underscores
+        $folder_name = !empty($row['pub_filename'])
+            ? str_replace(' ', '_', pathinfo($row['pub_filename'], PATHINFO_FILENAME))
+            : 'untitled';
+
+        // Check if we're in Author Mode and have a pub_author_ID
+        if (
+            session_status() === PHP_SESSION_ACTIVE &&
+            isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] && !empty($row['pub_author_ID'])
+        ) {
+            // Use authorfiles template structure when in Author Mode
+            return getAuthorfilesTemplateBasePath($row['pub_author_ID'], $folder_name);
+        } else {
+            // Use publications template structure when in Normal Mode
+            return getPubAuthorTemplatePath($row['pub_author_ID'] ?? OUR_AUTHOR_ID, $folder_name);
+        }
+    }
+
+    return null; // Publication not found
+}
+
+$imageFormats = ["jpg", "jpeg", "gif", "png", "webp", "pdf", "svg", "bmp", "tiff", "ico"]; // Image formats
+$editableFormats = ["md", "txt", "rmd"]; // Formats that can be edited in the editor
+
+$publish_config = [
+    'feature_flags' => [
+        // Global kill-switch for experimental document indexing.
+        // Keep false until auto-index workflow and UX are finalized.
+        'index_enabled' => false
+    ],
+    'supported_formats' => [
+        'docx' => [
+            'engine' => 'rmarkdown',
+            'format' => 'word_document',
+            'ext' => 'docx',
+            'display_name' => 'Word (.docx)'
+        ],
+        'html' => [
+            'engine' => 'rmarkdown',
+            'format' => 'html_document',
+            'ext' => 'html',
+            'display_name' => 'Web (.html)'
+        ],
+        'pdf' => [
+            'engine' => 'rmarkdown',
+            'format' => 'pdf_document',
+            'ext' => 'pdf',
+            'display_name' => 'PDF (.pdf)'
+        ],
+        'latex' => [
+            'engine' => 'rmarkdown',
+            'format' => 'latex_document',
+            'ext' => 'tex',
+            'display_name' => 'LaTeX (.tex)'
+        ]
+    ],
+    'file_extensions' => [
+        'markdown' => '.md',
+        'rmarkdown' => '.rmd'
+    ],
+    'temp_patterns' => [
+        // File suffixes for temporary files
+        'generated' => '.Rmd',  // Use .Rmd for generated files
+        'temp_edited' => '_TEMP_EDITED.Rmd',
+        // File/folder prefixes for temporary items
+        'temp_prefix' => 'temp_',  // Files/folders beginning with 'temp_'
+        'temp_suffix' => '_temp',  // Files/folders ending with '_temp'  
+        'test_files' => 'test_',   // Files/folders containing 'test_' prefix  
+        'template_test' => 'template_test.md', // Template testing file
+        'debug_files' => 'debug_', // Files/folders containing 'debug_' prefix
+        'customized' => 'Customized_', // Files/folders containing 'customized_' prefix
+        // R/RMarkdown generated files and folders
+        'rmd_temp_files' => '_files',  // Companion folders for HTML output (e.g., document_files/)
+        'rmd_cache' => '_cache'        // RMarkdown cache folders
+    ],
+    'packaging_rules' => [
+        // Selective inclusion approach - only include specified files/folders (Author mode)
+        'method' => 'selective_inclusion',  // Use selective inclusion instead of exclusion
+        'include_root_files' => [          // File types to include from template root
+            'md' => 'all',                 // ALL .md files (templates may use include() function)
+            'yaml' => '_YAML.yaml'         // YAML configuration files ending in _YAML.yaml
+        ],
+        'include_folders' => [             // Specific folders to include entirely
+            'images-md',                   // Include entire images-md/ folder and contents
+            'css-md'                       // Include entire css-md/ folder and contents
+        ],
+        'examples_folder' => [             // Files to move into examples/ folder
+            'folder_name' => 'examples',   // Target folder name
+            'source_extensions' => ['html', 'pdf'],  // File types to move from root
+            'purpose' => 'Allow normal users to view example document outputs'
+        ],
+        'scan_method' => 'non_recursive',  // Scan only root level to avoid package recursion
+        'benefits' => [
+            'Prevents recursive package inclusion',
+            'Ensures clean, predictable package contents',
+            'Eliminates need for complex exclusion patterns'
+        ]
+    ],
+    'cleanup_config' => [
+        'temp_file_max_age' => 60 * 2,        // 2 minutes for temp files
+        'test_debug_file_max_age' => 60 * 30, // 30 minutes for test/debug files
+        'auto_cleanup_enabled' => true,     // Enable automatic cleanup
+        'cleanup_on_session_end' => true,   // Clean up when user session ends
+        'preserve_debug_files' => false,     // Keep temp files when $debug = true
+        'exclude_folders' => [              // Folders to NEVER clean (preserve final state)
+            'package',                      // Package folders contain final deliverables
+            'examples',                     // Examples folders contain sample outputs
+            'cover',                         // Cover folder contains final cover templates
+            'images-md',                    // Image folders should be preserved
+            'css-md'                        // CSS folders should be preserved
+        ]
+    ],
+    'timeout_config' => [
+        // Document conversion timeouts (in seconds)
+        'pdf_conversion_timeout' => 180,     // 3 minutes for PDF conversion
+        'template_conversion_timeout' => 90, // 90 seconds for template processing conversions
+        'standard_conversion_timeout' => 30, // 30 seconds for other formats
+
+        // File system stability delays (in microseconds) 
+        'file_stability_delay_pre' => 500000,  // 0.5 seconds before conversion
+        'file_stability_delay_post' => 1000000, // 1 second after conversion
+        'file_settle_delay' => 500000,         // 0.5 seconds for file settling
+
+        // HTTP request timeouts (in milliseconds)
+        'ajax_request_timeout' => 2000,      // 2 seconds for AJAX requests
+        'retry_delay_base' => 2000,          // Base retry delay for failed operations
+        'retry_delay_latex' => 1000,         // Shorter delay for LaTeX error recovery
+        'retry_delay_race' => 4000,          // Longer delay for race condition recovery
+        'validation_retry_delay' => 250,     // Quick retry for validation requests
+
+        // Session and authentication timeouts (in seconds)
+        'session_timeout' => $session_timeout            // Single source of truth for session timeout
+    ],
+    'yaml_defaults' => [
+        'title' => '',
+        'subtitle' => '',
+        'author' => '',
+        'date' => '',
+        'accent_color' => '#1e3a5f',
+        'titlepage' => 'yes',
+        'toc' => '',
+        'toc_depth' => '',
+        'toc_float' => '',
+        'toc_separate' => '',
+        'sectionator' => [
+            'hdg_label_size' => 'normal',
+            'hdg_sep' => '\_--\_',
+            'numbering' => false
+        ],
+        'imageplacement' => [
+            'cap_label' => 'Figure',
+            'cap_text_style' => 'italic',
+            'pdf:h_padding' => '.2in',
+            'pdf:cap_text_size' => 'small'
+        ],
+        'geometry' => [
+            'left' => '1in',
+            'right' => '1in',
+            'top' => '1in',
+            'bottom' => '1in',
+            'footskip' => '1cm'
+        ]
+    ],
+
+    'output_formats' => [
+        'word_document',
+        'html_document',
+        'pdf_document'
+    ],
+    'field_conditions' => [
+        'toc_float' => [
+            'enabled_when' => ['format' => ['html']],  // Only enabled for HTML format AND when TOC is enabled
+            'label' => 'Floating TOC',
+            'type' => 'checkbox',
+            'description' => 'Make table of contents float on the side (HTML only, requires TOC to be enabled)'
+        ],
+        'titlepage' => [
+            'enabled_when' => ['format' => ['pdf']],  // Only enabled for pdf format
+            'label' => 'Title Page',
+            'type' => 'checkbox',
+            'description' => 'Create separate title page (pdf only)'
+        ],
+        'toc_separate' => [
+            'enabled_when' => ['toc' => true],  // Only enabled when TOC is enabled
+            'label' => 'Separate Page',
+            'type' => 'checkbox',
+            'description' => 'Put table of contents on its own page'
+        ]
+    ],
+
+    'messages' => [
+        'no_publications' => 'Please select at least one publication to publish.',
+        'loading_properties' => '', // Empty - no message for normal operation
+        'saving_properties' => '',  // Empty - no message for normal operation
+        'processing_items' => '',   // Empty - no message for normal operation
+        'publish_complete' => '',   // Empty - no message for successful completion
+        'publish_with_errors' => 'Publishing process completed with one or more errors.'
+    ]
+];
+
+// APP_ENV=production always forces safe error handling regardless of $debug, since $debug
+// is a hardcoded source flag rather than an environment/deployment switch.
+$app_env = getenv('APP_ENV') ?: 'development';
+if ($app_env === 'production' || $debug) {
+    error_reporting(E_ALL);
+    ini_set('display_errors', 0);  // Don't display errors in output (breaks JavaScript)
+    ini_set('log_errors', 1);      // Log errors to PHP error log instead
+} else {
+    error_reporting(0);
+    ini_set('display_errors', 0);
+}
+
+// Check if the user is logged in
+if (isset($_SESSION['user_email'])) {
+    // Check if the last activity time is set
+    if (isset($_SESSION['last_activity'])) {
+        // Calculate the inactivity duration
+        $inactivity_duration = time() - $_SESSION['last_activity'];
+
+        // If the inactivity duration exceeds the timeout duration, log out the user
+        if ($inactivity_duration > $session_timeout) {
+            // Destroy the session
+            session_unset();
+            session_destroy();
+            header("Location: /pages/login.php");  // Redirect to the login page or home page
+            exit();
+        }
+    }
+
+    // Update the last activity time
+    $_SESSION['last_activity'] = time();
+}
+
+if (!isset($_SESSION['homepage'])) { // If homepage not yet determined
+    $host = $_SERVER['SERVER_NAME'];
+    $protocol = resolveAppProtocol($host);
+    $port = ($_SERVER['SERVER_PORT'] != '80' && $_SERVER['SERVER_PORT'] != '443') ? ':' . $_SERVER['SERVER_PORT'] : '';
+    $_SESSION['homepage'] = $protocol . '://' . $host . $port . '/pages/profiler_form.php'; // Get home page url
+}
+
+
+// ==============================
+// HSB-BASED COLOR THEMING SYSTEM
+// ==============================
+
+// DOCUMENT THEME COLOR DEFINITIONS
+$accent_darkest_brightness = 0.3; // Darkest brightness for accent colors
+$accent_darker_brightness = 0.5; // Darker brightness for accent colors
+$accent_dark_brightness = 0.7;   // Dark brightness for accent colors
+$accent_medium_brightness = 0.8;  // Base brightness for accent colors
+$accent_light_brightness = 0.9;  // Light brightness for accent colors
+$accent_lighter_brightness = 0.95; // Lighter brightness for accent
+$accent_lightest_brightness = 1; // Lightest brightness for accent colors
+
+$accent_darkest_brightness_dev = 0.2; // Darkest brightness for dev accent colors
+$accent_darker_saturation = 0.7; // Darker brightness for accent colors
+$accent_dark_saturation = 0.7;   // Dark saturation for accent colors
+$accent_medium_saturation = 0.7;  // Base saturation for accent colors
+$accent_light_saturation = 0.5;  // Light saturation for accent colors
+$accent_lighter_saturation = 0.2; // Lighter saturation for accent colors
+$accent_lightest_saturation = 0.1; // Lightest saturation for accent colors
+
+// SCREEN THEME COLORS
+$color_inactive = "#999"; // Color for inactive files
+$color_dev = "#884f00"; // Color indicating development-related files
+
+// Normal mode colors (blue theme) - HSB: 210°, 68%, 37% base
+$color_dark_norm = "hsl(214, 67%, 35%)";      // HSB: 210°, 68%, 37% - Dark blue for headers, primary elements (restored to original dark version)
+$color_medium_norm = "#3a7adbff";    // HSB: 210°, 72%, 63% - Medium blue for secondary elements  
+$color_light_norm = "#7fbbffff";     // HSB: 210°, 67%, 89% - Light blue for accents, highlights
+$color_lightest_norm = "#e8f2ff";  // HSB: 210°, 10%, 100% - Very light blue background for black text
+
+// Dev mode colors (brown-orange theme) - HSB: 30°, 85%, 53% base (coordinated with existing $color_dev)
+$color_dark_dev = "#884f00";       // HSB: 30°, 100%, 53% - Your existing dev color (darker brown-orange)
+$color_medium_dev = "#b66417ff";     // HSB: 30°, 87%, 63% - Medium dev color for secondary elements
+$color_light_dev = "#dd945cff";      // HSB: 30°, 77%, 72% - Lighter complementary dev color
+$color_lightest_dev = "#fdf5e8";   // HSB: 30°, 10%, 99% - Very light orange-brown background for black text
+
+// Color transformation constants for CSS filters
+$hue_shift_blue_to_orange = 45;    // Degrees to shift blue (210°) to orange (30°): 210° - 30° = 180°, but 45° works better visually
+$saturation_boost_dev = 1.2;       // Boost saturation for dev mode
+$brightness_boost_dev = 1.1;       // Slight brightness increase for dev mode
+
+// Universal colors (used in both modes)
+$color_success = "#2ecc71";        // HSB: 145°, 79%, 80% - Green for success states
+$color_warning = "#f39c12";        // HSB: 35°, 92%, 95% - Orange for warnings
+$color_error = "#e74c3c";          // HSB: 6°, 74%, 91% - Red for errors
+$color_info = "#3498db";           // HSB: 204°, 76%, 86% - Blue for information
+$color_neutral = "#95a5a6";        // HSB: 184°, 12%, 65% - Gray for neutral states
+
+// Background and text colors
+$color_bg_light = "#ffffff";       // HSB: 0°, 0%, 100% - White background
+$color_bg_medium = "#f8f9fa";      // HSB: 210°, 3%, 98% - Light gray background
+$color_bg_dark = "#343a40";        // HSB: 210°, 17%, 25% - Dark background
+$color_text_primary = "#212529";   // HSB: 210°, 16%, 16% - Primary text color
+$color_text_secondary = "#6c757d"; // HSB: 210°, 14%, 49% - Secondary text color
+$color_text_light = "#ffffff";     // HSB: 0°, 0%, 100% - Light text for dark backgrounds
+
+// Border and accent colors
+$color_border_light = "#dee2e6";   // HSB: 210°, 5%, 90% - Light borders
+$color_border_medium = "#adb5bd";  // HSB: 210°, 9%, 74% - Medium borders
+$color_border_dark = "#495057";    // HSB: 210°, 15%, 34% - Dark borders
+
+// Legacy color mappings for backward compatibility
+$color_primary = $color_medium_norm;      // Primary color in normal mode
+$color_primary_dev = $color_medium_dev;   // Primary color in dev mode
+
+// ==============================
+// THEME HELPER FUNCTIONS
+// ==============================
+
+/**
+ * Get the current theme mode class for body element
+ * @return string 'author-mode' or 'normal-mode'
+ */
+function getThemeClass()
+{
+    return (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']) ? 'author-mode' : 'normal-mode';
+}
+
+/**
+ * Get theme-appropriate color for a given type
+ * @param string $type Color type: 'primary', 'secondary', 'light', 'dark'
+ * @return string Hex color value
+ */
+function getThemeColor($type)
+{
+    global $color_primary, $color_primary_dev, $color_light_norm, $color_light_dev,
+        $color_dark_norm, $color_dark_dev, $color_medium_norm, $color_medium_dev,
+        $color_lightest_norm, $color_lightest_dev;
+
+    // Check for author mode using the same session checking as other parts of the system
+    $is_author = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
+
+    switch ($type) {
+        case 'primary':
+            return $is_author ? $color_primary_dev : $color_primary;
+        case 'secondary':
+        case 'medium':
+            return $is_author ? $color_medium_dev : $color_medium_norm;
+        case 'light':
+            return $is_author ? $color_light_dev : $color_light_norm;
+        case 'lightest':
+            return $is_author ? $color_lightest_dev : $color_lightest_norm;
+        case 'dark':
+            return $is_author ? $color_dark_dev : $color_dark_norm;
+        default:
+            return $is_author ? $color_primary_dev : $color_primary;
+    }
+}
+
+/**
+ * Generate CSS custom properties for current theme
+ * @return string CSS custom property declarations
+ */
+function generateThemeCSS()
+{
+    // Check for author mode using the same session checking as other parts of the system
+    $is_author = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
+    return "
+        :root {
+            --theme-primary: " . getThemeColor('primary') . ";
+            --theme-secondary: " . getThemeColor('secondary') . ";
+            --theme-light: " . getThemeColor('light') . ";
+            --theme-dark: " . getThemeColor('dark') . ";
+        }
+    ";
+}
+
+/**
+ * Get the appropriate area segment based on current mode
+ * @return string "templates/" for Author mode, "documents/" for Normal mode
+ */
+function getAreaSegment()
+{
+    global $documents_area_segment, $templates_area_segment;
+
+    // Check for author mode using the same session checking as other parts of the system
+    $is_author = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
+
+    return $is_author ? $templates_area_segment : $documents_area_segment;
+}
+
+/**
+ * Get the appropriate base path for file operations based on current mode
+ * @param string $user_id The user/association ID or author ID
+ * @return string Full path to the appropriate base directory
+ */
+function getFileOperationBasePath($user_id)
+{
+    global $path_userfiles, $path_authorfiles;
+
+    // Check for author mode using the same session checking as other parts of the system
+    $is_author = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
+
+    if ($is_author) {
+        // For author mode, use authorfiles with the author_id
+        $author_id = isset($_SESSION['author_id']) ? $_SESSION['author_id'] : $user_id;
+        return getAuthorfilesTemplatesPath($author_id);
+    } else {
+        // For normal mode, use userfiles with the assn_id
+        return $path_userfiles . $user_id . '/' . getAreaSegment();
+    }
+}
+
+// For testing pre-publish validation checks. Normally false (0); set to true to force a fresh validation run on every request.
+$validation_timing_enabled_raw = strtolower(trim((string)(getenv('VALIDATION_TIMING_ENABLED') ?: '0')));
+$validation_timing_enabled = $debug || in_array($validation_timing_enabled_raw, ['1', 'true', 'yes', 'on'], true);
+$validation_force_fresh_enabled_raw = strtolower(trim((string)(getenv('VALIDATION_FORCE_FRESH') ?: '0')));
+$validation_force_fresh_enabled = in_array($validation_force_fresh_enabled_raw, ['1', 'true', 'yes', 'on'], true);
+$validation_detailed_include_checks_raw = strtolower(trim((string)(getenv('VALIDATION_DETAILED_INCLUDE_CHECKS') ?: '0')));
+$validation_detailed_include_checks = in_array($validation_detailed_include_checks_raw, ['1', 'true', 'yes', 'on'], true);
+$validation_expression_cap = (int)(getenv('VALIDATION_EXPRESSION_CAP') ?: 400);
+if ($validation_expression_cap < 50) {
+    $validation_expression_cap = 50;
+} elseif ($validation_expression_cap > 5000) {
+    $validation_expression_cap = 5000;
+}
+
+// Batched expression evaluation sends many template expressions per request instead of
+// one HTTP round-trip each. Any error inside a batch falls back to per-expression
+// evaluation so author-facing diagnostics and auto-fix suggestions stay precise.
+$batch_expression_evaluation_raw = strtolower(trim((string)(getenv('BATCH_EXPRESSION_EVALUATION') ?: '1')));
+$batch_expression_evaluation = in_array($batch_expression_evaluation_raw, ['1', 'true', 'yes', 'on'], true);
+$expression_batch_size = (int)(getenv('EXPRESSION_BATCH_SIZE') ?: 50);
+if ($expression_batch_size < 2) {
+    $expression_batch_size = 2;
+} elseif ($expression_batch_size > 250) {
+    $expression_batch_size = 250;
+}
+
+// ==============================
+// TEMPLATE INCLUDE SYSTEM
+// ==============================
+
+/**
+ * Get search paths for template include files based on current mode
+ * Normal mode: /publications/authors/[author_ID]/templates/[document_id]/
+ * Author mode: /authorfiles/[author_ID]/templates/[document_id]/
+ * 
+ * @return array Array of absolute directory paths to search for include files
+ */
+function getIncludeFileSearchPaths(): array
+{
+    global $path_publications;
+
+    $searchPaths = [];
+
+    // Check if we're in Author mode
+    if (
+        session_status() === PHP_SESSION_ACTIVE &&
+        isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']
+    ) {
+
+        // Author mode: /authorfiles/[author_ID]/templates/[document_id]/
+        // SECURITY: Only use session author_id, but gracefully handle missing session data
+        $authorId = $_SESSION['author_id'] ?? null;
+        if (!$authorId) {
+            // SECURITY: Log the issue but don't grant access to developer directory
+            error_log("Include paths: No author_id in session during author mode - returning limited search paths");
+            // Fall through to return only the generic publications directory as fallback
+        } else {
+            $authorTemplatesBase = getAuthorfilesTemplatesPath($authorId);
+
+            // Get all template directories for this author
+            if (is_dir($authorTemplatesBase)) {
+                $templateDirs = array_filter(glob($authorTemplatesBase . '*'), 'is_dir');
+                foreach ($templateDirs as $templateDir) {
+                    $searchPaths[] = $templateDir . '/';
+                }
+            }
+        }
+    } else {
+        // Normal mode: /publications/authors/[author_ID]/templates/[document_id]/
+        $authorId = OUR_AUTHOR_ID;
+        $publicationsTemplatesBase = APP_ROOT . '/docs_factory/publications/authors/' . $authorId . '/templates/';
+
+        // Get all published template directories for this author  
+        if (is_dir($publicationsTemplatesBase)) {
+            $templateDirs = array_filter(glob($publicationsTemplatesBase . '*'), 'is_dir');
+            foreach ($templateDirs as $templateDir) {
+                $searchPaths[] = $templateDir . '/';
+            }
+        }
+    }
+
+    // Add generic publications directory as final fallback
+    $searchPaths[] = APP_ROOT . '/docs_factory/publications/';
+
+    return $searchPaths;
+}
+
+/**
+ * Find and return the content of an include file
+ * Supports both relative paths (../OtherTemplate/file.md) and simple filenames (file.md)
+ * 
+ * @param string $filename The filename to include (can include relative path like ../Dir/file.md)
+ * @param string $currentTemplateDir The directory of the template file doing the include (optional)
+ * @return array Array with 'found' (bool), 'content' (string), 'path' (string), 'error' (string)
+ */
+function findIncludeFile(string $filename, string $currentTemplateDir = ''): array
+{
+    // If we have a current template directory and filename contains path separators, resolve relative path
+    if ($currentTemplateDir && (strpos($filename, '/') !== false || strpos($filename, '\\') !== false)) {
+        // Resolve relative path from current template directory
+        $resolvedPath = realpath($currentTemplateDir . '/' . $filename);
+
+        if ($resolvedPath && is_file($resolvedPath) && is_readable($resolvedPath)) {
+            // Security check: ensure resolved path is within allowed directories
+            $authorfilesBase = APP_ROOT . '/docs_factory/authorfiles/';
+            $publicationsBase = APP_ROOT . '/docs_factory/publications/';
+
+            if (str_starts_with($resolvedPath, $authorfilesBase) || str_starts_with($resolvedPath, $publicationsBase)) {
+                $content = file_get_contents($resolvedPath);
+                if ($content !== false) {
+                    error_log("✅ Include found via relative path: {$resolvedPath}");
+                    return [
+                        'found' => true,
+                        'content' => $content,
+                        'path' => $resolvedPath,
+                        'error' => null
+                    ];
+                }
+            } else {
+                error_log("🚨 Security violation: Include path outside allowed directories: {$resolvedPath}");
+                return [
+                    'found' => false,
+                    'content' => '',
+                    'path' => '',
+                    'error' => "Security violation: File path outside allowed directories"
+                ];
+            }
+        }
+    }
+
+    // Fallback to simple filename search (no path traversal allowed)
+    $filename = basename($filename);
+
+    $searchPaths = getIncludeFileSearchPaths();
+
+    // Try each search path
+    foreach ($searchPaths as $basePath) {
+        $filePath = $basePath . $filename;
+
+        // Security check: ensure the resolved path is within allowed directories
+        $realBasePath = realpath($basePath);
+        if (!$realBasePath) {
+            continue; // Skip if base path doesn't exist
+        }
+
+        $realFilePath = realpath($filePath);
+        if (!$realFilePath) {
+            continue; // File doesn't exist in this path
+        }
+
+        // Ensure file is within the base path (security check)
+        if (!str_starts_with($realFilePath, $realBasePath)) {
+            continue; // Security violation - skip
+        }
+
+        // Check if file exists and is readable
+        if (is_readable($filePath)) {
+            $content = file_get_contents($filePath);
+            if ($content !== false) {
+                return [
+                    'found' => true,
+                    'content' => $content,
+                    'path' => $realFilePath,
+                    'error' => null
+                ];
+            }
+        }
+    }
+
+    // File not found in any search path
+    return [
+        'found' => false,
+        'content' => '',
+        'path' => '',
+        'error' => "File '{$filename}' not found in any template directory"
+    ];
+}
+
+/**
+ * UNIFIED TEMPLATE FUNCTION DEFINITIONS - SINGLE SOURCE OF TRUTH
+ * ============================================================================
+ * This array defines ALL template functions once, generating:
+ * 1. Clickable menu entries (_functions array)
+ * 2. JavaScript function signatures for fallback evaluation
+ * 3. Symfony ExpressionLanguage function registrations
+ * 
+ * Each function definition includes:
+ * - name: Function name
+ * - signature: Function call syntax with parameter names
+ * - description: User-friendly description for tooltips
+ * - example: Usage example for documentation
+ * - parameters: Array of parameter definitions
+ * - phpImplementation: PHP class method name (in TemplateExpressionHandler)
+ * - jsImplementation: JavaScript function body for fallback
+ * ============================================================================
+ */
+function getUnifiedTemplateFunctions(): array
+{
+    return [
+        'conditional' => [
+            'name' => 'conditional',
+            'signature' => 'expression ? "Text_if_true" : "Text_if_false"',
+            'description' => 'Conditional text. If expression evaluates to true, returns first text; if false, returns second text.',
+            'example' => '{state_abbr = "CA" ? "the Davis-Stirling Act" : "our state regulations"}',
+            'parameters' => [
+                ['name' => 'expression', 'type' => 'boolean', 'description' => 'Condition to evaluate'],
+                ['name' => 'true_text', 'type' => 'string', 'description' => 'Text to return if true'],
+                ['name' => 'false_text', 'type' => 'string', 'description' => 'Text to return if false']
+            ],
+            'phpImplementation' => null, // Built into Symfony ExpressionLanguage
+            'jsImplementation' => null   // Built into JavaScript ternary operator
+        ],
+
+        'include' => [
+            'name' => 'include',
+            'signature' => 'include("filename")',
+            'description' => 'Includes the contents of a file at this location.',
+            'example' => 'include("myfile.md")',
+            'parameters' => [
+                ['name' => 'filename', 'type' => 'string', 'description' => 'Name of file to include']
+            ],
+            'phpImplementation' => 'includeFile',
+            'jsImplementation' => 'return "[JavaScript include() not implemented - use full template processing]";'
+        ],
+
+        'valueExists' => [
+            'name' => 'valueExists',
+            'signature' => 'valueExists(variable_name)',
+            'description' => 'Returns true if a field has a legitimate value. Pass the field value directly (no quotes).',
+            'example' => 'valueExists(phone_number)',
+            'parameters' => [
+                ['name' => 'value', 'type' => 'any', 'description' => 'Value to check for existence']
+            ],
+            'phpImplementation' => 'valueExists',
+            'jsImplementation' => 'return !!value;'
+        ],
+
+        'lengthOf' => [
+            'name' => 'lengthOf',
+            'signature' => 'lengthOf(variable_name)',
+            'description' => 'Returns the length of a field\'s value. Pass the field value directly (no quotes).',
+            'example' => 'lengthOf(address1)',
+            'parameters' => [
+                ['name' => 'value', 'type' => 'string', 'description' => 'Value to measure length of']
+            ],
+            'phpImplementation' => 'lengthOf',
+            'jsImplementation' => 'return String(value).length;'
+        ],
+
+        'hasText' => [
+            'name' => 'hasText',
+            'signature' => 'hasText(haystack, "needle")',
+            'description' => 'Returns true if a field contains a specific string. Pass the field value directly as first parameter.',
+            'example' => 'hasText(address1, "My Street")',
+            'parameters' => [
+                ['name' => 'haystack', 'type' => 'string', 'description' => 'Text to search in'],
+                ['name' => 'needle', 'type' => 'string', 'description' => 'Text to search for']
+            ],
+            'phpImplementation' => 'hasText',
+            'jsImplementation' => 'return String(haystack).indexOf(needle) !== -1;'
+        ],
+
+        'pluralize' => [
+            'name' => 'pluralize',
+            'signature' => 'pluralize(number, "word")',
+            'description' => 'If number is 1, returns "word". If not, returns "words".',
+            'example' => 'pluralize(tennis_courts, "tennis court")',
+            'parameters' => [
+                ['name' => 'number', 'type' => 'number', 'description' => 'Count to check'],
+                ['name' => 'word', 'type' => 'string', 'description' => 'Word to pluralize']
+            ],
+            'phpImplementation' => 'pluralize',
+            'jsImplementation' => 'return Number(number) === 1 ? word : word + "s";'
+        ],
+
+        'conditionalPlural' => [
+            'name' => 'conditionalPlural',
+            'signature' => 'conditionalPlural(fieldname, format, "word", "post")',
+            'description' => 'Advanced pluralization with number formatting and post-text.',
+            'example' => 'conditionalPlural("num_homes", 2, "home", ". ")',
+            'parameters' => [
+                ['name' => 'fieldname', 'type' => 'string', 'description' => 'Field containing count'],
+                ['name' => 'format', 'type' => 'number', 'description' => 'Format: 0=no number, 1=number, 2=spelled out'],
+                ['name' => 'word', 'type' => 'string', 'description' => 'Word to pluralize'],
+                ['name' => 'post', 'type' => 'string', 'description' => 'Text to append']
+            ],
+            'phpImplementation' => 'conditionalPlural',
+            'jsImplementation' => 'return "[conditionalPlural requires full template processing]";'
+        ],
+
+        'upperCase' => [
+            'name' => 'upperCase',
+            'signature' => 'upperCase("text")',
+            'description' => 'Converts text to uppercase letters.',
+            'example' => 'upperCase("hello world") // returns "HELLO WORLD"',
+            'parameters' => [
+                ['name' => 'text', 'type' => 'string', 'description' => 'Text to convert to uppercase']
+            ],
+            'phpImplementation' => 'upperCase',
+            'jsImplementation' => 'return String(text).toUpperCase();'
+        ],
+
+        'lowerCase' => [
+            'name' => 'lowerCase',
+            'signature' => 'lowerCase("text")',
+            'description' => 'Converts text to lowercase letters.',
+            'example' => 'lowerCase("HELLO WORLD") // returns "hello world"',
+            'parameters' => [
+                ['name' => 'text', 'type' => 'string', 'description' => 'Text to convert to lowercase']
+            ],
+            'phpImplementation' => 'lowerCase',
+            'jsImplementation' => 'return String(text).toLowerCase();'
+        ],
+
+        'titleCase' => [
+            'name' => 'titleCase',
+            'signature' => 'titleCase("text")',
+            'description' => 'Converts text to title case (first letter of each word capitalized).',
+            'example' => 'titleCase("hello world") // returns "Hello World"',
+            'parameters' => [
+                ['name' => 'text', 'type' => 'string', 'description' => 'Text to convert to title case']
+            ],
+            'phpImplementation' => 'titleCase',
+            'jsImplementation' => 'return String(text).replace(/\\w\\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());'
+        ],
+
+        'yearsSince' => [
+            'name' => 'yearsSince',
+            'signature' => 'yearsSince(year)',
+            'description' => 'Returns the number of years between the year specified and the present.',
+            'example' => 'yearsSince("yr_assn") // if association created 15 years ago, returns 15',
+            'parameters' => [
+                ['name' => 'year', 'type' => 'number', 'description' => 'Starting year or field containing year']
+            ],
+            'phpImplementation' => 'yearsSince',
+            'jsImplementation' => 'return new Date().getFullYear() - Number(year);'
+        ],
+
+        'numberToWords' => [
+            'name' => 'numberToWords',
+            'signature' => 'numberToWords(num)',
+            'description' => 'Returns the specified number spelled-out.',
+            'example' => 'numberToWords(15) // returns "fifteen"',
+            'parameters' => [
+                ['name' => 'num', 'type' => 'number', 'description' => 'Number to convert to words']
+            ],
+            'phpImplementation' => 'numberToWords',
+            'jsImplementation' => 'return "[numberToWords requires full template processing]";'
+        ],
+
+        'ifThenElse' => [
+            'name' => 'ifThenElse',
+            'signature' => 'ifThenElse(cond1, value1, cond2, value2, ..., elseValue)',
+            'description' => 'Checks condition/value pairs in order and returns the first matching value, with optional final else value.',
+            'example' => 'ifThenElse(zip > 94000, "Northern CA", zip > 90000, "Central CA", "Southern CA")',
+            'parameters' => [
+                ['name' => 'cond1', 'type' => 'boolean', 'description' => 'First condition'],
+                ['name' => 'value1', 'type' => 'any', 'description' => 'Returned when first condition is true'],
+                ['name' => 'cond2', 'type' => 'boolean', 'description' => 'Optional second condition'],
+                ['name' => 'value2', 'type' => 'any', 'description' => 'Returned when second condition is true'],
+                ['name' => 'elseValue', 'type' => 'any', 'description' => 'Optional fallback when no conditions match']
+            ],
+            'phpImplementation' => 'ifThenElse',
+            'jsImplementation' => 'if (arguments.length < 2) return ""; const args = Array.from(arguments); const hasElse = args.length % 2 === 1; const pairLimit = hasElse ? args.length - 1 : args.length; for (let i = 0; i < pairLimit; i += 2) { if (args[i]) return args[i + 1]; } return hasElse ? args[args.length - 1] : "";'
+        ]
+    ];
+}
+
+/**
+ * Generate clickable menu entries for template helper dialog
+ */
+function generateClickableFunctions(): array
+{
+    $functions = getUnifiedTemplateFunctions();
+    $clickableArray = [];
+
+    foreach ($functions as $func) {
+        $signature = $func['signature'];
+        $description = $func['description'];
+
+        // Add example to description if available
+        if (!empty($func['example'])) {
+            $description .= " E.g., " . $func['example'];
+        }
+
+        $clickableArray[] = ['{' . $signature . '}', $description];
+    }
+
+    return $clickableArray;
+}
+
+/**
+ * Generate JavaScript function definitions for fallback evaluation
+ */
+function generateJavaScriptFunctions(): string
+{
+    $functions = getUnifiedTemplateFunctions();
+    $jsCode = "// AUTO-GENERATED JavaScript Template Functions - DO NOT EDIT MANUALLY\n";
+    $jsCode .= "// Edit getUnifiedTemplateFunctions() in config.php instead\n\n";
+
+    foreach ($functions as $func) {
+        if (!empty($func['jsImplementation'])) {
+            $name = $func['name'];
+            $params = array_map(function ($p) {
+                return $p['name'];
+            }, $func['parameters']);
+            $paramList = implode(', ', $params);
+
+            $jsCode .= "function {$name}({$paramList}) {\n";
+            $jsCode .= "    try {\n";
+            $jsCode .= "        {$func['jsImplementation']}\n";
+            $jsCode .= "    } catch (e) {\n";
+            $jsCode .= "        return \"[Error in {$name}: \" + e.message + \"]\";   }\n";
+            $jsCode .= "}\n\n";
+        }
+    }
+
+    return $jsCode;
+}
+
+// Configuration complete - all legacy aliases removed for crystal-clear architecture

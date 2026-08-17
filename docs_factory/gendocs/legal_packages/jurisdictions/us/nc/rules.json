@@ -1,0 +1,82 @@
+{
+    "jurisdiction": "us/nc",
+    "jurisdiction_label": "United States — North Carolina",
+    "version": "0.1",
+    "effective_date": "2026-05-30",
+    "last_verified": "",
+    "next_review_due": "",
+    "sources": [
+        {
+            "citation": "N.C. Gen. Stat. §§ 47F-3-102, 47F-3-107.1, 47C-3-102",
+            "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F | https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections."
+        },
+        {
+            "citation": "N.C. Gen. Stat. §§ 47F-3-115, 47F-3-116, 47C-3-115",
+            "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F | https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections."
+        },
+        {
+            "citation": "N.C. Gen. Stat. §§ 47F-3-103, 47C-3-103",
+            "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F | https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections."
+        },
+        {
+            "citation": "N.C. Gen. Stat. §§ 47F-3-118, 47F-4-109, 47C-3-118, 47C-4-109",
+            "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F | https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections."
+        },
+        {
+            "citation": "N.C. Gen. Stat. §§ 47F-3-108, 47F-3-110, 47C-3-108, 47C-3-110",
+            "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F | https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections."
+        },
+        {
+            "citation": "N.C. Gen. Stat. §§ 47F-3-107.1, 47F-3-107.2, 47C-3-102",
+            "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F | https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections."
+        },
+        {
+            "citation": "N.C. Gen. Stat. §§ 47F-3-103, 47F-3-118, 47C-3-103",
+            "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F | https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections."
+        },
+        {
+            "citation": "N.C. Gen. Stat. §§ 47F-3-108, 47F-3-109, 47C-3-108",
+            "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F | https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections."
+        },
+        {
+            "citation": "N.C. Gen. Stat. §§ 47F-3-114, 47F-3-118, 47C-3-114",
+            "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F | https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections."
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "occurrence_key": "occ_02510d0e1f17ad08714208c4",
+    "template_path": "runtime:unknown-template",
+    "line": 1,
+    "line_hash": "5957c2ba9d30b314f40c4ba5b837ba8469b96a4d4e189579f4e50997d7115de0",
+    "topic_key": "disclosures/annual_disclosure",
+    "context_key": "auto.infer",
+    "jurisdiction": "us/ca",
+    "resolved_content": "{assn_name} is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:\n\n**Annual Budget Report \u2014 California Civil Code \u00a75300.** Distributed not less than 30 nor more than 90 days before the end of the fiscal year. Required contents include:\n\n- The pro forma operating budget for the upcoming fiscal year (revenues and expenses by category, on an accrual basis);\n- A summary of {assn_name}'s reserves and reserve study, in the format specified by \u00a75300(b)(2)\u2013(4);\n- A statement of net funded reserves, the funding plan, and the percentage funded;\n- A summary of {assn_name}'s insurance policies (carrier, type, policy limit, deductible) per \u00a75300(b)(9);\n- The procedures used to calculate and establish reserves and the assessment increases, if any, anticipated to fund them.\n\n**Annual Policy Statement \u2014 California Civil Code \u00a75310.** Distributed in the same 30\u201390 day window. Required contents include:\n\n- The name and address of the person designated to receive official communications;\n- A statement explaining members' rights under \u00a74040 to elect to receive general notices by individual delivery (and the procedure to make that election);\n- A statement of members' rights to inspect association records under \u00a7\u00a75200\u20135240;\n- The {assn_name} policy on assessment collection, including the schedule of monetary penalties and the procedure for imposing them, as required by \u00a75310(a)(7) and \u00a75855;\n- A description of internal dispute resolution procedures (\u00a7\u00a75910, 5915);\n- A summary of any alternative dispute resolution procedures applicable before litigation (\u00a7\u00a75925\u20135965);\n- A description of the architectural rules, if any, and the rule-enforcement procedure.\n\nMember-record inspection rights are governed by Civil Code \u00a7\u00a75200\u20135240. {assn_name} must respond to a written request to inspect or copy records within the statutory timeframes (generally 10 business days for current-year records and 30 calendar days for older records under \u00a75210). Reasonable redactions are permitted to protect member personal information and privileged material; charges for copying must comply with \u00a75205(g)\u2013(h).\n\nFailure to provide a required disclosure does not generally invalidate the budget or assessment, but it can support member claims for relief and, in egregious cases, for monetary damages under \u00a75235.\n",
+    "resolved_content_hash": "dfde53bb96c6797da96ffbcfcedbd32285b17eb65b8394a292cfa83572ea2188",
+    "version": "us.ca v1.6 eff.2025-01-01",
+    "source_hash": "dfde53bb96c6797da96ffbcfcedbd32285b17eb65b8394a292cfa83572ea2188",
+    "resolved_path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs//legal_packages/jurisdictions/us/ca/disclosures/annual_disclosure.md",
+    "generated_at": "2026-07-16T18:58:34+00:00",
+    "generator": "template-handler-runtime",
+    "cache_schema": "occ-v1"
+}

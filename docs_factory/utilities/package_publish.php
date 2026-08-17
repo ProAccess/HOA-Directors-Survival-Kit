@@ -1,0 +1,770 @@
+<?php
+
+/**
+ * Package & Publish Utility Functions
+ * 
+ * This file contains specialized functions for template packaging and publishing operations.
+ * Separated from file_functions.php for better organization and maintainability.
+ * 
+ * Dependencies: Requires config.php and session management from calling context.
+ */
+
+// Note: This file is included by file_functions.php, so session and config are already available
+
+/**
+ * Recursively delete a directory and all its contents
+ * 
+ * @param string $dir - Directory path to delete
+ * @return bool - Success status
+ */
+function deleteDirectoryRecursive($dir)
+{
+    if (!is_dir($dir)) {
+        error_log("deleteDirectoryRecursive: Path is not a directory: " . $dir);
+        return false;
+    }
+
+    error_log("deleteDirectoryRecursive: Processing directory: " . $dir);
+
+    $files = array_diff(scandir($dir), array('.', '..'));
+    foreach ($files as $file) {
+        $path = $dir . DIRECTORY_SEPARATOR . $file;
+        if (is_dir($path)) {
+            if (!deleteDirectoryRecursive($path)) {
+                error_log("deleteDirectoryRecursive: Failed to delete subdirectory: " . $path);
+                return false;
+            }
+        } else {
+            if (!unlink($path)) {
+                $lastError = error_get_last();
+                error_log("deleteDirectoryRecursive: Failed to delete file: " . $path . " - Error: " . ($lastError ? $lastError['message'] : 'Unknown error'));
+                return false;
+            }
+        }
+    }
+
+    if (!rmdir($dir)) {
+        $lastError = error_get_last();
+        error_log("deleteDirectoryRecursive: Failed to remove directory: " . $dir . " - Error: " . ($lastError ? $lastError['message'] : 'Unknown error'));
+        return false;
+    }
+
+    error_log("deleteDirectoryRecursive: Successfully removed directory: " . $dir);
+    return true;
+}
+
+/**
+ * Recursively copy a directory and all its contents
+ * 
+ * @param string $src - Source directory path
+ * @param string $dst - Destination directory path
+ * @return bool - Success status
+ */
+function packagePublishShouldSkipEntry(string $name): bool
+{
+    if ($name === '.DS_Store' || $name === 'Thumbs.db') {
+        return true;
+    }
+
+    // AppleDouble sidecars and Office lock files.
+    return str_starts_with($name, '._') || str_starts_with($name, '~$');
+}
+
+function packagePublishIsConflictCopyWithBaseSibling(string $fullPath): bool
+{
+    $name = basename($fullPath);
+    if (!preg_match('/^(.*)\s+(\d+)(\.[^.]*)?$/', $name, $m)) {
+        return false;
+    }
+
+    $base = rtrim((string)$m[1]);
+    $ext = (string)($m[3] ?? '');
+    if ($base === '') {
+        return false;
+    }
+
+    return file_exists(dirname($fullPath) . DIRECTORY_SEPARATOR . $base . $ext);
+}
+
+function copyDirectoryRecursive($src, $dst, $replaceExisting = false)
+{
+    if (!is_dir($src)) {
+        error_log("copyDirectoryRecursive: Source is not a directory: " . $src);
+        return false;
+    }
+
+    if ($replaceExisting && is_dir($dst)) {
+        if (!deleteDirectoryRecursive($dst)) {
+            error_log("copyDirectoryRecursive: Failed to replace existing destination directory: " . $dst);
+            return false;
+        }
+    }
+
+    // Create destination directory
+    if (!is_dir($dst)) {
+        if (!mkdir($dst, 0755, true)) {
+            error_log("copyDirectoryRecursive: Failed to create destination directory: " . $dst);
+            return false;
+        }
+    }
+
+    error_log("copyDirectoryRecursive: Copying from " . $src . " to " . $dst);
+
+    $files = array_diff(scandir($src), array('.', '..'));
+    foreach ($files as $file) {
+        if (packagePublishShouldSkipEntry($file)) {
+            continue;
+        }
+
+        // Skip backup/duplicate files and folders containing " copy"
+        if (stripos($file, ' copy') !== false) {
+            continue;
+        }
+        $srcPath = $src . DIRECTORY_SEPARATOR . $file;
+
+        // Ignore iCloud/Finder conflict copies like "examples 2" when base sibling exists.
+        if (packagePublishIsConflictCopyWithBaseSibling($srcPath)) {
+            continue;
+        }
+
+        $dstPath = $dst . DIRECTORY_SEPARATOR . $file;
+
+        if (is_dir($srcPath)) {
+            if ($replaceExisting && is_dir($dstPath)) {
+                if (!deleteDirectoryRecursive($dstPath)) {
+                    error_log("copyDirectoryRecursive: Failed to replace subdirectory: " . $dstPath);
+                    return false;
+                }
+            }
+            if (!copyDirectoryRecursive($srcPath, $dstPath, false)) {
+                error_log("copyDirectoryRecursive: Failed to copy subdirectory: " . $srcPath);
+                return false;
+            }
+        } else {
+            if ($replaceExisting && file_exists($dstPath)) {
+                if (is_dir($dstPath)) {
+                    if (!deleteDirectoryRecursive($dstPath)) {
+                        error_log("copyDirectoryRecursive: Failed to replace destination path: " . $dstPath);
+                        return false;
+                    }
+                } else {
+                    if (!unlink($dstPath)) {
+                        error_log("copyDirectoryRecursive: Failed to replace destination file: " . $dstPath);
+                        return false;
+                    }
+                }
+            }
+            if (!@copy($srcPath, $dstPath)) {
+                $lastError = error_get_last();
+                error_log("copyDirectoryRecursive: Failed to copy file: " . $srcPath . " to " . $dstPath .
+                    " - Error: " . ($lastError ? $lastError['message'] : 'Unknown error'));
+                return false;
+            }
+        }
+    }
+
+    error_log("copyDirectoryRecursive: Successfully copied directory: " . $src . " to " . $dst);
+    return true;
+}
+
+/**
+ * Package a template for publication after successful test conversion
+ * Creates a zip file containing template files ready for distribution
+ * 
+ * @param string $author_id - Author ID for package folder naming
+ * @param string $template_folder - Template folder name 
+ * @param string $markdown_file - Main markdown file path
+ * @return array - Success status and package info
+ */
+function packageTemplateForPublication($author_id, $template_folder, $markdown_file)
+{
+    try {
+        global $publish_config;
+
+        // Determine base paths
+        $authorfiles_base = getFileOperationBasePath($author_id);
+        $template_path = $authorfiles_base . $template_folder;
+
+        $packagingRules = $publish_config['packaging_rules'] ?? [];
+        $includeRootFiles = $packagingRules['include_root_files'] ?? [];
+        $includeFolders = $packagingRules['include_folders'] ?? ['images-md', 'css-md'];
+        $examplesConfig = $packagingRules['examples_folder'] ?? [];
+        $mdMode = (string)($includeRootFiles['md'] ?? 'all');
+        $yamlSuffix = (string)($includeRootFiles['yaml'] ?? '_YAML.yaml');
+        $exampleExtensions = array_map('strtolower', (array)($examplesConfig['source_extensions'] ?? ['html', 'pdf']));
+        $examplesFolderName = (string)($examplesConfig['folder_name'] ?? 'examples');
+
+        $includeImagesMd = in_array('images-md', $includeFolders, true);
+        $includeCssMd = in_array('css-md', $includeFolders, true);
+
+        // Validate template folder exists
+        if (!is_dir($template_path)) {
+            return [
+                'success' => false,
+                'message' => 'Template folder not found: ' . $template_folder
+            ];
+        }
+
+        // Create package folder name: author_id + "_" + template_folder
+        $package_folder_name = $author_id . "_" . $template_folder;
+        $package_path = $template_path . "/" . $package_folder_name;
+
+        // Note: Package folder is created within the template directory for easier management        // Remove existing package folder if it exists
+        if (is_dir($package_path)) {
+            error_log("Packaging: Removing existing package folder: " . $package_path);
+            if (!deleteDirectoryRecursive($package_path)) {
+                error_log("Packaging: Failed to remove existing package folder: " . $package_path);
+                return [
+                    'success' => false,
+                    'message' => 'Failed to clear existing package folder before repackaging.'
+                ];
+            }
+            error_log("Packaging: Successfully removed existing package folder");
+        }
+
+        // Create new package folder
+        error_log("Packaging: Attempting to create package folder: " . $package_path);
+        $parent_dir = dirname($package_path);
+        error_log("Packaging: Parent directory: " . $parent_dir);
+        error_log("Packaging: Parent directory exists: " . (is_dir($parent_dir) ? 'YES' : 'NO'));
+        error_log("Packaging: Parent directory writable: " . (is_writable($parent_dir) ? 'YES' : 'NO'));
+
+        if (is_dir($parent_dir)) {
+            $parent_perms = fileperms($parent_dir);
+            error_log("Packaging: Parent directory permissions: " . sprintf('%o', $parent_perms));
+        }
+
+        // Clear any previous error state
+        error_clear_last();
+
+        // Check if directory already exists before trying to create it
+        if (!is_dir($package_path)) {
+            if (!mkdir($package_path, 0755, true)) {
+                $error = error_get_last();
+                error_log("Packaging: mkdir() failed for path: " . $package_path);
+                error_log("Packaging: mkdir() error details: " . json_encode($error));
+                error_log("Packaging: Attempted permissions: 0755, recursive: true");
+                return [
+                    'success' => false,
+                    'message' => 'Failed to create package folder: ' . $package_path . ' - ' . ($error['message'] ?? 'Unknown mkdir error')
+                ];
+            }
+            error_log("Packaging: Successfully created package folder: " . $package_path);
+        } else {
+            error_log("Packaging: Package folder already exists, will update contents: " . $package_path);
+        }
+        error_log("Packaging: Successfully created package folder: " . $package_path);
+
+        $copied_files = [];
+        $package_info = [
+            'md_files' => [],
+            'images' => [],
+            'yaml_file' => null,
+            'examples' => [],
+            'package_folder' => $package_folder_name,
+            'package_path' => $package_path
+        ];
+
+        // Selective inclusion approach - only scan root level and images-md folder
+        // This prevents recursive inclusion of previous packages
+
+        // 1. Scan root level files only (not recursive)
+        $root_files = scandir($template_path);
+        foreach ($root_files as $item) {
+            if ($item === '.' || $item === '..') continue;
+            // Skip backups/duplicates that contain " copy"
+            if (stripos($item, ' copy') !== false) continue;
+
+            $item_path = $template_path . '/' . $item;
+
+            if (is_file($item_path)) {
+                $should_copy = false;
+                $destination = null;
+
+                // Copy ALL .md files (templates may use include() function)
+                if ($mdMode === 'all' && pathinfo($item, PATHINFO_EXTENSION) === 'md') {
+                    // Skip temporary files (temp_, _temp patterns, but NOT html_dependencies_ or Customized_ files)
+                    if (
+                        (strpos($item, 'temp_') === 0 && strpos($item, 'html_dependencies_') !== 0) ||
+                        (strpos($item, '_temp') !== false && strpos($item, 'Customized_') !== 0)
+                    ) {
+                        error_log("Packaging: Skipping temporary MD file: " . $item);
+                        continue;
+                    }
+
+                    $should_copy = true;
+                    $destination = $package_path . "/" . $item;
+                    $package_info['md_files'][] = $item;
+                    error_log("Packaging: Including MD file: " . $item);
+                }
+                // Copy YAML files ending in "_YAML.yaml" (or legacy _YAML.txt)
+                elseif (str_ends_with($item, $yamlSuffix) || str_ends_with($item, '_YAML.txt')) {
+                    $should_copy = true;
+                    $destination = $package_path . "/" . $item;
+                    $package_info['yaml_file'] = $item;
+                    error_log("Packaging: Including YAML file: " . $item);
+                }
+                // Collect .html and .pdf files for examples folder (exclude temp_ files but include html_dependencies_ and Customized_ files)
+                elseif (in_array(strtolower(pathinfo($item, PATHINFO_EXTENSION)), $exampleExtensions, true)) {
+                    // Skip temporary files (temp_, _temp patterns, but NOT html_dependencies_ or Customized_ files)
+                    if (
+                        (strpos($item, 'temp_') === 0 && strpos($item, 'html_dependencies_') !== 0) ||
+                        (strpos($item, '_temp') !== false && strpos($item, 'Customized_') !== 0)
+                    ) {
+                        error_log("Packaging: Skipping temporary output file: " . $item);
+                        continue;
+                    }
+
+                    $should_copy = true;
+                    // Create examples folder if needed
+                    if (!is_dir($package_path . "/" . $examplesFolderName)) {
+                        mkdir($package_path . "/" . $examplesFolderName, 0755, true);
+                    }
+                    $destination = $package_path . "/" . $examplesFolderName . "/" . $item;
+                    $package_info['examples'][] = $examplesFolderName . "/" . $item;
+                    error_log("Packaging: Moving to " . $examplesFolderName . ": " . $item);
+                }
+
+                if ($should_copy && $destination) {
+                    // Create destination directory if needed
+                    $dest_dir = dirname($destination);
+                    if (!is_dir($dest_dir)) {
+                        mkdir($dest_dir, 0755, true);
+                    }
+
+                    // Copy file
+                    if (copy($item_path, $destination)) {
+                        $copied_files[] = $item;
+                    }
+                }
+            }
+        }
+
+        // 2. Handle images-md folder specifically (if it exists)
+        $images_md_path = $template_path . '/images-md';
+        if ($includeImagesMd && is_dir($images_md_path)) {
+            error_log("Packaging: Including images-md folder");
+
+            // Create images-md folder in package
+            $package_images_path = $package_path . '/images-md';
+            if (!is_dir($package_images_path)) {
+                mkdir($package_images_path, 0755, true);
+            }
+
+            // Copy all files from images-md folder recursively
+            $images_iterator = new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($images_md_path, RecursiveDirectoryIterator::SKIP_DOTS),
+                RecursiveIteratorIterator::SELF_FIRST
+            );
+
+            foreach ($images_iterator as $file) {
+                $relative_path = substr($file->getRealPath(), strlen($images_md_path) + 1);
+                $destination = $package_images_path . '/' . $relative_path;
+
+                // Skip backup/duplicate files/folders containing " copy"
+                if (stripos($file->getFilename(), ' copy') !== false) {
+                    continue;
+                }
+
+                if ($file->isDir()) {
+                    if (!is_dir($destination)) {
+                        mkdir($destination, 0755, true);
+                    }
+                } elseif ($file->isFile()) {
+                    // Create destination directory if needed
+                    $dest_dir = dirname($destination);
+                    if (!is_dir($dest_dir)) {
+                        mkdir($dest_dir, 0755, true);
+                    }
+
+                    // Copy file
+                    if (copy($file->getRealPath(), $destination)) {
+                        $package_info['images'][] = 'images-md/' . $relative_path;
+                        $copied_files[] = 'images-md/' . $relative_path;
+                    }
+                }
+            }
+        }
+
+        // 2.5. Handle css-md folder specifically (if it exists)
+        $css_md_path = $template_path . '/css-md';
+        if ($includeCssMd && is_dir($css_md_path)) {
+            error_log("Packaging: Including css-md folder");
+
+            // Create css-md folder in package
+            $package_css_path = $package_path . '/css-md';
+            if (!is_dir($package_css_path)) {
+                mkdir($package_css_path, 0755, true);
+            }
+
+            // Copy all files from css-md folder recursively
+            $css_iterator = new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($css_md_path, RecursiveDirectoryIterator::SKIP_DOTS),
+                RecursiveIteratorIterator::SELF_FIRST
+            );
+
+            foreach ($css_iterator as $file) {
+                $relative_path = substr($file->getRealPath(), strlen($css_md_path) + 1);
+                $destination = $package_css_path . '/' . $relative_path;
+
+                // Skip backup/duplicate files/folders containing " copy"
+                if (stripos($file->getFilename(), ' copy') !== false) {
+                    continue;
+                }
+
+                if ($file->isDir()) {
+                    // Create directory
+                    if (!is_dir($destination)) {
+                        mkdir($destination, 0755, true);
+                    }
+                } else {
+                    // Create parent directory if it doesn't exist
+                    $dest_dir = dirname($destination);
+                    if (!is_dir($dest_dir)) {
+                        mkdir($dest_dir, 0755, true);
+                    }
+
+                    // Copy file
+                    if (copy($file->getRealPath(), $destination)) {
+                        $package_info['css'][] = 'css-md/' . $relative_path;
+                        $copied_files[] = 'css-md/' . $relative_path;
+                    }
+                }
+            }
+        }
+
+        // 3.0. Preserve any prebuilt examples folder already in the template
+        // This is critical for Create Documents, which expects examples/<pub filename>.pdf and .html
+        $template_examples_path = $template_path . '/' . $examplesFolderName;
+        if (is_dir($template_examples_path)) {
+            error_log("Packaging: Preserving existing " . $examplesFolderName . " folder");
+            $package_examples_path = $package_path . '/' . $examplesFolderName;
+            if (!copyDirectoryRecursive($template_examples_path, $package_examples_path)) {
+                error_log("Packaging: Failed to copy existing " . $examplesFolderName . " folder");
+            } else {
+                $examples_iterator = new RecursiveIteratorIterator(
+                    new RecursiveDirectoryIterator($package_examples_path, RecursiveDirectoryIterator::SKIP_DOTS),
+                    RecursiveIteratorIterator::LEAVES_ONLY
+                );
+                foreach ($examples_iterator as $file) {
+                    if ($file->isFile()) {
+                        $relative_path = substr($file->getRealPath(), strlen($package_examples_path) + 1);
+                        $package_info['examples'][] = $examplesFolderName . '/' . $relative_path;
+                        $copied_files[] = $examplesFolderName . '/' . $relative_path;
+                    }
+                }
+            }
+        }
+
+        // 3. Handle HTML resource folders (ending in "_files") - move to examples folder
+
+        // First, clean up any existing _files folders in examples directory
+        $examples_path = $package_path . "/examples";
+        if (is_dir($examples_path)) {
+            $existing_examples = scandir($examples_path);
+            foreach ($existing_examples as $existing_item) {
+                if ($existing_item === '.' || $existing_item === '..') continue;
+
+                $existing_item_path = $examples_path . '/' . $existing_item;
+                if (is_dir($existing_item_path) && str_ends_with($existing_item, '_files')) {
+                    error_log("Packaging: Cleaning up existing resource folder in examples: $existing_item");
+                    deleteDirectoryRecursive($existing_item_path);
+                }
+            }
+        }
+
+        // Now scan and move new resource folders from template root
+        $root_files_scan = scandir($template_path);
+        foreach ($root_files_scan as $item) {
+            if ($item === '.' || $item === '..') continue;
+
+            $item_path = $template_path . '/' . $item;
+            // Skip backup/duplicate folders containing " copy"
+            if (stripos($item, ' copy') !== false) continue;
+            if (is_dir($item_path) && str_ends_with($item, '_files')) {
+                error_log("Packaging: Moving HTML resource folder to examples: $item");
+
+                // Create examples folder if it doesn't exist
+                if (!is_dir($package_path . "/" . $examplesFolderName)) {
+                    mkdir($package_path . "/" . $examplesFolderName, 0755, true);
+                }
+
+                $package_resource_path = $package_path . '/' . $examplesFolderName . '/' . $item;
+
+                // Copy the entire resource folder to examples (don't move - keep originals for preview)
+                if (copyDirectoryRecursive($item_path, $package_resource_path)) {
+                    error_log("Packaging: Successfully copied resource folder: $item -> " . $examplesFolderName . "/$item");
+
+                    // Track the moved folder and its contents
+                    $resource_iterator = new RecursiveIteratorIterator(
+                        new RecursiveDirectoryIterator($package_resource_path, RecursiveDirectoryIterator::SKIP_DOTS),
+                        RecursiveIteratorIterator::LEAVES_ONLY
+                    );
+
+                    foreach ($resource_iterator as $file) {
+                        $relative_path = substr($file->getRealPath(), strlen($package_resource_path) + 1);
+                        $package_info['examples'][] = $examplesFolderName . '/' . $item . '/' . $relative_path;
+                        $copied_files[] = $examplesFolderName . '/' . $item . '/' . $relative_path;
+                    }
+                } else {
+                    error_log("Packaging: Failed to copy resource folder: $item");
+                }
+            }
+        }
+
+        // 4. Copy images-md folder to examples folder (for HTML files that need images)
+        if ($includeImagesMd && is_dir($images_md_path)) {
+            $examples_images_path = $package_path . '/' . $examplesFolderName . '/images-md';
+            if (!is_dir($examples_images_path)) {
+                if (!is_dir($package_path . "/" . $examplesFolderName)) {
+                    mkdir($package_path . "/" . $examplesFolderName, 0755, true);
+                }
+                mkdir($examples_images_path, 0755, true);
+            }
+
+            // Copy all files from images-md folder to examples/images-md
+            $images_iterator = new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($images_md_path, RecursiveDirectoryIterator::SKIP_DOTS),
+                RecursiveIteratorIterator::SELF_FIRST
+            );
+
+            foreach ($images_iterator as $file) {
+                $relative_path = substr($file->getRealPath(), strlen($images_md_path) + 1);
+                $destination = $examples_images_path . '/' . $relative_path;
+
+                // Skip backup/duplicate files/folders containing " copy"
+                if (stripos($file->getFilename(), ' copy') !== false) {
+                    continue;
+                }
+
+                if ($file->isDir()) {
+                    if (!is_dir($destination)) {
+                        mkdir($destination, 0755, true);
+                    }
+                } elseif ($file->isFile()) {
+                    // Create destination directory if needed
+                    $dest_dir = dirname($destination);
+                    if (!is_dir($dest_dir)) {
+                        mkdir($dest_dir, 0755, true);
+                    }
+
+                    // Copy file
+                    if (copy($file->getRealPath(), $destination)) {
+                        $package_info['examples'][] = $examplesFolderName . '/images-md/' . $relative_path;
+                        $copied_files[] = $examplesFolderName . '/images-md/' . $relative_path;
+                    }
+                }
+            }
+
+            error_log("Packaging: Copied images-md folder to " . $examplesFolderName . " for HTML files");
+        }
+
+        // 4.5. Copy css-md folder to examples folder (for HTML files that need CSS)
+        if ($includeCssMd && is_dir($css_md_path)) {
+            $examples_css_path = $package_path . '/' . $examplesFolderName . '/css-md';
+            if (!is_dir($examples_css_path)) {
+                if (!is_dir($package_path . "/" . $examplesFolderName)) {
+                    mkdir($package_path . "/" . $examplesFolderName, 0755, true);
+                }
+                mkdir($examples_css_path, 0755, true);
+            }
+
+            // Copy all files from css-md folder to examples/css-md
+            $css_iterator = new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($css_md_path, RecursiveDirectoryIterator::SKIP_DOTS),
+                RecursiveIteratorIterator::SELF_FIRST
+            );
+
+            foreach ($css_iterator as $file) {
+                $relative_path = substr($file->getRealPath(), strlen($css_md_path) + 1);
+                $destination = $examples_css_path . '/' . $relative_path;
+
+                // Skip backup/duplicate files/folders containing " copy"
+                if (stripos($file->getFilename(), ' copy') !== false) {
+                    continue;
+                }
+
+                if ($file->isDir()) {
+                    // Create directory
+                    if (!is_dir($destination)) {
+                        mkdir($destination, 0755, true);
+                    }
+                } elseif ($file->isFile()) {
+                    // Create destination directory if needed
+                    $dest_dir = dirname($destination);
+                    if (!is_dir($dest_dir)) {
+                        mkdir($dest_dir, 0755, true);
+                    }
+
+                    // Copy file
+                    if (copy($file->getRealPath(), $destination)) {
+                        $package_info['examples'][] = $examplesFolderName . '/css-md/' . $relative_path;
+                        $copied_files[] = $examplesFolderName . '/css-md/' . $relative_path;
+                    }
+                }
+            }
+
+            error_log("Packaging: Copied css-md folder to " . $examplesFolderName . " for HTML files");
+        }
+
+        // 5. Include cover folder if present (new cover workflow)
+        $cover_path = $template_path . '/cover';
+        if (is_dir($cover_path)) {
+            error_log("Packaging: Including cover folder");
+            $package_cover_path = $package_path . '/cover';
+            if (!copyDirectoryRecursive($cover_path, $package_cover_path)) {
+                error_log("Packaging: Failed to copy cover folder");
+            } else {
+                // Track copied cover files
+                $cover_iterator = new RecursiveIteratorIterator(
+                    new RecursiveDirectoryIterator($package_cover_path, RecursiveDirectoryIterator::SKIP_DOTS),
+                    RecursiveIteratorIterator::LEAVES_ONLY
+                );
+                foreach ($cover_iterator as $file) {
+                    if ($file->isFile()) {
+                        $relative_path = substr($file->getRealPath(), strlen($package_cover_path) + 1);
+                        $package_info['examples'][] = 'cover/' . $relative_path;
+                        $copied_files[] = 'cover/' . $relative_path;
+                    }
+                }
+            }
+        }
+
+        // Create zip file in the template directory
+        $zip_filename = $package_folder_name . '.zip';
+        $zip_path = $template_path . "/" . $zip_filename;
+
+        // Remove any existing zip variants so the new package keeps the canonical name
+        $zip_variants = glob($template_path . '/' . $package_folder_name . '*.zip');
+        if ($zip_variants !== false) {
+            foreach ($zip_variants as $old_zip) {
+                if (is_file($old_zip)) {
+                    @unlink($old_zip);
+                }
+            }
+        }
+
+        $zip = new ZipArchive();
+        if ($zip->open($zip_path, ZipArchive::CREATE | ZipArchive::OVERWRITE) === TRUE) {
+            // Add all files from package folder to zip
+            $package_iterator = new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($package_path, RecursiveDirectoryIterator::SKIP_DOTS),
+                RecursiveIteratorIterator::SELF_FIRST
+            );
+
+            foreach ($package_iterator as $file) {
+                $file_path = $file->getRealPath();
+                $relative_path = substr($file_path, strlen($package_path) + 1);
+
+                if ($file->isDir()) {
+                    $zip->addEmptyDir($relative_path);
+                } else {
+                    $zip->addFile($file_path, $relative_path);
+                }
+            }
+
+            $zip->close();
+            $package_info['zip_file'] = $zip_filename;
+        } else {
+            return [
+                'success' => false,
+                'message' => 'Failed to create zip file'
+            ];
+        }
+
+        // Log packaging summary
+        error_log("Template packaged successfully: " . $package_folder_name);
+        error_log("- MD files: " . count($package_info['md_files']));
+        error_log("- Images: " . count($package_info['images']));
+        error_log("- Examples: " . count($package_info['examples']));
+        error_log("- YAML file: " . ($package_info['yaml_file'] ? 'included' : 'none found'));
+        error_log("- Total files copied: " . count($copied_files));
+
+        return [
+            'success' => true,
+            'message' => 'Template packaged successfully',
+            'package_info' => $package_info,
+            'copied_files' => $copied_files,
+            'zip_path' => $zip_path
+        ];
+    } catch (Exception $e) {
+        return [
+            'success' => false,
+            'message' => 'Packaging error: ' . $e->getMessage()
+        ];
+    }
+}
+
+/**
+ * Helper function to recursively add directory contents to a ZIP archive
+ * Used by HTML package creation and other ZIP operations
+ */
+function addDirToZip($zip, $dir, $zipDirName)
+{
+    // Use SELF_FIRST instead of LEAVES_ONLY for better path handling
+    $iterator = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($dir, RecursiveDirectoryIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::SELF_FIRST
+    );
+
+    // Add the main directory to the zip
+    $zip->addEmptyDir($zipDirName);
+
+    // Calculate directory path length for relative path construction
+    $dirLength = strlen($dir) + 1; // +1 for the trailing slash
+
+    foreach ($iterator as $path => $fileInfo) {
+        // Calculate the relative path for the zip entry
+        $relativePath = substr($path, $dirLength);
+
+        if ($fileInfo->isDir()) {
+            // Add directory to zip
+            $zip->addEmptyDir($zipDirName . '/' . $relativePath);
+        } else {
+            // Add file to zip
+            $zip->addFile($path, $zipDirName . '/' . $relativePath);
+        }
+    }
+}
+
+/**
+ * Create a ZIP archive from a directory
+ * Used for directory download functionality
+ */
+function createDirectoryZip($sourceDir, $zipFilePath)
+{
+    if (!extension_loaded('zip')) {
+        error_log("ZIP extension not loaded");
+        return false;
+    }
+
+    $zip = new ZipArchive();
+    if ($zip->open($zipFilePath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== TRUE) {
+        error_log("Cannot create ZIP file: " . $zipFilePath);
+        return false;
+    }
+
+    $iterator = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($sourceDir, RecursiveDirectoryIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::LEAVES_ONLY
+    );
+
+    foreach ($iterator as $file) {
+        if ($file->isFile()) {
+            $filePath = $file->getRealPath();
+            $relativePath = substr($filePath, strlen($sourceDir) + 1);
+
+            if (!$zip->addFile($filePath, $relativePath)) {
+                error_log("Failed to add file to ZIP: " . $filePath);
+                $zip->close();
+                return false;
+            }
+        }
+    }
+
+    $result = $zip->close();
+    if (!$result) {
+        error_log("Failed to close ZIP file: " . $zipFilePath);
+    }
+    return $result;
+}

@@ -1,0 +1,1285 @@
+{
+    "run_id": "run_b1ef1d39267a1a83",
+    "checked_at": "2026-05-30T23:27:33+00:00",
+    "jurisdiction": "us/ak",
+    "level": "system",
+    "category": "all",
+    "topic_key": "",
+    "source_index": null,
+    "record_count": 27,
+    "completed_count": 27,
+    "total_count": 27,
+    "status": "completed",
+    "records": [
+        {
+            "record_id": "chk_7d45c04144d67d304f95",
+            "checked_at": "2026-05-30T23:27:36+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "fiduciary/standard_of_care",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/fiduciary/standard_of_care_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:27:33+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "As a director, you are a fiduciary and are expected to exercise reasonable care, act in good faith, and serve the interests of the association as a whole.\n\nIn practical terms, this means you should:\n\n- Make informed decisions by reviewing relevant facts and alternatives before voting.\n- Disclose conflicts of interest and recuse when impartiality could reasonably be questioned.\n- Follow governing documents and applicable law consistently, not personal preference.\n- Seek qualified professional advice when a decision involves legal, financial, engineering, reserve, or other technical risk.\n\nWhen significant uncertainty exists, document the board's process and rationale in meeting records and consult qualified counsel in your jurisdiction.\n",
+            "recommended_text": "As a director, you are a fiduciary and are expected to exercise reasonable care, act in good faith, and serve the interests of the association as a whole.\n\nIn practical terms, this means you should:\n\n- Make informed decisions by reviewing relevant facts and alternatives before voting.\n- Disclose conflicts of interest and recuse when impartiality could reasonably be questioned.\n- Follow governing documents and applicable law consistently, not personal preference.\n- Seek qualified professional advice when a decision involves legal, financial, engineering, reserve, or other technical risk.\n\nWhen significant uncertainty exists, document the board's process and rationale in meeting records and consult qualified counsel in your jurisdiction.",
+            "accepted_text": "As a director, you are a fiduciary and are expected to exercise reasonable care, act in good faith, and serve the interests of the association as a whole.\n\nIn practical terms, this means you should:\n\n- Make informed decisions by reviewing relevant facts and alternatives before voting.\n- Disclose conflicts of interest and recuse when impartiality could reasonably be questioned.\n- Follow governing documents and applicable law consistently, not personal preference.\n- Seek qualified professional advice when a decision involves legal, financial, engineering, reserve, or other technical risk.\n\nWhen significant uncertainty exists, document the board's process and rationale in meeting records and consult qualified counsel in your jurisdiction.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:27:36+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_7102fba853611cdff9e3",
+            "checked_at": "2026-05-30T23:27:38+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "fiduciary/duty_of_loyalty",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/fiduciary/duty_of_loyalty_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:27:33+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Directors must place the interests of {assn_name} and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.",
+            "recommended_text": "Directors must place the interests of {assn_name} and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.",
+            "accepted_text": "Directors must place the interests of {assn_name} and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:27:38+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_ecdae395c1a14d986a31",
+            "checked_at": "2026-05-30T23:27:41+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "fiduciary/due_diligence",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/fiduciary/due_diligence_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:27:33+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Reliance on qualified professionals (for example, legal counsel, accountants, engineers, reserve specialists, and management experts) is generally appropriate when issues exceed ordinary board expertise, provided the board evaluates advice in good faith and documents key assumptions in meeting records.",
+            "recommended_text": "Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Reliance on qualified professionals (for example, legal counsel, accountants, engineers, reserve specialists, and management experts) is generally appropriate when issues exceed ordinary board expertise, provided the board evaluates advice in good faith and documents key assumptions in meeting records.",
+            "accepted_text": "Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Reliance on qualified professionals (for example, legal counsel, accountants, engineers, reserve specialists, and management experts) is generally appropriate when issues exceed ordinary board expertise, provided the board evaluates advice in good faith and documents key assumptions in meeting records.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:27:41+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_5505d653ec7b07f0d60c",
+            "checked_at": "2026-05-30T23:27:44+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "fiduciary/business_judgment",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/fiduciary/business_judgment_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:27:33+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Directors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the outcome later proves unwise. This protection is commonly described as the business judgment rule.\n\nThe rule protects the quality of the decision-making process, not the result. A reasonable and well-documented decision can still be protected even if it produces a poor outcome, while a careless or conflicted decision may not be protected even if the outcome appears favorable.\n\nThis protection is generally weakened or unavailable when a director acts with an undisclosed conflict of interest, fails to make reasonable inquiry, acts in bad faith, or knowingly violates governing documents or applicable law.\n\nTo preserve this protection, document key decisions in meeting records, including what information was reviewed, what alternatives were considered, what professional advice was obtained, and why the chosen option was selected.\n",
+            "recommended_text": "Directors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the outcome later proves unwise. This protection is commonly described as the business judgment rule.\n\nThe rule protects the quality of the decision-making process, not the result. A reasonable and well-documented decision can still be protected even if it produces a poor outcome, while a careless or conflicted decision may not be protected even if the outcome appears favorable.\n\nThis protection is generally weakened or unavailable when a director acts with an undisclosed conflict of interest, fails to make reasonable inquiry, acts in bad faith, or knowingly violates governing documents or applicable law.\n\nTo preserve this protection, document key decisions in meeting records, including what information was reviewed, what alternatives were considered, what professional advice was obtained, and why the chosen option was selected.",
+            "accepted_text": "Directors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the outcome later proves unwise. This protection is commonly described as the business judgment rule.\n\nThe rule protects the quality of the decision-making process, not the result. A reasonable and well-documented decision can still be protected even if it produces a poor outcome, while a careless or conflicted decision may not be protected even if the outcome appears favorable.\n\nThis protection is generally weakened or unavailable when a director acts with an undisclosed conflict of interest, fails to make reasonable inquiry, acts in bad faith, or knowingly violates governing documents or applicable law.\n\nTo preserve this protection, document key decisions in meeting records, including what information was reviewed, what alternatives were considered, what professional advice was obtained, and why the chosen option was selected.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:27:44+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_bd9d8d63672a01c9045f",
+            "checked_at": "2026-05-30T23:27:47+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "meetings/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/meetings/notice_requirement_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:27:44+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Board meetings should be open to members with reasonable advance notice. Your governing documents and applicable law in your jurisdiction control the required notice period, delivery methods, and agenda-handling requirements.\n\nAt minimum, boards should maintain a consistent process for:\n\n- Providing written notice by approved channels.\n- Giving enough advance time for member awareness and participation.\n- Identifying agenda topics before action is taken.\n\nExecutive-session meetings should be limited to permitted confidential topics under governing documents and applicable law.\n",
+            "recommended_text": "Board meetings should be open to members with reasonable advance notice. Your governing documents and applicable law in your jurisdiction control the required notice period, delivery methods, and agenda-handling requirements.\n\nAt minimum, boards should maintain a consistent process for:\n\n- Providing written notice by approved channels.\n- Giving enough advance time for member awareness and participation.\n- Identifying agenda topics before action is taken.\n\nExecutive-session meetings should be limited to permitted confidential topics under governing documents and applicable law.",
+            "accepted_text": "Board meetings should be open to members with reasonable advance notice. Your governing documents and applicable law in your jurisdiction control the required notice period, delivery methods, and agenda-handling requirements.\n\nAt minimum, boards should maintain a consistent process for:\n\n- Providing written notice by approved channels.\n- Giving enough advance time for member awareness and participation.\n- Identifying agenda topics before action is taken.\n\nExecutive-session meetings should be limited to permitted confidential topics under governing documents and applicable law.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:27:47+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_8bbf29d79a6cceeb0e45",
+            "checked_at": "2026-05-30T23:27:49+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "meetings/executive_session",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/meetings/executive_session_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:27:44+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Executive session should be limited to topics typically protected from open-session discussion, such as litigation strategy, privileged legal advice, personnel matters, member discipline, contract negotiations, and delinquency/payment-plan discussions. The board should avoid deciding ordinary governance matters in executive session and should record executive-session actions in a manner consistent with governing documents and applicable law.",
+            "recommended_text": "Executive session should be limited to topics typically protected from open-session discussion, such as litigation strategy, privileged legal advice, personnel matters, member discipline, contract negotiations, and delinquency or payment-plan discussions. The board should avoid deciding ordinary governance matters in executive session and should record executive-session actions in a manner consistent with its governing documents and applicable law.",
+            "accepted_text": "Executive session should be limited to topics typically protected from open-session discussion, such as litigation strategy, privileged legal advice, personnel matters, member discipline, contract negotiations, and delinquency or payment-plan discussions. The board should avoid deciding ordinary governance matters in executive session and should record executive-session actions in a manner consistent with its governing documents and applicable law.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:27:49+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_4cf15f7e1ad6228d6004",
+            "checked_at": "2026-05-30T23:27:51+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "meetings/minutes_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/meetings/minutes_requirement_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:27:44+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Open-meeting minutes should capture the agenda items considered, motions made, vote outcomes, and adopted actions with enough clarity for members to understand decisions. Minutes should be prepared promptly, approved per board process, and made available to members within the timelines required by governing documents and applicable law.",
+            "recommended_text": "Open-meeting minutes should capture the agenda items considered, motions made, vote outcomes, and adopted actions with enough clarity for members to understand decisions. Minutes should be prepared promptly, approved per board process, and made available to members within the timelines required by governing documents and applicable law.",
+            "accepted_text": "Open-meeting minutes should capture the agenda items considered, motions made, vote outcomes, and adopted actions with enough clarity for members to understand decisions. Minutes should be prepared promptly, approved per board process, and made available to members within the timelines required by governing documents and applicable law.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:27:51+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_9dfeb2260a4cf0086b70",
+            "checked_at": "2026-05-30T23:27:54+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/timeline",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/election/timeline_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:27:51+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, return deadline, open meeting tabulation, and timely publication of certified results.",
+            "recommended_text": "Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, the ballot return deadline, open meeting tabulation, and timely publication of certified results.",
+            "accepted_text": "Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, the ballot return deadline, open meeting tabulation, and timely publication of certified results.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:27:54+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_86a1d39d95cddc718931",
+            "checked_at": "2026-05-30T23:27:56+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/ballot_requirements",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/election/ballot_requirements_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:27:51+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Election ballots should be distributed and returned using a process that protects ballot secrecy, verifies voter eligibility, and preserves a clear chain of custody through tabulation and retention periods required by governing documents and applicable law.",
+            "recommended_text": "Election ballots should be distributed and returned using a process that protects ballot secrecy, verifies voter eligibility, and preserves a clear chain of custody through tabulation and retention periods required by governing documents and applicable law.",
+            "accepted_text": "Election ballots should be distributed and returned using a process that protects ballot secrecy, verifies voter eligibility, and preserves a clear chain of custody through tabulation and retention periods required by governing documents and applicable law.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:27:56+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_8f4ddfa4c90965cbfe34",
+            "checked_at": "2026-05-30T23:27:58+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/inspector",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/election/inspector_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:27:51+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "The election inspector should be independent, neutral, and responsible for receiving ballots, confirming eligibility, supervising tabulation in an open setting, certifying results, and preserving election materials for the legally required challenge period.",
+            "recommended_text": "The election inspector should be independent and neutral. Their responsibilities include receiving ballots, confirming voter eligibility, supervising the count in an open setting where members can observe, certifying the results, and preserving all election materials for the legally required challenge period.",
+            "accepted_text": "The election inspector should be independent and neutral. Their responsibilities include receiving ballots, confirming voter eligibility, supervising the count in an open setting where members can observe, certifying the results, and preserving all election materials for the legally required challenge period.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:27:58+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_90f36830d05f51b595d5",
+            "checked_at": "2026-05-30T23:28:01+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/quorum",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/election/quorum_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:27:51+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Board and member votes are valid only when quorum requirements in {docs_abbrev} and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by governing documents and applicable law.",
+            "recommended_text": "Board and member votes are valid only when the quorum requirements in your {docs_abbrev} and Bylaws are met. (A quorum is simply the minimum number of directors or members who must be present for the group to take official action.) If a quorum is not present, you can still hold the meeting for discussion, but hold off on any binding decisions until a quorum is reached or you hold a properly noticed follow-up meeting, as permitted by your governing documents and applicable law.",
+            "accepted_text": "Board and member votes are valid only when the quorum requirements in your {docs_abbrev} and Bylaws are met. (A quorum is simply the minimum number of directors or members who must be present for the group to take official action.) If a quorum is not present, you can still hold the meeting for discussion, but hold off on any binding decisions until a quorum is reached or you hold a properly noticed follow-up meeting, as permitted by your governing documents and applicable law.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:01+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_2861b0ef3ed9651a3cd6",
+            "checked_at": "2026-05-30T23:28:03+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/candidate_eligibility",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/election/candidate_eligibility_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:27:51+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Candidate eligibility standards should be objective, published in advance, and applied uniformly to all nominees, with any disqualification decision documented under the association's election rules and governing documents.",
+            "recommended_text": "Candidate eligibility standards should be objective, published in advance, and applied uniformly to all nominees, with any disqualification decision documented under the association's election rules and governing documents.",
+            "accepted_text": "Candidate eligibility standards should be objective, published in advance, and applied uniformly to all nominees, with any disqualification decision documented under the association's election rules and governing documents.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:03+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_7eaea45f3b4ff03d11bc",
+            "checked_at": "2026-05-30T23:28:05+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "enforcement/idrs",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/enforcement/idrs_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:03+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Several US state common-interest statutes require associations to offer an Internal Dispute Resolution (IDR) procedure \u2014 a structured, informal meet-and-confer between the member and one or more board representatives, intended to resolve a disagreement before either side escalates to formal proceedings. Where required by statute, associations must adopt an IDR procedure that is fair, reasonable, and expeditious, and must inform members of the procedure (typically as part of the annual disclosure).\n",
+            "recommended_text": "Several US state common-interest statutes require associations to offer an Internal Dispute Resolution (IDR) procedure \u2014 a structured, informal meet-and-confer between the member and one or more board representatives, intended to resolve a disagreement before either side escalates to formal proceedings. Where required by statute, associations must adopt an IDR procedure that is fair, reasonable, and expeditious, and must inform members of the procedure (typically as part of the annual disclosure).",
+            "accepted_text": "Several US state common-interest statutes require associations to offer an Internal Dispute Resolution (IDR) procedure \u2014 a structured, informal meet-and-confer between the member and one or more board representatives, intended to resolve a disagreement before either side escalates to formal proceedings. Where required by statute, associations must adopt an IDR procedure that is fair, reasonable, and expeditious, and must inform members of the procedure (typically as part of the annual disclosure).",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:05+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_5216ef95b1f9d6db6fff",
+            "checked_at": "2026-05-30T23:28:11+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "section",
+                "topic_key": "enforcement/idrs",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/enforcement/idrs_full.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:03+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Several US state common-interest statutes require associations to offer Internal Dispute Resolution (IDR) \u2014 a structured, informal procedure for a member and the association to attempt resolution of a disagreement before either side proceeds to formal hearings, mediation, arbitration, or litigation. Where required, the procedure must be **fair, reasonable, and expeditious**, and members must be informed of it (typically as part of the annual disclosure).\n\nA typical IDR process includes:\n\n- A written request from the member or the association identifying the dispute and the desired outcome;\n- Designation of one or two board representatives to meet with the member, free of charge to the member;\n- A meeting within a reasonable timeframe, in person or by video/phone;\n- A good-faith discussion focused on resolution, not blame;\n- A written record of any agreement reached, signed by both sides \u2014 which then becomes enforceable as a contract.\n\nIDR is generally separate from the disciplinary-hearing process used for rule violations. Some jurisdictions specify that IDR may not be used to circumvent statutory hearing requirements; others permit the parties to use IDR as a substitute for a hearing if they agree in writing.\n\nWhere the statute does not specify a default procedure, the association is responsible for adopting one. Where the statute does provide a default (as in California, see Civ. Code \u00a75915), the default applies if the association has not adopted its own.\n\nConfirm current requirements with counsel before adopting or revising the association's IDR procedure.\n",
+            "recommended_text": "Several U.S. state common-interest statutes require associations to offer Internal Dispute Resolution (IDR) \u2014 a structured, informal process that lets a member and the association try to resolve a disagreement before either side moves on to formal hearings, mediation, arbitration, or litigation. Where it's required, the procedure must be **fair, reasonable, and expeditious**, and members must be told it exists (often as part of the annual disclosure).\n\nA typical IDR process includes:\n\n- A written request from the member or the association that describes the dispute and the outcome being sought;\n- Designation of one or two board representatives to meet with the member, at no charge to the member;\n- A meeting within a reasonable timeframe, held in person or by video or phone;\n- A good-faith discussion focused on resolution, not blame;\n- A written record of any agreement reached, signed by both sides \u2014 which then becomes enforceable like a contract.\n\nIDR is generally separate from the disciplinary-hearing process used for rule violations. Some jurisdictions specify that IDR may not be used to sidestep statutory hearing requirements; others let the parties use IDR in place of a hearing if they agree in writing.\n\nWhere a statute doesn't specify a default procedure, the association is responsible for adopting one. Where a statute does provide a default, that default applies until the association adopts its own.\n\nConfirm the current requirements in your state with counsel before adopting or revising your association's IDR procedure.",
+            "accepted_text": "Several U.S. state common-interest statutes require associations to offer Internal Dispute Resolution (IDR) \u2014 a structured, informal process that lets a member and the association try to resolve a disagreement before either side moves on to formal hearings, mediation, arbitration, or litigation. Where it's required, the procedure must be **fair, reasonable, and expeditious**, and members must be told it exists (often as part of the annual disclosure).\n\nA typical IDR process includes:\n\n- A written request from the member or the association that describes the dispute and the outcome being sought;\n- Designation of one or two board representatives to meet with the member, at no charge to the member;\n- A meeting within a reasonable timeframe, held in person or by video or phone;\n- A good-faith discussion focused on resolution, not blame;\n- A written record of any agreement reached, signed by both sides \u2014 which then becomes enforceable like a contract.\n\nIDR is generally separate from the disciplinary-hearing process used for rule violations. Some jurisdictions specify that IDR may not be used to sidestep statutory hearing requirements; others let the parties use IDR in place of a hearing if they agree in writing.\n\nWhere a statute doesn't specify a default procedure, the association is responsible for adopting one. Where a statute does provide a default, that default applies until the association adopts its own.\n\nConfirm the current requirements in your state with counsel before adopting or revising your association's IDR procedure.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:11+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_f5c223b6989fd3a33457",
+            "checked_at": "2026-05-30T23:28:19+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "section",
+                "topic_key": "enforcement/adrs",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/enforcement/adrs_full.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:03+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Alternative Dispute Resolution (ADR) refers to processes \u2014 typically mediation or binding/non-binding arbitration \u2014 that engage a neutral third party to help resolve a dispute outside of court. Many US state common-interest statutes require associations to offer or to attempt ADR before filing certain categories of lawsuits \u2014 most commonly enforcement of governing documents, election challenges, assessment disputes (in some states), and disputes over the meaning of recorded covenants.\n\n**Common categories of statutorily required pre-suit ADR:**\n\n- Enforcement of CC&Rs, bylaws, or rules;\n- Disputes over the interpretation or validity of governing documents;\n- Election challenges and member-voting disputes;\n- Architectural-review denials (in some jurisdictions);\n- Some jurisdictions exclude collection actions and small-claims matters from the ADR requirement.\n\n**Typical statutory mechanics:**\n\n- A party initiates ADR by serving a written **Request for Resolution** (or equivalent) on the other party.\n- The recipient has a stated period (often 30 days) to accept, reject, or remain silent. Silence is typically treated as rejection.\n- If accepted, ADR must be completed within a stated period (often 90 days, extendable by agreement).\n- If rejected (or silently rejected), the requesting party may proceed to court, often subject to filing a **certificate of compliance** with the ADR requirement.\n- A mediated settlement is enforceable as a contract once reduced to writing and signed; a binding arbitration award is enforceable through court confirmation under the relevant arbitration statute.\n\n**Practical guidance:**\n\n- The association's representative in ADR must have authority to settle within a pre-agreed range; absence of settlement authority frustrates mediation and breeds bad faith.\n- Confidentiality of mediation communications is typically protected by statute or rule; preserve that confidentiality by addressing communications properly.\n- Costs of the neutral are typically shared; confirm allocation in advance.\n- The pre-suit ADR requirement does not generally apply to disciplinary-hearing proceedings under the rule-enforcement statutes; those have their own procedural framework.\n\nStatutory requirements vary substantially by state. Confirm current requirements with counsel before initiating or responding to any community-association lawsuit; failure to satisfy a mandatory pre-suit ADR requirement can result in dismissal or in shifting of attorneys' fees.\n",
+            "recommended_text": "Alternative Dispute Resolution (ADR) refers to processes \u2014 typically mediation or binding/non-binding arbitration \u2014 that engage a neutral third party to help resolve a dispute outside of court. Many US state common-interest statutes require associations to offer or to attempt ADR before filing certain categories of lawsuits \u2014 most commonly enforcement of governing documents, election challenges, assessment disputes (in some states), and disputes over the meaning of recorded covenants.\n\n**Common categories of statutorily required pre-suit ADR:**\n\n- Enforcement of CC&Rs, bylaws, or rules;\n- Disputes over the interpretation or validity of governing documents;\n- Election challenges and member-voting disputes;\n- Architectural-review denials (in some jurisdictions);\n- Some jurisdictions exclude collection actions and small-claims matters from the ADR requirement.\n\n**Typical statutory mechanics:**\n\n- A party initiates ADR by serving a written **Request for Resolution** (or equivalent) on the other party.\n- The recipient has a stated period (often 30 days) to accept, reject, or remain silent. Silence is typically treated as rejection.\n- If accepted, ADR must be completed within a stated period (often 90 days, extendable by agreement).\n- If rejected (or silently rejected), the requesting party may proceed to court, often subject to filing a **certificate of compliance** with the ADR requirement.\n- A mediated settlement is enforceable as a contract once reduced to writing and signed; a binding arbitration award is enforceable through court confirmation under the relevant arbitration statute.\n\n**Practical guidance:**\n\n- The association's representative in ADR must have authority to settle within a pre-agreed range; absence of settlement authority frustrates mediation and breeds bad faith.\n- Confidentiality of mediation communications is typically protected by statute or rule; preserve that confidentiality by addressing communications properly.\n- Costs of the neutral are typically shared; confirm allocation in advance.\n- The pre-suit ADR requirement does not generally apply to disciplinary-hearing proceedings under the rule-enforcement statutes; those have their own procedural framework.\n\nStatutory requirements vary substantially by state. Confirm current requirements with counsel before initiating or responding to any community-association lawsuit; failure to satisfy a mandatory pre-suit ADR requirement can result in dismissal or in shifting of attorneys",
+            "accepted_text": "Alternative Dispute Resolution (ADR) refers to processes \u2014 typically mediation or binding/non-binding arbitration \u2014 that engage a neutral third party to help resolve a dispute outside of court. Many US state common-interest statutes require associations to offer or to attempt ADR before filing certain categories of lawsuits \u2014 most commonly enforcement of governing documents, election challenges, assessment disputes (in some states), and disputes over the meaning of recorded covenants.\n\n**Common categories of statutorily required pre-suit ADR:**\n\n- Enforcement of CC&Rs, bylaws, or rules;\n- Disputes over the interpretation or validity of governing documents;\n- Election challenges and member-voting disputes;\n- Architectural-review denials (in some jurisdictions);\n- Some jurisdictions exclude collection actions and small-claims matters from the ADR requirement.\n\n**Typical statutory mechanics:**\n\n- A party initiates ADR by serving a written **Request for Resolution** (or equivalent) on the other party.\n- The recipient has a stated period (often 30 days) to accept, reject, or remain silent. Silence is typically treated as rejection.\n- If accepted, ADR must be completed within a stated period (often 90 days, extendable by agreement).\n- If rejected (or silently rejected), the requesting party may proceed to court, often subject to filing a **certificate of compliance** with the ADR requirement.\n- A mediated settlement is enforceable as a contract once reduced to writing and signed; a binding arbitration award is enforceable through court confirmation under the relevant arbitration statute.\n\n**Practical guidance:**\n\n- The association's representative in ADR must have authority to settle within a pre-agreed range; absence of settlement authority frustrates mediation and breeds bad faith.\n- Confidentiality of mediation communications is typically protected by statute or rule; preserve that confidentiality by addressing communications properly.\n- Costs of the neutral are typically shared; confirm allocation in advance.\n- The pre-suit ADR requirement does not generally apply to disciplinary-hearing proceedings under the rule-enforcement statutes; those have their own procedural framework.\n\nStatutory requirements vary substantially by state. Confirm current requirements with counsel before initiating or responding to any community-association lawsuit; failure to satisfy a mandatory pre-suit ADR requirement can result in dismissal or in shifting of attorneys",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:19+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_d533c251653ad740ebbf",
+            "checked_at": "2026-05-30T23:28:21+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "reserves/study_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/reserves/study_requirement_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:19+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Reserve studies should be performed and updated on a regular cycle to estimate remaining useful life and replacement costs for major common-area components. Boards should use current reserve-study recommendations when building budgets and disclosure packages so reserve planning reflects actual condition, inflation, and project timing.",
+            "recommended_text": "Reserve studies should be performed and updated on a regular cycle to estimate remaining useful life and replacement costs for major common-area components. Boards should use current reserve-study recommendations when building budgets and disclosure packages so reserve planning reflects actual condition, inflation, and project timing.",
+            "accepted_text": "Reserve studies should be performed and updated on a regular cycle to estimate remaining useful life and replacement costs for major common-area components. Boards should use current reserve-study recommendations when building budgets and disclosure packages so reserve planning reflects actual condition, inflation, and project timing.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:21+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_0e78557454fe7c70ff26",
+            "checked_at": "2026-05-30T23:28:23+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "reserves/funding_standard",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/reserves/funding_standard_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:19+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Reserve contributions should be set to keep long-term replacement obligations on a defensible funding path and to reduce reliance on deferred maintenance or special assessments. Reducing reserves for short-term political convenience increases future financial and legal risk; funding decisions should be tied to reserve-study assumptions and documented in board records.",
+            "recommended_text": "Reserve contributions should be set to keep long-term replacement obligations on a defensible funding path and to reduce reliance on deferred maintenance or special assessments. Cutting reserve funding for short-term convenience increases future financial and legal risk. As a best practice, tie funding decisions to your reserve-study assumptions and document the reasoning in board records, so future boards and owners can see why a given contribution level was chosen.",
+            "accepted_text": "Reserve contributions should be set to keep long-term replacement obligations on a defensible funding path and to reduce reliance on deferred maintenance or special assessments. Cutting reserve funding for short-term convenience increases future financial and legal risk. As a best practice, tie funding decisions to your reserve-study assumptions and document the reasoning in board records, so future boards and owners can see why a given contribution level was chosen.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:23+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_5ad973af7a7dee139303",
+            "checked_at": "2026-05-30T23:28:25+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "assessments/regular_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/regular_assessment_procedures_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:23+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by governing documents and applicable law before the rate takes effect.",
+            "recommended_text": "Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by governing documents and applicable law before the rate takes effect.",
+            "accepted_text": "Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by governing documents and applicable law before the rate takes effect.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:25+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_b6b14e0cca6cd4eb19da",
+            "checked_at": "2026-05-30T23:28:27+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "assessments/special_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/special_assessment_procedures_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:23+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, amount calculation basis, legal authority, required notices, and member approval where governing documents or applicable law require a vote.",
+            "recommended_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, required notices, and member approval where governing documents or applicable law require a vote.",
+            "accepted_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, required notices, and member approval where governing documents or applicable law require a vote.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:27+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_a11681b6f28bb465396b",
+            "checked_at": "2026-05-30T23:28:31+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "assessments/assessment_increase_rules",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/assessment_increase_rules_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:23+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "When regular assessment increases are proposed, the Board should verify threshold limits, required member notices, and any member-approval triggers under governing documents and applicable law, and document that compliance in meeting records before implementation.",
+            "recommended_text": "When the Board proposes a regular assessment increase, take a few practical steps before putting it into effect. First, check your governing documents and applicable state law for any cap on how much assessments can rise in a year. Second, confirm what notice you owe members and how far in advance you must give it. Third, determine whether the increase is large enough to require a membership vote. Finally, record in your meeting minutes that you reviewed and met each of these requirements, so your compliance is clear if anyone asks later.",
+            "accepted_text": "When the Board proposes a regular assessment increase, take a few practical steps before putting it into effect. First, check your governing documents and applicable state law for any cap on how much assessments can rise in a year. Second, confirm what notice you owe members and how far in advance you must give it. Third, determine whether the increase is large enough to require a membership vote. Finally, record in your meeting minutes that you reviewed and met each of these requirements, so your compliance is clear if anyone asks later.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:31+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_d461e162d81c42c865c1",
+            "checked_at": "2026-05-30T23:28:33+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "rules/amendment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/rules/amendment_procedures_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:31+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Operating rules should be adopted and amended through a transparent process that includes draft publication, member comment opportunity, board consideration of comments, formal adoption at a properly noticed meeting, and timely publication of the final rule set.",
+            "recommended_text": "Operating rules should be adopted and amended through a transparent process that includes draft publication, member comment opportunity, board consideration of comments, formal adoption at a properly noticed meeting, and timely publication of the final rule set.",
+            "accepted_text": "Operating rules should be adopted and amended through a transparent process that includes draft publication, member comment opportunity, board consideration of comments, formal adoption at a properly noticed meeting, and timely publication of the final rule set.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:33+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_2aa3502c34508e072de5",
+            "checked_at": "2026-05-30T23:28:36+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "rules/enforcement_consistency",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/rules/enforcement_consistency_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:31+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Rules should be enforced uniformly and in good faith. Selective, arbitrary, or capricious enforcement can undermine legal enforceability, increase dispute risk, and expose the association to claims of unfair treatment.",
+            "recommended_text": "Rules should be enforced uniformly and in good faith. Selective, arbitrary, or capricious enforcement can undermine legal enforceability, increase dispute risk, and expose the association to claims of unfair treatment.",
+            "accepted_text": "Rules should be enforced uniformly and in good faith. Selective, arbitrary, or capricious enforcement can undermine legal enforceability, increase dispute risk, and expose the association to claims of unfair treatment.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:36+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_f49eb039dac99c378ab6",
+            "checked_at": "2026-05-30T23:28:40+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "disclosures/annual_disclosure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosures/annual_disclosure_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:36+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Most US state common-interest statutes require an annual disclosure to members covering, at minimum, the operating budget, the reserve study summary, the insurance summary, the assessment-collection and lien policy, and the procedures for dispute resolution. The exact content list, the deadline, and the manner of delivery vary by jurisdiction.\n",
+            "recommended_text": "Many states with common-interest community statutes require an annual disclosure to members. The specific contents, deadlines, and delivery methods vary by jurisdiction, but these disclosures often address items such as the operating budget, a reserve study or funding summary, an insurance summary, the assessment-collection and lien policy, and procedures for resolving disputes. Because requirements differ widely from state to state, check your own statute and governing documents to confirm exactly what your association must provide and when.",
+            "accepted_text": "Many states with common-interest community statutes require an annual disclosure to members. The specific contents, deadlines, and delivery methods vary by jurisdiction, but these disclosures often address items such as the operating budget, a reserve study or funding summary, an insurance summary, the assessment-collection and lien policy, and procedures for resolving disputes. Because requirements differ widely from state to state, check your own statute and governing documents to confirm exactly what your association must provide and when.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:40+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_c4767eb997088edcc09f",
+            "checked_at": "2026-05-30T23:28:45+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "section",
+                "topic_key": "disclosures/annual_disclosure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosures/annual_disclosure_full.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:36+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Most US state common-interest statutes require associations to provide members with one or more annual disclosures. Although the contents vary, the typical package includes:\n\n- **Operating budget** for the upcoming fiscal year, with comparison to the prior year;\n- **Reserve study summary** or equivalent, showing reserve balances, contributions, and projected funding adequacy;\n- **Insurance summary**, identifying the carriers, coverage limits, deductibles, and any material gaps;\n- **Assessment and collection policy**, including the schedule of fines and the procedure for late payments and liens;\n- **Dispute resolution procedures** (internal dispute resolution and any pre-litigation alternative dispute resolution requirements);\n- **Notice and electronic-delivery preferences** that members may elect.\n\nMember-record inspection rights are typically separate from the annual disclosure: members may, on request and within statutory timeframes, inspect or obtain copies of specified records, subject to reasonable redaction. Personal information about other members, attorney-client privileged material, and certain personnel matters are typically excluded from the inspection right.\n\nBecause deadlines, delivery methods, and the precise content list vary substantially by state, associations should confirm the current requirements with counsel and document each annual disclosure in the association's records.\n",
+            "recommended_text": "Most US state common-interest statutes require associations to provide members with one or more annual disclosures. Although the contents vary, the typical package includes:\n\n- **Operating budget** for the upcoming fiscal year, with comparison to the prior year;\n- **Reserve study summary** or equivalent, showing reserve balances, contributions, and projected funding adequacy;\n- **Insurance summary**, identifying the carriers, coverage limits, deductibles, and any material gaps;\n- **Assessment and collection policy**, including the schedule of fines and the procedure for late payments and liens;\n- **Dispute resolution procedures** (internal dispute resolution and any pre-litigation alternative dispute resolution requirements);\n- **Notice and electronic-delivery preferences** that members may elect.\n\nMember-record inspection rights are typically separate from the annual disclosure: members may, on request and within statutory timeframes, inspect or obtain copies of specified records, subject to reasonable redaction. Personal information about other members, attorney-client privileged material, and certain personnel matters are typically excluded from the inspection right.\n\nBecause deadlines, delivery methods, and the precise content list vary substantially by state, associations should confirm the current requirements with counsel and document each annual disclosure in the association's records.",
+            "accepted_text": "Most US state common-interest statutes require associations to provide members with one or more annual disclosures. Although the contents vary, the typical package includes:\n\n- **Operating budget** for the upcoming fiscal year, with comparison to the prior year;\n- **Reserve study summary** or equivalent, showing reserve balances, contributions, and projected funding adequacy;\n- **Insurance summary**, identifying the carriers, coverage limits, deductibles, and any material gaps;\n- **Assessment and collection policy**, including the schedule of fines and the procedure for late payments and liens;\n- **Dispute resolution procedures** (internal dispute resolution and any pre-litigation alternative dispute resolution requirements);\n- **Notice and electronic-delivery preferences** that members may elect.\n\nMember-record inspection rights are typically separate from the annual disclosure: members may, on request and within statutory timeframes, inspect or obtain copies of specified records, subject to reasonable redaction. Personal information about other members, attorney-client privileged material, and certain personnel matters are typically excluded from the inspection right.\n\nBecause deadlines, delivery methods, and the precise content list vary substantially by state, associations should confirm the current requirements with counsel and document each annual disclosure in the association's records.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:45+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_5e0615f7de52f508a648",
+            "checked_at": "2026-05-30T23:28:50+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "architectural/approval_authority",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/architectural/approval_authority_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:45+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n",
+            "recommended_text": "In most U.S. states, an association's authority to review exterior modifications comes from its declaration (CC&Rs) or other recorded covenants. As a matter of sound practice, that authority should be exercised through a written procedure, applied consistently among similarly situated owners, and judged against standards adopted in advance and shared with members.\n\nMany state common-interest statutes go further, requiring that architectural review procedures be fair, reasonable, and in writing, that decisions be made in good faith rather than arbitrarily, and that members have a meaningful chance to appeal a denial. Whether or not your state imposes these requirements by statute, they reflect best practice. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge no matter what authority the governing documents technically grant. For example, approving one owner's gray shingles while denying a neighbor's identical request invites a fairness complaint that an association will struggle to defend.",
+            "accepted_text": "In most U.S. states, an association's authority to review exterior modifications comes from its declaration (CC&Rs) or other recorded covenants. As a matter of sound practice, that authority should be exercised through a written procedure, applied consistently among similarly situated owners, and judged against standards adopted in advance and shared with members.\n\nMany state common-interest statutes go further, requiring that architectural review procedures be fair, reasonable, and in writing, that decisions be made in good faith rather than arbitrarily, and that members have a meaningful chance to appeal a denial. Whether or not your state imposes these requirements by statute, they reflect best practice. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge no matter what authority the governing documents technically grant. For example, approving one owner's gray shingles while denying a neighbor's identical request invites a fairness complaint that an association will struggle to defend.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:50+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_6ec3ba1e57c0fb5ca3c7",
+            "checked_at": "2026-05-30T23:28:56+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "architectural/decision_timeline",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/architectural/decision_timeline_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:45+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Most US state common-interest statutes, and most well-drafted CC&Rs, require an architectural decision within a defined period after a complete application is received \u2014 typically 30 to 60 days. Some jurisdictions provide that an application is deemed approved if the association does not act within the stated period; others require an explicit decision and treat silence as nothing more than a procedural failure.\n\nThe deadline ordinarily runs from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.\n",
+            "recommended_text": "Many CC&Rs, and some state common-interest statutes, require an architectural decision within a defined period after a complete application is received \u2014 often 30 to 60 days. The treatment of a missed deadline varies. Under some governing documents or statutes, an application is deemed approved if the association does not act within the stated period; under others, silence is simply a procedural failure that does not automatically grant approval. Because this turns on your own documents and state law, check both before assuming either result.\n\nAs a best practice, the deadline should run from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate \u2014 for example, asking for missing dimensions, material samples, or a site plan \u2014 but the association should respond promptly and avoid using information requests to extend the timeline indefinitely.",
+            "accepted_text": "Many CC&Rs, and some state common-interest statutes, require an architectural decision within a defined period after a complete application is received \u2014 often 30 to 60 days. The treatment of a missed deadline varies. Under some governing documents or statutes, an application is deemed approved if the association does not act within the stated period; under others, silence is simply a procedural failure that does not automatically grant approval. Because this turns on your own documents and state law, check both before assuming either result.\n\nAs a best practice, the deadline should run from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate \u2014 for example, asking for missing dimensions, material samples, or a site plan \u2014 but the association should respond promptly and avoid using information requests to extend the timeline indefinitely.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:28:56+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_1728d1945a9ad861ce78",
+            "checked_at": "2026-05-30T23:29:02+00:00",
+            "jurisdiction": "us/ak",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "architectural/appeal_rights",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/architectural/appeal_rights_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "No source listed",
+                    "consulted_at": "2026-05-30T23:28:45+00:00",
+                    "notes": "Placeholder source for Phase 1 skeleton run."
+                }
+            ],
+            "previous_text": "Most US state common-interest statutes require that an association's architectural review procedure include a meaningful opportunity for the member to be heard before a denial becomes final. The mechanism varies \u2014 reconsideration by the architectural committee, appeal to the board, or both \u2014 but the underlying requirement is consistent: an applicant denied without an opportunity to address the deciding body has a strong basis for challenge.\n\nA written denial that explains the basis for the decision, identifies the standards relied on, and describes the appeal route is the single most effective protection against later challenge. A denial that says only \"denied\" or \"does not fit the community character\" invites dispute.\n",
+            "recommended_text": "Many state common-interest statutes require an association's architectural review procedure to give the member a meaningful opportunity to be heard before a denial becomes final, and even where the statute is silent, building that opportunity into your process is sound practice. The mechanism varies \u2014 reconsideration by the architectural committee, appeal to the board, or both \u2014 but the underlying principle is consistent: an applicant denied without any chance to address the deciding body has a strong basis to challenge the outcome.\n\nA written denial that explains the basis for the decision, identifies the standards relied on, and describes the appeal route is the single most effective protection against a later dispute. A denial that says only \"denied\" or \"does not fit the community character\" invites trouble. Compare that with a denial that reads, \"The proposed fence exceeds the six-foot height limit in Section 4.2 of the design guidelines; you may request reconsideration in writing within 30 days.\" The second tells the homeowner exactly what to fix and how to respond \u2014 and it shows any reviewer that the board acted on consistent standards rather than personal preference.",
+            "accepted_text": "Many state common-interest statutes require an association's architectural review procedure to give the member a meaningful opportunity to be heard before a denial becomes final, and even where the statute is silent, building that opportunity into your process is sound practice. The mechanism varies \u2014 reconsideration by the architectural committee, appeal to the board, or both \u2014 but the underlying principle is consistent: an applicant denied without any chance to address the deciding body has a strong basis to challenge the outcome.\n\nA written denial that explains the basis for the decision, identifies the standards relied on, and describes the appeal route is the single most effective protection against a later dispute. A denial that says only \"denied\" or \"does not fit the community character\" invites trouble. Compare that with a denial that reads, \"The proposed fence exceeds the six-foot height limit in Section 4.2 of the design guidelines; you may request reconsideration in writing within 30 days.\" The second tells the homeowner exactly what to fix and how to respond \u2014 and it shows any reviewer that the board acted on consistent standards rather than personal preference.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T23:29:02+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        }
+    ],
+    "updated_at": "2026-05-30T23:29:02+00:00"
+}

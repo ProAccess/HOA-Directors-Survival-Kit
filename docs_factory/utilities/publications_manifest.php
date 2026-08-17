@@ -1,0 +1,398 @@
+<?php
+
+/**
+ * publications_manifest.php — Publication Manifest Helper Functions
+ *
+ * Provides utilities to read, write, and manage _publications.json manifest files
+ * in template folders. Used by edit.php, publish.php, and publication management UI.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Build canonical YAML filename from an entry markdown filename.
+ *
+ * Convention:
+ * - One YAML per publishable markdown entry file.
+ * - Stem normalization: spaces and punctuation become underscores.
+ * - Suffix: _YAML.yaml
+ *
+ * Example:
+ *   "Directors Handbook.md" -> "Directors_Handbook_YAML.yaml"
+ */
+function derivePublicationYamlFilename(string $entryFile): string
+{
+    $stem = pathinfo($entryFile, PATHINFO_FILENAME);
+    $stem = preg_replace('/[^A-Za-z0-9]+/', '_', $stem);
+    $stem = trim((string)$stem, '_');
+    if ($stem === '') {
+        $stem = 'publication';
+    }
+    return $stem . '_YAML.yaml';
+}
+
+/**
+ * Load publications manifest from a template folder.
+ *
+ * @param string $templatePath Absolute path to template folder
+ * @return array|null Decoded manifest or null if not found/invalid
+ */
+function loadPublicationsManifest(string $templatePath): ?array
+{
+    $manifestPath = $templatePath . '/_publications.json';
+    if (!file_exists($manifestPath)) {
+        return null;
+    }
+
+    $content = @file_get_contents($manifestPath);
+    if (!$content) {
+        return null;
+    }
+
+    $decoded = @json_decode($content, true);
+    if (!is_array($decoded)) {
+        return null;
+    }
+
+    return $decoded;
+}
+
+/**
+ * Save publications manifest to a template folder.
+ *
+ * @param string $templatePath Absolute path to template folder
+ * @param array  $manifest     Decoded manifest structure
+ * @return bool True on success, false on failure
+ */
+function savePublicationsManifest(string $templatePath, array $manifest): bool
+{
+    $manifestPath = $templatePath . '/_publications.json';
+    $encoded = json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    if (!is_string($encoded)) {
+        return false;
+    }
+
+    return @file_put_contents($manifestPath, $encoded . "\n") !== false;
+}
+
+/**
+ * Get all publication variants from manifest.
+ *
+ * @param array $manifest Loaded manifest
+ * @return array Array of publication entries (id => entry)
+ */
+function getPublicationsFromManifest(array $manifest): array
+{
+    $publications = $manifest['publications'] ?? [];
+    if (!is_array($publications)) {
+        return [];
+    }
+
+    $result = [];
+    foreach ($publications as $pub) {
+        if (is_array($pub) && !empty($pub['id'])) {
+            $result[$pub['id']] = $pub;
+        }
+    }
+    return $result;
+}
+
+/**
+ * Get the primary publication from manifest.
+ *
+ * @param array $manifest Loaded manifest
+ * @return array|null Primary publication entry or null if not found
+ */
+function getPrimaryPublicationFromManifest(array $manifest): ?array
+{
+    $primaryId = $manifest['primary_publication'] ?? null;
+    if (!$primaryId) {
+        return null;
+    }
+
+    $publications = getPublicationsFromManifest($manifest);
+    return $publications[$primaryId] ?? null;
+}
+
+/**
+ * Get a specific publication by ID.
+ *
+ * @param array  $manifest Loaded manifest
+ * @param string $pubId    Publication ID
+ * @return array|null Publication entry or null if not found
+ */
+function getPublicationById(array $manifest, string $pubId): ?array
+{
+    $publications = getPublicationsFromManifest($manifest);
+    return $publications[$pubId] ?? null;
+}
+
+/**
+ * Add a new publication variant to manifest.
+ *
+ * @param array  $manifest  Loaded manifest
+ * @param string $id        Unique publication ID
+ * @param string $label     Display label
+ * @param string $entryFile Markdown entry file name
+ * @param string $yamlFile  Optional YAML front-matter file (auto-derived if omitted)
+ * @return array Updated manifest
+ */
+function addPublicationVariant(
+    array $manifest,
+    string $id,
+    string $label,
+    string $entryFile,
+    string $yamlFile = ''
+): array {
+    // Derive YAML file if not provided
+    if (!$yamlFile) {
+        $yamlFile = derivePublicationYamlFilename($entryFile);
+    }
+
+    $now = date('c');
+    $newEntry = [
+        'id' => $id,
+        'label' => $label,
+        'entry_file' => $entryFile,
+        'yaml_file' => $yamlFile,
+        // Optional classification only; publish flow is driven by entry_file + yaml_file.
+        'type' => 'publication',
+        'intended_for' => [],
+        'version' => '1.0.0',
+        'last_published' => null,
+        'created' => $now,
+        'created_by' => $_SESSION['login'] ?? '1',
+    ];
+
+    if (!is_array($manifest['publications'])) {
+        $manifest['publications'] = [];
+    }
+
+    $manifest['publications'][] = $newEntry;
+    return $manifest;
+}
+
+/**
+ * Validate a publications manifest against required schema and naming rules.
+ *
+ * Rules enforced:
+ * - required top-level keys
+ * - primary publication exists in publications[]
+ * - publication ids are unique and kebab-case
+ * - entry_file is unique and ends with .md
+ * - yaml_file is unique and ends with _YAML.yaml
+ * - optional file existence checks when templatePath is provided
+ */
+function validatePublicationsManifest(array $manifest, string $templatePath = ''): array
+{
+    $errors = [];
+    $warnings = [];
+
+    foreach (['template_id', 'template_label', 'primary_publication', 'publications'] as $requiredKey) {
+        if (!array_key_exists($requiredKey, $manifest)) {
+            $errors[] = "Missing required key: {$requiredKey}";
+        }
+    }
+
+    if (!is_array($manifest['publications'] ?? null)) {
+        $errors[] = 'publications must be an array';
+        return ['ok' => false, 'errors' => $errors, 'warnings' => $warnings];
+    }
+
+    if (count($manifest['publications']) === 0) {
+        $errors[] = 'publications array cannot be empty';
+    }
+
+    $ids = [];
+    $entryFiles = [];
+    $yamlFiles = [];
+    $primaryId = (string)($manifest['primary_publication'] ?? '');
+    $primaryFound = false;
+
+    foreach ($manifest['publications'] as $index => $pub) {
+        $prefix = "publications[{$index}]";
+        if (!is_array($pub)) {
+            $errors[] = "{$prefix} must be an object";
+            continue;
+        }
+
+        foreach (['id', 'label', 'entry_file'] as $requiredField) {
+            if (empty($pub[$requiredField]) || !is_string($pub[$requiredField])) {
+                $errors[] = "{$prefix}.{$requiredField} is required";
+            }
+        }
+
+        $id = (string)($pub['id'] ?? '');
+        if ($id !== '') {
+            if (!preg_match('/^[a-z0-9-]+$/', $id)) {
+                $errors[] = "{$prefix}.id must be kebab-case ([a-z0-9-]+)";
+            }
+            if (isset($ids[$id])) {
+                $errors[] = "Duplicate publication id: {$id}";
+            }
+            $ids[$id] = true;
+            if ($id === $primaryId) {
+                $primaryFound = true;
+            }
+        }
+
+        $entryFile = (string)($pub['entry_file'] ?? '');
+        if ($entryFile !== '') {
+            if (!preg_match('/\.md$/i', $entryFile)) {
+                $errors[] = "{$prefix}.entry_file must end with .md";
+            }
+            if (isset($entryFiles[strtolower($entryFile)])) {
+                $errors[] = "Duplicate entry_file: {$entryFile}";
+            }
+            $entryFiles[strtolower($entryFile)] = true;
+        }
+
+        $yamlFile = (string)($pub['yaml_file'] ?? derivePublicationYamlFilename($entryFile));
+        if (!preg_match('/_YAML\.yaml$/', $yamlFile)) {
+            $errors[] = "{$prefix}.yaml_file must end with _YAML.yaml";
+        }
+        if (isset($yamlFiles[strtolower($yamlFile)])) {
+            $errors[] = "Duplicate yaml_file: {$yamlFile}";
+        }
+        $yamlFiles[strtolower($yamlFile)] = true;
+
+        // Optional classification fields.
+        $type = (string)($pub['type'] ?? '');
+        if ($type !== '' && $type !== 'publication') {
+            $errors[] = "{$prefix}.type must be 'publication' (or omitted)";
+        }
+
+        // Enforce single source of truth: render/publication properties belong in YAML only.
+        if (array_key_exists('metadata', $pub)) {
+            $errors[] = "{$prefix}.metadata is not allowed; move publication/render settings to the publication YAML file";
+        }
+
+        if ($templatePath !== '') {
+            $entryPath = rtrim($templatePath, '/') . '/' . $entryFile;
+            if ($entryFile !== '' && !file_exists($entryPath)) {
+                $warnings[] = "{$prefix}.entry_file does not exist on disk: {$entryFile}";
+            }
+            $yamlPath = rtrim($templatePath, '/') . '/' . $yamlFile;
+            if (!file_exists($yamlPath)) {
+                $warnings[] = "{$prefix}.yaml_file does not exist on disk: {$yamlFile}";
+            }
+        }
+    }
+
+    if ($primaryId === '') {
+        $errors[] = 'primary_publication cannot be empty';
+    } elseif (!$primaryFound) {
+        $errors[] = "primary_publication '{$primaryId}' does not match any publications[].id";
+    }
+
+    return [
+        'ok' => count($errors) === 0,
+        'errors' => $errors,
+        'warnings' => $warnings,
+    ];
+}
+
+/**
+ * Update publication metadata.
+ *
+ * @param array  $manifest Loaded manifest
+ * @param string $pubId    Publication ID
+ * @param array  $updates  Fields to update (e.g., ['label' => 'New Label', 'version' => '2.0.0'])
+ * @return array Updated manifest
+ */
+function updatePublicationMetadata(array $manifest, string $pubId, array $updates): array
+{
+    if (!is_array($manifest['publications'])) {
+        return $manifest;
+    }
+
+    foreach ($manifest['publications'] as &$pub) {
+        if (is_array($pub) && ($pub['id'] ?? null) === $pubId) {
+            foreach ($updates as $key => $value) {
+                $pub[$key] = $value;
+            }
+            break;
+        }
+    }
+
+    return $manifest;
+}
+
+/**
+ * Mark a publication as published (update last_published timestamp).
+ *
+ * @param array  $manifest Loaded manifest
+ * @param string $pubId    Publication ID
+ * @return array Updated manifest
+ */
+function markPublicationPublished(array $manifest, string $pubId): array
+{
+    return updatePublicationMetadata($manifest, $pubId, [
+        'last_published' => date('c'),
+    ]);
+}
+
+/**
+ * Remove a publication variant from manifest.
+ *
+ * @param array  $manifest Loaded manifest
+ * @param string $pubId    Publication ID to remove
+ * @return array Updated manifest
+ */
+function removePublicationVariant(array $manifest, string $pubId): array
+{
+    if (!is_array($manifest['publications'])) {
+        return $manifest;
+    }
+
+    $manifest['publications'] = array_filter(
+        $manifest['publications'],
+        static fn($pub) => !is_array($pub) || ($pub['id'] ?? null) !== $pubId
+    );
+
+    // Re-index array
+    $manifest['publications'] = array_values($manifest['publications']);
+
+    // If removed publication was primary, set primary to first publication
+    if (($manifest['primary_publication'] ?? null) === $pubId && !empty($manifest['publications'])) {
+        $manifest['primary_publication'] = $manifest['publications'][0]['id'] ?? null;
+    }
+
+    return $manifest;
+}
+
+/**
+ * Get YAML front-matter file path for a publication.
+ *
+ * @param string $templatePath Absolute path to template folder
+ * @param array  $publication  Publication entry from manifest
+ * @return string|null Absolute path to YAML file or null if not found
+ */
+function getPublicationYamlPath(string $templatePath, array $publication): ?string
+{
+    $yamlFile = $publication['yaml_file'] ?? null;
+    if (!$yamlFile) {
+        return null;
+    }
+
+    $path = $templatePath . '/' . $yamlFile;
+    return file_exists($path) ? $path : null;
+}
+
+/**
+ * Get markdown entry file path for a publication.
+ *
+ * @param string $templatePath Absolute path to template folder
+ * @param array  $publication  Publication entry from manifest
+ * @return string|null Absolute path to markdown file or null if not found
+ */
+function getPublicationMarkdownPath(string $templatePath, array $publication): ?string
+{
+    $entryFile = $publication['entry_file'] ?? null;
+    if (!$entryFile) {
+        return null;
+    }
+
+    $path = $templatePath . '/' . $entryFile;
+    return file_exists($path) ? $path : null;
+}

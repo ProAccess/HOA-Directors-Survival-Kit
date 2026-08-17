@@ -1,0 +1,204 @@
+{
+    "run_id": "run_cbad32e5683c8d98",
+    "checked_at": "2026-06-04T23:37:38+00:00",
+    "jurisdiction": "us/default",
+    "level": "system",
+    "category": "all",
+    "topic_key": "",
+    "source_index": 0,
+    "record_count": 4,
+    "completed_count": 4,
+    "total_count": 4,
+    "status": "completed",
+    "records": [
+        {
+            "record_id": "chk_d60f0ff16a67c16d9f25",
+            "checked_at": "2026-05-30T22:40:17+00:00",
+            "jurisdiction": "us/default",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "fiduciary/standard_of_care",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/fiduciary/standard_of_care_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Community Associations Institute (CAI) national guidelines",
+                    "consulted_at": "2026-05-30T22:40:12+00:00",
+                    "change_effective_date": "2025-01-01"
+                }
+            ],
+            "previous_text": "As a director, you are a fiduciary and are expected to exercise reasonable care, act in good faith, and serve the interests of the association as a whole.\n\nIn practical terms, this means you should:\n\n- Make informed decisions by reviewing relevant facts and alternatives before voting.\n- Disclose conflicts of interest and recuse when impartiality could reasonably be questioned.\n- Follow governing documents and applicable law consistently, not personal preference.\n- Seek qualified professional advice when a decision involves legal, financial, engineering, reserve, or other technical risk.\n\nWhen significant uncertainty exists, document the board's process and rationale in meeting records and consult qualified counsel in your jurisdiction.\n",
+            "recommended_text": "As a director, you are a fiduciary\u2014someone legally entrusted to act for others' benefit. The Community Associations Institute (CAI) frames this duty around three expectations: exercise reasonable care, act in good faith, and put the association's interests ahead of your own.\n\nIn practical terms, this means you should:\n\n- Make informed decisions by reviewing relevant facts and alternatives before voting.\n- Disclose conflicts of interest and recuse yourself when your impartiality could reasonably be questioned\u2014for example, when the board considers a contract with a company owned by a relative.\n- Follow your governing documents and applicable law consistently, rather than personal preference.\n- Seek qualified professional advice when a decision involves legal, financial, engineering, reserve, or other technical risk.\n\nWhen significant uncertainty exists, document the board's process and rationale in your meeting records, and consult qualified counsel in your jurisdiction. As CAI emphasizes, a sound decision-making process\u2014showing you gathered information and acted thoughtfully\u2014often matters as much as the outcome itself.",
+            "accepted_text": "As a director, you are a fiduciary\u2014someone legally entrusted to act for others' benefit. The Community Associations Institute (CAI) frames this duty around three expectations: exercise reasonable care, act in good faith, and put the association's interests ahead of your own.\n\nIn practical terms, this means you should:\n\n- Make informed decisions by reviewing relevant facts and alternatives before voting.\n- Disclose conflicts of interest and recuse yourself when your impartiality could reasonably be questioned\u2014for example, when the board considers a contract with a company owned by a relative.\n- Follow your governing documents and applicable law consistently, rather than personal preference.\n- Seek qualified professional advice when a decision involves legal, financial, engineering, reserve, or other technical risk.\n\nWhen significant uncertainty exists, document the board's process and rationale in your meeting records, and consult qualified counsel in your jurisdiction. As CAI emphasizes, a sound decision-making process\u2014showing you gathered information and acted thoughtfully\u2014often matters as much as the outcome itself.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T22:40:17+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_23fe5620256856f3449b",
+            "checked_at": "2026-05-30T22:40:21+00:00",
+            "jurisdiction": "us/default",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "fiduciary/duty_of_loyalty",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/fiduciary/duty_of_loyalty_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Community Associations Institute (CAI) national guidelines",
+                    "consulted_at": "2026-05-30T22:40:12+00:00",
+                    "change_effective_date": "2025-01-01"
+                }
+            ],
+            "previous_text": "Directors must place the interests of {assn_name} and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.",
+            "recommended_text": "Directors must place the interests of {assn_name} and its members above their own personal interests, disclose any material conflict promptly, and recuse themselves from deliberation and voting whenever their impartiality could reasonably be questioned. For example, a director who owns a landscaping company should step aside from any vote on landscaping contracts. Consistent with Community Associations Institute (CAI) national guidelines, any transaction involving a director or a related party should be reviewed under a documented conflict-of-interest procedure, disclosed to the full board, and approved only when the transaction is fair to the association and complies with the governing documents and applicable law. Keeping clear records of these disclosures and approvals protects both the board and the community.",
+            "accepted_text": "Directors must place the interests of {assn_name} and its members above their own personal interests, disclose any material conflict promptly, and recuse themselves from deliberation and voting whenever their impartiality could reasonably be questioned. For example, a director who owns a landscaping company should step aside from any vote on landscaping contracts. Consistent with Community Associations Institute (CAI) national guidelines, any transaction involving a director or a related party should be reviewed under a documented conflict-of-interest procedure, disclosed to the full board, and approved only when the transaction is fair to the association and complies with the governing documents and applicable law. Keeping clear records of these disclosures and approvals protects both the board and the community.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T22:40:21+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_e7815f2d3c3235100dc5",
+            "checked_at": "2026-05-30T22:40:24+00:00",
+            "jurisdiction": "us/default",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "fiduciary/due_diligence",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/fiduciary/due_diligence_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Community Associations Institute (CAI) national guidelines",
+                    "consulted_at": "2026-05-30T22:40:12+00:00",
+                    "change_effective_date": "2025-01-01"
+                }
+            ],
+            "previous_text": "Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Reliance on qualified professionals (for example, legal counsel, accountants, engineers, reserve specialists, and management experts) is generally appropriate when issues exceed ordinary board expertise, provided the board evaluates advice in good faith and documents key assumptions in meeting records.",
+            "recommended_text": "Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Consistent with Community Associations Institute (CAI) national guidelines, reliance on qualified professionals\u2014for example, legal counsel, accountants, engineers, reserve specialists, and management experts\u2014is generally appropriate when issues exceed ordinary board expertise, provided the board reviews the advice in good faith, asks questions until the recommendation is understood, and records the key facts and assumptions behind its decision in the meeting minutes.",
+            "accepted_text": "Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Consistent with Community Associations Institute (CAI) national guidelines, reliance on qualified professionals\u2014for example, legal counsel, accountants, engineers, reserve specialists, and management experts\u2014is generally appropriate when issues exceed ordinary board expertise, provided the board reviews the advice in good faith, asks questions until the recommendation is understood, and records the key facts and assumptions behind its decision in the meeting minutes.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-30T22:40:24+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_429bba60fb17d0f8c0c0",
+            "checked_at": "2026-05-30T22:40:29+00:00",
+            "jurisdiction": "us/default",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "fiduciary/business_judgment",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/fiduciary/business_judgment_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Community Associations Institute (CAI) national guidelines",
+                    "consulted_at": "2026-05-30T22:40:12+00:00",
+                    "change_effective_date": "2025-01-01"
+                }
+            ],
+            "previous_text": "Directors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the outcome later proves unwise. This protection is commonly described as the business judgment rule.\n\nThe rule protects the quality of the decision-making process, not the result. A reasonable and well-documented decision can still be protected even if it produces a poor outcome, while a careless or conflicted decision may not be protected even if the outcome appears favorable.\n\nThis protection is generally weakened or unavailable when a director acts with an undisclosed conflict of interest, fails to make reasonable inquiry, acts in bad faith, or knowingly violates governing documents or applicable law.\n\nTo preserve this protection, document key decisions in meeting records, including what information was reviewed, what alternatives were considered, what professional advice was obtained, and why the chosen option was selected.\n",
+            "recommended_text": "Directors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the outcome later proves unwise. This protection is commonly described as the business judgment rule.\n\nThe rule protects the quality of the decision-making process, not the result. A reasonable and well-documented decision can still be protected even if it produces a poor outcome, while a careless or conflicted decision may not be protected even if the outcome appears favorable.\n\nThis protection is generally weakened or unavailable when a director acts with an undisclosed conflict of interest, fails to make reasonable inquiry, acts in bad faith, or knowingly violates governing documents or applicable law.\n\nConsistent with Community Associations Institute (CAI) national guidelines, boards strengthen this protection by following sound governance practices: meeting regularly, reviewing relevant information before deciding, seeking qualified professional advice when matters fall outside the board's expertise, and acting transparently with the membership. To preserve the protection, document key decisions in your meeting records, including what information was reviewed, what alternatives were considered, what professional advice was obtained, and why the board selected the chosen option.",
+            "accepted_text": "Directors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the outcome later proves unwise. This protection is commonly described as the business judgment rule.\n\nThe rule protects the quality of the decision-making process, not the result. A reasonable and well-documented decision can still be protected even if it produces a poor outcome, while a careless or conflicted decision may not be protected even if the outcome appears favorable.\n\nThis protection is generally weakened or unavailable when a director acts with an undisclosed conflict of interest, fails to make reasonable inquiry, acts in bad faith, or knowingly violates governing documents or applicable law.\n\nConsistent with Community Associations Institute (CAI) national guidelines, boards strengthen this protection by following sound governance practices: meeting regularly, reviewing relevant information before deciding, seeking qualified professional advice when matters fall outside the board's expertise, and acting transparently with the membership. To preserve the protection, document key decisions in your meeting records, including what information was reviewed, what alternatives were considered, what professional advice was obtained, and why the board selected the chosen option.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "rejected",
+            "decision_notes": "Dismissed by operator from Sources tab.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-05-30T23:09:11+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        }
+    ],
+    "updated_at": "2026-06-04T23:37:38+00:00"
+}

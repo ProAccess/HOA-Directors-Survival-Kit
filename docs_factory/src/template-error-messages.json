@@ -1,0 +1,366 @@
+{
+  "version": "1.0",
+  "description": "Centralized error messages for template expression evaluation",
+  "tokens": {
+    ")": {
+      "message": "You have too many closing parentheses ')'. Check if you have an extra one or missing an opening '(' somewhere.",
+      "category": "syntax",
+      "severity": "error",
+      "type": "unmatched_punctuation"
+    },
+    "(": {
+      "message": "There's an unexpected opening parenthesis '('. Check if you need a function name before it or if it should be removed.",
+      "category": "syntax",
+      "severity": "error", 
+      "type": "unexpected_punctuation"
+    },
+    "}": {
+      "message": "You have too many closing braces '}'. Check if you have an extra one - remember expressions use { } not ${ }.",
+      "category": "syntax",
+      "severity": "error",
+      "type": "unmatched_punctuation"
+    },
+    "{": {
+      "message": "Unexpected opening brace within another opening brace. Use parentheses {PAREN_OPEN} {PAREN_CLOSE} if you need to group anything within {BRACE_OPEN} {BRACE_CLOSE} braces.",
+      "category": "syntax",
+      "severity": "error",
+      "type": "nested_braces",
+      "styling": {
+        "PAREN_OPEN": "(",
+        "PAREN_CLOSE": ")",
+        "BRACE_OPEN": "{",
+        "BRACE_CLOSE": "}"
+      },
+      "html_styling": {
+        "PAREN_OPEN": "<span style='color: #b66417ff; font-weight: bold;'>(</span>",
+        "PAREN_CLOSE": "<span style='color: #b66417ff; font-weight: bold;'>)</span>",
+        "BRACE_OPEN": "<span style='color: #b66417ff; font-weight: bold;'>{</span>",
+        "BRACE_CLOSE": "<span style='color: #b66417ff; font-weight: bold;'>}</span>"
+      }
+    },
+    "\"": {
+      "message": "You have an unmatched quote '\"'. Every opening quote needs a closing quote.",
+      "category": "syntax",
+      "severity": "error",
+      "type": "unmatched_quote"
+    },
+    "'": {
+      "message": "You have an unmatched quote \"'\". Every opening quote needs a closing quote.",
+      "category": "syntax", 
+      "severity": "error",
+      "type": "unmatched_quote"
+    },
+    ",": {
+      "message": "There's an extra comma ',' or it's in the wrong place. Commas separate function parameters.",
+      "category": "syntax",
+      "severity": "error",
+      "type": "misplaced_punctuation"
+    },
+    "?": {
+      "message": "There's a problem with your conditional expression (? :). Check the format: condition ? \"if true\" : \"if false\"",
+      "category": "syntax",
+      "severity": "error",
+      "type": "conditional_syntax"
+    },
+    ":": {
+      "message": "There's a problem with your conditional expression (? :). Check the format: condition ? \"if true\" : \"if false\"",
+      "category": "syntax",
+      "severity": "error",
+      "type": "conditional_syntax"
+    },
+    "ternary": {
+      "message": "❌ Problem with conditional expression (if-then-else)\n💡 Check the format: condition ? \"if true\" : \"if false\"\n🔍 Make sure you have both ? and : with proper quotes around text",
+      "category": "syntax",
+      "severity": "error",
+      "type": "conditional_syntax"
+    }
+  },
+  "functions": {
+    "unknown": {
+      "message": "❌ Unknown Function: '{FUNCTION_NAME}()'\n💡 Available functions: {AVAILABLE_LIST}\n🔍 Check function name spelling and available functions",
+      "category": "reference",
+      "severity": "error",
+      "type": "unknown_function"
+    }
+  },
+  "variables": {
+    "undefined": {
+      "message": "❌ Unknown Variable: '{VARIABLE_NAME}'\n💡 Available variables: {AVAILABLE_LIST}\n🔍 Check spelling and available field names in your profile data",
+      "category": "reference",
+      "severity": "error", 
+      "type": "unknown_variable"
+    }
+  },
+  "syntax": {
+    "unexpected_character": {
+      "message": "❌ Unexpected Character Found\n💡 There's an extra or misplaced character in your expression\n🔍 Check for unmatched parentheses ( ), brackets [ ], or extra punctuation",
+      "category": "syntax",
+      "severity": "error"
+    },
+    "missing_character": {
+      "message": "❌ Missing Character\n💡 {DETAILS}\n🔍 Check your expression syntax - you might be missing parentheses, quotes, or operators",
+      "category": "syntax", 
+      "severity": "error"
+    },
+    "generic_error": {
+      "message": "❌ Expression Error\n💡 {DETAILS}\n🔍 Check your expression: {EXPRESSION}",
+      "category": "general",
+      "severity": "error"
+    }
+  },
+  "suggestions": {
+    "common_typos": {
+      "assn_name": ["asn_name", "assoc_name", "association_name"],
+      "yearsSince": ["years_since", "yearSince", "yearsFrom"],
+      "numberToWords": ["number_to_words", "numToWords", "toWords"],
+      "pluralize": ["plural", "makePlural", "pluralForm"]
+    },
+    "field_suggestions": {
+      "state": ["state_abbr", "state_name"],
+      "assn": ["assn_name", "assn_ID"],
+      "year": ["yr_assn", "yearsSince"]
+    }
+  },
+  "error_patterns": {
+    "parameter_pattern": {
+      "pattern": "Expected a parameter pattern",
+      "message": "❌ Function call has incorrect format\n💡 Check parentheses and quotes in function parameters\n🔍 Functions need proper syntax: functionName(\"parameter\")",
+      "category": "syntax",
+      "severity": "error",
+      "type": "function_syntax"
+    },
+    "ternary_operator": {
+      "pattern": "Expected.*:.*ternary operator",
+      "message": "❌ Problem with if-then-else expression\n💡 Use format: condition ? \"if true\" : \"if false\"\n🔍 Check that you have both ? and : with quotes around text",
+      "category": "syntax",
+      "severity": "error",
+      "type": "conditional_syntax"
+    },
+    "unexpected_identifier": {
+      "pattern": "Unexpected identifier.*Expected.*ternary",
+      "message": "❌ Problem with if-then-else expression\n💡 Check your quotes around field names like \"yr_assn\"\n🔍 Format: condition ? \"if true\" : \"if false\"",
+      "category": "syntax", 
+      "severity": "error",
+      "type": "conditional_syntax"
+    }
+  },
+  "categories": {
+    "syntax": {
+      "description": "Problems with expression structure and punctuation",
+      "icon": "🔧"
+    },
+    "reference": {
+      "description": "Unknown variables or functions",
+      "icon": "🔍"  
+    },
+    "general": {
+      "description": "Other expression evaluation issues",
+      "icon": "⚠️"
+    }
+  },
+  "error_types": {
+    "spurious_dollar": {
+      "message": "❌ Spurious '$' Character Detected\n💡 Remove the '$' character before the opening brace { }\n🔍 Template expressions use {expression} syntax, not ${expression}",
+      "category": "syntax",
+      "severity": "error",
+      "type": "spurious_dollar",
+      "suggestion": "Remove spurious '$' character before { braces",
+      "fix_hint": "Change ${expression} to {expression}",
+      "auto_fix": true
+    },
+    "nested_braces": {
+      "message": "❌ Nested Braces Detected\n💡 Remove nested braces - use parentheses for grouping\n🔍 Template expressions cannot contain nested braces { } within function calls",
+      "category": "syntax", 
+      "severity": "error",
+      "type": "nested_braces",
+      "suggestion": "Remove nested braces - use parentheses for grouping",
+      "fix_hint": "Replace inner { } with ( ) parentheses",
+      "auto_fix": false
+    },
+    "double_wrapper": {
+      "message": "❌ Double Wrapper Detected\n💡 Remove inner {} wrapper from nested expressions\n🔍 Use function calls directly inside expressions",
+      "category": "syntax",
+      "severity": "error", 
+      "type": "double_wrapper",
+      "suggestion": "Remove inner {} wrapper from nested expressions",
+      "fix_hint": "Remove extra {} wrapper",
+      "auto_fix": true
+    },
+    "context_error": {
+      "message": "❌ Context Error\n💡 This expression cannot be evaluated in the current context\n🔍 Check that all variables and functions are available",
+      "category": "context",
+      "severity": "error",
+      "type": "context_error",
+      "suggestion": "Check expression context and available variables",
+      "fix_hint": "Verify all variables and functions are defined",
+      "auto_fix": false
+    },
+    "incomplete_ternary": {
+      "message": "❌ Incomplete If-Then-Else Expression\n💡 Add the missing colon and false value\n🔍 Format: condition ? \"if true\" : \"if false\"",
+      "category": "syntax",
+      "severity": "error",
+      "type": "incomplete_ternary", 
+      "suggestion": "Add missing colon and false value",
+      "fix_hint": "Use format: condition ? \"true\" : \"false\"",
+      "auto_fix": false
+    },
+    "empty_string_literal": {
+      "message": "❌ Empty Text Strings Found\n💡 Remove empty quotes or add content between them\n🔍 Empty quotes \"\" or '' are usually not needed",
+      "category": "syntax",
+      "severity": "warning",
+      "type": "empty_string_literal",
+      "suggestion": "Remove empty quotes or add content between them", 
+      "fix_hint": "Add text between quotes or remove empty quotes",
+      "auto_fix": true
+    },
+    "missing_closing_paren": {
+      "message": "❌ Missing Closing Parenthesis\n💡 Add missing closing parenthesis )\n🔍 Every opening parenthesis ( needs a closing one )",
+      "category": "syntax",
+      "severity": "error",
+      "type": "missing_closing_paren",
+      "suggestion": "Add missing closing parenthesis",
+      "fix_hint": "Add ) at the end",
+      "auto_fix": true,
+      "fix_character": ")"
+    },
+    "missing_closing_brace": {
+      "message": "❌ Missing Closing Brace\n💡 Add missing closing brace }\n🔍 Every opening brace { needs a closing one }",
+      "category": "syntax", 
+      "severity": "error",
+      "type": "missing_closing_brace",
+      "suggestion": "Add missing closing brace",
+      "fix_hint": "Add } at the end",
+      "auto_fix": true,
+      "fix_character": "}"
+    },
+    "missing_closing_quote": {
+      "message": "❌ Missing Closing Quote\n💡 Add missing closing quote \"\n🔍 Every opening quote \" needs a closing one \"",
+      "category": "syntax",
+      "severity": "error", 
+      "type": "missing_closing_quote",
+      "suggestion": "Add missing closing quote",
+      "fix_hint": "Add \" at the end",
+      "auto_fix": true,
+      "fix_character": "\""
+    },
+    "incomplete_expression": {
+      "message": "❌ Incomplete Expression\n💡 The expression is missing required parts\n🔍 Check that all function calls and operations are complete",
+      "category": "syntax",
+      "severity": "error",
+      "type": "incomplete_expression",
+      "suggestion": "Complete the expression",
+      "fix_hint": "Add missing parts to complete the expression",
+      "auto_fix": false
+    },
+    "unmatched_parentheses": {
+      "message": "❌ Unmatched Parentheses\n💡 Fix parentheses ( ) - add missing ones or remove extra ones\n🔍 Every ( needs a matching )",
+      "category": "syntax",
+      "severity": "error",
+      "type": "unmatched_parentheses", 
+      "suggestion": "Fix parentheses - add missing or remove extra",
+      "fix_hint": "Balance parentheses ( )",
+      "auto_fix": false
+    },
+    "unmatched_braces": {
+      "message": "❌ Unmatched Braces\n💡 Fix braces { } - add missing ones or remove extra ones\n🔍 Every { needs a matching }",
+      "category": "syntax",
+      "severity": "error",
+      "type": "unmatched_braces",
+      "suggestion": "Fix braces - add missing or remove extra", 
+      "fix_hint": "Balance braces { }",
+      "auto_fix": false
+    },
+    "incomplete_conditional": {
+      "message": "❌ Incomplete If-Then-Else\n💡 Add missing parts to conditional expression\n🔍 Use format: condition ? \"if true\" : \"if false\"",
+      "category": "syntax",
+      "severity": "error",
+      "type": "incomplete_conditional",
+      "suggestion": "Complete the if-then-else expression",
+      "fix_hint": "Use format: condition ? \"true\" : \"false\"",
+      "auto_fix": false
+    },
+    "unknown_function": {
+      "message": "❌ Unknown Function: '{FUNCTION_NAME}()'\n💡 Available functions: {AVAILABLE_LIST}\n🔍 Check function name spelling and available functions",
+      "category": "reference",
+      "severity": "error",
+      "type": "unknown_function",
+      "suggestion": "Check function name spelling",
+      "fix_hint": "Verify function name and check available functions",
+      "auto_fix": false
+    },
+    "unknown_field": {
+      "message": "❌ Unknown Field: '{FIELD_NAME}'\n💡 Available fields: {AVAILABLE_LIST}\n🔍 Check field name spelling and available profile data",
+      "category": "reference", 
+      "severity": "error",
+      "type": "unknown_field",
+      "suggestion": "Check field name spelling",
+      "fix_hint": "Verify field name and check available profile data",
+      "auto_fix": false
+    },
+    "unmatched_quotes": {
+      "message": "❌ Missing or Extra Quotation Marks\n💡 Each opening quote \" needs a matching closing quote\n🔍 Check that all text strings are properly enclosed",
+      "category": "syntax",
+      "severity": "error",
+      "type": "unmatched_quotes",
+      "suggestion": "Fix quotation marks - add missing or remove extra",
+      "fix_hint": "Balance quotation marks \" \"",
+      "auto_fix": false
+    },
+    "syntax_error": {
+      "message": "❌ Expression Syntax Error\n💡 Check expression syntax - look for missing punctuation or malformed structure\n🔍 Verify proper formatting and punctuation",
+      "category": "syntax",
+      "severity": "error",
+      "type": "syntax_error", 
+      "suggestion": "Check expression syntax",
+      "fix_hint": "Review punctuation and structure",
+      "auto_fix": false
+    }
+  },
+  "display_modes": {
+    "step_by_step": {
+      "nested_braces": {
+        "title": "Remove nested braces - use parentheses for grouping",
+        "description": "Template expressions cannot contain nested braces { } within function calls.",
+        "steps": [
+          "Find the inner braces { } in your expression",
+          "Replace them with parentheses ( )",
+          "Keep the outer braces { } that wrap the entire expression"
+        ]
+      },
+      "multiple_subexpressions": {
+        "title": "Fix step-by-step", 
+        "description_template": "This expression had {ORIGINAL_COUNT} parts, but {FILTERED_COUNT} need repair.",
+        "description_single": "This expression contains multiple parts that can be fixed step-by-step.",
+        "steps": [
+          "Enable \"Step-by-step debugging\" below",
+          "Fix each problematic sub-expression one at a time", 
+          "Use the navigation arrows to move between parts",
+          "Test each fix before moving to the next"
+        ]
+      },
+      "single_subexpression": {
+        "title_template": "{SUGGESTION}",
+        "description": "This expression has a specific issue that can be directly addressed.",
+        "show_autofix": true
+      },
+      "generic": {
+        "title": "Check expression syntax",
+        "description": "Check your expression for syntax issues"
+      }
+    }
+  },
+  "default_messages": {
+    "unknown_token": "The character '{TOKEN}' is in the wrong place or not needed here.",
+    "evaluation_failed": "Unable to evaluate this expression. Please check your syntax.",
+    "no_context": "This expression cannot be evaluated in the current context.",
+    "incomplete_ternary": "Ternary operator (condition ? true_value : false_value) is incomplete. Add the missing colon and false value.",
+    "unmatched_quotes": "Missing or extra quotation marks detected. Each opening quote \" needs a matching closing quote.",
+    "unknown_function": "The function name is not recognized or available. Check spelling and verify the function exists.",
+    "unknown_variable": "The variable or field name is not defined. Check spelling and verify it exists in your profile data.",
+    "reference_error": "Cannot find the specified variable or function. Verify all names are correctly spelled.",
+    "property_access_error": "Trying to access a property on something that doesn't exist. Check that the object is defined first.",
+    "not_a_function": "Attempting to call something that is not a function. Verify the correct syntax for function calls.",
+    "type_error": "Data type mismatch or incompatible operation. Check that operations match the data types.",
+    "evaluation_error": "Expression evaluation failed. Check syntax, function names, and available data fields."
+  }
+}

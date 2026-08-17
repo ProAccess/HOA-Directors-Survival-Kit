@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="$lang$" xml:lang="$lang$" $if(dir)$ dir="$dir$" $endif$>
+<head>
+  $if(toc_float)$
+  <style>
+    /* Enhanced floating TOC styling */
+    #TOC {
+      font-size: 0.8em !important;
+    }
+    
+    /* Override R Markdown's default TOC positioning for better control */
+    .tocify {
+      font-size: 0.8em !important;
+      width: 250px !important;
+      max-height: 80vh !important;
+    }
+    
+    /* Ensure body has proper margin for floating TOC */
+    body {
+      margin-left: 280px !important;
+      padding-left: 20px !important;
+    }
+  </style>
+  $endif$
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  $for(author-meta)$
+  <meta name="author" content="$author-meta$" />
+  $endfor$
+  $if(date-meta)$
+  <meta name="dcterms.date" content="$date-meta$" />
+  $endif$
+  $if(keywords)$
+  <meta name="keywords" content="$for(keywords)$$keywords$$sep$, $endfor$" />
+  $endif$
+  $if(description-meta)$
+  <meta name="description" content="$description-meta$" />
+  $endif$
+  <title>$if(title-prefix)$$title-prefix$ – $endif$$pagetitle$</title>
+  <style>
+    $styles.html()$
+  </style>
+  $for(header-includes)$
+  $header-includes$
+  $endfor$
+  $for(css)$
+  <link rel="stylesheet" href="$css$" />
+  $endfor$
+  $if(math)$
+  $math$
+  $endif$
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+  $for(include-before)$
+  $include-before$
+  $endfor$
+  <!-- Title block intentionally removed; cover image renders title/subtitle/author/date -->
+  $if(toc)$
+  <nav id="$idprefix$TOC" role="doc-toc">
+    $if(toc-title)$
+    <h2 id="$idprefix$toc-title">$toc-title$</h2>
+    $endif$
+    $table-of-contents$
+  </nav>
+  $endif$
+  $body$
+  $for(include-after)$
+  $include-after$
+  $endfor$
+</body>
+
+</html>

@@ -1,0 +1,140 @@
+{
+    "jurisdiction": "us/fl",
+    "jurisdiction_label": "United States — Florida",
+    "version": "0.1",
+    "effective_date": "2026-05-30",
+    "last_verified": "",
+    "next_review_due": "",
+    "sources": [
+        {
+            "citation": "Fla. Stat. §§ 720.3035, 718.113",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+            "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "architectural/approval_authority",
+                "architectural/decision_timeline",
+                "architectural/appeal_rights"
+            ],
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
+            "content_hash": ""
+        },
+        {
+            "citation": "Fla. Stat. §§ 720.308, 718.116",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308 | https://www.flsenate.gov/Laws/Statutes/2025/718.116",
+            "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures",
+                "assessments/general_and_notices"
+            ],
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
+            "content_hash": ""
+        },
+        {
+            "citation": "Fla. Stat. §§ 720.303, 720.306, 718.111, 718.112",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/720.306 | https://www.flsenate.gov/Laws/Statutes/2025/718.111 | https://www.flsenate.gov/Laws/Statutes/2025/718.112",
+            "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "meetings/notice_requirement",
+                "meetings/member_participation",
+                "election/timeline"
+            ],
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
+            "content_hash": ""
+        },
+        {
+            "citation": "Fla. Stat. §§ 720.303, 720.401, 718.111, 718.503",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/720.401 | https://www.flsenate.gov/Laws/Statutes/2025/718.111 | https://www.flsenate.gov/Laws/Statutes/2025/718.503",
+            "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "disclosures/annual_disclosure",
+                "disclosures/resale_disclosure",
+                "corp_structure/transparency"
+            ],
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
+            "content_hash": ""
+        },
+        {
+            "citation": "Fla. Stat. §§ 720.308, 718.116, 720.401, 718.503",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308 | https://www.flsenate.gov/Laws/Statutes/2025/718.116 | https://www.flsenate.gov/Laws/Statutes/2025/720.401 | https://www.flsenate.gov/Laws/Statutes/2025/718.503",
+            "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "reserves/funding_standard",
+                "reserves/disclosure",
+                "corp_structure/transparency"
+            ],
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
+            "content_hash": ""
+        },
+        {
+            "citation": "Fla. Stat. §§ 720.306, 718.112",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.306 | https://www.flsenate.gov/Laws/Statutes/2025/718.112",
+            "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "election/timeline",
+                "election/ballot_requirements",
+                "meetings/notice_requirement"
+            ],
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
+            "content_hash": ""
+        },
+        {
+            "citation": "Fla. Stat. §§ 720.305, 718.303",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.305 | https://www.flsenate.gov/Laws/Statutes/2025/718.303",
+            "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "enforcement/due_process",
+                "enforcement/fine_schedule",
+                "enforcement/idrs"
+            ],
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
+            "content_hash": ""
+        },
+        {
+            "citation": "Fla. Stat. §§ 720.303, 718.111",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/718.111",
+            "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "fiduciary/standard_of_care",
+                "fiduciary/business_judgment",
+                "disclosures/annual_disclosure"
+            ],
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
+            "content_hash": ""
+        },
+        {
+            "citation": "Fla. Stat. §§ 720.303, 718.111, 718.112",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/718.111 | https://www.flsenate.gov/Laws/Statutes/2025/718.112",
+            "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty",
+                "meetings/member_participation",
+                "disclosures/resale_disclosure"
+            ],
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
+            "content_hash": ""
+        },
+        {
+            "citation": "Fla. Stat. §§ 720.303, 720.306, 718.112, 718.303",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/720.306 | https://www.flsenate.gov/Laws/Statutes/2025/718.112 | https://www.flsenate.gov/Laws/Statutes/2025/718.303",
+            "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "meetings/notice_requirement",
+                "enforcement/adrs",
+                "disclosures/assessment_disclosure"
+            ],
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
+            "content_hash": ""
+        }
+    ]
+}

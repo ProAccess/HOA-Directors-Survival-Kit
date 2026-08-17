@@ -1,0 +1,41 @@
+{
+  "function": "ifThenElse",
+  "signature": "ifThenElse(cond1, value1, cond2, value2, ..., elseValue)",
+  "cases": [
+    {
+      "id": "first_true_wins",
+      "expression": "{ifThenElse(1 == 1, \"A\", 2 == 2, \"B\", \"Z\")}",
+      "expected": "A"
+    },
+    {
+      "id": "second_true",
+      "expression": "{ifThenElse(1 == 2, \"A\", 2 == 2, \"B\", \"Z\")}",
+      "expected": "B"
+    },
+    {
+      "id": "else_used",
+      "expression": "{ifThenElse(1 == 2, \"A\", 2 == 3, \"B\", \"Z\")}",
+      "expected": "Z"
+    },
+    {
+      "id": "no_else_empty",
+      "expression": "{ifThenElse(1 == 2, \"A\", 2 == 3, \"B\")}",
+      "expected": ""
+    },
+    {
+      "id": "single_pair_true",
+      "expression": "{ifThenElse(num_homes > 0, \"Has homes\")}",
+      "expected_when_true": "Has homes",
+      "expected_when_false": ""
+    },
+    {
+      "id": "state_branching",
+      "expression": "{ifThenElse(state_abbr == \"CA\", \"Davis-Stirling\", state_abbr == \"FL\", \"Florida statutes\", \"state law\")}",
+      "expected_examples": {
+        "CA": "Davis-Stirling",
+        "FL": "Florida statutes",
+        "other": "state law"
+      }
+    }
+  ]
+}

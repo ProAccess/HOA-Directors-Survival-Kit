@@ -1,0 +1,173 @@
+{
+    "_select_column": 2,
+    "_record_column": 0,
+    "AB": {
+        "option_labels": [
+            "Alberta",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "BC": {
+        "option_labels": [
+            "British Columbia",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "MB": {
+        "option_labels": [
+            "Manitoba",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "NB": {
+        "option_labels": [
+            "New Brunswick",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "NL": {
+        "option_labels": [
+            "Newfoundland and Labrador",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "NT": {
+        "option_labels": [
+            "Northwest Territories",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "NS": {
+        "option_labels": [
+            "Nova Scotia",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "NU": {
+        "option_labels": [
+            "Nunavut",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "ON": {
+        "option_labels": [
+            "Ontario",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "PE": {
+        "option_labels": [
+            "Prince Edward Island",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "QC": {
+        "option_labels": [
+            "Quebec",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "SK": {
+        "option_labels": [
+            "Saskatchewan",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "YT": {
+        "option_labels": [
+            "Yukon",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    }
+}

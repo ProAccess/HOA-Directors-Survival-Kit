@@ -1,0 +1,23 @@
+{
+    "template_id": "hoa_directors_survival_kit",
+    "template_label": "Directors Handbook",
+    "template_description": "",
+    "primary_publication": "directors-handbook",
+    "publications": [
+        {
+            "id": "directors-handbook",
+            "label": "Directors_Handbook",
+            "entry_file": "Directors Handbook.md",
+            "yaml_file": "Directors_Handbook_YAML.yaml",
+            "type": "publication",
+            "intended_for": [
+                "board_members",
+                "normal_mode"
+            ],
+            "version": "1.0.0",
+            "last_published": null,
+            "created": "2026-07-03T22:02:52+00:00",
+            "created_by": "1"
+        }
+    ]
+}

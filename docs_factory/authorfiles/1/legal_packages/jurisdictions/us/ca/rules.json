@@ -1,0 +1,28 @@
+{
+  "_comment": "Author-layer rules metadata for us/ca (California) — author ID 1. Overrides or supplements the system base rules for California.",
+  "jurisdiction": "us/ca",
+  "jurisdiction_label": "California",
+  "version": "1.0",
+  "effective_date": "2025-01-01",
+  "last_verified": "2025-12-01",
+  "next_review_due": "2026-12-01",
+  "sources": [
+    {
+      "citation": "California Civil Code §4000 et seq. (Davis-Stirling Act)",
+      "url": "",
+      "last_verified": "",
+      "last_change_check": "",
+      "content_hash": "",
+      "notes": ""
+    },
+    {
+      "citation": "California Corporations Code §7210 et seq.",
+      "url": "",
+      "last_verified": "",
+      "last_change_check": "",
+      "content_hash": "",
+      "notes": ""
+    }
+  ],
+  "notes": "Author-layer overrides for California content in the Directors Handbook template series."
+}

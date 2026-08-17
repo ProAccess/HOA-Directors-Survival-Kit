@@ -1,0 +1,88 @@
+FROM php:8.2-apache
+
+# System packages: build tools + PHP extension deps, plus the full document-processing
+# toolchain (R/Pandoc/TinyTeX/rsvg/ghostscript/qpdf/poppler/ImageMagick). convert_md.php and
+# compose_cover.php shell out to these binaries in-process from this same container - there
+# is no separate "convert" service actually wired up in the app code, so this image must be
+# self-sufficient for publishing (PDF/DOCX/HTML/cover generation) to work at all.
+# libuv1-dev is required by R's 'fs' package (transitive dep of rmarkdown via bslib/sass).
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    curl \
+    unzip \
+    zip \
+    libzip-dev \
+    libonig-dev \
+    libcurl4-openssl-dev \
+    libmagickwand-dev \
+    imagemagick \
+    libuv1-dev \
+    ghostscript \
+    librsvg2-bin \
+    qpdf \
+    poppler-utils \
+    pandoc \
+    r-base \
+    && rm -rf /var/lib/apt/lists/*
+
+# PHP extensions used by the app stack. imagick is a PECL extension (compose_cover.php's
+# Imagick usage); curl is required by the AI provider client, Turnstile verification, and
+# several jurisdiction-source-check utilities (docs_factory/src/AI/ProviderAiClient.php,
+# docs_factory/utilities/turnstile.php, etc.) - none of that works without it.
+RUN docker-php-ext-install \
+    mysqli \
+    mbstring \
+    zip \
+    curl \
+    && pecl install imagick \
+    && docker-php-ext-enable imagick
+
+# Debian's default ImageMagick policy denies PDF/PS read/write (CVE-driven default-deny).
+# compose_cover.php explicitly detects and reports this ("Imagick is missing a PDF
+# delegate") - relax it here so cover composition can actually rasterize PDFs.
+RUN for f in /etc/ImageMagick-6/policy.xml /etc/ImageMagick-7/policy.xml; do \
+    [ -f "$f" ] && sed -i -E 's/rights="none" pattern="(PDF|PS)"/rights="read|write" pattern="\1"/' "$f" || true; \
+    done
+
+# R packages needed by the RMarkdown rendering pipeline (per project dependency docs).
+# tinytex installs a self-contained LaTeX distribution to /opt/TinyTeX (not root's home,
+# so it isn't buried behind /root's default 700 permissions); binaries are symlinked onto
+# PATH for all users, and the tree is owned by www-data so tlmgr can still auto-install any
+# template-specific package at runtime that isn't in TinyTeX's default base set.
+RUN Rscript -e "install.packages(c('rmarkdown','knitr','tinytex','ggplot2'), repos='https://cloud.r-project.org')" \
+    && Rscript -e "tinytex::install_tinytex(dir = '/opt/TinyTeX')" \
+    && TINYTEX_BIN_DIR=$(find /opt/TinyTeX/bin -mindepth 1 -maxdepth 1 -type d) \
+    && ln -sf "$TINYTEX_BIN_DIR"/* /usr/local/bin/ \
+    && chown -R www-data:www-data /opt/TinyTeX
+
+# Apache modules commonly required by PHP apps.
+RUN a2enmod rewrite headers
+
+WORKDIR /var/www/html
+
+# Install Composer from the official composer image.
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+# Copy app source into container image.
+COPY . /var/www/html
+
+# Install PHP dependencies (if composer.json exists).
+RUN if [ -f composer.json ]; then composer install --no-interaction --prefer-dist --optimize-autoloader; fi
+
+# COPY preserves the host's file modes verbatim, and the local dev checkout has many
+# directories/files at 700/600 (owner-only) - unreadable by the www-data worker process
+# that actually serves requests. Normalize to read/traverse-for-all before locking down
+# the handful of writable dirs below.
+RUN chmod -R a+rX /var/www/html
+
+# Only these directories need to be writable by the web server user; everything else
+# (app code, vendor/, config) should remain read-only to limit blast radius if the app
+# is ever compromised via an upload/file-write path.
+RUN mkdir -p \
+    /var/www/html/docs_factory/userfiles \
+    /var/www/html/docs_factory/authorfiles \
+    /var/www/html/docs_factory/gendocs \
+    && chown -R www-data:www-data \
+    /var/www/html/docs_factory/userfiles \
+    /var/www/html/docs_factory/authorfiles \
+    /var/www/html/docs_factory/gendocs

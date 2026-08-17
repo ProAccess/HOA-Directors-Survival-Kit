@@ -1,0 +1,1 @@
+Candidate eligibility standards should be objective, published in advance, and applied uniformly to all nominees, with any disqualification decision documented under the association's election rules and governing documents.
