@@ -246,3 +246,70 @@ Remaining work per "Suggested sequence" above: steps 7-8 (provision server, rest
 DB schema, copy `.env` manually, deploy, smoke-test all four tabs, DNS/TLS). This is
 the plan of record - update this file as steps are completed rather than creating new
 planning docs.
+
+## Addendum — 2026-08-18 Deployment Execution Notes
+
+### Why this update
+- The deployment prep plan remains applicable.
+- We now have a committed root-level deploy exclude file: `deploy-exclude.txt`.
+- Session recovery endpoints were finalized in `docs_factory/utilities/` and legacy
+  root wrappers were removed in pre-release cleanup.
+
+### Applicability updates
+1. Keep this plan as the primary deployment record.
+2. Use `deploy-exclude.txt` for code syncs to VPS.
+3. Do **not** exclude `docs_factory/publications/` from deploy by default (these are
+   core template/library assets).
+4. Continue excluding `docs_factory/userfiles/` (server-owned runtime data).
+5. Continue excluding `docs_factory/authorfiles/` in the main sync; optionally run a
+   second targeted sync for canonical author seed content (`authorfiles/1`) if needed.
+
+### VPS deploy command set (host: `root@104.250.109.41`)
+
+Assumption: web root on VPS is `/var/www/html/`.
+If your actual docroot differs, replace that path in all commands.
+
+1. Dry run (required first):
+
+```bash
+rsync -avzn --delete \
+  --exclude-from=deploy-exclude.txt \
+  /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/ \
+  root@104.250.109.41:/var/www/html/
+```
+
+2. Deploy (real sync):
+
+```bash
+rsync -avz --delete \
+  --exclude-from=deploy-exclude.txt \
+  /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/ \
+  root@104.250.109.41:/var/www/html/
+```
+
+3. Optional canonical author seed sync (`authorfiles/1` only):
+
+```bash
+rsync -avz \
+  /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/ \
+  root@104.250.109.41:/var/www/html/docs_factory/authorfiles/1/
+```
+
+4. Server-side dependency install (because `vendor/` is excluded):
+
+```bash
+ssh root@104.250.109.41 "cd /var/www/html && composer install --no-dev --optimize-autoloader"
+```
+
+5. Runtime permissions sanity step (adjust user/group if needed):
+
+```bash
+ssh root@104.250.109.41 "chown -R www-data:www-data /var/www/html/docs_factory/userfiles /var/www/html/docs_factory/authorfiles /var/www/html/docs_factory/gendocs"
+```
+
+### Safety notes
+- Use `--delete` to remove stale code, but do not use `--delete-excluded` while
+  preserving runtime directories.
+- Keep `.env` off git; provision it manually on VPS with restrictive permissions.
+- Validate app smoke tests after deploy: profile load/save, author mode profile switch,
+  create/edit/publish, and one PDF + one DOCX render.
