@@ -2015,7 +2015,7 @@
                 if (!authorId || authorId === '') {
                     console.warn('⚠️ Author ID missing from session, attempting refresh...');
                     try {
-                        const refreshResponse = await fetch('<?php echo $url_base; ?>refresh_author_session.php');
+                        const refreshResponse = await fetch('<?php echo $url_base; ?>docs_factory/utilities/refresh_author_session.php');
                         const refreshResult = await refreshResponse.json();
 
                         if (refreshResult.success) {

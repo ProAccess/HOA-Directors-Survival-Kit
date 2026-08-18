@@ -621,7 +621,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Attempt to restore to PHP session
             try {
-                const response = await fetch('/restore_assn_id_session.php', {
+                const response = await fetch('/docs_factory/utilities/restore_assn_id_session.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -12880,7 +12880,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             if (!assn_ID) return;
 
             try {
-                const response = await fetch('/restore_assn_id_session.php', {
+                const response = await fetch('/docs_factory/utilities/restore_assn_id_session.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
