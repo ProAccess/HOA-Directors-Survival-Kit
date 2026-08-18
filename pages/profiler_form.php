@@ -3283,6 +3283,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Seed with current mode so initial notification for unchanged state
         // does not trigger reload side effects.
         let lastHandledAuthorModeState = (typeof isAuthorMode === 'function') ? !!isAuthorMode() : false;
+
         function onAuthorModeChanged(isAuthorMode) {
             console.log('Profiler Form: Author mode changed to', isAuthorMode);
 
