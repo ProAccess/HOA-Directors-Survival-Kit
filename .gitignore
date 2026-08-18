@@ -54,6 +54,7 @@ _Archived items/
 ~$*.*
 *deprecated*.*
 Documentation
+Debug log.txt
 
 # Additional patterns for test and copy files
 *copy*.php

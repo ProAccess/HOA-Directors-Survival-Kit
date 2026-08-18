@@ -40,10 +40,41 @@
     // Every template banner asks for the same status; share one request.
     let guideSyncStatusPromise = null;
 
+    function canQueryGuideSyncStatus() {
+        const loggedIn = !!window.HOA_CONFIG?.session?.isLoggedIn;
+        const authorModeActive = (typeof isAuthorMode === 'function') ? !!isAuthorMode() : !!window.HOA_CONFIG?.session?.isAuthorMode;
+        return loggedIn && authorModeActive;
+    }
+
     function getGuideSyncStatusOnce() {
+        if (!canQueryGuideSyncStatus()) {
+            return Promise.resolve({
+                ok: false,
+                error: 'Guide sync status skipped outside Author Mode',
+                stale: false,
+                summary: {
+                    created: 0,
+                    updated: 0
+                }
+            });
+        }
+
         if (!guideSyncStatusPromise) {
-            guideSyncStatusPromise = callGuideSync('status');
-            guideSyncStatusPromise.finally(() => {
+            guideSyncStatusPromise = callGuideSync('status').catch((err) => ({
+                error: err?.message || String(err),
+                stale: false,
+                summary: {
+                    created: 0,
+                    updated: 0
+                }
+            }));
+
+            // Clear cached status promise after a short window regardless of result.
+            guideSyncStatusPromise.then(() => {
+                setTimeout(() => {
+                    guideSyncStatusPromise = null;
+                }, 30000);
+            }, () => {
                 setTimeout(() => {
                     guideSyncStatusPromise = null;
                 }, 30000);
@@ -55,6 +86,12 @@
     async function checkGuideSyncStatus(templateId) {
         const banner = document.getElementById('guideSyncBanner_' + templateId);
         if (!banner) return;
+
+        if (!canQueryGuideSyncStatus()) {
+            banner.style.display = 'none';
+            return;
+        }
+
         const msg = banner.querySelector('.guide-sync-message');
         try {
             const result = await getGuideSyncStatusOnce();
