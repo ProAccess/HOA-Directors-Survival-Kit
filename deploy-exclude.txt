@@ -29,6 +29,7 @@ Dockerfile.web
 
 # Runtime data on VPS (must be preserved)
 docs_factory/userfiles/
+docs_factory/publications/
 
 # Author runtime content can be server-specific (profiles, generated assets).
 # Keep excluded in the main sync to avoid accidental deletion of server-side author data.
