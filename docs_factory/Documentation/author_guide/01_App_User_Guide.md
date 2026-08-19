@@ -12,9 +12,9 @@ This guide is intended to be complete enough that a motivated volunteer leader, 
 
 This guide serves users who operate the app directly, including:
 
-1. standard users creating and publishing HOA documents
-2. authors creating and testing reusable templates
-3. legal editors and attorneys reviewing legal insert behavior in author workflows
+01. standard users creating and publishing HOA documents
+02. authors creating and testing reusable templates
+03. legal editors and attorneys reviewing legal insert behavior in author workflows
 
 ## Scope And Depth
 
@@ -24,15 +24,15 @@ This guide is intentionally not constrained to a short format. It should be as l
 
 ### Part I: Orientation
 
-1. App Purpose, Roles, and Workflow Model
-2. Modes And Permissions (Normal mode and Author mode)
+01. App Purpose, Roles, and Workflow Model
+02. Modes And Permissions (Normal mode and Author mode)
 
 ### Part II: Core Activities
 
-3. Create Profile
-4. Create Document Or Create Template
-5. Edit Document Or Template
-6. Publish And Output Management
+03. Create Profile
+04. Create Document Or Create Template
+05. Edit Document Or Template
+06. Publish And Output Management
    - 6a. Choosing an Output Format
    - 6b. Adding a Cover Page (Normal Mode)
    - 6c. Adding a Cover Page (Author Mode)
@@ -40,9 +40,9 @@ This guide is intentionally not constrained to a short format. It should be as l
 
 ### Part III: Legal Insert Operations
 
-7. Legal Insert Fundamentals
-8. Sources Workflow And Verification
-9. Review, Accept, Reject, and Apply Suggested Changes
+07. Legal Insert Fundamentals
+08. Sources Workflow And Verification
+09. Review, Accept, Reject, and Apply Suggested Changes
 
 ### Part IV: Reliability And Support
 
@@ -51,44 +51,40 @@ This guide is intentionally not constrained to a short format. It should be as l
 
 ## Chapter 1: App Purpose, Roles, And Workflow Model
 
-The Directors' Survival Kit is an unprecedented, AI-assisted, profile-driven document system built for two parallel processes:
+The Directors' Survival Kit is an AI-assisted, profile-driven template creation and document publishing system built for two parallel processes:
 
-1. Allow homeowner leaders to complete a form with information comprising a *Profile* of their association, then select from a menu of document templates to produce practical governance documents, customized for their association and consistent with jurisdictional statutes as well as their association's governing documents.
-2. Helping authors and legal editors create templates for that menu, from which HOA leaders can select to create such customized documents, ready for review and approval by their association's attorney.
+01. Allow HOA leaders to complete a form with information comprising a *Profile* of their association, then select from a menu of document templates to produce practical governance documents, customized for their association and consistent with jurisdictional statutes as well as their association's governing documents.
+02. Helping authors and legal editors create templates for that menu, from which HOA leaders can select to create such customized documents, ready for review and approval by their association's attorney.
 
 Most users experience the app as a sequence of activities across tabs and pages. Under the surface, those activities share profile data, template content, expression evaluation, and publishing output paths.
 
 At a practical level, the app supports two operational tracks:
 
-1. Normal mode track: create profile, choose documents, edit, publish
-2. Author mode track: create templates, test content, maintain Context Entries, and package publishing-ready template assets
+01. Normal mode track: create profile, choose documents, edit, publish
+02. Author mode track: create templates, test content, maintain Context Entries, and package publishing-ready template assets
 
 The same person may move between both tracks depending on assignment. A board member may operate in Normal mode for document production, while the same person or an attorney may use Author mode for template and Context Entry maintenance.
 
 ### Activities At A Glance
 
-1. Create Profile
-This captures association context used throughout templates and expression-based content.
-
-2. Create Document Or Template
-Users select a publication/template or create new template content depending on mode.
-
-3. Edit
-Users edit markdown content and expression-driven content. In author workflows, this includes Context Entry-aware authoring.
-
-4. Publish
-Users produce deliverables in target formats.
-
-5. Context Entry Operations
-Authors/operators maintain source citations, run verification checks, review suggested updates, and apply accepted Context Entry changes.
+01. Create Profile
+   This captures association context used throughout templates and expression-based content.
+02. Create Document Or Template
+   Users select a publication/template or create new template content depending on mode.
+03. Edit
+   Users edit markdown content and expression-driven content. In author workflows, this includes Context Entry-aware authoring.
+04. Publish
+   Users produce deliverables in target formats.
+05. Context Entry Operations
+   Authors/operators maintain source citations, run verification checks, review suggested updates, and apply accepted Context Entry changes.
 
 ### Why Context Entries Belong In This User Guide
 
 Context Entry work is not an isolated side system. It is part of real template-authoring and document-quality workflows. Authors and attorneys often need to combine three tasks in one session:
 
-1. edit template structure
-2. adjust variables/functions and expression behavior
-3. maintain Context Entry content and source validity
+01. edit template structure
+02. adjust variables/functions and expression behavior
+03. maintain Context Entry content and source validity
 
 Because these tasks overlap in audience and execution, Jurisdiction Context Engine workflows are integrated as chapters in this overall guide rather than maintained as a disconnected user manual.
 
@@ -112,9 +108,9 @@ Even inside Author mode, specific actions remain permission-gated.
 
 In practical terms:
 
-1. Some users may maintain legal content but not system-level baseline content.
-2. Some users may review and approve changes at author layer only.
-3. Some users may have elevated rights for system-layer maintenance tasks.
+01. Some users may maintain legal content but not system-level baseline content.
+02. Some users may review and approve changes at author layer only.
+03. Some users may have elevated rights for system-layer maintenance tasks.
 
 When an action is unavailable, check mode and permission context before diagnosing the workflow as broken.
 
@@ -130,24 +126,24 @@ For this reason, treat profile entry as controlled authoring work, not data entr
 
 ### Recommended Profile Workflow
 
-1. Complete required fields first, then complete high-impact optional fields.
-2. Review profile values with a second pass before generating documents.
-3. Regenerate or preview representative documents after significant profile updates.
-4. Re-check any template output sections that rely on conditional expressions.
+01. Complete required fields first, then complete high-impact optional fields.
+02. Review profile values with a second pass before generating documents.
+03. Regenerate or preview representative documents after significant profile updates.
+04. Re-check any template output sections that rely on conditional expressions.
 
 ### Common Profile Mistakes
 
-1. Entering placeholder values and forgetting to replace them before publication.
-2. Treating profile values as static even when board structure or association facts change.
-3. Assuming all output changes are template errors when profile values are actually the source.
+01. Entering placeholder values and forgetting to replace them before publication.
+02. Treating profile values as static even when board structure or association facts change.
+03. Assuming all output changes are template errors when profile values are actually the source.
 
 ### Profile Maintenance Discipline
 
 Use a simple maintenance cadence:
 
-1. validate profile before major publishing cycles
-2. update profile after governance changes (board size, policy structures, association details)
-3. re-test affected documents and templates after updates
+01. validate profile before major publishing cycles
+02. update profile after governance changes (board size, policy structures, association details)
+03. re-test affected documents and templates after updates
 
 This keeps template output dependable and reduces last-minute publish failures.
 
@@ -157,7 +153,7 @@ Context Entries should be integrated as a chapter in this overall user guide, no
 
 Current chapter draft content is maintained at:
 
-- [Context Entries User Guide Chapter Draft](../administrator_guide/02_Context_Entries_User_Guide.md)
+* [Context Entries User Guide Chapter Draft](../administrator_guide/02_Context_Entries_User_Guide.md)
 
 That chapter should be merged into this guide once the app-wide chapter sequence is finalized.
 
@@ -167,36 +163,41 @@ Use this quick checklist when validating `ifThenElse(cond1, value1, cond2, value
 
 ### Core Behavior Checks
 
-1. First true condition wins.
-Example: `{ifThenElse(1 == 1, "A", 2 == 2, "B", "Z")}`
-Expected: `A`
+01. First true condition wins.
+   Example: `{ifThenElse(1 == 1, "A", 2 == 2, "B", "Z")}`
 
-2. Second condition used when first is false.
-Example: `{ifThenElse(1 == 2, "A", 2 == 2, "B", "Z")}`
-Expected: `B`
+   Expected: `A`
 
-3. Else value used when no condition matches.
-Example: `{ifThenElse(1 == 2, "A", 2 == 3, "B", "Z")}`
-Expected: `Z`
+02. Second condition used when first is false.
+   Example: `{ifThenElse(1 == 2, "A", 2 == 2, "B", "Z")}`
 
-4. No else value returns empty string when no condition matches.
-Example: `{ifThenElse(1 == 2, "A", 2 == 3, "B")}`
-Expected: empty output
+   Expected: `B`
 
-5. Optional single-pair form works.
-Example: `{ifThenElse(num_homes > 0, "Has homes")}`
-Expected: `Has homes` if true, empty if false
+03. Else value used when no condition matches.
+   Example: `{ifThenElse(1 == 2, "A", 2 == 3, "B", "Z")}`
+
+   Expected: `Z`
+
+04. No else value returns empty string when no condition matches.
+   Example: `{ifThenElse(1 == 2, "A", 2 == 3, "B")}`
+
+   Expected: empty output
+05. Optional single-pair form works.
+   Example: `{ifThenElse(num_homes > 0, "Has homes")}`
+
+   Expected: `Has homes` if true, empty if false
 
 ### HOA-Focused Examples
 
-1. State branching:
-`{ifThenElse(state_abbr == "CA", "Davis-Stirling", state_abbr == "FL", "Florida statutes", "state law")}`
+01. State branching:
+ `{ifThenElse(state_abbr == "CA", "Davis-Stirling", state_abbr == "FL", "Florida statutes", "state law")}`
 
-2. Size tiering:
-`{ifThenElse(num_homes >= 500, "Large", num_homes >= 150, "Medium", "Small")}`
+02. Size tiering:
+ `{ifThenElse(num_homes >= 500, "Large", num_homes >= 150, "Medium", "Small")}`
 
-3. Nested conditional:
-`{ifThenElse(pools > 0, ifThenElse(num_homes > 200, "Large pool community", "Pool community"), "No pool")}`
+03. Nested conditional:
+ `{ifThenElse(pools > 0, ifThenElse(num_homes > 200, "Large pool community", "Pool community"), "No pool")}`
+
 ### Chapter 6: Publish And Output Management
 
 The Publish area is where you choose an output format, set document properties, configure optional features like a cover page, and produce your final file. The steps below walk through each part.
@@ -207,9 +208,9 @@ The Publish area is where you choose an output format, set document properties, 
 
 When you click Publish, you will see options to generate your document as a PDF, Word file, or HTML preview. Choose the format that matches your intended use:
 
-- PDF — for sharing a final read-only document, printing, or binder inserts.
-- Word (.docx) — for sharing a document that others may still need to edit or annotate.
-- HTML — for a browser-viewable proof or online sharing.
+* PDF — for sharing a final read-only document, printing, or binder inserts.
+* Word (.docx) — for sharing a document that others may still need to edit or annotate.
+* HTML — for a browser-viewable proof or online sharing.
 
 The system processes your current document and profile together to produce the output. You do not need to set up anything special for most documents; the defaults work for standard use.
 
@@ -221,25 +222,25 @@ Your published document can include a cover page that fills the first page with 
 
 **How to add or change a cover:**
 
-1. In the Publish area, open Publication Properties.
-2. Find the Cover section and make sure **Include cover** is checked. If it is unchecked, no cover will appear in your output even if one is saved.
-3. Click **Select Cover**.
-4. A panel opens showing available cover images. Click the thumbnail of the cover you want.
-5. After clicking, look at the green status line just below the cover controls. It should now show the name of the file you chose, for example:
+01. In the Publish area, open Publication Properties.
+02. Find the Cover section and make sure **Include cover** is checked. If it is unchecked, no cover will appear in your output even if one is saved.
+03. Click **Select Cover**.
+04. A panel opens showing available cover images. Click the thumbnail of the cover you want.
+05. After clicking, look at the green status line just below the cover controls. It should now show the name of the file you chose, for example:
    - *Saved cover: cover-example-2.png*
-6. If the status line does not update, try clicking the cover thumbnail again.
-7. Click **Save Publication Properties** to save your choice.
-8. Publish your document. The selected cover will appear as page 1.
+06. If the status line does not update, try clicking the cover thumbnail again.
+07. Click **Save Publication Properties** to save your choice.
+08. Publish your document. The selected cover will appear as page 1.
 
 > **Important:** Saving Publication Properties is required. If you select a cover and close the window without saving, your selection will not be remembered.
 
 **If the wrong cover still appears in your output:**
 
-1. Open Publication Properties.
-2. Click Select Cover and click the correct thumbnail again.
-3. Confirm the status line updates.
-4. Save Publication Properties.
-5. Publish again.
+01. Open Publication Properties.
+02. Click Select Cover and click the correct thumbnail again.
+03. Confirm the status line updates.
+04. Save Publication Properties.
+05. Publish again.
 
 ---
 
@@ -249,15 +250,15 @@ Authors have the same cover selection ability as normal users, plus the ability 
 
 **How to add or change a cover in Author Mode:**
 
-1. Make sure you are in Author Mode.
-2. Open Publish and then Publication Properties.
-3. In the Cover section, check **Include cover**.
-4. Click **Select Cover**.
-5. The panel shows two sections: covers already saved for this template (at the top), and shared cover designs you can draw from (below).
-6. Click the thumbnail of the cover you want.
-7. If you need to edit the cover design before using it, use the cover editing controls, make your changes, and then save the cover using the **Save Cover** button.
-8. Confirm the green status line shows your intended cover file.
-9. Click **Save Publication Properties**.
+01. Make sure you are in Author Mode.
+02. Open Publish and then Publication Properties.
+03. In the Cover section, check **Include cover**.
+04. Click **Select Cover**.
+05. The panel shows two sections: covers already saved for this template (at the top), and shared cover designs you can draw from (below).
+06. Click the thumbnail of the cover you want.
+07. If you need to edit the cover design before using it, use the cover editing controls, make your changes, and then save the cover using the **Save Cover** button.
+08. Confirm the green status line shows your intended cover file.
+09. Click **Save Publication Properties**.
 10. Publish and check that page 1 of the output is your intended cover.
 
 > **Author tip:** After selecting or editing a cover, always confirm the status line before saving. This prevents accidentally publishing with an older cover design that was previously saved for the same template.
@@ -270,36 +271,41 @@ The system looks for a cover file in a specific order. If it cannot find a usabl
 
 **In Normal Mode**, the system checks in this order:
 
-1. The cover you selected and saved in Publication Properties for this specific document.
-2. Cover files stored in the document's own cover folder:
-   `docs_factory/userfiles/{assn_ID}/documents/{Document_Name}/cover/`
-3. Cover templates you have saved to your user library:
-   `docs_factory/userfiles/{assn_ID}/cover_templates/`
-4. Shared global cover templates (last resort):
-   `docs_factory/publications/cover_templates/`
+01. The cover you selected and saved in Publication Properties for this specific document.
+02. Cover files stored in the document's own cover folder:
+ `docs_factory/userfiles/{assn_ID}/documents/{Document_Name}/cover/`
+
+03. Cover templates you have saved to your user library:
+ `docs_factory/userfiles/{assn_ID}/cover_templates/`
+
+04. Shared global cover templates (last resort):
+ `docs_factory/publications/cover_templates/`
 
 **In Author Mode**, the system checks in this order:
 
-1. The cover you selected and saved in Publication Properties for this specific template or document.
-2. Cover files in the template's own cover folder (preferred location):
-   `docs_factory/authorfiles/{author_ID}/templates/{Template_Name}/cover/`
-3. Cover templates you have saved to your author template library:
-   `docs_factory/authorfiles/{author_ID}/cover_templates/`
-4. Shared global cover templates (last resort):
-   `docs_factory/publications/cover_templates/`
+01. The cover you selected and saved in Publication Properties for this specific template or document.
+02. Cover files in the template's own cover folder (preferred location):
+ `docs_factory/authorfiles/{author_ID}/templates/{Template_Name}/cover/`
+
+03. Cover templates you have saved to your author template library:
+ `docs_factory/authorfiles/{author_ID}/cover_templates/`
+
+04. Shared global cover templates (last resort):
+ `docs_factory/publications/cover_templates/`
 
 **What this means in practice:**
 
-- Keep the covers you want for a given document or template in the document/template's own `cover/` folder. That ensures the right cover is found first.
-- If you have covers with similar names in multiple locations, the one found earliest in the order above wins, which can cause confusion.
-- If no usable cover file is found at any level, no cover page is added, even if Include cover is checked.
+* Keep the covers you want for a given document or template in the document/template's own `cover/` folder. That ensures the right cover is found first.
+* If you have covers with similar names in multiple locations, the one found earliest in the order above wins, which can cause confusion.
+* If no usable cover file is found at any level, no cover page is added, even if Include cover is checked.
 
 **For full step-by-step detail and additional troubleshooting, see the standalone cover guides:**
 
-- [Normal User Cover Guide](./Cover_System/Cover_User_Guide_Normal_Mode.md)
-- [Author Mode Cover Guide](./Cover_System/Cover_User_Guide_Author_Mode.md)
+* [Normal User Cover Guide](./Cover_System/Cover_User_Guide_Normal_Mode.md)
+* [Author Mode Cover Guide](./Cover_System/Cover_User_Guide_Author_Mode.md)
 
 ---
+
 ## Drafting Roadmap For Remaining Chapters
 
 ### Chapter 4: Create Document Or Create Template
@@ -322,9 +328,9 @@ Describe format choices, validation expectations, and output troubleshooting pat
 
 Integrate and refine the legal insert chapter draft material into three chapters:
 
-1. fundamentals and insert semantics
-2. source maintenance and verification
-3. review/apply lifecycle and decision quality
+01. fundamentals and insert semantics
+02. source maintenance and verification
+03. review/apply lifecycle and decision quality
 
 ### Chapter 10: Troubleshooting And Recovery
 
@@ -340,4 +346,4 @@ User-facing workflows stay in this guide.
 
 Implementation architecture, resolver behavior, endpoint contracts, cache/audit internals, and maintenance guidance for coders remain in:
 
-- [Jurisdiction Context Engine Technical Guide](../administrator_guide/01_Technical_Guide.md)
+* [Jurisdiction Context Engine Technical Guide](../administrator_guide/01_Technical_Guide.md)

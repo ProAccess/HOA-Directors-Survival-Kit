@@ -54,6 +54,7 @@ _Archived items/
 ~$*.*
 *deprecated*.*
 Documentation
+Debug log.txt
 
 # Additional patterns for test and copy files
 *copy*.php
@@ -86,6 +87,9 @@ docs_factory/userfiles/
 # Test/dev author accounts — keep only the canonical template library (author 1, OUR_AUTHOR_ID)
 docs_factory/authorfiles/*
 !docs_factory/authorfiles/1/
+
+# Publications data directories
+docs_factory/publications/
 
 # Composer dependencies (server runs `composer install --no-dev --optimize-autoloader`)
 /vendor/

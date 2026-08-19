@@ -2,14 +2,9 @@
 
 /**
  * Refresh Author Session
- * 
- * PURPOSE: Session recovery utility for author_id compatibility
- * STATUS: Active utility - maintains session integrity after system changes
- * 
- * Updates $_SESSION['author_id'] from uid if it's missing
- * This ensures compatibility after the author_id simplification
- * 
- * Called by: Author mode initialization and session management
+ *
+ * Canonical location under docs_factory/utilities.
+ * Updates $_SESSION['author_id'] from uid if missing/stale.
  */
 
 session_start();
@@ -26,7 +21,7 @@ try {
     }
 
     // Include database connection
-    include_once("hoa_kit_db.php");
+    include_once(__DIR__ . '/../../hoa_kit_db.php');
 
     // Get user email from session
     $user_email = $_SESSION['user_email'] ?? null;

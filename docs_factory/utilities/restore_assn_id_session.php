@@ -2,14 +2,9 @@
 
 /**
  * Restore Association ID to Session
- * 
- * PURPOSE: Session recovery utility for assn_ID persistence
- * STATUS: Active utility - restores assn_ID from localStorage to PHP session
- * 
- * Restores $_SESSION['assn_ID'] from client-side localStorage when session expires
- * This ensures persistence across session timeouts while maintaining security
- * 
- * Called by: JavaScript on page load when assn_ID is missing from session
+ *
+ * Canonical location under docs_factory/utilities.
+ * Restores $_SESSION['assn_ID'] from client-side localStorage value.
  */
 
 session_start();
@@ -37,9 +32,7 @@ try {
         exit;
     }
 
-    // `user_info` does not store assn_ID, so restoration cannot be verified via DB lookup.
-    // Restore the client-held association identifier back into the active session after
-    // lightweight format validation so normal-mode file operations can resolve their base path.
+    // user_info does not store assn_ID; rely on lightweight format validation.
     if (!preg_match('/^[A-Za-z0-9_-]{8,64}$/', $assn_ID)) {
         echo json_encode([
             'success' => false,
