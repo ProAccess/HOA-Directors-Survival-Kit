@@ -61,7 +61,7 @@ user-generated data, not code — need their own backup strategy, separate from 
    regardless of include order/depth. Fallbacks match prior hardcoded values. `.env` 's
 `DB_PASSWORD` was blank (didn't match the working `root` password) — fixed. MySQL
    password rotation still outstanding (do before going live).
-2. **Done (2026-08-06)** — `git rm -r --cached certs/` (files remain on disk),  `certs/`
+2. **Done (2026-08-06)** — `git rm -r --cached certs/` (files remain on disk),   `certs/`
    added to `.gitignore` . Cert is a MAMP PRO self-signed local dev cert (CN=proaccess, 
    issued by `MAMP_PRO_Root_CA` ) — not reused in production, so rotation isn't critical; 
    production will get its own cert (e.g. Let's Encrypt) from the real ISP host.
@@ -78,19 +78,23 @@ user-generated data, not code — need their own backup strategy, separate from 
    - `docs_factory/utilities/.htaccess` : **cannot** blanket-deny — many scripts in this
 
      folder ( `file_functions.php` , `package_zip.php` , `check_author_privileges.php` ,
-`publish_to_catalog.php` , `submit_package_to_admin.php` ,
-`submit_self_publish_to_admin.php` , `submit_template.php` , `sync_author_mode.php` ,
+
+`publish_to_catalog.php` , `submit_package_to_admin.php` , 
+`submit_self_publish_to_admin.php` , `submit_template.php` , `sync_author_mode.php` , 
 `legal_maint.php` ) are hit directly by the app's `fetch()` calls. Instead, added a
 `FilesMatch` deny-list for the 9 confirmed CLI-only scripts (identified by their own
+
      "run with MAMP's PHP" usage comments): `build_ca_rewrite_evidence_bundle.php` ,
-`composition_selftest.php` , `import_priority1_queue_to_rules.php` ,
-`report_source_research_progress.php` , `sync_guide_status.php` ,
-`test_governing_extraction.php` , `validate_ai_research_output_csv.php` ,
+
+`composition_selftest.php` , `import_priority1_queue_to_rules.php` , 
+`report_source_research_progress.php` , `sync_guide_status.php` , 
+`test_governing_extraction.php` , `validate_ai_research_output_csv.php` , 
 `verify_ca_source_access.php` , `verify_jurisdiction_source_access.php` .
 
    - Caveat: `.htaccess` only works if the host has `AllowOverride All` (or at least
 
 `AuthConfig` / `FileInfo` / `Limit` ) and `mod_rewrite` / `mod_authz_core` enabled — verify
+
      on the real ISP host; a `public/` docroot restructure remains the more robust
      long-term fix and is still worth doing before going live.
 
@@ -102,7 +106,7 @@ user-generated data, not code — need their own backup strategy, separate from 
 `pages/profiler_form damaged.php` , `pages/publish copy dec 9.php` , 
 `pages/generate 25-11-19.php` , the 10 `formfields copy N.json` files, 
 `docs_factory/index current bad.php` .
-* Root clutter: `composer.phar`,  `due-diligence.jpg`,  `facelift.log`,  `pandoc-stack.log`, 
+* Root clutter: `composer.phar`,   `due-diligence.jpg`,   `facelift.log`,   `pandoc-stack.log`, 
 `error` , `convert_conditionals.py` , `convert_ternaries.py` , `BUG_REPORT_2024-12-09.md` , 
 `CLEANUP_PLAN.md` .
 * `docs_factory/Source from original kit nocopy/` (14 MB).
@@ -213,7 +217,7 @@ until migration is complete. Revisit later if repeated clone/deploy time becomes
 3. **Done (2026-08-06)** — Verified in the built `hoa-web-test` image with
 `APP_ENV=production` : `display_errors=0` , `log_errors=1` . Logic already existed
    in `config.php` (~line 919) from an earlier session; just confirmed at runtime.
-4. **Done (2026-08-06)** — Confirmed `userfiles/`,  `authorfiles/`,  `gendocs/` are
+4. **Done (2026-08-06)** — Confirmed `userfiles/`,   `authorfiles/`,  `gendocs/` are
    writable by `www-data` and nothing else is ( `docs_factory/src/` , `vendor/`
 
    correctly denied). **Found and fixed a real bug in the process**: the local
@@ -295,21 +299,40 @@ planning docs.
 Assumption: web root on VPS is `/var/www/html/` .
 If your actual docroot differs, replace that path in all commands.
 
+Preferred method (wrapper script in repo root):
+
+```bash
+cd /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit
+./deploy.sh --dry-run
+./deploy.sh --live
+```
+
+Wrapper notes:
+* `deploy.sh` resolves `deploy-exclude.txt` by absolute path to avoid cwd-related
+  "exclude file not found" errors.
+* Override defaults when needed:
+
+```bash
+DEPLOY_HOST=root@104.250.109.41 DEPLOY_PATH=/var/www/html/ ./deploy.sh --dry-run
+```
+
 1. Dry run (required first):
 
 ```bash
+cd /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit
 rsync -avzn --delete \
-  --exclude-from=deploy-exclude.txt \
-  /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/ \
+  --exclude-from="$(pwd)/deploy-exclude.txt" \
+  ./ \
   root@104.250.109.41:/var/www/html/
 ```
 
 2. Deploy (real sync):
 
 ```bash
+cd /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit
 rsync -avz --delete \
-  --exclude-from=deploy-exclude.txt \
-  /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/ \
+  --exclude-from="$(pwd)/deploy-exclude.txt" \
+  ./ \
   root@104.250.109.41:/var/www/html/
 ```
 
@@ -342,3 +365,16 @@ ssh root@104.250.109.41 "chown -R www-data:www-data /var/www/html/docs_factory/u
 * Keep `.env` off git; provision it manually on VPS with restrictive permissions.
 * Validate app smoke tests after deploy: profile load/save, author mode profile switch, 
   create/edit/publish, and one PDF + one DOCX render.
+
+### Post-deploy verification checklist (quick)
+
+1. Login works and session timer continues to ping (no console 404/403 on session endpoints).
+2. Normal mode loads last-used profile as expected.
+3. Author mode switch succeeds and selected test profile data populates fields.
+4. Publish flow renders at least one DOCX and one PDF.
+5. Author-published templates under `docs_factory/publications/` remain unchanged after deploy.
+
+### Endpoint placement note (current)
+
+`refresh_author_session.php` and `restore_assn_id_session.php` are now canonical under
+`docs_factory/utilities/`. Legacy root wrappers were removed during pre-release cleanup.
