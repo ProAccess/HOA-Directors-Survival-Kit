@@ -19,12 +19,15 @@ Rewriting every document by hand for every jurisdiction does not scale. Instead,
 ## The Five Ideas You Need Before Anything Else Makes Sense
 
 ### 1. A Context Entry is one reusable piece of legal content
+
 A Context Entry is a short piece of publication-ready text about one specific topic — for example, "how often the board must hold open meetings" or "what must be disclosed before a unit sale." It is written so it can be dropped into any generated document and read naturally, without further editing. On disk, each Context Entry is one plain file named after its topic, for example `notice_requirement.md` — there is no separate "brief" vs "full" file for the same topic.
 
 ### 2. Every Context Entry belongs to one topic, and topics come from one fixed list
-The system does not invent topics on the fly. There is a single governed list of topics and subtopics (fiduciary duty, open meetings, elections, assessments, architectural review, disclosures, and so on), stored in one file: `manifest.json`. Every Context Entry is filed under one of these topic keys, and every jurisdiction can have at most one Context Entry per topic. See the [Topic/Subtopic Taxonomy Guide](Topic_Subtopic_Taxonomy_Guide.md) for how that list is maintained.
+
+The system does not invent topics on the fly. There is a single governed list of topics and subtopics (fiduciary duty, open meetings, elections, assessments, architectural review, disclosures, and so on), stored in one file: `manifest.json` . Every Context Entry is filed under one of these topic keys, and every jurisdiction can have at most one Context Entry per topic. See the [Topic/Subtopic Taxonomy Guide](Topic_Subtopic_Taxonomy_Guide.md) for how that list is maintained.
 
 ### 3. Content is organized by jurisdiction, and jurisdictions fall back gracefully
+
 Each Context Entry lives under a jurisdiction key such as `us/ca` (California), `us/default` (a US-wide rule when no state-specific rule applies), or `global/default` (a general best-practice fallback for anywhere in the world). When a document is generated, the system looks for the HOA's own jurisdiction first. If that specific Context Entry does not exist yet, it falls back in this order:
 
 1. The HOA's specific jurisdiction (for example `us/ca`)
@@ -34,10 +37,12 @@ Each Context Entry lives under a jurisdiction key such as `us/ca` (California), 
 This is why the library can be incomplete for a new jurisdiction and the app still produces a usable document — it just leans on broader guidance until local content is written.
 
 ### 4. Content has two layers: system and author
+
 **System-layer** content is the shared baseline everyone starts from. **Author-layer** content is a local override an individual template author can add without changing the shared baseline for everyone else. Keeping these separate means one author's experiment can never silently break another author's templates. See [Layer Separation](Technical_Guide.md#layer-separation) in the Technical Guide.
 
 ### 5. A template pulls in a Context Entry with one function call
-Inside a template file, an author writes something like `[insert("meetings/open_meeting_notice")]` (older templates may show `contextTopic(...)`). At generation time, the system resolves that topic key through the fallback chain above, and substitutes the winning Context Entry's text into the document. That is the entire mechanism that makes the same template produce different, jurisdiction-correct wording for a California HOA versus a Texas HOA.
+
+Inside a template file, an author writes something like `[insert("meetings/open_meeting_notice")]` (older templates may show `contextTopic(...)` ). At generation time, the system resolves that topic key through the fallback chain above, and substitutes the winning Context Entry's text into the document. That is the entire mechanism that makes the same template produce different, jurisdiction-correct wording for a California HOA versus a Texas HOA.
 
 ## How New Legal Content Actually Gets Into The System
 
@@ -62,9 +67,9 @@ Everything above is shared jurisdiction content, common to every HOA in that sta
 | --- | --- |
 | Jurisdiction Context Engine | The overall subsystem that stores and resolves jurisdiction-specific legal content for templates. |
 | Context Entry | One reusable, publication-ready piece of legal guidance text for one topic in one jurisdiction. |
-| Topic / Subtopic | The governed category a Context Entry is filed under (for example `meetings/open_meeting_notice`), defined in `manifest.json`. |
-| Jurisdiction key | A code identifying where a Context Entry applies, such as `us/ca`, `us/default`, or `global/default`. |
-| Fallback chain | The order the system searches for content: specific jurisdiction, then `us/default`, then `global/default`. |
+| Topic / Subtopic | The governed category a Context Entry is filed under (for example `meetings/open_meeting_notice` ), defined in `manifest.json` . |
+| Jurisdiction key | A code identifying where a Context Entry applies, such as `us/ca` , `us/default` , or `global/default` . |
+| Fallback chain | The order the system searches for content: specific jurisdiction, then `us/default` , then `global/default` . |
 | System layer | The shared baseline content layer used by all templates unless explicitly overridden. |
 | Author layer | A template author's local override of system content, without changing the shared baseline. |
 | Source | A citation plus URL identifying the legal authority (or best-practice reference) behind a Context Entry. |
@@ -76,6 +81,6 @@ Everything above is shared jurisdiction content, common to every HOA in that sta
 
 ## Where To Go Next
 
-- Operating the Sources tab day to day, reviewing suggestions, applying changes: [Context Entries User Guide](Context_Entries_User_Guide.md)
-- Architecture, resolver behavior, and safe-change rules for maintainers: [Technical Guide](Technical_Guide.md)
-- Expanding coverage to a new state or country: [Rollout Workflow](Rollout_Workflow.md)
+* Operating the Sources tab day to day, reviewing suggestions, applying changes: [Context Entries User Guide](Context_Entries_User_Guide.md)
+* Architecture, resolver behavior, and safe-change rules for maintainers: [Technical Guide](Technical_Guide.md)
+* Expanding coverage to a new state or country: [Rollout Workflow](Rollout_Workflow.md)
