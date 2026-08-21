@@ -645,7 +645,7 @@ class TemplateExpressionHandler
                 return '';
             }
 
-            $base = $this->legalResolver->content((string)$topicKey, $jKey, 'insert');
+            $base = $this->legalResolver->content((string)$topicKey, $jKey);
 
             if (trim((string)$base) === '') {
                 $this->appendInsertTrace([

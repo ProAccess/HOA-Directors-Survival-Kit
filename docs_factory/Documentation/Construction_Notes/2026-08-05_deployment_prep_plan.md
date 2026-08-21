@@ -62,7 +62,7 @@ user-generated data, not code — need their own backup strategy, separate from 
    regardless of include order/depth. Fallbacks match prior hardcoded values. `.env` 's
    `DB_PASSWORD` was blank (didn't match the working `root` password) — fixed. MySQL
    password rotation still outstanding (do before going live).
-2. **Done (2026-08-06)** — `git rm -r --cached certs/` (files remain on disk),   `certs/`
+2. **Done (2026-08-06)** — `git rm -r --cached certs/` (files remain on disk),     `certs/`
    added to `.gitignore` . Cert is a MAMP PRO self-signed local dev cert (CN=proaccess,
    issued by `MAMP_PRO_Root_CA` ) — not reused in production, so rotation isn't critical;
    production will get its own cert (e.g. Let's Encrypt) from the real ISP host.
@@ -76,8 +76,8 @@ user-generated data, not code — need their own backup strategy, separate from 
 `.git/ .github/ .vscode/ vendor/ node_modules/ certs/ database/ Connections/` via
 `mod_rewrite` .
 
-- `docs_factory/src/.htaccess` : blanket deny — PSR-4 classes only, never URL-called.
-- `docs_factory/utilities/.htaccess` : **cannot** blanket-deny — many scripts in this
+* `docs_factory/src/.htaccess` : blanket deny — PSR-4 classes only, never URL-called.
+* `docs_factory/utilities/.htaccess` : **cannot** blanket-deny — many scripts in this
 
   folder ( `file_functions.php` , `package_zip.php` , `check_author_privileges.php` ,
 
@@ -93,7 +93,7 @@ user-generated data, not code — need their own backup strategy, separate from 
 `test_governing_extraction.php` , `validate_ai_research_output_csv.php` ,
 `verify_ca_source_access.php` , `verify_jurisdiction_source_access.php` .
 
-- Caveat: `.htaccess` only works if the host has `AllowOverride All` (or at least
+* Caveat: `.htaccess` only works if the host has `AllowOverride All` (or at least
 
 `AuthConfig` / `FileInfo` / `Limit` ) and `mod_rewrite` / `mod_authz_core` enabled — verify
 
@@ -108,7 +108,7 @@ user-generated data, not code — need their own backup strategy, separate from 
   `pages/profiler_form damaged.php` , `pages/publish copy dec 9.php` ,
   `pages/generate 25-11-19.php` , the 10 `formfields copy N.json` files,
   `docs_factory/index current bad.php` .
-* Root clutter: `composer.phar`,   `due-diligence.jpg`,   `facelift.log`,   `pandoc-stack.log`,
+* Root clutter: `composer.phar`,     `due-diligence.jpg`,     `facelift.log`,     `pandoc-stack.log`,
   `error` , `convert_conditionals.py` , `convert_ternaries.py` , `BUG_REPORT_2024-12-09.md` ,
   `CLEANUP_PLAN.md` .
 * `docs_factory/Source from original kit nocopy/` (14 MB).
@@ -221,7 +221,7 @@ until migration is complete. Revisit later if repeated clone/deploy time becomes
 3. **Done (2026-08-06)** — Verified in the built `hoa-web-test` image with
    `APP_ENV=production` : `display_errors=0` , `log_errors=1` . Logic already existed
    in `config.php` (~line 919) from an earlier session; just confirmed at runtime.
-4. **Done (2026-08-06)** — Confirmed `userfiles/`,   `authorfiles/`,  `gendocs/` are
+4. **Done (2026-08-06)** — Confirmed `userfiles/`,     `authorfiles/`,  `gendocs/` are
    writable by `www-data` and nothing else is ( `docs_factory/src/` , `vendor/`
 
    correctly denied). **Found and fixed a real bug in the process**: the local
@@ -299,6 +299,40 @@ planning docs.
 5. Continue excluding `docs_factory/authorfiles/` in the main sync; optionally run a
    second targeted sync for canonical author seed content ( `authorfiles/1` ) if needed.
 
+### Exclusion rule semantics (important)
+
+Use different mental models for Docker/Git ignores vs rsync excludes:
+
+1. `.dockerignore` supports negation with `!` (same idea as gitignore).
+   Example in this repo:
+
+* `docs_factory/authorfiles/*` excludes immediate children of `authorfiles/`
+* `!docs_factory/authorfiles/1/` re-includes that one subdirectory as an exception
+* If you need to be explicit about recursive contents, also add
+  `!docs_factory/authorfiles/1/**`
+
+2. `.gitignore` supports negation with `!`.
+   Same caveat as standard gitignore rules: if a parent directory was excluded by a broader
+   rule, you may need to un-ignore parent path components as well so git can descend and
+   discover the re-included target.
+3. `rsync --exclude-from=deploy-exclude.txt` does **not** treat `!` as a negation operator.
+   In rsync exclude files, `!` is not the git-style "unexclude" syntax.
+4. For rsync exceptions, use ordered include/exclude rules (or a filter file), e.g.:
+
+```bash
+rsync -avz --delete \
+  --include='docs_factory/authorfiles/1/***' \
+  --exclude='docs_factory/authorfiles/***' \
+  --exclude-from="$(pwd)/deploy-exclude.txt" \
+  ./ root@104.250.109.41:/var/www/html/
+```
+
+Practical rule of thumb:
+
+* `!` exceptions are valid in `.gitignore` and `.dockerignore`.
+* For rsync, express exceptions using `--include`/`--exclude` order (or `--filter` rules),
+  not `!` in an exclude file.
+
 ### VPS deploy command set (host: `root@104.250.109.41` )
 
 Assumption: web root on VPS is `/var/www/html/` .
@@ -333,14 +367,6 @@ rsync -avzn --delete \
 ```
 
 2. Deploy (real sync):
-
-```bash
-cd /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit
-rsync -avz --delete \
-  --exclude-from="$(pwd)/deploy-exclude.txt" \
-  ./ \
-  root@104.250.109.41:/var/www/html/
-```
 
 3. Optional canonical author seed sync (`authorfiles/1` only):
 
@@ -379,8 +405,3 @@ ssh root@104.250.109.41 "chown -R www-data:www-data /var/www/html/docs_factory/u
 3. Author mode switch succeeds and selected test profile data populates fields.
 4. Publish flow renders at least one DOCX and one PDF.
 5. Author-published templates under `docs_factory/publications/` remain unchanged after deploy.
-
-### Endpoint placement note (current)
-
-`refresh_author_session.php` and `restore_assn_id_session.php` are now canonical under
-`docs_factory/utilities/`. Legacy root wrappers were removed during pre-release cleanup.

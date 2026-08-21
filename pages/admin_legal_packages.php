@@ -26,7 +26,7 @@ ini_set('display_errors', 1);
 if (session_status() === PHP_SESSION_NONE) session_start();
 
 include_once("../docs_factory/config.php");
-include_once("../hoa_kit_db.php");
+include_once("../Connections/hoa_kit_db.php");
 
 // ---- Auth: admin role, OR any user with legal-maint or system-legal-maint ----
 // NOTE: admin.php (user management, site stats) remains admin-role-only.
@@ -476,24 +476,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             transform: scale(1.5);
         }
 
-        /* Spinner sits beside the first line, not above or inline with wrapped text. */
-        .verify-narrative {
-            display: flex;
-            align-items: flex-start;
-            justify-content: flex-end;
-            gap: 18px;
-        }
-
-        .verify-narrative>.verify-spinner {
-            flex: 0 0 auto;
-            margin-top: 7px;
-        }
-
-        /* scale() does not grow the layout box, so the gap above absorbs the overflow. */
-        .verify-narrative>.verify-spinner.fa-spinner.fa-spin {
-            transform: scale(2.25);
-        }
-
         .lp-source-card.verify-active {
             border: 2px solid #2e86de;
             box-shadow: 0 0 0 2px rgba(46, 134, 222, 0.2);
@@ -855,11 +837,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             border-radius: 4px;
         }
 
-        .lp-ref-resolved.section .content {
-            border-left-color: #5b8c5a;
-            background: #eef8ee;
-        }
-
         .lp-ref-resolved.missing .content {
             border-left-color: #d4ac0d;
             background: #fff8e1;
@@ -1128,12 +1105,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" data-toggle="tab" href="#tab-manifest-guidance" role="tab"
-                    title="Edit global defaults and topic category defaults for Context Entry guidance, and open topic-level guidance overrides when needed.">
-                    <i class="fa fa-list-alt"></i> Edit Guidance Defaults
-                </a>
-            </li>
-            <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-cache" role="tab"
                     title="Inspect cached legal-maintenance artifacts and clear them when you need a clean rerun without changing content files.">
                     <i class="fa fa-database"></i> Cache
@@ -1231,7 +1202,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
                     <div style="min-width:220px;max-width:320px;flex:1">
                         <label for="coverageTopicFilter" class="mb-1"><strong>Topic filter:</strong></label>
-                        <input id="coverageTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosures">
+                        <input id="coverageTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosure">
                     </div>
                 </div>
                 <div id="coverageSummary" class="d-flex flex-wrap mb-3" style="gap:10px"></div>
@@ -1260,7 +1231,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
                     <div style="min-width:220px;max-width:320px;flex:1">
                         <label for="ecTopicFilter" class="mb-1"><strong>Topic filter:</strong></label>
-                        <input id="ecTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosures">
+                        <input id="ecTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosure">
                     </div>
                     <div class="ml-auto d-flex" style="gap:6px">
                         <button class="btn btn-sm btn-outline-primary" data-toggle="modal" data-target="#addTopicSubtopicModal" title="Add a new Topic/Subtopic identifier to the Jurisdiction Context Engine taxonomy and seed optional composition guidance.">
@@ -1380,7 +1351,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div id="ecSynthesisScopeSummary" class="text-muted mt-2" style="font-size:0.85em">Scope: All (0 Topic/Subtopics)</div>
                     <div id="ecLangStatus" style="font-size:0.85em;margin-top:6px"></div>
                     <div id="ecLangLoadNote" class="text-muted" style="font-size:0.82em;margin-top:2px"></div>
-                    <div id="ecLangCheckPanelHostWrap" style="margin-top:8px; margin-left:14px;"></div>
+                    <div id="ecLangCheckPanelHostWrap" style="margin-top:8px"></div>
                 </div>
 
                 <div class="text-muted lp-legend mb-2">
@@ -1465,228 +1436,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="sourcesWrap" class="lp-loading">Loading…</div>
             </div>
 
-            <!-- ====== MANIFEST GUIDANCE TAB ====== -->
-            <div class="tab-pane fade" id="tab-manifest-guidance" role="tabpanel">
-                <p class="text-muted mb-3">
-                    Manage Context Entry guidance defaults and topic category defaults, and open topic-level override editing
-                    for any Topic/Subtopic.
-                </p>
-                <div id="mgStatus" class="alert alert-light py-2 px-3" style="display:none;font-size:0.9em"></div>
-
-                <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
-                    <div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:10px">
-                        <strong><i class="fa fa-sliders-h"></i> Guidance Defaults Editor</strong>
-                    </div>
-                    <small class="text-muted d-block mb-3">Left column is Global Defaults. Right column is Topic Category Defaults. Matching fields are aligned row-by-row for easier comparison and editing.</small>
-
-                    <div class="row" style="font-size:0.82em;color:#6c757d;margin-bottom:4px">
-                        <div class="col-md-6 d-flex align-items-center justify-content-between" style="gap:8px">
-                            <strong>Global Defaults</strong>
-                            <button class="btn btn-sm btn-primary" id="btnMgSaveGlobalDefaults" title="Save global guidance defaults (system-level).">
-                                <i class="fa fa-save"></i> Save Global Defaults
-                            </button>
-                        </div>
-                        <div class="col-md-6 d-flex align-items-center justify-content-between" style="gap:8px">
-                            <strong>Topic Category Defaults</strong>
-                            <button class="btn btn-sm btn-primary" id="btnMgSaveCategoryDefaults" title="Save defaults for selected topic category (system-level).">
-                                <i class="fa fa-save"></i> Save Topic Category Defaults
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group col-md-6 mb-2">
-                            <label class="mb-1"><strong>Scope</strong></label>
-                            <input type="text" class="form-control form-control-sm" value="All topic categories" readonly>
-                        </div>
-                        <div class="form-group col-md-6 mb-2">
-                            <label class="mb-1"><strong>Topic Category</strong></label>
-                            <select id="mgCategorySelect" class="form-control form-control-sm"></select>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group col-md-6 mb-2">
-                            <label class="mb-1"><strong>Entry Purpose</strong></label>
-                            <textarea id="mgGlobalPurpose" class="form-control form-control-sm" rows="2"></textarea>
-                        </div>
-                        <div class="form-group col-md-6 mb-2">
-                            <label class="mb-1"><strong>Entry Purpose</strong></label>
-                            <textarea id="mgCategoryPurpose" class="form-control form-control-sm" rows="2"></textarea>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group col-md-3 mb-2">
-                            <label class="mb-1"><strong>Placement Mode</strong></label>
-                            <select id="mgGlobalPlacement" class="form-control form-control-sm">
-                                <option value="">(unset)</option>
-                                <option value="inline">inline</option>
-                                <option value="standalone">standalone</option>
-                                <option value="flexible">flexible</option>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-3 mb-2">
-                            <label class="mb-1"><strong>Structure Hint</strong></label>
-                            <select id="mgGlobalStructure" class="form-control form-control-sm">
-                                <option value="">(unset)</option>
-                                <option value="single_sentence">single_sentence</option>
-                                <option value="single_paragraph">single_paragraph</option>
-                                <option value="multi_paragraph">multi_paragraph</option>
-                                <option value="list">list</option>
-                                <option value="mixed">mixed</option>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-3 mb-2">
-                            <label class="mb-1"><strong>Placement Mode</strong></label>
-                            <select id="mgCategoryPlacement" class="form-control form-control-sm">
-                                <option value="">(unset)</option>
-                                <option value="inline">inline</option>
-                                <option value="standalone">standalone</option>
-                                <option value="flexible">flexible</option>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-3 mb-2">
-                            <label class="mb-1"><strong>Structure Hint</strong></label>
-                            <select id="mgCategoryStructure" class="form-control form-control-sm">
-                                <option value="">(unset)</option>
-                                <option value="single_sentence">single_sentence</option>
-                                <option value="single_paragraph">single_paragraph</option>
-                                <option value="multi_paragraph">multi_paragraph</option>
-                                <option value="list">list</option>
-                                <option value="mixed">mixed</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group col-md-3 mb-2">
-                            <label class="mb-1"><strong>Length Min</strong></label>
-                            <input id="mgGlobalMinWords" type="number" min="0" class="form-control form-control-sm">
-                        </div>
-                        <div class="form-group col-md-3 mb-2">
-                            <label class="mb-1"><strong>Length Max</strong></label>
-                            <input id="mgGlobalMaxWords" type="number" min="0" class="form-control form-control-sm">
-                        </div>
-                        <div class="form-group col-md-3 mb-2">
-                            <label class="mb-1"><strong>Length Min</strong></label>
-                            <input id="mgCategoryMinWords" type="number" min="0" class="form-control form-control-sm">
-                        </div>
-                        <div class="form-group col-md-3 mb-2">
-                            <label class="mb-1"><strong>Length Max</strong></label>
-                            <input id="mgCategoryMaxWords" type="number" min="0" class="form-control form-control-sm">
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group col-md-6 mb-2">
-                            <label class="mb-1"><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
-                            <textarea id="mgGlobalMustInclude" class="form-control form-control-sm" rows="3"></textarea>
-                        </div>
-                        <div class="form-group col-md-6 mb-2">
-                            <label class="mb-1"><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
-                            <textarea id="mgCategoryMustInclude" class="form-control form-control-sm" rows="3"></textarea>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group col-md-6 mb-2">
-                            <label class="mb-1"><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
-                            <textarea id="mgGlobalMustAvoid" class="form-control form-control-sm" rows="3"></textarea>
-                        </div>
-                        <div class="form-group col-md-6 mb-2">
-                            <label class="mb-1"><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
-                            <textarea id="mgCategoryMustAvoid" class="form-control form-control-sm" rows="3"></textarea>
-                        </div>
-                    </div>
-
-                    <div class="form-row mb-0">
-                        <div class="form-group col-md-6 mb-0">
-                            <label class="mb-1"><strong>Variable Focus</strong> <small class="text-muted">(one per line)</small></label>
-                            <textarea id="mgGlobalVariableFocus" class="form-control form-control-sm" rows="3"></textarea>
-                        </div>
-                        <div class="form-group col-md-6 mb-0">
-                            <label class="mb-1"><strong>Variable Focus</strong> <small class="text-muted">(one per line)</small></label>
-                            <textarea id="mgCategoryVariableFocus" class="form-control form-control-sm" rows="3"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="border rounded p-2 mb-3" style="background:#fff">
-                    <div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:10px">
-                        <strong><i class="fa fa-search"></i> Preview Effective Guidance</strong>
-                        <div class="d-flex align-items-center" style="gap:8px">
-                            <small class="text-muted">Computed as Global Defaults + Topic Category Defaults + Topic Override.</small>
-                            <button class="btn btn-sm btn-outline-secondary" id="btnMgCopyPreviewToCategory" title="Copy currently previewed effective guidance values into Topic Category Defaults fields.">
-                                <i class="fa fa-arrow-up"></i> Copy Preview -> Topic Category Defaults
-                            </button>
-                        </div>
-                    </div>
-                    <div class="form-row mb-2">
-                        <div class="form-group col-md-6 mb-2">
-                            <label for="mgPreviewTopicKey" class="mb-1"><strong>Topic/Subtopic</strong></label>
-                            <select id="mgPreviewTopicKey" class="form-control form-control-sm"></select>
-                        </div>
-                        <div class="form-group col-md-6 mb-2">
-                            <label class="mb-1"><strong>Preview Source Summary</strong></label>
-                            <input id="mgPreviewSourceSummary" type="text" class="form-control form-control-sm" readonly>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group col-md-6 mb-2">
-                            <label class="mb-1"><strong>Entry Purpose</strong></label>
-                            <textarea id="mgPreviewPurpose" class="form-control form-control-sm" rows="2" readonly></textarea>
-                        </div>
-                        <div class="form-group col-md-3 mb-2">
-                            <label class="mb-1"><strong>Placement Mode</strong></label>
-                            <input id="mgPreviewPlacement" type="text" class="form-control form-control-sm" readonly>
-                        </div>
-                        <div class="form-group col-md-3 mb-2">
-                            <label class="mb-1"><strong>Structure Hint</strong></label>
-                            <input id="mgPreviewStructure" type="text" class="form-control form-control-sm" readonly>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group col-md-3 mb-2">
-                            <label class="mb-1"><strong>Length Min</strong></label>
-                            <input id="mgPreviewMinWords" type="text" class="form-control form-control-sm" readonly>
-                        </div>
-                        <div class="form-group col-md-3 mb-2">
-                            <label class="mb-1"><strong>Length Max</strong></label>
-                            <input id="mgPreviewMaxWords" type="text" class="form-control form-control-sm" readonly>
-                        </div>
-                        <div class="form-group col-md-6 mb-2">
-                            <label class="mb-1"><strong>Variable Focus</strong> <small class="text-muted">(one per line)</small></label>
-                            <textarea id="mgPreviewVariableFocus" class="form-control form-control-sm" rows="2" readonly></textarea>
-                        </div>
-                    </div>
-                    <div class="form-row mb-0">
-                        <div class="form-group col-md-6 mb-0">
-                            <label class="mb-1"><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
-                            <textarea id="mgPreviewMustInclude" class="form-control form-control-sm" rows="3" readonly></textarea>
-                        </div>
-                        <div class="form-group col-md-6 mb-0">
-                            <label class="mb-1"><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
-                            <textarea id="mgPreviewMustAvoid" class="form-control form-control-sm" rows="3" readonly></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
-                    <div style="min-width:220px;max-width:360px;flex:1">
-                        <label for="mgTopicFilter" class="mb-1"><strong>Filter topic keys:</strong></label>
-                        <input id="mgTopicFilter" class="form-control form-control-sm" placeholder="e.g. assessments, fiduciary, disclosures">
-                    </div>
-                    <div>
-                        <button class="btn btn-sm btn-outline-secondary" id="btnMgRefresh" title="Reload manifest categories and Topic/Subtopic entries.">
-                            <i class="fa fa-sync"></i> Refresh
-                        </button>
-                    </div>
-                </div>
-                <div id="mgSummary" class="text-muted mb-2" style="font-size:0.9em"></div>
-                <div id="mgWrap" class="lp-loading">Loading…</div>
-            </div>
-
             <!-- ====== CACHE TAB ====== -->
             <div class="tab-pane fade" id="tab-cache" role="tabpanel">
                 <div id="cacheStatsWrap" class="lp-loading">Loading…</div>
@@ -1711,7 +1460,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
                     <div style="min-width:180px">
                         <label for="occCacheTopicFilter" class="mb-1"><strong>Topic/Subtopic:</strong></label>
-                        <input type="text" id="occCacheTopicFilter" class="form-control form-control-sm" placeholder="disclosures/annual_disclosure">
+                        <input type="text" id="occCacheTopicFilter" class="form-control form-control-sm" placeholder="disclosure/annual_disclosure">
                     </div>
                     <div style="min-width:90px">
                         <label for="occCacheLimit" class="mb-1"><strong>Limit:</strong></label>
@@ -1777,7 +1526,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:10px">
                     <div style="min-width:280px;max-width:420px;flex:1">
                         <label for="depsDocFilter" class="mb-1"><strong>Filter documents/resources:</strong></label>
-                        <input id="depsDocFilter" class="form-control form-control-sm" placeholder="e.g. Directors_Handbook, fiduciary, meetings">
+                        <input id="depsDocFilter" class="form-control form-control-sm" placeholder="e.g. Directors_Handbook, fiduciary, open_meeting">
                     </div>
                     <div class="form-check mb-0" style="padding-left:1.5rem;min-width:180px">
                         <input class="form-check-input" type="checkbox" id="depsSortByTopic" checked>
@@ -1859,7 +1608,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div class="form-row">
                         <div class="form-group col-6">
                             <label>Topic <span class="text-danger">*</span></label>
-                            <input type="text" id="newTopicCategory" class="form-control" placeholder="meetings" style="text-transform:lowercase">
+                            <input type="text" id="newTopicCategory" class="form-control" placeholder="open_meeting" style="text-transform:lowercase">
                             <small class="text-muted">lowercase letters, numbers, underscore, hyphen</small>
                         </div>
                         <div class="form-group col-6">
@@ -1881,7 +1630,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                     <div class="form-group">
                         <label>Seed topic defaults from <small class="text-muted">(optional)</small></label>
-                        <input type="text" id="newTopicSeedCategory" class="form-control" placeholder="e.g. meetings">
+                        <input type="text" id="newTopicSeedCategory" class="form-control" placeholder="e.g. open_meeting">
                     </div>
 
                     <div class="border rounded p-2" style="background:#f8f9fb">
@@ -2235,8 +1984,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <input type="hidden" id="crJurisdiction">
                     <input type="hidden" id="crRecordId">
                     <p class="mb-2"><strong>Topic:</strong> <span id="crTopicDisplay"></span></p>
-                    <input type="hidden" id="crContextKey" value="">
-                    <datalist id="crContextKeyList"></datalist>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label><strong>Context Key</strong> <small class="text-muted">(variant scope)</small></label>
+                            <input type="text" id="crContextKey" list="crContextKeyList" class="form-control" placeholder="(optional)">
+                            <datalist id="crContextKeyList"></datalist>
+                        </div>
+                    </div>
                     <div class="form-row">
                         <div class="form-group col-md-4">
                             <label><strong>Previous Text</strong></label>
@@ -2505,15 +2259,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return String(s == null ? '' : s)
                 .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        }
-
-        // Mirrors HOAKit\AI\AbstractAiClient::looksTruncated() so the badge and the
-        // server-side acceptance block always agree.
-        function looksTruncatedText(text) {
-            const trimmed = String(text == null ? '' : text).replace(/\s+$/, '');
-            if (trimmed === '' || trimmed.endsWith('-->')) return false;
-            if (((trimmed.match(/\*/g) || []).length % 2) !== 0) return true;
-            return !['.', '!', '?', ')', ']', '"', '\u201d', '\u2019', ':', ';'].includes(trimmed.slice(-1));
         }
 
         function fmtDate(s) {
@@ -3276,9 +3021,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _coverageHasAnyContextEntry(cellPayload) {
-            // Backend payload still exposes legacy keys (snippet/section).
-            // UI semantics are now unified: any present entry means "Context Entry exists".
-            return !!(cellPayload && (cellPayload.snippet || cellPayload.section));
+            return !!(cellPayload && cellPayload.tier);
         }
 
         function renderCoverageSummary({
@@ -3290,8 +3033,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             for (const row of matrix) {
                 for (const j of jurisdictions) {
                     const cellPayload = row.cells[j.key] || {
-                        snippet: null,
-                        section: null
+                        tier: null
                     };
                     if (!_coverageHasAnyContextEntry(cellPayload)) missingEntries++;
                 }
@@ -3350,8 +3092,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 for (let i = 0; i < jurisdictions.length; i++) {
                     const j = jurisdictions[i];
                     const cellPayload = row.cells[j.key] || {
-                        snippet: null,
-                        section: null
+                        tier: null
                     };
                     const hasContent = _coverageHasAnyContextEntry(cellPayload);
                     const tierClass = (() => {
@@ -3910,10 +3651,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
             }
 
-            return '<div class="verify-narrative">' +
-                '<i class="fa fa-spinner fa-spin verify-spinner text-info"></i>' +
-                '<div style="text-align:right;line-height:1.25">' + lines.join('<br>') + '</div>' +
-                '</div>';
+            return '<div style="text-align:right;line-height:1.25">' + lines.join('<br>') + '</div>';
         }
 
         function _resolveRunningSourceLabel(jKey, sourceIndex) {
@@ -4580,7 +4318,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _normalizeContextKey(raw) {
-            return '';
+            const value = String(raw || '').trim().toLowerCase();
+            const cleaned = value.replace(/[^a-z0-9._-]/g, '');
+            if (!cleaned || cleaned === '.' || cleaned === '-') return '';
+            return cleaned;
         }
 
         function _contextKeyProfilesNormalized() {
@@ -5080,6 +4821,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<option value="canonical"' + (displayMode === 'canonical' ? ' selected' : '') + '>Canonical (1 per topic/context)</option>' +
                 '<option value="source"' + (displayMode === 'source' ? ' selected' : '') + '>Source records (all)</option>' +
                 '</select>' +
+                '<label class="mb-0" for="check-context-' + safeId + '" style="font-size:0.85em">Context:</label>' +
+                '<input id="check-context-' + safeId + '" list="check-context-list-' + safeId + '" class="form-control form-control-sm" style="width:180px" value="' + escapeHtml(_normalizeContextKey(String(state.checkContext || run.context_key || ''))) + '" onchange="_setCheckContext(\'' + jKey + '\', this.value)" />' +
+                '<datalist id="check-context-list-' + safeId + '">' + _contextKeyDatalistOptionsHtml(String(state.checkContext || run.context_key || '')) + '</datalist>' +
                 '<label class="mb-0" for="check-filter-' + safeId + '" style="font-size:0.85em">Decision:</label>' +
                 '<select id="check-filter-' + safeId + '" class="form-control form-control-sm" style="width:160px" onchange="_setCheckFilter(\'' + jKey + '\', this.value)">' +
                 '<option value=""' + (filterVal === '' ? ' selected' : '') + '>All</option>' +
@@ -5129,10 +4873,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const changeBadge = changed ?
                         (isAcceptedDecision ? '<span class="badge badge-light border">Change accepted</span>' : '<span class="badge badge-warning">Change recommended</span>') :
                         '<span class="badge badge-secondary">Unchanged</span>';
-                    // Acceptance of truncated text is refused server-side; flag it here so the
-                    // reviewer sees why before trying.
-                    const truncatedBadge = looksTruncatedText(r.accepted_text || r.recommended_text || '') ?
-                        ' <span class="badge badge-danger" title="Text stops mid-sentence or leaves an emphasis marker unclosed. Regenerate before accepting.">Truncated</span>' : '';
                     const recordId = r.record_id || '';
                     const sourceLabel = sourceLabelForRecord(r);
                     const contextKey = String(r.context_key || '');
@@ -5145,7 +4885,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<td><input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" /></td>' +
                         '<td><div>' + topicLabel + '</div>' +
                         '<div class="text-muted" style="font-size:0.85em">' + escapeHtml(sourceLabel + contextLabel + stageLabel + sourceMeta) + '</div></td>' +
-                        '<td>' + changeBadge + truncatedBadge + '</td>' +
+                        '<td>' + changeBadge + '</td>' +
                         '<td>' + decisionDisplay + '</td>' +
                         '<td>' + escapeHtml(String(r.confidence ?? '')) + '</td>' +
                         '<td>' + fmtDate(r.checked_at || '') + '</td>' +
@@ -7298,8 +7038,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             document_id: documentId,
                             linesSet: new Set(),
                             referencesMap: new Map(),
-                            snippet_refs: 0,
-                            section_refs: 0,
+                            refs: 0,
                         });
                     }
 
@@ -7327,8 +7066,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         }
                     });
 
-                    entry.snippet_refs = Math.max(entry.snippet_refs, Number(doc?.snippet_refs || 0));
-                    entry.section_refs = Math.max(entry.section_refs, Number(doc?.section_refs || 0));
+                    entry.refs = Math.max(entry.refs, Number(doc?.refs || 0));
                 });
 
                 const mergedDocs = Array.from(byDoc.values()).map(entry => {
@@ -7344,8 +7082,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         document_id: entry.document_id,
                         lines,
                         references,
-                        snippet_refs: entry.snippet_refs,
-                        section_refs: entry.section_refs,
+                        refs: entry.refs,
                     };
                 });
 
@@ -7356,8 +7093,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 normalized.docs_count = mergedDocs.length;
                 normalized.ref_count = mergedDocs.reduce((sum, doc) => sum + ((doc?.lines || []).length), 0);
-                normalized.snippet_refs = mergedDocs.reduce((sum, doc) => sum + Number(doc?.snippet_refs || 0), 0);
-                normalized.section_refs = mergedDocs.reduce((sum, doc) => sum + Number(doc?.section_refs || 0), 0);
+                normalized.refs = mergedDocs.reduce((sum, doc) => sum + Number(doc?.refs || 0), 0);
 
                 return normalized;
             });
@@ -7492,7 +7228,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             try {
                 const result = await call('listContent', {
                     jurisdiction: levelKey,
-                    type: 'snippet',
                     exact: 1,
                 });
                 const exists = Array.isArray(result?.items) && result.items.some(item => String(item.topic_key || '') === String(topicKey || '') && !!item.found);
@@ -7842,7 +7577,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 base_jurisdiction: ap.base_jurisdiction || ap.jurisdiction || '',
             };
 
-            await _ecOpenCell('snippet', topicKey, levelKey || _ecState.jurisdiction || _previewJurisdiction || '');
+            await _ecOpenCell(topicKey, levelKey || _ecState.jurisdiction || _previewJurisdiction || '');
             return false;
         }
 
@@ -7858,32 +7593,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _parseLegalRefsInLine(text, topicKeyFilter = '') {
             const refs = [];
             const line = String(text || '');
-            const regex = /\{legal(Snippet|Section)\("([^"]+)"\)\}/g;
+            const regex = /\{contextTopic\("([^"]+)"\)\}/g;
             let m;
             while ((m = regex.exec(line)) !== null) {
-                const kind = String(m[1] || '').toLowerCase() === 'section' ? 'section' : 'snippet';
-                const topicKey = String(m[2] || '');
-                if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
-                refs.push({
-                    kind,
-                    topic_key: topicKey,
-                    expression: String(m[0] || ''),
-                });
-            }
-
-            const insertExpr = /\{contextTopic\("([^"]+)"(?:\s*,\s*"([^"]+)")?\)\}/g;
-            while ((m = insertExpr.exec(line)) !== null) {
-                const topicKey = String(m[1] || '');
-                if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
-                refs.push({
-                    kind: 'snippet',
-                    topic_key: topicKey,
-                    expression: String(m[0] || ''),
-                });
-            }
-
-            const canonical = /\{contextTopic\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/g;
-            while ((m = canonical.exec(line)) !== null) {
                 const topicKey = String(m[1] || '');
                 if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
                 refs.push({
@@ -7943,7 +7655,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!ref) {
                 btn.disabled = true;
                 btn.textContent = 'Edit';
-                btn.title = 'No contextTopic expression found in current preview selection.';
+                btn.title = 'No insert expression found in current preview selection.';
                 return;
             }
             btn.disabled = false;
@@ -7960,7 +7672,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
 
-            const kind = ref.kind === 'section' ? 'section' : 'snippet';
             const topicKey = String(ref.topic_key || '').trim();
             if (!topicKey) {
                 alert('Unable to determine Topic/Subtopic for this reference.');
@@ -8002,7 +7713,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const preferredJKey = _ecState.jurisdiction || _previewJurisdiction || '';
             const targetJKey = preferredJKey || resolvedJKey;
 
-            await _ecOpenCell(kind, topicKey, targetJKey);
+            await _ecOpenCell(topicKey, targetJKey);
         }
 
         function openReferencePreviewFromLink(scopeEnc, pathEnc, line, topicEnc, sourceTabEnc, jurisdictionEnc = '', depKeyEnc = '') {
@@ -8200,9 +7911,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     let resolvedHtml = '';
                     for (const ref of items) {
                         const resolved = !!ref.resolved;
-                        const kind = String(ref.kind || 'snippet');
                         const kindLabel = 'Context Entry';
-                        const classes = ['lp-ref-resolved', kind];
+                        const classes = ['lp-ref-resolved'];
                         if (!resolved) classes.push('missing');
                         const version = String(ref.version || '').trim();
                         const jurisdiction = String(ref.jurisdiction || '').trim();
@@ -8503,7 +8213,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     h += '<tr>' +
                         '<td>' + escapeHtml(d.path || d.document_id || '') + '</td>' +
                         '<td class="dep-metric-col">' + escapeHtml(String(d.reference_count || 0)) + '</td>' +
-                        '<td class="dep-metric-col">' + escapeHtml(String((d.snippet_refs || 0) + (d.section_refs || 0))) + '</td>' +
+                        '<td class="dep-metric-col">' + escapeHtml(String(d.refs || 0)) + '</td>' +
                         '<td style="font-size:0.85em">' + topicLinesHtml + '</td>' +
                         '</tr>';
                 }
@@ -8540,7 +8250,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<td><code>' + escapeHtml(r.topic_key || '') + '</code></td>' +
                         '<td class="dep-metric-col">' + escapeHtml(String(r.docs_count || 0)) + '</td>' +
                         '<td class="dep-metric-col">' + escapeHtml(String(r.ref_count || 0)) + '</td>' +
-                        '<td class="dep-metric-col">' + escapeHtml(String((r.snippet_refs || 0) + (r.section_refs || 0))) + '</td>' +
+                        '<td class="dep-metric-col">' + escapeHtml(String(r.refs || 0)) + '</td>' +
                         '<td style="font-size:0.85em">' + docLinesHtml + '</td>' +
                         '</tr>';
                 }
@@ -8617,12 +8327,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 d.scope || '',
                 d.path || '',
                 d.reference_count || 0,
-                (d.snippet_refs || 0) + (d.section_refs || 0),
+                d.refs || 0,
                 d.unique_topics_count || 0,
                 (d.topics_summary || []).map(t => t.topic_key + '@L' + (t.lines || []).join('|')).join('; '),
             ]);
             _downloadCsv('dependency_document_to_resources.csv', [
-                'document_id', 'scope', 'path', 'reference_count', 'transformer_refs', 'unique_topics_count', 'topics_with_lines'
+                'document_id', 'scope', 'path', 'reference_count', 'context_entry_refs', 'unique_topics_count', 'topics_with_lines'
             ], rows);
         });
         document.getElementById('btnExportDepsResCsv').addEventListener('click', () => {
@@ -8637,11 +8347,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 r.topic_key || '',
                 r.docs_count || 0,
                 r.ref_count || 0,
-                (r.snippet_refs || 0) + (r.section_refs || 0),
+                r.refs || 0,
                 (r.documents || []).map(d => (d.document_id || '') + '@L' + (d.lines || []).join('|')).join('; '),
             ]);
             _downloadCsv('dependency_resource_to_documents.csv', [
-                'topic_key', 'docs_count', 'ref_count', 'transformer_refs', 'documents_with_lines'
+                'topic_key', 'docs_count', 'ref_count', 'context_entry_refs', 'documents_with_lines'
             ], rows);
         });
 
@@ -9113,367 +8823,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        // =====================================================================
-        // MANIFEST GUIDANCE TAB
-        // =====================================================================
-        let _mgState = {
-            loaded: false,
-            rows: [],
-            catalogDefaults: {},
-            categoryDefaults: {},
-            topicOverrides: {},
-            manifestCategories: [],
-        };
-
-        const _mgFieldIds = Object.freeze({
-            global: Object.freeze({
-                purpose: 'mgGlobalPurpose',
-                placement: 'mgGlobalPlacement',
-                minWords: 'mgGlobalMinWords',
-                maxWords: 'mgGlobalMaxWords',
-                structure: 'mgGlobalStructure',
-                mustInclude: 'mgGlobalMustInclude',
-                mustAvoid: 'mgGlobalMustAvoid',
-                variableFocus: 'mgGlobalVariableFocus',
-            }),
-            category: Object.freeze({
-                purpose: 'mgCategoryPurpose',
-                placement: 'mgCategoryPlacement',
-                minWords: 'mgCategoryMinWords',
-                maxWords: 'mgCategoryMaxWords',
-                structure: 'mgCategoryStructure',
-                mustInclude: 'mgCategoryMustInclude',
-                mustAvoid: 'mgCategoryMustAvoid',
-                variableFocus: 'mgCategoryVariableFocus',
-            }),
-            preview: Object.freeze({
-                purpose: 'mgPreviewPurpose',
-                placement: 'mgPreviewPlacement',
-                minWords: 'mgPreviewMinWords',
-                maxWords: 'mgPreviewMaxWords',
-                structure: 'mgPreviewStructure',
-                mustInclude: 'mgPreviewMustInclude',
-                mustAvoid: 'mgPreviewMustAvoid',
-                variableFocus: 'mgPreviewVariableFocus',
-            }),
-        });
-
-        function _mgGuidanceClone(value) {
-            return JSON.parse(JSON.stringify(value || {}));
-        }
-
-        function _mgMergeGuidance(base, overlay) {
-            const out = _mgGuidanceClone(base || {});
-            const src = overlay || {};
-            Object.keys(src).forEach(k => {
-                out[k] = src[k];
-            });
-            return out;
-        }
-
-        function _mgSetStatus(message, kind = 'info') {
-            const el = document.getElementById('mgStatus');
-            if (!el) return;
-            const text = String(message || '').trim();
-            if (!text) {
-                el.style.display = 'none';
-                el.textContent = '';
-                el.className = 'alert alert-light py-2 px-3';
-                return;
-            }
-            el.style.display = '';
-            el.textContent = text;
-            el.className = 'alert py-2 px-3 ' + (kind === 'success' ? 'alert-success' : (kind === 'error' ? 'alert-danger' : 'alert-info'));
-        }
-
-        function _mgCategoryList() {
-            const fromManifest = Array.isArray(_mgState.manifestCategories) ? _mgState.manifestCategories : [];
-            const fromCatalog = Object.keys(_mgState.categoryDefaults || {});
-            return Array.from(new Set([].concat(fromManifest, fromCatalog).filter(Boolean))).sort((a, b) => a.localeCompare(b));
-        }
-
-        function _mgPopulateCategorySelect(selected = '') {
-            const sel = document.getElementById('mgCategorySelect');
-            if (!sel) return;
-
-            const categories = _mgCategoryList();
-            let html = '<option value="">Select category…</option>';
-            categories.forEach(cat => {
-                const isSelected = String(cat) === String(selected);
-                html += '<option value="' + escapeHtml(cat) + '"' + (isSelected ? ' selected' : '') + '>' + escapeHtml(cat) + '</option>';
-            });
-            sel.innerHTML = html;
-
-            if (!selected && categories.length) {
-                sel.value = categories[0];
-            }
-        }
-
-        function _mgLoadFormsFromState() {
-            _setTopicGuidanceParamsInForm(_mgState.catalogDefaults || {}, _mgFieldIds.global);
-
-            const sel = document.getElementById('mgCategorySelect');
-            const selectedCategory = String(sel?.value || '');
-            const categoryParams = (_mgState.categoryDefaults && _mgState.categoryDefaults[selectedCategory]) ? _mgState.categoryDefaults[selectedCategory] : {};
-            _setTopicGuidanceParamsInForm(categoryParams, _mgFieldIds.category);
-            _mgRenderEffectivePreview();
-        }
-
-        async function _mgSaveGlobalDefaults() {
-            const payload = _getTopicGuidanceParamsFromForm(_mgFieldIds.global);
-            try {
-                const res = await call('saveContextEntryCatalogDefaults', {
-                    defaults: payload
-                });
-                _mgState.catalogDefaults = (res && typeof res.defaults === 'object' && res.defaults) ? res.defaults : {};
-                _setTopicGuidanceParamsInForm(_mgState.catalogDefaults, _mgFieldIds.global);
-                _mgRenderEffectivePreview();
-                _mgSetStatus('Global defaults saved.', 'success');
-            } catch (e) {
-                _mgSetStatus(_friendlyActionError('save_guidance_defaults', e.message), 'error');
-            }
-        }
-
-        function _mgLoadSelectedCategoryDefaults() {
-            const sel = document.getElementById('mgCategorySelect');
-            const categoryKey = String(sel?.value || '');
-            const params = (_mgState.categoryDefaults && _mgState.categoryDefaults[categoryKey]) ? _mgState.categoryDefaults[categoryKey] : {};
-            _setTopicGuidanceParamsInForm(params, _mgFieldIds.category);
-            _mgRenderEffectivePreview();
-        }
-
-        async function _mgSaveCategoryDefaults() {
-            const sel = document.getElementById('mgCategorySelect');
-            const categoryKey = String(sel?.value || '').trim();
-            if (!categoryKey) {
-                _mgSetStatus('Select a topic category before saving topic category defaults.', 'error');
-                return;
-            }
-
-            const payload = _getTopicGuidanceParamsFromForm(_mgFieldIds.category);
-            try {
-                const res = await call('saveContextEntryCatalogCategoryDefaults', {
-                    category_key: categoryKey,
-                    defaults: payload,
-                });
-                if (!_mgState.categoryDefaults || typeof _mgState.categoryDefaults !== 'object') {
-                    _mgState.categoryDefaults = {};
-                }
-                _mgState.categoryDefaults[categoryKey] = (res && typeof res.defaults === 'object' && res.defaults) ? res.defaults : {};
-                _mgLoadSelectedCategoryDefaults();
-                _mgSetStatus('Topic category defaults saved for ' + categoryKey + '.', 'success');
-            } catch (e) {
-                _mgSetStatus(_friendlyActionError('save_category_guidance_defaults', e.message), 'error');
-            }
-        }
-
-        function _mgTopicKeysList() {
-            return _mgState.rows.map(r => String(r.topic_key || '')).filter(Boolean).sort((a, b) => a.localeCompare(b));
-        }
-
-        function _mgPopulatePreviewTopicSelect(selected = '') {
-            const sel = document.getElementById('mgPreviewTopicKey');
-            if (!sel) return;
-
-            const keys = _mgTopicKeysList();
-            let html = '<option value="">Select topic/subtopic…</option>';
-            keys.forEach(key => {
-                const isSelected = String(key) === String(selected);
-                html += '<option value="' + escapeHtml(key) + '"' + (isSelected ? ' selected' : '') + '>' + escapeHtml(key) + '</option>';
-            });
-            sel.innerHTML = html;
-            if (!selected && keys.length) {
-                sel.value = keys[0];
-            }
-        }
-
-        function _mgTopicCategory(topicKey) {
-            const key = String(topicKey || '');
-            return key.includes('/') ? key.split('/')[0] : '';
-        }
-
-        function _mgRenderEffectivePreview() {
-            const sel = document.getElementById('mgPreviewTopicKey');
-            const summaryEl = document.getElementById('mgPreviewSourceSummary');
-            if (!sel || !summaryEl) return;
-
-            const topicKey = String(sel.value || '');
-            if (!topicKey) {
-                _setTopicGuidanceParamsInForm({}, _mgFieldIds.preview);
-                summaryEl.value = 'Select a topic/subtopic to preview effective guidance.';
-                return;
-            }
-
-            const category = _mgTopicCategory(topicKey);
-            const globalDefaults = _mgState.catalogDefaults || {};
-            const categoryDefaults = (_mgState.categoryDefaults && _mgState.categoryDefaults[category]) ? _mgState.categoryDefaults[category] : {};
-            const topicOverride = (_mgState.topicOverrides && _mgState.topicOverrides[topicKey]) ? _mgState.topicOverrides[topicKey] : {};
-
-            const merged = _mgMergeGuidance(_mgMergeGuidance(globalDefaults, categoryDefaults), topicOverride);
-            _setTopicGuidanceParamsInForm(merged, _mgFieldIds.preview);
-
-            const src = [
-                'Global Defaults',
-                categoryDefaults && Object.keys(categoryDefaults).length ? ('Topic Category Defaults (' + category + ')') : 'Topic Category Defaults (none)',
-                topicOverride && Object.keys(topicOverride).length ? ('Topic Override (' + topicKey + ')') : 'Topic Override (none)',
-            ];
-            summaryEl.value = src.join(' + ');
-        }
-
-        function _mgCopyPreviewToCategoryDefaults() {
-            const topicSel = document.getElementById('mgPreviewTopicKey');
-            const categorySel = document.getElementById('mgCategorySelect');
-            const topicKey = String(topicSel?.value || '').trim();
-            const categoryKey = String(categorySel?.value || '').trim();
-
-            if (!topicKey) {
-                _mgSetStatus('Select a preview Topic/Subtopic first, then copy.', 'error');
-                return;
-            }
-            if (!categoryKey) {
-                _mgSetStatus('Select a topic category first, then copy preview values.', 'error');
-                return;
-            }
-
-            const topicCategory = _mgTopicCategory(topicKey);
-            if (topicCategory !== categoryKey) {
-                if (!confirm('The preview topic belongs to topic category "' + topicCategory + '", but the selected topic category is "' + categoryKey + '".\n\nCopy anyway?')) {
-                    return;
-                }
-            }
-
-            const effective = _getTopicGuidanceParamsFromForm(_mgFieldIds.preview);
-            _setTopicGuidanceParamsInForm(effective, _mgFieldIds.category);
-            _mgSetStatus('Copied preview values into Topic Category Defaults editor. Review and click Save Topic Category Defaults to persist.', 'info');
-        }
-
-        function _mgBuildRowsFromManifest(manifest) {
-            const categories = (manifest && typeof manifest === 'object' && manifest.topic_categories && typeof manifest.topic_categories === 'object') ?
-                manifest.topic_categories : {};
-
-            const rows = [];
-            Object.keys(categories).forEach(categoryKey => {
-                const category = categories[categoryKey] || {};
-                const categoryDescription = String(category.description || '');
-                const topicKeys = (category.topic_keys && typeof category.topic_keys === 'object') ? category.topic_keys : {};
-                Object.keys(topicKeys).forEach(subKey => {
-                    const topicDescription = String(topicKeys[subKey] || '');
-                    rows.push({
-                        category_key: String(categoryKey || ''),
-                        sub_key: String(subKey || ''),
-                        topic_key: String(categoryKey || '') + '/' + String(subKey || ''),
-                        topic_description: topicDescription,
-                        category_description: categoryDescription,
-                    });
-                });
-            });
-
-            rows.sort((a, b) => String(a.topic_key).localeCompare(String(b.topic_key)));
-            return rows;
-        }
-
-        function _mgFilteredRows() {
-            const q = String(document.getElementById('mgTopicFilter')?.value || '').trim().toLowerCase();
-            if (!q) return _mgState.rows.slice();
-            return _mgState.rows.filter(row => {
-                return String(row.topic_key || '').toLowerCase().includes(q) ||
-                    String(row.topic_description || '').toLowerCase().includes(q) ||
-                    String(row.category_description || '').toLowerCase().includes(q);
-            });
-        }
-
-        function _mgOpenTopicEditor(topicKey) {
-            const parts = String(topicKey || '').split('/');
-            const subKey = parts.length > 1 ? String(parts[1] || '') : '';
-            _openContextEntryParamsForTopic(String(topicKey || ''), subKey);
-        }
-
-        function _mgRender() {
-            const wrap = document.getElementById('mgWrap');
-            const summary = document.getElementById('mgSummary');
-            if (!wrap || !summary) return;
-
-            const rows = _mgFilteredRows();
-            summary.textContent = rows.length + ' Topic/Subtopic row(s) shown' + (rows.length !== _mgState.rows.length ? (' (filtered from ' + _mgState.rows.length + ')') : '');
-
-            if (!rows.length) {
-                wrap.innerHTML = '<div class="text-muted">No Topic/Subtopic rows match the current filter.</div>';
-                return;
-            }
-
-            let h = '';
-            h += '<div class="table-responsive">';
-            h += '<table class="table table-sm table-bordered mb-0" style="font-size:0.9em">';
-            h += '<thead class="thead-light"><tr>';
-            h += '<th style="width:24%">Topic/Subtopic key</th>';
-            h += '<th style="width:28%">Topic description (manifest)</th>';
-            h += '<th style="width:28%">Topic description (category)</th>';
-            h += '<th style="width:20%">Actions</th>';
-            h += '</tr></thead><tbody>';
-
-            rows.forEach(row => {
-                const topicKey = String(row.topic_key || '');
-                const safeTopic = topicKey.replace(/"/g, '&quot;');
-                h += '<tr>';
-                h += '<td><code>' + escapeHtml(topicKey) + '</code></td>';
-                h += '<td>' + escapeHtml(String(row.topic_description || '')) + '</td>';
-                h += '<td>' + escapeHtml(String(row.category_description || '')) + '</td>';
-                h += '<td>' +
-                    '<button class="btn btn-sm btn-outline-primary mg-open-btn" data-topic-key="' + safeTopic + '" ' +
-                    'title="Edit Topic/Subtopic description and Context Entry guidance fields (must_include, must_avoid, etc.).">' +
-                    '<i class="fa fa-sliders-h"></i> Edit Descriptions & Guidance</button>' +
-                    '</td>';
-                h += '</tr>';
-            });
-
-            h += '</tbody></table></div>';
-            wrap.innerHTML = h;
-
-            wrap.querySelectorAll('.mg-open-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const topicKey = String(this.getAttribute('data-topic-key') || '').trim();
-                    if (!topicKey) return;
-                    _mgOpenTopicEditor(topicKey);
-                });
-            });
-        }
-
-        async function loadManifestGuidanceTab(force = false) {
-            const wrap = document.getElementById('mgWrap');
-            if (!wrap) return;
-            if (_mgState.loaded && !force) {
-                _mgRender();
-                return;
-            }
-
-            wrap.className = 'lp-loading';
-            wrap.textContent = 'Loading…';
-            _mgSetStatus('');
-
-            try {
-                const [manifestRes, guidanceRes] = await Promise.all([
-                    call('getManifest', {}),
-                    call('getContextEntryCatalogGuidance', {}),
-                ]);
-
-                _mgState.rows = _mgBuildRowsFromManifest((manifestRes && manifestRes.manifest) || {});
-                _mgState.catalogDefaults = (guidanceRes && typeof guidanceRes.defaults === 'object' && guidanceRes.defaults) ? guidanceRes.defaults : {};
-                _mgState.categoryDefaults = (guidanceRes && typeof guidanceRes.category_defaults === 'object' && guidanceRes.category_defaults) ? guidanceRes.category_defaults : {};
-                _mgState.topicOverrides = (guidanceRes && typeof guidanceRes.topic_overrides === 'object' && guidanceRes.topic_overrides) ? guidanceRes.topic_overrides : {};
-                _mgState.manifestCategories = Array.isArray(guidanceRes?.manifest_categories) ? guidanceRes.manifest_categories : [];
-
-                _mgPopulateCategorySelect(document.getElementById('mgCategorySelect')?.value || '');
-                _mgPopulatePreviewTopicSelect(document.getElementById('mgPreviewTopicKey')?.value || '');
-                _mgLoadFormsFromState();
-                _mgState.loaded = true;
-                wrap.className = '';
-                _mgRender();
-            } catch (e) {
-                wrap.className = '';
-                wrap.innerHTML = '<div class="alert alert-danger mb-0">' + escapeHtml(_friendlyActionError('load_manifest', e.message)) + '</div>';
-            }
-        }
-
         async function _topicMutationPreviewRequest(payloadArg = null, silent = false) {
             const action = _topicMutationActionName('preview');
             const payload = payloadArg || _topicMutationPayload();
@@ -9679,7 +9028,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const topicGuidance = _getTopicGuidanceParamsFromForm(_topicGuidanceFieldIds.addTopic);
 
             if (!/^[a-z0-9_-]+$/.test(categoryKey)) {
-                alert('Topic category key is required and must use lowercase letters, numbers, underscore, or hyphen.');
+                alert('Category key is required and must use lowercase letters, numbers, underscore, or hyphen.');
                 return;
             }
             if (!/^[a-z0-9_-]+$/.test(subKey)) {
@@ -9854,43 +9203,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         });
 
-        const mgFilterEl = document.getElementById('mgTopicFilter');
-        if (mgFilterEl) {
-            mgFilterEl.addEventListener('input', function() {
-                if (_mgState.loaded) _mgRender();
-            });
-        }
-        const mgRefreshEl = document.getElementById('btnMgRefresh');
-        if (mgRefreshEl) {
-            mgRefreshEl.addEventListener('click', function() {
-                loadManifestGuidanceTab(true);
-            });
-        }
-        const mgCategorySelectEl = document.getElementById('mgCategorySelect');
-        if (mgCategorySelectEl) {
-            mgCategorySelectEl.addEventListener('change', function() {
-                _mgLoadSelectedCategoryDefaults();
-            });
-        }
-        const mgPreviewTopicKeyEl = document.getElementById('mgPreviewTopicKey');
-        if (mgPreviewTopicKeyEl) {
-            mgPreviewTopicKeyEl.addEventListener('change', function() {
-                _mgRenderEffectivePreview();
-            });
-        }
-        const mgCopyPreviewToCategoryEl = document.getElementById('btnMgCopyPreviewToCategory');
-        if (mgCopyPreviewToCategoryEl) {
-            mgCopyPreviewToCategoryEl.addEventListener('click', _mgCopyPreviewToCategoryDefaults);
-        }
-        const mgSaveGlobalDefaultsEl = document.getElementById('btnMgSaveGlobalDefaults');
-        if (mgSaveGlobalDefaultsEl) {
-            mgSaveGlobalDefaultsEl.addEventListener('click', _mgSaveGlobalDefaults);
-        }
-        const mgSaveCategoryDefaultsEl = document.getElementById('btnMgSaveCategoryDefaults');
-        if (mgSaveCategoryDefaultsEl) {
-            mgSaveCategoryDefaultsEl.addEventListener('click', _mgSaveCategoryDefaults);
-        }
-
         // -- TAB CHANGE WIRING -----------------------------------------------------
         $('#lpTabs a[data-toggle="tab"][title]').tooltip({
             container: 'body',
@@ -9910,7 +9222,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const target = e.target.getAttribute('href');
             if (target === '#tab-coverage') loadCoverage();
             else if (target === '#tab-edit-content') ecInitTab();
-            else if (target === '#tab-manifest-guidance') loadManifestGuidanceTab(false);
             else if (target === '#tab-cache') {
                 if (!cacheLoaded) loadCacheStats();
                 if (!occurrenceCacheLoaded) loadOccurrenceCacheList();
@@ -9936,7 +9247,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             contentByLevel: {},
             depByTopic: new Map(),
             pendingCreate: null,
-            pendingTransfer: null,
             pendingFallbackCreate: null,
             editor: null,
             returnToPreviewAfterSave: null,
@@ -10341,39 +9651,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        function _mergeEcInventory(snippets, sections) {
+        function _mergeEcInventory(items) {
             const rowsByKey = new Map();
-            const upsert = (item, kind) => {
+            (items || []).forEach(item => {
                 if (!item || !item.topic_key) return;
-                const existing = rowsByKey.get(item.topic_key) || {
+                rowsByKey.set(item.topic_key, {
                     topic_key: item.topic_key,
                     category: item.category || '',
                     sub_key: item.sub_key || '',
                     description: item.description || '',
-                    snippet: {
-                        found: false,
-                        tier: '',
-                        has_author: false
+                    entry: {
+                        found: !!item.found,
+                        tier: item.tier || '',
+                        has_author: !!item.has_author,
                     },
-                    section: {
-                        found: false,
-                        tier: '',
-                        has_author: false
-                    },
-                };
-                existing.category = existing.category || item.category || '';
-                existing.sub_key = existing.sub_key || item.sub_key || '';
-                existing.description = existing.description || item.description || '';
-                existing[kind] = {
-                    found: !!item.found,
-                    tier: item.tier || '',
-                    has_author: !!item.has_author,
-                };
-                rowsByKey.set(item.topic_key, existing);
-            };
-
-            (snippets || []).forEach(item => upsert(item, 'snippet'));
-            (sections || []).forEach(item => upsert(item, 'section'));
+                });
+            });
 
             return Array.from(rowsByKey.values()).sort((a, b) => {
                 const catCmp = String(a.category || '').localeCompare(String(b.category || ''));
@@ -10584,7 +9877,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const existing = document.getElementById('ecDialogOverlay');
             if (existing) existing.remove();
             _ecState.pendingCreate = null;
-            _ecState.pendingTransfer = null;
             _ecState.pendingFallbackCreate = null;
 
             const rtnOnCancel = _ecState.returnToPreviewOnCancel;
@@ -10676,19 +9968,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const footer = document.createElement('div');
             footer.style.display = 'flex';
-            footer.style.justifyContent = 'space-between';
-            footer.style.alignItems = 'center';
+            footer.style.justifyContent = 'flex-end';
             footer.style.gap = '8px';
             footer.style.padding = '12px 16px';
             footer.style.borderTop = '1px solid #dee2e6';
-            const leftButtons = document.createElement('div');
-            leftButtons.style.display = 'flex';
-            leftButtons.style.gap = '8px';
-            leftButtons.style.flexWrap = 'wrap';
-            const rightButtons = document.createElement('div');
-            rightButtons.style.display = 'flex';
-            rightButtons.style.gap = '8px';
-            rightButtons.style.flexWrap = 'wrap';
             let defaultBtn = null;
             (buttons || []).forEach(button => {
                 const btn = document.createElement('button');
@@ -10698,14 +9981,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (button.title) btn.title = String(button.title);
                 if (button.ariaLabel) btn.setAttribute('aria-label', String(button.ariaLabel));
                 btn.addEventListener('click', button.onClick);
-                (button.align === 'left' ? leftButtons : rightButtons).appendChild(btn);
+                footer.appendChild(btn);
                 if (!defaultBtn && button.default) {
                     defaultBtn = btn;
                 }
             });
-
-            footer.appendChild(leftButtons);
-            footer.appendChild(rightButtons);
 
             panel.appendChild(header);
             panel.appendChild(body);
@@ -10719,15 +9999,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 setTimeout(() => defaultBtn.focus(), 0);
             }
             return overlay;
-        }
-
-        function _ecCellActionText(kind, isExisting) {
-            const label = 'Context Entry';
-            return isExisting ? 'Edit ' + label : 'Create ' + label;
-        }
-
-        function _ecOtherKind(kind) {
-            return kind === 'snippet' ? 'section' : 'snippet';
         }
 
         function _ecFindRow(topicKey) {
@@ -10928,26 +10199,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
         }
 
-        async function _ecLoadCellFile(kind, topicKey, layer, jKey) {
+        async function _ecLoadCellFile(topicKey, layer, jKey) {
             const data = await call('getFile', {
                 jurisdiction: jKey,
                 topic_key: topicKey,
-                type: kind,
                 layer,
             });
             return {
                 exists: !!data.exists,
                 content: String(data.content || ''),
             };
-        }
-
-        function _ecCellButtonHtml(row, kind, cell, levelDef) {
-            const isExisting = !!(cell && cell.found);
-            const label = isExisting ? _ecCellActionText(kind, true) : _ecCellActionText(kind, false);
-            const className = 'lp-cell lp-cell-button ' + _ecCellClass(cell, kind);
-            const title = label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (levelDef.label || levelDef.key);
-            const handler = '_ecOpenCell(' + JSON.stringify(kind) + ',' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(levelDef.key) + ')';
-            return '<button type="button" class="' + className + '" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(title) + '" onclick=\'' + handler + '\'></button>';
         }
 
         function _ecDependencyForTopic(topicKey) {
@@ -10977,7 +10238,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const scope = String(d?.scope || 'author');
                 const path = String(d?.path || d?.document_id || '').trim();
                 const refs = Array.isArray(d?.references) ? d.references : [];
-                const marker = ((Number(d?.snippet_refs || 0) + Number(d?.section_refs || 0)) > 0);
+                const marker = (Number(d?.refs || 0) > 0);
 
                 (Array.isArray(d?.lines) ? d.lines : []).forEach(lineRaw => {
                     const line = Number(lineRaw || 0);
@@ -10996,7 +10257,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             normalized_path: normalizedPath,
                             line,
                             resolved_jurisdiction: resolvedJ,
-                            has_transformer: marker,
+                            has_context_entry: marker,
                         });
                         return;
                     }
@@ -11004,7 +10265,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     // Merge duplicate path+line entries from different source variants.
                     // Prefer author scope, non-empty resolved jurisdiction, and keep
                     // Context Entry marker if any duplicate has it.
-                    existing.has_transformer = !!(existing.has_transformer || marker);
+                    existing.has_context_entry = !!(existing.has_context_entry || marker);
                     if (!existing.resolved_jurisdiction && resolvedJ) {
                         existing.resolved_jurisdiction = resolvedJ;
                     }
@@ -11028,12 +10289,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _ecDependencyMetrics(topicKey) {
             const entries = _ecDependencyEntriesForTopic(topicKey);
             const docSet = new Set(entries.map(e => _ecNormalizeTemplatePath(e.path || '')));
-            const transformerRefs = entries.filter(e => !!e.has_transformer).length;
+            const contextEntryRefs = entries.filter(e => !!e.has_context_entry).length;
             return {
                 entries,
                 docs_count: docSet.size,
                 ref_count: entries.length,
-                transformer_refs: transformerRefs,
+                context_entry_refs: contextEntryRefs,
             };
         }
 
@@ -11053,7 +10314,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 );
                 const depKey = _depRefKey(item.scope || 'author', item.path || '', item.line, topicKey || '');
                 const activeClass = (depKey && _activeDependencyLinkKey && _activeDependencyLinkKey === depKey) ? ' dep-entry-active' : '';
-                const marker = item.has_transformer ? '<span class="badge badge-light border mr-1">Context Entry</span> ' : '';
+                const marker = item.has_context_entry ? '<span class="badge badge-light border mr-1">Context Entry</span> ' : '';
 
                 return '<div class="dep-entry-line' + activeClass + '" data-dep-row-key="' + depKey + '" style="margin:1px 0">' +
                     escapeHtml(item.path || '') + ' ' + marker + '@' + (link || escapeHtml('L' + item.line)) +
@@ -11195,7 +10456,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 {
                     label: 'Includes',
                     options: [
-                        fn('{contextTopic("' + tk + '")}', 'Insert a Context Entry resolved by topic/subtopic. Single parameter only.', 'Example: {contextTopic("' + tk + '")}'),
+                        fn('{insert("' + tk + '")}', 'Insert a Context Entry resolved by topic/subtopic. Single parameter only.', 'Example: {insert("' + tk + '")}'),
                         fn('{include("path/to/file.md")}', 'Include file contents by relative path.', 'Example: {include("shared/disclaimer.md")}'),
                         fn('{includeOnce("path/to/file.md")}', 'Include once; silently skip duplicates/missing.', 'Example: {includeOnce("shared/definitions.md")}'),
                         fn('{require("path/to/file.md")}', 'Include file; treat missing file as error.', 'Example: {require("shared/required_clause.md")}'),
@@ -11277,7 +10538,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const example = String(opt.getAttribute('data-example') || '').trim();
             let html = '<div><strong>' + _ecEscapeHtml(value) + '</strong></div>';
             if (desc) html += '<div class="text-muted">' + _ecEscapeHtml(desc) + '</div>';
-            if (value.startsWith('{contextTopic(')) {
+            if (value.startsWith('{insert(')) {
                 html += '<div style="margin-top:6px"><strong>Parameter meanings:</strong></div>';
                 html += '<div class="text-muted">1) <code>topic/subtopic</code> = the Context Entry key to resolve.</div>';
             }
@@ -11370,7 +10631,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const levels = Array.isArray(selectedLevels) ? selectedLevels : [];
             const topicRows = Array.isArray(rows) ? rows : [];
 
-            let missingTransformer = 0;
+            let missingContextEntry = 0;
             let authorOverrides = 0;
 
             for (const row of topicRows) {
@@ -11378,30 +10639,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const byLevel = _ecState.contentByLevel[level.id] || {};
                     const levelMap = byLevel.map || new Map();
                     const levelRow = levelMap.get(row.topic_key) || {
-                        snippet: {
-                            found: false,
-                            tier: ''
-                        },
-                        section: {
+                        entry: {
                             found: false,
                             tier: ''
                         },
                     };
-                    const snippet = levelRow.snippet || {
-                        found: false,
-                        tier: ''
-                    };
-                    const section = levelRow.section || {
+                    const entry = levelRow.entry || {
                         found: false,
                         tier: ''
                     };
 
-                    const hasTransformer = !!(snippet.found || section.found);
-                    if (!hasTransformer) missingTransformer++;
+                    const hasContextEntry = !!entry.found;
+                    if (!hasContextEntry) missingContextEntry++;
 
-                    const hasAuthorOverride =
-                        (snippet.found && String(snippet.tier || '').indexOf('author:') === 0) ||
-                        (section.found && String(section.tier || '').indexOf('author:') === 0);
+                    const hasAuthorOverride = entry.found && String(entry.tier || '').indexOf('author:') === 0;
                     if (hasAuthorOverride) authorOverrides++;
                 }
             }
@@ -11411,7 +10662,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             summary.innerHTML =
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Jurisdiction levels:</strong> ' + levels.length + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:150px"><strong>Topics:</strong> ' + topicRows.length + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Context Entry:</strong> ' + missingTransformer + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Context Entry:</strong> ' + missingContextEntry + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Total cells:</strong> ' + totalCells + '</div>';
         }
@@ -11473,14 +10724,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const depMetrics = _ecDependencyMetrics(row.topic_key);
                 const depDocs = depMetrics.docs_count || 0;
                 const depRefs = depMetrics.ref_count || 0;
-                const depTransformer = depMetrics.transformer_refs || 0;
+                const depContextEntry = depMetrics.context_entry_refs || 0;
                 const subtopicClick = ' onclick="_openContextEntryParamsForTopic(\'' + escapeHtml(row.topic_key).replace(/'/g, "\\'") + '\',\'' + escapeHtml(row.sub_key || '').replace(/'/g, "\\'") + '\')"';
 
                 h += '<tr>' +
                     '<td class="topic-cell" title="' + escapeHtml(row.description || 'Click the subtopic to edit optional generated-language parameters.') + '"><code style="color:#007bff;cursor:pointer"' + subtopicClick + '>' + escapeHtml(row.sub_key || '') + '</code></td>' +
                     '<td class="ec-metric-col">' + escapeHtml(String(depDocs)) + '</td>' +
                     '<td class="ec-metric-col">' + escapeHtml(String(depRefs)) + '</td>' +
-                    '<td class="ec-metric-col">' + escapeHtml(String(depTransformer)) + '</td>' +
+                    '<td class="ec-metric-col">' + escapeHtml(String(depContextEntry)) + '</td>' +
                     '<td style="font-size:0.85em">' + _ecDependencyDocsHtml(row.topic_key) + '</td>';
 
                 selectedLevels.forEach((level, idx) => {
@@ -11491,29 +10742,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         sub_key: row.sub_key,
                         category: row.category,
                         description: row.description,
-                        snippet: {
-                            found: false,
-                            tier: ''
-                        },
-                        section: {
+                        entry: {
                             found: false,
                             tier: ''
                         },
                     };
-                    const snippet = levelRow.snippet || {
+                    const entry = levelRow.entry || {
                         found: false,
                         tier: ''
                     };
-                    const section = levelRow.section || {
-                        found: false,
-                        tier: ''
-                    };
-                    const preferredCell = snippet.found ? snippet : section;
-                    const isExisting = !!(preferredCell && preferredCell.found);
+                    const isExisting = !!entry.found;
                     const levelClass = isExisting ? _ecJurisdictionLevelClass(level.key) : 'empty';
-                    const title = _ecCellTitle(preferredCell, level);
+                    const title = _ecCellTitle(entry, level);
                     const label = isExisting ? 'Edit Context Entry' : 'Create Context Entry';
-                    const handler = '_ecOpenCell(' + JSON.stringify('snippet') + ',' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(level.key) + ')';
+                    const handler = '_ecOpenCell(' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(level.key) + ')';
                     h += '<td class="sub-col ec-box-cell' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">' +
                         '<button type="button" class="lp-cell lp-cell-button ' + levelClass + '" title="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" aria-label="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" onclick=\'' + handler + '\'></button>' +
                         '</td>';
@@ -11526,12 +10768,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _ecRefreshSynthesisScopeControls();
         }
 
-        async function _ecOpenCell(kind, topicKey, targetJKey) {
+        async function _ecOpenCell(topicKey, targetJKey) {
             const jKey = targetJKey || _ecState.jurisdiction;
             const layer = _ecCurrentLayer();
             const label = 'Context Entry';
-            const otherKind = _ecOtherKind(kind);
-            const otherLabel = 'Context Entry';
 
             const fallbackTargets = (() => {
                 const parts = String(jKey || '').split('/');
@@ -11544,28 +10784,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             })();
 
             try {
-                const current = await _ecLoadCellFile(kind, topicKey, layer, jKey);
+                const current = await _ecLoadCellFile(topicKey, layer, jKey);
                 const content = current.content;
 
                 if (!current.exists) {
-                    const other = await _ecLoadCellFile(otherKind, topicKey, layer, jKey);
-                    if (other.exists) {
-                        // Unified model: if content exists at this level in the alternate
-                        // legacy slot, open that existing Context Entry directly rather than
-                        // showing the old transfer/create dialog.
-                        _ecLaunchEditor({
-                            kind: otherKind,
-                            topicKey,
-                            jurisdiction: jKey,
-                            layer,
-                            content: other.content || '',
-                            isNew: false,
-                        });
-                        return;
-                    }
-
                     _ecState.pendingCreate = {
-                        kind,
                         topicKey,
                         jurisdiction: jKey,
                         layer,
@@ -11573,7 +10796,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                     let fallbackSeed = null;
                     for (const fbJKey of fallbackTargets) {
-                        const fb = await _ecLoadCellFile(kind, topicKey, layer, fbJKey);
+                        const fb = await _ecLoadCellFile(topicKey, layer, fbJKey);
                         if (fb.exists) {
                             fallbackSeed = {
                                 sourceJurisdiction: fbJKey,
@@ -11585,7 +10808,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                     if (fallbackSeed) {
                         _ecState.pendingFallbackCreate = {
-                            kind,
                             topicKey,
                             jurisdiction: jKey,
                             layer,
@@ -11635,7 +10857,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
 
                 _ecLaunchEditor({
-                    kind,
                     topicKey,
                     jurisdiction: jKey,
                     layer,
@@ -11653,43 +10874,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _ecCloseDialog();
             if (!pending) return;
             _ecLaunchEditor({
-                kind: pending.kind,
                 topicKey: pending.topicKey,
                 jurisdiction: pending.jurisdiction,
                 layer: pending.layer,
                 content: '',
                 isNew: true,
-            });
-        }
-
-        function _ecBeginCellEditExisting() {
-            const pending = _ecState.pendingTransfer ? Object.assign({}, _ecState.pendingTransfer) : null;
-            _ecState.suppressReturnOnClose = true;
-            _ecCloseDialog();
-            if (!pending) return;
-            _ecLaunchEditor({
-                kind: pending.sourceKind,
-                topicKey: pending.topicKey,
-                jurisdiction: pending.jurisdiction,
-                layer: pending.layer,
-                content: pending.content || '',
-                isNew: false,
-            });
-        }
-
-        function _ecBeginCellTransfer() {
-            const pending = _ecState.pendingTransfer ? Object.assign({}, _ecState.pendingTransfer) : null;
-            _ecState.suppressReturnOnClose = true;
-            _ecCloseDialog();
-            if (!pending) return;
-            _ecLaunchEditor({
-                kind: pending.targetKind,
-                topicKey: pending.topicKey,
-                jurisdiction: pending.jurisdiction,
-                layer: pending.layer,
-                content: pending.content || '',
-                isNew: true,
-                transferFromKind: pending.sourceKind,
             });
         }
 
@@ -11699,129 +10888,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _ecCloseDialog();
             if (!pending) return;
             _ecLaunchEditor({
-                kind: pending.kind,
                 topicKey: pending.topicKey,
                 jurisdiction: pending.jurisdiction,
                 layer: pending.layer,
                 content: pending.content || '',
                 isNew: true,
             });
-        }
-
-        function _ecInsertEditorTopicList() {
-            return _contextEntryDialogTopics();
-        }
-
-        function _ecUpdateInsertEditorNavButtons(topicKeyOverride = '') {
-            const prevBtn = document.getElementById('btnEcEditorPrev');
-            const nextBtn = document.getElementById('btnEcEditorNext');
-            if (!prevBtn || !nextBtn) return;
-
-            const ctx = _ecState.editor || {};
-            const topicKey = String(topicKeyOverride || ctx.topicKey || '').trim();
-            const list = _ecInsertEditorTopicList();
-            const idx = list.indexOf(topicKey);
-
-            prevBtn.disabled = (idx <= 0);
-            nextBtn.disabled = (idx < 0 || idx >= (list.length - 1));
-        }
-
-        function _showInsertEditorNavigateConfirmDialog(directionLabel) {
-            return new Promise(resolve => {
-                const modalId = 'lpInsertEditorNavigateModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-                const html =
-                    '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true">' +
-                    '<div class="modal-dialog modal-dialog-centered" role="document">' +
-                    '<div class="modal-content">' +
-                    '<div class="modal-header">' +
-                    '<h5 class="modal-title">Keep Changes Before Navigating?</h5>' +
-                    '<button type="button" class="close" data-dismiss="modal" aria-label="Close">' +
-                    '<span aria-hidden="true">&times;</span></button></div>' +
-                    '<div class="modal-body">' +
-                    '<p class="mb-2">You have unsaved Context Entry Insert changes for this Topic/Subtopic.</p>' +
-                    '<p class="mb-0 text-muted" style="font-size:0.9em">Choose <strong>Save Changes</strong> to keep your edits before moving ' + escapeHtml(directionLabel) + ', or <strong>Discard Changes</strong> to continue without saving.</p>' +
-                    '</div>' +
-                    '<div class="modal-footer">' +
-                    '<button type="button" class="btn btn-secondary" data-role="cancel">Cancel</button>' +
-                    '<button type="button" class="btn btn-outline-danger" data-role="discard">Discard Changes</button>' +
-                    '<button type="button" class="btn btn-primary" data-role="save">Save Changes</button>' +
-                    '</div></div></div></div>';
-
-                const wrapper = document.createElement('div');
-                wrapper.innerHTML = html;
-                const modalEl = wrapper.firstChild;
-                document.body.appendChild(modalEl);
-
-                let resolved = false;
-                const done = choice => {
-                    if (resolved) return;
-                    resolved = true;
-                    $('#' + modalId).modal('hide');
-                    resolve(choice);
-                };
-
-                modalEl.querySelector('[data-role="cancel"]').addEventListener('click', () => done('cancel'));
-                modalEl.querySelector('[data-role="discard"]').addEventListener('click', () => done('discard'));
-                modalEl.querySelector('[data-role="save"]').addEventListener('click', () => done('save'));
-
-                $('#' + modalId).on('hidden.bs.modal', function() {
-                    if (!resolved) resolve('cancel');
-                    $(this).remove();
-                });
-
-                $('#' + modalId).modal({
-                    backdrop: 'static',
-                    keyboard: false,
-                    show: true
-                });
-            });
-        }
-
-        async function _ecNavigateInsertEditor(offset) {
-            const ctx = _ecState.editor;
-            const ta = document.getElementById('ecCellEditorText');
-            if (!ctx || !ta) return;
-
-            const list = _ecInsertEditorTopicList();
-            const idx = list.indexOf(String(ctx.topicKey || '').trim());
-            if (idx < 0) return;
-
-            const nextIdx = idx + Number(offset || 0);
-            if (nextIdx < 0 || nextIdx >= list.length) return;
-
-            const hasUnsaved = ta.value !== String(ctx.content || '');
-            if (hasUnsaved) {
-                const navDirection = Number(offset || 0) < 0 ? 'to the previous Topic/Subtopic' : 'to the next Topic/Subtopic';
-                const navChoice = await _showInsertEditorNavigateConfirmDialog(navDirection);
-                if (navChoice === 'cancel') return;
-                if (navChoice === 'save') {
-                    const saved = await _ecSaveCurrentCell({
-                        closeDialog: false,
-                        returnToPreview: false,
-                    });
-                    if (!saved) {
-                        return;
-                    }
-                }
-            }
-
-            const nextTopicKey = list[nextIdx];
-            const nextJKey = String(ctx.jurisdiction || _ecState.jurisdiction || '').trim();
-
-            try {
-                const loaded = await _ecLoadCellFile(ctx.kind, nextTopicKey, ctx.layer, nextJKey);
-                _ecLaunchEditor({
-                    kind: ctx.kind,
-                    topicKey: nextTopicKey,
-                    jurisdiction: nextJKey,
-                    layer: ctx.layer,
-                    content: loaded.content || '',
-                    isNew: !loaded.exists,
-                    transferFromKind: null,
-                });
-            } catch (e) {
-                alert('Failed to navigate to ' + nextTopicKey + ': ' + (e.message || String(e)));
-            }
         }
 
         function _ecLaunchEditor(ctx) {
@@ -11839,16 +10911,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<select id="ecEditorJurisdictionSelect" class="form-control form-control-sm" style="max-width:420px">' + levelOptions + '</select>' +
                 '<span id="ecEditorJurisdictionStatus" class="text-muted" style="font-size:0.85em"></span>' +
                 '</div>' +
-                '<div class="mb-2 text-muted d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">' +
-                '<div>' +
+                '<div class="mb-2 text-muted">' +
                 '<strong>Jurisdiction:</strong> <span id="ecEditorJurisdictionLabel">' + escapeHtml(ctx.jurisdiction || _ecState.jurisdiction) + '</span> &middot; ' +
                 '<strong>Layer:</strong> ' + escapeHtml(ctx.layer) + ' &middot; ' +
-                '<strong>Topic:</strong> <span id="ecEditorTopicLabel">' + escapeHtml(ctx.topicKey) + '</span>' +
-                '</div>' +
-                '<span style="display:inline-flex;gap:6px;justify-content:flex-end">' +
-                '<button type="button" class="btn btn-sm btn-outline-secondary" id="btnEcEditorPrev" disabled>&lt; Previous</button>' +
-                '<button type="button" class="btn btn-sm btn-outline-secondary" id="btnEcEditorNext" disabled>Next &gt;</button>' +
-                '</span>' +
+                '<strong>Topic:</strong> ' + escapeHtml(ctx.topicKey) +
                 '</div>' +
                 '<div class="mb-2 d-flex flex-wrap" style="gap:8px;align-items:center">' +
                 '<div style="width:360px;max-width:100%">' +
@@ -11876,22 +10942,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 bodyHtml: dialogMsg,
                 width: 'min(96vw, 1100px)',
                 buttons: [{
-                        text: 'Delete',
-                        class: 'btn btn-danger',
-                        align: 'left',
-                        onClick: _ecDeleteCurrentCell,
-                    }, {
-                        text: 'Done',
+                        text: 'Cancel',
                         class: 'btn btn-secondary',
                         onClick: _ecCloseDialog,
                     },
                     {
                         text: 'Save',
                         class: 'btn btn-primary',
-                        onClick: () => _ecSaveCurrentCell({
-                            closeDialog: false,
-                            returnToPreview: false,
-                        }),
+                        onClick: _ecSaveCurrentCell,
                     },
                 ]
             });
@@ -11901,20 +10959,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const sel = document.getElementById('ecEditorJurisdictionSelect');
                 const status = document.getElementById('ecEditorJurisdictionStatus');
                 const lbl = document.getElementById('ecEditorJurisdictionLabel');
-                const prevTopicBtn = document.getElementById('btnEcEditorPrev');
-                const nextTopicBtn = document.getElementById('btnEcEditorNext');
                 if (ta) {
                     ta.value = ctx.content || '';
                     _ecWireInsertToolbar(ctx);
-                    _ecUpdateInsertEditorNavButtons(ctx.topicKey || '');
-
-                    if (prevTopicBtn) {
-                        prevTopicBtn.addEventListener('click', () => _ecNavigateInsertEditor(-1));
-                    }
-                    if (nextTopicBtn) {
-                        nextTopicBtn.addEventListener('click', () => _ecNavigateInsertEditor(1));
-                    }
-
                     const updateMeta = (exists) => {
                         if (lbl) lbl.textContent = String(ctx.jurisdiction || _ecState.jurisdiction || '');
                         if (status) {
@@ -11942,11 +10989,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                             sel.disabled = true;
                             try {
-                                const loaded = await _ecLoadCellFile(ctx.kind, ctx.topicKey, ctx.layer, nextJKey);
+                                const loaded = await _ecLoadCellFile(ctx.topicKey, ctx.layer, nextJKey);
                                 ctx.jurisdiction = nextJKey;
                                 ctx.content = loaded.content || '';
                                 ctx.isNew = !loaded.exists;
-                                ctx.transferFromKind = null;
                                 ta.value = ctx.content;
                                 updateMeta(loaded.exists);
                             } catch (e) {
@@ -11963,116 +11009,44 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }, 0);
         }
 
-        async function _ecSaveCurrentCell(options = {}) {
-            const closeDialog = options.closeDialog !== false;
-            const returnToPreview = options.returnToPreview !== false;
+        async function _ecSaveCurrentCell() {
             const ctx = _ecState.editor;
             const ta = document.getElementById('ecCellEditorText');
-            if (!ctx || !ta) return false;
-            const status = document.getElementById('ecEditorJurisdictionStatus');
+            if (!ctx || !ta) return;
 
             try {
                 await call('saveFile', {
                     jurisdiction: ctx.jurisdiction || _ecState.jurisdiction,
                     topic_key: ctx.topicKey,
-                    type: ctx.kind,
                     layer: ctx.layer,
                     content: ta.value,
                 });
-                if (ctx.transferFromKind) {
-                    await call('deleteFile', {
-                        jurisdiction: ctx.jurisdiction || _ecState.jurisdiction,
-                        topic_key: ctx.topicKey,
-                        type: ctx.transferFromKind,
-                        layer: ctx.layer,
-                    });
-                }
-                ctx.content = ta.value;
-                ctx.isNew = false;
-                ctx.transferFromKind = null;
-
-                ecLoadContentGrid(_ecState.jurisdiction);
-
-                if (closeDialog) {
-                    _ecState.suppressReturnOnClose = true;
-                    _ecCloseDialog();
-                } else if (status) {
-                    status.textContent = 'Saved.';
-                    setTimeout(() => {
-                        if (status.textContent === 'Saved.') {
-                            status.textContent = '';
-                        }
-                    }, 1500);
-                }
-
-                if (returnToPreview) {
-                    const rtn = _ecState.returnToPreviewAfterSave;
-                    _ecState.returnToPreviewAfterSave = null;
-                    if (rtn && rtn.path) {
-                        const tabTarget = (rtn.source_tab === 'edit-content') ? '#tab-edit-content' : '#tab-deps';
-                        const tabLink = document.querySelector('#lpTabs a[href="' + tabTarget + '"]');
-                        if (tabLink) {
-                            $(tabLink).tab('show');
-                        }
-                        setTimeout(() => {
-                            openReferencePreview(
-                                rtn.scope || 'author',
-                                rtn.path || '',
-                                parseInt(rtn.line || 1, 10) || 1,
-                                rtn.topic_key || '',
-                                rtn.source_tab || 'deps',
-                                rtn.jurisdiction || '',
-                                rtn.base_jurisdiction || ''
-                            );
-                        }, 160);
-                    }
-                }
-                return true;
-            } catch (e) {
-                alert('Save failed: ' + (e.message || String(e)));
-                return false;
-            }
-        }
-
-        async function _ecDeleteCurrentCell() {
-            const ctx = _ecState.editor;
-            const ta = document.getElementById('ecCellEditorText');
-            if (!ctx || !ta) return false;
-
-            const jKey = String(ctx.jurisdiction || _ecState.jurisdiction || '').trim();
-            const levelLabel = _ecDisplayNameForJKey(jKey) || jKey || 'selected level';
-            const topicLabel = String(ctx.topicKey || '(unknown topic)');
-            const kindLabel = (ctx.kind === 'section') ? 'section' : 'snippet';
-            const confirmMsg =
-                'Delete this Context Entry from ' + levelLabel + '?\n\n' +
-                'This will remove the ' + kindLabel + ' file for ' + topicLabel + ' at this specific jurisdiction tier only.\n' +
-                'Other jurisdiction levels, if any, will remain unchanged.\n\n' +
-                'This cannot be undone from this screen.';
-
-            if (!confirm(confirmMsg)) {
-                return false;
-            }
-
-            try {
-                await call('deleteFile', {
-                    jurisdiction: jKey,
-                    topic_key: ctx.topicKey,
-                    type: ctx.kind,
-                    layer: ctx.layer,
-                });
-
-                ctx.content = '';
-                ctx.isNew = true;
-                ctx.transferFromKind = null;
-
-                ecLoadContentGrid(_ecState.jurisdiction);
-
                 _ecState.suppressReturnOnClose = true;
                 _ecCloseDialog();
-                return true;
+                ecLoadContentGrid(_ecState.jurisdiction);
+
+                const rtn = _ecState.returnToPreviewAfterSave;
+                _ecState.returnToPreviewAfterSave = null;
+                if (rtn && rtn.path) {
+                    const tabTarget = (rtn.source_tab === 'edit-content') ? '#tab-edit-content' : '#tab-deps';
+                    const tabLink = document.querySelector('#lpTabs a[href="' + tabTarget + '"]');
+                    if (tabLink) {
+                        $(tabLink).tab('show');
+                    }
+                    setTimeout(() => {
+                        openReferencePreview(
+                            rtn.scope || 'author',
+                            rtn.path || '',
+                            parseInt(rtn.line || 1, 10) || 1,
+                            rtn.topic_key || '',
+                            rtn.source_tab || 'deps',
+                            rtn.jurisdiction || '',
+                            rtn.base_jurisdiction || ''
+                        );
+                    }, 160);
+                }
             } catch (e) {
-                alert('Delete failed: ' + (e.message || String(e)));
-                return false;
+                alert('Save failed: ' + (e.message || String(e)));
             }
         }
 
@@ -12092,19 +11066,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             try {
                 const levels = _ecAllLevelDefs(jKey);
                 const levelResults = await Promise.all(levels.map(async level => {
-                    const [snippetData, sectionData] = await Promise.all([
-                        call('listContent', {
-                            jurisdiction: level.key,
-                            type: 'snippet',
-                            exact: 1
-                        }),
-                        call('listContent', {
-                            jurisdiction: level.key,
-                            type: 'section',
-                            exact: 1
-                        }),
-                    ]);
-                    const rows = _mergeEcInventory(snippetData.items || [], sectionData.items || []);
+                    const data = await call('listContent', {
+                        jurisdiction: level.key,
+                        exact: 1
+                    });
+                    const rows = _mergeEcInventory(data.items || []);
                     const map = new Map(rows.map(r => [r.topic_key, r]));
                     return {
                         id: level.id,

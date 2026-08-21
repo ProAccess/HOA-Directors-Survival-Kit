@@ -1,5 +1,5 @@
 <!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/author_guide/03_Cover_Author_Mode.md
+     Canonical source: docs_factory/Documentation/author_guide/Cover_Author_Mode.md
      Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
 
 # Cover Guide for Authors

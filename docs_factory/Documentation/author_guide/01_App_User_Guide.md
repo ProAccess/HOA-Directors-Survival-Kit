@@ -88,6 +88,8 @@ Context Entry work is not an isolated side system. It is part of real template-a
 
 Because these tasks overlap in audience and execution, Jurisdiction Context Engine workflows are integrated as chapters in this overall guide rather than maintained as a disconnected user manual.
 
+If this is your first time touching jurisdiction-aware content, read [Start Here: How Jurisdiction Customization Works](../administrator_guide/00_Jurisdiction_Context_Orientation.md) before the Context Entries chapter below — it explains the vocabulary (Context Entry, jurisdiction fallback, system/author layer) in plain language.
+
 ## Chapter 2: Modes And Permissions
 
 The app behavior changes based on mode and permission flags. Understanding this early avoids confusion when options appear or disappear between sessions or users.
@@ -338,7 +340,7 @@ Consolidate user-facing issue diagnosis, safe reset steps, and escalation guidan
 
 ### Chapter 11: Glossary
 
-Create shared definitions for terms such as Context Entry, fallback, author layer, system layer, pending, accepted, and applied.
+A plain-language glossary of Jurisdiction Context Engine terms (Context Entry, fallback, author layer, system layer, pending, accepted, applied) already exists in [Start Here: How Jurisdiction Customization Works](../administrator_guide/00_Jurisdiction_Context_Orientation.md#glossary). Link to it here rather than duplicating definitions.
 
 ## Relationship To Technical Documentation
 

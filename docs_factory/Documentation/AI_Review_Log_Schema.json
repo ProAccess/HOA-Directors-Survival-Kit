@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hoadirectorssurvivalkit.local/schemas/ai-review-log.schema.json",
   "title": "AI Review Log Record",
-  "description": "Schema for source-check and Context Entry recommendation review records. 'Context Entry' is the canonical unified content unit; entity.type ('snippet'|'section') is retained only as an internal detail reflecting which legacy file variant (_brief.md/_full.md) was resolved on disk.",
+  "description": "Schema for source-check and Context Entry recommendation review records. 'Context Entry' is the canonical unified content unit, stored as one plain {topic}.md file per jurisdiction; entity.type ('snippet'|'section') is a retained-for-compatibility field from an earlier two-variant content model and no longer affects file naming or resolution.",
   "type": "object",
   "additionalProperties": false,
   "required": [

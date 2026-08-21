@@ -875,7 +875,7 @@ function ownJurisdiction(array $params = []): string
  * For a given jurisdiction key, return the full inventory of all topic keys
  * defined in the manifest, annotated with which tier provides the winning file.
  */
-function buildContentInventory(string $jKey, string $variant, bool $includeFallback = true): array
+function buildContentInventory(string $jKey, bool $includeFallback = true): array
 {
     $manifest  = loadManifest();
     $categories = $manifest['topic_categories'] ?? [];
@@ -994,14 +994,13 @@ function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = tr
     return $inventory;
 }
 
-function legalCanonicalFilename(string $sub, string $type, string $contextKey = ''): string
+function legalCanonicalFilename(string $sub, string $contextKey = ''): string
 {
     // Canonical current model: single Context Entry file per topic key.
-    // Type argument is ignored for canonical Context Entry files.
     return $sub . '.md';
 }
 
-function resolveLegalFilePath(string $base, string $jKey, string $topicKey, string $type, string $contextKey = ''): array
+function resolveLegalFilePath(string $base, string $jKey, string $topicKey, string $contextKey = ''): array
 {
     $parts = explode('/', $topicKey);
     if (count($parts) !== 2) {
@@ -1010,7 +1009,7 @@ function resolveLegalFilePath(string $base, string $jKey, string $topicKey, stri
 
     [$cat, $sub] = $parts;
 
-    $canonicalRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type, '');
+    $canonicalRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, '');
     $canonicalFull = safePath($base, $canonicalRel);
     if ($canonicalFull !== false && file_exists($canonicalFull)) {
         return ['full' => $canonicalFull, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => ''];
@@ -1133,7 +1132,7 @@ function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = '', st
             $fallbackKey = (string)($ref['fallback_key'] ?? '');
             $resolvedMeta = null;
             if ($refContextKey === 'occurrence') {
-                $resolvedMeta = $resolver->contentWithMeta($hitTopic, $jKey, 'insert', $fallbackKey);
+                $resolvedMeta = $resolver->contentWithMeta($hitTopic, $jKey, $fallbackKey);
             }
             $currentVersion = ($resolvedMeta !== null)
                 ? (string)($resolvedMeta['version'] ?? $resolver->version($hitTopic, $jKey))
@@ -1165,9 +1164,7 @@ function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = '', st
                     $content = (string)($resolvedMeta['content'] ?? '');
                     $version = $currentVersion;
                 } else {
-                    $content = $kind === 'section'
-                        ? $resolver->section($hitTopic, $jKey)
-                        : $resolver->snippet($hitTopic, $jKey);
+                    $content = $resolver->content($hitTopic, $jKey);
                     $version = $currentVersion;
                 }
 
@@ -1249,7 +1246,7 @@ function buildDependencyIndex(string $jurisdiction = ''): array
         return array_values(array_unique($chain));
     };
 
-    $resolveReferenceJurisdiction = static function (string $topicKey, string $kind, string $jKey) use ($author, $system, $fallbackChainFor): string {
+    $resolveReferenceJurisdiction = static function (string $topicKey, string $jKey) use ($author, $system, $fallbackChainFor): string {
         // Resolve by jurisdiction tier only.
         $cleanTopic = preg_replace('/[^a-zA-Z0-9_\-\/]/', '', (string)$topicKey);
         if ($cleanTopic === '' || str_contains($cleanTopic, '..') || str_starts_with($cleanTopic, '/')) {
@@ -1312,16 +1309,14 @@ function buildDependencyIndex(string $jurisdiction = ''): array
                 $linesByNumber = [];
             }
 
-            $snippetRefs = 0;
-            $sectionRefs = 0;
+            $refCount = 0;
             $references = [];
             $topics = [];
             $topicsMeta = [];
             foreach ($refs as $r) {
-                $resolvedJurisdiction = $resolveReferenceJurisdiction((string)($r['topic_key'] ?? ''), (string)($r['kind'] ?? 'snippet'), $activeJKey);
+                $resolvedJurisdiction = $resolveReferenceJurisdiction((string)($r['topic_key'] ?? ''), $activeJKey);
 
-                if ($r['kind'] === 'section') $sectionRefs++;
-                else $snippetRefs++;
+                $refCount++;
                 $topics[$r['topic_key']] = true;
 
                 $references[] = [
@@ -1343,26 +1338,22 @@ function buildDependencyIndex(string $jurisdiction = ''): array
                     $topicsMeta[$r['topic_key']] = [
                         'topic_key' => $r['topic_key'],
                         'lines' => [],
-                        'snippet_refs' => 0,
-                        'section_refs' => 0,
+                        'refs' => 0,
                     ];
                 }
                 $topicsMeta[$r['topic_key']]['lines'][] = (int)($r['line'] ?? 0);
-                if ($r['kind'] === 'section') $topicsMeta[$r['topic_key']]['section_refs']++;
-                else $topicsMeta[$r['topic_key']]['snippet_refs']++;
+                $topicsMeta[$r['topic_key']]['refs']++;
 
                 if (!isset($resources[$r['topic_key']])) {
                     $resources[$r['topic_key']] = [
                         'topic_key' => $r['topic_key'],
                         'docs' => [],
                         'ref_count' => 0,
-                        'snippet_refs' => 0,
-                        'section_refs' => 0,
+                        'refs' => 0,
                     ];
                 }
                 $resources[$r['topic_key']]['ref_count']++;
-                if ($r['kind'] === 'section') $resources[$r['topic_key']]['section_refs']++;
-                else $resources[$r['topic_key']]['snippet_refs']++;
+                $resources[$r['topic_key']]['refs']++;
 
                 if (!isset($resources[$r['topic_key']]['docs'][$docId])) {
                     $resources[$r['topic_key']]['docs'][$docId] = [
@@ -1372,8 +1363,7 @@ function buildDependencyIndex(string $jurisdiction = ''): array
                         'lines' => [],
                         'references' => [],
                         'ref_count' => 0,
-                        'snippet_refs' => 0,
-                        'section_refs' => 0,
+                        'refs' => 0,
                     ];
                 }
                 $resources[$r['topic_key']]['docs'][$docId]['lines'][] = (int)($r['line'] ?? 0);
@@ -1392,8 +1382,7 @@ function buildDependencyIndex(string $jurisdiction = ''): array
                     'resolved_jurisdiction' => $resolvedJurisdiction,
                 ];
                 $resources[$r['topic_key']]['docs'][$docId]['ref_count']++;
-                if ($r['kind'] === 'section') $resources[$r['topic_key']]['docs'][$docId]['section_refs']++;
-                else $resources[$r['topic_key']]['docs'][$docId]['snippet_refs']++;
+                $resources[$r['topic_key']]['docs'][$docId]['refs']++;
             }
 
             foreach ($topicsMeta as &$tm) {
@@ -1418,8 +1407,7 @@ function buildDependencyIndex(string $jurisdiction = ''): array
                 'scope' => $scope,
                 'path' => str_replace('\\', '/', $rel),
                 'reference_count' => count($refs),
-                'snippet_refs' => $snippetRefs,
-                'section_refs' => $sectionRefs,
+                'refs' => $refCount,
                 'unique_topics_count' => count($topics),
                 'topics' => array_values(array_keys($topics)),
                 'references' => $references,
@@ -5154,8 +5142,7 @@ switch ($action) {
                     continue;
                 }
                 [$cat, $sub] = $parts;
-                $resolvedType = $type === 'section' ? 'section' : 'snippet';
-                $rel    = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $resolvedType, $contextKey);
+                $rel    = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $contextKey);
                 $full   = safePath($base, $rel);
 
                 if ($full === false) {
@@ -5402,9 +5389,8 @@ switch ($action) {
     case 'listContent': {
             requireLegalMaint();
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? 'us/default');
-            $type  = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $exact = !empty($params['exact']) && (string)$params['exact'] !== '0';
-            $items = buildContentInventory($jKey, $type, !$exact);
+            $items = buildContentInventory($jKey, !$exact);
             // Strip server-side full_path before sending to client
             $safe = array_map(function ($item) {
                 unset($item['full_path']);
@@ -5418,7 +5404,6 @@ switch ($action) {
             $jKey    = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';       // e.g. fiduciary/standard_of_care
             $contextKey = '';
-            $type    = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer   = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
 
             if ($layer === 'system' && empty($_SESSION['enable_system_legal_maint']) && empty($_SESSION['enable_legal_maint'])) {
@@ -5426,7 +5411,7 @@ switch ($action) {
             }
 
             $base  = $layer === 'system' ? systemBase() : authorBase();
-            $resolved = resolveLegalFilePath($base, $jKey, $topicKey, $type, $contextKey);
+            $resolved = resolveLegalFilePath($base, $jKey, $topicKey, $contextKey);
             if (!empty($resolved['error'])) {
                 jsonExit(['error' => $resolved['error']], 400);
             }
@@ -5458,7 +5443,6 @@ switch ($action) {
             $jKey     = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';
             $contextKey = '';
-            $type     = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer    = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
             $content  = $params['content'] ?? '';
 
@@ -5472,7 +5456,7 @@ switch ($action) {
             $base  = $layer === 'system' ? systemBase() : authorBase();
             $dir   = $base . '/jurisdictions/' . $jKey . '/' . $cat;
             if (!is_dir($dir)) mkdir($dir, 0775, true);
-            $rel   = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type, $contextKey);
+            $rel   = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $contextKey);
             $full  = safePath($base, $rel);
             if ($full === false) jsonExit(['error' => 'Invalid path.'], 400);
 
@@ -5487,13 +5471,12 @@ switch ($action) {
             $jKey     = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';
             $contextKey = '';
-            $type     = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer    = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
 
             if ($layer === 'system') requireSystemLegalMaint();
 
             $base = $layer === 'system' ? systemBase() : authorBase();
-            $resolved = resolveLegalFilePath($base, $jKey, $topicKey, $type, $contextKey);
+            $resolved = resolveLegalFilePath($base, $jKey, $topicKey, $contextKey);
             if (!empty($resolved['error'])) {
                 jsonExit(['error' => $resolved['error']], 400);
             }
@@ -6238,14 +6221,12 @@ switch ($action) {
                 $row = ['topic_key' => $t['key'], 'category' => $t['category'], 'sub' => $t['sub'], 'description' => $t['description'], 'cells' => []];
                 foreach ($jurisdictions as $j) {
                     $jKey = $j['key'];
-                    $cell = ['snippet' => null, 'section' => null];
+                    $cell = ['tier' => null];
                     foreach (['author' => $aBase, 'system' => $sBase] as $layer => $base) {
-                        foreach (['snippet', 'section'] as $kind) {
-                            if ($cell[$kind] !== null) continue;          // first hit wins
-                            $f = $base . '/' . $jKey . '/' . $t['category'] . '/' . $t['sub'] . '.' . $kind . '.md';
-                            if (file_exists($f)) {
-                                $cell[$kind] = $layer;
-                            }
+                        if ($cell['tier'] !== null) continue;          // first hit wins
+                        $f = $base . '/' . $jKey . '/' . $t['category'] . '/' . $t['sub'] . '.md';
+                        if (file_exists($f)) {
+                            $cell['tier'] = $layer;
                         }
                     }
                     $row['cells'][$jKey] = $cell;

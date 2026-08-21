@@ -1,3 +1,7 @@
+<!-- GENERATED FILE - DO NOT EDIT HERE.
+     Canonical source: docs_factory/Documentation/author_guide/Technical_Guide_Excerpt.md
+     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
+
 # Jurisdiction Context Engine Technical Guide
 
 ## Purpose
@@ -13,19 +17,6 @@ This guide intentionally uses a more technical treatment than the app user guide
 ## Scope And Depth
 
 This guide has no hard length limit. It should be as detailed as required for effective maintenance, safe refactoring, and reliable onboarding of future coders.
-
-## Table Of Contents
-
-1. System Boundaries, Directory Layout, and Naming Model
-2. Resolver Chain and Layer Resolution Behavior
-3. Canonical Taxonomy and Coverage Model
-4. Template Integration Contract
-5. Safe Change Playbooks
-6. Source Maintenance and Review Lifecycle
-7. Data Persistence and State
-8. Cache and Troubleshooting
-9. Change Management and Anti-Patterns
-10. Governing-Document Override Integrity
 
 ## System Role In The Application
 
@@ -164,14 +155,11 @@ These inputs must be treated as a coherent set. Partial assumptions, such as res
 
 The expected order for Context Entry resolution is:
 
-1. association governing-document override (`Govdoc_Modified/`), when present
-2. specific jurisdiction content
-3. `us/default`
-4. `global/default`
+1. specific jurisdiction content
+2. `us/default`
+3. `global/default`
 
 This order preserves local legal specificity while still allowing resilient output generation for incomplete jurisdiction packages.
-
-The first tier is described in section 2.7 and in Chapter 10. It differs in kind from the tiers beneath it: it is produced by AI extraction rather than authored review, so it carries integrity requirements the authored layers do not.
 
 ### 2.3 Layer Behavior
 
@@ -209,21 +197,6 @@ Any change to resolver behavior should be evaluated against three invariants:
 3. insert invariant: canonical insert behavior remains explicit and stable throughout retrieval and diagnostics
 
 A proposed improvement that violates one of these invariants is an architectural change, not a small bug fix, and should be reviewed accordingly.
-
-### 2.7 Association Override Tier
-
-Each topic can exist as two distinct files:
-
-| Role | Path | Visible in admin dialog |
-|------|------|-------------------------|
-| Base entry | `gendocs/legal_packages/jurisdictions/{jurisdiction}/{topic}.md` | Yes, Topics tab |
-| Association override | `userfiles/{assn_id}/Govdoc_Modified/{topic}.md` | No |
-
-When an override exists, `contextTopic()` returns it and never reaches the base entry.
-
-This asymmetry is the single most important fact for diagnosis. The operator UI displays base entries only, so a corrupted override publishes defective content while the Topics tab still shows correct, complete text. Any investigation of wrong or missing legal content must compare the override against its base rather than inspecting the base alone.
-
-Overrides are written only when extraction produces an actual modification. A topic that resolves as `unchanged` correctly leaves no override file, and resolution falls through to the base entry.
 
 ## Key Implementation Surfaces
 
@@ -499,13 +472,10 @@ When behavior appears inconsistent:
 1. Validate requested jurisdiction key.
 2. Validate topic key and insert request semantics.
 3. Confirm active layer and fallback path.
-4. Compare the association override against its base entry (see section 2.7). The admin dialog shows the base only, so an override defect is invisible there.
-5. Check cache invalidation/state freshness.
-6. Confirm UI diagnostics match resolver output.
+4. Check cache invalidation/state freshness.
+5. Confirm UI diagnostics match resolver output.
 
 Treat cache mismatch and stale state as first-class failure modes.
-
-When generated documents report large numbers of expression errors that do not reproduce in local template testing, suspect inserted content before suspecting the template. A single unbalanced brace in resolved content causes the expression scanner to consume the remainder of the document, which reports as many unrelated failures far from the true fault. Chapter 10 covers the guards against this.
 
 ## Chapter 9: Change Management And Anti-Patterns
 
@@ -521,86 +491,6 @@ When generated documents report large numbers of expression errors that do not r
 2. Forcing every jurisdiction to complete full taxonomy before rollout.
 3. Collapsing author and system layers.
 4. Distributing maintainer-critical rules across many conflicting docs.
-
-## Chapter 10: Governing-Document Override Integrity
-
-This chapter governs the `Govdoc_Modified/` tier introduced in section 2.7. It is the only content layer produced by AI extraction rather than authored review, and it outranks every authored layer at runtime, so its integrity rules are stricter.
-
-### 10.1 Completeness Contract
-
-Extraction output must be complete or it must be discarded. Partial output is treated as a failure, never as degraded success.
-
-`GovdocModifiedService::describeIncompleteExtraction()` rejects candidate content when:
-
-1. curly braces are unbalanced
-2. length is under 50 percent of the base entry
-3. text ends mid-sentence
-
-The gate sits inside `parseExtractionJsonResponse()`, which is the single choke point every AI path funnels through. Rejected extractions are never written and never cached; resolution falls back to the base entry, which remains complete and reviewed.
-
-The rationale is asymmetry of harm. A missing section is visible and recoverable. A truncated section that reads as complete silently misstates legal authority to the directors relying on it.
-
-Note that truncated overrides are frequently *longer* than their base entry, because extraction adds governing-document integration before being cut off. Length comparison alone is therefore insufficient; the ends-mid-sentence rule is what reliably detects them.
-
-### 10.2 Partial Responses Are Never Salvaged
-
-Earlier behavior attempted to recover content from truncated JSON. That path was removed. Truncated JSON implies truncated content by definition, so salvage can only ever produce a fragment while labelling it a success, and the result was then cached and persisted.
-
-The downstream failure was severe. When truncation landed inside a `{expression`, the dangling brace caused the document expression scanner to treat the remainder of the document as one unterminated expression. This surfaced as an unclosed-expression error plus large numbers of phantom errors in unrelated files, including markdown image options and headings swallowed into the match.
-
-`TemplateExpressionHandler::emitContextTopicContent()` retains a brace-balance guard as a final defense, because it is the single funnel through which every `contextTopic()` tier emits content.
-
-### 10.3 Output Budget And Retry Policy
-
-`max_tokens` is a cap, not a reservation. Billing is on tokens actually produced, so unused headroom is free while truncation destroys content. Budgets should therefore err high.
-
-Two rules follow:
-
-1. A retry after a truncation must request *more* output room than the attempt that truncated. Reducing the budget guarantees a second truncation.
-2. A retry after a timeout should compact the *input* context, never the output budget. These are independent dimensions and must not be conflated.
-
-Dense statutory prose runs near 1.6 bytes per token once section symbols, citations, and JSON escaping are counted, which is far below general-purpose estimates. Budgets are derived from `mb_strlen` of the base entry and clamped to a safe range.
-
-### 10.4 Adaptive Calibration
-
-Budgets and deadlines are learned from measured outcomes rather than fixed constants, so they track provider latency and model verbosity as those drift.
-
-- Store: `gendocs/legal_packages/cache/extraction_calibration.json`, shared across associations because latency and verbosity are properties of the provider and model, not of any association.
-- Bucketing: keyed by `provider|model`, so changing `AI_EXTRACTION_MODEL` or `AI_LEGAL_MODEL` starts a clean bucket instead of reusing stale ratios.
-- Budget: p90 of observed tokens-per-base-character, with a safety factor.
-- Deadline: p95 of observed duration, widening per attempt.
-- Window: rolling 60 samples, with the top 5 percent trimmed before the percentile is taken.
-
-Three properties are deliberate and must be preserved if this logic is changed:
-
-1. **Percentiles, not averages.** Budgeting to an average truncates roughly half of all calls. The requirement is headroom, not central tendency.
-2. **Trimming, not band filtering.** A trimmed percentile rejects a single aberrant run while still following a sustained shift. Median-absolute-deviation band filtering was tried and rejected because it treated legitimate regime changes as outliers and locked calibration to its initial samples.
-3. **Truncated runs do not calibrate.** A truncated response reports the cap, not the need, so feeding it back would ratchet budgets upward without bound. The consequence is that the cold-start estimate must usually succeed; if every first attempt truncates, calibration can never bootstrap.
-
-Writes hold an exclusive lock across the read-modify-write and publish by atomic rename, so concurrent extractions neither lose samples nor expose a partially written file to readers.
-
-### 10.5 Failure Diagnostics
-
-Extraction failures are self-describing. The error string carries `stop_reason`, output tokens against the requested cap, and raw response length, which distinguishes the two failure classes immediately:
-
-| `stop_reason` | Meaning | Response |
-|---------------|---------|----------|
-| `max_tokens` | Output truncated | Budget is too small |
-| `end_turn` | Complete but unparseable | Formatting or escaping defect |
-
-The full raw response is written to `Govdoc_Modified/{topic}.failure.txt` and cleared automatically on the next successful extraction of that topic. A head-and-tail excerpt is surfaced in the Test Topic/Subtopic dialog, and elapsed seconds are reported live during the run and on both success and failure.
-
-Diagnose from these signals rather than inferring cause from symptoms. Elapsed time alone is misleading: a run that completes well inside the deadline has not timed out, whatever its duration.
-
-### 10.6 Health Verification
-
-```bash
-php docs_factory/utilities/govdoc_override_health.php [--jurisdiction=us/ca] [assn_ID ...]
-```
-
-The utility applies the same completeness rules as the extraction gate to every stored override, reports each failure with its reason, and exits non-zero when any override looks incomplete, so it can gate a publish step.
-
-Run it after any batch of extractions, before publishing for an association, and when investigating missing or truncated legal content. Remediate by re-extracting the reported topics through Create Documents, Test Topic/Subtopic, with force refresh enabled.
 
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 
@@ -646,16 +536,10 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 10. Validation Evidence
 	- Maintainer provides concrete verification evidence in PR notes (commands run, key paths tested, representative before/after behavior).
 
-11. Governing-Document Override Integrity
-	- `php docs_factory/utilities/govdoc_override_health.php` exits 0.
-	- No extraction path can persist content that fails the completeness contract in section 10.1.
-	- No retry path reduces the output token budget below the attempt that preceded it.
-	- Truncated runs are still excluded from calibration sampling.
-
 ## Companion References
 
 - [docs_factory/gendocs/legal_packages/README.md](../../gendocs/legal_packages/README.md)
 - [docs/project-summary.md](../../../docs/project-summary.md)
-- [Utility Inventory](../AI_Jurisdiction_Context_Engine_Rollout/Utility_Inventory.md)
+- [Utility Inventory](../administrator_guide/Utility_Inventory.md)
 - [legal_packages_architecture.drawio](../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_architecture.drawio)
 - [legal_packages_ai_review_workflow.drawio](../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_ai_review_workflow.drawio)

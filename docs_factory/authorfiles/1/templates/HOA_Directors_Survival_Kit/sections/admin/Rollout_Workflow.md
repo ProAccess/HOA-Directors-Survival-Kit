@@ -1,5 +1,5 @@
 <!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/administrator_guide/03_Rollout_Workflow.md
+     Canonical source: docs_factory/Documentation/administrator_guide/Rollout_Workflow.md
      Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
 
 # AI Jurisdiction Context Engine Rollout Workflow
@@ -134,7 +134,7 @@ Output:
 - Record country/province legal source hierarchy in the source register.
 
 ## California Preferred Source Paths
-- See: CA_Official_Source_Paths.md
+- See: [CA_Official_Source_Paths.md](reference-rollout/CA_Official_Source_Paths.md)
 - Use those anchor URLs as the default starting point for California source discovery before section-level extraction.
 
 ## Deliverables
@@ -145,7 +145,7 @@ Output:
 
 ## Next Documentation Linkage
 When preparing full system documentation in:
-- docs_factory/Documentation/administrator_guide/01_Technical_Guide.md
+- docs_factory/Documentation/administrator_guide/Technical_Guide.md
 
 Include diagrams from:
 - docs_factory/Jurisdiction Context System Diagrams/

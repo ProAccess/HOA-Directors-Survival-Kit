@@ -9,9 +9,11 @@
  *   Documentation/administrator_guide/ -> template sections/admin/
  *   Nothing else in Documentation/ is ever synced.
  *
- *   Folders are publication buckets; a file's path mirrors exactly, so an include()
- *   path always reveals its canonical source. Either parent may include from either
- *   tree, which is how a shared chapter is published once and used twice.
+ *   Folders are publication buckets; a file's path mirrors exactly, so a requireOnce()
+ *   path always reveals its canonical source. Either parent may require from either
+ *   tree, which is how a shared chapter is published once and used twice. Chapter
+ *   files are unnumbered; each guide's reading order comes solely from the ordered
+ *   requireOnce() list in that guide's own master template file.
  *
  * Why a copy rather than a link:
  *   validatePath() resolves symlinks with realpath() and rejects anything outside the
@@ -176,7 +178,7 @@ function collectIncludedPaths(string $templateRootAbs): array
     $included = [];
     foreach (glob($templateRootAbs . '/*.md') ?: [] as $parent) {
         $text = (string)file_get_contents($parent);
-        if (preg_match_all('/include\(\s*"([^"]+)"\s*\)/', $text, $m)) {
+        if (preg_match_all('/\b(?:include|includeOnce|require|requireOnce)\(\s*"([^"]+)"\s*\)/', $text, $m)) {
             foreach ($m[1] as $path) {
                 $included[$path] = true;
             }
@@ -261,8 +263,13 @@ foreach ($trees as $sourceTree => $targetTree) {
 }
 
 // A stale copy left behind by a rename would still be publishable, so remove it.
+// Includes the flattened special-case directories (appendices/, reference-rollout/),
+// not just sections/admin and sections/author, so a rename there is pruned too.
 $pruned = 0;
-foreach ($trees as $targetTree) {
+$pruneScanDirs = array_values($trees);
+$pruneScanDirs[] = "$templateRoot/appendices";
+$pruneScanDirs[] = "$templateRoot/reference-rollout";
+foreach ($pruneScanDirs as $targetTree) {
     $treeAbs = $repoRoot . '/' . $targetTree;
     foreach (collectMarkdown($treeAbs, []) as $relative) {
         $label = str_replace($templateRoot . '/', '', "$targetTree/$relative");

@@ -1,10 +1,12 @@
 # Context Entries User Guide Chapter Draft
 
+> New to this system? Read [Start Here: How Jurisdiction Customization Works](00_Jurisdiction_Context_Orientation.md) first for plain-language orientation and a glossary of terms used below.
+
 ## Placement Note
 
 This document is chapter-draft content intended for inclusion in the overall app user guide:
 
-- [Directors' Survival Kit App User Guide](../author_guide/01_App_User_Guide.md)
+* [Directors' Survival Kit App User Guide](../author_guide/01_App_User_Guide.md)
 
 It remains here temporarily so Context Entries material can be iterated without blocking app-wide guide assembly.
 
@@ -60,14 +62,14 @@ Important status behavior:
 2. If verification produces zero suggested updates, the source is not auto-marked verified.
 3. In a zero-suggestion run, use `Mark as Verified` only after manual source review confirms the citation URL and authority text are valid for your workflow.
 4. In the source card UI, session provenance badges clarify how a source reached verified state in the current session:
-	- `Verified by AI` = verification run produced suggestions and auto-stamped verification.
-	- `Verified manually` = operator clicked `Mark as Verified`.
+  + `Verified by AI` = verification run produced suggestions and auto-stamped verification.
+  + `Verified manually` = operator clicked `Mark as Verified`.
 5. Source cards also show an explicit verification-state badge:
-	- `Not verified yet` (neutral blue)
-	- `Timestamp only (no check result yet)` (neutral blue)
-	- `Verified current` (green)
-	- `Stale` (yellow)
-	- `Overdue` (red)
+  + `Not verified yet` (neutral blue)
+  + `Timestamp only (no check result yet)` (neutral blue)
+  + `Verified current` (green)
+  + `Stale` (yellow)
+  + `Overdue` (red)
 
 ### Suggested Changes
 
@@ -145,6 +147,7 @@ The remaining sections of this chapter should be drafted next in this order:
 
 ## Companion References
 
-- [AI Phase 0 Operator Runbook](../author_guide/02_AI_Phase0_Operator_Runbook.md)
-- [Jurisdiction Author/System Layers Diagram](../author_guide/appendices/A1_Jurisdiction_Author_System_Layers.md)
-- [Rollout Workflow](../AI_Jurisdiction_Context_Engine_Rollout/Rollout_Workflow.md)
+* [AI Phase 0 Operator Runbook](../author_guide/02_AI_Phase0_Operator_Runbook.md)
+* [Jurisdiction Author/System Layers Diagram](../author_guide/appendices/A1_Jurisdiction_Author_System_Layers.md)
+* [Verify Source Process Guide](07_Verify_Source_Process_Guide.md)
+* [Rollout Workflow](03_Rollout_Workflow.md)

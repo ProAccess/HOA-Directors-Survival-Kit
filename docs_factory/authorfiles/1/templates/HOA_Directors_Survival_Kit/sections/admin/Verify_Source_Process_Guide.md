@@ -1,9 +1,13 @@
+<!-- GENERATED FILE - DO NOT EDIT HERE.
+     Canonical source: docs_factory/Documentation/administrator_guide/Verify_Source_Process_Guide.md
+     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
+
 # Verify Source Process Guide
 
 ## Purpose
-This guide explains how the Sources tab `Verify Source` action builds its topic list, why topic overlap across sources is expected, and what steps are required to make accepted updates live for template `{insert()}` resolution.
+This guide explains how the Sources tab `Verify Source` action builds its topic list, why topic overlap across sources is expected, and what steps are required to make accepted updates live for template `[insert()]` resolution.
 
-This document is intended for inclusion in the AI Jurisdiction Context Engine documentation set.
+This document is part of the Jurisdiction Context Engine documentation set.
 
 ## Short Answer To The Observed Behavior
 Seeing the same topic (for example `corp_structure/quasi_government`) under multiple California citations is expected.
@@ -38,7 +42,7 @@ For a `Verify Source` click on one source row:
 Because legal citations often share vocabulary (board authority, procedural standards, governance terms), one topic can score as relevant for multiple sources.
 
 ## Why Overlap Across Different California Citations Happens
-Using your examples:
+Using these examples:
 
 - `California Civil Code §4000 et seq.`
 - `California Civil Code §4040`
@@ -80,7 +84,7 @@ Review actions:
 - `deferred`
 
 ## Critical Step: Making Accepted Changes Live
-Accepting in the Review modal does not by itself update the file used by `{insert()}`.
+Accepting in the Review modal does not by itself update the file used by `[insert()]`.
 
 You must click:
 
@@ -107,7 +111,7 @@ If a topic appears unchanged after review:
 2. Confirm apply summary reported updated files (not only skipped records).
 3. Confirm the same jurisdiction and layer were used in Sources and preview.
 4. Reopen preview (or reload dependency index) to avoid stale anchors.
-5. Verify the topic key is exactly the one used in `{insert("...")}`.
+5. Verify the topic key is exactly the one used in `[insert("...")]`.
 
 ## Notes On Current Design
 Current behavior intentionally permits a topic to be reviewed from multiple source perspectives. This supports evidence triangulation rather than forcing a single citation-to-topic ownership model.

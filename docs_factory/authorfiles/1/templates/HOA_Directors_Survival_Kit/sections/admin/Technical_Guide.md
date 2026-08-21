@@ -1,8 +1,10 @@
 <!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/administrator_guide/01_Technical_Guide.md
+     Canonical source: docs_factory/Documentation/administrator_guide/Technical_Guide.md
      Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
 
 # Jurisdiction Context Engine Technical Guide
+
+> New to this system? Read [Start Here: How Jurisdiction Customization Works](Jurisdiction_Context_Orientation.md) first for plain-language orientation and a glossary of terms used below.
 
 ## Purpose
 
@@ -647,6 +649,9 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 
 - [docs_factory/gendocs/legal_packages/README.md](../../gendocs/legal_packages/README.md)
 - [docs/project-summary.md](../../../docs/project-summary.md)
-- [Utility Inventory](../AI_Jurisdiction_Context_Engine_Rollout/Utility_Inventory.md)
+- [Topic/Subtopic Taxonomy Guide](Topic_Subtopic_Taxonomy_Guide.md)
+- [Verify Source Process Guide](Verify_Source_Process_Guide.md)
+- [Composition Tier Implementation Guide](Composition_Tier_Implementation_Guide.md)
+- [Utility Inventory](Utility_Inventory.md)
 - [legal_packages_architecture.drawio](../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_architecture.drawio)
 - [legal_packages_ai_review_workflow.drawio](../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_ai_review_workflow.drawio)

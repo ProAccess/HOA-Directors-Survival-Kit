@@ -50,10 +50,10 @@ _Archived items/
  copy 
  copy.*
 /.Rhistory
-.Rmd
+*.Rmd
 ~$*.*
 *deprecated*.*
-Documentation
+Documentation/Construction_Notes
 Debug log.txt
 
 # Additional patterns for test and copy files

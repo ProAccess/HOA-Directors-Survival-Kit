@@ -1,6 +1,8 @@
 # Deployment excludes for syncing this repo to VPS web root.
 # Use with: rsync -avz --delete --exclude-from=deploy-exclude.txt <src>/ <dest>/
 # NOTE: Keep --delete, but DO NOT use --delete-excluded when preserving runtime data.
+# IMPORTANT: In rsync --exclude-from files, '!' is NOT git-style negation/unexclude.
+# For exceptions, use ordered --include/--exclude rules (or an rsync --filter file).
 
 # VCS/editor/local OS noise
 .git/
@@ -30,6 +32,9 @@ Dockerfile.web
 # Runtime data on VPS (must be preserved)
 docs_factory/userfiles/
 docs_factory/publications/
+
+# For development only
+Construction_Notes/
 
 # Author runtime content can be server-specific (profiles, generated assets).
 # Keep excluded in the main sync to avoid accidental deletion of server-side author data.

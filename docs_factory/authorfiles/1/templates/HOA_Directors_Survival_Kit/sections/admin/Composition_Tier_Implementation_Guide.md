@@ -1,3 +1,7 @@
+<!-- GENERATED FILE - DO NOT EDIT HERE.
+     Canonical source: docs_factory/Documentation/administrator_guide/Composition_Tier_Implementation_Guide.md
+     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
+
 # Composition Tier Implementation Guide (Phases 1-2)
 
 ## Purpose
@@ -20,10 +24,10 @@ No AI rewriting is performed in this implementation.
 
 Sentinel format:
 
-`<!--ctx:{topic_key}:{content_hash}-{n}-->`
+`<!--ctx:[topic_key]:[content_hash]-[n]-->`
 
-`{n}` is a per-run sequence number. Two insertions that resolve to byte-identical
-text therefore get separate store records (`{content_hash}-1`, `{content_hash}-2`)
+`[n]` is a per-run sequence number. Two insertions that resolve to byte-identical
+text therefore get separate store records (`[content_hash]-1`, `[content_hash]-2`)
 rather than sharing one. Without this, both occurrences would always render the
 same text and could never diverge.
 
@@ -32,14 +36,14 @@ the document first settles. That position is required for two reasons:
 
 - Sentinels only sit in true final order once includes and surrounding prose have
   resolved, which is what makes adjacency measurable.
-- Entry content contains template variables such as `{assn_name}`. Substituting
+- Entry content contains template variables such as `[assn_name]`. Substituting
   after the loop exits would inject those tokens with nothing left to evaluate
   them, and they would reach the finished document literally.
 
 After substituting, the loop runs one more pass so expressions inside the injected
 content resolve normally. The finalize step:
 
-1. Builds `prescan_{run}.json` from sentinel positions.
+1. Builds `prescan_[run].json` from sentinel positions.
 2. Replaces sentinels with original entry content.
 
 ### Phase 2: Windowing and Screening
@@ -51,7 +55,7 @@ Given prescan occurrences in final order:
 - near-duplicate sentence similarity
 - repeated citation presence
 3. Mark window as flagged if any signal exceeds threshold.
-4. Write `screening_{run}.json` and a human-readable report.
+4. Write `screening_[run].json` and a human-readable report.
 
 ## Files Added
 - `docs_factory/src/CompositionLedger.php`
@@ -91,15 +95,15 @@ Defined in `$composition_tuning` in `docs_factory/config.php`.
 ## Data Artifacts
 For each run:
 
-`userfiles/{assn_id}/documents/{generated_doc_folder}/.composition/`
+`userfiles/[assn_id]/documents/[generated_doc_folder]/.composition/`
 
-- `entries_{run}.json` (ephemeral run store)
-- `prescan_{run}.json` (Phase 1 output)
-- `screening_{run}.json` (Phase 2 output)
+- `entries_[run].json` (ephemeral run store)
+- `prescan_[run].json` (Phase 1 output)
+- `screening_[run].json` (Phase 2 output)
 
 Readable report:
 
-`userfiles/{assn_id}/documents/{generated_doc_folder}/reports/Report_Composition-{run}.md`
+`userfiles/[assn_id]/documents/[generated_doc_folder]/reports/Report_Composition-[run].md`
 
 ## JSON Shapes
 ### prescan-v1
@@ -121,7 +125,7 @@ Occurrence record keys:
 - `occurrence_index`
 - `sentinel`
 - `topic_key`
-- `entry_key` (store key: `{content_hash}-{n}`)
+- `entry_key` (store key: `[content_hash]-[n]`)
 - `content_hash` (bare hash; equal values across occurrences mean identical text)
 - `resolved_tier`
 - `jurisdiction_key`
@@ -204,7 +208,7 @@ The script:
 - prints summary and report text
 - exits non-zero on failure
 
-## About “Occurrence record” in the diagram
+## About "Occurrence record" in the diagram
 Yes, it is still valid.
 
 In this implementation, an occurrence record means one concrete `contextTopic()` placement in the final settled document, identified by:

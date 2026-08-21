@@ -40,7 +40,7 @@ header("Pragma: no-cache");
 
 session_start(); // Start session
 include_once("../docs_factory/config.php"); // Inlude globals;
-include_once("../hoa_kit_db.php");  // Include database connection
+include_once("../Connections/hoa_kit_db.php");  // Inlude database connection
 
 // SYMFONY EXPRESSIONLANGUAGE INTEGRATION
 require_once __DIR__ . '/../vendor/autoload.php';
@@ -231,9 +231,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 return str.substring(0, maxLength) + '... [truncated ' + (str.length - maxLength) + ' chars]';
             }
         };
-
-        // Diagnostics hook intentionally disabled for normal operation.
-        function profileBreadcrumb(step, details = {}) {}
 
         /**
          * Shared utility functions for HOA Directors' Survival Kit
@@ -621,7 +618,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Attempt to restore to PHP session
             try {
-                const response = await fetch('/docs_factory/utilities/restore_assn_id_session.php', {
+                const response = await fetch('/restore_assn_id_session.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -3217,43 +3214,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // the UI and mode state are initialized to avoid startup timing races.
             (async function autoLoadNormalModeProfileAfterInit() {
                 try {
-                    if (isAuthorMode()) {
-                        profileBreadcrumb('normal.autoload.skip.author_mode');
-                        return;
-                    }
-
-                    // Wait until form metadata has initialized before touching
-                    // formsdata/setup-dependent helpers (loadCookie, etc.).
-                    let waitCount = 0;
-                    while (!(formsdata && formsdata.setup && formsdata.setup.assn_ID) && waitCount < 20) {
-                        await new Promise(resolve => setTimeout(resolve, 100));
-                        waitCount++;
-                    }
-                    if (!(formsdata && formsdata.setup && formsdata.setup.assn_ID)) {
-                        profileBreadcrumb('normal.autoload.skip.formsdata_not_ready', {
-                            waitCount: waitCount
-                        });
-                        updateButtonStates("profile");
-                        return;
-                    }
+                    if (isAuthorMode()) return;
 
                     const assn_ID = loadCookie();
-                    profileBreadcrumb('normal.autoload.cookie_loaded', {
-                        assn_ID: assn_ID || ''
-                    });
                     if (!assn_ID || assn_ID.length < 14) {
-                        profileBreadcrumb('normal.autoload.skip.invalid_assn', {
-                            assn_ID: assn_ID || ''
-                        });
                         updateButtonStates("profile");
                         return;
                     }
 
                     const success = await loadJsonProfile(assn_ID);
-                    profileBreadcrumb('normal.autoload.result', {
-                        assn_ID: assn_ID,
-                        success: !!success
-                    });
                     if (success) {
                         checkSectionsVerified(false);
                         await genVerify(assn_ID);
@@ -3264,9 +3233,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                 } catch (autoLoadErr) {
                     console.error("Normal-mode post-init profile auto-load failed:", autoLoadErr);
-                    profileBreadcrumb('normal.autoload.exception', {
-                        message: autoLoadErr?.message || String(autoLoadErr)
-                    });
                     isProfileComplete = false;
                     isDocGenerated = false;
                     updateButtonStates(currentActiveActivity || "profile");
@@ -3280,26 +3246,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         });
 
         // Author mode change handler for profiler_form.php
-        // Seed with current mode so initial notification for unchanged state
-        // does not trigger reload side effects.
-        let lastHandledAuthorModeState = (typeof isAuthorMode === 'function') ? !!isAuthorMode() : false;
-
         function onAuthorModeChanged(isAuthorMode) {
             console.log('Profiler Form: Author mode changed to', isAuthorMode);
-
-            // Ignore duplicate notifications that re-emit the same state and can
-            // overwrite current form data with an unintended reload.
-            if (lastHandledAuthorModeState === !!isAuthorMode) {
-                profileBreadcrumb('mode.duplicate_event_ignored', {
-                    isAuthorMode: !!isAuthorMode
-                });
-                return;
-            }
-            lastHandledAuthorModeState = !!isAuthorMode;
-
-            profileBreadcrumb('mode.changed', {
-                isAuthorMode: !!isAuthorMode
-            });
 
             if (window.app) {
                 window.app.authorModeActive = !!isAuthorMode;
@@ -3320,19 +3268,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Clear test profile context when exiting author mode
             if (!isAuthorMode) {
                 clearCurrentTestProfile();
-                profileBreadcrumb('mode.exit_author.clear_test_profile');
 
                 // Optionally reload the user's actual profile
                 const assn_ID = loadCookie();
                 if (assn_ID && assn_ID.length >= 14) {
                     console.log('Reloading user profile after exiting author mode');
-                    profileBreadcrumb('mode.exit_author.reload_normal_profile', {
-                        assn_ID: assn_ID
-                    });
                     loadJsonProfile(assn_ID);
                 }
             } else {
-                profileBreadcrumb('mode.enter_author');
                 // Entering author mode - fields should remain empty for new users
                 // setupTestDataIfNeeded(); // REMOVED: Don't auto-populate test data
             }
@@ -3647,18 +3590,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     methods: {
                         validateSec(silent) { // Validate each field section
                             this.$root.$emit('bv::hide::tooltip'); // Doesn't seem to work
-                            let counter = 0; // Initialize counter
-                            const rowComponents = (this.$children && this.$children[1] && Array.isArray(this.$children[1].$children)) ? this.$children[1].$children : [];
-                            for (const row of rowComponents) { // for each row in section
-                                const rf = row?.$refs || {}; // Get field refs
-                                const inputRefs = Array.isArray(rf.theInput) ? rf.theInput : (rf.theInput ? [rf.theInput] : []);
+                            let counter = 0 // Initialize counter;
+                            for (row of this.$children[1].$children) { // for each row in section
+                                rf = row.$refs; // Get field refs
                                 this.fi = 0; // Reset field index
-                                while (this.fi < inputRefs.length) { // For each row reference
-                                    const inputCmp = inputRefs[this.fi];
-                                    let result = ["", ""];
-                                    if (inputCmp && typeof inputCmp.validate === 'function') {
-                                        result = inputCmp.validate(silent); // Trigger validation of field
-                                    }
+                                while (this.fi < rf.theInput.length) { // For each row reference
+                                    let result = rf.theInput[this.fi].validate(silent); // Trigger validation of field
                                     if (result[1].length > 0) { // If error message exists
                                         counter += 1; // Increment error counter
                                     }
@@ -3706,6 +3643,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             } else if (useAnim && errorToOk || this.newState === "ok") {
                                 err_element.classList.remove("sec_errMsg_status"); // Remove error message
                             }
+                            let ref = this.$children[1].$children[0].$refs.theInput[0]; // Get section refs
+
                             if (this.newState === "ok") { // If all entries in section are valid
                                 let proofText = evalExpressionsSync("", "Section '" + this.section.section_descrip + "' Proof text in the form configuration file 'formfields.json'", this.section.section_proof ?? "Warning: No proof text has been provided for this section."); // Get proof text
 
@@ -6398,16 +6337,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function sectionsVerify(silent) { // Check if all sections are verified
-            if (!window.app || !window.app.$refs || !Array.isArray(window.app.$refs["theSection"])) {
-                return false;
-            }
             let allVerified = true; // Assume all sections have been verified
             for (let i = 1; i < window.app.$refs["theSection"].length; i++) { // For each section (except setup)
-                const sec = window.app.$refs["theSection"][i]; // Get section
-                if (!sec || typeof sec.validateSec !== 'function') {
-                    allVerified = false;
-                    break;
-                }
+                sec = window.app.$refs["theSection"][i]; // Get section
                 if (sec.validateSec(silent)) { // If section has errors
                     allVerified = false; // Set flag
                     break; // Exit loop
@@ -12835,8 +12767,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function loadCookie() {
-            const canAssignToFormsData = !!(formsdata && formsdata.setup && formsdata.setup.assn_ID);
-
             // First try to load from cookie
             const cookieName = "assn_ID="; // Indicate the cookie name
             const decodedCookie = decodeURIComponent(document.cookie);
@@ -12845,9 +12775,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 let cookie = cookieArray[i].trim();
                 if (cookie.indexOf(cookieName) === 0) { // Find the cookie with the specified name
                     const value = cookie.substring(cookieName.length, cookie.length);
-                    if (canAssignToFormsData) {
-                        formsdata.setup.assn_ID.value = value;
-                    }
+                    formsdata.setup.assn_ID.value = value;
                     console.log('loadCookie: Loaded assn_ID from cookie:', value);
                     // Restore to PHP session in case it expired
                     restoreAssnIdToSession(value);
@@ -12858,9 +12786,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // If cookie not found, try localStorage as fallback (more persistent)
             const localStorageValue = localStorage.getItem('assn_ID');
             if (localStorageValue) {
-                if (canAssignToFormsData) {
-                    formsdata.setup.assn_ID.value = localStorageValue;
-                }
+                formsdata.setup.assn_ID.value = localStorageValue;
                 // Also restore the cookie for consistency
                 setCookie('assn_ID', localStorageValue, 3650);
                 console.log('loadCookie: Loaded assn_ID from localStorage (cookie was deleted):', localStorageValue);
@@ -12880,7 +12806,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             if (!assn_ID) return;
 
             try {
-                const response = await fetch('/docs_factory/utilities/restore_assn_id_session.php', {
+                const response = await fetch('/restore_assn_id_session.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -13124,9 +13050,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 formData.append('assn_ID', assn_ID);
                 formData.append('filename', filename);
                 formData.append('profileData', JsonData);
-                // Force backend into Author Mode for test profile storage.
-                formData.append('isAuthorMode', 'true');
-                formData.append('forceAuthorMode', 'true');
 
                 const response = await fetch('<?php echo $url_path_file_utils; ?>', {
                     method: 'POST',
@@ -13161,12 +13084,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         async function loadJsonProfile(assn_ID) {
             const data = new URLSearchParams();
             data.append("assn_ID", assn_ID);
-            const traceId = 'normal-' + Date.now();
-            profileBreadcrumb('normal.load.start', {
-                traceId: traceId,
-                assn_ID: assn_ID,
-                url: '<?php echo $url_load_json_profile ?>'
-            });
 
             try {
                 const response = await fetch('<?php echo $url_load_json_profile ?>', {
@@ -13175,15 +13092,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded'
                     }
-                });
-
-                const responseText = await response.text();
-                profileBreadcrumb('normal.load.response', {
-                    traceId: traceId,
-                    status: response.status,
-                    ok: response.ok,
-                    bytes: responseText.length,
-                    preview: responseText.substring(0, 160)
                 });
 
                 if (!response.ok) {
@@ -13196,16 +13104,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     throw new Error("Profile not found.");
                 }
 
-                let profileData = null;
-                try {
-                    profileData = JSON.parse(responseText);
-                } catch (jsonErr) {
-                    profileBreadcrumb('normal.load.parse_error', {
-                        traceId: traceId,
-                        message: jsonErr?.message || String(jsonErr)
-                    });
-                    throw new Error('Profile response was not valid JSON.');
-                }
+                const profileData = await response.json();
 
                 // Profile loaded successfully - NOW close the dialog
                 const loadDialog = document.getElementById('modal_dialog') ?? document.getElementById('nonModal_dialog');
@@ -13238,12 +13137,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     loadInfoDiv.innerHTML = fields.formal_name.value;
                 }
 
-                profileBreadcrumb('normal.load.success', {
-                    traceId: traceId,
-                    assn_ID: assn_ID,
-                    formal_name: fields?.formal_name?.value || ''
-                });
-
                 checkSectionsVerified(false); // Check if all sections verified
 
                 // --- Clear any previous error messages ---
@@ -13256,11 +13149,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             } catch (error) {
                 console.error('Could not load Profile:', error);
-                profileBreadcrumb('normal.load.failure', {
-                    traceId: traceId,
-                    assn_ID: assn_ID,
-                    message: error?.message || String(error)
-                });
 
                 // Error message already displayed in dialog's loadMsg_red element
                 // Dialog remains open so user can try again or cancel
@@ -13411,18 +13299,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         async function getTestProfiles(assn_ID) {
             console.log('getTestProfiles: Function called with assn_ID:', assn_ID);
-            const traceId = 'author-list-' + Date.now();
-            profileBreadcrumb('author.list.start', {
-                traceId: traceId,
-                assn_ID: assn_ID
-            });
             const formData = new FormData();
             formData.append('action', 'getProfileList');
             formData.append('assn_ID', assn_ID);
-            // Always pass explicit mode flags to avoid relying on session timing.
-            // This prevents accidental fallback to normal-mode profile directories.
-            formData.append('isAuthorMode', 'true');
-            formData.append('forceAuthorMode', 'true');
 
             try {
                 console.log('getTestProfiles: Making fetch request to:', '<?php echo $url_path_file_utils; ?>');
@@ -13434,52 +13313,22 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 console.log('getTestProfiles: Response status:', response.status);
                 console.log('getTestProfiles: Response ok:', response.ok);
 
-                const responseText = await response.text();
-                profileBreadcrumb('author.list.response', {
-                    traceId: traceId,
-                    status: response.status,
-                    ok: response.ok,
-                    bytes: responseText.length,
-                    preview: responseText.substring(0, 160)
-                });
-
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
 
-                let result = null;
-                try {
-                    result = JSON.parse(responseText);
-                } catch (jsonErr) {
-                    profileBreadcrumb('author.list.parse_error', {
-                        traceId: traceId,
-                        message: jsonErr?.message || String(jsonErr)
-                    });
-                    throw new Error('Profile list response was not valid JSON.');
-                }
+                const result = await response.json();
                 console.log('getTestProfiles: Response result:', result);
 
                 if (result.success) {
-                    profileBreadcrumb('author.list.success', {
-                        traceId: traceId,
-                        count: (result.profiles || []).length
-                    });
                     console.log('getTestProfiles: Success, returning profiles:', result.profiles);
                     return result.profiles || [];
                 } else {
-                    profileBreadcrumb('author.list.backend_error', {
-                        traceId: traceId,
-                        message: result.message || ''
-                    });
                     console.error('getTestProfiles: Error from server:', result.message);
                     return [];
                 }
             } catch (error) {
                 console.error('getTestProfiles: Fetch error:', error);
-                profileBreadcrumb('author.list.failure', {
-                    traceId: traceId,
-                    message: error?.message || String(error)
-                });
                 return [];
             }
         }
@@ -13543,83 +13392,29 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         async function loadTestProfile(filename, showError = true) {
             try {
                 const assn_ID = resolveProfileAssociationId();
-                const traceId = 'author-load-' + Date.now();
-                profileBreadcrumb('author.load.start', {
-                    traceId: traceId,
-                    filename: filename,
-                    assn_ID: assn_ID,
-                    showError: !!showError
-                });
 
                 const formData = new FormData();
                 formData.append('action', 'loadProfile');
                 formData.append('assn_ID', assn_ID);
                 formData.append('filename', filename);
-                // Force backend into Author Mode for test profile retrieval.
-                formData.append('isAuthorMode', 'true');
-                formData.append('forceAuthorMode', 'true');
 
                 const response = await fetch('<?php echo $url_path_file_utils; ?>', {
                     method: 'POST',
                     body: formData
                 });
 
-                const responseText = await response.text();
-                profileBreadcrumb('author.load.response', {
-                    traceId: traceId,
-                    status: response.status,
-                    ok: response.ok,
-                    bytes: responseText.length,
-                    preview: responseText.substring(0, 160)
-                });
-
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
 
-                let result = null;
-                try {
-                    result = JSON.parse(responseText);
-                } catch (jsonErr) {
-                    profileBreadcrumb('author.load.parse_error', {
-                        traceId: traceId,
-                        message: jsonErr?.message || String(jsonErr)
-                    });
-                    throw new Error('Test profile response was not valid JSON.');
-                }
+                const result = await response.json();
 
                 if (result.success) {
                     // Close dialog first
                     closeDialog();
 
-                    // Derive test profile identity from filename when present.
-                    // Example: Profile_940437866123REDWOO.json -> 940437866123REDWOO
-                    const filenameMatch = String(filename || '').match(/^Profile_([A-Za-z0-9]+)(?:\s+backup)?\.json$/i);
-                    const filenameAssnID = filenameMatch ? filenameMatch[1].toUpperCase() : '';
-
                     // Assign the loaded profile data to form fields
                     assignFields(result.profileData);
-
-                    // If payload carries a stale assn_ID, keep UI context aligned to
-                    // the selected test-profile identity from filename.
-                    if (filenameAssnID) {
-                        const payloadAssnID = String(fields?.assn_ID?.value || '').toUpperCase();
-                        if (payloadAssnID !== filenameAssnID) {
-                            profileBreadcrumb('author.load.assn_id_mismatch', {
-                                traceId: traceId,
-                                filename: filename,
-                                filenameAssnID: filenameAssnID,
-                                payloadAssnID: payloadAssnID
-                            });
-                        }
-
-                        if (fields && fields.assn_ID) {
-                            fields.assn_ID.value = filenameAssnID;
-                        }
-                        if (formsdata && formsdata.setup && formsdata.setup.assn_ID) {
-                            formsdata.setup.assn_ID.value = filenameAssnID;
-                        }
-                    }
 
                     // Force Vue to update and display the new data
                     if (window.app && window.app.$forceUpdate) {
@@ -13643,12 +13438,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                     // Profile loaded successfully - label will show this
                     Logger.verbose('✅ Test profile loaded successfully:', filename);
-                    profileBreadcrumb('author.load.success', {
-                        traceId: traceId,
-                        filename: filename,
-                        filenameAssnID: filenameAssnID || '',
-                        formal_name: fields?.formal_name?.value || ''
-                    });
 
                 } else {
                     throw new Error(result.message || 'Failed to load profile');
@@ -13656,10 +13445,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             } catch (error) {
                 console.error('Error loading test profile:', error);
-                profileBreadcrumb('author.load.failure', {
-                    filename: filename,
-                    message: error?.message || String(error)
-                });
                 // Only show error alert if explicitly requested AND this is a user-initiated action
                 // Don't show for automatic/background loads that might recover
                 if (showError) {
@@ -13952,14 +13737,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const fromLocalStorage = localStorage.getItem('assn_ID') || '';
 
             // In author mode, backend uses author_id from session and only requires non-empty assn_ID.
-            const resolved = fromFields || fromCookie || fromLocalStorage || '1';
-            profileBreadcrumb('resolve.assn_id', {
-                fromFields: fromFields,
-                fromCookie: fromCookie,
-                fromLocalStorage: fromLocalStorage,
-                resolved: resolved
-            });
-            return resolved;
+            return fromFields || fromCookie || fromLocalStorage || '1';
         }
 
         async function populateGlobalProfileSelector() {
@@ -14215,7 +13993,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Add template functions to the context
             params.push('valueExists', 'lengthOf', 'hasText', 'pluralize', 'upperCase', 'lowerCase', 'titleCase', 'yearsSince');
-            values.push(valueExists, lengthOf, hasText, pluralize, upperCase, lowerCase, titleCase, yearsSince);
+            values.push(valueExists, lengthOf, contains, pluralize, upperCase, lowerCase, titleCase, yearsSince);
 
             try {
                 const fn = new Function(...params, 'return ' + expression);

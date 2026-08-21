@@ -1512,7 +1512,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $authorLegalBase = $authorIdForLegal ? rtrim(getAuthorfilesLegalPackagesPath($authorIdForLegal), '/') : '';
         $legalResolver = new \HOAKit\LegalPackageResolver($authorLegalBase, APP_ROOT . '/docs_factory/gendocs/legal_packages');
-        $baseContent = $legalResolver->content($topicKey, $jurisdictionKey, 'insert');
+        $baseContent = $legalResolver->content($topicKey, $jurisdictionKey);
         if (trim((string)$baseContent) === '') {
             echo json_encode(['success' => false, 'error' => 'No base content found for selected topic.']);
             exit;
@@ -1767,7 +1767,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $authorLegalBase = $authorIdForLegal ? rtrim(getAuthorfilesLegalPackagesPath($authorIdForLegal), '/') : '';
         $legalResolver = new \HOAKit\LegalPackageResolver($authorLegalBase, APP_ROOT . '/docs_factory/gendocs/legal_packages');
-        $baseContent = $legalResolver->content($topicKey, $jurisdictionKey, 'insert');
+        $baseContent = $legalResolver->content($topicKey, $jurisdictionKey);
         if (trim((string)$baseContent) === '') {
             echo json_encode(['success' => true, 'has_cache' => false, 'source' => '', 'topic_key' => $topicKey, 'content' => '', 'updated_at' => null]);
             exit;
@@ -2170,7 +2170,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'started_at' => date('c'),
             ]);
 
-            $baseContent = $legalResolver->content($topicKey, $jurisdictionKey, 'insert');
+            $baseContent = $legalResolver->content($topicKey, $jurisdictionKey);
             if (trim($baseContent) === '') {
                 error_log("⚠️  Topic {$topicKey} has no base content");
                 $errors[] = $topicKey;

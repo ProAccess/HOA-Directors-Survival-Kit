@@ -1,14 +1,16 @@
 <!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/author_guide/04_Context_Entries_User_Guide.md
+     Canonical source: docs_factory/Documentation/administrator_guide/Context_Entries_User_Guide.md
      Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
 
 # Context Entries User Guide Chapter Draft
+
+> New to this system? Read [Start Here: How Jurisdiction Customization Works](Jurisdiction_Context_Orientation.md) first for plain-language orientation and a glossary of terms used below.
 
 ## Placement Note
 
 This document is chapter-draft content intended for inclusion in the overall app user guide:
 
-- [Directors' Survival Kit App User Guide](./01_App_User_Guide.md)
+- [Directors' Survival Kit App User Guide](../author_guide/App_User_Guide.md)
 
 It remains here temporarily so Context Entries material can be iterated without blocking app-wide guide assembly.
 
@@ -149,6 +151,7 @@ The remaining sections of this chapter should be drafted next in this order:
 
 ## Companion References
 
-- [AI Phase 0 Operator Runbook](./02_AI_Phase0_Operator_Runbook.md)
-- [Jurisdiction Author/System Layers Diagram](./appendices/A1_Jurisdiction_Author_System_Layers.md)
-- [Rollout Workflow](../AI_Jurisdiction_Context_Engine_Rollout/Rollout_Workflow.md)
+- [AI Phase 0 Operator Runbook](../author_guide/AI_Phase0_Operator_Runbook.md)
+- [Jurisdiction Author/System Layers Diagram](../author_guide/appendices/Jurisdiction_Author_System_Layers.md)
+- [Verify Source Process Guide](Verify_Source_Process_Guide.md)
+- [Rollout Workflow](Rollout_Workflow.md)
