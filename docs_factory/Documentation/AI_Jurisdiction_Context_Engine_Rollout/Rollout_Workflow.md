@@ -157,7 +157,7 @@ Output:
 ## Next Documentation Linkage
 
 When preparing full system documentation in:
-* docs_factory/Documentation/administrator_guide/Technical_Guide.md
+* docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Technical_Guide.md
 
 Include diagrams from:
-* docs_factory/Jurisdiction Context System Diagrams/
+* docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/diagrams/

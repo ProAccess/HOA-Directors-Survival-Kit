@@ -2,5 +2,5 @@
 
 This template contains two publishable guides:
 
-1. HOA Directors Survival Kit - Authors Guide.md
-2. HOA Directors Survival Kit - Administrators Guide.md
+1. Authors Guide.md
+2. Administrators Guide.md

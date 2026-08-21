@@ -1,7 +1,3 @@
-<!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/administrator_guide/Jurisdiction_Context_Orientation.md
-     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
-
 # Start Here: How Jurisdiction Customization Works
 
 ## Who This Chapter Is For

@@ -7,7 +7,7 @@
         {
             "id": "hoa-directors-survival-kit-authors-guide",
             "label": "HOA Directors Survival Kit - Authors Guide",
-            "entry_file": "HOA Directors Survival Kit - Authors Guide.md",
+            "entry_file": "Authors Guide.md",
             "yaml_file": "HOA_Directors_Survival_Kit_Authors_Guide_YAML.yaml",
             "type": "publication",
             "intended_for": [],
@@ -19,7 +19,7 @@
         {
             "id": "hoa-directors-survival-kit-administrators-guide",
             "label": "HOA Directors Survival Kit - Administrators Guide",
-            "entry_file": "HOA Directors Survival Kit - Administrators Guide.md",
+            "entry_file": "Administrators Guide.md",
             "yaml_file": "HOA_Directors_Survival_Kit_Administrators_Guide_YAML.yaml",
             "type": "publication",
             "intended_for": [],

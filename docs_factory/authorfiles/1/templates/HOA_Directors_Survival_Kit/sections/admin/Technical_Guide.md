@@ -1,7 +1,3 @@
-<!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/administrator_guide/Technical_Guide.md
-     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
-
 # Jurisdiction Context Engine Technical Guide
 
 > New to this system? Read [Start Here: How Jurisdiction Customization Works](Jurisdiction_Context_Orientation.md) first for plain-language orientation and a glossary of terms used below.
@@ -441,7 +437,7 @@ Before committing a change:
 * `ai_research_queue.csv` — all topic × jurisdiction work items with composition guidance.
 * `ai_research_batch_manifest.csv` — batch grouping and metadata.
 * `us_source_research_queue.csv` — US-only source research rows (after "Build Source Batches").
-* `us_source_research_batch_001.csv`,  `batch_002.csv`, etc. — US source research batch slices.
+* `us_source_research_batch_001.csv`,   `batch_002.csv`, etc. — US source research batch slices.
 
 **Audit trail**: Every regeneration is logged in the audit log with operator name, timestamp, batch size, and scope metrics.
 
@@ -653,5 +649,4 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 * [Verify Source Process Guide](Verify_Source_Process_Guide.md)
 * [Composition Tier Implementation Guide](Composition_Tier_Implementation_Guide.md)
 * [Utility Inventory](Utility_Inventory.md)
-* [legal_packages_architecture.drawio](../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_architecture.drawio)
-* [legal_packages_ai_review_workflow.drawio](../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_ai_review_workflow.drawio)
+* [Architecture Diagrams](Architecture_Diagrams.md) (rendered images; editable `.drawio` sources in `diagrams/` at the template root)

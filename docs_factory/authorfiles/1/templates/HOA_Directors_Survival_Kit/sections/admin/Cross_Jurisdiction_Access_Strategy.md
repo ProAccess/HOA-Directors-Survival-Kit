@@ -1,7 +1,3 @@
-<!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/administrator_guide/Cross_Jurisdiction_Access_Strategy.md
-     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
-
 # Cross-Jurisdiction Access Strategy
 
 ## Goal

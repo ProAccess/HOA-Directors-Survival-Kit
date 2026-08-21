@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="" >
+<head>
+    <style>
+    /* Enhanced floating TOC styling */
+    #TOC {
+      font-size: 0.8em !important;
+    }
+    
+    /* Override R Markdown's default TOC positioning for better control */
+    .tocify {
+      font-size: 0.8em !important;
+      width: 250px !important;
+      max-height: 80vh !important;
+    }
+    
+    /* Ensure body has proper margin for floating TOC */
+    body {
+      margin-left: 280px !important;
+      padding-left: 20px !important;
+    }
+  </style>
+    <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="author" content="George Markle" />
+          <meta name="description" content="As a new director, where do you start? The Directors’ Handbook explores key concepts as well as practical “how to” information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable institutional knowledge essential for a successful business." />
+    <title>{assn_name} Directors Handbook</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+    <script src="Customized_Authors-Guide_files/header-attrs-2.30/header-attrs.js"></script>
+    <script src="Customized_Authors-Guide_files/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="Customized_Authors-Guide_files/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="Customized_Authors-Guide_files/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+    <script src="Customized_Authors-Guide_files/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+    <script src="Customized_Authors-Guide_files/bootstrap-3.3.5/shim/respond.min.js"></script>
+    <style>h1 {font-size: 34px;}
+           h1.title {font-size: 38px;}
+           h2 {font-size: 30px;}
+           h3 {font-size: 24px;}
+           h4 {font-size: 18px;}
+           h5 {font-size: 16px;}
+           h6 {font-size: 12px;}
+           code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+           pre:not([class]) { background-color: white }</style>
+    <script src="Customized_Authors-Guide_files/jqueryui-1.13.2/jquery-ui.min.js"></script>
+    <link href="Customized_Authors-Guide_files/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+    <script src="Customized_Authors-Guide_files/tocify-1.9.1/jquery.tocify.js"></script>
+    <script src="Customized_Authors-Guide_files/navigation-1.1/tabsets.js"></script>
+    <link href="Customized_Authors-Guide_files/pagedtable-1.1/css/pagedtable.css" rel="stylesheet" />
+    <script src="Customized_Authors-Guide_files/pagedtable-1.1/js/pagedtable.js"></script>
+      <link rel="stylesheet" href="css-md/mdstyles.css" />
+      <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+<style>
+:root {
+  --accent-darkest: #294d17;
+  --accent-darker: #448026;
+  --accent-dark: #5fb336;
+  --accent-medium: #6dcc3d;
+  --accent: #5cac34;
+  --accent-light: #99e673;
+  --accent-lighter: #d2f2c2;
+  --accent-lightest: #eeffe6;
+}
+@charset "UTF-8";
+/* Rev. 11/14/22 George Markle */
+
+body {
+    max-width: 800px;
+    margin: auto;
+    padding: 3em;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    /* font-size: 1.1em;*/
+    font-size: 12pt;
+}
+
+/* Map color=accent tokens to CSS variables when authors use style="color:accent" inline */
+[style*="color:accent"],
+[style*="color: accent"] {
+    color: var(--accent) !important;
+}
+
+[style*="color:accent-darker"],
+[style*="color: accent-darker"] {
+    color: var(--accent-darker) !important;
+}
+
+[style*="color:accent-dark"],
+[style*="color: accent-dark"] {
+    color: var(--accent-dark) !important;
+}
+
+[style*="color:accent-medium"],
+[style*="color: accent-medium"] {
+    color: var(--accent-medium) !important;
+}
+
+[style*="color:accent-light"],
+[style*="color: accent-light"] {
+    color: var(--accent-light) !important;
+}
+
+[style*="color:accent-lighter"],
+[style*="color: accent-lighter"] {
+    color: var(--accent-lighter) !important;
+}
+
+blockquote {
+    font-size: 12pt;
+}
+
+tr {
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
+    padding: px;
+}
+
+td {
+    padding: 5px 3px;
+}
+
+.li {
+    padding-bottom: .7em;
+}
+
+.title {
+    font-weight: 300;
+    font-size: 2.5rem;
+}
+
+.subtitle {
+    font-weight: 300;
+    font-size: 1.5rem;
+    padding-top: 1.5em;
+    margin: auto;
+}
+
+.toc-section-number {
+    padding-right: .5em;
+}
+
+.header-section-number {
+    padding-right: .2em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 300;
+    color: var(--accent);
+    padding-top: .2em;
+    /* color:#666; */
+}
+
+h1 {
+    font-weight: 500;
+    /*font-size: 1.85em*/
+    font-size: 1.8em
+}
+
+h2 {
+    font-weight: 400;
+    font-size: 1.6em
+}
+
+h3 {
+    font-weight: 400;
+    font-size: 1.4em
+}
+
+h4 {
+    font-weight: 400;
+    font-size: 1.2em
+}
+
+h5 {
+    font-weight: 400;
+    font-size: 1.0em
+}
+
+.bullet {
+    margin-left: 20px;
+    list-style-type: square;
+    list-style-position: outside;
+    display: list-item;
+}
+
+p.dropcap:first-letter {
+    font-size: 80px;
+    float: left;
+    color: var(--accent);
+    line-height: 68px;
+    padding-top: 0px;
+    padding-right: 4px;
+    font-family: Times, serif, Georgia;
+}
+
+.dropcap-2:first-letter {
+    font-size: 54px;
+    float: left;
+    color: var(--accent);
+    line-height: 49px;
+    padding-top: 0px;
+    padding-right: 3px;
+    font-family: Times, serif, Georgia;
+}
+
+.bgimg-text {
+    /*padding: 50px;*/
+    color: #000;
+    padding: 15px 10px 15px 15px;
+    margin-bottom: 30px;
+    font-size: 24pt;
+    font-weight: 300;
+    margin: auto;
+    width: 60%;
+    border: solid thin;
+    border-color: #606060;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.7);
+    text-shadow: 3px 3px 2px #fff;
+}
+
+.caption {
+    font-size: 0.8em;
+    line-height: 1;
+    padding: 7px;
+}
+
+.jumbotron {
+    padding: 15px 10%;
+}
+
+.device_margin {
+    /* provides extra margin for destops */
+    padding: 2em 10%;
+}
+
+.imgCentered {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Navigation */
+header {
+    width: 100%;
+    background-color: var(--accent);
+}
+
+header h1 {
+    color: #fff;
+    font-size: 2.5em;
+    text-align: center;
+    font-weight: 300;
+    padding: .5em;
+}
+
+.navbar-brand {
+    /* Brings line even with links */
+    padding-bottom: 6px;
+    margin-right: 2em;
+}
+
+.navbar-inverse {
+    background-color: #3069A6;
+    border-color: #080808;
+}
+
+nav {
+    float: none;
+    /*	width: 90%; */
+    width: 100%;
+    /*height: auto; */
+    text-align: center;
+    /*	margin-left: 25px; */
+    margin-left: 0px;
+    margin-right: 25px;
+    margin-bottom: 25px;
+}
+
+.navbar-inverse.navbar-nav>li>a {
+    list-style: none;
+    color: #ddd;
+}
+
+header nav ul {
+    list-style: none;
+    float: none;
+}
+
+nav ul li {
+    /* Navigation menu */
+    float: none;
+    font-size: 18px;
+    text-align: left;
+    margin-right: 25px;
+    /*margin-bottom: -20px; /* Placing graphic in list item causes larger bottom margin*/
+    font-weight: 400;
+    transition: all .3s linear;
+    color: #ddd;
+}
+
+@media(max-width: 550px) {
+
+    /* Up to iPhone 6-plus*/
+    .container header nav {
+        margin-top: 0px;
+        margin-right: 0px;
+        margin-bottom: 0px;
+        margin-left: 0px;
+        width: 100%;
+        float: none;
+        /*display: none;*/
+    }
+
+    nav ul li {
+        margin-top: 0px;
+        margin-right: 0px;
+        margin-bottom: 0px;
+        margin-left: 0px;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Large mobiles to Small Tablets */
+@media(max-width: 560px) and (max-width: 767px) {}
+
+/* Small Tablets */
+/*@media (min-width: 321px)and (max-width: 767px) { */
+@media(min-width: 415px) and (max-width: 767px) {
+
+    /* from iPhone 6S to tablet */
+    .jumbotron {
+        padding: 2rem 1rem;
+    }
+
+    .device_margin {
+        /* provides extra margin for destops */
+        padding: 2rem 1rem;
+    }
+
+    .bgimg-text {
+        width: auto;
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+}
+
+/* Small Desktops */
+/*@media (min-width: 768px) and (max-width: 1096px) { */
+@media(min-width: 768px) and(max-width: 1199px) {
+    .jumbotron {
+        padding: 3rem 2rem;
+    }
+
+    .device_margin {
+        /* provides extra margin for destops */
+        padding: 3rem 2rem;
+    }
+
+    .bgimg-text {
+        width: 80%;
+        padding: 15px 15px;
+    }
+}
+
+@media print {
+
+    /* Don't display links when print */
+    .bgimg-text {}
+}
+
+/* Enhanced TOC Styling for floating TOC */
+#TOC {
+    font-size: 1.0em !important;
+}
+
+#TOC ul {
+    font-size: 1.0em !important;
+}
+
+#TOC li {
+    font-size: 1.0em !important;
+}
+
+#TOC a {
+    font-size: 1.0em !important;
+}
+
+/* Enhanced hover effects */
+#TOC a:hover {
+    background-color: #f0f0f0 !important;
+    border-radius: 3px !important;
+}
+
+#cover-page { margin: 0; padding: 0; }
+#cover-page img, #cover-page object { display: block; width: 100%; height: auto; margin: 0; padding: 0; }
+@media print { #cover-page { page-break-after: always; } body { margin: 0; } }
+</style></head>
+<body>
+    <!-- Title block intentionally removed; cover image renders title/subtitle/author/date -->
+    <nav id="TOC" role="doc-toc">
+        <ul>
+        <li><a href="#hoa-directors-survival-kit-authors-guide"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>HOA Directors Survival Kit — Author’s Guide</a></li>
+        <li><a href="#directors-survival-kit-app-user-guide"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Directors’ Survival Kit App User Guide</a>
+        <ul>
+        <li><a href="#purpose"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</a></li>
+        <li><a href="#audience"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Audience</a></li>
+        <li><a href="#scope-and-depth"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Scope And Depth</a></li>
+        <li><a href="#chapter-1-app-purpose-roles-and-workflow-model"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 1: App Purpose, Roles, And Workflow Model</a>
+        <ul>
+        <li><a href="#activities-at-a-glance"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Activities At A Glance</a></li>
+        <li><a href="#why-context-entries-belong-in-this-user-guide"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Why Context Entries Belong In This User Guide</a></li>
+        </ul></li>
+        <li><a href="#chapter-2-modes-and-permissions"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 2: Modes And Permissions</a>
+        <ul>
+        <li><a href="#normal-mode"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Normal Mode</a></li>
+        <li><a href="#author-mode"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Author Mode</a></li>
+        <li><a href="#permission-layers"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Permission Layers</a></li>
+        </ul></li>
+        <li><a href="#chapter-3-create-profile"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 3: Create Profile</a>
+        <ul>
+        <li><a href="#why-profile-quality-matters"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Why Profile Quality Matters</a></li>
+        <li><a href="#recommended-profile-workflow"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Recommended Profile Workflow</a></li>
+        <li><a href="#common-profile-mistakes"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Common Profile Mistakes</a></li>
+        <li><a href="#profile-maintenance-discipline"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Profile Maintenance Discipline</a></li>
+        </ul></li>
+        <li><a href="#context-entries-chapter-material"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Context Entries Chapter Material</a></li>
+        <li><a href="#template-function-qa-ifthenelse"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Template Function QA: ifThenElse</a>
+        <ul>
+        <li><a href="#core-behavior-checks"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Core Behavior Checks</a></li>
+        <li><a href="#hoa-focused-examples"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>HOA-Focused Examples</a></li>
+        <li><a href="#chapter-6-publish-and-output-management"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 6: Publish And Output Management</a></li>
+        </ul></li>
+        <li><a href="#drafting-roadmap-for-remaining-chapters"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Drafting Roadmap For Remaining Chapters</a>
+        <ul>
+        <li><a href="#chapter-4-create-document-or-create-template"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 4: Create Document Or Create Template</a></li>
+        <li><a href="#chapter-6-publish-and-output-management-1"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 6: Publish And Output Management</a></li>
+        <li><a href="#chapter-7-edit-document-or-template"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 7: Edit Document Or Template</a></li>
+        <li><a href="#chapter-6-publish-and-output-management-2"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 6: Publish And Output Management</a></li>
+        <li><a href="#chapters-7-9-legal-insert-operations"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapters 7-9: Legal Insert Operations</a></li>
+        <li><a href="#chapter-10-troubleshooting-and-recovery"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 10: Troubleshooting And Recovery</a></li>
+        <li><a href="#chapter-11-glossary"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 11: Glossary</a></li>
+        </ul></li>
+        <li><a href="#relationship-to-technical-documentation"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Relationship To Technical Documentation</a></li>
+        </ul></li>
+        <li><a href="#ai-phase-0-operator-runbook"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI Phase 0 Operator Runbook</a>
+        <ul>
+        <li><a href="#purpose-1"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</a></li>
+        <li><a href="#preconditions"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Preconditions</a></li>
+        <li><a href="#where-to-check"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Where To Check</a></li>
+        <li><a href="#expected-workflow"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Expected Workflow</a></li>
+        <li><a href="#friendly-message-behavior"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Friendly Message Behavior</a></li>
+        <li><a href="#audit-trail"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Audit Trail</a></li>
+        <li><a href="#troubleshooting"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Troubleshooting</a></li>
+        <li><a href="#next-phase"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Next Phase</a></li>
+        </ul></li>
+        <li><a href="#cover-guide-for-normal-users"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Cover Guide for Normal Users</a>
+        <ul>
+        <li><a href="#what-you-can-do"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What You Can Do</a></li>
+        <li><a href="#what-you-will-click"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What You Will Click</a></li>
+        <li><a href="#what-you-should-see"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What You Should See</a></li>
+        <li><a href="#if-the-wrong-cover-still-appears"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>If the Wrong Cover Still Appears</a></li>
+        <li><a href="#how-cover-fallback-works-in-normal-mode"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>How Cover Fallback Works in Normal Mode</a></li>
+        <li><a href="#simple-best-practices"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Simple Best Practices</a></li>
+        </ul></li>
+        <li><a href="#cover-guide-for-authors"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Cover Guide for Authors</a>
+        <ul>
+        <li><a href="#what-you-can-do-in-author-mode"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What You Can Do in Author Mode</a></li>
+        <li><a href="#author-workflow-recommended"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Author Workflow (Recommended)</a></li>
+        <li><a href="#important-on-screen-confirmation"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Important On-Screen Confirmation</a></li>
+        <li><a href="#how-cover-fallback-works-in-author-mode"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>How Cover Fallback Works in Author Mode</a></li>
+        <li><a href="#where-final-cover-files-should-live"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Where Final Cover Files Should Live</a></li>
+        <li><a href="#if-the-wrong-cover-is-published"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>If the Wrong Cover Is Published</a></li>
+        </ul></li>
+        <li><a href="#cover-system-internal-reference"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Cover System Internal Reference</a>
+        <ul>
+        <li><a href="#purpose-2"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</a></li>
+        <li><a href="#key-finding-root-cause-fixed"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Key Finding (Root Cause Fixed)</a></li>
+        <li><a href="#fix-summary"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Fix Summary</a></li>
+        <li><a href="#runtime-modes"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Runtime Modes</a>
+        <ul>
+        <li><a href="#author-mode-1"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Author Mode</a></li>
+        <li><a href="#normal-mode-1"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Normal Mode</a></li>
+        </ul></li>
+        <li><a href="#publish-time-cover-resolution-converter"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Publish-Time Cover Resolution (Converter)</a></li>
+        <li><a href="#known-related-risks"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Known Related Risks</a></li>
+        <li><a href="#verification-checklist"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Verification Checklist</a></li>
+        <li><a href="#primary-files"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Primary Files</a></li>
+        </ul></li>
+        <li><a href="#context-entries-user-guide-chapter-draft"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Context Entries User Guide Chapter Draft</a>
+        <ul>
+        <li><a href="#placement-note"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Placement Note</a></li>
+        <li><a href="#purpose-3"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</a></li>
+        <li><a href="#what-the-system-does"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What The System Does</a></li>
+        <li><a href="#core-concepts"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Core Concepts</a>
+        <ul>
+        <li><a href="#context-entry"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Context Entry</a></li>
+        <li><a href="#jurisdiction-layers"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Jurisdiction Layers</a></li>
+        <li><a href="#source-verification"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Source Verification</a></li>
+        <li><a href="#suggested-changes"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Suggested Changes</a></li>
+        </ul></li>
+        <li><a href="#recommended-workflow"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Recommended Workflow</a>
+        <ul>
+        <li><a href="#routine-maintenance-workflow"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Routine Maintenance Workflow</a></li>
+        <li><a href="#fast-triage-workflow"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Fast Triage Workflow</a></li>
+        </ul></li>
+        <li><a href="#interpreting-common-status-signals"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Interpreting Common Status Signals</a>
+        <ul>
+        <li><a href="#change-recommended"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Change Recommended</a></li>
+        <li><a href="#change-accepted"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Change Accepted</a></li>
+        <li><a href="#verified"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Verified</a></li>
+        <li><a href="#pending"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Pending</a></li>
+        </ul></li>
+        <li><a href="#chapter-draft-outline"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter Draft Outline</a></li>
+        <li><a href="#companion-references"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Companion References</a></li>
+        </ul></li>
+        <li><a href="#jurisdiction-context-engine-technical-guide"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Jurisdiction Context Engine Technical Guide</a>
+        <ul>
+        <li><a href="#purpose-4"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</a></li>
+        <li><a href="#technical-writing-note"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Technical Writing Note</a></li>
+        <li><a href="#scope-and-depth-1"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Scope And Depth</a></li>
+        <li><a href="#system-role-in-the-application"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>System Role In The Application</a></li>
+        <li><a href="#architectural-principles"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Architectural Principles</a>
+        <ul>
+        <li><a href="#canonical-content-units"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Canonical Content Units</a></li>
+        <li><a href="#fallback-resolution"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Fallback Resolution</a></li>
+        <li><a href="#layer-separation"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Layer Separation</a></li>
+        <li><a href="#review-before-write-back"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Review Before Write-Back</a></li>
+        </ul></li>
+        <li><a href="#chapter-1-system-boundaries-directory-layout-and-naming-model"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 1: System Boundaries, Directory Layout, And Naming Model</a>
+        <ul>
+        <li><a href="#subsystem-boundary"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>1.1 Subsystem Boundary</a></li>
+        <li><a href="#directory-and-file-surfaces"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>1.2 Directory And File Surfaces</a></li>
+        <li><a href="#jurisdiction-layer-model"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>1.3 Jurisdiction Layer Model</a></li>
+        <li><a href="#canonical-content-naming-unified-insert-model"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>1.4 Canonical Content Naming (Unified Insert Model)</a></li>
+        <li><a href="#maintenance-data-footprint"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>1.5 Maintenance Data Footprint</a></li>
+        <li><a href="#why-boundary-discipline-matters"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>1.6 Why Boundary Discipline Matters</a></li>
+        </ul></li>
+        <li><a href="#chapter-2-resolver-chain-and-layer-resolution-behavior"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 2: Resolver Chain And Layer Resolution Behavior</a>
+        <ul>
+        <li><a href="#resolver-inputs"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2.1 Resolver Inputs</a></li>
+        <li><a href="#resolution-order"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2.2 Resolution Order</a></li>
+        <li><a href="#layer-behavior"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2.3 Layer Behavior</a></li>
+        <li><a href="#insert-semantics-during-resolution"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2.4 Insert Semantics During Resolution</a></li>
+        <li><a href="#failure-and-fallback-diagnostics"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2.5 Failure And Fallback Diagnostics</a></li>
+        <li><a href="#maintenance-implications"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2.6 Maintenance Implications</a></li>
+        </ul></li>
+        <li><a href="#key-implementation-surfaces"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Key Implementation Surfaces</a>
+        <ul>
+        <li><a href="#resolver-and-template-access"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Resolver And Template Access</a></li>
+        <li><a href="#maintenance-endpoint"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Maintenance Endpoint</a></li>
+        <li><a href="#operator-ui"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Operator UI</a></li>
+        </ul></li>
+        <li><a href="#data-and-persistence-model"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Data And Persistence Model</a>
+        <ul>
+        <li><a href="#rules.json"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>rules.json</a></li>
+        <li><a href="#check-runs"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Check Runs</a></li>
+        <li><a href="#audit-logs"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Audit Logs</a></li>
+        </ul></li>
+        <li><a href="#chapter-3-canonical-taxonomy-and-coverage-model"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 3: Canonical Taxonomy And Coverage Model</a>
+        <ul>
+        <li><a href="#single-source-of-taxonomy-truth"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>3.1 Single Source Of Taxonomy Truth</a></li>
+        <li><a href="#planned-universe-versus-implemented-coverage"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>3.2 Planned Universe Versus Implemented Coverage</a></li>
+        <li><a href="#why-some-jurisdictions-have-fewer-topics"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>3.3 Why Some Jurisdictions Have Fewer Topics</a></li>
+        <li><a href="#non-manifest-keys"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>3.4 Non-Manifest Keys</a></li>
+        </ul></li>
+        <li><a href="#chapter-4-template-integration-contract"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 4: Template Integration Contract</a>
+        <ul>
+        <li><a href="#required-call-pattern"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>4.1 Required Call Pattern</a></li>
+        <li><a href="#fallback-is-part-of-the-contract"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>4.2 Fallback Is Part Of The Contract</a></li>
+        <li><a href="#new-template-onboarding-requirements"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>4.3 New Template Onboarding Requirements</a></li>
+        </ul></li>
+        <li><a href="#chapter-5-safe-change-playbooks"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 5: Safe Change Playbooks</a>
+        <ul>
+        <li><a href="#add-a-new-topicsubtopic-system-wide"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5.1 Add A New Topic/Subtopic (System-Wide)</a></li>
+        <li><a href="#a-topicsubtopic-admission-rule"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5.1A Topic/Subtopic Admission Rule</a></li>
+        <li><a href="#add-or-expand-a-jurisdiction"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5.2 Add Or Expand A Jurisdiction</a></li>
+        <li><a href="#enable-context-entries-in-a-new-template"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5.3 Enable Context Entries In A New Template</a></li>
+        <li><a href="#do-not-skip-this-pre-change-checklist"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5.4 Do Not Skip This Pre-Change Checklist</a></li>
+        <li><a href="#admin-ui-workflow-regenerate-rollout-artifacts"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5.5 Admin UI Workflow: Regenerate Rollout Artifacts</a></li>
+        </ul></li>
+        <li><a href="#chapter-6-source-maintenance-and-review-lifecycle"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 6: Source Maintenance And Review Lifecycle</a></li>
+        <li><a href="#chapter-7-data-persistence-and-state"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 7: Data Persistence And State</a></li>
+        <li><a href="#chapter-8-cache-and-troubleshooting"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 8: Cache And Troubleshooting</a></li>
+        <li><a href="#chapter-9-change-management-and-anti-patterns"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 9: Change Management And Anti-Patterns</a>
+        <ul>
+        <li><a href="#required-change-discipline"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>9.1 Required Change Discipline</a></li>
+        <li><a href="#anti-patterns-to-avoid"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>9.2 Anti-Patterns To Avoid</a></li>
+        </ul></li>
+        <li><a href="#release-gate-checklist-do-not-ship-if-any-item-fails"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Release Gate Checklist (Do Not Ship If Any Item Fails)</a></li>
+        <li><a href="#companion-references-1"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Companion References</a></li>
+        </ul></li>
+        <li><a href="#jurisdiction-and-authorsystem-layers---quick-diagram"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Jurisdiction and Author/System Layers - Quick Diagram</a>
+        <ul>
+        <li><a href="#layer-diagram"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Layer Diagram</a></li>
+        <li><a href="#object-notes"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Object Notes</a></li>
+        <li><a href="#rule-of-thumb"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Rule of Thumb</a></li>
+        </ul></li>
+        </ul>
+  </nav>
+    <div id="hoa-directors-survival-kit-authors-guide" class="section level1">
+    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>HOA Directors Survival Kit — Author’s Guide</h1>
+    </div>
+    <div id="directors-survival-kit-app-user-guide" class="section level1">
+    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Directors’ Survival Kit App User Guide</h1>
+    <div id="purpose" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</h2>
+    <p>This guide is the main user-facing manual for the Directors’ Survival Kit application.</p>
+    <p>It is written for people doing real work in the app: profile setup, document creation, template authoring, legal insert operations, editing, and publishing.</p>
+    <p>This guide is intended to be complete enough that a motivated volunteer leader, author, or attorney can use the application confidently without reading source code.</p>
+    </div>
+    <div id="audience" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Audience</h2>
+    <p>This guide serves users who operate the app directly, including:</p>
+    <ol style="list-style-type: decimal">
+    <li>standard users creating and publishing HOA documents</li>
+    <li>authors creating and testing reusable templates</li>
+    <li>legal editors and attorneys reviewing legal insert behavior in author workflows</li>
+    </ol>
+    </div>
+    <div id="scope-and-depth" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Scope And Depth</h2>
+    <p>This guide is intentionally not constrained to a short format. It should be as long as needed to be effective, readable, and practically useful. When a workflow is complex or high-risk, this guide should explain it in full.</p>
+    </div>
+    <div id="chapter-1-app-purpose-roles-and-workflow-model" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 1: App Purpose, Roles, And Workflow Model</h2>
+    <p>The Directors’ Survival Kit is an AI-assisted, profile-driven template creation and document publishing system built for two parallel processes:</p>
+    <ol style="list-style-type: decimal">
+    <li>Allow HOA leaders to complete a form with information comprising a <em>Profile</em> of their association, then select from a menu of document templates to produce practical governance documents, customized for their association and consistent with jurisdictional statutes as well as their association’s governing documents.</li>
+    <li>Helping authors and legal editors create templates for that menu, from which HOA leaders can select to create such customized documents, ready for review and approval by their association’s attorney.</li>
+    </ol>
+    <p>Most users experience the app as a sequence of activities across tabs and pages. Under the surface, those activities share profile data, template content, expression evaluation, and publishing output paths.</p>
+    <p>At a practical level, the app supports two operational tracks:</p>
+    <ol style="list-style-type: decimal">
+    <li>Normal mode track: create profile, choose documents, edit, publish</li>
+    <li>Author mode track: create templates, test content, maintain Context Entries, and package publishing-ready template assets</li>
+    </ol>
+    <p>The same person may move between both tracks depending on assignment. A board member may operate in Normal mode for document production, while the same person or an attorney may use Author mode for template and Context Entry maintenance.</p>
+    <div id="activities-at-a-glance" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Activities At A Glance</h3>
+    <ol style="list-style-type: decimal">
+    <li>Create Profile This captures association context used throughout templates and expression-based content.</li>
+    <li>Create Document Or Template Users select a publication/template or create new template content depending on mode.</li>
+    <li>Edit Users edit markdown content and expression-driven content. In author workflows, this includes Context Entry-aware authoring.</li>
+    <li>Publish Users produce deliverables in target formats.</li>
+    <li>Context Entry Operations Authors/operators maintain source citations, run verification checks, review suggested updates, and apply accepted Context Entry changes.</li>
+    </ol>
+    </div>
+    <div id="why-context-entries-belong-in-this-user-guide" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Why Context Entries Belong In This User Guide</h3>
+    <p>Context Entry work is not an isolated side system. It is part of real template-authoring and document-quality workflows. Authors and attorneys often need to combine three tasks in one session:</p>
+    <ol style="list-style-type: decimal">
+    <li>edit template structure</li>
+    <li>adjust variables/functions and expression behavior</li>
+    <li>maintain Context Entry content and source validity</li>
+    </ol>
+    <p>Because these tasks overlap in audience and execution, Jurisdiction Context Engine workflows are integrated as chapters in this overall guide rather than maintained as a disconnected user manual.</p>
+    <p>If this is your first time touching jurisdiction-aware content, read <a href="../administrator_guide/Jurisdiction_Context_Orientation.md">Start Here: How Jurisdiction Customization Works</a> before the Context Entries chapter below — it explains the vocabulary (Context Entry, jurisdiction fallback, system/author layer) in plain language.</p>
+    </div>
+    </div>
+    <div id="chapter-2-modes-and-permissions" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 2: Modes And Permissions</h2>
+    <p>The app behavior changes based on mode and permission flags. Understanding this early avoids confusion when options appear or disappear between sessions or users.</p>
+    <div id="normal-mode" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Normal Mode</h3>
+    <p>Normal mode is intended for day-to-day document creation, editing, and publishing. It emphasizes operational simplicity and avoids exposing maintenance controls that are only relevant to template and legal subsystem governance.</p>
+    </div>
+    <div id="author-mode" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Author Mode</h3>
+    <p>Author mode enables advanced workflows such as template development, Context Entry operations, and other maintenance-oriented tooling.</p>
+    <p>Author mode is not just a visual preference. It changes available actions and expectations. For example, users may have access to legal insert maintenance interfaces and advanced content workflows that are hidden in Normal mode.</p>
+    </div>
+    <div id="permission-layers" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Permission Layers</h3>
+    <p>Even inside Author mode, specific actions remain permission-gated.</p>
+    <p>In practical terms:</p>
+    <ol style="list-style-type: decimal">
+    <li>Some users may maintain legal content but not system-level baseline content.</li>
+    <li>Some users may review and approve changes at author layer only.</li>
+    <li>Some users may have elevated rights for system-layer maintenance tasks.</li>
+    </ol>
+    <p>When an action is unavailable, check mode and permission context before diagnosing the workflow as broken.</p>
+    </div>
+    </div>
+    <div id="chapter-3-create-profile" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 3: Create Profile</h2>
+    <p>The profile is the foundation of document quality in this app. It is not a one-time formality. Profile values directly influence template outputs, expression-driven insertions, and publication quality.</p>
+    <div id="why-profile-quality-matters" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Why Profile Quality Matters</h3>
+    <p>Profile data drives wording, conditions, variable substitutions, and jurisdiction-aware behavior in templates. A small profile error can cascade into many incorrect passages across generated documents.</p>
+    <p>For this reason, treat profile entry as controlled authoring work, not data entry cleanup for later.</p>
+    </div>
+    <div id="recommended-profile-workflow" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Recommended Profile Workflow</h3>
+    <ol style="list-style-type: decimal">
+    <li>Complete required fields first, then complete high-impact optional fields.</li>
+    <li>Review profile values with a second pass before generating documents.</li>
+    <li>Regenerate or preview representative documents after significant profile updates.</li>
+    <li>Re-check any template output sections that rely on conditional expressions.</li>
+    </ol>
+    </div>
+    <div id="common-profile-mistakes" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Common Profile Mistakes</h3>
+    <ol style="list-style-type: decimal">
+    <li>Entering placeholder values and forgetting to replace them before publication.</li>
+    <li>Treating profile values as static even when board structure or association facts change.</li>
+    <li>Assuming all output changes are template errors when profile values are actually the source.</li>
+    </ol>
+    </div>
+    <div id="profile-maintenance-discipline" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Profile Maintenance Discipline</h3>
+    <p>Use a simple maintenance cadence:</p>
+    <ol style="list-style-type: decimal">
+    <li>validate profile before major publishing cycles</li>
+    <li>update profile after governance changes (board size, policy structures, association details)</li>
+    <li>re-test affected documents and templates after updates</li>
+    </ol>
+    <p>This keeps template output dependable and reduces last-minute publish failures.</p>
+    </div>
+    </div>
+    <div id="context-entries-chapter-material" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Context Entries Chapter Material</h2>
+    <p>Context Entries should be integrated as a chapter in this overall user guide, not maintained as an isolated standalone user manual.</p>
+    <p>Current chapter draft content is maintained at:</p>
+    <ul>
+    <li><a href="../administrator_guide/Context_Entries_User_Guide.md">Context Entries User Guide Chapter Draft</a></li>
+    </ul>
+    <p>That chapter should be merged into this guide once the app-wide chapter sequence is finalized.</p>
+    </div>
+    <div id="template-function-qa-ifthenelse" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Template Function QA: ifThenElse</h2>
+    <p>Use this quick checklist when validating <code>ifThenElse(cond1, value1, cond2, value2, ..., elseValue)</code> in templates.</p>
+    <div id="core-behavior-checks" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Core Behavior Checks</h3>
+    <ol style="list-style-type: decimal">
+    <li>First true condition wins. Example: <code>[ifThenElse(1 == 1, "A", 2 == 2, "B", "Z")]</code></li>
+    </ol>
+    <p>Expected: <code>A</code></p>
+    <ol start="2" style="list-style-type: decimal">
+    <li>Second condition used when first is false. Example: <code>[ifThenElse(1 == 2, "A", 2 == 2, "B", "Z")]</code></li>
+    </ol>
+    <p>Expected: <code>B</code></p>
+    <ol start="3" style="list-style-type: decimal">
+    <li>Else value used when no condition matches. Example: <code>[ifThenElse(1 == 2, "A", 2 == 3, "B", "Z")]</code></li>
+    </ol>
+    <p>Expected: <code>Z</code></p>
+    <ol start="4" style="list-style-type: decimal">
+    <li>No else value returns empty string when no condition matches. Example: <code>[ifThenElse(1 == 2, "A", 2 == 3, "B")]</code></li>
+    </ol>
+    <p>Expected: empty output 05. Optional single-pair form works. Example: <code>[ifThenElse(num_homes &gt; 0, "Has homes")]</code></p>
+    <p>Expected: <code>Has homes</code> if true, empty if false</p>
+    </div>
+    <div id="hoa-focused-examples" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>HOA-Focused Examples</h3>
+    <ol style="list-style-type: decimal">
+    <li><p>State branching: <code>[ifThenElse(state_abbr == "CA", "Davis-Stirling", state_abbr == "FL", "Florida statutes", "state law")]</code></p></li>
+    <li><p>Size tiering: <code>[ifThenElse(num_homes &gt;= 500, "Large", num_homes &gt;= 150, "Medium", "Small")]</code></p></li>
+    <li><p>Nested conditional: <code>[ifThenElse(pools &gt; 0, ifThenElse(num_homes &gt; 200, "Large pool community", "Pool community"), "No pool")]</code></p></li>
+    </ol>
+    </div>
+    <div id="chapter-6-publish-and-output-management" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 6: Publish And Output Management</h3>
+    <p>The Publish area is where you choose an output format, set document properties, configure optional features like a cover page, and produce your final file. The steps below walk through each part.</p>
+    <hr />
+    <div id="a.-choosing-an-output-format" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>6a. Choosing an Output Format</h4>
+    <p>When you click Publish, you will see options to generate your document as a PDF, Word file, or HTML preview. Choose the format that matches your intended use:</p>
+    <ul>
+    <li>PDF — for sharing a final read-only document, printing, or binder inserts.</li>
+    <li>Word (.docx) — for sharing a document that others may still need to edit or annotate.</li>
+    <li>HTML — for a browser-viewable proof or online sharing.</li>
+    </ul>
+    <p>The system processes your current document and profile together to produce the output. You do not need to set up anything special for most documents; the defaults work for standard use.</p>
+    <hr />
+    </div>
+    <div id="b.-adding-a-cover-page-normal-mode" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>6b. Adding a Cover Page (Normal Mode)</h4>
+    <p>Your published document can include a cover page that fills the first page with a design image. This is optional, and you control it in Publication Properties.</p>
+    <p><strong>How to add or change a cover:</strong></p>
+    <ol style="list-style-type: decimal">
+    <li>In the Publish area, open Publication Properties.</li>
+    <li>Find the Cover section and make sure <strong>Include cover</strong> is checked. If it is unchecked, no cover will appear in your output even if one is saved.</li>
+    <li>Click <strong>Select Cover</strong>.</li>
+    <li>A panel opens showing available cover images. Click the thumbnail of the cover you want.</li>
+    <li>After clicking, look at the green status line just below the cover controls. It should now show the name of the file you chose, for example:</li>
+    </ol>
+    <ul>
+    <li><em>Saved cover: cover-example-2.png</em></li>
+    </ul>
+    <ol start="6" style="list-style-type: decimal">
+    <li>If the status line does not update, try clicking the cover thumbnail again.</li>
+    <li>Click <strong>Save Publication Properties</strong> to save your choice.</li>
+    <li>Publish your document. The selected cover will appear as page 1.</li>
+    </ol>
+    <blockquote>
+    <p><strong>Important:</strong> Saving Publication Properties is required. If you select a cover and close the window without saving, your selection will not be remembered.</p>
+    </blockquote>
+    <p><strong>If the wrong cover still appears in your output:</strong></p>
+    <ol style="list-style-type: decimal">
+    <li>Open Publication Properties.</li>
+    <li>Click Select Cover and click the correct thumbnail again.</li>
+    <li>Confirm the status line updates.</li>
+    <li>Save Publication Properties.</li>
+    <li>Publish again.</li>
+    </ol>
+    <hr />
+    </div>
+    <div id="c.-adding-a-cover-page-author-mode" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>6c. Adding a Cover Page (Author Mode)</h4>
+    <p>Authors have the same cover selection ability as normal users, plus the ability to edit cover content and save updated versions for use in templates. The overall process is the same.</p>
+    <p><strong>How to add or change a cover in Author Mode:</strong></p>
+    <ol style="list-style-type: decimal">
+    <li>Make sure you are in Author Mode.</li>
+    <li>Open Publish and then Publication Properties.</li>
+    <li>In the Cover section, check <strong>Include cover</strong>.</li>
+    <li>Click <strong>Select Cover</strong>.</li>
+    <li>The panel shows two sections: covers already saved for this template (at the top), and shared cover designs you can draw from (below).</li>
+    <li>Click the thumbnail of the cover you want.</li>
+    <li>If you need to edit the cover design before using it, use the cover editing controls, make your changes, and then save the cover using the <strong>Save Cover</strong> button.</li>
+    <li>Confirm the green status line shows your intended cover file.</li>
+    <li>Click <strong>Save Publication Properties</strong>.</li>
+    <li>Publish and check that page 1 of the output is your intended cover.</li>
+    </ol>
+    <blockquote>
+    <p><strong>Author tip:</strong> After selecting or editing a cover, always confirm the status line before saving. This prevents accidentally publishing with an older cover design that was previously saved for the same template.</p>
+    </blockquote>
+    <hr />
+    </div>
+    <div id="d.-cover-fallback-what-happens-if-no-cover-is-found" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>6d. Cover Fallback: What Happens If No Cover Is Found</h4>
+    <p>The system looks for a cover file in a specific order. If it cannot find a usable file at one level, it automatically tries the next. Understanding this order helps you know where to look if the wrong cover appears.</p>
+    <p><strong>In Normal Mode</strong>, the system checks in this order:</p>
+    <ol style="list-style-type: decimal">
+    <li><p>The cover you selected and saved in Publication Properties for this specific document.</p></li>
+    <li><p>Cover files stored in the document’s own cover folder: <code>docs_factory/userfiles/[assn_ID]/documents/[Document_Name]/cover/</code></p></li>
+    <li><p>Cover templates you have saved to your user library: <code>docs_factory/userfiles/[assn_ID]/cover_templates/</code></p></li>
+    <li><p>Shared global cover templates (last resort): <code>docs_factory/publications/cover_templates/</code></p></li>
+    </ol>
+    <p><strong>In Author Mode</strong>, the system checks in this order:</p>
+    <ol style="list-style-type: decimal">
+    <li><p>The cover you selected and saved in Publication Properties for this specific template or document.</p></li>
+    <li><p>Cover files in the template’s own cover folder (preferred location): <code>docs_factory/authorfiles/[author_ID]/templates/[Template_Name]/cover/</code></p></li>
+    <li><p>Cover templates you have saved to your author template library: <code>docs_factory/authorfiles/[author_ID]/cover_templates/</code></p></li>
+    <li><p>Shared global cover templates (last resort): <code>docs_factory/publications/cover_templates/</code></p></li>
+    </ol>
+    <p><strong>What this means in practice:</strong></p>
+    <ul>
+    <li>Keep the covers you want for a given document or template in the document/template’s own <code>cover/</code> folder. That ensures the right cover is found first.</li>
+    <li>If you have covers with similar names in multiple locations, the one found earliest in the order above wins, which can cause confusion.</li>
+    <li>If no usable cover file is found at any level, no cover page is added, even if Include cover is checked.</li>
+    </ul>
+    <p><strong>For full step-by-step detail and additional troubleshooting, see the standalone cover guides:</strong></p>
+    <ul>
+    <li><a href="./Cover_Normal_Mode.md">Normal User Cover Guide</a></li>
+    <li><a href="./Cover_Author_Mode.md">Author Mode Cover Guide</a></li>
+    </ul>
+    <hr />
+    </div>
+    </div>
+    </div>
+    <div id="drafting-roadmap-for-remaining-chapters" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Drafting Roadmap For Remaining Chapters</h2>
+    <div id="chapter-4-create-document-or-create-template" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 4: Create Document Or Create Template</h3>
+    <p>Describe document/template selection, startup decisions, and when to branch into authoring workflows.</p>
+    </div>
+    <div id="chapter-6-publish-and-output-management-1" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 6: Publish And Output Management</h3>
+    <p>See above for the full content of this chapter, including cover page setup for normal and author modes with fallback level explanations.</p>
+    </div>
+    <div id="chapter-7-edit-document-or-template" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 7: Edit Document Or Template</h3>
+    <p>Describe editing behavior, expression-driven content expectations, and collaboration-safe editing patterns.</p>
+    </div>
+    <div id="chapter-6-publish-and-output-management-2" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 6: Publish And Output Management</h3>
+    <p>Describe format choices, validation expectations, and output troubleshooting patterns.</p>
+    </div>
+    <div id="chapters-7-9-legal-insert-operations" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapters 7-9: Legal Insert Operations</h3>
+    <p>Integrate and refine the legal insert chapter draft material into three chapters:</p>
+    <ol style="list-style-type: decimal">
+    <li>fundamentals and insert semantics</li>
+    <li>source maintenance and verification</li>
+    <li>review/apply lifecycle and decision quality</li>
+    </ol>
+    </div>
+    <div id="chapter-10-troubleshooting-and-recovery" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 10: Troubleshooting And Recovery</h3>
+    <p>Consolidate user-facing issue diagnosis, safe reset steps, and escalation guidance.</p>
+    </div>
+    <div id="chapter-11-glossary" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 11: Glossary</h3>
+    <p>A plain-language glossary of Jurisdiction Context Engine terms (Context Entry, fallback, author layer, system layer, pending, accepted, applied) already exists in <a href="../administrator_guide/Jurisdiction_Context_Orientation.md#glossary">Start Here: How Jurisdiction Customization Works</a>. Link to it here rather than duplicating definitions.</p>
+    </div>
+    </div>
+    <div id="relationship-to-technical-documentation" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Relationship To Technical Documentation</h2>
+    <p>User-facing workflows stay in this guide.</p>
+    <p>Implementation architecture, resolver behavior, endpoint contracts, cache/audit internals, and maintenance guidance for coders remain in:</p>
+    <ul>
+    <li><a href="../administrator_guide/Technical_Guide.md">Jurisdiction Context Engine Technical Guide</a></li>
+    </ul>
+    </div>
+    </div>
+    <div id="ai-phase-0-operator-runbook" class="section level1">
+    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI Phase 0 Operator Runbook</h1>
+    <p>This runbook explains how to verify AI Phase 0 setup from the Legal Packages admin page.</p>
+    <div id="purpose-1" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</h2>
+    <p>Phase 0 confirms that: - AI configuration is present - provider/model metadata are visible in UI - connection tests can be run by authorized users</p>
+    <p>No legal text updates or source rewrites occur in Phase 0.</p>
+    </div>
+    <div id="preconditions" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Preconditions</h2>
+    <ol style="list-style-type: decimal">
+    <li>You are signed in.</li>
+    <li>Your account has access to Legal Packages admin.</li>
+    <li>Environment variables are set on the server (especially <code>AI_API_KEY</code>).</li>
+    </ol>
+    </div>
+    <div id="where-to-check" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Where To Check</h2>
+    <ol style="list-style-type: decimal">
+    <li>Open Legal Packages Administration page.</li>
+    <li>Go to the <strong>Sources</strong> tab.</li>
+    <li>Find the <strong>AI Phase 0 Status</strong> panel.</li>
+    </ol>
+    </div>
+    <div id="expected-workflow" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Expected Workflow</h2>
+    <ol style="list-style-type: decimal">
+    <li>Click <strong>Refresh Status</strong>.</li>
+    <li>Verify panel displays:
+    <ul>
+    <li>provider</li>
+    <li>model</li>
+    <li>prompt version</li>
+    <li>soft budget threshold</li>
+    <li>configured/missing API key badge</li>
+    </ul></li>
+    <li>Click <strong>Test Connection</strong>.</li>
+    <li>Confirm one of these outcomes:
+    <ul>
+    <li><strong>Connection OK</strong> (success)</li>
+    <li>Friendly failure message (configuration/network/access issue)</li>
+    </ul></li>
+    </ol>
+    </div>
+    <div id="friendly-message-behavior" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Friendly Message Behavior</h2>
+    <p>User-facing messages intentionally avoid technical backend wording. - Access limitations are shown as simple access messages. - Connection failures are shown as generic connection guidance. - Internal permission labels are not shown to lay users.</p>
+    </div>
+    <div id="audit-trail" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Audit Trail</h2>
+    <p>A connection test writes an audit event: - <code>aiPhase0ConnectionTest</code></p>
+    <p>Audit fields include: - provider - model - prompt version - result status - HTTP status - request ID (if available)</p>
+    </div>
+    <div id="troubleshooting" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Troubleshooting</h2>
+    <p>If status shows <strong>Missing API key</strong>: - Add <code>AI_API_KEY</code> in runtime environment. - Restart/reload the PHP runtime host as needed.</p>
+    <p>If connection test fails repeatedly: - Confirm outbound network access to <code>api.anthropic.com</code>. - Verify <code>AI_API_BASE</code> and timeout values. - Recheck API key validity and account limits.</p>
+    <p>If user cannot run connection test: - Confirm account access settings in admin permissions. - Use an authorized admin account to perform infrastructure tests.</p>
+    </div>
+    <div id="next-phase" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Next Phase</h2>
+    <p>After Phase 0 passes, proceed to Phase 1 skeleton: - run placeholder source checks - retrieve check results - dismiss check records</p>
+    <p>Actions exposed by backend endpoint: - <code>runSourceValidityCheck</code> - <code>getCheckResults</code> - <code>dismissCheckResult</code></p>
+    </div>
+    </div>
+    <div id="cover-guide-for-normal-users" class="section level1">
+    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Cover Guide for Normal Users</h1>
+    <p>This guide is for everyday users. You do not need to edit code or YAML files.</p>
+    <div id="what-you-can-do" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What You Can Do</h2>
+    <p>In the Publication Properties window, you can: - Turn the cover on or off. - Choose which cover design to use.</p>
+    </div>
+    <div id="what-you-will-click" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What You Will Click</h2>
+    <ol style="list-style-type: decimal">
+    <li>Go to the Publish area.</li>
+    <li>Open Publication Properties.</li>
+    <li>In the Cover section, make sure Include cover is checked.</li>
+    <li>Click Select Cover.</li>
+    <li>Click the cover thumbnail you want.</li>
+    <li>Confirm that the green status line shows your selected file.
+    <ul>
+    <li>Example: Saved cover: cover-example-2.png</li>
+    </ul></li>
+    <li>Save Publication Properties.</li>
+    <li>Publish the document.</li>
+    </ol>
+    </div>
+    <div id="what-you-should-see" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What You Should See</h2>
+    <p>After selecting a cover, the Cover section should immediately show your chosen file in the saved status area. If that status line still shows the old file, the old cover may still be used at publish time.</p>
+    </div>
+    <div id="if-the-wrong-cover-still-appears" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>If the Wrong Cover Still Appears</h2>
+    <p>Use this sequence exactly: 1. Open Publication Properties again. 2. Click Select Cover and choose the cover again. 3. Confirm the saved status line updates to the new file. 4. Save Publication Properties. 5. Publish again.</p>
+    </div>
+    <div id="how-cover-fallback-works-in-normal-mode" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>How Cover Fallback Works in Normal Mode</h2>
+    <p>The system tries cover files in this order: 1. The cover you selected in Publication Properties for this document. 2. Cover files in this document folder: - docs_factory/userfiles/[assn_ID]/documents/[Document_Name]/cover/ 3. Your user cover template library: - docs_factory/userfiles/[assn_ID]/cover_templates/ 4. Shared global cover templates (last fallback): - docs_factory/publications/cover_templates/</p>
+    </div>
+    <div id="simple-best-practices" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Simple Best Practices</h2>
+    <ul>
+    <li>Always save Publication Properties after changing the cover.</li>
+    <li>Use the status line in the Cover section as your confirmation.</li>
+    <li>Keep your final cover files in the document cover folder when possible:
+    <ul>
+    <li>docs_factory/userfiles/[assn_ID]/documents/[Document_Name]/cover/</li>
+    </ul></li>
+    </ul>
+    </div>
+    </div>
+    <div id="cover-guide-for-authors" class="section level1">
+    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Cover Guide for Authors</h1>
+    <p>This guide is for template authors working in Author Mode.</p>
+    <div id="what-you-can-do-in-author-mode" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What You Can Do in Author Mode</h2>
+    <p>In Publication Properties, you can: - Turn cover output on or off. - Select which cover template to use. - Edit the cover design and save updated cover assets.</p>
+    </div>
+    <div id="author-workflow-recommended" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Author Workflow (Recommended)</h2>
+    <ol style="list-style-type: decimal">
+    <li>Enter Author Mode.</li>
+    <li>Open Publish and then Publication Properties.</li>
+    <li>In Cover, check Include cover.</li>
+    <li>Click Select Cover.</li>
+    <li>Click the thumbnail for the cover you want.</li>
+    <li>If needed, edit/compose and save the cover.</li>
+    <li>Confirm the saved status line reflects your new cover file.</li>
+    <li>Save Publication Properties.</li>
+    <li>Publish and verify page 1.</li>
+    </ol>
+    </div>
+    <div id="important-on-screen-confirmation" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Important On-Screen Confirmation</h2>
+    <p>After selecting a cover, confirm the saved status line in the Cover section updates to the newly selected file. If it still shows the old file, the old cover can still be published.</p>
+    </div>
+    <div id="how-cover-fallback-works-in-author-mode" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>How Cover Fallback Works in Author Mode</h2>
+    <p>The system tries cover files in this order: 1. The cover currently selected in Publication Properties for this template/document. 2. Template-local cover folder (preferred): - docs_factory/authorfiles/[author_ID]/templates/[Template_Name]/cover/ 3. Author cover template library: - docs_factory/authorfiles/[author_ID]/cover_templates/ 4. Shared global cover templates (last fallback): - docs_factory/publications/cover_templates/</p>
+    </div>
+    <div id="where-final-cover-files-should-live" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Where Final Cover Files Should Live</h2>
+    <p>For predictable results, keep final cover assets in the template-local cover folder: - docs_factory/authorfiles/[author_ID]/templates/[Template_Name]/cover/</p>
+    <p>This reduces confusion when multiple versions of similarly named covers exist.</p>
+    </div>
+    <div id="if-the-wrong-cover-is-published" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>If the Wrong Cover Is Published</h2>
+    <ol style="list-style-type: decimal">
+    <li>Reopen Publication Properties.</li>
+    <li>Click Select Cover and choose the intended cover again.</li>
+    <li>Confirm the saved status line updates.</li>
+    <li>Save Publication Properties.</li>
+    <li>Publish again.</li>
+    <li>If needed, remove old cover variants from unused fallback folders to avoid accidental reuse.</li>
+    </ol>
+    </div>
+    </div>
+    <div id="cover-system-internal-reference" class="section level1">
+    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Cover System Internal Reference</h1>
+    <div id="purpose-2" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</h2>
+    <p>This reference documents how cover selection, composition, YAML persistence, and publish-time cover application work across normal mode and author mode.</p>
+    </div>
+    <div id="key-finding-root-cause-fixed" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Key Finding (Root Cause Fixed)</h2>
+    <p>When a user selected a new cover template (for example <code>cover-example-2.svg</code>), the YAML field <code>cover_template</code> changed, but stale <code>cover.output_path</code> / <code>cover.output_jpg</code> / <code>cover.output_pdf</code> often still pointed to the previous cover (for example <code>cover-example-1</code>).</p>
+    <p>Because the converter prioritizes those raster/path fields, publish could still use the old cover.</p>
+    </div>
+    <div id="fix-summary" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Fix Summary</h2>
+    <p>Implemented in <code>pages/publish.php</code>: - Cover selection now uses canonical card URL (<code>data-url</code> first). - On template selection, stale <code>cover.output_path</code>, <code>cover.output_jpg</code>, <code>cover.output_jpeg</code>, <code>cover.output_png</code>, and <code>cover.output_pdf</code> are cleared from in-memory YAML mirror. - Sibling outputs are reseeded from selected template base (<code>.png</code>, <code>.jpg</code>, <code>.pdf</code>) so converter resolution aligns with selected template. - Save path (<code>savePublicationPropertiesModal</code>) now detects template change and clears stale output path when no fresh composition output exists. - Secondary save path (<code>savePublicationPropertiesFromModal</code>) also persists selected template metadata and derived sibling output assets for consistency.</p>
+    </div>
+    <div id="runtime-modes" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Runtime Modes</h2>
+    <div id="author-mode-1" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Author Mode</h3>
+    <ul>
+    <li>Preferred owner path roots: <code>docs_factory/authorfiles/[authorId]/...</code></li>
+    <li>Template-scoped covers live under template <code>cover/</code> folders.</li>
+    <li>Author cover templates can also live under <code>authorfiles/[authorId]/cover_templates/</code>.</li>
+    </ul>
+    </div>
+    <div id="normal-mode-1" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Normal Mode</h3>
+    <ul>
+    <li>Preferred owner path roots: <code>docs_factory/userfiles/[assn_ID]/...</code></li>
+    <li>Document-scoped covers live under document <code>cover/</code> folders.</li>
+    <li>User cover templates can also live under <code>userfiles/[assn_ID]/cover_templates/</code>.</li>
+    </ul>
+    </div>
+    </div>
+    <div id="publish-time-cover-resolution-converter" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Publish-Time Cover Resolution (Converter)</h2>
+    <p>In <code>docs_factory/utilities/convert_md.php</code>, DOCX cover logic now: 1. Prefers template/document local cover assets first. 2. Prefers raster assets for DOCX (<code>jpg/jpeg/png</code>), not SVG. 3. Uses PDF first-page rasterization fallback when needed. 4. Uses ZIP-level DOCX prepend for deterministic first-page placement. 5. Uses a dedicated zero-margin cover section to maximize cover occupancy.</p>
+    </div>
+    <div id="known-related-risks" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Known Related Risks</h2>
+    <ul>
+    <li>If UI state and YAML diverge (unsaved modal state), publish may still use old YAML values.</li>
+    <li>Duplicate legacy save functions in <code>publish.php</code> require mirrored fixes when behavior changes.</li>
+    </ul>
+    </div>
+    <div id="verification-checklist" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Verification Checklist</h2>
+    <ol style="list-style-type: decimal">
+    <li>Open Publication Properties.</li>
+    <li>Select <code>cover-example-2</code> and save.</li>
+    <li>Reopen modal and verify status bar shows selected file.</li>
+    <li>Inspect YAML for coherence:
+    <ul>
+    <li><code>cover_template</code> matches selected template.</li>
+    <li><code>cover.output_svg</code> matches selected template.</li>
+    <li><code>cover.output_path</code> not stale from old cover (unless intentionally composed).</li>
+    </ul></li>
+    <li>Publish DOCX and confirm first page cover matches selection.</li>
+    </ol>
+    </div>
+    <div id="primary-files" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Primary Files</h2>
+    <ul>
+    <li><code>pages/publish.php</code></li>
+    <li><code>docs_factory/utilities/convert_md.php</code></li>
+    <li><code>docs_factory/utilities/compose_cover.php</code></li>
+    <li><code>docs_factory/utilities/list_cover_templates.php</code></li>
+    <li><code>docs_factory/utilities/upload_cover_template.php</code></li>
+    <li><code>docs_factory/utilities/save_cover_svg.php</code></li>
+    </ul>
+    </div>
+    </div>
+    <div id="context-entries-user-guide-chapter-draft" class="section level1">
+    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Context Entries User Guide Chapter Draft</h1>
+    <blockquote>
+    <p>New to this system? Read <a href="../administrator_guide/Jurisdiction_Context_Orientation.md">Start Here: How Jurisdiction Customization Works</a> first for plain-language orientation and a glossary of terms used below.</p>
+    </blockquote>
+    <div id="placement-note" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Placement Note</h2>
+    <p>This document is chapter-draft content intended for inclusion in the overall app user guide:</p>
+    <ul>
+    <li><a href="./App_User_Guide.md">Directors’ Survival Kit App User Guide</a></li>
+    </ul>
+    <p>It remains here temporarily so Context Entries material can be iterated without blocking app-wide guide assembly.</p>
+    </div>
+    <div id="purpose-3" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</h2>
+    <p>This chapter is for people who operate Jurisdiction Context Engine workflows in the app. That includes authors, legal editors, and system operators who maintain sources, run verification, review suggested changes, and apply approved Context Entry updates.</p>
+    <p>The goal is not to teach code. The goal is to help you make good decisions, understand what the system is doing, and move confidently from source review to approved Context Entry content.</p>
+    </div>
+    <div id="what-the-system-does" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What The System Does</h2>
+    <p>The Jurisdiction Context Engine stores reusable legal content in a structured library. Templates can then pull that content into published documents through a controlled fallback chain.</p>
+    <p>In plain terms, the system helps you do four things well:</p>
+    <ol style="list-style-type: decimal">
+    <li>Store legal guidance in one authoritative place.</li>
+    <li>Reuse that guidance across many documents and jurisdictions.</li>
+    <li>Verify source authority before accepting changes.</li>
+    <li>Keep an audit trail of what was reviewed, accepted, rejected, or applied.</li>
+    </ol>
+    </div>
+    <div id="core-concepts" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Core Concepts</h2>
+    <div id="context-entry" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Context Entry</h3>
+    <p>A Context Entry is the canonical legal content unit used by the Jurisdiction Context Engine.</p>
+    <p>Each Context Entry should be publication-ready and practical for volunteer directors. Keep language concise when possible, but include additional detail when clarity or compliance context requires it.</p>
+    </div>
+    <div id="jurisdiction-layers" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Jurisdiction Layers</h3>
+    <p>The system resolves legal content through a hierarchy.</p>
+    <ol style="list-style-type: decimal">
+    <li>Specific jurisdiction</li>
+    <li><code>us/default</code></li>
+    <li><code>global/default</code></li>
+    </ol>
+    <p>That means a state- or province-specific Context Entry can override broader fallback guidance, while still allowing the system to produce useful output when a local Context Entry has not yet been written.</p>
+    </div>
+    <div id="source-verification" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Source Verification</h3>
+    <p>Every jurisdiction package can hold multiple sources. Those sources should reflect the authority or best-practice basis for the Context Entry content in that jurisdiction.</p>
+    <p>The Sources tab lets you:</p>
+    <ol style="list-style-type: decimal">
+    <li>add and edit source entries</li>
+    <li>mark a source as manually verified</li>
+    <li>run source-by-source or jurisdiction-wide verification</li>
+    <li>review suggested Context Entry updates generated from verification findings</li>
+    </ol>
+    <p>Important status behavior:</p>
+    <ol style="list-style-type: decimal">
+    <li>If verification produces one or more suggested updates, the source verification timestamp can be auto-stamped for that run.</li>
+    <li>If verification produces zero suggested updates, the source is not auto-marked verified.</li>
+    <li>In a zero-suggestion run, use <code>Mark as Verified</code> only after manual source review confirms the citation URL and authority text are valid for your workflow.</li>
+    <li>In the source card UI, session provenance badges clarify how a source reached verified state in the current session:</li>
+    </ol>
+    <ul>
+    <li><code>Verified by AI</code> = verification run produced suggestions and auto-stamped verification.</li>
+    <li><code>Verified manually</code> = operator clicked <code>Mark as Verified</code>.</li>
+    </ul>
+    <ol start="5" style="list-style-type: decimal">
+    <li>Source cards also show an explicit verification-state badge:</li>
+    </ol>
+    <ul>
+    <li><code>Not verified yet</code> (neutral blue)</li>
+    <li><code>Timestamp only (no check result yet)</code> (neutral blue)</li>
+    <li><code>Verified current</code> (green)</li>
+    <li><code>Stale</code> (yellow)</li>
+    <li><code>Overdue</code> (red)</li>
+    </ul>
+    </div>
+    <div id="suggested-changes" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Suggested Changes</h3>
+    <p>Verification does not automatically rewrite your legal content. Instead, it creates review records.</p>
+    <p>Each record may show:</p>
+    <ol style="list-style-type: decimal">
+    <li>no meaningful change recommended</li>
+    <li>a change recommended</li>
+    <li>an accepted or rejected decision</li>
+    <li>whether an accepted recommendation has been applied back to the insert files</li>
+    </ol>
+    </div>
+    </div>
+    <div id="recommended-workflow" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Recommended Workflow</h2>
+    <div id="routine-maintenance-workflow" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Routine Maintenance Workflow</h3>
+    <p>Use this workflow when you are reviewing a jurisdiction package as part of normal upkeep.</p>
+    <ol style="list-style-type: decimal">
+    <li>Open the jurisdiction in Sources.</li>
+    <li>Confirm the source list is complete and current.</li>
+    <li>Run <code>Verify All Sources</code> when you want a full jurisdiction pass.</li>
+    <li>Use <code>Verify Source</code> when only one citation needs review.</li>
+    <li>Open the review results.</li>
+    <li>Review each recommended change carefully.</li>
+    <li>Accept, reject, or defer each recommendation.</li>
+    <li>Apply accepted changes back to Context Entry files.</li>
+    <li>Confirm timestamps, source review status, and audit entries.</li>
+    </ol>
+    </div>
+    <div id="fast-triage-workflow" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Fast Triage Workflow</h3>
+    <p>Use this workflow when the AI check produced many suggestions and you want to sort them quickly.</p>
+    <ol style="list-style-type: decimal">
+    <li>Run verification.</li>
+    <li>Scan for records marked <code>Change recommended</code>.</li>
+    <li>Use confidence and max-change-size thresholds to auto-accept only the safest records.</li>
+    <li>Manually review anything that is legally sensitive, unusually large, or poorly sourced.</li>
+    <li>Apply accepted changes only after the accepted set looks coherent.</li>
+    </ol>
+    </div>
+    </div>
+    <div id="interpreting-common-status-signals" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Interpreting Common Status Signals</h2>
+    <div id="change-recommended" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Change Recommended</h3>
+    <p>This means the system believes the insert should be updated. It does not mean the insert has already changed.</p>
+    </div>
+    <div id="change-accepted" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Change Accepted</h3>
+    <p>This means a human reviewer accepted the recommendation. The Context Entry file may still need to be updated through the apply step if it has not already been written back to disk.</p>
+    </div>
+    <div id="verified" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Verified</h3>
+    <p>In the Sources workflow, verified means the source has been reviewed and its verification timestamp has been updated. It does not automatically mean every related Context Entry file changed.</p>
+    <p>Also note:</p>
+    <ol style="list-style-type: decimal">
+    <li>A run with zero suggested updates does not by itself set verified status.</li>
+    <li>Zero suggested updates can mean no matching insert files exist yet, or that the source URL is not directly extractable (for example, a gateway/index page).</li>
+    <li>A source with no verification date is shown as <code>Not verified yet</code> in neutral blue (not overdue red).</li>
+    <li>A source with a fresh verification timestamp but no persisted check result evidence is shown as <code>Timestamp only (no check result yet)</code>, not <code>Verified current</code>.</li>
+    </ol>
+    </div>
+    <div id="pending" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Pending</h3>
+    <p>Pending means the recommendation still needs a decision. It remains part of the active review queue.</p>
+    </div>
+    </div>
+    <div id="chapter-draft-outline" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter Draft Outline</h2>
+    <p>The remaining sections of this chapter should be drafted next in this order:</p>
+    <ol style="list-style-type: decimal">
+    <li>Working In The Sources Tab</li>
+    <li>Reviewing Suggested Changes</li>
+    <li>Applying Accepted Changes Safely</li>
+    <li>Context Entry Authoring Guidelines</li>
+    <li>Understanding Fallback Content</li>
+    <li>Troubleshooting Common Operator Problems</li>
+    <li>Glossary Of Terms Used In The UI</li>
+    </ol>
+    </div>
+    <div id="companion-references" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Companion References</h2>
+    <ul>
+    <li><a href="./AI_Phase0_Operator_Runbook.md">AI Phase 0 Operator Runbook</a></li>
+    <li><a href="./appendices/Jurisdiction_Author_System_Layers.md">Jurisdiction Author/System Layers Diagram</a></li>
+    <li><a href="../administrator_guide/Verify_Source_Process_Guide.md">Verify Source Process Guide</a></li>
+    <li><a href="../administrator_guide/Rollout_Workflow.md">Rollout Workflow</a></li>
+    </ul>
+    </div>
+    </div>
+    <div id="jurisdiction-context-engine-technical-guide" class="section level1">
+    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Jurisdiction Context Engine Technical Guide</h1>
+    <div id="purpose-4" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</h2>
+    <p>This guide is for maintainers, coders, and system architects. It explains how the Jurisdiction Context Engine is structured, how it resolves content, how the maintenance workflow persists state, and what architectural rules matter when you change the code.</p>
+    <p>The aim is not merely to describe what exists. The aim is to preserve design intent so future changes remain coherent.</p>
+    </div>
+    <div id="technical-writing-note" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Technical Writing Note</h2>
+    <p>This guide intentionally uses a more technical treatment than the app user guide. It should prioritize implementation accuracy, architecture clarity, maintenance safety, and explicit system boundaries over conversational brevity.</p>
+    </div>
+    <div id="scope-and-depth-1" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Scope And Depth</h2>
+    <p>This guide has no hard length limit. It should be as detailed as required for effective maintenance, safe refactoring, and reliable onboarding of future coders.</p>
+    </div>
+    <div id="system-role-in-the-application" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>System Role In The Application</h2>
+    <p>The Jurisdiction Context Engine gives templates access to jurisdiction-aware legal content through a controlled resolver chain. It also provides an operational maintenance surface for source review, AI-assisted change recommendation, human decision-making, cache control, and audit logging.</p>
+    <p>At a high level, the subsystem spans four concerns:</p>
+    <ol style="list-style-type: decimal">
+    <li>content storage and naming</li>
+    <li>runtime resolution and template access</li>
+    <li>maintenance workflows and operator tooling</li>
+    <li>persistence of review, cache, and audit state</li>
+    </ol>
+    </div>
+    <div id="architectural-principles" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Architectural Principles</h2>
+    <div id="canonical-content-units" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Canonical Content Units</h3>
+    <p>The subsystem uses one canonical content unit: Context Entry.</p>
+    <p>Legacy brief/full labels are compatibility aliases and must not be treated as separate canonical architecture concepts in new work.</p>
+    </div>
+    <div id="fallback-resolution" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Fallback Resolution</h3>
+    <p>The resolver should prefer specific jurisdiction content first, then broader fallback content only when necessary. That keeps the system practical while still allowing incomplete jurisdiction packages to remain usable.</p>
+    <p>The intended chain is:</p>
+    <ol style="list-style-type: decimal">
+    <li>jurisdiction-specific layer</li>
+    <li><code>us/default</code></li>
+    <li><code>global/default</code></li>
+    </ol>
+    </div>
+    <div id="layer-separation" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Layer Separation</h3>
+    <p>System-layer content represents the shared baseline. Author-layer content represents local override work without mutating the shared baseline.</p>
+    <p>This separation is a core safety boundary. Any maintenance or UI change that blurs it should be treated as an architectural risk.</p>
+    </div>
+    <div id="review-before-write-back" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Review Before Write-Back</h3>
+    <p>Verification and AI synthesis should not directly rewrite canonical content. They should create review records first, then require human approval before accepted text is applied back to the insert files.</p>
+    </div>
+    </div>
+    <div id="chapter-1-system-boundaries-directory-layout-and-naming-model" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 1: System Boundaries, Directory Layout, And Naming Model</h2>
+    <p>This chapter defines the physical and logical boundaries of the subsystem. Future maintainers should treat it as the baseline map for deciding where code belongs, where content belongs, and which naming patterns are canonical.</p>
+    <div id="subsystem-boundary" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>1.1 Subsystem Boundary</h3>
+    <p>The Jurisdiction Context Engine includes three tightly coupled planes:</p>
+    <ol style="list-style-type: decimal">
+    <li><p>Content plane Jurisdiction-scoped legal content files and metadata.</p></li>
+    <li><p>Runtime resolution plane Resolver and template-function integration that selects and injects legal content by jurisdiction and insert key.</p></li>
+    <li><p>Maintenance plane Source verification, review decisions, accepted-change application, cache controls, and audit logging.</p></li>
+    </ol>
+    <p>These planes are implemented across code, content, and operator UI. Changes that affect one plane usually impact at least one other plane and should be planned accordingly.</p>
+    </div>
+    <div id="directory-and-file-surfaces" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>1.2 Directory And File Surfaces</h3>
+    <p>The primary implementation surfaces are:</p>
+    <ol style="list-style-type: decimal">
+    <li>Runtime resolver and expression integration</li>
+    </ol>
+    <ul>
+    <li><a href="../../src/LegalPackageResolver.php">docs_factory/src/LegalPackageResolver.php</a></li>
+    <li><a href="../../src/TemplateExpressionHandler.php">docs_factory/src/TemplateExpressionHandler.php</a></li>
+    </ul>
+    <ol start="2" style="list-style-type: decimal">
+    <li>Maintenance endpoint and persistence workflow</li>
+    </ol>
+    <ul>
+    <li><a href="../../utilities/legal_maint.php">docs_factory/utilities/legal_maint.php</a></li>
+    </ul>
+    <ol start="3" style="list-style-type: decimal">
+    <li>Operator-facing maintenance UI</li>
+    </ol>
+    <ul>
+    <li><a href="../../../pages/admin_legal_packages.php">pages/admin_legal_packages.php</a></li>
+    </ul>
+    <ol start="4" style="list-style-type: decimal">
+    <li>Package content and manifest references</li>
+    </ol>
+    <ul>
+    <li><a href="../../gendocs/legal_packages/README.md">docs_factory/gendocs/legal_packages/README.md</a></li>
+    </ul>
+    </div>
+    <div id="jurisdiction-layer-model" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>1.3 Jurisdiction Layer Model</h3>
+    <p>The subsystem supports layered legal content resolution with specific jurisdiction priority and fallback tiers.</p>
+    <p>Conceptually:</p>
+    <ol style="list-style-type: decimal">
+    <li>jurisdiction-specific package</li>
+    <li><code>us/default</code></li>
+    <li><code>global/default</code></li>
+    </ol>
+    <p>Author-layer content and system-layer content must remain distinct, with explicit behavior for which layer is read, reviewed, and written during maintenance operations.</p>
+    </div>
+    <div id="canonical-content-naming-unified-insert-model" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>1.4 Canonical Content Naming (Unified Insert Model)</h3>
+    <p>The subsystem uses canonical insert naming for new implementation work.</p>
+    <ol style="list-style-type: decimal">
+    <li>Canonical naming: <code>topic_key_insert</code> content model.</li>
+    <li>Legacy naming: brief/full aliases remain readable for compatibility where needed.</li>
+    </ol>
+    <p>Do not introduce new feature behavior that depends on brief/full distinction as a primary design axis.</p>
+    </div>
+    <div id="maintenance-data-footprint" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>1.5 Maintenance Data Footprint</h3>
+    <p>Operational state includes:</p>
+    <ol style="list-style-type: decimal">
+    <li>source-level verification metadata in jurisdiction rules files</li>
+    <li>check-run records with recommendation and decision state</li>
+    <li>cache artifacts supporting performance and repeatability</li>
+    <li>append-only audit entries with archived historical retention</li>
+    </ol>
+    <p>The maintenance endpoint is therefore both an API surface and a data-lifecycle controller. Treat schema changes and retention changes as architecture-level decisions, not local edits.</p>
+    </div>
+    <div id="why-boundary-discipline-matters" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>1.6 Why Boundary Discipline Matters</h3>
+    <p>Subsystem defects often come from boundary violations, not isolated logic bugs. Common high-risk examples include:</p>
+    <ol style="list-style-type: decimal">
+    <li>mixing user-facing guide assumptions with internal API contracts</li>
+    <li>mutating system-layer content during workflows intended for author-layer overrides</li>
+    <li>bypassing review-state transitions and writing directly to content files</li>
+    <li>adding new terms for existing concepts (for example, relabeling insert semantics inconsistently)</li>
+    </ol>
+    <p>For maintainability, keep naming, layering, and state transitions explicit and consistent.</p>
+    </div>
+    </div>
+    <div id="chapter-2-resolver-chain-and-layer-resolution-behavior" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 2: Resolver Chain And Layer Resolution Behavior</h2>
+    <p>This chapter explains how runtime retrieval should behave when templates request Context Entry content. It focuses on resolution order, layer precedence, and safe expectations when jurisdiction-local content is missing.</p>
+    <div id="resolver-inputs" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2.1 Resolver Inputs</h3>
+    <p>At runtime, resolver behavior is driven by:</p>
+    <ol style="list-style-type: decimal">
+    <li>a jurisdiction key derived from profile context</li>
+    <li>a topic identifier in canonical taxonomy format</li>
+    <li>an insert request (canonical insert model; legacy aliases may still appear at integration boundaries)</li>
+    <li>active layer context (system baseline with optional author-layer overrides)</li>
+    </ol>
+    <p>These inputs must be treated as a coherent set. Partial assumptions, such as resolving by topic without insert-model awareness, create subtle output drift.</p>
+    </div>
+    <div id="resolution-order" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2.2 Resolution Order</h3>
+    <p>The expected order for Context Entry resolution is:</p>
+    <ol style="list-style-type: decimal">
+    <li>specific jurisdiction content</li>
+    <li><code>us/default</code></li>
+    <li><code>global/default</code></li>
+    </ol>
+    <p>This order preserves local legal specificity while still allowing resilient output generation for incomplete jurisdiction packages.</p>
+    </div>
+    <div id="layer-behavior" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2.3 Layer Behavior</h3>
+    <p>Layer behavior is intentionally asymmetric:</p>
+    <ol style="list-style-type: decimal">
+    <li>system layer defines shared baseline content</li>
+    <li>author layer can override for author-specific maintenance and testing workflows</li>
+    </ol>
+    <p>Maintenance operations must preserve this separation. In particular, write paths should never silently collapse author-layer intent into system-layer files.</p>
+    </div>
+    <div id="insert-semantics-during-resolution" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2.4 Insert Semantics During Resolution</h3>
+    <p>Use unified insert semantics for canonical resolution and maintenance behavior.</p>
+    <p>Legacy brief/full references are compatibility aliases only and should not be treated as separate canonical coverage dimensions in diagnostics or planning.</p>
+    </div>
+    <div id="failure-and-fallback-diagnostics" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2.5 Failure And Fallback Diagnostics</h3>
+    <p>When output appears incorrect, resolver diagnosis should proceed in this order:</p>
+    <ol style="list-style-type: decimal">
+    <li>confirm requested jurisdiction key</li>
+    <li>confirm requested topic and insert key request</li>
+    <li>confirm layer context</li>
+    <li>inspect fallback traversal outcome</li>
+    <li>confirm that UI wording matches actual resolved insert semantics</li>
+    </ol>
+    <p>Most apparent resolver defects are traceability defects. Maintaining clear status surfaces and consistent terminology is therefore part of runtime reliability.</p>
+    </div>
+    <div id="maintenance-implications" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2.6 Maintenance Implications</h3>
+    <p>Any change to resolver behavior should be evaluated against three invariants:</p>
+    <ol style="list-style-type: decimal">
+    <li>locality invariant: specific jurisdiction content wins when present</li>
+    <li>layer invariant: author and system writes remain distinct</li>
+    <li>insert invariant: canonical insert behavior remains explicit and stable throughout retrieval and diagnostics</li>
+    </ol>
+    <p>A proposed improvement that violates one of these invariants is an architectural change, not a small bug fix, and should be reviewed accordingly.</p>
+    </div>
+    </div>
+    <div id="key-implementation-surfaces" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Key Implementation Surfaces</h2>
+    <div id="resolver-and-template-access" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Resolver And Template Access</h3>
+    <ul>
+    <li><a href="../../src/LegalPackageResolver.php">docs_factory/src/LegalPackageResolver.php</a></li>
+    <li><a href="../../src/TemplateExpressionHandler.php">docs_factory/src/TemplateExpressionHandler.php</a></li>
+    </ul>
+    <p>These files explain how templates obtain insert content, how fallback works, and how the legal-content functions are exposed to the evaluator.</p>
+    </div>
+    <div id="maintenance-endpoint" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Maintenance Endpoint</h3>
+    <ul>
+    <li><a href="../../utilities/legal_maint.php">docs_factory/utilities/legal_maint.php</a></li>
+    </ul>
+    <p>This file is the main implementation surface for:</p>
+    <ol style="list-style-type: decimal">
+    <li>source verification</li>
+    <li>review record loading and updates</li>
+    <li>accepted-change application</li>
+    <li>cache inspection and clearing</li>
+    <li>audit logging and archive maintenance</li>
+    </ol>
+    </div>
+    <div id="operator-ui" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Operator UI</h3>
+    <ul>
+    <li><a href="../../../pages/admin_legal_packages.php">pages/admin_legal_packages.php</a></li>
+    </ul>
+    <p>This page is the operator-facing maintenance console. It encodes workflow assumptions, UI terminology, button state rules, and review/apply interactions. Documentation should remain aligned with this surface.</p>
+    </div>
+    </div>
+    <div id="data-and-persistence-model" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Data And Persistence Model</h2>
+    <div id="rules.json" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>rules.json</h3>
+    <p>Each jurisdiction package uses a <code>rules.json</code> file to store metadata and source information. The source schema includes citation text, URL, verification timestamps, change-check timestamps, and notes.</p>
+    </div>
+    <div id="check-runs" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Check Runs</h3>
+    <p>Verification runs produce check records rather than immediate file mutations. Those records preserve recommended text, confidence, human decision state, and later application state.</p>
+    </div>
+    <div id="audit-logs" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Audit Logs</h3>
+    <p>Audit logs are append-only JSONL files, rotated by month for active storage and now consolidated into yearly archives for prior years. The active goal is to keep recent audit data easy to query while retaining historical traceability.</p>
+    </div>
+    </div>
+    <div id="chapter-3-canonical-taxonomy-and-coverage-model" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 3: Canonical Taxonomy And Coverage Model</h2>
+    <p>This chapter is the canonical explanation of topic and subtopic scope for maintainers.</p>
+    <div id="single-source-of-taxonomy-truth" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>3.1 Single Source Of Taxonomy Truth</h3>
+    <p>The master taxonomy is defined in:</p>
+    <ul>
+    <li><a href="../../gendocs/legal_packages/manifest.json">docs_factory/gendocs/legal_packages/manifest.json</a></li>
+    </ul>
+    <p>Specifically, <code>topic_categories</code> and nested <code>topic_keys</code> define the planned universe of supported legal topic keys.</p>
+    </div>
+    <div id="planned-universe-versus-implemented-coverage" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>3.2 Planned Universe Versus Implemented Coverage</h3>
+    <p>Maintain this distinction:</p>
+    <ol style="list-style-type: decimal">
+    <li>Taxonomy universe: all topic keys listed in manifest.</li>
+    <li>Jurisdiction coverage: subset currently implemented in a specific jurisdiction package.</li>
+    </ol>
+    <p>Partial coverage is expected and valid. Missing local files are not automatically defects because resolver fallback is designed to fill gaps.</p>
+    </div>
+    <div id="why-some-jurisdictions-have-fewer-topics" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>3.3 Why Some Jurisdictions Have Fewer Topics</h3>
+    <p>Jurisdiction packages are override layers, not full clones.</p>
+    <ol style="list-style-type: decimal">
+    <li>Local package files should exist where local law materially differs or requires specific language.</li>
+    <li>Remaining topics inherit from <code>us/default</code> or <code>global/default</code>.</li>
+    <li>This keeps maintenance bounded while preserving jurisdiction specificity where needed.</li>
+    </ol>
+    </div>
+    <div id="non-manifest-keys" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>3.4 Non-Manifest Keys</h3>
+    <p>Do not treat ad hoc topic keys as supported architecture.</p>
+    <p>Even if a file can be placed manually, keys outside manifest are not first-class and will be invisible or inconsistent in planning and reporting utilities.</p>
+    </div>
+    </div>
+    <div id="chapter-4-template-integration-contract" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 4: Template Integration Contract</h2>
+    <p>This chapter defines the contract for using Context Entries in any template, not only Directors Handbook.</p>
+    <div id="required-call-pattern" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>4.1 Required Call Pattern</h3>
+    <p>Templates must reference legal content using canonical key format:</p>
+    <ol style="list-style-type: decimal">
+    <li><code>category/sub_key</code></li>
+    <li>canonical insert contract (legacy alias handling is compatibility behavior, not primary architecture)</li>
+    </ol>
+    <p>Resolver behavior and fallback semantics are implemented in:</p>
+    <ul>
+    <li><a href="../../src/LegalPackageResolver.php">docs_factory/src/LegalPackageResolver.php</a></li>
+    </ul>
+    </div>
+    <div id="fallback-is-part-of-the-contract" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>4.2 Fallback Is Part Of The Contract</h3>
+    <p>Expected resolution order:</p>
+    <ol style="list-style-type: decimal">
+    <li>jurisdiction-specific</li>
+    <li><code>us/default</code></li>
+    <li><code>global/default</code></li>
+    </ol>
+    <p>If maintainers assume every local jurisdiction must provide every topic key, they will overbuild and increase drift risk.</p>
+    </div>
+    <div id="new-template-onboarding-requirements" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>4.3 New Template Onboarding Requirements</h3>
+    <p>For a new template to use the subsystem safely:</p>
+    <ol style="list-style-type: decimal">
+    <li>Use only manifest-defined topic keys.</li>
+    <li>Add legal references deliberately where template narrative needs legal support.</li>
+    <li>Validate that fallback output is acceptable before adding local overrides.</li>
+    </ol>
+    </div>
+    </div>
+    <div id="chapter-5-safe-change-playbooks" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 5: Safe Change Playbooks</h2>
+    <p>This chapter is the mandatory procedure set for maintainers.</p>
+    <div id="add-a-new-topicsubtopic-system-wide" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5.1 Add A New Topic/Subtopic (System-Wide)</h3>
+    <ol style="list-style-type: decimal">
+    <li>Add key to manifest taxonomy in <a href="../../gendocs/legal_packages/manifest.json">docs_factory/gendocs/legal_packages/manifest.json</a>.</li>
+    <li>Regenerate planning artifacts via rollout utility so queues and research scope include the new key.</li>
+    <li>Add baseline content in <code>global/default</code> (and <code>us/default</code> if appropriate).</li>
+    <li>Add local jurisdiction overrides only where justified by authority differences.</li>
+    <li>Verify resolver returns expected content across fallback chain.</li>
+    </ol>
+    </div>
+    <div id="a-topicsubtopic-admission-rule" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5.1A Topic/Subtopic Admission Rule</h3>
+    <p>Use this rule before creating a new topic key. The goal is to keep the taxonomy broad enough to support multiple handbook types, but controlled enough to avoid drift and duplication.</p>
+    <div id="create-a-new-topicsubtopic-only-when-all-of-the-following-are-true" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Create a new topic/subtopic only when all of the following are true</h4>
+    <ol style="list-style-type: decimal">
+    <li>The legal development introduces a concept, procedure, or obligation that cannot be expressed cleanly within an existing topic key.</li>
+    <li>Reusing an existing key would blur meaning, hide an important distinction, or make source maintenance ambiguous.</li>
+    <li>The new key is likely to be reusable across more than one document or template, even if its first use appears in a single handbook.</li>
+    <li>You can state the new key’s purpose in one clear sentence.</li>
+    </ol>
+    </div>
+    <div id="do-not-create-a-new-key-when-any-of-the-following-is-true" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Do not create a new key when any of the following is true</h4>
+    <ol style="list-style-type: decimal">
+    <li>The issue is only a jurisdiction-specific variation of an existing topic.</li>
+    <li>The issue is just a stronger or weaker source under an existing topic.</li>
+    <li>The issue is a wording preference rather than a distinct governance/legal concept.</li>
+    <li>The issue can be handled with a source update, Context Entry parameter adjustment, or local override under an existing key.</li>
+    </ol>
+    </div>
+    <div id="required-review-questions-before-admission" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Required review questions before admission</h4>
+    <ol style="list-style-type: decimal">
+    <li>Is this truly a new legal/governance concept, or is it a sub-case of an existing key?</li>
+    <li>Would a maintainer reasonably know where to look for this issue under the current taxonomy?</li>
+    <li>Will this new key simplify future maintenance, or only increase fragmentation?</li>
+    <li>Does this key need system-base coverage, or should it begin as a local override only?</li>
+    </ol>
+    </div>
+    <div id="required-evidence-for-adding-a-key" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Required evidence for adding a key</h4>
+    <p>At minimum, record:</p>
+    <ol style="list-style-type: decimal">
+    <li>The triggering authority or legislative development.</li>
+    <li>The reason existing keys were insufficient.</li>
+    <li>The intended purpose of the new key.</li>
+    <li>The expected fallback behavior if local jurisdiction text is absent.</li>
+    </ol>
+    </div>
+    <div id="implementation-sequence-after-approval" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Implementation sequence after approval</h4>
+    <ol style="list-style-type: decimal">
+    <li>Add the key to manifest taxonomy.</li>
+    <li>Add its composition defaults to <a href="../../gendocs/legal_packages/context_entry_catalog.json">docs_factory/gendocs/legal_packages/context_entry_catalog.json</a>.</li>
+    <li>Regenerate queue and rollout artifacts.</li>
+    <li>Add baseline <code>global/default</code> content if appropriate.</li>
+    <li>Add <code>us/default</code> content only when genuine US-wide treatment is justified.</li>
+    <li>Add jurisdiction-specific overrides only where local authority materially differs.</li>
+    </ol>
+    </div>
+    </div>
+    <div id="add-or-expand-a-jurisdiction" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5.2 Add Or Expand A Jurisdiction</h3>
+    <ol style="list-style-type: decimal">
+    <li>Create or update <code>rules.json</code> with citation metadata for the jurisdiction.</li>
+    <li>Add only high-value local overrides first.</li>
+    <li>Leave non-critical keys to fallback until authority and drafting are complete.</li>
+    <li>Run source verification and review/apply workflow before promoting changes.</li>
+    </ol>
+    </div>
+    <div id="enable-context-entries-in-a-new-template" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5.3 Enable Context Entries In A New Template</h3>
+    <ol style="list-style-type: decimal">
+    <li>Identify legal-sensitive sections in the template.</li>
+    <li>Map sections to existing manifest topic keys.</li>
+    <li>Insert calls and test output under multiple jurisdiction profiles.</li>
+    <li>Perform gap analysis and only then expand taxonomy if genuinely new legal concepts are required.</li>
+    </ol>
+    </div>
+    <div id="do-not-skip-this-pre-change-checklist" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5.4 Do Not Skip This Pre-Change Checklist</h3>
+    <p>Before committing a change:</p>
+    <ol style="list-style-type: decimal">
+    <li>Confirm taxonomy impact (manifest or no manifest change).</li>
+    <li>Confirm fallback impact (<code>us/default</code> and <code>global/default</code> behavior).</li>
+    <li>Confirm author-layer vs system-layer write intent.</li>
+    <li>Confirm operator workflow impact in Sources and Review UI.</li>
+    </ol>
+    </div>
+    <div id="admin-ui-workflow-regenerate-rollout-artifacts" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5.5 Admin UI Workflow: Regenerate Rollout Artifacts</h3>
+    <p><strong>Location</strong>: <a href="../../../pages/admin_legal_packages.php">pages/admin_legal_packages.php</a> — Sources tab → Rollout Artifacts Management section.</p>
+    <p><strong>When to use</strong>: * After adding new topic/subtopic keys via the “Add Topic/Subtopic” modal. * After creating new jurisdictions. * Periodically after system-wide taxonomy or jurisdiction scope changes.</p>
+    <p><strong>Operator workflow</strong>:</p>
+    <ol style="list-style-type: decimal">
+    <li><strong>Navigate to Rollout Artifacts Management</strong></li>
+    </ol>
+    <ul>
+    <li>Open admin → Sources tab.</li>
+    <li>Find the “Rollout Artifacts Management” card at the top (blue background).</li>
+    </ul>
+    <ol start="2" style="list-style-type: decimal">
+    <li><strong>Choose batch size</strong></li>
+    </ol>
+    <ul>
+    <li>Select a profile: <strong>Compact</strong> (75) for detailed review, <strong>Standard</strong> (150) for balanced processing, <strong>Large</strong> (250) for fast throughput.</li>
+    <li>OR enter a custom size (25–5000) in the custom field. This overrides any selected profile.</li>
+    </ul>
+    <ol start="3" style="list-style-type: decimal">
+    <li><strong>Regenerate Rollout Artifacts</strong></li>
+    </ol>
+    <ul>
+    <li>Click <strong>“Regenerate Rollout”</strong> button.</li>
+    <li>Wait for completion (typically seconds to ~30 seconds depending on scope).</li>
+    <li>Result shows: batch size, topic count, jurisdiction count, estimated queue rows and batches.</li>
+    <li>Green success banner confirms regeneration completed.</li>
+    </ul>
+    <ol start="4" style="list-style-type: decimal">
+    <li><strong>Build Source Research Batches (optional, US-focused)</strong></li>
+    </ol>
+    <ul>
+    <li>After regeneration, optionally click <strong>“Build Source Batches”</strong>.</li>
+    <li>This creates <code>us_source_research_queue.csv</code> and batch slice files for iterative US source research.</li>
+    <li>Result shows: batch size, US row count, number of batches generated.</li>
+    </ul>
+    <p><strong>Output artifacts</strong> (regenerated in <code>docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/</code> ):</p>
+    <ul>
+    <li><code>jurisdiction_research_scope.csv</code> — jurisdictions and research status.</li>
+    <li><code>ai_research_queue.csv</code> — all topic × jurisdiction work items with composition guidance.</li>
+    <li><code>ai_research_batch_manifest.csv</code> — batch grouping and metadata.</li>
+    <li><code>us_source_research_queue.csv</code> — US-only source research rows (after “Build Source Batches”).</li>
+    <li><code>us_source_research_batch_001.csv</code>, <code>batch_002.csv</code>, etc. — US source research batch slices.</li>
+    </ul>
+    <p><strong>Audit trail</strong>: Every regeneration is logged in the audit log with operator name, timestamp, batch size, and scope metrics.</p>
+    <p><strong>What happens under the hood</strong>: * Reads <code>manifest.json</code> for topic taxonomy. * Reads <code>context_entry_catalog.json</code> for composition guidance. * Reads <code>registry.json</code> for jurisdiction scope. * Generates <code>jurisdiction_research_scope.csv</code> with all in-scope jurisdictions and fallback policies. * Generates <code>ai_research_queue.csv</code> with all topic × jurisdiction work items, enriched with composition parameters. * Sorts queue by priority (US/default first, then by jurisdiction, then by topic). * Batches queue rows into <code>ai_research_batch_manifest.csv</code> for tracking and planning.</p>
+    <p><strong>Troubleshooting</strong>:</p>
+    <ul>
+    <li><strong>“ai_research_queue.csv not found”</strong> → Run “Regenerate Rollout” first before “Build Source Batches”.</li>
+    <li><strong>Batches look too large/small</strong> → Adjust batch size profile or enter custom size and regenerate.</li>
+    <li><strong>Results don’t reflect recent changes</strong> → Confirm that new topics/jurisdictions were actually saved to manifest/registry.</li>
+    </ul>
+    </div>
+    </div>
+    <div id="chapter-6-source-maintenance-and-review-lifecycle" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 6: Source Maintenance And Review Lifecycle</h2>
+    <p>This chapter formalizes maintenance workflow behavior.</p>
+    <ol style="list-style-type: decimal">
+    <li>Verification produces review records; it does not directly mutate canonical content.</li>
+    <li>Human decisions (accept/reject) gate write-back.</li>
+    <li>Apply step writes approved content into insert files.</li>
+    <li>Source verification timestamps and review artifacts are audit-relevant state.</li>
+    </ol>
+    <p>Primary implementation:</p>
+    <ul>
+    <li><a href="../../utilities/legal_maint.php">docs_factory/utilities/legal_maint.php</a></li>
+    <li><a href="../../../pages/admin_legal_packages.php">pages/admin_legal_packages.php</a></li>
+    </ul>
+    </div>
+    <div id="chapter-7-data-persistence-and-state" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 7: Data Persistence And State</h2>
+    <p>Authoritative persisted state includes:</p>
+    <ol style="list-style-type: decimal">
+    <li><code>rules.json</code> jurisdiction metadata and source records.</li>
+    <li>check-run and decision state.</li>
+    <li>cache artifacts.</li>
+    <li>append-only audit logs with archival retention.</li>
+    </ol>
+    <p>Do not bypass the review lifecycle by writing content files directly from verification routines.</p>
+    </div>
+    <div id="chapter-8-cache-and-troubleshooting" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 8: Cache And Troubleshooting</h2>
+    <p>When behavior appears inconsistent:</p>
+    <ol style="list-style-type: decimal">
+    <li>Validate requested jurisdiction key.</li>
+    <li>Validate topic key and insert request semantics.</li>
+    <li>Confirm active layer and fallback path.</li>
+    <li>Check cache invalidation/state freshness.</li>
+    <li>Confirm UI diagnostics match resolver output.</li>
+    </ol>
+    <p>Treat cache mismatch and stale state as first-class failure modes.</p>
+    </div>
+    <div id="chapter-9-change-management-and-anti-patterns" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter 9: Change Management And Anti-Patterns</h2>
+    <div id="required-change-discipline" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>9.1 Required Change Discipline</h3>
+    <ol style="list-style-type: decimal">
+    <li>Prefer incremental, reversible changes.</li>
+    <li>Keep taxonomy, resolver behavior, and operator tooling aligned.</li>
+    <li>Update this guide when architecture or workflow contracts change.</li>
+    </ol>
+    </div>
+    <div id="anti-patterns-to-avoid" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>9.2 Anti-Patterns To Avoid</h3>
+    <ol style="list-style-type: decimal">
+    <li>Adding topic keys in content files without manifest updates.</li>
+    <li>Forcing every jurisdiction to complete full taxonomy before rollout.</li>
+    <li>Collapsing author and system layers.</li>
+    <li>Distributing maintainer-critical rules across many conflicting docs.</li>
+    </ol>
+    </div>
+    </div>
+    <div id="release-gate-checklist-do-not-ship-if-any-item-fails" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Release Gate Checklist (Do Not Ship If Any Item Fails)</h2>
+    <p>Use this checklist for PR review and release readiness. If any item fails, stop and fix before merge.</p>
+    <ol style="list-style-type: decimal">
+    <li>Taxonomy Integrity</li>
+    </ol>
+    <ul>
+    <li>Any new topic/subtopic key is added in <a href="../../gendocs/legal_packages/manifest.json">docs_factory/gendocs/legal_packages/manifest.json</a>.</li>
+    <li>No ad hoc keys are introduced only in content files.</li>
+    </ul>
+    <ol start="2" style="list-style-type: decimal">
+    <li>Resolver and Fallback Integrity</li>
+    </ol>
+    <ul>
+    <li>Resolution order remains unchanged: jurisdiction -&gt; <code>us/default</code> -&gt; <code>global/default</code>.</li>
+    <li>Changes preserve author-layer precedence over system layer.</li>
+    <li>Missing local coverage still resolves safely through fallback.</li>
+    </ul>
+    <ol start="3" style="list-style-type: decimal">
+    <li>Layer Safety</li>
+    </ol>
+    <ul>
+    <li>Intended write target is explicit (author layer vs system base).</li>
+    <li>No unintended writes to system base during author-mode workflows.</li>
+    </ul>
+    <ol start="4" style="list-style-type: decimal">
+    <li>Insert Contract Integrity</li>
+    </ol>
+    <ul>
+    <li>Canonical insert behavior remains explicit and testable.</li>
+    <li>No hidden remapping that obscures which insert contract was requested or resolved.</li>
+    </ul>
+    <ol start="5" style="list-style-type: decimal">
+    <li>Workflow Safety</li>
+    </ol>
+    <ul>
+    <li>Verification produces review records before write-back.</li>
+    <li>Apply step is still gated by explicit human accept/reject decisions.</li>
+    </ul>
+    <ol start="6" style="list-style-type: decimal">
+    <li>Sources and Rules Metadata</li>
+    </ol>
+    <ul>
+    <li>Updated jurisdictions include valid <code>rules.json</code> metadata (version, effective date, sources).</li>
+    <li>Source citations/URLs are present where required by workflow.</li>
+    </ul>
+    <ol start="7" style="list-style-type: decimal">
+    <li>Cache and State Coherency</li>
+    </ol>
+    <ul>
+    <li>Cache invalidation paths were considered for changed resolution/content behavior.</li>
+    <li>No stale-state behavior remains in UI summaries, review lists, or status banners.</li>
+    </ul>
+    <ol start="8" style="list-style-type: decimal">
+    <li>Diagnostics and UX Consistency</li>
+    </ol>
+    <ul>
+    <li>Operator-facing status text matches actual resolver/review behavior.</li>
+    <li>Error and warning messages are actionable and non-contradictory.</li>
+    </ul>
+    <ol start="9" style="list-style-type: decimal">
+    <li>Documentation Synchronization</li>
+    </ol>
+    <ul>
+    <li>Architecture or workflow contract changes are reflected in this Technical Guide.</li>
+    <li>Supporting docs do not contradict the canonical guidance here.</li>
+    </ul>
+    <ol start="10" style="list-style-type: decimal">
+    <li>Validation Evidence</li>
+    </ol>
+    <ul>
+    <li>Maintainer provides concrete verification evidence in PR notes (commands run, key paths tested, representative before/after behavior).</li>
+    </ul>
+    </div>
+    <div id="companion-references-1" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Companion References</h2>
+    <ul>
+    <li><a href="../../gendocs/legal_packages/README.md">docs_factory/gendocs/legal_packages/README.md</a></li>
+    <li><a href="../../../docs/project-summary.md">docs/project-summary.md</a></li>
+    <li><a href="../administrator_guide/Utility_Inventory.md">Utility Inventory</a></li>
+    <li><a href="../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_architecture.drawio">legal_packages_architecture.drawio</a></li>
+    <li><a href="../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_ai_review_workflow.drawio">legal_packages_ai_review_workflow.drawio</a></li>
+    </ul>
+    </div>
+    </div>
+    <div id="jurisdiction-and-authorsystem-layers---quick-diagram" class="section level1">
+    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Jurisdiction and Author/System Layers - Quick Diagram</h1>
+    <p>This one-page map is meant for new contributors. It separates two often-confused stacks:</p>
+    <ul>
+    <li>legal authority layers (what controls decisions), and</li>
+    <li>author/system layers (where work is authored, tested, and published).</li>
+    </ul>
+    <div id="layer-diagram" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Layer Diagram</h2>
+    <pre class="mermaid"><code>flowchart TD
+        subgraph A[Authority Stack - Highest to Lowest]
+            A1[Federal law]
+            A2[State statutes]
+            A3[County and city ordinances]
+            A4[Recorded HOA governing docs\nCC&amp;Rs and Bylaws]
+            A5[Board-adopted rules and standards]
+            A6[Handbooks, policies, procedures]
+            A1 --&gt; A2 --&gt; A3 --&gt; A4 --&gt; A5 --&gt; A6
+        end
+
+        subgraph B[Author and System Stack - Draft to Delivery]
+            B1[authorfiles\nAuthor working templates]
+            B2[Test Publish\nAuthor mode validation and conversion]
+            B3[publications/authors\nPublished template catalog source]
+            B4[userfiles\nUser-instantiated copies and edits]
+            B5[Final output\nDOCX, PDF, HTML exports]
+            B1 --&gt; B2 --&gt; B3 --&gt; B4 --&gt; B5
+        end
+
+        B2 -.uses.-&gt; C1[profiler_form.php\nmain entry point]
+        B2 -.uses.-&gt; C2[publish.php\npublish UI and properties]
+        B2 -.calls.-&gt; C3[convert_md.php\nR and Pandoc conversion]</code></pre>
+    </div>
+    <div id="object-notes" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Object Notes</h2>
+    <table>
+    <colgroup>
+    <col width="33%" />
+    <col width="33%" />
+    <col width="33%" />
+    </colgroup>
+    <thead>
+    <tr class="header">
+    <th>Object</th>
+    <th>What it controls</th>
+    <th>Practical note</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="odd">
+    <td>Federal law</td>
+    <td>Highest-level legal constraints</td>
+    <td>Rarely HOA-specific, but always preempts lower layers.</td>
+    </tr>
+    <tr class="even">
+    <td>State statutes</td>
+    <td>Core HOA operating law</td>
+    <td>Most day-to-day legal obligations come from here.</td>
+    </tr>
+    <tr class="odd">
+    <td>County/city ordinances</td>
+    <td>Local requirements</td>
+    <td>Can affect enforcement, safety, permits, and operations.</td>
+    </tr>
+    <tr class="even">
+    <td>CC&amp;Rs and Bylaws</td>
+    <td>Recorded contract and governance rules</td>
+    <td>Must align with higher law; board cannot ignore these.</td>
+    </tr>
+    <tr class="odd">
+    <td>Board rules/standards</td>
+    <td>Operational behavior and architecture standards</td>
+    <td>Must be reasonable, published, and consistently enforced.</td>
+    </tr>
+    <tr class="even">
+    <td>Handbooks/policies</td>
+    <td>Implementation guidance</td>
+    <td>Useful and important, but subordinate to all higher layers.</td>
+    </tr>
+    <tr class="odd">
+    <td>authorfiles</td>
+    <td>Author drafting workspace</td>
+    <td>Where templates and support files are actively developed.</td>
+    </tr>
+    <tr class="even">
+    <td>Test Publish</td>
+    <td>Validation and conversion test stage</td>
+    <td>Catches expression, YAML, and formatting issues before release.</td>
+    </tr>
+    <tr class="odd">
+    <td>publications/authors</td>
+    <td>Published template source</td>
+    <td>What users pull from when creating documents.</td>
+    </tr>
+    <tr class="even">
+    <td>userfiles</td>
+    <td>User-owned document instances</td>
+    <td>User edits happen here; do not assume these are template sources.</td>
+    </tr>
+    <tr class="odd">
+    <td>convert_md.php</td>
+    <td>Conversion engine path</td>
+    <td>Handles RMarkdown/Pandoc execution and filter wiring.</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <div id="rule-of-thumb" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Rule of Thumb</h2>
+    <p>When in doubt:</p>
+    <ol style="list-style-type: decimal">
+    <li>Resolve legal conflicts using the Authority Stack (top-down).</li>
+    <li>Resolve file/source confusion using the Author/System Stack (left-to-right).</li>
+    </ol>
+    </div>
+    </div>
+  
+<script>
+$(document).ready(function() {
+    if ($('#TOC').length > 0) {
+        // Style the existing TOC as a floating element
+        $('#TOC').css({
+            'position': 'fixed',
+            'top': '10px',
+            'left': '10px',
+            'width': '250px',
+            'max-height': '95vh',
+            'overflow-y': 'auto',
+            'background': 'white',
+            'border': '1px solid #ddd',
+            'border-radius': '5px',
+            'padding': '10px',
+            'z-index': '1000',
+            'box-shadow': '0 2px 10px rgba(0,0,0,0.1)',
+            'font-size': '1.0em'
+        });
+        
+        // Style the TOC lists and links
+        $('#TOC ul').css({
+            'list-style': 'none',
+            'margin': '0',
+            'padding': '0',
+            'font-size': '1.0em'
+        });
+        
+        $('#TOC li').css({
+            'margin': '2px 0',
+            'line-height': '1.3',
+            'font-size': '1.0em'
+        });
+        
+        $('#TOC a').css({
+            'display': 'block',
+            'padding': '3px 5px',
+            'text-decoration': 'none',
+            'color': '#333',
+            'border-radius': '3px',
+            'transition': 'background-color 0.2s ease',
+            'font-size': '1.0em'
+        });
+        
+        $('#TOC a:hover').css({
+            'background-color': '#f0f0f0'
+        });
+        
+        // Add hierarchical indentation (15px per level) and bold h1 entries
+        $('#TOC').find('li').each(function(index) {
+            var $this = $(this);
+            var level = $this.parents('ul').length - 1;
+            var leftPadding = Math.max(0, level * 15);
+            $this.find('> a').css('padding-left', leftPadding + 'px');
+            
+            // Make h1 level entries bold
+            if (level === 0) {
+                $this.find('> a').css('font-weight', 'bold');
+            }
+        });
+        
+        // Add margin to body content to make room for the floating TOC
+        $('body').css({
+            'margin-left': '280px',
+            'padding-left': '20px'
+        });
+    }
+});
+</script></body>
+
+</html>

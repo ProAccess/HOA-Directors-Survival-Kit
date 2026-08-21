@@ -1,7 +1,3 @@
-<!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/author_guide/Technical_Guide_Excerpt.md
-     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
-
 # Jurisdiction Context Engine Technical Guide
 
 ## Purpose

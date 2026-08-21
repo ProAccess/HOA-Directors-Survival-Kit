@@ -1,7 +1,3 @@
-<!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/author_guide/appendices/Jurisdiction_Author_System_Layers.md
-     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
-
 # Jurisdiction and Author/System Layers - Quick Diagram
 
 This one-page map is meant for new contributors. It separates two often-confused stacks:

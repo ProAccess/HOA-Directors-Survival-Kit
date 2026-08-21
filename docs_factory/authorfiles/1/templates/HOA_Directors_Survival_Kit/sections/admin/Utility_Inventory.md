@@ -1,7 +1,3 @@
-<!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/administrator_guide/Utility_Inventory.md
-     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
-
 # Jurisdiction Context Engine Utility Inventory
 
 ## Keep (Reusable Core)

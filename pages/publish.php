@@ -1,146 +1,5 @@
 <!-- Publish.php included -->
 <script>
-    // ── Guide sync staleness check (Authors/Administrators Guide only) ──────────
-    // The one template whose sections are generated from docs_factory/Documentation/
-    // by docs_factory/utilities/sync_guides_to_templates.php. See that file's header
-    // and docs_factory/Documentation/README.md for the publishing model.
-    const GUIDE_SYNC_ENDPOINT = '/docs_factory/utilities/sync_guide_status.php';
-    const GUIDE_SYNC_PUBLICATION_NAME = 'HOA_Directors_Survival_Kit';
-
-    async function callGuideSync(action) {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 8000);
-        let resp;
-        try {
-            resp = await fetch(GUIDE_SYNC_ENDPOINT, {
-                method: 'POST',
-                credentials: 'same-origin',
-                signal: controller.signal,
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    action
-                })
-            });
-        } finally {
-            clearTimeout(timeoutId);
-        }
-        const text = await resp.text();
-        let data;
-        try {
-            data = JSON.parse(text);
-        } catch (e) {
-            throw new Error('Bad JSON from server: ' + text.substring(0, 200));
-        }
-        if (!resp.ok && !data.error) throw new Error('HTTP ' + resp.status);
-        return data;
-    }
-
-    // Every template banner asks for the same status; share one request.
-    let guideSyncStatusPromise = null;
-
-    function canQueryGuideSyncStatus() {
-        const loggedIn = !!window.HOA_CONFIG?.session?.isLoggedIn;
-        const authorModeActive = (typeof isAuthorMode === 'function') ? !!isAuthorMode() : !!window.HOA_CONFIG?.session?.isAuthorMode;
-        return loggedIn && authorModeActive;
-    }
-
-    function getGuideSyncStatusOnce() {
-        if (!canQueryGuideSyncStatus()) {
-            return Promise.resolve({
-                ok: false,
-                error: 'Guide sync status skipped outside Author Mode',
-                stale: false,
-                summary: {
-                    created: 0,
-                    updated: 0
-                }
-            });
-        }
-
-        if (!guideSyncStatusPromise) {
-            guideSyncStatusPromise = callGuideSync('status').catch((err) => ({
-                error: err?.message || String(err),
-                stale: false,
-                summary: {
-                    created: 0,
-                    updated: 0
-                }
-            }));
-
-            // Clear cached status promise after a short window regardless of result.
-            guideSyncStatusPromise.then(() => {
-                setTimeout(() => {
-                    guideSyncStatusPromise = null;
-                }, 30000);
-            }, () => {
-                setTimeout(() => {
-                    guideSyncStatusPromise = null;
-                }, 30000);
-            });
-        }
-        return guideSyncStatusPromise;
-    }
-
-    async function checkGuideSyncStatus(templateId) {
-        const banner = document.getElementById('guideSyncBanner_' + templateId);
-        if (!banner) return;
-
-        if (!canQueryGuideSyncStatus()) {
-            banner.style.display = 'none';
-            return;
-        }
-
-        const msg = banner.querySelector('.guide-sync-message');
-        try {
-            const result = await getGuideSyncStatusOnce();
-            if (result.error) {
-                banner.style.display = 'none';
-                return;
-            }
-            if (result.stale) {
-                const n = (result.summary.created || 0) + (result.summary.updated || 0);
-                if (msg) msg.textContent = `${n} guide file${n === 1 ? '' : 's'} out of date with docs_factory/Documentation/.`;
-                banner.style.display = 'flex';
-            } else {
-                banner.style.display = 'none';
-            }
-        } catch (e) {
-            console.error('Guide sync status check failed:', e);
-            banner.style.display = 'none';
-        }
-    }
-
-    async function runGuideSync(templateId) {
-        const banner = document.getElementById('guideSyncBanner_' + templateId);
-        const btn = document.getElementById('guideSyncButton_' + templateId);
-        const msg = banner ? banner.querySelector('.guide-sync-message') : null;
-        if (btn) {
-            btn.disabled = true;
-            btn.textContent = 'Syncing…';
-        }
-        try {
-            const result = await callGuideSync('sync');
-            if (!result.ok) {
-                if (msg) msg.textContent = 'Sync failed: ' + (result.error || 'see server log.');
-                return;
-            }
-            const n = (result.summary.created || 0) + (result.summary.updated || 0);
-            if (msg) msg.textContent = n > 0 ? `Synced ${n} file${n === 1 ? '' : 's'}.` : 'Already up to date.';
-            setTimeout(() => {
-                if (banner) banner.style.display = 'none';
-            }, 2500);
-        } catch (e) {
-            if (msg) msg.textContent = 'Sync failed: ' + e.message;
-        } finally {
-            if (btn) {
-                btn.disabled = false;
-                btn.textContent = '🔄 Sync guides now';
-            }
-        }
-    }
-
     // Set up authorModeChanged event listener for autofill button and author fields - use a single setup approach
     function setupPublishAuthorModeListener() {
         document.addEventListener('authorModeChanged', function(event) {
@@ -3120,15 +2979,6 @@
                     ? defaultMdFile.split('/').pop()
                     : (pubName.replace(/_/g, ' ') + '.md');
 
-                // Guide-sync banner: only relevant for the one template whose sections
-                // are generated from docs_factory/Documentation/ by sync_guides_to_templates.php.
-                const guideSyncBannerHTML = (pubName === GUIDE_SYNC_PUBLICATION_NAME) ? `
-                    <div id="guideSyncBanner_${templateId}" class="author-mode-text" style="display:none; align-items:center; gap:10px; padding:8px 10px; margin-top:6px; background:#fff3cd; border:1px solid #ffe69c; border-radius:6px; font-size:13px;">
-                        <span class="guide-sync-message" style="flex:1;">Checking guide sync status…</span>
-                        <button type="button" class="dialog-button" id="guideSyncButton_${templateId}" style="padding:4px 10px; font-size:12px; white-space:nowrap;" onclick="runGuideSync('${templateId}')">🔄 Sync guides now</button>
-                    </div>
-                ` : '';
-
                 const actionButtonsHTML = `
                     <div style="display: flex; flex-direction: column; gap: 8px;">
                         <button class="dialog-button" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0; border: 1px solid transparent;" 
@@ -3203,7 +3053,6 @@
                             </div>
                         </div>
                         <div id="template-status-${templateId}" class="template-status-area">
-                            ${guideSyncBannerHTML}
                             <!-- Status messages will appear here -->
                         </div>
                     </div>
@@ -3219,12 +3068,6 @@
             // Initialize format dropdowns with tooltips and events
             initFormatDropdowns();
             bindPublicationVariantSelectionHandlers();
-
-            // Kick off a background staleness check for any row with a guide-sync banner.
-            document.querySelectorAll('[id^="guideSyncBanner_"]').forEach((el) => {
-                const templateId = el.id.replace('guideSyncBanner_', '');
-                checkGuideSyncStatus(templateId);
-            });
 
             // Template row buttons don't require selection restoration - each button works independently
 

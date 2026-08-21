@@ -1,7 +1,3 @@
-<!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/author_guide/AI_Phase0_Operator_Runbook.md
-     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
-
 # AI Phase 0 Operator Runbook
 
 This runbook explains how to verify AI Phase 0 setup from the Legal Packages admin page.

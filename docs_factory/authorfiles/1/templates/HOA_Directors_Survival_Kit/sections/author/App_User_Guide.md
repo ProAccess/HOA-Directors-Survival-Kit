@@ -1,7 +1,3 @@
-<!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/author_guide/App_User_Guide.md
-     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
-
 # Directors' Survival Kit App User Guide
 
 ## Purpose
@@ -278,8 +274,8 @@ The system looks for a cover file in a specific order. If it cannot find a usabl
 
 **For full step-by-step detail and additional troubleshooting, see the standalone cover guides:**
 
-* [Normal User Cover Guide](./Cover_System/Cover_User_Guide_Normal_Mode.md)
-* [Author Mode Cover Guide](./Cover_System/Cover_User_Guide_Author_Mode.md)
+* [Normal User Cover Guide](./Cover_Normal_Mode.md)
+* [Author Mode Cover Guide](./Cover_Author_Mode.md)
 
 ---
 

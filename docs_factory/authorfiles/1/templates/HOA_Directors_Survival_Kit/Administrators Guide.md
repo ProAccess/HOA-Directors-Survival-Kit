@@ -9,5 +9,6 @@
 {requireOnce("sections/admin/Topic_Subtopic_Taxonomy_Guide.md")}
 {requireOnce("sections/admin/Verify_Source_Process_Guide.md")}
 {requireOnce("sections/admin/Composition_Tier_Implementation_Guide.md")}
+{requireOnce("sections/admin/Architecture_Diagrams.md")}
 {requireOnce("reference-rollout/CA_Official_Source_Paths.md")}
 {requireOnce("reference-rollout/CA_Row_Reverification_2026-05-28.md")}

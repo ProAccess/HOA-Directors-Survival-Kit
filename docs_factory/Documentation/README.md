@@ -4,51 +4,103 @@ This folder contains all architectural, operational, and user-facing documentati
 
 ## Structure
 
-Folders are **publication buckets**. `author_guide/` and `administrator_guide/` hold the
-sources for the two published guides and are the only folders the sync utility mirrors into
-the template. Everything else is internal and never published.
+This folder holds internal engineering documentation only — deployment specs, schemas, 
+diagrams, implementation notes, and the jurisdiction rollout research workbench. It is never
+published and nothing here is mirrored anywhere.
 
-Chapter files are **not numbered**. Reading order for each guide is defined once, in one
-place: the ordered list of `{requireOnce(...)}` calls in that guide's master template file
-(see "Publishing These Guides Through The App" below). This is the same composition
-primitive `Directors Handbook.md` uses to sequence its own chapters. Because order lives in
-the master file instead of the filename, the same chapter file can be required in a
-different position — or by a different guide entirely — without renaming anything.
+The two published guides (Authors Guide, Administrators Guide) are **not** in this folder.
+They live directly in the `HOA_Directors_Survival_Kit` author template, which is their single
+source of truth — see "The Two Published Guides" below.
 
-* **author_guide/** — Sources for the published **Authors Guide**.
-  + `App_User_Guide.md` — The main manual for operating the app.
-  + `AI_Phase0_Operator_Runbook.md` — Checklist for verifying AI Phase 0 configuration and connectivity.
-  + `Cover_Author_Mode.md`, `Context_Entries_User_Guide.md`, `Technical_Guide_Excerpt.md` — Author-facing chapters, the last two shared with the Administrators Guide.
-  + `appendices/Jurisdiction_Author_System_Layers.md` — Visual map of legal authority layers and author/system workflow layers.
-  + `Cover_System/` — User guides and internal reference for the document cover subsystem.
-* **administrator_guide/** — Sources for the published **Administrators Guide**, and the canonical home for anything jurisdiction-aware (the Jurisdiction Context Engine / Context Entries).
+* **internal/** — Never published: deployment specs, schemas, and implementation notes.
+* **AI_Jurisdiction_Context_Engine_Rollout/** — Developer workbench **data**, not documentation: research queues, batch manifests, prompt packs, source registers, verification reports. Read and written by `legal_maint.php`,   `admin_legal_packages.php`, and several CLI utilities, which hardcode this path — do not move or archive it.
+* **Template_Expression_QA/** — Regression fixtures for template expression evaluation (for example,   `ifThenElse`).
+* **Construction_Notes/** — In-progress and historical development notes. Not final documentation.
+
+## The Two Published Guides
+
+The Authors Guide and Administrators Guide are assembled by the `HOA_Directors_Survival_Kit`
+
+author template at:
+
+```
+docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/
+```
+
+Edit chapter files **directly there** — there is no separate source folder and no sync step.
+The master files at the template root, `Authors Guide.md` and `Administrators Guide.md` , each
+contain an ordered list of `{requireOnce("...")}` calls — the same composition primitive
+`Directors Handbook.md` uses. Reading order for each guide is defined once, in that list; 
+because order lives in the master file instead of the filename, chapter files are **not
+numbered**, and the same chapter file can be required in a different position — or by the
+other guide — without renaming anything.
+
+* **sections/admin/** — Administrators Guide chapters (the canonical home for anything
+  jurisdiction-aware — the Jurisdiction Context Engine / Context Entries):
   + `Jurisdiction_Context_Orientation.md` — Plain-language start-here chapter: what the Jurisdiction Context Engine is, the vocabulary it uses, and how legal content flows from research to a generated document. Read this first if you are new to the system.
   + `Technical_Guide.md` — Architecture and maintenance reference. Start here if you maintain the subsystem.
   + `Context_Entries_User_Guide.md` — Operator workflow chapter, shared with the Authors Guide.
-  + `Rollout_Workflow.md`, `Utility_Inventory.md`, `Cross_Jurisdiction_Access_Strategy.md` — How to populate and expand jurisdiction coverage, and the CLI utilities that support it.
-  + `Topic_Subtopic_Taxonomy_Guide.md`, `Verify_Source_Process_Guide.md`, `Composition_Tier_Implementation_Guide.md` — Deep-dive companions to the Technical Guide and Context Entries User Guide.
-  + `reference-rollout/` — California source-path references published alongside the guide.
-* **internal/** — Never published: deployment specs, schemas, and implementation notes.
-* **AI_Jurisdiction_Context_Engine_Rollout/** — Developer workbench **data**, not documentation: research queues, batch manifests, prompt packs, source registers, verification reports. Read and written by `legal_maint.php`,  `admin_legal_packages.php`, and several CLI utilities, which hardcode this path — do not move or archive it.
-* **Jurisdiction Context System Diagrams/** — Draw.io diagrams for Context Engine architecture, file structure, and workflow.
-* **Template_Expression_QA/** — Regression fixtures for template expression evaluation (for example,  `ifThenElse`).
-* **Construction_Notes/** — In-progress and historical development notes. Not final documentation.
+  + `Rollout_Workflow.md`,  `Utility_Inventory.md`,  `Cross_Jurisdiction_Access_Strategy.md` — How to populate and expand jurisdiction coverage, and the CLI utilities that support it.
+  + `Topic_Subtopic_Taxonomy_Guide.md`,  `Verify_Source_Process_Guide.md`,  `Composition_Tier_Implementation_Guide.md` — Deep-dive companions to the Technical Guide and Context Entries User Guide.
+  + `Architecture_Diagrams.md` — Rendered illustrations for the Technical Guide and Composition Tier Implementation Guide.
+* **sections/author/** — Authors Guide chapters:
+  + `App_User_Guide.md` — The main manual for operating the app.
+  + `AI_Phase0_Operator_Runbook.md` — Checklist for verifying AI Phase 0 configuration and connectivity.
+  + `Cover_Normal_Mode.md`,  `Cover_Author_Mode.md`,  `Cover_System_Internal_Reference.md` — Cover subsystem: end-user guides for both modes, plus an internal troubleshooting reference.
+  + `Context_Entries_User_Guide.md`,  `Technical_Guide_Excerpt.md` — Shared with the Administrators Guide.
+* **appendices/** — `Jurisdiction_Author_System_Layers.md`: visual map of legal authority layers and author/system workflow layers.
+* **reference-rollout/** — California source-path references published alongside the Administrators Guide.
+* **diagrams/** — Editable `.drawio` sources for the images shown in `Architecture_Diagrams.md`. Re-export after editing:
+  
 
-A file's location determines whether and where it publishes. To add a chapter to a guide, 
-create it in that guide's folder and add a `{requireOnce(...)}` line to the parent template, 
-in the position where it should appear — no code change is needed.
+```bash
+  drawio -x -f png -t -o "../images-md/<name>.png" "<name>.drawio"
+  ```
 
-## Key Files
+* **images-md/** — Rendered images (including the diagram PNGs) and cover artwork used by published chapters, referenced as `images-md/<file>` from any chapter.
 
-* **administrator_guide/Jurisdiction_Context_Orientation.md**
+Either guide's master file may `{requireOnce(...)}` a chapter from either folder. That is how
+a shared chapter — the Technical Guide excerpt and the Context Entries User Guide — is stored
+once and published in both guides, with no duplicate copy to drift.
+
+To add a chapter, create the file in `sections/admin/` or `sections/author/` and add a
+`{requireOnce("sections/.../ChapterName.md")}` line to the relevant master file, in the
+position where it should appear. No other code change is needed.
+
+### Brace safety when documenting template syntax
+
+These guides document template syntax, so they will contain literal text such as `{assn_ID}`
+
+or `{ifThenElse(...)}` . Because these chapters are now processed by the real expression engine
+when the guide is generated (not just mirrored as plain markdown), **any such example must be
+fenced** — wrapped in a ``` code block — never left as bare inline text. The expression engine
+protects fenced code blocks but does not protect inline code spans (single backticks); a bare
+`{token}` outside a fence will be evaluated and silently replaced, and a lone unmatched `{` is
+especially dangerous because the scanner spans newlines and can swallow the rest of the
+document up to the next `}` . There is no longer an automatic neutralization step — this is now
+the author's responsibility at write time.
+
+### Why direct-edit instead of a separate source tree
+
+Until 2026-08-20 these chapters lived in a separate `Documentation/author_guide/` and
+`administrator_guide/` tree, mirrored into the template by a sync utility on every edit. That
+utility is retired. Two real bugs came from the split (a stale-file prune gap, and a source/
+target folder-name mismatch that made cross-guide links unresolvable after publish), and a
+third incident — an editor autosaving a still-open tab onto an already-renamed path —
+resurrected deleted duplicate files after the fact. None of these failure modes are possible
+when there is only one copy.
+
+## Key Files (this folder)
+
+* **docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Jurisdiction_Context_Orientation.md**
 * Purpose: Plain-language orientation to the Jurisdiction Context Engine for readers with no prior exposure to this system, including a glossary of its unusual vocabulary (Context Entry, jurisdiction fallback chain, system vs author layer).
 * Scope: Read before the Technical Guide or the Context Entries User Guide.
 * Notes: Keep this in sync if core vocabulary or the resolution flow changes; it is intentionally simpler prose than the Technical Guide.
 
-* **administrator_guide/Technical_Guide.md**
+* **docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Technical_Guide.md**
 * Purpose: Canonical maintainer entry point for the Jurisdiction Context Engine — architecture, resolver behavior, taxonomy, and safe-change playbooks.
 * Scope: Supersedes the older "AI Legal Inserts" and "AI Legal Research and Language Synthesis" documentation sets, which were absorbed and removed under the Source Assimilation Rule below.
-* Notes: Resolve any conflicting guidance across the administrator_guide chapters in favor of this file.
+* Notes: Resolve any conflicting guidance across the admin chapters in favor of this file.
 
 ### Source Assimilation Rule
 
@@ -63,7 +115,7 @@ When material from an older or duplicate document is folded into a canonical cha
 * Scope: Intended for backend validation and long-term audit consistency.
 * Notes: Keep schema versioned; add fields in backward-compatible ways when possible.
 
-* **author_guide/AI_Phase0_Operator_Runbook.md**
+* **docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/AI_Phase0_Operator_Runbook.md**
 * Purpose: Provides operator-level verification steps for Phase 0 status and connection testing.
 * Scope: Day-to-day validation and troubleshooting guidance.
 * Notes: Keep aligned with UI labels and backend action names.
@@ -78,68 +130,10 @@ When material from an older or duplicate document is folded into a canonical cha
 * Scope: Baseline for creating Dockerfiles, compose files, and deployment runbook.
 * Notes: Keep synchronized with `docs_factory/config.php` path conventions and Phase 0 AI settings.
 
-* **author_guide/appendices/Jurisdiction_Author_System_Layers.md**
+* **docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/appendices/Jurisdiction_Author_System_Layers.md**
 * Purpose: Helps new contributors separate legal authority hierarchy from template authoring/publishing workflow.
 * Scope: Fast orientation aid and shared vocabulary for debugging and architecture discussion.
 * Notes: Keep diagrams simple and update object notes when folder or workflow responsibilities change.
-
-## Publishing These Guides Through The App
-
-The two published guides are assembled by the `HOA_Directors_Survival_Kit` author template.
-Their chapter sources are the files in `author_guide/` and `administrator_guide/` , mirrored
-into the template as **generated build artifacts**.
-
-* Canonical text lives here. Edit only these files.
-* The template copies carry a `GENERATED FILE - DO NOT EDIT HERE` banner naming their source.
-
-### Refresh command
-
-```bash
-php docs_factory/utilities/sync_guides_to_templates.php            # write
-php docs_factory/utilities/sync_guides_to_templates.php --dry-run  # preview only
-```
-
-Run it after editing any guide source, and before test-publishing. It is idempotent — a
-second run reports everything as `unchanged` .
-
-### How the mirror works
-
-```
-Documentation/author_guide/        -> template sections/author/
-Documentation/administrator_guide/ -> template sections/admin/
-```
-
-Paths mirror exactly (only the two top-level folder names are shortened), so a `requireOnce(...)`
-
-path always reveals its canonical source. `README.md` files are skipped, and a chapter's own
-`## Table Of Contents` is dropped because the parent template generates one.
-
-Either parent may require from either tree. That is how a shared chapter — the Technical
-Guide and the Context Entries User Guide appear in both publications — is stored once and
-published twice, with no duplicate copy to drift.
-
-The utility also reconciles against the parents' `requireOnce(...)` lists and reports files that
-are synced but required by nobody (staged, harmless) and files a parent requires but the sync
-did not produce (a real error). It prunes template copies it no longer produces, so a renamed
-source cannot leave a stale chapter behind.
-
-### Why a copy and not a link
-
-`validatePath()` resolves symlinks with `realpath()` and rejects any path outside the
-templates base, so a symlink into `Documentation/` is denied. Hard links pass validation but
-silently detach when an editor saves by write-and-rename, leaving a stale published copy with
-no error. A one-way copy is the only safe option.
-
-### Brace neutralization
-
-These guides document template syntax, so they contain literal text such as `{assn_ID}` and
-`{ifThenElse(...)}` . The expression engine protects fenced code blocks but **not** inline code
-spans, so that text would be silently evaluated and replaced on publish. The utility rewrites
-`{token}` to `[token]` outside fenced blocks, leaves pandoc attribute blocks (image options, 
-facelift markers) alone, and neutralizes unmatched braces — a lone `{` is especially dangerous
-because the scanner pattern spans newlines and would swallow the document up to the next `}` .
-
-To show template syntax verbatim in a published guide, put it in a fenced code block.
 
 ## Guidelines
 

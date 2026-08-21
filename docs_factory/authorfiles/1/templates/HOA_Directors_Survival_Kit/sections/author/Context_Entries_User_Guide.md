@@ -1,7 +1,3 @@
-<!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/author_guide/Context_Entries_User_Guide.md
-     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
-
 # Context Entries User Guide Chapter Draft
 
 > New to this system? Read [Start Here: How Jurisdiction Customization Works](../administrator_guide/Jurisdiction_Context_Orientation.md) first for plain-language orientation and a glossary of terms used below.

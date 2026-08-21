@@ -39,6 +39,12 @@ Construction_Notes/
 # Author runtime content can be server-specific (profiles, generated assets).
 # Keep excluded in the main sync to avoid accidental deletion of server-side author data.
 # If you need canonical author seed content (author 1), run a second targeted sync.
+# NOTE (2026-08-20): author 1's HOA_Directors_Survival_Kit template is now also the
+# single source of truth for the Authors Guide and Administrators Guide (chapters
+# live directly under its sections/admin, sections/author, appendices, and
+# reference-rollout folders -- there is no separate Documentation/ copy anymore).
+# Editing a guide chapter now requires that same second targeted sync to reach a
+# deployed VPS, exactly like any other author-1 template change.
 docs_factory/authorfiles/
 
 # Misc transient backups/temp

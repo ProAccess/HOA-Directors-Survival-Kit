@@ -1,7 +1,3 @@
-<!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/administrator_guide/Rollout_Workflow.md
-     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
-
 # AI Jurisdiction Context Engine Rollout Workflow
 
 ## Purpose
@@ -160,8 +156,8 @@ Output:
 
 ## Next Documentation Linkage
 
-When preparing full system documentation in:
-* docs_factory/Documentation/administrator_guide/Technical_Guide.md
+See the full system documentation in:
+* Technical_Guide.md (this folder)
 
 Include diagrams from:
-* docs_factory/Jurisdiction Context System Diagrams/
+* Architecture_Diagrams.md (this folder)

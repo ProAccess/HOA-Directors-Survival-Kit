@@ -1,7 +1,3 @@
-<!-- GENERATED FILE - DO NOT EDIT HERE.
-     Canonical source: docs_factory/Documentation/administrator_guide/Verify_Source_Process_Guide.md
-     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
-
 # Verify Source Process Guide
 
 ## Purpose
