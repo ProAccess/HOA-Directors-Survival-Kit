@@ -1,170 +1,248 @@
 {
     "jurisdiction": "us/ut",
-    "jurisdiction_label": "United States — Utah",
+    "jurisdiction_label": "United States \u2014 Utah",
     "version": "0.1",
     "effective_date": "2026-05-30",
     "last_verified": "",
     "next_review_due": "",
     "sources": [
         {
-            "citation": "Utah Code §§ 57-8-8.1, 57-8a-208",
+            "citation": "Utah Code \u00a7\u00a7 57-8-8.1, 57-8a-208",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "architectural/appeal_rights",
+                "architectural/approval_authority",
+                "rules/enforcement_consistency"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-42, 57-8a-208",
+            "citation": "Utah Code \u00a7\u00a7 57-8-42, 57-8a-208",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "architectural/decision_timeline"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-24, 57-8-44, 57-8a-301",
+            "citation": "Utah Code \u00a7\u00a7 57-8-24, 57-8-44, 57-8a-301",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "assessments/assessment_increase_rules",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-40, 57-8a-101",
+            "citation": "Utah Code \u00a7\u00a7 57-8-40, 57-8a-101",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "corp_structure/entity_type",
+                "corp_structure/mutual_benefit",
+                "corp_structure/quasi_government"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-40, 57-8a-102",
+            "citation": "Utah Code \u00a7\u00a7 57-8-40, 57-8a-102",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-17, 57-8-57, 57-8a-227, 57-8a-217",
+            "citation": "Utah Code \u00a7\u00a7 57-8-17, 57-8-57, 57-8a-227, 57-8a-217",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "corp_structure/transparency"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-17, 57-8a-227",
+            "citation": "Utah Code \u00a7\u00a7 57-8-17, 57-8a-227",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "disclosures/annual_disclosure"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-44, 57-8a-301",
+            "citation": "Utah Code \u00a7\u00a7 57-8-44, 57-8a-301",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "disclosures/assessment_disclosure"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-6.1, 57-8-54, 57-8a-227",
+            "citation": "Utah Code \u00a7\u00a7 57-8-6.1, 57-8-54, 57-8a-227",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-57, 57-8a-227",
+            "citation": "Utah Code \u00a7\u00a7 57-8-57, 57-8a-227",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "election/ballot_requirements",
+                "election/inspector",
+                "election/quorum"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-59, 57-8a-501",
+            "citation": "Utah Code \u00a7\u00a7 57-8-59, 57-8a-501",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-42, 57-8-57, 57-8a-217, 57-8a-227",
+            "citation": "Utah Code \u00a7\u00a7 57-8-42, 57-8-57, 57-8a-217, 57-8a-227",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "election/timeline"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-38, 57-8a-208",
+            "citation": "Utah Code \u00a7\u00a7 57-8-38, 57-8a-208",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "enforcement/adrs",
+                "enforcement/idrs"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-42, 57-8-52, 57-8a-208",
+            "citation": "Utah Code \u00a7\u00a7 57-8-42, 57-8-52, 57-8a-208",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "enforcement/due_process"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-37, 57-8-52, 57-8a-208",
+            "citation": "Utah Code \u00a7\u00a7 57-8-37, 57-8-52, 57-8a-208",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "enforcement/fine_schedule"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-58, 57-8a-501",
+            "citation": "Utah Code \u00a7\u00a7 57-8-58, 57-8a-501",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/duty_of_loyalty",
+                "fiduciary/liability_exposure",
+                "fiduciary/standard_of_care"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-57, 57-8a-217",
+            "citation": "Utah Code \u00a7\u00a7 57-8-57, 57-8a-217",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "meetings/executive_session",
+                "meetings/member_participation",
+                "meetings/minutes_requirement",
+                "meetings/overview"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-42, 57-8-57, 57-8a-217",
+            "citation": "Utah Code \u00a7\u00a7 57-8-42, 57-8-57, 57-8a-217",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "meetings/notice_requirement"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-7.5, 57-8a-211",
+            "citation": "Utah Code \u00a7\u00a7 57-8-7.5, 57-8a-211",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "reserves/disclosures",
+                "reserves/funding_standard",
+                "reserves/study_requirement"
+            ]
         },
         {
-            "citation": "Utah Code §§ 57-8-15, 57-8-16, 57-8a-208",
+            "citation": "Utah Code \u00a7\u00a7 57-8-15, 57-8-16, 57-8a-208",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections."
+            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "topic_keys": [
+                "rules/amendment_procedures"
+            ]
         }
     ]
 }

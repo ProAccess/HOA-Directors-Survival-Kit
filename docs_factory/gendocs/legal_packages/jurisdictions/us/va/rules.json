@@ -1,74 +1,127 @@
 {
     "jurisdiction": "us/va",
-    "jurisdiction_label": "United States — Virginia",
+    "jurisdiction_label": "United States \u2014 Virginia",
     "version": "0.1",
     "effective_date": "2026-05-30",
     "last_verified": "",
     "next_review_due": "",
     "sources": [
         {
-            "citation": "Va. Code §§ 55.1-1805, 55.1-1819, 55.1-1959",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1805, 55.1-1819, 55.1-1959",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections."
+            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
+            "topic_keys": [
+                "architectural/appeal_rights",
+                "architectural/approval_authority",
+                "architectural/decision_timeline"
+            ]
         },
         {
-            "citation": "Va. Code §§ 55.1-1819, 55.1-1959, 55.1-1965",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1819, 55.1-1959, 55.1-1965",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections."
+            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures"
+            ]
         },
         {
-            "citation": "Va. Code §§ 55.1-1815, 55.1-1816, 55.1-1941",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1815, 55.1-1816, 55.1-1941",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections."
+            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
+            "topic_keys": [
+                "corp_structure/entity_type",
+                "corp_structure/governing_hierarchy",
+                "corp_structure/quasi_government",
+                "corp_structure/transparency",
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/duty_of_loyalty",
+                "fiduciary/liability_exposure",
+                "fiduciary/standard_of_care"
+            ]
         },
         {
-            "citation": "Va. Code §§ 55.1-1820, 55.1-1999, 55.1-1965",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1820, 55.1-1999, 55.1-1965",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections."
+            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
+            "topic_keys": [
+                "disclosures/annual_disclosure",
+                "disclosures/assessment_disclosure",
+                "disclosures/resale_disclosure"
+            ]
         },
         {
-            "citation": "Va. Code §§ 55.1-1816, 55.1-1817, 55.1-1942",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1816, 55.1-1817, 55.1-1942",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections."
+            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
+            "topic_keys": [
+                "election/ballot_requirements",
+                "election/candidate_eligibility",
+                "election/inspector",
+                "election/quorum",
+                "election/timeline",
+                "meetings/executive_session",
+                "meetings/member_participation",
+                "meetings/minutes_requirement",
+                "meetings/notice_requirement",
+                "meetings/virtual_meetings"
+            ]
         },
         {
-            "citation": "Va. Code §§ 55.1-1819, 55.1-1959, 55.1-1821",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1819, 55.1-1959, 55.1-1821",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections."
+            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
+            "topic_keys": [
+                "enforcement/adrs",
+                "enforcement/due_process",
+                "enforcement/fine_schedule",
+                "enforcement/idrs"
+            ]
         },
         {
-            "citation": "Va. Code §§ 55.1-1826, 55.1-1965",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1826, 55.1-1965",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections."
+            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
+            "topic_keys": [
+                "reserves/disclosures",
+                "reserves/funding_standard",
+                "reserves/study_requirement"
+            ]
         },
         {
-            "citation": "Va. Code §§ 55.1-1819, 55.1-1821, 55.1-1959",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1819, 55.1-1821, 55.1-1959",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections."
+            "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
+            "topic_keys": [
+                "rules/amendment_procedures",
+                "rules/enforcement_consistency"
+            ]
         }
     ]
 }

@@ -1,82 +1,137 @@
 {
     "jurisdiction": "us/wa",
-    "jurisdiction_label": "United States — Washington",
+    "jurisdiction_label": "United States \u2014 Washington",
     "version": "0.1",
     "effective_date": "2026-05-30",
     "last_verified": "",
     "next_review_due": "",
     "sources": [
         {
-            "citation": "RCW §§ 64.38.020, 64.38.050, 64.90.405, 64.90.470",
+            "citation": "RCW \u00a7\u00a7 64.38.020, 64.38.050, 64.90.405, 64.90.470",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections."
+            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "architectural/appeal_rights",
+                "architectural/approval_authority",
+                "architectural/decision_timeline"
+            ]
         },
         {
-            "citation": "RCW §§ 64.38.100, 64.90.525, 64.90.530",
+            "citation": "RCW \u00a7\u00a7 64.38.100, 64.90.525, 64.90.530",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections."
+            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures"
+            ]
         },
         {
-            "citation": "RCW §§ 64.38.025, 64.90.405, 64.90.410",
+            "citation": "RCW \u00a7\u00a7 64.38.025, 64.90.405, 64.90.410",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections."
+            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "corp_structure/entity_type",
+                "corp_structure/governing_hierarchy",
+                "corp_structure/quasi_government",
+                "corp_structure/transparency",
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/duty_of_loyalty",
+                "fiduciary/liability_exposure",
+                "fiduciary/standard_of_care"
+            ]
         },
         {
-            "citation": "RCW §§ 64.38.045, 64.90.495, 64.90.640",
+            "citation": "RCW \u00a7\u00a7 64.38.045, 64.90.495, 64.90.640",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections."
+            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "disclosures/annual_disclosure",
+                "disclosures/assessment_disclosure",
+                "disclosures/resale_disclosure"
+            ]
         },
         {
-            "citation": "RCW §§ 64.38.035, 64.38.040, 64.90.445, 64.90.455",
+            "citation": "RCW \u00a7\u00a7 64.38.035, 64.38.040, 64.90.445, 64.90.455",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections."
+            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "election/ballot_requirements",
+                "election/candidate_eligibility",
+                "election/inspector",
+                "election/quorum",
+                "election/timeline"
+            ]
         },
         {
-            "citation": "RCW §§ 64.38.050, 64.90.470, 64.90.485",
+            "citation": "RCW \u00a7\u00a7 64.38.050, 64.90.470, 64.90.485",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections."
+            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "enforcement/adrs",
+                "enforcement/due_process",
+                "enforcement/fine_schedule",
+                "enforcement/idrs"
+            ]
         },
         {
-            "citation": "RCW §§ 64.38.035, 64.38.040, 64.90.445",
+            "citation": "RCW \u00a7\u00a7 64.38.035, 64.38.040, 64.90.445",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections."
+            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "meetings/executive_session",
+                "meetings/member_participation",
+                "meetings/minutes_requirement",
+                "meetings/notice_requirement",
+                "meetings/virtual_meetings"
+            ]
         },
         {
-            "citation": "RCW §§ 64.38.070, 64.90.525, 64.90.530",
+            "citation": "RCW \u00a7\u00a7 64.38.070, 64.90.525, 64.90.530",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections."
+            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "reserves/disclosures",
+                "reserves/funding_standard",
+                "reserves/study_requirement"
+            ]
         },
         {
-            "citation": "RCW §§ 64.38.020, 64.38.050, 64.90.470",
+            "citation": "RCW \u00a7\u00a7 64.38.020, 64.38.050, 64.90.470",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections."
+            "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "rules/amendment_procedures",
+                "rules/enforcement_consistency"
+            ]
         }
     ]
 }

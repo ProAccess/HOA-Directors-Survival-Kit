@@ -1,82 +1,137 @@
 {
     "jurisdiction": "us/nv",
-    "jurisdiction_label": "United States — Nevada",
+    "jurisdiction_label": "United States \u2014 Nevada",
     "version": "0.1",
     "effective_date": "2026-05-30",
     "last_verified": "",
     "next_review_due": "",
     "sources": [
         {
-            "citation": "NRS §§ 116.3103, 116.31031, 116.31034, 116.4117",
+            "citation": "NRS \u00a7\u00a7 116.3103, 116.31031, 116.31034, 116.4117",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "architectural/appeal_rights",
+                "architectural/approval_authority",
+                "architectural/decision_timeline"
+            ]
         },
         {
-            "citation": "NRS §§ 116.3115, 116.31151, 116.31152, 116.4109",
+            "citation": "NRS \u00a7\u00a7 116.3115, 116.31151, 116.31152, 116.4109",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures"
+            ]
         },
         {
-            "citation": "NRS §§ 116.3103, 116.31085",
+            "citation": "NRS \u00a7\u00a7 116.3103, 116.31085",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "corp_structure/entity_type",
+                "corp_structure/governing_hierarchy",
+                "corp_structure/quasi_government",
+                "corp_structure/transparency",
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/duty_of_loyalty",
+                "fiduciary/liability_exposure",
+                "fiduciary/standard_of_care"
+            ]
         },
         {
-            "citation": "NRS §§ 116.31151, 116.4109, 116.4117",
+            "citation": "NRS \u00a7\u00a7 116.31151, 116.4109, 116.4117",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "disclosures/annual_disclosure",
+                "disclosures/assessment_disclosure",
+                "disclosures/resale_disclosure"
+            ]
         },
         {
-            "citation": "NRS §§ 116.31034, 116.3108, 116.31083",
+            "citation": "NRS \u00a7\u00a7 116.31034, 116.3108, 116.31083",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "election/ballot_requirements",
+                "election/candidate_eligibility",
+                "election/inspector",
+                "election/quorum",
+                "election/timeline"
+            ]
         },
         {
-            "citation": "NRS §§ 116.31031, 116.4117, 116.31184",
+            "citation": "NRS \u00a7\u00a7 116.31031, 116.4117, 116.31184",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "enforcement/adrs",
+                "enforcement/due_process",
+                "enforcement/fine_schedule",
+                "enforcement/idrs"
+            ]
         },
         {
-            "citation": "NRS §§ 116.3108, 116.31083, 116.31085",
+            "citation": "NRS \u00a7\u00a7 116.3108, 116.31083, 116.31085",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "meetings/executive_session",
+                "meetings/member_participation",
+                "meetings/minutes_requirement",
+                "meetings/notice_requirement",
+                "meetings/virtual_meetings"
+            ]
         },
         {
-            "citation": "NRS §§ 116.31151, 116.31152, 116.3115",
+            "citation": "NRS \u00a7\u00a7 116.31151, 116.31152, 116.3115",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "reserves/disclosures",
+                "reserves/funding_standard",
+                "reserves/study_requirement"
+            ]
         },
         {
-            "citation": "NRS §§ 116.31031, 116.4117",
+            "citation": "NRS \u00a7\u00a7 116.31031, 116.4117",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "rules/amendment_procedures",
+                "rules/enforcement_consistency"
+            ]
         }
     ]
 }

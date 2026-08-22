@@ -231,7 +231,7 @@
     "docs_abbrev": {
       "type": "text",
       "placeholder": "Abbreviation",
-      "_default_value": "CC&Rs",
+      "default_value": "CC&Rs",
       "width": "cf_size_small",
       "hlpMsg": "Abbreviation or shortened term for the Association's principal governing document. For example, the abbreviation for \"Covenants, Conditions and Restrictions\" would be \"CC&R's.\" The abbreviation for \"Declaration of Condominium\" would be \"Declaration,\" etc.",
       "errCheck": "{requireFieldLength(docs_abbrev, 2, \"Please enter the abbreviation or shortened term for the name of your principal governing document.\")}"
@@ -2959,12 +2959,20 @@
       "section_default_label_width": "150px"
     },
     "assn_type": {
-      "disable": {
-        "condition": "{String(this.fld.value).toLowerCase().includes(\"plan\")}",
-        "targets": [
-          "num_homes_bldg"
-        ]
-      },
+      "disable": [
+        {
+          "condition": "{String(this.fld.value).toLowerCase().includes(\"homeowners\")}",
+          "targets": [
+            "num_homes_bldg"
+          ]
+        },
+        {
+          "condition": "{!String(this.fld.value).toLowerCase().includes(\"homeowners\")}",
+          "targets": [
+            "maint_yard_assn"
+          ]
+        }
+      ],
       "starts_new_group": true,
       "type": "select_smart",
       "placeholder": "Association Type",
@@ -2986,7 +2994,7 @@
           "Covenants, Conditions & Restrictions",
           "CC&Rs"
         ],
-        "Condominium Development": {
+        "Condominium Association": {
           "auto_fills": [
             {
               "source_column": 1,
@@ -3015,7 +3023,7 @@
             }
           ]
         },
-        "Cooperative Development": {
+        "Cooperative Association": {
           "auto_fills": [
             {
               "source_column": 1,
@@ -3039,35 +3047,6 @@
             },
             {
               "source_column": 10,
-              "dest_field": "docs_abbrev",
-              "overwrite": false
-            }
-          ]
-        },
-        "Planned Development": {
-          "auto_fills": [
-            {
-              "source_column": 3,
-              "dest_field": "parking_residents_permitted",
-              "overwrite": true
-            },
-            {
-              "source_column": 4,
-              "dest_field": "parking_visitors_permitted",
-              "overwrite": true
-            },
-            {
-              "source_column": 5,
-              "dest_field": "dwelling_type",
-              "overwrite": false
-            },
-            {
-              "source_column": 11,
-              "dest_field": "docs_name",
-              "overwrite": false
-            },
-            {
-              "source_column": 12,
               "dest_field": "docs_abbrev",
               "overwrite": false
             }
@@ -3102,7 +3081,7 @@
             }
           ]
         },
-        "Mixed Use Development": {
+        "Mixed Use Association": {
           "auto_fills": [
             {
               "source_column": 3,
@@ -3132,8 +3111,8 @@
           ]
         }
       },
-      "hlpMsg": "The type of development as defined in your governing documents. It may be one of the following: 1) Condominium Development, 2) Cooperative Development, 3) Planned (Unit) Development (in some states known as Homeowners Association), 4) Homeowners Association, or 5) Mixed use Development.",
-      "errCheck": "{requireFieldLength(assn_type, 2, \"Please enter the legal form of \" + ifThen(valueExists(assn_name), assn_name, \"your association\") + \". It may be one of the following: 1) Condominium, 2) Cooperative, 3) Planned (Unit) Development, 4) Homeowners Association, or 5) Mixed use. (If your state has designated the Association as Planned Unit Development, select Planned Development.)\")}"
+      "hlpMsg": "The type of development as defined in your governing documents. It may be one of the following: 1) Condominium Association (building(s) have multiple dwelling units, association owns common area), 2) Cooperative (owners own shares rather than property or units), 3) Homeowners Association (including Planned Unit Developments or 'PUDs,' owners own individual homes and lots), or 4) Mixed use Development (similar to condominium but units are a mix of commercial and residential).",
+      "errCheck": "{requireFieldLength(assn_type, 2, \"Please enter the legal form of \" + ifThen(valueExists(assn_name), assn_name, \"your association\") + \". It may be one of the following: 1) Condominium Association, 2) Cooperative, 3) Homeowners Association, or 4) Mixed use. (If your state has designated the Association as Planned (Unit) Development, select Homeowners Association.)\")}"
     },
     "incorporated": {
       "placeholder": "Incorporated",
@@ -3162,8 +3141,7 @@
       "options": {
         "by_hoa": false
       },
-      "hlpMsg": "Normally, in a Planned Development, each homeowner is responsible for maintaining landscaping on their own property. This checkbox should be selected only if your association is a Planned Development but also is responsible for maintaining yards and landscaping of the homeowners' properties.",
-      "_enabled": "{!hasText(assn_type, 'planned')}"
+      "hlpMsg": "Normally, in a Homeowners Association (or Planned Development), each homeowner is responsible for maintaining landscaping on their own property. This checkbox should be selected only if your association is a Homeowners Association but also is responsible for maintaining yards and landscaping of the homeowners' properties."
     },
     "restricted_commons": {
       "starts_new_group": true,
@@ -3188,7 +3166,7 @@
       "label_width": "150px",
       "label_align": "right",
       "type": "textarea",
-      "hlpMsg": "A phrase that describes where residents are required to park, for example, {ifThen(hasText(assn_type, \"planned\"), \"only in their garages or driveways\", \"only in their carports or assigned parking spaces\")}. (You may omit the period at the end.) This phrase will be used in the parking rules.",
+      "hlpMsg": "A phrase that describes where residents are required to park, for example, {ifThen(hasText(assn_type, \"homeowners\"), \"only in their garages or driveways\", \"only in their carports or assigned parking spaces\")}. (You may omit the period at the end.) This phrase will be used in the parking rules.",
       "errCheck": "{requireFieldLength(parking_residents_permitted, 4, \"A description of where residents are required to park. This phrase will be used in the parking rules.\")}"
     },
     "parking_visitors_permitted": {
@@ -3197,7 +3175,6 @@
       "label": "Where visitors should park:",
       "label_width": "150px",
       "label_align": "right",
-      "_default_value": "{ifThen(hasText(fields.assn_type.value), 'planned'), 'only in driveways of their host or in parking spaces marked Guest', 'only in parking spaces marked Guest'}",
       "hlpMsg": "A phrase that describes where visitors are advised to park, for example, \"only in open, unreserved parking spaces\", or \"only in parking spaces marked 'Guest'\". (A period should not be included at the end.) This phrase will be used in the parking rules.",
       "errCheck": "{requireFieldLength(parking_visitors_permitted, 4, \"Please include a description of where guests and visitors are required to park. This phrase will be used in the parking rules.\")}"
     }
@@ -3368,7 +3345,7 @@
         "self-managed": "",
         "professionally-managed": ""
       },
-      "_default_value": "professionally-managed",
+      "default_value": "professionally-managed",
       "hlpMsg": "If {ifThen(valueExists(assn_name), assn_name, 'the association')} has or is likely to engage a management company and if it is to be the contact point for the Association, the checkbox \"professionally-managed\" should be selected and its information provided. Otherwise, \"self-managed\" should be selected and the remainder of the management section ignored."
     },
     "mg_onsite": {

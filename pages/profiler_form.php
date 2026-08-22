@@ -3427,6 +3427,31 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
         }
 
+        // ============================================================
+        // Walk all mounted field components and re-apply any `disable` rule
+        // against its current value. Needed because disable/enable state is
+        // otherwise only recalculated when a user edits the controlling field
+        // (see input-item's applyDisableRules/validate) - it must also be
+        // synced after bulk value assignment (profile load) since that never
+        // fires a change event.
+        // ============================================================
+        function refreshAllFieldDisableStates() {
+            try {
+                if (!window.app || !window.app.$refs || !window.app.$refs["theSection"]) return;
+                for (const sec of window.app.$refs["theSection"]) { // for each section
+                    for (const row of sec.$refs["theRow"] ?? []) { // for each row in section
+                        for (const fld of row.$refs["theInput"] ?? []) { // for each field in row
+                            if (fld.fld && fld.fld.disable && typeof fld.applyDisableRules === 'function') {
+                                fld.applyDisableRules();
+                            }
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('refreshAllFieldDisableStates error: ' + e);
+            }
+        }
+
         let request = new XMLHttpRequest(); // Get json file with form fields setup info
         request.open('GET', '../docs_factory/formfields.json', true);
         request.onload = function() { // Load forms info
@@ -3995,30 +4020,38 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 this.fld.value = Object.values(this.fld.options)[0]; // then make value available here
                             }
                             // Value validated; as value has changed, see if it enables/disables other fields
-                            if (!!this.fld.disable) {
-                                for (f of this.fld.disable.targets) {
-                                    if (eval(this.fld.disable.condition)) { // If condition exists to disable specified inputs
-                                        for (let f of this.fld.disable.targets) {
-                                            let iname = "input_" + f; // Input name
-                                            let elements = document.getElementsByName(iname);
-                                            if (elements.length > 0) {
-                                                elements[0].setAttribute("disabled", "disabled");
-                                            }
+                            this.applyDisableRules();
+                            return [this.iconError, emsg]; // Return error message
+                        },
+
+                        // Apply this field's `disable` rule(s) (single {condition, targets} object
+                        // or an array of them) against its CURRENT value. Callable independently of
+                        // validate() so initial page render / profile load can sync disabled state
+                        // without re-running error checks on untouched fields.
+                        applyDisableRules: function() {
+                            if (!this.fld.disable) return;
+                            const disableRules = Array.isArray(this.fld.disable) ? this.fld.disable : [this.fld.disable];
+                            for (const rule of disableRules) {
+                                if (eval(rule.condition)) { // If condition exists to disable specified inputs
+                                    for (let f of rule.targets) {
+                                        let iname = "input_" + f; // Input name
+                                        let elements = document.getElementsByName(iname);
+                                        if (elements.length > 0) {
+                                            elements[0].setAttribute("disabled", "disabled");
                                         }
-                                        console.log("Disabled: " + f);
-                                    } else {
-                                        for (let f of this.fld.disable.targets) {
-                                            let iname = "input_" + f; // Input name
-                                            let elements = document.getElementsByName(iname);
-                                            if (elements.length > 0) {
-                                                elements[0].removeAttribute("disabled");
-                                            }
-                                        }
-                                        Logger.debug("Enabled: " + f);
                                     }
+                                    Logger.debug("Disabled: " + rule.targets.join(", "));
+                                } else {
+                                    for (let f of rule.targets) {
+                                        let iname = "input_" + f; // Input name
+                                        let elements = document.getElementsByName(iname);
+                                        if (elements.length > 0) {
+                                            elements[0].removeAttribute("disabled");
+                                        }
+                                    }
+                                    Logger.debug("Enabled: " + rule.targets.join(", "));
                                 }
                             }
-                            return [this.iconError, emsg]; // Return error message
                         },
 
                         process_smart_select: function() { // Process smart select field entry
@@ -4419,6 +4452,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         // (Governing documents are no longer re-analyzed automatically on
                         // load; AI runs only when a document is uploaded, and results are
                         // persisted via the profile save.)
+
+                        // Sync any fields this one controls to its CURRENT (default or loaded)
+                        // value, since disable state otherwise only updates on user interaction.
+                        this.$nextTick(() => this.applyDisableRules());
                     },
 
                     beforeDestroy: function() {
@@ -4779,6 +4816,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         // Setup panel should start hidden; authorized users can toggle it with Ctrl-Shift-P.
                         showAccordionTab("setup", false);
                         this.fetchGoverningDocsRetentionStatus();
+                        // Cover the default/no-profile-loaded case; profile loads refresh this separately.
+                        this.$nextTick(() => refreshAllFieldDisableStates());
                     }
                 })
 
@@ -13119,6 +13158,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // parent of a `depends_on` dropdown). Re-build each dependent's options
                 // and clear stale selections so the UI matches the loaded data.
                 refreshAllDependentSelectFields();
+                // Loaded values (e.g. assn_type) may control other fields' disabled
+                // state; a bulk value assignment never fires the change event that
+                // normally triggers this, so refresh it explicitly.
+                refreshAllFieldDisableStates();
                 for (const key in fields) {
                     if (fields.hasOwnProperty(key) && profileData.hasOwnProperty(key)) {
                         // This direct assignment might be enough if Vue reacts to changes in fields[key].value
@@ -13415,6 +13458,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                     // Assign the loaded profile data to form fields
                     assignFields(result.profileData);
+                    // Loaded values (e.g. assn_type) may control other fields' disabled
+                    // state; a bulk value assignment never fires the change event that
+                    // normally triggers this, so refresh it explicitly.
+                    refreshAllFieldDisableStates();
 
                     // Force Vue to update and display the new data
                     if (window.app && window.app.$forceUpdate) {

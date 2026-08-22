@@ -64,7 +64,7 @@ Professionals in every field — doctors, accountants, engineers, public officia
 
 ### We are not a *neighborhood club*
 
-Our Board is not a group of neighbors meeting informally to sort things out. We are a legal entity, and our decisions are governed not by casual consensus but by our governing documents, {state} statutes, case law, and the accepted standards of the community-association industry.
+Our Board is not a group of neighbors meeting informally to sort things out. We are a legal entity — a {assn_type} — and our decisions are governed not by casual consensus but by {state} statutes, case law, our governing documents, and accepted standards of the community-association industry.
 
 That distinction matters most at the points where neighborly instincts and legal duty disagree — and they do, regularly. Directors have to hold both at once: keep the relationships warm, and enforce the rules uniformly. Strategies for navigating that tension appear below under *The social environment*.
 

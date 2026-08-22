@@ -12,7 +12,12 @@
             "last_verified": "2026-05-31T02:17:14+00:00",
             "last_change_check": "2026-05-31T02:17:14+00:00",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "architectural/appeal_rights",
+                "architectural/approval_authority",
+                "architectural/decision_timeline"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1803, 33-1255",
@@ -20,7 +25,12 @@
             "last_verified": "2026-05-31T02:12:05+00:00",
             "last_change_check": "2026-05-31T02:12:05+00:00",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "assessments/assessment_increase_rules",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1241, 33-1801",
@@ -28,7 +38,11 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "corp_structure/entity_type",
+                "corp_structure/mutual_benefit"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1213, 33-1246, 33-1817",
@@ -36,7 +50,10 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1241, 33-1242, 33-1801",
@@ -44,7 +61,10 @@
             "last_verified": "2026-05-31T02:12:21+00:00",
             "last_change_check": "2026-05-31T02:12:21+00:00",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "corp_structure/quasi_government"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1248, 33-1258, 33-1804, 33-1805",
@@ -52,7 +72,10 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "corp_structure/transparency"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1258, 33-1805",
@@ -60,7 +83,11 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "disclosures/annual_disclosure",
+                "reserves/disclosures"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1258, 33-1805, 33-1255, 33-1803",
@@ -68,7 +95,10 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "disclosures/assessment_disclosure"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1260, 33-1806",
@@ -76,7 +106,10 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1250, 33-1812",
@@ -84,7 +117,11 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "election/ballot_requirements",
+                "election/inspector"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1243, 33-1810",
@@ -92,7 +129,12 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "election/candidate_eligibility",
+                "fiduciary/due_diligence",
+                "fiduciary/standard_of_care"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7 33-1249",
@@ -100,7 +142,10 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "election/quorum"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1248, 33-1804",
@@ -108,7 +153,15 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "election/timeline",
+                "meetings/executive_session",
+                "meetings/member_participation",
+                "meetings/minutes_requirement",
+                "meetings/notice_requirement",
+                "meetings/overview"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7 33-1270",
@@ -116,7 +169,11 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "enforcement/adrs",
+                "enforcement/idrs"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1242, 33-1803",
@@ -124,7 +181,12 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "enforcement/due_process",
+                "enforcement/fine_schedule",
+                "rules/enforcement_consistency"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1243, 33-1811",
@@ -132,7 +194,12 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/duty_of_loyalty",
+                "fiduciary/liability_exposure"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1255, 33-1803",
@@ -140,7 +207,10 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "reserves/funding_standard"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1255, 33-1803, 33-1258, 33-1805",
@@ -148,7 +218,10 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "reserves/study_requirement"
+            ]
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1246, 33-1817",
@@ -156,7 +229,10 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "rules/amendment_procedures"
+            ]
         }
     ]
 }

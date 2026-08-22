@@ -1,82 +1,137 @@
 {
     "jurisdiction": "us/tx",
-    "jurisdiction_label": "United States — Texas",
+    "jurisdiction_label": "United States \u2014 Texas",
     "version": "0.1",
     "effective_date": "2026-05-30",
     "last_verified": "",
     "next_review_due": "",
     "sources": [
         {
-            "citation": "Tex. Prop. Code §§ 202.004, 209.00505, 209.0051, 82.102",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 202.004, 209.00505, 209.0051, 82.102",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.202.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-21T03:41:07+00:00",
+            "last_change_check": "2026-08-21T03:41:07+00:00",
             "content_hash": "",
-            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "architectural/appeal_rights",
+                "architectural/approval_authority",
+                "architectural/decision_timeline",
+                "rules/amendment_procedures",
+                "rules/enforcement_consistency"
+            ]
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.005, 209.0051, 209.0052, 82.113, 82.157",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.005, 209.0051, 209.0052, 82.113, 82.157",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-21T03:41:07+00:00",
+            "last_change_check": "2026-08-21T03:41:07+00:00",
             "content_hash": "",
-            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures"
+            ]
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.0051, 82.102, 82.103, 82.108",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.0051, 82.102, 82.103, 82.108",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-21T03:41:07+00:00",
+            "last_change_check": "2026-08-21T03:41:07+00:00",
             "content_hash": "",
-            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "corp_structure/entity_type",
+                "corp_structure/governing_hierarchy",
+                "corp_structure/quasi_government",
+                "corp_structure/transparency"
+            ]
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.005, 209.0051, 82.111, 82.157, 82.159",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.005, 209.0051, 82.111, 82.157, 82.159",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-21T03:41:07+00:00",
+            "last_change_check": "2026-08-21T03:41:07+00:00",
             "content_hash": "",
-            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "disclosures/annual_disclosure",
+                "disclosures/assessment_disclosure",
+                "disclosures/resale_disclosure"
+            ]
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.0056, 209.0058, 209.0059, 82.103, 82.108",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.0056, 209.0058, 209.0059, 82.103, 82.108",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-21T03:41:07+00:00",
+            "last_change_check": "2026-08-21T03:41:07+00:00",
             "content_hash": "",
-            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "election/ballot_requirements",
+                "election/candidate_eligibility",
+                "election/inspector",
+                "election/quorum",
+                "election/timeline"
+            ]
         },
         {
-            "citation": "Tex. Prop. Code §§ 202.004, 209.006, 209.007, 82.102",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 202.004, 209.006, 209.007, 82.102",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.202.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-21T03:41:07+00:00",
+            "last_change_check": "2026-08-21T03:41:07+00:00",
             "content_hash": "",
-            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "enforcement/adrs",
+                "enforcement/due_process",
+                "enforcement/fine_schedule",
+                "enforcement/idrs"
+            ]
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.0051, 82.103, 82.108",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.0051, 82.103, 82.108",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-21T03:41:07+00:00",
+            "last_change_check": "2026-08-21T03:41:07+00:00",
             "content_hash": "",
-            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/duty_of_loyalty",
+                "fiduciary/liability_exposure",
+                "fiduciary/standard_of_care"
+            ]
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.0051, 209.0058, 209.0059, 82.108",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.0051, 209.0058, 209.0059, 82.108",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-21T03:41:07+00:00",
+            "last_change_check": "2026-08-21T03:41:07+00:00",
             "content_hash": "",
-            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "meetings/executive_session",
+                "meetings/member_participation",
+                "meetings/minutes_requirement",
+                "meetings/notice_requirement",
+                "meetings/virtual_meetings"
+            ]
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.005, 209.0051, 82.157",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.005, 209.0051, 82.157",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-21T03:41:07+00:00",
+            "last_change_check": "2026-08-21T03:41:07+00:00",
             "content_hash": "",
-            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review."
+            "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "reserves/disclosures",
+                "reserves/funding_standard",
+                "reserves/study_requirement"
+            ]
         }
     ]
 }

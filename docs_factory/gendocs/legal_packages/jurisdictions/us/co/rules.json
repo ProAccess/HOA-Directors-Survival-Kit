@@ -12,7 +12,12 @@
             "last_verified": "2026-05-31T02:15:55+00:00",
             "last_change_check": "2026-05-31T02:15:55+00:00",
             "content_hash": "",
-            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability."
+            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
+            "topic_keys": [
+                "architectural/appeal_rights",
+                "architectural/approval_authority",
+                "architectural/decision_timeline"
+            ]
         },
         {
             "citation": "C.R.S. \u00a7\u00a7 38-33.3-316, 38-33.3-209.4, 38-33.3-317",
@@ -20,7 +25,12 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability."
+            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures"
+            ]
         },
         {
             "citation": "C.R.S. \u00a7\u00a7 38-33.3-302, 38-33.3-303, 38-33.3-209.5",
@@ -28,7 +38,13 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability."
+            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
+            "topic_keys": [
+                "corp_structure/entity_type",
+                "corp_structure/governing_hierarchy",
+                "corp_structure/quasi_government",
+                "corp_structure/transparency"
+            ]
         },
         {
             "citation": "C.R.S. \u00a7\u00a7 38-33.3-317, 38-33.3-209.4, 38-33.3-316",
@@ -36,7 +52,12 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability."
+            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
+            "topic_keys": [
+                "disclosures/annual_disclosure",
+                "disclosures/assessment_disclosure",
+                "disclosures/resale_disclosure"
+            ]
         },
         {
             "citation": "C.R.S. \u00a7\u00a7 38-33.3-308, 38-33.3-310, 38-33.3-310.5",
@@ -44,7 +65,14 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability."
+            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
+            "topic_keys": [
+                "election/ballot_requirements",
+                "election/candidate_eligibility",
+                "election/inspector",
+                "election/quorum",
+                "election/timeline"
+            ]
         },
         {
             "citation": "C.R.S. \u00a7\u00a7 38-33.3-123, 38-33.3-209.5, 38-33.3-302",
@@ -52,7 +80,13 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability."
+            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
+            "topic_keys": [
+                "enforcement/adrs",
+                "enforcement/due_process",
+                "enforcement/fine_schedule",
+                "enforcement/idrs"
+            ]
         },
         {
             "citation": "C.R.S. \u00a7\u00a7 38-33.3-303, 38-33.3-302, 38-33.3-209.5",
@@ -60,7 +94,14 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability."
+            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/duty_of_loyalty",
+                "fiduciary/liability_exposure",
+                "fiduciary/standard_of_care"
+            ]
         },
         {
             "citation": "C.R.S. \u00a7\u00a7 38-33.3-308, 38-33.3-310, 38-33.3-317",
@@ -68,7 +109,14 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability."
+            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
+            "topic_keys": [
+                "meetings/executive_session",
+                "meetings/member_participation",
+                "meetings/minutes_requirement",
+                "meetings/notice_requirement",
+                "meetings/virtual_meetings"
+            ]
         },
         {
             "citation": "C.R.S. \u00a7\u00a7 38-33.3-209.4, 38-33.3-317, 38-33.3-316",
@@ -76,7 +124,12 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability."
+            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
+            "topic_keys": [
+                "reserves/disclosures",
+                "reserves/funding_standard",
+                "reserves/study_requirement"
+            ]
         },
         {
             "citation": "C.R.S. \u00a7\u00a7 38-33.3-209.5, 38-33.3-302, 38-33.3-123",
@@ -84,7 +137,11 @@
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
-            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability."
+            "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
+            "topic_keys": [
+                "rules/amendment_procedures",
+                "rules/enforcement_consistency"
+            ]
         }
     ]
 }
