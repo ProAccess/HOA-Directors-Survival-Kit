@@ -1389,7 +1389,7 @@ function Image(img)
     local width_specified =
         image_params["width"][this_i] ~=
             nil or
-        image_params["width"][global_i] ~=
+            image_params["width"][global_i] ~=
             nil
     local height_specified =
         getParam("height")
@@ -1400,7 +1400,8 @@ function Image(img)
         height_specified and
         height_specified ~= "" and
         img_ratio and img_ratio > 0 then
-        local height_in_for_width, herr =
+        local height_in_for_width,
+            herr =
             dimToInches(
                 height_specified)
         if #herr == 0 and
