@@ -44,8 +44,7 @@
             "topic_keys": [
                 "corp_structure/entity_type",
                 "corp_structure/governing_hierarchy",
-                "corp_structure/quasi_government",
-                "corp_structure/transparency"
+                "corp_structure/quasi_government"
             ]
         },
         {

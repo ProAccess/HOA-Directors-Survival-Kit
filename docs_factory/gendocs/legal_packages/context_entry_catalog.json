@@ -6,12 +6,17 @@
         "placement_mode": "flexible",
         "must_include": [
             "jurisdiction-appropriate authority framing without undue repetition",
-            "plain-language governance guidance"
+            "plain-language governance guidance",
+            "direct board-action guidance (what to do, verify, document, and communicate)",
+            "publication-ready prose suitable for direct insertion"
         ],
         "must_avoid": [
             "legal advice phrasing",
             "fabricated citations",
-            "dangling conditional clauses"
+            "dangling conditional clauses",
+            "analysis narration or drafting-process commentary",
+            "tutorial-style HOA type explainers unless legally necessary for the topic",
+            "branchy narrative prose where expression-safe conditional wording is more accurate"
         ]
     },
     "category_defaults": {
@@ -161,7 +166,6 @@
         "corp_structure/entity_type": [],
         "corp_structure/governing_hierarchy": [],
         "corp_structure/quasi_government": [],
-        "corp_structure/transparency": [],
         "disclosures/annual_disclosure": [],
         "disclosures/assessment_disclosure": [],
         "disclosures/resale_disclosure": [],

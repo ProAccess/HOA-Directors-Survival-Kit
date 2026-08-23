@@ -1,3 +1,24 @@
-batch_id,batch_number,row_count,jurisdictions,topics,start_priority,end_priority
-batch_001,1,150,5,37,high,medium
-batch_002,2,109,3,37,medium,medium
+batch_id,row_count,priority_profile,suggested_scope
+batch_001,150,"high=150; medium=0","jurisdictions=5; rows=150"
+batch_002,150,"high=150; medium=0","jurisdictions=5; rows=150"
+batch_003,150,"high=150; medium=0","jurisdictions=5; rows=150"
+batch_004,150,"high=150; medium=0","jurisdictions=5; rows=150"
+batch_005,150,"high=150; medium=0","jurisdictions=5; rows=150"
+batch_006,150,"high=150; medium=0","jurisdictions=5; rows=150"
+batch_007,150,"high=150; medium=0","jurisdictions=5; rows=150"
+batch_008,150,"high=150; medium=0","jurisdictions=5; rows=150"
+batch_009,150,"high=150; medium=0","jurisdictions=5; rows=150"
+batch_010,150,"high=150; medium=0","jurisdictions=5; rows=150"
+batch_011,150,"high=150; medium=0","jurisdictions=5; rows=150"
+batch_012,150,"high=150; medium=0","jurisdictions=5; rows=150"
+batch_013,150,"high=72; medium=78","jurisdictions=5; rows=150"
+batch_014,150,"high=0; medium=150","jurisdictions=5; rows=150"
+batch_015,150,"high=0; medium=150","jurisdictions=5; rows=150"
+batch_016,150,"high=0; medium=150","jurisdictions=5; rows=150"
+batch_017,150,"high=0; medium=150","jurisdictions=5; rows=150"
+batch_018,150,"high=0; medium=150","jurisdictions=5; rows=150"
+batch_019,150,"high=0; medium=150","jurisdictions=5; rows=150"
+batch_020,150,"high=0; medium=150","jurisdictions=5; rows=150"
+batch_021,150,"high=0; medium=150","jurisdictions=5; rows=150"
+batch_022,150,"high=0; medium=150","jurisdictions=5; rows=150"
+batch_023,120,"high=0; medium=120","jurisdictions=4; rows=120"

@@ -26,8 +26,7 @@
             "topic_keys": {
                 "entity_type": "Legal entity classification (mutual benefit corp, nonprofit, etc.)",
                 "governing_hierarchy": "Priority order: CC&Rs, Bylaws, Rules, and applicable statutes",
-                "quasi_government": "Quasi-government or mini-government legal characterization",
-                "transparency": "Openness and transparency obligations beyond open meeting law"
+                "quasi_government": "Quasi-government or mini-government legal characterization"
             }
         },
         "disclosures": {

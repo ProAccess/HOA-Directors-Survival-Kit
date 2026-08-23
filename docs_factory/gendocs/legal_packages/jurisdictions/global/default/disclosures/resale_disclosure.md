@@ -1,0 +1,7 @@
+When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A complete package typically includes our {docs_name}, bylaws, and operating rules; the current budget and financial statements; reserve information; an insurance summary; the regular assessment and any approved increase not yet in effect; any special assessment; unpaid amounts and violations affecting that unit; and disclosure of pending litigation or claims.
+
+Two failures cause most problems. The first is delay, since many jurisdictions impose a deadline measured in days from a written request, and missing it can expose us to penalties or derail a closing. The second is inconsistency, because a resale package that contradicts our annual budget or reserve report is difficult to defend once a buyer has relied on it.
+
+Make it routine. Designate one person to receive and fill requests, keep a dated log of what was delivered and to whom, refresh the standing document set whenever the budget, rules, or insurance change, and verify the assessment and violation entries against current records before release.
+
+Required contents, deadlines, and permitted fees are jurisdiction-specific, and some jurisdictions prescribe a mandatory form. Confirm the current requirements where we are located, and consult counsel before responding when litigation is pending or a violation on the unit is unresolved.

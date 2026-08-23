@@ -339,6 +339,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             border-color: #e6cc7a;
         }
 
+        #ecGridWrap tr.ec-topic-row-active>td {
+            background: #fff7d6 !important;
+            border-top: 1px solid #e6cc7a;
+            border-bottom: 1px solid #e6cc7a;
+        }
+
+        #ecGridWrap tr.ec-topic-row-active>td:first-child {
+            border-left: 3px solid #e6cc7a;
+        }
+
+        #ecGridWrap tr.ec-topic-row-active>td:last-child {
+            border-right: 3px solid #e6cc7a;
+        }
+
         .lp-cell.dep-level-specific {
             background: <?php echo $color_dark_norm; ?>;
         }
@@ -5622,6 +5636,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _openContextEntryParamsForTopic(topicKey, subKey) {
             const topic = String(topicKey || '').trim();
             if (!topic) return;
+            _ecState.selectedTopicKey = topic;
+            _renderEcGrid();
             const layer = _ecCurrentLayer();
             const jKey = String(_ecState.jurisdiction || _previewJurisdiction || '').trim();
             const contextKey = '';
@@ -9245,6 +9261,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             contentRows: [],
             contentCategories: [],
             contentByLevel: {},
+            selectedTopicKey: '',
             depByTopic: new Map(),
             pendingCreate: null,
             pendingFallbackCreate: null,
@@ -9913,6 +9930,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             title,
             bodyHtml,
             buttons,
+            footerLeftHtml = '',
             width = 'min(96vw, 1100px)'
         }) {
             // Replace any currently-open dialog frame without triggering
@@ -9968,10 +9986,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const footer = document.createElement('div');
             footer.style.display = 'flex';
-            footer.style.justifyContent = 'flex-end';
+            footer.style.justifyContent = footerLeftHtml ? 'space-between' : 'flex-end';
+            footer.style.alignItems = 'center';
             footer.style.gap = '8px';
             footer.style.padding = '12px 16px';
             footer.style.borderTop = '1px solid #dee2e6';
+            if (footerLeftHtml) {
+                const footerLeft = document.createElement('div');
+                footerLeft.innerHTML = footerLeftHtml;
+                footer.appendChild(footerLeft);
+            }
+            const footerButtons = document.createElement('div');
+            footerButtons.style.display = 'flex';
+            footerButtons.style.justifyContent = 'flex-end';
+            footerButtons.style.gap = '8px';
             let defaultBtn = null;
             (buttons || []).forEach(button => {
                 const btn = document.createElement('button');
@@ -9981,11 +10009,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (button.title) btn.title = String(button.title);
                 if (button.ariaLabel) btn.setAttribute('aria-label', String(button.ariaLabel));
                 btn.addEventListener('click', button.onClick);
-                footer.appendChild(btn);
+                footerButtons.appendChild(btn);
                 if (!defaultBtn && button.default) {
                     defaultBtn = btn;
                 }
             });
+            footer.appendChild(footerButtons);
 
             panel.appendChild(header);
             panel.appendChild(body);
@@ -9999,6 +10028,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 setTimeout(() => defaultBtn.focus(), 0);
             }
             return overlay;
+        }
+
+        function _ecUpdateEditorCounts() {
+            const textarea = document.getElementById('ecCellEditorText');
+            const counter = document.getElementById('ecEditorCounts');
+            if (!textarea || !counter) return false;
+            const text = textarea.value;
+            const trimmed = text.trim();
+            const words = trimmed ? trimmed.split(/\s+/).length : 0;
+            counter.textContent = words + ' words · ' + text.length + ' characters';
+            return true;
         }
 
         function _ecFindRow(topicKey) {
@@ -10726,8 +10766,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const depRefs = depMetrics.ref_count || 0;
                 const depContextEntry = depMetrics.context_entry_refs || 0;
                 const subtopicClick = ' onclick="_openContextEntryParamsForTopic(\'' + escapeHtml(row.topic_key).replace(/'/g, "\\'") + '\',\'' + escapeHtml(row.sub_key || '').replace(/'/g, "\\'") + '\')"';
+                const activeRowClass = _ecState.selectedTopicKey === row.topic_key ? ' ec-topic-row-active' : '';
 
-                h += '<tr>' +
+                h += '<tr class="' + activeRowClass.trim() + '">' +
                     '<td class="topic-cell" title="' + escapeHtml(row.description || 'Click the subtopic to edit optional generated-language parameters.') + '"><code style="color:#007bff;cursor:pointer"' + subtopicClick + '>' + escapeHtml(row.sub_key || '') + '</code></td>' +
                     '<td class="ec-metric-col">' + escapeHtml(String(depDocs)) + '</td>' +
                     '<td class="ec-metric-col">' + escapeHtml(String(depRefs)) + '</td>' +
@@ -10769,6 +10810,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         async function _ecOpenCell(topicKey, targetJKey) {
+            _ecState.selectedTopicKey = String(topicKey || '').trim();
+            _renderEcGrid();
             const jKey = targetJKey || _ecState.jurisdiction;
             const layer = _ecCurrentLayer();
             const label = 'Context Entry';
@@ -10941,6 +10984,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 title,
                 bodyHtml: dialogMsg,
                 width: 'min(96vw, 1100px)',
+                footerLeftHtml: '<div>' +
+                    '<span id="ecEditorCounts" class="text-muted" aria-live="polite"></span>' +
+                    '<div class="text-muted" style="font-size:0.9em">Quality reminder: board-facing guidance; authority-grounded; no fabricated legal detail.</div>' +
+                    '</div>',
                 buttons: [{
                         text: 'Cancel',
                         class: 'btn btn-secondary',
@@ -10961,6 +11008,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const lbl = document.getElementById('ecEditorJurisdictionLabel');
                 if (ta) {
                     ta.value = ctx.content || '';
+                    _ecUpdateEditorCounts();
+                    ta.addEventListener('input', _ecUpdateEditorCounts);
+                    const countInterval = setInterval(() => {
+                        if (!_ecUpdateEditorCounts()) clearInterval(countInterval);
+                    }, 5000);
                     _ecWireInsertToolbar(ctx);
                     const updateMeta = (exists) => {
                         if (lbl) lbl.textContent = String(ctx.jurisdiction || _ecState.jurisdiction || '');
@@ -10994,6 +11046,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 ctx.content = loaded.content || '';
                                 ctx.isNew = !loaded.exists;
                                 ta.value = ctx.content;
+                                _ecUpdateEditorCounts();
                                 updateMeta(loaded.exists);
                             } catch (e) {
                                 alert('Failed to switch level: ' + (e.message || String(e)));

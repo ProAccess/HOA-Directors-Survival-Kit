@@ -40,7 +40,6 @@
                 "corp_structure/entity_type",
                 "corp_structure/governing_hierarchy",
                 "corp_structure/quasi_government",
-                "corp_structure/transparency",
                 "meetings/executive_session",
                 "meetings/member_participation",
                 "meetings/minutes_requirement",

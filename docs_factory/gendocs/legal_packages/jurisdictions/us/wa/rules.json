@@ -43,7 +43,6 @@
                 "corp_structure/entity_type",
                 "corp_structure/governing_hierarchy",
                 "corp_structure/quasi_government",
-                "corp_structure/transparency",
                 "fiduciary/business_judgment",
                 "fiduciary/due_diligence",
                 "fiduciary/duty_of_loyalty",

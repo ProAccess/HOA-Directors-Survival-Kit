@@ -49,6 +49,29 @@ Apply this mode automatically when drafting or revising prose intended for handb
 - Return publication-ready prose suitable for direct insertion into the handbook.
 - Use headings/subheadings when useful.
 
+## Context Entry Drafting Mode (Permanent)
+Apply this mode automatically when generating or revising Jurisdiction Context Engine Context Entries.
+
+**Drafting Objective**
+- Produce direct insert-ready board-governance guidance, not legal analysis notes.
+
+**Required Characteristics**
+- Board-action orientation: state what the board should do, verify, document, and communicate.
+- Jurisdiction-grounded claims: tie legal assertions to known authority context; if authority is unclear, frame as best practice.
+- Publication-ready language: concise, practical prose that can be inserted without cleanup.
+
+**Avoid**
+- Tutorial-style explanations of HOA entity types unless the specific topic legally requires that distinction.
+- Analysis/process narration such as "revised draft" or "based on the source above".
+- Branchy narrative prose ("if X then..., if Y then...") when expression-safe conditional wording should be used.
+- Dangling conditional fragments, half-sentences, and punctuation fragments.
+
+**Conditional Expression Quality Rule**
+- If conditionals are used, each branch and fallback must produce a complete grammatical sentence in final rendered text.
+
+**Authority Safety Rule**
+- Never fabricate citations, statutory language, dates, or obligations.
+
 ## JavaScript Scope Architecture
 - **profiler_form.php** = MAIN ENTRY POINT that loads ALL other PHP files
 - **Shared Global Scope**: profiler_form.php → config.php → generate.php → edit.php → publish.php
