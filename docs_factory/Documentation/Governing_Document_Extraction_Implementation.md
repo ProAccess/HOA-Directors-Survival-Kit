@@ -28,7 +28,7 @@ The Governing Document Extraction system enables users to upload their associati
      * Save to Govdoc_Modified/[category]/[topic].md
      * Track in extraction_metadata.json
    ↓
-6. insert() calls use Govdoc_Modified as HIGHEST priority source
+6. contextTopic() calls use Govdoc_Modified as HIGHEST priority source
 ```
 
 ### Storage Location
@@ -120,7 +120,7 @@ If fingerprints change, extraction is invalidated and re-run on next generation.
 
 ### 4. **Fallback Resolution Hierarchy**
 
-When `insert(topic)` is called, content is resolved in this priority order:
+When `contextTopic(topic)` is called, content is resolved in this priority order:
 
 1. **Govdoc_Modified** - AI-extracted jurisdiction-customized content (HIGHEST)
 2. **Author legal packages** - Author-curated templates (if author mode)

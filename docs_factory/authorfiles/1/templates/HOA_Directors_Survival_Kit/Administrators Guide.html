@@ -771,7 +771,7 @@ nav ul li {
     </div>
     <div id="a-template-pulls-in-a-context-entry-with-one-function-call" class="section level3">
     <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5. A template pulls in a Context Entry with one function call</h3>
-    <p>Inside a template file, an author writes something like <code>[insert("meetings/open_meeting_notice")]</code> (older templates may show <code>contextTopic(...)</code> ). At generation time, the system resolves that topic key through the fallback chain above, and substitutes the winning Context Entry’s text into the document. That is the entire mechanism that makes the same template produce different, jurisdiction-correct wording for a California HOA versus a Texas HOA.</p>
+    <p>Inside a template file, an author writes something like <code>{contextTopic("meetings/open_meeting_notice")}</code>. At generation time, the system resolves that topic key through the fallback chain above, and substitutes the winning Context Entry’s text into the document. That is the entire mechanism that makes the same template produce different, jurisdiction-correct wording for a California HOA versus a Texas HOA.</p>
     </div>
     </div>
     <div id="how-new-legal-content-actually-gets-into-the-system" class="section level2">
@@ -850,7 +850,7 @@ nav ul li {
     <td>The action that writes an accepted review decision into the actual Context Entry file used by templates.</td>
     </tr>
     <tr class="even">
-    <td><code>insert()</code> / <code>contextTopic()</code></td>
+    <td><code>contextTopic()</code></td>
     <td>The template function call that resolves and inserts a Context Entry by topic key at generation time.</td>
     </tr>
     <tr class="odd">
@@ -2209,7 +2209,7 @@ nav ul li {
     <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Verify Source Process Guide</h1>
     <div id="purpose-4" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</h2>
-    <p>This guide explains how the Sources tab <code>Verify Source</code> action builds its topic list, why topic overlap across sources is expected, and what steps are required to make accepted updates live for template <code>[insert()]</code> resolution.</p>
+    <p>This guide explains how the Sources tab <code>Verify Source</code> action builds its topic list, why topic overlap across sources is expected, and what steps are required to make accepted updates live for template <code>contextTopic()</code> resolution.</p>
     <p>This document is part of the Jurisdiction Context Engine documentation set.</p>
     </div>
     <div id="short-answer-to-the-observed-behavior" class="section level2">
@@ -2306,7 +2306,7 @@ nav ul li {
     </div>
     <div id="critical-step-making-accepted-changes-live" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Critical Step: Making Accepted Changes Live</h2>
-    <p>Accepting in the Review modal does not by itself update the file used by <code>[insert()]</code>.</p>
+    <p>Accepting in the Review modal does not by itself update the file used by <code>contextTopic()</code>.</p>
     <p>You must click:</p>
     <p><code>Apply Accepted Text</code></p>
     <p>in the results panel.</p>
@@ -2330,7 +2330,7 @@ nav ul li {
     <li>Confirm apply summary reported updated files (not only skipped records).</li>
     <li>Confirm the same jurisdiction and layer were used in Sources and preview.</li>
     <li>Reopen preview (or reload dependency index) to avoid stale anchors.</li>
-    <li>Verify the topic key is exactly the one used in <code>[insert("...")]</code>.</li>
+    <li>Verify the topic key is exactly the one used in <code>contextTopic("...")</code>.</li>
     </ol>
     </div>
     <div id="notes-on-current-design" class="section level2">

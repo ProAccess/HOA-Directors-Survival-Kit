@@ -1,7 +1,7 @@
 # Verify Source Process Guide
 
 ## Purpose
-This guide explains how the Sources tab `Verify Source` action builds its topic list, why topic overlap across sources is expected, and what steps are required to make accepted updates live for template `[insert()]` resolution.
+This guide explains how the Sources tab `Verify Source` action builds its topic list, why topic overlap across sources is expected, and what steps are required to make accepted updates live for template `contextTopic()` resolution.
 
 This document is part of the Jurisdiction Context Engine documentation set.
 
@@ -80,7 +80,7 @@ Review actions:
 - `deferred`
 
 ## Critical Step: Making Accepted Changes Live
-Accepting in the Review modal does not by itself update the file used by `[insert()]`.
+Accepting in the Review modal does not by itself update the file used by `contextTopic()`.
 
 You must click:
 
@@ -107,7 +107,7 @@ If a topic appears unchanged after review:
 2. Confirm apply summary reported updated files (not only skipped records).
 3. Confirm the same jurisdiction and layer were used in Sources and preview.
 4. Reopen preview (or reload dependency index) to avoid stale anchors.
-5. Verify the topic key is exactly the one used in `[insert("...")]`.
+5. Verify the topic key is exactly the one used in `contextTopic("...")`.
 
 ## Notes On Current Design
 Current behavior intentionally permits a topic to be reviewed from multiple source perspectives. This supports evidence triangulation rather than forcing a single citation-to-topic ownership model.

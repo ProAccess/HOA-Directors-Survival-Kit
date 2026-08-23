@@ -1,4 +1,4 @@
-{requireOnce("calculated_values.md")}
+#{requireOnce("calculated_values.md")}
 
 \newpage
 
@@ -1934,7 +1934,7 @@ An Election Inspector must be an *independent third party*—someone not on the 
 
 * Accept sealed ballots from members who present them at the Annual Meeting and then close the polls, as indicated on our Annual Meeting agenda.
 
-* Count and tabulate all votes and determine the results of the election. Having a prepared *Ballots Tabulation Worksheet* (see example on page 57 ) can facilitate this. (The Election Inspector(s) may decide to be assisted by other ballot counters who, themselves, must be independent third parties, unrelated to candidates or Board members and not employed by the Association.) The ballot counting and tabulating process shall occur only at the properly noticed Annual Meeting — no ballot may be opened prior to this — and the process may be witnessed by any member. However, to save time, verification of members' information and signature on the outer envelope may be done by the Election Inspector(s) prior to the meeting or ballot counting.
+* Count and tabulate all votes and determine the results of the election. Having a prepared a [*Ballots Tabulation Worksheet*](#ballot_tab_worksheet) can facilitate this. (The Election Inspector(s) may decide to be assisted by other ballot counters who, themselves, must be independent third parties, unrelated to candidates or Board members and not employed by the Association.) The ballot counting and tabulating process shall occur only at the properly noticed Annual Meeting — no ballot may be opened prior to this — and the process may be witnessed by any member. However, to save time, verification of members' information and signature on the outer envelope may be done by the Election Inspector(s) prior to the meeting or ballot counting.
 
 * Report the tabulated results of the election to the Board of Directors.
 

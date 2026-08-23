@@ -5,7 +5,7 @@ author: George Markle
 author_id: '1'
 date: Rev. July 22, 2026
 titlepage: false
-titlepage-background: ../../../../publications/images-common/title-page.pdf
+# titlepage-background disabled when cover_enabled is true
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
 toc: true
@@ -102,7 +102,7 @@ author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: pdf
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -153,17 +153,17 @@ special_author_overrides:
 \newpage 
 
 ## ABSOLUTE DISCLAIMER
+ 
+**DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED FROM THIS SOFTWARE OR SERVICE WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.**
 
 **THIS SOFTWARE-AS-A-SERVICE (SAS) AND ANY DOCUMENTS DERIVED THEREFROM ARE PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS AND DISTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS OR DISTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE SERVICE OR DOCUMENTS DERIVED THEREFROM, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.**
- 
-**DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED THEREFROM WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.**
 
 **LAWS GOVERNING THE OPERATION OF HOMEOWNERS ASSOCIATIONS VARY FROM STATE TO STATE, ARE SUBJECT TO CHANGE AND CIRCUMSTANCES OF EACH HOMEOWNERS ASSOCIATION ARE UNIQUE. THEREFORE, THIS EXAMPLE DOCUMENT IS NOT INTENDED TO BE USED WITHOUT FURTHER MODIFICATION AND INSPECTION AND REVIEW BY YOUR ASSOCIATION'S ATTORNEY TO ENSURE THAT IT IS APPROPRIATE FOR YOUR ASSOCIATION AND CONSISTENT WITH YOUR GOVERNING DOCUMENTS, THE LAWS OF CALIFORNIA AND OTHER GOVERNMENTAL AUTHORITIES.**
 
 ___
 \newpage
 
-### This is a customized draft of Redwood Acres Directors Handbook
+### This is a customized draft of templates
 
 Because each community is unique, it is impossible to anticipate every highly specific requirement when developing an intelligent automated document generation system. Although information provided about Redwood Acres enabled substantial customization during the generation process, this material should not be regarded as complete or final. Rather, this is a ***starter*** draft—ready for your volunteer association members to review and then further refine for your association. Your Board may wish to designate an editor to make such changes.
 
@@ -177,6 +177,8 @@ Ideally, the person chosen as editor should be the person most intimate with the
 
 ___
 \newpage
+
+#
 
 \newpage
 
@@ -241,7 +243,7 @@ Professionals in every field — doctors, accountants, engineers, public officia
 
 ### We are not a *neighborhood club*
 
-Our Board is not a group of neighbors meeting informally to sort things out. We are a legal entity, and our decisions are governed not by casual consensus but by our governing documents, California statutes, case law, and the accepted standards of the community-association industry.
+Our Board is not a group of neighbors meeting informally to sort things out. We are a legal entity — a Homeowners Association — and our decisions are governed not by casual consensus but by California statutes, case law, our governing documents, and accepted standards of the community-association industry.
 
 That distinction matters most at the points where neighborly instincts and legal duty disagree — and they do, regularly. Directors have to hold both at once: keep the relationships warm, and enforce the rules uniformly. Strategies for navigating that tension appear below under *The social environment*.
 
@@ -300,7 +302,7 @@ Directors of Redwood Acres owe our members a fiduciary duty, meaning they must a
 
 In practice, the duty of loyalty means promptly disclosing any material conflict of interest and stepping aside from deliberation and voting whenever a director's impartiality could reasonably be questioned. Any transaction involving a director or a related party (for example, hiring a company owned by a director's spouse) should be reviewed under a documented conflict-of-interest procedure and approved only when the terms are fair to the association and consistent with our governing documents and applicable law.
 
-Because ours is a Condominium association in California, we are governed by the Davis-Stirling Common Interest Development Act (California Civil Code section 4000 and following), which sets the framework for how our board must operate. As a nonprofit mutual benefit corporation, our directors are also guided by the standards of conduct in the California Corporations Code (section 7210 and following). California courts likewise defer to good-faith board decisions made after reasonable investigation; in Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249, the California Supreme Court recognized a rule of judicial deference to a board's discretionary maintenance and repair decisions when the board acts in good faith, upon reasonable investigation, and in the community's best interests.
+Because ours is a Homeowners Association association in California, we are governed by the Davis-Stirling Common Interest Development Act (California Civil Code section 4000 and following), which sets the framework for how our board must operate. As a nonprofit mutual benefit corporation, our directors are also guided by the standards of conduct in the California Corporations Code (section 7210 and following). California courts likewise defer to good-faith board decisions made after reasonable investigation; in Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249, the California Supreme Court recognized a rule of judicial deference to a board's discretionary maintenance and repair decisions when the board acts in good faith, upon reasonable investigation, and in the community's best interests.
 
 With our board of 7 directors sharing these responsibilities, keeping clear written records of disclosures, recusals, and approvals protects both individual directors and the community as a whole. When in doubt about a potential conflict, the safest course is to disclose it early and let the disinterested directors decide.
 
@@ -582,7 +584,7 @@ Our Community Manager is one of our most valuable experience resources. A primar
 
 #### Our committee resources
 
-With 150 condominium units, Redwood Acres has substantial talent within walking distance. Don't hesitate to knock on doors to recruit it.
+With 150 homes, Redwood Acres has substantial talent within walking distance. Don't hesitate to knock on doors to recruit it.
 
 Recruiting volunteers is only the start; talent has to be managed. Managing committees well means:
 
@@ -955,7 +957,7 @@ ___
 | | | | | | ***Current*** |
 | 1 | 3 | 5/13/2026 | 6/15/2026 | Sarah | Have exterior light fixtures and electrical boxes painted |
 | 2 | 3 | 5/13/2026 | 6/15/2026 | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
-| 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 Windmill Lane |
+| 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 |
 | 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for CAI membership dues plus nominal amounts for educational events and publications. |
 | | | | | | |
 | | | | | | ***Standing*** |
@@ -964,15 +966,15 @@ ___
 | 21 | 5 | | monthly | Sarah + G&M Cmtee. | Walk-through inspection of neighborhood |
 | | | | | | |
 | | | | | | ***Completed*** |
-| 22 | 5 | | | Sarah | Deck constructed without AC application. Get AC application from 340. |
+| 22 | 5 | | | Sarah | Deck constructed without AC application. Get AC application from 340 Windmill Lane. |
 | 23 | 5 | | 3/10/2026 | Sarah | Lamps 28, 29, 34 out. Replace. |
-| 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 Wildflower Lane still not removed or replaced. Send notice if not corrected by 5/31. |
+| 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
 ___
 \newpage
 
 # Financial management and reserves{#financial_management}
 
-Sound financial management is among the most important responsibilities of a Board of Directors. The financial health of Redwood Acres directly affects the condition of our common areas, our ability to fulfill legal obligations, and ultimately the property values of every condominium unit in our community. This chapter provides an overview of our financial structure and the key practices we use to manage it well.
+Sound financial management is among the most important responsibilities of a Board of Directors. The financial health of Redwood Acres directly affects the condition of our common areas, our ability to fulfill legal obligations, and ultimately the property values of every home in our community. This chapter provides an overview of our financial structure and the key practices we use to manage it well.
 
 ## Our financial structure
 
@@ -983,7 +985,7 @@ Our finances are divided into two distinct pools, each serving a different purpo
 
 **Reserve funds** cover the cost of repairing, replacing, or restoring major components of our common areas — pavement, fencing, roofing, irrigation systems, lighting, and so on — that wear out over time and require periodic large-scale expenditure. Reserves are funded by a portion of the monthly assessment *set aside specifically for this purpose*.
 
-It is tempting — and legally questionable in many states — to treat reserve funds as a surplus or a buffer for operating shortfalls. They are not. Failing to fund reserves adequately is one of the most serious fiduciary failures a Board can make, and it is a condition that lenders and buyers scrutinize carefully when condominium units change hands.
+It is tempting — and legally questionable in many states — to treat reserve funds as a surplus or a buffer for operating shortfalls. They are not. Failing to fund reserves adequately is one of the most serious fiduciary failures a Board can make, and it is a condition that lenders and buyers scrutinize carefully when homes change hands.
 
 ## Our annual budget
 
@@ -994,7 +996,7 @@ A sound budget process includes:
 - **Review of actuals** — Compare each prior-year budget line against actual expenditures. Unexplained variances should be investigated before rolling numbers forward.
 - **Vendor contract review** — Confirm current contract amounts and anticipated increases, and solicit bids where contracts are expiring.
 - **Reserve contribution** — Determine the required annual deposit to reserves based on the current reserves study (see below). This is not discretionary; it is the amount necessary to keep reserves on a sound funding trajectory.
-- **Assessment calculation** — Divide total projected operating costs plus reserve contributions by 150 condominium units to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and California law before the new rate takes effect. 
+- **Assessment calculation** — Divide total projected operating costs plus reserve contributions by 150 homes to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and California law before the new rate takes effect. 
 
 Assessments are further discussed [here](#assessments_explan).
 
@@ -1004,7 +1006,7 @@ You'll notice the main budget table below is followed by two pie charts, importa
 
 Should we ever acquire additional assets such as carports, private roads, gates, elevators, or special mechanical systems, we should add dedicated lines for their recurring operating and repair costs, and ensure corresponding reserve components are included in the reserves study.
 
-(The format below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes=150; Monthly dues per home=650; 2026-2027 Assessment revenue estimate =1,170,000; Budget target=220,000)
+(The format below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes=150; Monthly dues per home=680; 2026-2027 Assessment revenue estimate =1,224,000; Budget target=220,000)
 
 ___
 \newpage
@@ -1063,11 +1065,20 @@ library(ggplot2)
 # Budget allocation percentages — keep these in sync with the budget table above
 budget_data <- data.frame(
   category = c(
-    "Corporate (insurance,\nadmin, legal)",
-    "Utilities\n(electric, water,\ngas, sewer, garbage)",
-    "Fixed Maintenance\n(landscape, pest,\npool, security)",
-    "Repairs/Supplies\n(roof, plumbing,\nelectrical, paving)",
-    "Reserves\n(replacement\nfund transfer)"
+    "Corporate (insurance,
+admin, legal)",
+    "Utilities
+(electric, water,
+gas, sewer, garbage)",
+    "Fixed Maintenance
+(landscape, pest,
+pool, security)",
+    "Repairs/Supplies
+(roof, plumbing,
+electrical, paving)",
+    "Reserves
+(replacement
+fund transfer)"
   ),
   pct = c(12, 34, 15, 6, 33)
 )
@@ -1113,7 +1124,8 @@ utils_data <- data.frame(
     "Sewer",
     "Garbage",
     "Gas",
-    "Telephone/\nInternet"
+    "Telephone/
+Internet"
   ),
   pct = c(18, 29, 24, 18, 9, 3)
 )
@@ -1265,7 +1277,7 @@ California Civil Code § 5600 requires Redwood Acres to levy regular and special
 
 Regarding limits on raising regular dues, California Civil Code § 5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year — and even that increase is permitted only if it is based on a budget that met the § 5300 distribution requirement. In other words, if we did not properly distribute the annual budget report, we cannot rely on the 20% board-only increase at all. Our own governing documents may set a stricter cap or add procedural steps, so we should follow whichever limit is more restrictive.
 
-In practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and any governing-document limit, and keep that basis clear in our meeting records. Because ours is a Condominium, we should also review our specific CC&Rs and bylaws for any additional voting or notice requirements that apply before an increase takes effect.
+In practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and any governing-document limit, and keep that basis clear in our meeting records. Because ours is a Homeowners Association, we should also review our specific CC&Rs and bylaws for any additional voting or notice requirements that apply before an increase takes effect.
 
 ### Special assessments
 
@@ -1319,11 +1331,11 @@ Example Monthly Income Statement for Redwood Acres{style align=center size=1.2em
 | ---: | ---- | ---: | ---: | ---: |
 | 4000 | Assessment income | 18,333 | 110,000 | 212,300 |
 | 4900 | Other income (interest, late fees, etc.) | 108 | 649 | 1,298 |
-|  | **Total income** | **18,442** | **110,649** | **213,598** |
+|  | **Total income** | **18,442** | **110,649** | **2,123,001,298** |
 | 5000-7999 | Operating expenses | (12,283) | (73,700) | (147,400) |
-|  | **Net operating surplus (deficit)** | **6,158** | **36,949** | **66,198** |
+|  | **Net operating surplus (deficit)** | **6,158** | **36,949** | **2,122,853,898** |
 | 9000 | Reserve transfer | (5,408) | (32,450) | (64,900) |
-|  | **Net after reserve transfer** | **750** | **4,499** | **1,298** |
+|  | **Net after reserve transfer** | **750** | **4,499** | **2,122,788,998** |
 
 <br>
 
@@ -1362,16 +1374,16 @@ Example Balance Sheet Snapshot for Redwood Acres{style align=center size=1.2em w
 | 1110 | Reserve cash | 142,780 |
 | 1200 | Accounts receivable | 1,467 |
 | 1300 | Prepaid expenses | 917 |
-|  | **Total assets** | **163,588** |
+|  | **Total assets** | **184,251,427,801,467** |
 |  | **Liabilities** |  |
 | 2100 | Accounts payable | 1,474 |
 | 2300 | Prepaid assessments | 3,300 |
-|  | **Total liabilities** | **4,774** |
+|  | **Total liabilities** | **14,743,300** |
 |  | **Equity / Fund balances** |  |
-| 3100 | Operating fund balance | 16,034 |
+| 3100 | Operating fund balance | 0 |
 | 3200 | Reserve fund balance | 142,780 |
-|  | **Total equity / fund balances** | **158,814** |
-|  | **Liabilities + equity** | **163,588** |
+|  | **Total equity / fund balances** | **0** |
+|  | **Liabilities + equity** | **NaN** |
 
 <br>
 
@@ -1508,7 +1520,7 @@ Few areas generate more friction between Boards and members than architectural r
 
 Our CC&Rs grant the Association authority over exterior modifications visible from common areas or neighboring properties. The purpose is not aesthetic policing for its own sake — it is to:
 
-- Protect property values across all 150 condominium units by maintaining a coherent appearance.
+- Protect property values across all 150 homes by maintaining a coherent appearance.
 - Prevent modifications that would damage common-area components or shift maintenance obligations onto the Association.
 - Ensure changes comply with city ordinances, building codes, and our governing documents.
 - Give members a predictable process so they know what is allowed and how to seek approval.
@@ -1916,7 +1928,7 @@ In an emergency, *information vacuum is filled by rumor*. Plan for fast, factual
 
 - Email blast or association-management software notification;
 - Posted notice at the clubhouse or other prominent common area;
-- Door hangers for issues affecting specific condominium units;
+- Door hangers for issues affecting specific homes;
 - Phone-tree for members without email;
 - Website update for members and prospective buyers.
 
@@ -1979,7 +1991,7 @@ Notice is a key part of making any vote count. When our governing documents or a
 
 Keeping an accurate, current record of each member's preferred delivery method is therefore essential to protecting the integrity of our elections and other member votes. Before any vote that requires individual notice, we should confirm that our delivery list is up to date and that every home in the association has been reached in the manner the law requires. Members set and update their delivery preferences under California Civil Code section 4041, so it is worth reminding members periodically to keep that information current with us.
 
-Because ours is a Condominium, these delivery obligations are governed by California Civil Code section 4040. Under that statute, when a provision of the Davis-Stirling Act requires us to deliver a document by "individual delivery" or "individual notice," we must deliver it using the preferred delivery method the member has specified under section 4041; if the member has not provided a valid delivery method, we deliver it by the default method the statute allows.
+Because ours is a Homeowners Association, these delivery obligations are governed by California Civil Code section 4040. Under that statute, when a provision of the Davis-Stirling Act requires us to deliver a document by "individual delivery" or "individual notice," we must deliver it using the preferred delivery method the member has specified under section 4041; if the member has not provided a valid delivery method, we deliver it by the default method the statute allows.
 
 ### At least three months before the meeting
 
@@ -2254,7 +2266,7 @@ Candidates for this year's elections include Greg McManus, Linda Olson and Jim B
 
 **Greg McManus** 620 Fountain Lane 
 
-I bought a condominium unit here at Redwood Acres in 2010 and have very much enjoyed living here. I have served on our Board for the past year and on the Architectural Committee for the two years preceding that. I am keenly interested in the appearance of our neighborhood and in maintaining the quality and uniqueness that attracted me here. As a Board member, I would continue to help the Board protect our property values and represent the interests of our community.
+I bought a home here at Redwood Acres in 2010 and have very much enjoyed living here. I have served on our Board for the past year and on the Architectural Committee for the two years preceding that. I am keenly interested in the appearance of our neighborhood and in maintaining the quality and uniqueness that attracted me here. As a Board member, I would continue to help the Board protect our property values and represent the interests of our community.
 
 **Linda Olson** 716 Fountain Lane 
 
@@ -2370,7 +2382,7 @@ California Civil Code § 5110 describes the Election Inspector(s) and their duti
 
 * Accept sealed ballots from members who present them at the Annual Meeting and then close the polls, as indicated on our Annual Meeting agenda.
 
-* Count and tabulate all votes and determine the results of the election. Having a prepared *Ballots Tabulation Worksheet* (see example on page 57 ) can facilitate this. (The Election Inspector(s) may decide to be assisted by other ballot counters who, themselves, must be independent third parties, unrelated to candidates or Board members and not employed by the Association.) The ballot counting and tabulating process shall occur only at the properly noticed Annual Meeting — no ballot may be opened prior to this — and the process may be witnessed by any member. However, to save time, verification of members' information and signature on the outer envelope may be done by the Election Inspector(s) prior to the meeting or ballot counting.
+* Count and tabulate all votes and determine the results of the election. Having a prepared a [*Ballots Tabulation Worksheet*](#ballot_tab_worksheet) can facilitate this. (The Election Inspector(s) may decide to be assisted by other ballot counters who, themselves, must be independent third parties, unrelated to candidates or Board members and not employed by the Association.) The ballot counting and tabulating process shall occur only at the properly noticed Annual Meeting — no ballot may be opened prior to this — and the process may be witnessed by any member. However, to save time, verification of members' information and signature on the outer envelope may be done by the Election Inspector(s) prior to the meeting or ballot counting.
 
 * Report the tabulated results of the election to the Board of Directors.
 
@@ -2578,7 +2590,7 @@ The budget was prepared using actual cost information from the Association's fin
 
 ### Reserves
 
-Healthy reserve balances play a crucial role in maintaining the property values of a Condominium. In addition to maintaining the appearance of our individual condominium units, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board's responsibility in managing your funds is to have funds available when needed — without accumulating excessive amounts of members' money in reserves.
+Healthy reserve balances play a crucial role in maintaining the property values of a Homeowners Association. In addition to maintaining the appearance of our individual homes, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board's responsibility in managing your funds is to have funds available when needed — without accumulating excessive amounts of members' money in reserves.
 
 We use a two-step process in determining the budget allocation for a particular reserve fund item, such as asphalt or lighting. First, the total amount needed for an item is calculated using the average of actual quotation information presented by companies that repair, replace or service the particular reserve fund item. Next, the incremental annual budget is determined by dividing the unfunded balance of the reserve needed by the number of years remaining prior to the planned repair, replacement or service.
 
@@ -2744,12 +2756,12 @@ c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 
 
 Notice date: [date of notice]
 
-To: [owner of condominium unit]
+To: [owner of home]
 Re: [alleged violation]
 
 Dear [owner of record:]
 
-The value of your condominium unit, one of your most important investments, can be affected significantly by the appearance of and activities around other condominium units in our neighborhood. That is why our CC&Rs (Covenants, Conditions and Restrictions ), which you agreed to abide by when purchasing your condominium unit, provides important means for protecting your investment — for preserving the quality of our environment and appearance of our neighborhood. It does this by requiring each of us to  comply with our rules and standards — created in a fair and open process in which all members may participate.
+The value of your home, one of your most important investments, can be affected significantly by the appearance of and activities around other homes in our neighborhood. That is why our CC&Rs (Covenants, Conditions and Restrictions ), which you agreed to abide by when purchasing your home, provides important means for protecting your investment — for preserving the quality of our environment and appearance of our neighborhood. It does this by requiring each of us to maintain our homes to certain standards and to  comply with our rules and standards — created in a fair and open process in which all members may participate.
 
 Your neighbors would appreciate your attention to the following. Please review your Residents' Handbook for a description of our  rules, architectural standards and approval procedures and take the steps indicated below:
 
@@ -2808,12 +2820,12 @@ c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 
 
 Notice date: [date of notice]
 
-To: [owner of condominium unit]
+To: [owner of home]
 Re: [alleged violation]
 
-A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you may have been required by California, Mountain View, and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R's, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
+A consequence of living in a high-density Homeowners Association is that some of our actions may affect others. Therefore, before purchasing your home, you may have been required by California, Mountain View, and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R's, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
 
-We each received a copy of our CC&Rs and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
+We each received a copy of our CC&Rs and Bylaws before purchasing our home s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your home.
 
 Just as each of us is legally obligated to abide by our rules, collectively we are obligated to enforce them. We have been trying very hard to meet our obligations but you must also do your part. On [date(s) previous notice(s) sent] we requested that you correct the problem described below. However, the violation remains uncorrected.
 
@@ -2852,12 +2864,12 @@ c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 
 
 Notice date: [date of notice]
 
-To: [owner of condominium unit]
+To: [owner of home]
 Re: [alleged violation]
 
-Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their condominium unit s. Therefore, our lenders, the California Department of Real Estate and the City of Mountain View required that certain protections against uncontrolled changes be provided, to run with the land as Covenants, Conditions and Restrictions (CC&Rs ). Article 8 of our CC&Rs prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
+Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their home s. Therefore, our lenders, the California Department of Real Estate and the City of Mountain View required that certain protections against uncontrolled changes be provided, to run with the land as Covenants, Conditions and Restrictions (CC&Rs ). Article 8 of our CC&Rs prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
 
-As part of the review process, a member must submit an application for approval of exterior modifications to a condominium unit. In addition to having been informed of this requirement before purchasing your condominium unit, you have since also received additional notices in the form of letters, AC guidelines, newsletter articles and your Residents' Handbook. Additionally, before purchasing your condominium unit, you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&Rs, rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On [date(s) previous notice(s) sent] we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your condominium unit exterior. We still have not received your completed application.
+As part of the review process, a member must submit an application for approval of exterior modifications to a home. In addition to having been informed of this requirement before purchasing your home, you have since also received additional notices in the form of letters, AC guidelines, newsletter articles and your Residents' Handbook. Additionally, before purchasing your home, you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&Rs, rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On [date(s) previous notice(s) sent] we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your home exterior. We still have not received your completed application.
 
 **IMPORTANT NOTICE:** Any or all of the following may be put into effect if we have not received your completed application within 15 days of the date at the top of this letter: Fines may be levied for each month during which an application has not been received: $40 1st mo., $80 2nd mo., $120 3rd mo., $160 4th mo., and $200 each month thereafter. A notice of non-compliance may be filed with the County Recorder against your property, possibly affecting its marketability. Injunctive relief may be sought through the court, forcing removal of modifications. As provided in the CC&Rs, you may bear the costs of any or all of these enforcement actions.
 
@@ -2891,16 +2903,16 @@ c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 
 ***Notice of hearing*** 
 Notice date: [date of notice]
 
-To: [owner of condominium unit]
+To: [owner of home]
 Re: [alleged violation]
 
-A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R's, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
+A consequence of living in a high-density Homeowners Association is that some of our actions may affect others. Therefore, before purchasing your home, you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R's, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
 
-We each received a copy of our CC&Rs and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
+We each received a copy of our CC&Rs and Bylaws before purchasing our home s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your home.
 
 Just as each of us is legally obligated to abide by our rules, collectively we are obligated to enforce them. We have been trying very hard to meet our obligations but you must also do your part. Although we have sent you notices to correct the problem described below, the violation remains uncorrected.
 
-**An Association rule or a provision of our governing documents may have been violated that relates to your condominium unit. You are requested to attend a hearing before the **Redwood Acres Homeowners Association ** Board of Directors to show why a fine should not be levied against your property or other penalties imposed for a violation described as follows:**
+**An Association rule or a provision of our governing documents may have been violated that relates to your home. You are requested to attend a hearing before the **Redwood Acres Homeowners Association ** Board of Directors to show why a fine should not be levied against your property or other penalties imposed for a violation described as follows:**
 
 [description of alleged violation(s)]
 
@@ -2945,7 +2957,7 @@ ___
 
 # Dispute resolution{#dispute_resolution}
 
-Disputes are inevitable in any community of 150 condominium units. Most dissolve quickly with patient, fair handling. The remainder — if not addressed through a sound process — can consume Board time, drain Association funds, and damage neighbor relationships for years. A documented dispute-resolution path protects everyone.
+Disputes are inevitable in any community of 150 homes. Most dissolve quickly with patient, fair handling. The remainder — if not addressed through a sound process — can consume Board time, drain Association funds, and damage neighbor relationships for years. A documented dispute-resolution path protects everyone.
 
 ## Three layers of resolution
 

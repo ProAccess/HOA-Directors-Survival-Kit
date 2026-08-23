@@ -38,7 +38,7 @@ This is why the library can be incomplete for a new jurisdiction and the app sti
 
 ### 5. A template pulls in a Context Entry with one function call
 
-Inside a template file, an author writes something like `[insert("meetings/open_meeting_notice")]` (older templates may show `contextTopic(...)` ). At generation time, the system resolves that topic key through the fallback chain above, and substitutes the winning Context Entry's text into the document. That is the entire mechanism that makes the same template produce different, jurisdiction-correct wording for a California HOA versus a Texas HOA.
+Inside a template file, an author writes something like `{contextTopic("meetings/open_meeting_notice")}`. At generation time, the system resolves that topic key through the fallback chain above, and substitutes the winning Context Entry's text into the document. That is the entire mechanism that makes the same template produce different, jurisdiction-correct wording for a California HOA versus a Texas HOA.
 
 ## How New Legal Content Actually Gets Into The System
 
@@ -72,7 +72,7 @@ Everything above is shared jurisdiction content, common to every HOA in that sta
 | Verify Source | The action that checks a source's citation/URL and produces suggested Context Entry updates for human review. |
 | Review record | The system's record of a suggested change and its human decision (accepted, rejected, deferred, etc.). |
 | Apply Accepted Text | The action that writes an accepted review decision into the actual Context Entry file used by templates. |
-| `insert()` / `contextTopic()` | The template function call that resolves and inserts a Context Entry by topic key at generation time. |
+| `contextTopic()` | The template function call that resolves and inserts a Context Entry by topic key at generation time. |
 | Governing-document override | An AI-extracted, HOA-specific customization from that HOA's own uploaded governing documents; highest priority, scoped to one association only. |
 
 ## Where To Go Next

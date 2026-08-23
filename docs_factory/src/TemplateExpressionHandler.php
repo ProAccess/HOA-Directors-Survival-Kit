@@ -50,6 +50,7 @@ class TemplateExpressionHandler
     private array $insertTraceBuffer = [];
     private ?GovdocModifiedService $govdocModifiedService = null;
     private ?CompositionLedger $compositionLedger = null;
+    private int $currentContextTopicHeadingLevel = 0; // Heading depth in effect immediately before the expression now being evaluated
 
     public function __construct()
     {
@@ -787,12 +788,78 @@ class TemplateExpressionHandler
     private function emitContextTopicContent(string $topicKey, string $jKey, string $tier, string $content): string
     {
         $content = $this->dropDanglingExpressionBraces($topicKey, $content);
+        $content = $this->shiftHeadingLevels($content, $this->currentContextTopicHeadingLevel);
 
         if ($this->compositionLedger === null || trim($content) === '') {
             return $content;
         }
 
         return $this->compositionLedger->recordEntry($topicKey, $jKey, $tier, $content);
+    }
+
+    /**
+     * Depth (1-6) of the nearest ATX heading ("#", "##", ...) found on its own line
+     * before $offset in $content, ignoring headings inside fenced code blocks.
+     * Returns 0 when no heading precedes the offset.
+     */
+    private function headingLevelBeforeOffset(string $content, int $offset): int
+    {
+        if ($offset <= 0) {
+            return 0;
+        }
+
+        $level = 0;
+        $runningOffset = 0;
+        $inFence = false;
+
+        foreach (preg_split('/\r\n|\n|\r/', $content) as $line) {
+            if ($runningOffset >= $offset) {
+                break;
+            }
+
+            $trimmed = ltrim($line);
+            if (str_starts_with($trimmed, '```') || str_starts_with($trimmed, '~~~')) {
+                $inFence = !$inFence;
+            } elseif (!$inFence && preg_match('/^(#{1,6})\s+\S/', $trimmed, $m)) {
+                $level = strlen($m[1]);
+            }
+
+            $runningOffset += strlen($line) + 1;
+        }
+
+        return $level;
+    }
+
+    /**
+     * Adds $shift to the depth of every ATX heading line in $content (capped at 6 #'s),
+     * so a Context Entry authored starting at "#" nests correctly under the heading level
+     * in effect at its insertion point. Headings inside fenced code blocks are left alone.
+     */
+    private function shiftHeadingLevels(string $content, int $shift): string
+    {
+        if ($shift <= 0 || trim($content) === '') {
+            return $content;
+        }
+
+        $lines = preg_split('/(\r\n|\n|\r)/', $content, -1, PREG_SPLIT_DELIM_CAPTURE);
+        $inFence = false;
+
+        for ($i = 0; $i < count($lines); $i += 2) {
+            $trimmed = ltrim($lines[$i]);
+            if (str_starts_with($trimmed, '```') || str_starts_with($trimmed, '~~~')) {
+                $inFence = !$inFence;
+                continue;
+            }
+            if ($inFence) {
+                continue;
+            }
+            if (preg_match('/^(\s*)(#{1,6})(\s+\S.*)$/', $lines[$i], $m)) {
+                $newDepth = min(6, strlen($m[2]) + $shift);
+                $lines[$i] = $m[1] . str_repeat('#', $newDepth) . $m[3];
+            }
+        }
+
+        return implode('', $lines);
     }
 
     /**
@@ -1223,6 +1290,8 @@ class TemplateExpressionHandler
                     error_log("INFO PROCESS TEMPLATE: Skipping facelift style marker: " . substr($expressionText, 0, 80));
                     continue;
                 }
+                // Context Entries with markdown headings are nested under whatever heading is in effect here.
+                $this->currentContextTopicHeadingLevel = $this->headingLevelBeforeOffset($content, $position);
                 $result = $this->evaluate($expressionText, $this->availableVariables);
 
                 if ($result['success']) {
@@ -1893,11 +1962,11 @@ class TemplateExpressionHandler
                 return $result['content'];
             } else {
                 error_log("Include file not found: {$result['error']}");
-                return "[Error: File not found - {$filename}]";
+                return '';
             }
         } catch (\Exception $e) {
             error_log("Exception in includeFile: " . $e->getMessage());
-            return "[Error: File access denied - {$filename}]";
+            return '';
         }
     }
 
