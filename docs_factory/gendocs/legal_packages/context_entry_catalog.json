@@ -163,8 +163,18 @@
                 "Discussion of limits, which are covered elsewhere."
             ]
         },
-        "corp_structure/entity_type": [],
-        "corp_structure/governing_hierarchy": [],
+        "corp_structure/entity_type": {
+            "entry_purpose": "Clarify corporate form and general governance consequences for directors and members.",
+            "target_length_words_max": 200,
+            "must_include": [
+                "jurisdiction-appropriate authority framing without undue repetition",
+                "plain-language general governance guidance",
+                "publication-ready prose suitable for direct insertion"
+            ]
+        },
+        "corp_structure/governing_hierarchy": {
+            "target_length_words_max": 150
+        },
         "corp_structure/quasi_government": [],
         "disclosures/annual_disclosure": [],
         "disclosures/assessment_disclosure": [],

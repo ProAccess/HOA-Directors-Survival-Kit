@@ -67,7 +67,7 @@ Debug log.txt
 *copy*.docx
 * copy.*
 *exper*.php
-*nocopy*/
+*nocopy*
 Debug*.txt
 .vscode/
 _notes/

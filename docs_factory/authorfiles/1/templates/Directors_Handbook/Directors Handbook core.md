@@ -68,12 +68,20 @@ Our Board is not a group of neighbors meeting informally to sort things out. We 
 
 That distinction matters most at the points where neighborly instincts and legal duty disagree — and they do, regularly. Directors have to hold both at once: keep the relationships warm, and enforce the rules uniformly. Strategies for navigating that tension appear below under *The social environment*.
 
+#### {assn_name} is a {assn_type}
+
+{contextTopic("corp_structure/entity_type")}
+
+#### Our governing hierarchy
+
+{contextTopic("corp_structure/governing_hierarchy")}
+
 ### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=4}
 
 ![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic adjust_frame_ht=-2}
-{contextTopic("corp_structure/quasi_government")}
-
 This hybrid character — part corporation, part mini-government — creates a genuinely complex legal environment. It is one of the strongest reasons every association should have an ongoing relationship with an attorney who specializes in common interest law.
+
+{contextTopic("corp_structure/quasi_government")}
 
 ### You are now a fiduciary
 
@@ -1603,7 +1611,7 @@ Appoint one or three Election Inspectors to oversee election fairness. Inspector
 
 ### At least forty-five days before the meeting
 
-The Nominating Committee completes its nominations and forwards any nominee statements to our {ifThen(!hasText(mg_type, "self"), mg_ref, "Secretary")} for inclusion in our [Annual Meeting and ballot announcement mailer](#elections_mailer_illus).
+The Nominating Committee completes its nominations and forwards any nominee statements to our {ifThen(!hasText(mg_type, "self"), mg_ref, "Secretary")} for inclusion in our [Annual Meeting and ballot announcement mailer](#elections_packet).
 
 ### At least thirty days before the meeting
 
@@ -1723,7 +1731,7 @@ Our Annual Meeting and ballot announcement mailer should include
   + A separate [ballot envelope](#elections_mailer_illus) must be included for the voter to enclose and seal the ballot. Such envelope must not contain any information that would allow identification of the voter.
   + A [return envelope](#elections_mailer_illus) must be provided for mailing the sealed ballot envelope back to the designated Election Inspector(s).
 
-![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){width=75% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=75% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 ___
 \newpage
 

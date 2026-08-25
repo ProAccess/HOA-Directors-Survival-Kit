@@ -2983,6 +2983,11 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
         } catch (Exception $e) {
             $fallbackReason = trim((string)$e->getMessage());
         }
+    } else {
+        $missing = [];
+        if (empty($ai_api_key)) $missing[] = 'AI API key';
+        if (empty($modelForLegal)) $missing[] = 'legal AI model';
+        $fallbackReason = 'AI generation is not configured for this request (missing ' . implode(' and ', $missing) . ').';
     }
 
     $deterministic = buildDeterministicRecommendation($previousText, $item, $sourcesConsulted, $rules);
@@ -3035,7 +3040,7 @@ function countDistinctTopicsWithEvidence(array $records): int
     return count($topics);
 }
 
-function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = '', string $runMode = 'full'): array
+function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = '', string $runMode = 'full', array $supersededRecords = []): array
 {
     global $ai_provider, $ai_model, $ai_legal_model, $ai_prompt_version;
 
@@ -3078,6 +3083,15 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
     $runMode = strtolower(trim($runMode));
     $runMode = in_array($runMode, ['full', 'synthesis_only', 'evidence_only'], true) ? $runMode : 'full';
     $processed = [];
+    $supersededByKey = [];
+    foreach ($supersededRecords as $supersededRecord) {
+        if (!is_array($supersededRecord)) continue;
+        if (strtolower(trim((string)($supersededRecord['record_stage'] ?? 'synthesis'))) !== 'synthesis') continue;
+        $supersededTopic = trim((string)($supersededRecord['entity']['topic_key'] ?? ''));
+        if ($supersededTopic === '') continue;
+        $supersededContext = normalizeContextKey((string)($supersededRecord['context_key'] ?? ''));
+        $supersededByKey[$supersededTopic . '|' . $supersededContext] = $supersededRecord;
+    }
     if (!empty($existingRun['records']) && is_array($existingRun['records'])) {
         // Keep the most recently reviewed/checked record per topic key + source index.
         $deduped = dedupeCheckRecordsByTopicKey($existingRun['records']);
@@ -3288,6 +3302,9 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
 
         $recommendation = buildRecommendationWithClaudeFallback($previousText, $item, $sourcesConsulted, $rules, $recommendationContext);
         $recommendedTextClean = stripAuthorityUpdateGuidanceNotesFromEntry((string)($recommendation['text'] ?? ''));
+        $supersededRecord = $supersededByKey[(string)$item['topic_key'] . '|' . $effectiveContextKey] ?? null;
+        $supersededText = is_array($supersededRecord) ? trim((string)($supersededRecord['recommended_text'] ?? '')) : '';
+        $reviewPreviousText = $supersededText !== '' ? $supersededText : $previousText;
 
         $checkedAt = date('c');
         $recordId = 'chk_' . substr(hash('sha256', $jKey . '|' . $layer . '|' . $item['topic_key'] . '|' . $type . '|' . microtime(true)), 0, 20);
@@ -3305,7 +3322,9 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
                 'path' => (string)$item['full_path'],
             ],
             'sources_consulted' => $sourcesConsulted,
-            'previous_text' => $previousText,
+            'previous_text' => $reviewPreviousText,
+            'canonical_text' => $previousText,
+            'superseded_record_id' => is_array($supersededRecord) ? (string)($supersededRecord['record_id'] ?? '') : '',
             'recommended_text' => $recommendedTextClean,
             'accepted_text' => $recommendedTextClean,
             'context_entry_parameters' => (array)($recommendationContext['context_entry_parameters'] ?? []),
@@ -4324,10 +4343,14 @@ switch ($action) {
                 $runMode = 'full';
             }
             $forceRun = !empty($params['force']);
+            $requireAi = !empty($params['require_ai']);
             $verifyAllRequested = !empty($params['verify_all']);
 
             if ($layer === 'system') requireSystemLegalMaint();
             if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            if ($requireAi && empty($ai_api_key)) {
+                jsonExit(['error' => 'Force regeneration requires AI_API_KEY to be configured for this web request.'], 503);
+            }
             if ($topicKey !== '' && !preg_match('/^[a-z0-9_-]+\/[a-z0-9_-]+$/', $topicKey)) {
                 jsonExit(['error' => 'Invalid topic_key format.'], 400);
             }
@@ -4467,7 +4490,25 @@ switch ($action) {
             }
 
             $records = [];
-            if (!$verifyAll && $sourceIndex !== null && !empty($previousRunSnapshot['records']) && is_array($previousRunSnapshot['records'])) {
+            $supersededRecords = [];
+            if ($forceRun && !empty($previousRunSnapshot['records']) && is_array($previousRunSnapshot['records'])) {
+                foreach ($previousRunSnapshot['records'] as $existingRecord) {
+                    if (!is_array($existingRecord)) continue;
+                    $existingStage = strtolower(trim((string)($existingRecord['record_stage'] ?? 'synthesis')));
+                    $existingTopicKey = trim((string)($existingRecord['entity']['topic_key'] ?? ''));
+                    $existingContextKey = normalizeContextKey((string)($existingRecord['context_key'] ?? ''));
+                    $isInForcedScope = $existingStage === 'synthesis'
+                        && $existingContextKey === $contextKey
+                        && ($topicKey === '' || $existingTopicKey === $topicKey)
+                        && ($scopeCategory === 'all' || str_starts_with($existingTopicKey, $scopeCategory . '/'));
+
+                    if ($isInForcedScope) {
+                        $supersededRecords[] = $existingRecord;
+                    } else {
+                        $records[] = $existingRecord;
+                    }
+                }
+            } elseif (!$verifyAll && $sourceIndex !== null && !empty($previousRunSnapshot['records']) && is_array($previousRunSnapshot['records'])) {
                 foreach ($previousRunSnapshot['records'] as $existingRecord) {
                     if (!is_array($existingRecord)) continue;
                     $existingRecordSourceIndex = isset($existingRecord['source_index']) && is_numeric($existingRecord['source_index']) ? (int)$existingRecord['source_index'] : null;
@@ -4497,7 +4538,8 @@ switch ($action) {
                         $sourceContextToRun,
                         $strictSourceMatch,
                         $contextKey,
-                        $runMode
+                        $runMode,
+                        $supersededRecords
                     );
                     $records = $result['records'] ?? $records;
                     $totalCount += (int)($result['total_count'] ?? 0);

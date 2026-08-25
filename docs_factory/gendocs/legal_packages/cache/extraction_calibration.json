@@ -769,6 +769,47 @@
                     "at": "2026-08-03T20:35:45+00:00"
                 }
             ]
+        },
+        "anthropic|claude-opus-4-7|recommendation": {
+            "samples": [
+                {
+                    "flow": "recommendation",
+                    "attempt": 1,
+                    "ok": false,
+                    "truncated": false,
+                    "base_len": 2463,
+                    "output_tokens": 0,
+                    "tokens_per_base_char": 0,
+                    "duration_ms": 1128,
+                    "at": "2026-08-24T22:11:37+00:00"
+                }
+            ]
+        },
+        "anthropic|claude-opus-5|recommendation": {
+            "samples": [
+                {
+                    "flow": "recommendation",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2463,
+                    "output_tokens": 1602,
+                    "tokens_per_base_char": 0.65043,
+                    "duration_ms": 18652,
+                    "at": "2026-08-24T22:28:33+00:00"
+                },
+                {
+                    "flow": "recommendation",
+                    "attempt": 2,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2463,
+                    "output_tokens": 519,
+                    "tokens_per_base_char": 0.21072,
+                    "duration_ms": 6670,
+                    "at": "2026-08-24T22:28:40+00:00"
+                }
+            ]
         }
     }
 }

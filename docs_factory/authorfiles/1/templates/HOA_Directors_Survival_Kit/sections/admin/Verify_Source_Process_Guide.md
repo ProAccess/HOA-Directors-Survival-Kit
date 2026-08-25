@@ -1,17 +1,20 @@
 # Verify Source Process Guide
 
 ## Purpose
+
 This guide explains how the Sources tab `Verify Source` action builds its topic list, why topic overlap across sources is expected, and what steps are required to make accepted updates live for template `contextTopic()` resolution.
 
 This document is part of the Jurisdiction Context Engine documentation set.
 
 ## Short Answer To The Observed Behavior
-Seeing the same topic (for example `corp_structure/quasi_government`) under multiple California citations is expected.
+
+Seeing the same topic (for example `corp_structure/quasi_government` ) under multiple California citations is expected.
 
 `Verify Source` is not a one-source-to-one-topic mapping. It is a source-scoped relevance pass that can match the same topic from multiple citations when those citations contain overlapping legal context terms or when explicit topic hints are shared.
 
 ## End-To-End Flow (Verify Source)
-`Verify Source` is handled by `runSourceValidityCheck` in `docs_factory/utilities/legal_maint.php`.
+
+`Verify Source` is handled by `runSourceValidityCheck` in `docs_factory/utilities/legal_maint.php` .
 
 At a high level, the pipeline is:
 
@@ -23,27 +26,29 @@ At a high level, the pipeline is:
 6. Save run records with decision state `deferred` (Pending)
 
 ## What Determines The Topic List For One Source
+
 For a `Verify Source` click on one source row:
 
 1. The system identifies that source by `source_index`.
 2. It computes a `sourceContext` string from source fields (citation, notes, url).
 3. It runs topic filtering in this order:
 
-- If source has explicit `topic_keys[]` in `rules.json`:
-  - Only those exact topics are considered.
-- Else:
-  - Topic candidates are scored against source context tokens and statute-like markers.
-  - In strict source mode for single-source runs, only positively matched topics are kept (`source_match_score > 0`).
+* If source has explicit `topic_keys[]` in `rules.json`:
+  + Only those exact topics are considered.
+* Else:
+  + Topic candidates are scored against source context tokens and statute-like markers.
+  + In strict source mode for single-source runs, only positively matched topics are kept (`source_match_score > 0`).
 
 Because legal citations often share vocabulary (board authority, procedural standards, governance terms), one topic can score as relevant for multiple sources.
 
 ## Why Overlap Across Different California Citations Happens
+
 Using these examples:
 
-- `California Civil Code §4000 et seq.`
-- `California Civil Code §4040`
-- `California Civil Code §4765`
-- `California Civil Code §4935`
+* `California Civil Code §4000 et seq.`
+* `California Civil Code §4040`
+* `California Civil Code §4765`
+* `California Civil Code §4935`
 
 The same topic can appear in multiple source result sets because:
 
@@ -54,53 +59,58 @@ The same topic can appear in multiple source result sets because:
 Important: deduping is per topic per source index, not globally across all sources.
 
 ## Why One Source Shows 1 Topic While Another Shows 12
+
 Typical reasons:
 
 1. Richness of source text context:
-- A narrow citation string yields fewer matched tokens.
-- A citation with richer notes/url context can match many topics.
+* A narrow citation string yields fewer matched tokens.
+* A citation with richer notes/url context can match many topics.
 
 2. Explicit topic hints:
-- If `topic_keys[]` is present for a source, it can tightly constrain or broaden selection depending on the list.
+* If `topic_keys[]` is present for a source, it can tightly constrain or broaden selection depending on the list.
 
 3. Strict source filtering:
-- Single-source verification keeps only positive-score matches.
-- Different source context strings naturally produce different positive sets.
+* Single-source verification keeps only positive-score matches.
+* Different source context strings naturally produce different positive sets.
 
 ## Decision State And Review Queue
-After `Verify Source`, records are created with decision `deferred` (Pending) and shown for review.
+
+After `Verify Source` , records are created with decision `deferred` (Pending) and shown for review.
 
 A record is only a recommendation until reviewed.
 
 Review actions:
 
-- `accepted`
-- `accepted_with_edits`
-- `rejected`
-- `deferred`
+* `accepted`
+* `accepted_with_edits`
+* `rejected`
+* `deferred`
 
 ## Critical Step: Making Accepted Changes Live
-Accepting in the Review modal does not by itself update the file used by `contextTopic()`.
+
+Accepting in the Review modal does not by itself update the file used by `contextTopic()` .
 
 You must click:
 
-`Apply Accepted Text`
+ `Apply Accepted Text`
 
 in the results panel.
 
-That action writes accepted text to canonical Context Entry files (`.md`) under the selected layer and jurisdiction, then bumps package metadata.
+That action writes accepted text to canonical Context Entry files ( `.md` ) under the selected layer and jurisdiction, then bumps package metadata.
 
 Without this apply step, template preview may continue showing previous file content.
 
 ## Layer Awareness (System vs Author)
-`Verify Source`, review decisions, and apply operations run against the selected Sources layer:
 
-- `system` layer updates system legal package files
-- `author` layer updates author legal package files
+`Verify Source` , review decisions, and apply operations run against the selected Sources layer:
+
+* `system` layer updates system legal package files
+* `author` layer updates author legal package files
 
 If your template runtime resolves from a different layer than the one you updated, you may not see expected text changes.
 
 ## Practical Troubleshooting Checklist
+
 If a topic appears unchanged after review:
 
 1. Confirm you clicked `Apply Accepted Text`.
@@ -110,6 +120,7 @@ If a topic appears unchanged after review:
 5. Verify the topic key is exactly the one used in `contextTopic("...")`.
 
 ## Notes On Current Design
+
 Current behavior intentionally permits a topic to be reviewed from multiple source perspectives. This supports evidence triangulation rather than forcing a single citation-to-topic ownership model.
 
 If desired in the future, stricter source-to-topic constraints can be implemented by increasing use of source `topic_keys[]` and/or by tightening source token scoring thresholds.

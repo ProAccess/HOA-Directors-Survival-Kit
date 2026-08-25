@@ -1,10 +1,10 @@
 {
-    "run_id": "run_a9561877b36ea41b",
-    "checked_at": "2026-08-03T20:34:14+00:00",
+    "run_id": "run_58143b43cf8e79ff",
+    "checked_at": "2026-08-24T22:28:09+00:00",
     "jurisdiction": "us/ca",
     "level": "system",
-    "category": "enforcement",
-    "topic_key": "enforcement/adrs",
+    "category": "corp_structure",
+    "topic_key": "corp_structure/entity_type",
     "source_index": null,
     "context_key": "",
     "record_count": 1,
@@ -13,22 +13,22 @@
     "status": "completed",
     "records": [
         {
-            "record_id": "chk_96089b0312659f6ae523",
+            "record_id": "chk_1f4db1e88c8ae1605d36",
             "record_stage": "synthesis",
             "source_index": null,
             "context_key": "",
-            "checked_at": "2026-08-03T20:35:45+00:00",
+            "checked_at": "2026-08-24T22:28:40+00:00",
             "jurisdiction": "us/ca",
             "level": "system",
             "entity": {
                 "type": "context_entry",
-                "topic_key": "enforcement/adrs",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/enforcement/adrs.md"
+                "topic_key": "corp_structure/entity_type",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/corp_structure/entity_type.md"
             },
             "sources_consulted": [
                 {
                     "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 0,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
                     "change_effective_date": "2025-01-01",
@@ -36,7 +36,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 1,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -44,7 +44,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 2,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -52,7 +52,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74935 (Executive Sessions)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 3,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4935&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -60,7 +60,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75100 et seq. (Elections)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 4,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5100&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -68,7 +68,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75200 et seq. (Member Record Inspection)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 5,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5200&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -76,7 +76,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75300 (Annual Budget Report)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 6,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5300&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -84,7 +84,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75310 (Annual Policy Statement)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 7,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5310&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -92,7 +92,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75855 (Discipline procedures and notice)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 8,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5855&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -100,7 +100,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75900 et seq. (Internal Dispute Resolution)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 9,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5900&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -108,7 +108,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75925 et seq. (Pre-litigation ADR; Request for Resolution)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 10,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5925&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -116,7 +116,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75965 (ADR notice in annual policy statement)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 11,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5965&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -124,7 +124,7 @@
                 },
                 {
                     "citation": "California Corporations Code \u00a77210 et seq. (Nonprofit Mutual Benefit Corporations)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 12,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7210&lawCode=CORP",
                     "change_effective_date": "2025-01-01",
@@ -132,7 +132,7 @@
                 },
                 {
                     "citation": "California Corporations Code \u00a77231 (Director duty of care and business judgment protection)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 13,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231&lawCode=CORP",
                     "change_effective_date": "2025-01-01",
@@ -140,7 +140,7 @@
                 },
                 {
                     "citation": "California Evidence Code \u00a7\u00a71115-1128 (Mediation confidentiality)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 14,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1115&lawCode=EVID",
                     "change_effective_date": "2025-01-01",
@@ -148,7 +148,7 @@
                 },
                 {
                     "citation": "California Code of Civil Procedure \u00a7\u00a71285 et seq. (Confirmation of arbitration awards)",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 15,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1285&lawCode=CCP",
                     "change_effective_date": "2025-01-01",
@@ -156,42 +156,39 @@
                 },
                 {
                     "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
-                    "consulted_at": "2026-08-03T20:34:14+00:00",
+                    "consulted_at": "2026-08-24T22:28:09+00:00",
                     "source_index": 16,
                     "url": "https://scocal.stanford.edu/opinion/lamden-v-la-jolla-shores-clubdominium-homeowners-association-31613",
                     "change_effective_date": "2025-01-01",
                     "notes": "California Supreme Court \u2014 judicial deference to HOA board decisions on ordinary maintenance matters."
                 }
             ],
-            "previous_text": "Alternative Dispute Resolution (ADR) for {assn_name} is governed by California Civil Code \u00a7\u00a75925\u20135965. These sections impose a *pre-litigation ADR requirement* for certain civil actions between the association and a member, and they are distinct from the Internal Dispute Resolution (IDR) procedures of \u00a7\u00a75900\u20135920.\n\n*What \"ADR\" means (\u00a75925).* The statute defines ADR as mediation, arbitration, conciliation, or another nonjudicial procedure involving a neutral party in the decision-making process. The ADR chosen may be binding or nonbinding, as the parties agree.\n\n*Covered claims (\u00a75925 and \u00a75930).* The pre-litigation ADR requirement applies to an \"enforcement action\" \u2014 a civil action in which declaratory, injunctive, or writ relief is sought in connection with enforcement of the governing documents, the Davis-Stirling Act, or the Nonprofit Mutual Benefit Corporation Law. It applies in either direction (association-vs.-member or member-vs.-association). Under \u00a75930, ADR is not required where the amount in controversy exceeds the small-claims jurisdictional limit or where the action is filed in small claims court, and certain other categories are excluded. (Note that this is different from an internal $10,000 damages cutoff; the exclusion is tied to the small-claims jurisdictional limit.)\n\n*Mechanics of the Request for Resolution (\u00a75935).* Before filing an enforcement action, the prospective plaintiff must serve a written *Request for Resolution* on the prospective defendant. The Request must include a brief description of the dispute, a request for ADR, and a notice that the party receiving it has 30 days to respond or the request is deemed rejected. If a member is the prospective defendant, the Request must include a copy of \u00a7\u00a75925\u20135965. The recipient's failure to respond within 30 days is deemed a rejection. If the Request is accepted, ADR must be completed within 90 days of acceptance, unless the parties agree in writing to extend that period.\n\n*Form and cost of ADR (\u00a75940).* The parties agree on the form of ADR and select the neutral. ADR is nonbinding unless the parties expressly agree in writing to binding arbitration. Unless the parties agree otherwise, they share the costs of ADR equally.\n\n*Effect of filing (\u00a75950 and \u00a75960).* When filing an enforcement action governed by these sections, the party must file with the complaint a *",
-            "recommended_text": "Alternative dispute resolution (\"ADR\") at {assn_name} is governed by California Civil Code \u00a7\u00a75925\u20135965, which impose a *pre-litigation ADR requirement* on certain civil actions between our association and a member. These rules are separate from the internal dispute resolution (\"meet and confer\") procedures of \u00a7\u00a75900\u20135920, which give a member and the board a no-cost way to work a disagreement out in-house before anyone looks outward.\n\n*What \"ADR\" means (\u00a75925).* ADR is mediation, arbitration, conciliation, or another nonjudicial procedure that involves a neutral party in the decision-making process. The form chosen may be binding or nonbinding, with the voluntary consent of the parties.\n\n*Covered claims (\u00a7\u00a75925, 5930).* An \"enforcement action\" is a civil action or proceeding \u2014 other than a cross-complaint \u2014 for enforcement of the Davis-Stirling Act, the Nonprofit Mutual Benefit Corporation Law, or our governing documents. Neither our association nor a member may file such an action in superior court unless the parties have first endeavored to submit the dispute to ADR. The requirement reaches actions solely for declaratory, injunctive, or writ relief, or for that relief together with a claim for monetary damages not exceeding the small claims jurisdictional limits stated in Code of Civil Procedure \u00a7\u00a7116.220 and 116.221. It does not apply to a small claims action and, except as otherwise provided by law, does not apply to an assessment dispute.\n\n*The Request for Resolution (\u00a75935).* Before filing, the prospective plaintiff serves a written *Request for Resolution* on the other party. It must include a brief description of the dispute, a request for ADR, and a notice that the recipient has 30 days to respond or the request is deemed rejected. If the recipient is a member, a copy of this article (\u00a7\u00a75925\u20135965) must be included. Silence for 30 days counts as rejection. If the request is accepted, ADR must be completed within 90 days after acceptance unless the parties extend that period by written stipulation. The parties select the format and the neutral, and they bear the costs of the ADR.\n\n*Tolling and filing (\u00a7\u00a75945, 5950).* Serving a Request for Resolution before the applicable limitations period expires tolls that period during the 30-day response window and, if ADR is accepted, while ADR is conducted. When the enforcement action is filed, the filing party must file a certificate with the initial pleading stating that ADR was completed, that another party did not accept the terms offered for ADR, or that preliminary or temporary injunctive relief is necessary. Omitting the certificate is grounds for a demurrer or motion to strike.\n\n*After filing (\u00a7\u00a75955, 5960).* The parties may stipulate to send a filed case to ADR, and the action is stayed while that occurs. Where attorney's fees may be awarded under \u00a75975(c), the court may consider whether a party's refusal to participate in ADR before filing was reasonable.\n\n*Annual notice (\u00a7\u00a75310(a)(6), 5965).* We must annually give members a summary of this article that specifically references it, in our annual policy statement, including this statutory language:\n\n\"Failure of a member of the association to comply with the alternative dispute resolution requirements of Section 5930 of the Civil Code may result in the loss of the member's right to sue the association or another member of the association regarding enforcement of the governing documents or the applicable law.\"",
-            "accepted_text": "Alternative dispute resolution (\"ADR\") at {assn_name} is governed by California Civil Code \u00a7\u00a75925\u20135965, which impose a *pre-litigation ADR requirement* on certain civil actions between our association and a member. These rules are separate from the internal dispute resolution (\"meet and confer\") procedures of \u00a7\u00a75900\u20135920, which give a member and the board a no-cost way to work a disagreement out in-house before anyone looks outward.\n\n*What \"ADR\" means (\u00a75925).* ADR is mediation, arbitration, conciliation, or another nonjudicial procedure that involves a neutral party in the decision-making process. The form chosen may be binding or nonbinding, with the voluntary consent of the parties.\n\n*Covered claims (\u00a7\u00a75925, 5930).* An \"enforcement action\" is a civil action or proceeding \u2014 other than a cross-complaint \u2014 for enforcement of the Davis-Stirling Act, the Nonprofit Mutual Benefit Corporation Law, or our governing documents. Neither our association nor a member may file such an action in superior court unless the parties have first endeavored to submit the dispute to ADR. The requirement reaches actions solely for declaratory, injunctive, or writ relief, or for that relief together with a claim for monetary damages not exceeding the small claims jurisdictional limits stated in Code of Civil Procedure \u00a7\u00a7116.220 and 116.221. It does not apply to a small claims action and, except as otherwise provided by law, does not apply to an assessment dispute.\n\n*The Request for Resolution (\u00a75935).* Before filing, the prospective plaintiff serves a written *Request for Resolution* on the other party. It must include a brief description of the dispute, a request for ADR, and a notice that the recipient has 30 days to respond or the request is deemed rejected. If the recipient is a member, a copy of this article (\u00a7\u00a75925\u20135965) must be included. Silence for 30 days counts as rejection. If the request is accepted, ADR must be completed within 90 days after acceptance unless the parties extend that period by written stipulation. The parties select the format and the neutral, and they bear the costs of the ADR.\n\n*Tolling and filing (\u00a7\u00a75945, 5950).* Serving a Request for Resolution before the applicable limitations period expires tolls that period during the 30-day response window and, if ADR is accepted, while ADR is conducted. When the enforcement action is filed, the filing party must file a certificate with the initial pleading stating that ADR was completed, that another party did not accept the terms offered for ADR, or that preliminary or temporary injunctive relief is necessary. Omitting the certificate is grounds for a demurrer or motion to strike.\n\n*After filing (\u00a7\u00a75955, 5960).* The parties may stipulate to send a filed case to ADR, and the action is stayed while that occurs. Where attorney's fees may be awarded under \u00a75975(c), the court may consider whether a party's refusal to participate in ADR before filing was reasonable.\n\n*Annual notice (\u00a7\u00a75310(a)(6), 5965).* We must annually give members a summary of this article that specifically references it, in our annual policy statement, including this statutory language:\n\n\"Failure of a member of the association to comply with the alternative dispute resolution requirements of Section 5930 of the Civil Code may result in the loss of the member's right to sue the association or another member of the association regarding enforcement of the governing documents or the applicable law.\"",
+            "previous_text": "{assn_name} is a {assn_type}, which under California law makes us a common interest development governed by the Davis-Stirling Common Interest Development Act (Civil Code \u00a74000 and following). {ifThenElse(incorporated, \"We are also incorporated, so the Nonprofit Mutual Benefit Corporation Law (Corporations Code \u00a77110 and following) governs our corporate side.\", \"We are not incorporated, so the Nonprofit Mutual Benefit Corporation Law does not supply our internal governance rules; our authority comes from Davis-Stirling and from our own governing documents.\")}\n\nKnowing which body of law answers which question saves the board considerable time. Davis-Stirling is the community rulebook: assessments, elections, open meetings, member records, architectural review, and enforcement all start there. {ifThenElse(incorporated, \"The Corporations Code is the corporate rulebook: how directors are seated and removed, what officers may sign, indemnification of volunteers, and our filings with the Secretary of State. When a Davis-Stirling provision speaks directly to a common interest development question, follow it; it is the more specific law, written for communities like ours.\", \"Because we are unincorporated, questions that a corporate statute would otherwise answer \u2014 officer authority, indemnification, and similar internal matters \u2014 are answered by our governing documents instead. That makes the precision of those documents especially important to us.\")}\n\n*Mutual benefit, not charity.* {ifThen(incorporated, \"A mutual benefit corporation exists to serve its members rather than the general public. \")}We are not a charitable organization, and we are not a public agency. We collect assessments to maintain and operate property for the benefit of our own owners. That distinction matters when a member proposes donating association funds to an outside cause, when someone asks whether a payment to us is tax-deductible, or when a resident assumes that public-agency rules such as open-records laws apply to us. Generally, they do not.\n\n*The practical takeaway.* Our legal form is settled; what varies is which rulebook governs a given decision. When a question touches both community operations and corporate mechanics \u2014 removing a director mid-term is the classic example \u2014 the answer usually depends on reading Davis-Stirling and our own documents together, so bring that kind of question to association counsel before acting rather than afterward.",
+            "canonical_text": "{assn_name} is a {assn_type}, which under California law makes us a common interest development governed by the Davis-Stirling Common Interest Development Act (Civil Code \u00a74000 and following). {ifThenElse(incorporated, \"We are also incorporated, so the Nonprofit Mutual Benefit Corporation Law (Corporations Code \u00a77110 and following) governs our corporate side.\", \"We are not incorporated, so the Nonprofit Mutual Benefit Corporation Law does not supply our internal governance rules; our authority comes from Davis-Stirling and from our own governing documents.\")}\n\nKnowing which body of law answers which question saves the board considerable time. Davis-Stirling is the community rulebook: assessments, elections, open meetings, member records, architectural review, and enforcement all start there. {ifThenElse(incorporated, \"The Corporations Code is the corporate rulebook: how directors are seated and removed, what officers may sign, indemnification of volunteers, and our filings with the Secretary of State. When a Davis-Stirling provision speaks directly to a common interest development question, follow it; it is the more specific law, written for communities like ours.\", \"Because we are unincorporated, questions that a corporate statute would otherwise answer \u2014 officer authority, indemnification, and similar internal matters \u2014 are answered by our governing documents instead. That makes the precision of those documents especially important to us.\")}\n\n*Mutual benefit, not charity.* {ifThen(incorporated, \"A mutual benefit corporation exists to serve its members rather than the general public. \")}We are not a charitable organization, and we are not a public agency. We collect assessments to maintain and operate property for the benefit of our own owners. That distinction matters when a member proposes donating association funds to an outside cause, when someone asks whether a payment to us is tax-deductible, or when a resident assumes that public-agency rules such as open-records laws apply to us. Generally, they do not.\n\n*The practical takeaway.* Our legal form is settled; what varies is which rulebook governs a given decision. When a question touches both community operations and corporate mechanics \u2014 removing a director mid-term is the classic example \u2014 the answer usually depends on reading Davis-Stirling and our own documents together, so bring that kind of question to association counsel before acting rather than afterward.",
+            "superseded_record_id": "chk_5e27e3c62270f57b5728",
+            "recommended_text": "{assn_name} is a {assn_type}, making us a common interest development governed by the Davis-Stirling Common Interest Development Act (Civil Code \u00a74000 et seq.). {ifThenElse(incorporated, \"We are also a nonprofit mutual benefit corporation, so the Nonprofit Mutual Benefit Corporation Law (Corporations Code \u00a77110 et seq.) governs our corporate side.\", \"We are not incorporated, so our internal mechanics come from Davis-Stirling and our own governing documents rather than from corporate statute.\")}\n\nDavis-Stirling governs community operations: secret-ballot elections (\u00a75100), open and executive session meetings (\u00a74935), record inspection (\u00a75200), the annual budget report (\u00a75300) and annual policy statement (\u00a75310), architectural review (\u00a74765), discipline notice (\u00a75855), and internal dispute resolution and pre-litigation ADR (\u00a7\u00a75900, 5925). {ifThenElse(incorporated, \"The Corporations Code supplies corporate mechanics, including director standards of conduct (\u00a77231) and our Secretary of State filings.\", \"Officer authority, indemnification, and similar internal matters rest on our governing documents, so their precision matters greatly.\")}\n\nWe exist to serve our members, not the general public. We are neither a charity nor a public agency, so public-records rules generally do not reach us and assessments are not charitable gifts.\n\nWhen a question spans both community operations and corporate mechanics \u2014 mid-term removal of a director is the classic example \u2014 read Davis-Stirling and our documents together, and consult association counsel before acting.",
+            "accepted_text": "{assn_name} is a {assn_type}, making us a common interest development governed by the Davis-Stirling Common Interest Development Act (Civil Code \u00a74000 et seq.). {ifThenElse(incorporated, \"We are also a nonprofit mutual benefit corporation, so the Nonprofit Mutual Benefit Corporation Law (Corporations Code \u00a77110 et seq.) governs our corporate side.\", \"We are not incorporated, so our internal mechanics come from Davis-Stirling and our own governing documents rather than from corporate statute.\")}\n\nDavis-Stirling governs community operations: secret-ballot elections (\u00a75100), open and executive session meetings (\u00a74935), record inspection (\u00a75200), the annual budget report (\u00a75300) and annual policy statement (\u00a75310), architectural review (\u00a74765), discipline notice (\u00a75855), and internal dispute resolution and pre-litigation ADR (\u00a7\u00a75900, 5925). {ifThenElse(incorporated, \"The Corporations Code supplies corporate mechanics, including director standards of conduct (\u00a77231) and our Secretary of State filings.\", \"Officer authority, indemnification, and similar internal matters rest on our governing documents, so their precision matters greatly.\")}\n\nBelow you will read about specific topics and related requirements. Strap in!",
             "context_entry_parameters": {
+                "entry_purpose": "Clarify corporate form and general governance consequences for directors and members.",
+                "target_length_words_max": 200,
                 "must_include": [
-                    "jurisdiction-appropriate authority framing",
-                    "plain-language, easily understood governance guidance",
-                    "brief allusion to internal dispute resolution in context of dispute resolution process",
-                    "any related notice text mandated by statute, with citation"
-                ],
-                "must_avoid": [
-                    "legal advice phrasing",
-                    "fabricated citations",
-                    "dangling conditional clauses",
-                    "detailed discussion of internal dispute resolution"
+                    "jurisdiction-appropriate authority framing without undue repetition",
+                    "plain-language general governance guidance",
+                    "publication-ready prose suitable for direct insertion"
                 ]
             },
             "risk_classification": "substantive",
-            "confidence": 0.75,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. Current text was detected as truncated, so completion was required.",
+            "confidence": 0.5,
+            "decision": "accepted_with_edits",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
                 "role": "author"
             },
-            "reviewed_at": "2026-08-03T20:35:59+00:00",
+            "reviewed_at": "2026-08-24T22:36:37+00:00",
             "provider": "anthropic",
-            "model": "claude-opus-4-8",
+            "model": "claude-opus-5",
             "prompt_version": "1.0",
             "token_usage": {
                 "input_tokens": 0,
@@ -206,12 +203,12 @@
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
             ],
-            "applied_at": "2026-08-03T20:36:38+00:00",
+            "applied_at": "2026-08-24T22:38:10+00:00",
             "applied_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com"
             }
         }
     ],
-    "updated_at": "2026-08-03T20:35:45+00:00"
+    "updated_at": "2026-08-24T22:28:40+00:00"
 }

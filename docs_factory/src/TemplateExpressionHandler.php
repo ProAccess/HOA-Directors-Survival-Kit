@@ -51,6 +51,7 @@ class TemplateExpressionHandler
     private ?GovdocModifiedService $govdocModifiedService = null;
     private ?CompositionLedger $compositionLedger = null;
     private int $currentContextTopicHeadingLevel = 0; // Heading depth in effect immediately before the expression now being evaluated
+    private ?int $explicitHeadingLevelInEffect = null; // Caller-supplied override; wins over offset-based detection (see setGenerationContext)
 
     public function __construct()
     {
@@ -765,6 +766,14 @@ class TemplateExpressionHandler
             $context['assn_id'] = (string)$context['assn_ID'];
         }
 
+        // Explicit override for contextTopic() heading inheritance. Needed because the primary
+        // client (profiler_form.php) always evaluates contextTopic() as an isolated single-expression
+        // call with no surrounding document text, so offset-based detection in processTemplate()
+        // never has anything to detect. The caller computes this from the real document instead.
+        $this->explicitHeadingLevelInEffect = (isset($context['heading_level_in_effect']) && $context['heading_level_in_effect'] !== '')
+            ? (int)$context['heading_level_in_effect']
+            : null;
+
         $this->generationContext = $context;
         $this->compositionLedger = $this->makeCompositionLedger($context);
     }
@@ -788,7 +797,8 @@ class TemplateExpressionHandler
     private function emitContextTopicContent(string $topicKey, string $jKey, string $tier, string $content): string
     {
         $content = $this->dropDanglingExpressionBraces($topicKey, $content);
-        $content = $this->shiftHeadingLevels($content, $this->currentContextTopicHeadingLevel);
+        $headingShift = $this->explicitHeadingLevelInEffect ?? $this->currentContextTopicHeadingLevel;
+        $content = $this->shiftHeadingLevels($content, $headingShift);
 
         if ($this->compositionLedger === null || trim($content) === '') {
             return $content;

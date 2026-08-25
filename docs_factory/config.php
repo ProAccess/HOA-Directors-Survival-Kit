@@ -14,6 +14,7 @@ $verbose = false; // User-friendly status messages
 // Load .env file for environment configuration (local development and Docker)
 // When moving to Docker: copy the same .env to the server (keep it outside git)
 if (file_exists(__DIR__ . '/../.env')) {
+    $usesMampMysqlSocket = file_exists('/Applications/MAMP/tmp/mysql/mysql.sock');
     $lines = file(__DIR__ . '/../.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     foreach ($lines as $line) {
         if (strpos(trim($line), '#') === 0) continue;  // Skip comments
@@ -21,6 +22,7 @@ if (file_exists(__DIR__ . '/../.env')) {
         [$key, $val] = explode('=', $line, 2);
         $key = trim($key);
         $val = trim($val);
+        if ($usesMampMysqlSocket && str_starts_with($key, 'DB_')) continue;
         if ($key && !getenv($key)) {
             putenv("$key=$val");
         }

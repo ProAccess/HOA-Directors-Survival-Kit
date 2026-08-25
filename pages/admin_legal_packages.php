@@ -1069,6 +1069,50 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             line-height: 1.35;
             font-size: 0.9rem;
         }
+
+        /* Collapsible Language Synthesis Guidance inside the review modal */
+        .cr-guidance-collapse {
+            margin-top: 8px;
+            border: 1px solid #d6dde5;
+            border-radius: 6px;
+            background: #f8f9fb;
+        }
+
+        .cr-guidance-body {
+            padding: 10px 12px;
+            max-height: 34vh;
+            overflow: auto;
+            font-size: 0.88em;
+        }
+
+        .cr-guidance-body dt {
+            font-size: 0.78em;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #6c757d;
+        }
+
+        .cr-guidance-body dd {
+            margin: 2px 0 0;
+            white-space: pre-wrap;
+        }
+
+        .cr-guidance-item {
+            break-inside: avoid;
+            margin-bottom: 10px;
+        }
+
+        .cr-guidance-body .cr-guidance-override {
+            font-size: 0.9em;
+            color: #0b6b3a;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        .cr-guidance-body .cr-guidance-empty {
+            color: #adb5bd;
+            font-style: italic;
+        }
     </style>
 </head>
 
@@ -1354,6 +1398,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <select id="ecSynthesisTarget" class="form-control form-control-sm" style="width:240px;display:none">
                                 <option value="">Select…</option>
                             </select>
+                            <label class="form-check mb-0 d-flex align-items-center" for="ecForceSynthesis" style="gap:4px" title="Ignore any existing Language Review result for the selected scope and ask AI to generate a replacement using the guidance currently in effect. The replacement retains the prior draft as Previous Text for comparison. This makes a paid AI request and requires confirmation.">
+                                <input class="form-check-input position-static m-0" type="checkbox" id="ecForceSynthesis" title="Ignore any existing Language Review result for the selected scope and ask AI to generate a replacement using the guidance currently in effect. The replacement retains the prior draft as Previous Text for comparison. This makes a paid AI request and requires confirmation.">
+                                <span class="small">Force regenerate</span>
+                            </label>
                             <button class="btn btn-sm btn-outline-info" id="ecBtnGenerateLanguage" title="Run AI synthesis for this jurisdiction's topics using currently configured sources. This does not re-check source relevance." onclick="_ecRunSynthesisForCurrentJurisdiction()">
                                 <i class="fa fa-magic"></i> Generate Jurisdiction-aligned Language
                             </button>
@@ -2007,27 +2055,44 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
                     <div class="form-row">
                         <div class="form-group col-md-4">
-                            <label><strong>Previous Text</strong></label>
+                            <label id="crPreviousLabel"><strong>Previous Text</strong></label>
                             <textarea id="crPreviousText" class="form-control" rows="12" readonly></textarea>
+                            <div class="text-muted" id="crPreviousCounts" aria-live="polite" style="font-size:0.85em"></div>
                         </div>
                         <div class="form-group col-md-4">
                             <label><strong>Recommended Text</strong></label>
                             <textarea id="crRecommendedText" class="form-control" rows="12" readonly></textarea>
+                            <div class="text-muted" id="crRecommendedCounts" aria-live="polite" style="font-size:0.85em"></div>
                         </div>
                         <div class="form-group col-md-4">
                             <label id="crAcceptedLabel"><strong>Accepted Text</strong></label>
                             <textarea id="crAcceptedText" class="form-control" rows="12"></textarea>
+                            <div class="text-muted" id="crAcceptedCounts" aria-live="polite" style="font-size:0.85em"></div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCRGuidance"
+                            aria-expanded="false" aria-controls="crGuidanceCollapse"
+                            title="Show the Language Synthesis Guidance for this topic/subtopic so you can compare the synthesized text against it.">
+                            <i class="fa fa-info-circle"></i> <span id="btnCRGuidanceLabel">See Guidance</span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary ml-2" id="btnCREditGuidance" style="display:none"
+                            title="Open the Language Synthesis Guidance editor for this topic/subtopic. Saved changes refresh the panel below.">
+                            <i class="fa fa-edit"></i> Edit Guidance
+                        </button>
+                        <div class="cr-guidance-collapse" id="crGuidanceCollapse" style="display:none">
+                            <div class="cr-guidance-body" id="crGuidanceBody"></div>
                         </div>
                     </div>
                     <div class="form-group mb-0">
                         <label><strong>Review Notes</strong> <small class="text-muted">(optional)</small></label>
-                        <textarea id="crDecisionNotes" class="form-control" rows="3" placeholder="Reason for acceptance, edits, rejection, or pending review…"></textarea>
+                        <textarea id="crDecisionNotes" class="form-control" rows="2" placeholder="Reason for acceptance, edits, rejection, or pending review…"></textarea>
                     </div>
                 </div>
                 <div class="modal-footer d-flex justify-content-between flex-wrap" style="gap:8px">
                     <div class="text-muted" style="font-size:0.85em">Accepted text may match the recommendation or include operator edits.</div>
                     <div class="d-flex flex-wrap" style="gap:6px">
-                        <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button class="btn btn-secondary" data-dismiss="modal">Done</button>
                         <button class="btn btn-outline-secondary" id="btnCRDefer">Defer</button>
                         <button class="btn btn-outline-danger" id="btnCRReject">Reject</button>
                         <button class="btn btn-outline-success" id="btnCRAccept">Accept</button>
@@ -2040,7 +2105,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
     <!-- ============ OPTIONAL GENERATED LANGUAGE PARAMETERS MODAL ============ -->
     <div class="modal fade" id="contextEntryParamsModal" tabindex="-1" role="dialog">
-        <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-dialog modal-lg" role="document" style="max-width:min(1150px, 96vw)">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Topic — Language Synthesis Guidance</h5>
@@ -2069,23 +2134,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </div>
                         <div class="form-row">
                             <div class="form-group col-md-6 mb-2">
-                                <label><strong>Subtopic Description</strong></label>
-                                <textarea id="cepEffectiveTopicDescription" class="form-control" rows="2" readonly></textarea>
+                                <label><strong>Topic Description</strong></label>
+                                <textarea id="cepEffectiveCategoryDescription" class="form-control" rows="2" readonly></textarea>
                             </div>
                             <div class="form-group col-md-6 mb-2">
-                                <label><strong>Subtopic Description</strong></label>
-                                <textarea id="cepEditTopicDescription" class="form-control" rows="2"></textarea>
+                                <label><strong>Topic Description</strong></label>
+                                <textarea id="cepEditCategoryDescription" class="form-control" rows="2"></textarea>
+                                <div id="cepTopicImpactWarning" class="text-danger mt-1" style="display:none;font-weight:600;">WARNING: All subtopics under this topic will be affected</div>
                             </div>
                         </div>
                         <div class="form-row mb-0">
                             <div class="form-group col-md-6 mb-0">
-                                <label><strong>Topic Description</strong></label>
-                                <textarea id="cepEffectiveCategoryDescription" class="form-control" rows="2" readonly></textarea>
+                                <label><strong>Subtopic Description</strong></label>
+                                <textarea id="cepEffectiveTopicDescription" class="form-control" rows="2" readonly></textarea>
                             </div>
                             <div class="form-group col-md-6 mb-0">
-                                <label><strong>Topic Description</strong></label>
-                                <textarea id="cepEditCategoryDescription" class="form-control" rows="2"></textarea>
-                                <div id="cepTopicImpactWarning" class="text-danger mt-1" style="display:none;font-weight:600;">WARNING: All subtopics under this topic will be affected</div>
+                                <label><strong>Subtopic Description</strong></label>
+                                <textarea id="cepEditTopicDescription" class="form-control" rows="2"></textarea>
                             </div>
                         </div>
                         <div class="d-flex justify-content-end mt-2">
@@ -2210,7 +2275,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div class="modal-footer d-flex justify-content-between flex-wrap" style="gap:8px">
                     <div class="text-muted" style="font-size:0.85em">Parameters are saved per topic/subtopic override for future generation runs.</div>
                     <div class="d-flex flex-wrap" style="gap:6px">
-                        <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button class="btn btn-secondary" data-dismiss="modal">Done</button>
                         <button class="btn btn-primary" id="btnSaveContextEntryParams" disabled>Save Parameters</button>
                     </div>
                 </div>
@@ -5602,6 +5667,179 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        function _crCountsFor(text) {
+            const value = String(text || '');
+            const trimmed = value.trim();
+            const words = trimmed ? trimmed.split(/\s+/).length : 0;
+            return words + ' words · ' + value.length + ' characters';
+        }
+
+        function _crUpdateReviewCounts() {
+            [
+                ['crPreviousText', 'crPreviousCounts'],
+                ['crRecommendedText', 'crRecommendedCounts'],
+                ['crAcceptedText', 'crAcceptedCounts'],
+            ].forEach(([taId, outId]) => {
+                const ta = document.getElementById(taId);
+                const out = document.getElementById(outId);
+                if (ta && out) out.textContent = _crCountsFor(ta.value);
+            });
+        }
+
+        let _crGuidanceLoadedFor = null;
+        let _cepOpenedFromReview = false;
+
+        function _crGuidanceLayer() {
+            const sel = document.getElementById('sourcesLayer');
+            return (sel && sel.value === 'system') ? 'system' : 'author';
+        }
+
+        function _crCloseGuidancePanel() {
+            const box = document.getElementById('crGuidanceCollapse');
+            const btn = document.getElementById('btnCRGuidance');
+            const label = document.getElementById('btnCRGuidanceLabel');
+            const editBtn = document.getElementById('btnCREditGuidance');
+            if (box) box.style.display = 'none';
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (label) label.textContent = 'See Guidance';
+            if (editBtn) editBtn.style.display = 'none';
+        }
+
+        async function _crLoadGuidanceBody(force) {
+            const body = document.getElementById('crGuidanceBody');
+            if (!body) return;
+
+            const jKey = String(document.getElementById('crJurisdiction')?.value || '').trim();
+            const topicKey = String(document.getElementById('crTopicDisplay')?.textContent || '').trim();
+            if (!jKey || !topicKey) return;
+
+            const cacheKey = jKey + '|' + topicKey;
+            if (!force && _crGuidanceLoadedFor === cacheKey) return;
+
+            body.innerHTML = '<div class="lp-loading">Loading guidance…</div>';
+            try {
+                const result = await call('getContextEntryParameters', {
+                    jurisdiction: jKey,
+                    layer: _crGuidanceLayer(),
+                    topic_key: topicKey,
+                    context_key: '',
+                });
+                body.innerHTML = _crRenderGuidance(result);
+                _crGuidanceLoadedFor = cacheKey;
+            } catch (e) {
+                body.innerHTML = '<div class="text-danger">Failed to load guidance: ' + escapeHtml(e.message || String(e)) + '</div>';
+                _crGuidanceLoadedFor = null;
+            }
+        }
+
+        async function _crOpenGuidanceEditor() {
+            const jKey = String(document.getElementById('crJurisdiction')?.value || '').trim();
+            const topicKey = String(document.getElementById('crTopicDisplay')?.textContent || '').trim();
+            if (!jKey || !topicKey) return;
+
+            try {
+                const result = await call('getContextEntryParameters', {
+                    jurisdiction: jKey,
+                    layer: _crGuidanceLayer(),
+                    topic_key: topicKey,
+                    context_key: '',
+                });
+                _cepOpenedFromReview = true;
+                _openContextEntryParamsDialog(jKey, topicKey, '', {
+                    topicOverride: (result && result.topic_override) || {},
+                    effectiveParams: (result && result.context_entry_parameters) || {},
+                    topicDescription: String(result && result.topic_description ? result.topic_description : ''),
+                    categoryDescription: String(result && result.category_description ? result.category_description : ''),
+                });
+                // Prev/Next walk the Topics grid, which is not the context we came from.
+                ['btnCepPrev', 'btnCepNext'].forEach(id => {
+                    const b = document.getElementById(id);
+                    if (b) b.disabled = true;
+                });
+            } catch (e) {
+                _cepOpenedFromReview = false;
+                alert(_friendlyActionError('load_context_entry_params', e.message));
+            }
+        }
+
+        function _crRenderGuidance(result) {
+            const effective = (result && typeof result.context_entry_parameters === 'object' && result.context_entry_parameters) ? result.context_entry_parameters : {};
+            const override = (result && typeof result.topic_override === 'object' && result.topic_override) ? result.topic_override : {};
+
+            const empty = '<span class="cr-guidance-empty">(not set)</span>';
+            const asText = (v) => {
+                if (Array.isArray(v)) return v.length ? escapeHtml(v.join('\n')) : empty;
+                if (v === null || v === undefined || String(v).trim() === '') return empty;
+                return escapeHtml(String(v));
+            };
+            const badge = (key) => (Object.prototype.hasOwnProperty.call(override, key) && override[key] !== null && override[key] !== '') ?
+                '<span class="cr-guidance-override" title="Explicit override for this topic/subtopic">&#9679;</span>' : '';
+
+            const lengthText = (effective.target_length_words_min || effective.target_length_words_max) ?
+                String(effective.target_length_words_min ?? '?') + ' – ' + String(effective.target_length_words_max ?? '?') :
+                '';
+
+            const items = [
+                ['Topic Description', asText(result && result.category_description), ''],
+                ['Subtopic Description', asText(result && result.topic_description), ''],
+                ['Entry Purpose', asText(effective.entry_purpose), badge('entry_purpose')],
+                ['Placement Mode', asText(effective.placement_mode), badge('placement_mode')],
+                ['Target Length (words)', asText(lengthText), badge('target_length_words_min') || badge('target_length_words_max')],
+                ['Structure Hint', asText(effective.structure_hint), badge('structure_hint')],
+                ['Must Include', asText(effective.must_include), badge('must_include')],
+                ['Must Avoid', asText(effective.must_avoid), badge('must_avoid')],
+                ['Variable Focus', asText(effective.variable_focus), badge('variable_focus')],
+            ];
+
+            return '<div class="text-muted mb-2" style="font-size:0.9em"><strong>Topic:</strong> ' +
+                escapeHtml(String(result && result.topic_key ? result.topic_key : '')) +
+                ' &middot; <span class="cr-guidance-override">&#9679;</span> marks an explicit override</div>' +
+                '<div class="row no-gutters">' +
+                items.map(([label, value, mark]) =>
+                    '<div class="col-lg-4 col-md-6 pr-3"><dl class="cr-guidance-item mb-0">' +
+                    '<dt>' + escapeHtml(label) + mark + '</dt><dd>' + value + '</dd></dl></div>'
+                ).join('') +
+                '</div>';
+        }
+
+        async function _crToggleGuidancePanel() {
+            const box = document.getElementById('crGuidanceCollapse');
+            const btn = document.getElementById('btnCRGuidance');
+            const label = document.getElementById('btnCRGuidanceLabel');
+            const editBtn = document.getElementById('btnCREditGuidance');
+            if (!box) return;
+
+            if (box.style.display !== 'none') {
+                _crCloseGuidancePanel();
+                return;
+            }
+
+            const jKey = String(document.getElementById('crJurisdiction')?.value || '').trim();
+            const topicKey = String(document.getElementById('crTopicDisplay')?.textContent || '').trim();
+            if (!jKey || !topicKey) {
+                alert('No topic is loaded for guidance.');
+                return;
+            }
+
+            box.style.display = 'block';
+            if (btn) btn.setAttribute('aria-expanded', 'true');
+            if (label) label.textContent = 'Hide Guidance';
+            if (editBtn) editBtn.style.display = '';
+
+            await _crLoadGuidanceBody(false);
+        }
+
+        function _crWireGuidancePanel() {
+            const btn = document.getElementById('btnCRGuidance');
+            if (btn) btn.addEventListener('click', _crToggleGuidancePanel);
+
+            const editBtn = document.getElementById('btnCREditGuidance');
+            if (editBtn) editBtn.addEventListener('click', _crOpenGuidanceEditor);
+
+            const accepted = document.getElementById('crAcceptedText');
+            if (accepted) accepted.addEventListener('input', _crUpdateReviewCounts);
+        }
+
         function _openCheckReview(jKey, recordId) {
             const record = _findCheckRecord(jKey, recordId);
             if (!record) {
@@ -5622,6 +5860,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 (record.entity && record.entity.topic_key) ? record.entity.topic_key : '';
             const acceptedBaseline = record.accepted_text || record.recommended_text || record.previous_text || '';
             const previousForDisplay = (record.decision === 'accepted' || record.decision === 'accepted_with_edits') ? acceptedBaseline : (record.previous_text || '');
+            const previousLabel = document.getElementById('crPreviousLabel');
+            if (previousLabel) {
+                previousLabel.innerHTML = record.superseded_record_id ?
+                    '<strong>Previous Text</strong> <small class="text-muted">(prior generated draft)</small>' :
+                    '<strong>Previous Text</strong>';
+            }
             document.getElementById('crPreviousText').value = previousForDisplay;
             document.getElementById('crRecommendedText').value = record.recommended_text || '';
             document.getElementById('crAcceptedText').value = record.accepted_text || record.recommended_text || '';
@@ -5630,6 +5874,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _renderModalContextKeyDatalist(recordContextKey);
             document.getElementById('crContextKey').value = recordContextKey;
             _setCheckReviewActionState(record);
+            _crUpdateReviewCounts();
+            _crGuidanceLoadedFor = null;
+            _crCloseGuidancePanel();
             $('#checkReviewModal').modal('show');
         }
 
@@ -6085,7 +6332,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        async function _runSynthesisPass(jKey, synthesisScope = 'all', synthesisTarget = '') {
+        async function _runSynthesisPass(jKey, synthesisScope = 'all', synthesisTarget = '', forceRegenerate = false) {
             if (_isCheckRunning(jKey)) return;
             if (!_srcAccordionState[jKey] || !Array.isArray(_srcAccordionState[jKey].sources)) {
                 await _loadJurisdictionSources(jKey);
@@ -6096,6 +6343,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (sources.length === 0) {
                 alert('No sources are configured for ' + jKey + ' in this level. Add at least one source before running synthesis.');
                 return;
+            }
+
+            if (forceRegenerate) {
+                try {
+                    const aiStatus = await call('getAIPhase0Status');
+                    if (!aiStatus || !aiStatus.configured) {
+                        alert('Force regeneration requires a configured AI provider, but no AI API key is available to this web request. Configure AI_API_KEY in the MAMP/web-server environment, then try again.');
+                        return;
+                    }
+                } catch (e) {
+                    alert('Unable to verify AI configuration before force regeneration: ' + (e.message || String(e)));
+                    return;
+                }
             }
 
             const scopeSummary = _ecSynthesisScopeLabel(synthesisScope, synthesisTarget);
@@ -6114,7 +6374,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 expected_total: expectedTotal,
             };
 
-            if (!confirm('Run synthesis pass now?\n\nScope: ' + scopeSummary + '\n\nThis generates draft topic/subtopic language from verified sources in the currently consulted source set.')) {
+            const confirmationText = forceRegenerate ?
+                'Force regeneration replaces the existing Language Review result for this scope.\n\nScope: ' + scopeSummary + '\n\nThe prior recommended draft will appear as Previous Text in the new review record. Unrelated review records are retained. This makes a new AI request using the guidance currently in effect. Continue?' :
+                'Run synthesis pass now?\n\nScope: ' + scopeSummary + '\n\nThis generates draft topic/subtopic language from verified sources in the currently consulted source set.';
+            if (!confirm(confirmationText)) {
                 return;
             }
 
@@ -6219,7 +6482,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     jurisdiction: jKey,
                     layer,
                     context_key: currentContextKey,
-                    force: true,
+                    force: forceRegenerate,
+                    require_ai: forceRegenerate,
                     run_mode: 'synthesis_only',
                     verify_all: synthesisScope === 'all'
                 };
@@ -6514,7 +6778,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             el.addEventListener('change', _updateContextEntryParamsSaveButtonState);
         });
 
+        _crWireGuidancePanel();
+
         $('#checkReviewModal').on('hidden.bs.modal', function() {
+            _crCloseGuidancePanel();
             const rtn = _pendingPreviewReturnAfterSourceReview;
             if (!rtn || !rtn.path) return;
             _pendingPreviewReturnAfterSourceReview = null;
@@ -6531,11 +6798,34 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }, 80);
         });
 
+        // Guidance editor can open on top of the review modal; Bootstrap 4 does not stack z-indexes itself.
+        $('#contextEntryParamsModal').on('shown.bs.modal', function() {
+            if (!_cepOpenedFromReview) return;
+            this.style.zIndex = '1060';
+            const backdrops = document.querySelectorAll('.modal-backdrop');
+            const last = backdrops[backdrops.length - 1];
+            if (last) last.style.zIndex = '1055';
+        });
+
         $('#contextEntryParamsModal').on('hidden.bs.modal', function() {
             _activeContextEntryParamsEditor = null;
             _contextEntryParamsBaselineSig = '';
             _updateContextEntryParamsSaveButtonState();
             _updateTopicCategorySaveButtonState();
+
+            if (!_cepOpenedFromReview) return;
+            _cepOpenedFromReview = false;
+            this.style.zIndex = '';
+            // Closing the stacked modal strips modal-open, which would unlock scrolling on the review modal.
+            if ($('#checkReviewModal').hasClass('show')) {
+                document.body.classList.add('modal-open');
+            }
+            const box = document.getElementById('crGuidanceCollapse');
+            if (box && box.style.display !== 'none') {
+                _crLoadGuidanceBody(true);
+            } else {
+                _crGuidanceLoadedFor = null;
+            }
         });
 
         // -- CACHE -----------------------------------------------------------------
@@ -9547,7 +9837,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             await _ecEnsureLanguageSynthesisScaffolding(jKey);
             _ecRenderLanguageSynthesisHost();
-            await _runSynthesisPass(jKey, scope, target);
+            const forceRegenerate = !!document.getElementById('ecForceSynthesis')?.checked;
+            await _runSynthesisPass(jKey, scope, target, forceRegenerate);
         }
 
         async function _ecToggleLanguageReview() {

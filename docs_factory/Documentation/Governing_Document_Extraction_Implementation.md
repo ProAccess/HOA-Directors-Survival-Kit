@@ -131,55 +131,55 @@ When `contextTopic(topic)` is called, content is resolved in this priority order
 ### Backend
 
 **[docs_factory/utilities/file_functions.php](../utilities/file_functions.php)**
-- `prepareGovdocModifiedTopics` action handler
-- Profile loading and jurisdiction extraction
-- Topic scanning with recursive DirectoryIterator
-- LegalPackageResolver initialization
-- Extraction result tracking
+* `prepareGovdocModifiedTopics` action handler
+* Profile loading and jurisdiction extraction
+* Topic scanning with recursive DirectoryIterator
+* LegalPackageResolver initialization
+* Extraction result tracking
 
 **[docs_factory/src/GovdocModifiedService.php](../src/GovdocModifiedService.php)**
-- `extractAndSaveTopic()` - Orchestrates extraction for one topic
-- `callExtractionAI()` - Live provider call using configured AI client
-- File persistence (`saveTopicFile()`, `markTopicExtracted()`)
-- Change detection (`computeGovdocFingerprints()`, `needsInvalidation()`)
-- Metadata tracking
+* `extractAndSaveTopic()` - Orchestrates extraction for one topic
+* `callExtractionAI()` - Live provider call using configured AI client
+* File persistence (`saveTopicFile()`,  `markTopicExtracted()`)
+* Change detection (`computeGovdocFingerprints()`,  `needsInvalidation()`)
+* Metadata tracking
 
 **[docs_factory/src/LegalPackageResolver.php](../src/LegalPackageResolver.php)**
-- Dual-layer resolution (author layer + system layer)
-- Jurisdiction-based file discovery
-- Fallback chain for context-specific content
+* Dual-layer resolution (author layer + system layer)
+* Jurisdiction-based file discovery
+* Fallback chain for context-specific content
 
 ### Frontend
 
 **[pages/generate.php](../pages/generate.php)** (genDoc2 function)
-- Performs AI preflight availability check before extraction (`checkAiProviderHealth`)
-- Calls `prepareGovdocModifiedTopics` when `governingOverlayActive && assnIdForGeneration`
-- Displays status updates to user
-- Handles success/error responses
+* Performs AI preflight availability check before extraction (`checkAiProviderHealth`)
+* Calls `prepareGovdocModifiedTopics` when `governingOverlayActive && assnIdForGeneration`
+* Displays status updates to user
+* Handles success/error responses
 
 ### Preflight and Live Diagnostics
 
 **[docs_factory/utilities/file_functions.php](../utilities/file_functions.php)**
-- `checkAiProviderHealth` action: lightweight provider probe (`/models`) with short timeouts
-- `getGovdocExtractionProgress` action: live extraction status feed for UI polling
+* `checkAiProviderHealth` action: lightweight provider probe (`/models`) with short timeouts
+* `getGovdocExtractionProgress` action: live extraction status feed for UI polling
 
 If preflight fails, generation continues but governing-document extraction is skipped with an explicit reason.
 
 Optional debug artifact mode:
 
-- Config flag: `SAVE_GOVDOC_ANALYSIS` (env var; accepted truthy values: `1`, `true`, `yes`, `on`)
-- Runtime variable: `$save_govdoc_analysis` in [docs_factory/config.php](../config.php)
-- Behavior: when enabled, raw AI responses are saved as `Govdoc_Modified/[topic].analysis.txt`
-- Purpose: preserve AI reasoning/process output for debugging while keeping `Govdoc_Modified/[topic].md` publication-clean
+* Config flag: `SAVE_GOVDOC_ANALYSIS` (env var; accepted truthy values: `1`,  `true`,  `yes`,  `on`)
+* Runtime variable: `$save_govdoc_analysis` in [docs_factory/config.php](../config.php)
+* Behavior: when enabled, raw AI responses are saved as `Govdoc_Modified/[topic].analysis.txt`
+* Purpose: preserve AI reasoning/process output for debugging while keeping `Govdoc_Modified/[topic].md` publication-clean
 
 Configurable conflict-pattern guardrails:
 
-- Config variable: `$govdoc_conflict_patterns` in [docs_factory/config.php](../config.php)
-- Purpose: provide reusable, topic-agnostic pattern rules for recurring statutory conflicts
-- Source of truth JSON (optional): `docs_factory/src/govdoc_conflict_patterns.json`
-- Current status: disabled by default until a jurisdiction-safe, non-overfit pattern set is ready
-- Pattern schema: use `reason_template` for jurisdiction-neutral wording and `jurisdiction_overrides` for any state-specific wording that truly needs it
-- Extend by adding new pattern objects with `name`, `source`, `text`, `reason_template`, `jurisdiction_overrides`, `needles`, and `min_hits`
+* Config variable: `$govdoc_conflict_patterns` in [docs_factory/config.php](../config.php)
+* Purpose: provide reusable, topic-agnostic pattern rules for recurring statutory conflicts
+* Source of truth JSON (optional): `docs_factory/src/govdoc_conflict_patterns.json`
+* Current status: disabled by default until a jurisdiction-safe, non-overfit pattern set is ready
+* Pattern schema: use `reason_template` for jurisdiction-neutral wording and `jurisdiction_overrides` for any state-specific wording that truly needs it
+* Extend by adding new pattern objects with `name`,  `source`,  `text`,  `reason_template`,  `jurisdiction_overrides`,  `needles`, and `min_hits`
 
 Standalone terminal test for AI access:
 
@@ -196,19 +196,19 @@ Expected response shape:
 
 ## AI Prompt Instruction Locations (for review/tuning)
 
-Primary prompt instructions are in **[docs_factory/src/GovdocModifiedService.php](../src/GovdocModifiedService.php)** inside `callExtractionAI()`:
+Primary prompt instructions are in **[docs_factory/src/GovdocModifiedService.php](../src/GovdocModifiedService.php)** inside `callExtractionAI()` :
 
-- **System instructions block**: `$system = implode("\\n", [...])`
+* **System instructions block**: `$system = implode("\\n", [...])`
     - Contains extraction rules, conflict formatting, scope discipline, and the assessment-disclosure scope example.
-- **User prompt assembly**: `$user = "TOPIC: {$topicKey} ..."`
+* **User prompt assembly**: `$user = "TOPIC: {$topicKey} ..."`
     - Injects topic key, jurisdiction, base context entry, and governing document text.
 
 Related parsing/behavior points in the same file:
 
-- `stripConflictBlock()` removes non-contract comment artifacts from saved topic text.
-- `extractAndSaveTopic()` determines whether content is AI-modified and should be written to `Govdoc_Modified/`.
-- `normalizeAiExtractionOutput()` strips analysis/process narration leakage and falls back to base content when output is meta-textual.
-- `detectKnownConflictPatterns()` adds deterministic guardrails for recurring conflict patterns across topics (for example, default-disapproval vs deemed-approved language), without hard-coding a single topic as special.
+* `stripConflictBlock()` removes non-contract comment artifacts from saved topic text.
+* `extractAndSaveTopic()` determines whether content is AI-modified and should be written to `Govdoc_Modified/`.
+* `normalizeAiExtractionOutput()` strips analysis/process narration leakage and falls back to base content when output is meta-textual.
+* `detectKnownConflictPatterns()` adds deterministic guardrails for recurring conflict patterns across topics (for example, default-disapproval vs deemed-approved language), without hard-coding a single topic as special.
 
 ## AI Extraction Implementation
 
@@ -273,32 +273,32 @@ $govdocTexts = [
 }
 ```
 
-The backend parses this JSON, normalizes `entry`, and persists `.md` from parsed fields instead of freeform prose.
+The backend parses this JSON, normalizes `entry` , and persists `.md` from parsed fields instead of freeform prose.
 
 ## Testing Checklist
 
-- ✅ Profile extraction works (country/state from form fields)
-- ✅ Jurisdiction discovery works (finds all 30 topics for us/ca)
-- ✅ Extraction metadata is created and tracked
-- ✅ Folder structure is created correctly
-- ✅ Only AI-modified topics are saved to `Govdoc_Modified/`
-- ✅ Non-modified topics fall back to system legal content
-- ✅ Document generation completes successfully with AIEnhance enabled
+* ✅ Profile extraction works (country/state from form fields)
+* ✅ Jurisdiction discovery works (finds all 30 topics for us/ca)
+* ✅ Extraction metadata is created and tracked
+* ✅ Folder structure is created correctly
+* ✅ Only AI-modified topics are saved to `Govdoc_Modified/`
+* ✅ Non-modified topics fall back to system legal content
+* ✅ Document generation completes successfully with AIEnhance enabled
 
 ## Performance Notes
 
-- **Extraction Time**: Depends on topic count, cache hit rate, and provider latency
-- **Typical first run**: Longer due to per-topic AI calls
-- **Subsequent runs**: Faster due to cache reuse + fingerprint-based invalidation checks
-- **Caching**: Dramatically speeds up subsequent generations (cached lookups)
-- **Invalidation**: Only re-extracts if source documents change
+* **Extraction Time**: Depends on topic count, cache hit rate, and provider latency
+* **Typical first run**: Longer due to per-topic AI calls
+* **Subsequent runs**: Faster due to cache reuse + fingerprint-based invalidation checks
+* **Caching**: Dramatically speeds up subsequent generations (cached lookups)
+* **Invalidation**: Only re-extracts if source documents change
 
 ## Security Considerations
 
-- File paths use `sanitizeTopicKey()` to prevent directory traversal
-- Only topics in jurisdiction folder are accessible
-- Governing docs are only read, never modified
-- Metadata is JSON (human-readable for auditing)
+* File paths use `sanitizeTopicKey()` to prevent directory traversal
+* Only topics in jurisdiction folder are accessible
+* Governing docs are only read, never modified
+* Metadata is JSON (human-readable for auditing)
 
 ## Future Enhancements
 
@@ -310,9 +310,9 @@ The backend parses this JSON, normalizes `entry`, and persists `.md` from parsed
 
 ## Related Documentation
 
-- [Legal Packages Architecture](../Documentation/Jurisdiction%20Context%20System%20Diagrams/)
-- [Insert Expression System](../src/TemplateExpressionHandler.php)
-- [Profile Form Structure](../formfields.json)
+* [Legal Packages Architecture](../Documentation/Jurisdiction%20Context%20System%20Diagrams/)
+* [Insert Expression System](../src/TemplateExpressionHandler.php)
+* [Profile Form Structure](../formfields.json)
 
 ---
 

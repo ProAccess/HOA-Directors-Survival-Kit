@@ -139,10 +139,10 @@ abstract class AbstractAiClient implements AiClientInterface
             'Review the provided ' . $topicType . ' against the cited authority(s) and, if you see inconsistency with that authority(s) or identify another significant improvement opportunity, suggest an improved version that accurately reflects the authority(s) text.',
             '',
             'CONTENT RULES',
-            '1. Text returned usually will range between 100-500 words but there is no hard minimum or maximum; complex topics may require more. Include essential information, with example(s) where genuinely helpful. Avoid bloat.',
-            '2. When the customization context includes explicit Context Entry Parameters, treat them as overriding instructions for this topic. Follow any provided entry_purpose, placement_mode, structure_hint, must_include, must_avoid, variable_focus, and target_length_words_min/max values. If those parameters are absent or empty, fall back to the general 100-500 word guidance above.',
+            '1. When no target_length_words_max is supplied in Context Entry Parameters, text returned usually will range between 100-500 words with no hard minimum or maximum; complex topics may require more. Include essential information, with example(s) where genuinely helpful. Avoid bloat.',
+            '2. When the customization context includes explicit Context Entry Parameters, treat them as overriding instructions for this topic that supersede every other length or style guideline here. Follow any provided entry_purpose, placement_mode, structure_hint, must_include, must_avoid, variable_focus, and target_length_words_min/max values. target_length_words_max is a hard ceiling: your returned text must not exceed it. If the current text already exceeds that ceiling, condensing it to fit is itself a required improvement — preserve the authority-grounded substance and board-action guidance, and cut repetition, preamble, and tutorial detail until the text fits. Report the change rather than returning the over-length text unchanged.',
             '3. Keep revisions minimal, publication-ready, and practical.',
-            '4. If a source excerpt is provided, compare the current text against that excerpt and revise the draft only if you find inconsistency with the authority(s) or identify another significant improvement opportunity. If not, return the unchanged text instead of merely adding a citation note.',
+            '4. If a source excerpt is provided, compare the current text against that excerpt and revise the draft only if you find inconsistency with the authority(s) or identify another significant improvement opportunity. If not, return the unchanged text instead of merely adding a citation note. Exception: never return text unchanged when it exceeds target_length_words_max — condense it to fit as required by CONTENT RULE 2.',
             '5. If you recommend changes, you may either change the original text if changes are minor, or you may completely supersede the original text, whichever best suits the specific case and promotes clarity.',
             '6. Use provided variable catalog context (from formfields) as authoritative for variable names and meanings.',
             '7. Do not assume a specific association profile value unless explicitly provided.',
@@ -263,8 +263,51 @@ abstract class AbstractAiClient implements AiClientInterface
         }
 
         $suggestedText = $this->extractRevisedText($rawResponseText, $previousText);
+
+        $entryParams = is_array($recommendationContext['context_entry_parameters'] ?? null)
+            ? $recommendationContext['context_entry_parameters']
+            : [];
+        $maxWords = (int)($entryParams['target_length_words_max'] ?? 0);
+        $wordCount = self::countWords($suggestedText);
+        $lengthRetried = false;
+
+        // Prompt instructions alone do not guarantee the ceiling is honored, so enforce it with one condensing pass.
+        if ($maxWords > 0 && $wordCount > $maxWords) {
+            $lengthRetried = true;
+            $condenseMessages = array_merge($messages, [
+                ['role' => 'assistant', 'content' => $rawResponseText],
+                ['role' => 'user', 'content' => 'Your response was ' . $wordCount . ' words, which exceeds the hard ceiling of '
+                    . $maxWords . ' words set by target_length_words_max. Return the same guidance condensed to ' . $maxWords
+                    . ' words or fewer. Preserve every authority-grounded statement and board-action instruction; cut repetition,'
+                    . ' preamble, tutorial detail, and hedging. Keep all template expressions valid and every conditional branch'
+                    . ' grammatical. Return only the revised ' . $topicType . ' text, with no commentary and no word count.'],
+            ]);
+
+            $condenseStartedAt = microtime(true);
+            $condenseResult = $this->createMessage($condenseMessages, $systemPrompt, $budget, null);
+            $calibrator->record($baseChars, $condenseResult, $condenseStartedAt, 2);
+
+            if (!empty($condenseResult['ok'])) {
+                $condenseRaw = self::extractTextFromResponse($condenseResult['response'] ?? null);
+                if (trim((string)$condenseRaw) !== '') {
+                    $condensed = $this->extractRevisedText($condenseRaw, $previousText);
+                    $condensedWords = self::countWords($condensed);
+                    // Only take the retry if it actually helped and was not cut off mid-sentence.
+                    if ($condensedWords > 0 && $condensedWords < $wordCount && !self::looksTruncated($condensed)) {
+                        $suggestedText = $condensed;
+                        $wordCount = $condensedWords;
+                        $result = $condenseResult;
+                    }
+                }
+            }
+        }
+
         $stillTruncated = self::looksTruncated($suggestedText);
         $confidence = $stillTruncated ? 0.3 : 0.75;
+        $lengthExceeded = ($maxWords > 0 && $wordCount > $maxWords);
+        if ($lengthExceeded) {
+            $confidence = min($confidence, 0.5);
+        }
 
         return [
             'ok' => true,
@@ -273,10 +316,20 @@ abstract class AbstractAiClient implements AiClientInterface
             'confidence' => $confidence,
             'source_text_truncated' => $sourceTruncated,
             'still_truncated' => $stillTruncated,
+            'word_count' => $wordCount,
+            'target_length_words_max' => $maxWords,
+            'length_limit_exceeded' => $lengthExceeded,
+            'length_retry_attempted' => $lengthRetried,
             'provider' => $this->getProviderName(),
             'model' => $this->model,
             'request_id' => $result['request_id'] ?? '',
         ];
+    }
+
+    public static function countWords(string $text): int
+    {
+        $trimmed = trim(preg_replace('/\s+/u', ' ', $text));
+        return $trimmed === '' ? 0 : count(explode(' ', $trimmed));
     }
 
     protected function extractRevisedText(string $responseText, string $previousText): string
@@ -319,7 +372,7 @@ abstract class AbstractAiClient implements AiClientInterface
             }
         }
         if (!empty($meta)) {
-            $parts[] = '[Meta]\n- ' . implode("\n- ", $meta);
+            $parts[] = "[Meta]\n- " . implode("\n- ", $meta);
         }
 
         $entryParams = is_array($context['context_entry_parameters'] ?? null) ? $context['context_entry_parameters'] : [];
@@ -339,7 +392,7 @@ abstract class AbstractAiClient implements AiClientInterface
                 $lines[] = $k . ': ' . $val;
             }
             if (!empty($lines)) {
-                $parts[] = '[Context Entry composition parameters]\n- ' . implode("\n- ", $lines);
+                $parts[] = "[Context Entry Parameters]\n- " . implode("\n- ", $lines);
             }
         }
 
@@ -352,7 +405,7 @@ abstract class AbstractAiClient implements AiClientInterface
                 $lines[] = $name . '()';
             }
             if (!empty($lines)) {
-                $parts[] = '[Function catalog]\n- ' . implode("\n- ", $lines);
+                $parts[] = "[Function catalog]\n- " . implode("\n- ", $lines);
             }
         }
 
@@ -374,7 +427,7 @@ abstract class AbstractAiClient implements AiClientInterface
                 $lines[] = $line;
             }
             if (!empty($lines)) {
-                $parts[] = '[Priority variables for this topic]\n- ' . implode("\n- ", $lines);
+                $parts[] = "[Priority variables for this topic]\n- " . implode("\n- ", $lines);
             }
         }
 
@@ -396,7 +449,7 @@ abstract class AbstractAiClient implements AiClientInterface
                 $lines[] = $line;
             }
             if (!empty($lines)) {
-                $parts[] = '[Topic-scoped variables]\n- ' . implode("\n- ", $lines);
+                $parts[] = "[Topic-scoped variables]\n- " . implode("\n- ", $lines);
             }
         }
 
@@ -418,7 +471,7 @@ abstract class AbstractAiClient implements AiClientInterface
                 $lines[] = $line;
             }
             if (!empty($lines)) {
-                $parts[] = '[Variable catalog (all profile fields excluding setup)]\n- ' . implode("\n- ", $lines);
+                $parts[] = "[Variable catalog (all profile fields excluding setup)]\n- " . implode("\n- ", $lines);
             }
         }
 

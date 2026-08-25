@@ -38,7 +38,7 @@ This is why the library can be incomplete for a new jurisdiction and the app sti
 
 ### 5. A template pulls in a Context Entry with one function call
 
-Inside a template file, an author writes something like `{contextTopic("meetings/open_meeting_notice")}`. At generation time, the system resolves that topic key through the fallback chain above, and substitutes the winning Context Entry's text into the document. That is the entire mechanism that makes the same template produce different, jurisdiction-correct wording for a California HOA versus a Texas HOA.
+Inside a template file, an author writes something like `{contextTopic("meetings/open_meeting_notice")}` . At generation time, the system resolves that topic key through the fallback chain above, and substitutes the winning Context Entry's text into the document. That is the entire mechanism that makes the same template produce different, jurisdiction-correct wording for a California HOA versus a Texas HOA.
 
 ## How New Legal Content Actually Gets Into The System
 

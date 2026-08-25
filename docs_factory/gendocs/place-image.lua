@@ -1,4 +1,4 @@
---[[  -- George Markle - 8/12/2026
+--[[  -- George Markle - 8/23/2026
 Excellent code to extract image size by MikuAuahDark
 
 place-image.lua – This filter allows greater control over imgage and caption placement and appearance.
@@ -1161,7 +1161,7 @@ function Image(img)
 
     cap_text = stringify(
         img.caption)
-    image_id = img.label
+    image_id = img.identifier
 
     html_style = "" -- Reset
     cap_html_style = ""
@@ -1365,21 +1365,27 @@ function Image(img)
     --     ptr = ptr + 1
     -- until ptr > #valid_img_attr_names
 
-    -- Get any label embedded in caption
-    i, j = string.find(
-        tostring(
-            img.caption[#img.caption]),
-        "label{.+}")
-    if j ~= nil then
-        img_label =
-            string.sub(
-                tostring(
-                    img.caption[#img.caption]),
-                i + 6, j - 1) -- Get label
+    -- Anchor name for cross-references. Preferred form is Pandoc's native identifier,
+    -- e.g. ![Caption](img.jpg){#elections_packet width=75%}, linked with [text](#elections_packet).
+    if image_id and image_id ~= "" then
+        img_label = image_id
     else
-        img_label =
-            "fig_" .. bookmark
-        bookmark = bookmark + 1
+        -- Legacy fallback: label{name} embedded in the caption text
+        i, j = string.find(
+            tostring(
+                img.caption[#img.caption]),
+            "label{.+}")
+        if j ~= nil then
+            img_label =
+                string.sub(
+                    tostring(
+                        img.caption[#img.caption]),
+                    i + 6, j - 1) -- Get label
+        else
+            img_label =
+                "fig_" .. bookmark
+            bookmark = bookmark + 1
+        end
     end
 
     -- **************************************************************************************************
@@ -2319,7 +2325,11 @@ function Image(img)
         end
         if FORMAT:match "mark.*" or
             FORMAT:match "gfm" then -- For markdown documents
-            results = results_md
+            results =
+                '<a id="' ..
+                    img_label ..
+                    '"></a>' ..
+                    results_md
         else
             results = results_html
         end
@@ -2914,10 +2924,17 @@ function Image(img)
                     '" w:beforeAutospacing="0" />'
             -- print("docx_cap_pre: " .. docx_cap_pre)
         end
+        -- Bookmark ids must be unique document-wide or Word discards the targets
+        local docx_bkmk_id =
+            tostring(image_num)
         docx_img_pre =
-            '<w:bookmarkStart w:id="0" w:name="' ..
+            '<w:bookmarkStart w:id="' ..
+                docx_bkmk_id ..
+                '" w:name="' ..
                 img_label ..
-                '"/><w:bookmarkEnd w:id="0"/><w:pPr>' ..
+                '"/><w:bookmarkEnd w:id="' ..
+                docx_bkmk_id ..
+                '"/><w:pPr>' ..
                 docx_img_keep_w_next ..
                 '<w:spacing w:before="' ..
                 space_above_image ..

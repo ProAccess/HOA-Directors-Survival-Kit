@@ -8391,6 +8391,31 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return div.innerHTML;
         }
 
+        // Depth (1-6) of the nearest ATX heading before offset in fullText, or 0 if none.
+        // contextTopic() is always evaluated as an isolated single-expression server call (see
+        // callSymfonyProcessor), so this must be computed here and sent as context.heading_level_in_effect;
+        // the server has no surrounding document text to detect it from. Mirrors PHP's
+        // TemplateExpressionHandler::headingLevelBeforeOffset().
+        function headingLevelBeforeOffset(fullText, offset) {
+            if (!fullText || !(offset > 0)) return 0;
+            let level = 0;
+            let running = 0;
+            let inFence = false;
+            const lines = String(fullText).split(/\r\n|\n|\r/);
+            for (const line of lines) {
+                if (running >= offset) break;
+                const trimmed = line.replace(/^\s+/, '');
+                if (trimmed.startsWith('```') || trimmed.startsWith('~~~')) {
+                    inFence = !inFence;
+                } else if (!inFence) {
+                    const m = trimmed.match(/^(#{1,6})\s+\S/);
+                    if (m) level = m[1].length;
+                }
+                running += line.length + 1;
+            }
+            return level;
+        }
+
         // 🔔 NOTE: showUnclosedExpressionNotification() is now defined in edit.php
         // (profiler_form.php loads edit.php, so the function is globally available)
 
@@ -9478,10 +9503,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // Rebuilt per expression because let() can introduce variables mid-run.
                     const currentDataForEvaluation = buildCurrentEvaluationData(templateData);
 
+                    const evalContext = { templateDir };
+                    if (/^\s*contextTopic\s*\(/i.test(String(storedExpr.innerExpression || ''))) {
+                        evalContext.heading_level_in_effect = headingLevelBeforeOffset(text, storedExpr.startIndex);
+                    }
+
                     const batchedResult = batchResults.get(expressionBatchKey(storedExpr));
-                    const evalResult = batchedResult || await evaluateExpression(storedExpr.innerExpression, currentDataForEvaluation, {
-                        templateDir
-                    });
+                    const evalResult = batchedResult || await evaluateExpression(storedExpr.innerExpression, currentDataForEvaluation, evalContext);
 
                     // Update the stored expression with results
                     const arrayIndex = window.evalExpressionsArray.findIndex(stored =>
@@ -12323,9 +12351,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         async function getFile(file) {
+            // Included/required template files are fetched by direct URL, so the browser's HTTP
+            // cache can otherwise serve pre-edit content during Generate/Test Publish.
+            const bustedFile = file + (file.includes('?') ? '&' : '?') + 'cb=' + Date.now();
             let filePromise = new Promise(function(resolve, reject) {
                 let req = new XMLHttpRequest();
-                req.open('GET', file);
+                req.open('GET', bustedFile);
+                req.setRequestHeader('Cache-Control', 'no-cache, no-store, max-age=0');
+                req.setRequestHeader('Pragma', 'no-cache');
                 req.timeout = 2000; // timeout in milliseconds
                 req.onload = function() {
                     if (req.status == 200) {

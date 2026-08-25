@@ -5,7 +5,7 @@ author: George Markle
 author_id: '1'
 date: Rev. July 22, 2026
 titlepage: false
-# titlepage-background disabled when cover_enabled is true
+titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
 toc: true
@@ -102,7 +102,7 @@ author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: html
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -247,20 +247,40 @@ Our Board is not a group of neighbors meeting informally to sort things out. We 
 
 That distinction matters most at the points where neighborly instincts and legal duty disagree — and they do, regularly. Directors have to hold both at once: keep the relationships warm, and enforce the rules uniformly. Strategies for navigating that tension appear below under *The social environment*.
 
+#### Redwood Acres is a Homeowners Association
+
+Redwood Acres is a Homeowners Association, making us a common interest development governed by the Davis-Stirling Common Interest Development Act (Civil Code §4000 et seq.). We are also a nonprofit mutual benefit corporation, so the Nonprofit Mutual Benefit Corporation Law (Corporations Code §7110 et seq.) governs our corporate side.
+
+Davis-Stirling governs community operations: secret-ballot elections (§5100), open and executive session meetings (§4935), record inspection (§5200), the annual budget report (§5300) and annual policy statement (§5310), architectural review (§4765), discipline notice (§5855), and internal dispute resolution and pre-litigation ADR (§§5900, 5925). The Corporations Code supplies corporate mechanics, including director standards of conduct (§7231) and our Secretary of State filings.
+
+Below you will read about specific topics and related requirements. Strap in!
+
+#### Our governing hierarchy
+
+When our governing documents disagree with one another, California decides which one prevails. Civil Code §4205 sets the order of authority for a common interest development: the law comes first, then our recorded Covenants, Conditions and Restrictions, then our articles of incorporation, then our bylaws, and finally our operating rules. A provision lower on that list is unenforceable to the extent it conflicts with one above it.
+
+Where a statute sets a floor and our documents demand more, the stricter provision governs, which is why "the law only requires this much" is rarely a complete answer until someone has also read our documents.
+
+When two documents appear to address the same question differently and the resolution is not obvious from that reading, get an opinion from association counsel before acting. A decision reliant on the wrong document is far more expensive to unwind than to prevent.
+
 ### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=4}
 
 ![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic adjust_frame_ht=-2}
+This hybrid character — part corporation, part mini-government — creates a genuinely complex legal environment. It is one of the strongest reasons every association should have an ongoing relationship with an attorney who specializes in common interest law.
+
 Although Redwood Acres is a nonprofit mutual benefit *corporation*, it is important to understand that the Legislature intended communities like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities — small, democratic bodies that perform some of the functions of a municipal government, complete with expectations of transparency and respect for members' rights. That comparison has limits, though: we are not an actual government, and our authority comes from our governing documents and state law rather than from a city charter.
+
+#### We're a different sort of business
 
 This makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code (see the Nonprofit Mutual Benefit Corporation Law, beginning at Corporations Code §7110) and the Davis-Stirling Common Interest Development Act (California Civil Code §4000 and following), which together govern how associations like ours must operate.
 
 Here's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a community like ours, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and record-access requirements built into the Davis-Stirling Act, including the member record inspection rules (Civil Code §5200 and following) and the annual disclosures the board must send to members each year (see Civil Code §§5300 and 5310).
 
+#### Most decisions must be made in an *open* meeting
+
 The same goes for how the board makes decisions. Under the Open Meeting Act, our board generally must act only at a properly noticed meeting, and the law specifically prohibits directors from taking action on association business by a series of emails or other communications outside a meeting (Civil Code §4910). The Act does allow the board to meet in *executive session* for a limited set of sensitive topics — litigation, contract formation, member discipline, personnel matters, and certain member payment-plan discussions (Civil Code §4935) — but those are narrow exceptions, not a general license for private decision-making.
 
-So when in doubt, bring the discussion into a noticed open meeting where our members can observe. It's a requirement ordinary businesses simply don't face, and honoring it protects both the board and the community.
-
-This hybrid character — part corporation, part mini-government — creates a genuinely complex legal environment. It is one of the strongest reasons every association should have an ongoing relationship with an attorney who specializes in common interest law.
+So when in doubt, bring the discussion into a noticed, open meeting where our members can observe. It's a requirement ordinary businesses simply don't face, and honoring it protects both the board and the community.
 
 ### You are now a fiduciary
 
@@ -1065,20 +1085,11 @@ library(ggplot2)
 # Budget allocation percentages — keep these in sync with the budget table above
 budget_data <- data.frame(
   category = c(
-    "Corporate (insurance,
-admin, legal)",
-    "Utilities
-(electric, water,
-gas, sewer, garbage)",
-    "Fixed Maintenance
-(landscape, pest,
-pool, security)",
-    "Repairs/Supplies
-(roof, plumbing,
-electrical, paving)",
-    "Reserves
-(replacement
-fund transfer)"
+    "Corporate (insurance,\nadmin, legal)",
+    "Utilities\n(electric, water,\ngas, sewer, garbage)",
+    "Fixed Maintenance\n(landscape, pest,\npool, security)",
+    "Repairs/Supplies\n(roof, plumbing,\nelectrical, paving)",
+    "Reserves\n(replacement\nfund transfer)"
   ),
   pct = c(12, 34, 15, 6, 33)
 )
@@ -1124,8 +1135,7 @@ utils_data <- data.frame(
     "Sewer",
     "Garbage",
     "Gas",
-    "Telephone/
-Internet"
+    "Telephone/\nInternet"
   ),
   pct = c(18, 29, 24, 18, 9, 3)
 )
@@ -2028,7 +2038,7 @@ About the same time we appoint 2 or so pairs of ballot counters (a reader and a 
 
 ### At least forty-five days before the meeting
 
-The Nominating Committee completes its nominations and forwards any nominee statements to our manager for inclusion in our [Annual Meeting and ballot announcement mailer](#elections_mailer_illus).
+The Nominating Committee completes its nominations and forwards any nominee statements to our manager for inclusion in our [Annual Meeting and ballot announcement mailer](#elections_packet).
 
 ### At least thirty days before the meeting
 
@@ -2148,7 +2158,7 @@ Our Annual Meeting and ballot announcement mailer should include
   + A separate [ballot envelope](#elections_mailer_illus) must be included for the voter to enclose and seal the ballot. Such envelope must not contain any information that would allow identification of the voter.
   + A [return envelope](#elections_mailer_illus) must be provided for mailing the sealed ballot envelope back to the designated Election Inspector(s).
 
-![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){width=75% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=75% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 
 ___
 \newpage
