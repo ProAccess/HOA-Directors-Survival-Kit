@@ -78,3 +78,4 @@
 {"ts":"2026-08-24T22:38:10+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"aiChangesApplied","details":{"jurisdiction":"us/ca","layer":"system","applied_count":1,"skipped_count":0,"error_count":0,"files":["jurisdictions/us/ca/corp_structure/entity_type.md"]}}
 {"ts":"2026-08-24T23:12:56+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"updateTopicSubtopicDescriptions","details":{"topic_key":"corp_structure/governing_hierarchy","category_key":"corp_structure","sub_key":"governing_hierarchy"}}
 {"ts":"2026-08-24T23:15:10+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"saveContextEntryParameters","details":{"jurisdiction":"us/ca","layer":"system","topic_key":"corp_structure/governing_hierarchy","context_key":""}}
+{"ts":"2026-08-25T17:26:02+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"saveContextEntryParameters","details":{"jurisdiction":"us/ca","layer":"system","topic_key":"corp_structure/governing_hierarchy","context_key":""}}

@@ -139,15 +139,15 @@ abstract class AbstractAiClient implements AiClientInterface
             'Review the provided ' . $topicType . ' against the cited authority(s) and, if you see inconsistency with that authority(s) or identify another significant improvement opportunity, suggest an improved version that accurately reflects the authority(s) text.',
             '',
             'CONTENT RULES',
-            '1. When no target_length_words_max is supplied in Context Entry Parameters, text returned usually will range between 100-500 words with no hard minimum or maximum; complex topics may require more. Include essential information, with example(s) where genuinely helpful. Avoid bloat.',
+            '1. When no target_length_words_max is supplied in Context Entry Parameters, text returned usually will range between 100-500 words with no hard minimum or maximum; complex topics may require more. Include essential information, with example(s) only when genuinely helpful. Keep concise. Avoid bloat.',
             '2. When the customization context includes explicit Context Entry Parameters, treat them as overriding instructions for this topic that supersede every other length or style guideline here. Follow any provided entry_purpose, placement_mode, structure_hint, must_include, must_avoid, variable_focus, and target_length_words_min/max values. target_length_words_max is a hard ceiling: your returned text must not exceed it. If the current text already exceeds that ceiling, condensing it to fit is itself a required improvement — preserve the authority-grounded substance and board-action guidance, and cut repetition, preamble, and tutorial detail until the text fits. Report the change rather than returning the over-length text unchanged.',
             '3. Keep revisions minimal, publication-ready, and practical.',
-            '4. If a source excerpt is provided, compare the current text against that excerpt and revise the draft only if you find inconsistency with the authority(s) or identify another significant improvement opportunity. If not, return the unchanged text instead of merely adding a citation note. Exception: never return text unchanged when it exceeds target_length_words_max — condense it to fit as required by CONTENT RULE 2.',
+            '4. If a source excerpt is provided, compare the current text against that excerpt and revise the draft only if you find inconsistency with the authority(s) or identify another significant improvement opportunity. Otherwise, return the unchanged text instead of merely adding a citation note. Exception: never return text unchanged when it exceeds target_length_words_max — condense it to fit as required by CONTENT RULE 2.',
             '5. If you recommend changes, you may either change the original text if changes are minor, or you may completely supersede the original text, whichever best suits the specific case and promotes clarity.',
             '6. Use provided variable catalog context (from formfields) as authoritative for variable names and meanings.',
             '7. Do not assume a specific association profile value unless explicitly provided.',
             '8. Ignore setup/configuration variables when composing user-facing text.',
-            '9. Write as an HOA board operations manual entry, not as a tutorial about HOA entity types or legal theory unless the topic explicitly requires that distinction.',
+            '9. Write as a specific HOA board operations manual entry, not as a tutorial about HOA entity types or legal theory unless the topic explicitly requires that distinction.',
             '10. Prefer direct governance actions and consequences: what the board should do, verify, document, and communicate.',
             '11. Remove hedge-heavy filler and generic prefacing; use concise, concrete, publication-ready language.',
             '',
@@ -176,7 +176,7 @@ abstract class AbstractAiClient implements AiClientInterface
             '3. Ensure no branch or sentence fragment is left dangling after conditional evaluation.',
             '',
             'OUTPUT CONTRACT',
-            'Return only the revised text body with no headings, labels, analysis commentary, or markdown code fences.',
+            'Return only the revised text body with no added headings, labels, analysis commentary, or markdown code fences.',
         ]);
 
         $userPrompt = 'Current ' . $topicType . ":\n\n" . $previousText;

@@ -7864,15 +7864,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const selectedPreviewJurisdiction = String(levelKey || ap.jurisdiction || '').trim().toLowerCase();
 
-            _ecState.returnToPreviewAfterSave = {
-                scope: ap.scope || 'author',
-                path: ap.path || '',
-                line: parseInt(ap.line || 1, 10) || 1,
-                topic_key: ap.topic_key || topicKey,
-                source_tab: ap.source_tab || 'deps',
-                jurisdiction: selectedPreviewJurisdiction,
-                base_jurisdiction: ap.base_jurisdiction || ap.jurisdiction || '',
-            };
             _ecState.returnToPreviewOnCancel = {
                 scope: ap.scope || 'author',
                 path: ap.path || '',
@@ -7998,14 +7989,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
 
-            _ecState.returnToPreviewAfterSave = {
-                scope: ap.scope || 'author',
-                path: ap.path || '',
-                line: parseInt(ap.line || 1, 10) || 1,
-                topic_key: ap.topic_key || topicKey,
-                source_tab: ap.source_tab || 'deps',
-                jurisdiction: String(ap.jurisdiction || '').trim().toLowerCase(),
-            };
             _ecState.returnToPreviewOnCancel = {
                 scope: ap.scope || 'author',
                 path: ap.path || '',
@@ -9556,7 +9539,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             pendingCreate: null,
             pendingFallbackCreate: null,
             editor: null,
-            returnToPreviewAfterSave: null,
             returnToPreviewOnCancel: null,
             suppressReturnOnClose: false,
         };
@@ -10443,6 +10425,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return path;
         }
 
+        // Topics whose dependency documents include the currently-edited template path.
+        function _ecComputeTemplateTopicSet(templatePath) {
+            const set = new Set();
+            if (!templatePath) return set;
+            for (const row of (_ecState.contentRows || [])) {
+                const dep = _ecDependencyForTopic(row.topic_key);
+                const docs = dep && Array.isArray(dep.documents) ? dep.documents : [];
+                const matched = docs.some(doc => _ecNormalizeTemplatePath(doc.path || doc.document_id || '') === templatePath);
+                if (matched) set.add(row.topic_key);
+            }
+            return set;
+        }
+
         function _ecTemplateEntryOrderMap() {
             const templatePath = _ecCurrentTemplatePath();
             const orderMap = new Map();
@@ -10932,16 +10927,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const topicFilter = (document.getElementById('ecTopicFilter')?.value || '').trim().toLowerCase();
             const displayMode = _ecDisplayMode();
             const templatePath = _ecCurrentTemplatePath();
-            const templateTopicSet = new Set();
-
-            if (displayMode === 'template' && templatePath) {
-                for (const row of (_ecState.contentRows || [])) {
-                    const dep = _ecDependencyForTopic(row.topic_key);
-                    const docs = dep && Array.isArray(dep.documents) ? dep.documents : [];
-                    const matched = docs.some(doc => _ecNormalizeTemplatePath(doc.path || doc.document_id || '') === templatePath);
-                    if (matched) templateTopicSet.add(row.topic_key);
-                }
-            }
+            const templateTopicSet = displayMode === 'template' ? _ecComputeTemplateTopicSet(templatePath) : new Set();
 
             return (_ecState.contentRows || []).filter(row => {
                 if (category && row.category !== category) return false;
@@ -11013,6 +10999,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const selectedLevels = _ecSelectedLevelDefs(_ecState.jurisdiction);
             const rows = _ecSortRowsForDisplay(_ecFilteredRows());
             _renderEcSummary(rows, selectedLevels);
+            const currentTemplatePath = _ecCurrentTemplatePath();
+            const templateTopicSet = _ecComputeTemplateTopicSet(currentTemplatePath);
 
             if (!selectedLevels.length) {
                 wrap.innerHTML = '<p class="text-muted">Select at least one jurisdiction level.</p>';
@@ -11058,9 +11046,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const depContextEntry = depMetrics.context_entry_refs || 0;
                 const subtopicClick = ' onclick="_openContextEntryParamsForTopic(\'' + escapeHtml(row.topic_key).replace(/'/g, "\\'") + '\',\'' + escapeHtml(row.sub_key || '').replace(/'/g, "\\'") + '\')"';
                 const activeRowClass = _ecState.selectedTopicKey === row.topic_key ? ' ec-topic-row-active' : '';
+                const notInTemplate = !!currentTemplatePath && !templateTopicSet.has(row.topic_key);
 
                 h += '<tr class="' + activeRowClass.trim() + '">' +
-                    '<td class="topic-cell" title="' + escapeHtml(row.description || 'Click the subtopic to edit optional generated-language parameters.') + '"><code style="color:#007bff;cursor:pointer"' + subtopicClick + '>' + escapeHtml(row.sub_key || '') + '</code></td>' +
+                    '<td class="topic-cell" title="' + escapeHtml(row.description || 'Click the subtopic to edit optional generated-language parameters.') + '"><code style="color:#007bff;cursor:pointer"' + subtopicClick + '>' + escapeHtml(row.sub_key || '') + '</code>' +
+                    (notInTemplate ? '<span class="text-muted" title="Not included in template being edited">*</span>' : '') +
+                    '</td>' +
                     '<td class="ec-metric-col">' + escapeHtml(String(depDocs)) + '</td>' +
                     '<td class="ec-metric-col">' + escapeHtml(String(depRefs)) + '</td>' +
                     '<td class="ec-metric-col">' + escapeHtml(String(depContextEntry)) + '</td>' +
@@ -11096,6 +11087,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 h += '</tr>';
             }
             h += '</tbody></table></div>';
+            if (currentTemplatePath) {
+                h += '<div class="text-muted small mt-1">* Not included in template being edited</div>';
+            }
             wrap.innerHTML = h;
             _ecRefreshSynthesisScopeControls();
         }
@@ -11277,10 +11271,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 width: 'min(96vw, 1100px)',
                 footerLeftHtml: '<div>' +
                     '<span id="ecEditorCounts" class="text-muted" aria-live="polite"></span>' +
+                    '<span id="ecSaveStatus" class="text-success ml-2" style="font-weight:600" aria-live="polite"></span>' +
                     '<div class="text-muted" style="font-size:0.9em">Quality reminder: board-facing guidance; authority-grounded; no fabricated legal detail.</div>' +
                     '</div>',
                 buttons: [{
-                        text: 'Cancel',
+                        text: 'Done',
                         class: 'btn btn-secondary',
                         onClick: _ecCloseDialog,
                     },
@@ -11365,29 +11360,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     layer: ctx.layer,
                     content: ta.value,
                 });
-                _ecState.suppressReturnOnClose = true;
-                _ecCloseDialog();
+                ctx.content = ta.value;
+                ctx.isNew = false;
                 ecLoadContentGrid(_ecState.jurisdiction);
 
-                const rtn = _ecState.returnToPreviewAfterSave;
-                _ecState.returnToPreviewAfterSave = null;
-                if (rtn && rtn.path) {
-                    const tabTarget = (rtn.source_tab === 'edit-content') ? '#tab-edit-content' : '#tab-deps';
-                    const tabLink = document.querySelector('#lpTabs a[href="' + tabTarget + '"]');
-                    if (tabLink) {
-                        $(tabLink).tab('show');
-                    }
-                    setTimeout(() => {
-                        openReferencePreview(
-                            rtn.scope || 'author',
-                            rtn.path || '',
-                            parseInt(rtn.line || 1, 10) || 1,
-                            rtn.topic_key || '',
-                            rtn.source_tab || 'deps',
-                            rtn.jurisdiction || '',
-                            rtn.base_jurisdiction || ''
-                        );
-                    }, 160);
+                const statusEl = document.getElementById('ecSaveStatus');
+                if (statusEl) {
+                    statusEl.textContent = '\u2713 Saved';
+                    clearTimeout(_ecState.saveStatusTimeout);
+                    _ecState.saveStatusTimeout = setTimeout(() => {
+                        if (statusEl) statusEl.textContent = '';
+                    }, 2500);
                 }
             } catch (e) {
                 alert('Save failed: ' + (e.message || String(e)));

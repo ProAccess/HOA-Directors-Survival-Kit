@@ -1,6 +1,6 @@
 Although {assn_name} is {ifThenElse(incorporated, "a nonprofit mutual benefit *corporation*", "an unincorporated association")}, it is important to understand that the Legislature intended communities like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities — small, democratic bodies that perform some of the functions of a municipal government, complete with expectations of transparency and respect for members' rights. That comparison has limits, though: we are not an actual government, and our authority comes from our governing documents and state law rather than from a city charter.
 
-# We're a different sort of business
+# We're an unusual sort of business
 
 This makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code (see the Nonprofit Mutual Benefit Corporation Law, beginning at Corporations Code §7110) and the Davis-Stirling Common Interest Development Act (California Civil Code §4000 and following), which together govern how associations like ours must operate.
 

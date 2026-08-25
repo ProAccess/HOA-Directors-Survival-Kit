@@ -68,9 +68,11 @@ Our Board is not a group of neighbors meeting informally to sort things out. We 
 
 That distinction matters most at the points where neighborly instincts and legal duty disagree — and they do, regularly. Directors have to hold both at once: keep the relationships warm, and enforce the rules uniformly. Strategies for navigating that tension appear below under *The social environment*.
 
-#### {assn_name} is a {assn_type}
+#### {assn_name} is governed by {state} law and our own governing documents
 
 {contextTopic("corp_structure/entity_type")}
+
+Strap in!
 
 #### Our governing hierarchy
 
@@ -1074,7 +1076,18 @@ Sound controls protect Association funds from error and misappropriation.
 * **Separate reserve accounts** — Reserve funds must be held in accounts *separate* from operating accounts, ideally with withdrawal restrictions requiring Board authorization rather than individual signature.
 * **Conservative investment** — Reserve funds should be held in insured deposits, U. S. Treasuries, or money-market instruments. Speculative investments of Association funds are inappropriate regardless of potential return.
 
-## Transparency and member communication
+## Audits and financial reviews
+
+An independent review of our finances provides credibility and catches errors that internal review may miss.
+
+{ifThen(state === "California", "California Corporations Code § 8321 requires that an incorporated association with gross revenues of $75, 000 or more in a fiscal year prepare a *reviewed* financial statement within 120 days of the fiscal year-end and distribute it to any member on request. Associations with revenues of $150, 000 or more must obtain an independent *audit*. We should confirm each year which threshold applies to " + assn_name + ".", "We recommend arranging for an independent financial review or audit at least every two to three years, or whenever there is a change in management. Consult our accountant or attorney about the appropriate level for an association our size.")}
+
+The Treasurer is responsible for engaging a qualified CPA, ensuring the report is received and reviewed by the full Board, and filing it in the Association's permanent financial records.
+
+___
+\newpage
+
+# Disclosures
 
 Our members have a right to understand how their assessments are used. Clear financial communication builds confidence in the Board and reduces conflict.
 
@@ -1084,13 +1097,17 @@ Our members have a right to understand how their assessments are used. Clear fin
 
 {ifThen(state === "California", "California Civil Code § 5205 requires that the Association make specified financial records available to members for inspection and copying within ten business days of a written request.")}
 
-## Audits and financial reviews
+## Annual disclosure
 
-An independent review of our finances provides credibility and catches errors that internal review may miss.
+{contextTopic("disclosures/annual_disclosure")}
 
-{ifThen(state === "California", "California Corporations Code § 8321 requires that an incorporated association with gross revenues of $75, 000 or more in a fiscal year prepare a *reviewed* financial statement within 120 days of the fiscal year-end and distribute it to any member on request. Associations with revenues of $150, 000 or more must obtain an independent *audit*. We should confirm each year which threshold applies to " + assn_name + ".", "We recommend arranging for an independent financial review or audit at least every two to three years, or whenever there is a change in management. Consult our accountant or attorney about the appropriate level for an association our size.")}
+## Assessment disclosure
 
-The Treasurer is responsible for engaging a qualified CPA, ensuring the report is received and reviewed by the full Board, and filing it in the Association's permanent financial records.
+{contextTopic("disclosures/assessment_disclosure")}
+
+## Resale disclosure
+
+{contextTopic("disclosures/resale_disclosure")}
 
 ___
 \newpage

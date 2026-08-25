@@ -1,1 +1,3 @@
 A member whose application is denied should have a meaningful opportunity to seek reconsideration or appeal. The reviewing body for an appeal should not be the same body that made the original decision, and the member should be permitted to address the reviewers — orally, in writing, or both — before the appeal is decided.
+
+A written denial that explains the basis for the decision, identifies the standards relied on, and describes the appeal route is the single most effective protection against later challenge. A denial that says only "denied" or "does not fit the community character" invites dispute.

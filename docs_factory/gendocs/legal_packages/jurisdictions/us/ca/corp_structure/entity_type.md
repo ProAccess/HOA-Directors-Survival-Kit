@@ -2,4 +2,4 @@
 
 Davis-Stirling governs community operations: secret-ballot elections (§5100), open and executive session meetings (§4935), record inspection (§5200), the annual budget report (§5300) and annual policy statement (§5310), architectural review (§4765), discipline notice (§5855), and internal dispute resolution and pre-litigation ADR (§§5900, 5925). {ifThenElse(incorporated, "The Corporations Code supplies corporate mechanics, including director standards of conduct (§7231) and our Secretary of State filings.", "Officer authority, indemnification, and similar internal matters rest on our governing documents, so their precision matters greatly.")}
 
-Below you will read about specific topics and related requirements. Strap in!
+Below you will read about specific topics and related requirements.

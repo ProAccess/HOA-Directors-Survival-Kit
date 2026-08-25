@@ -163,7 +163,7 @@ special_author_overrides:
 ___
 \newpage
 
-### This is a customized draft of templates
+### This is a customized draft of Redwood Acres Directors Handbook
 
 Because each community is unique, it is impossible to anticipate every highly specific requirement when developing an intelligent automated document generation system. Although information provided about Redwood Acres enabled substantial customization during the generation process, this material should not be regarded as complete or final. Rather, this is a ***starter*** draft—ready for your volunteer association members to review and then further refine for your association. Your Board may wish to designate an editor to make such changes.
 
@@ -247,21 +247,21 @@ Our Board is not a group of neighbors meeting informally to sort things out. We 
 
 That distinction matters most at the points where neighborly instincts and legal duty disagree — and they do, regularly. Directors have to hold both at once: keep the relationships warm, and enforce the rules uniformly. Strategies for navigating that tension appear below under *The social environment*.
 
-#### Redwood Acres is a Homeowners Association
+#### Redwood Acres is governed by California law and our own governing documents
 
 Redwood Acres is a Homeowners Association, making us a common interest development governed by the Davis-Stirling Common Interest Development Act (Civil Code §4000 et seq.). We are also a nonprofit mutual benefit corporation, so the Nonprofit Mutual Benefit Corporation Law (Corporations Code §7110 et seq.) governs our corporate side.
 
 Davis-Stirling governs community operations: secret-ballot elections (§5100), open and executive session meetings (§4935), record inspection (§5200), the annual budget report (§5300) and annual policy statement (§5310), architectural review (§4765), discipline notice (§5855), and internal dispute resolution and pre-litigation ADR (§§5900, 5925). The Corporations Code supplies corporate mechanics, including director standards of conduct (§7231) and our Secretary of State filings.
 
-Below you will read about specific topics and related requirements. Strap in!
+Below you will read about specific topics and related requirements.
+
+Strap in!
 
 #### Our governing hierarchy
 
-When our governing documents disagree with one another, California decides which one prevails. Civil Code §4205 sets the order of authority for a common interest development: the law comes first, then our recorded Covenants, Conditions and Restrictions, then our articles of incorporation, then our bylaws, and finally our operating rules. A provision lower on that list is unenforceable to the extent it conflicts with one above it.
+When our governing documents disagree with one another, California law decides which one prevails. Civil Code §4205 sets the order of authority for a common interest development: the law comes first, then our recorded Covenants, Conditions and Restrictions, then our articles of incorporation, then our bylaws, and finally our operating rules. A provision lower on that list is unenforceable to the extent it conflicts with one above it.
 
 Where a statute sets a floor and our documents demand more, the stricter provision governs, which is why "the law only requires this much" is rarely a complete answer until someone has also read our documents.
-
-When two documents appear to address the same question differently and the resolution is not obvious from that reading, get an opinion from association counsel before acting. A decision reliant on the wrong document is far more expensive to unwind than to prevent.
 
 ### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=4}
 
@@ -270,7 +270,7 @@ This hybrid character — part corporation, part mini-government — creates a g
 
 Although Redwood Acres is a nonprofit mutual benefit *corporation*, it is important to understand that the Legislature intended communities like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities — small, democratic bodies that perform some of the functions of a municipal government, complete with expectations of transparency and respect for members' rights. That comparison has limits, though: we are not an actual government, and our authority comes from our governing documents and state law rather than from a city charter.
 
-#### We're a different sort of business
+#### We're an unusual sort of business
 
 This makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code (see the Nonprofit Mutual Benefit Corporation Law, beginning at Corporations Code §7110) and the Davis-Stirling Common Interest Development Act (California Civil Code §4000 and following), which together govern how associations like ours must operate.
 
@@ -1419,7 +1419,18 @@ Sound controls protect Association funds from error and misappropriation.
 * **Separate reserve accounts** — Reserve funds must be held in accounts *separate* from operating accounts, ideally with withdrawal restrictions requiring Board authorization rather than individual signature.
 * **Conservative investment** — Reserve funds should be held in insured deposits, U. S. Treasuries, or money-market instruments. Speculative investments of Association funds are inappropriate regardless of potential return.
 
-## Transparency and member communication
+## Audits and financial reviews
+
+An independent review of our finances provides credibility and catches errors that internal review may miss.
+
+California Corporations Code § 8321 requires that an incorporated association with gross revenues of $75, 000 or more in a fiscal year prepare a *reviewed* financial statement within 120 days of the fiscal year-end and distribute it to any member on request. Associations with revenues of $150, 000 or more must obtain an independent *audit*. We should confirm each year which threshold applies to Redwood Acres.
+
+The Treasurer is responsible for engaging a qualified CPA, ensuring the report is received and reviewed by the full Board, and filing it in the Association's permanent financial records.
+
+___
+\newpage
+
+# Disclosures
 
 Our members have a right to understand how their assessments are used. Clear financial communication builds confidence in the Board and reduces conflict.
 
@@ -1429,13 +1440,65 @@ Our members have a right to understand how their assessments are used. Clear fin
 
 California Civil Code § 5205 requires that the Association make specified financial records available to members for inspection and copying within ten business days of a written request.
 
-## Audits and financial reviews
+## Annual disclosure
 
-An independent review of our finances provides credibility and catches errors that internal review may miss.
+Redwood Acres must distribute two annual disclosure packages to every member, both governed by the Davis‑Stirling Act. Because our fiscal year begins in January, we count the delivery window backward from the last day of the preceding month.
 
-California Corporations Code § 8321 requires that an incorporated association with gross revenues of $75, 000 or more in a fiscal year prepare a *reviewed* financial statement within 120 days of the fiscal year-end and distribute it to any member on request. Associations with revenues of $150, 000 or more must obtain an independent *audit*. We should confirm each year which threshold applies to Redwood Acres.
+*Annual Budget Report — California Civil Code §5300.* We must distribute this report 30 to 90 days before the end of our fiscal year. Unless our governing documents impose more stringent standards, it must include:
 
-The Treasurer is responsible for engaging a qualified CPA, ensuring the report is received and reviewed by the full Board, and filing it in the Association's permanent financial records.
+- A pro forma operating budget for the coming fiscal year, showing estimated revenue and expenses on an accrual basis;
+- A summary of our reserves based on the most recent reserve study, presented on a line‑item basis, showing each major component's current estimated replacement cost, remaining life, and useful life, and — as of the end of the fiscal year the study covers — the estimated cash reserves needed, the accumulated cash reserves actually set aside, and the percentage that the amount set aside bears to the amount needed;
+- A statement whether the board has determined to defer or not undertake repair or replacement of any major component with a remaining life of 30 years or less, including the justification for that decision;
+- A statement whether the board anticipates one or more special assessments to repair, replace, or restore any major component or to provide adequate reserves, and if so the estimated amount, commencement date, and duration;
+- A statement of the mechanisms by which the board will fund reserves — assessments, borrowing, use of other assets, deferral of selected repairs or replacements, or alternative mechanisms;
+- A general statement describing the procedures used to calculate and establish reserves for future repair, replacement, or additions to major components;
+- A statement whether we have any outstanding loans with an original term of more than one year, including the payee, interest rate, amount outstanding, annual payment, and when the loan is scheduled to be retired;
+- A summary of our property, general liability, earthquake, flood, and fidelity insurance policies — insurer, type of insurance, policy limits, and deductibles — together with the statutory caution that the summary is not a substitute for reviewing the policies themselves and that members should consult their own insurance broker about their individual coverage needs.
+
+*Annual Policy Statement — California Civil Code §5310.* We must distribute this statement in the same 30‑to‑90‑day window. It must include:
+
+- The name and address of the person designated to receive official communications;
+- Notice that a member may request that notices be sent to as many as two different specified addresses (§4040(b));
+- The location, if any, designated for posting general notices;
+- Notice of a member's right to receive general notices by individual delivery, and the steps to request it;
+- Notice of a member's right to receive copies of board meeting minutes, and the steps to request them;
+- Our assessment collection policy statement required by §5730;
+- A description of our policies and practices in enforcing lien rights or other legal remedies for default in payment of assessments;
+- A description of our discipline policy, if any, including any schedule of monetary penalties for violations;
+- A summary of dispute resolution procedures under §§5920 (internal dispute resolution) and 5965 (pre‑litigation ADR, including the statutory ADR language §5965 requires);
+- A summary of any requirement that members obtain association approval before making a physical change to property (§4765);
+- The mailing address for overnight payment of assessments;
+- Any other information required by law or our governing documents, or that the board determines is appropriate.
+
+Practical tip: calendar both mailings early, assign preparation of the financial exhibits to our manager or accountant well in advance, and keep proof of delivery. The separate 10‑day notice the board owes a member before a discipline or damage‑reimbursement hearing (§5855) is a different obligation and is not satisfied by the annual policy statement.
+
+## Assessment disclosure
+
+California Civil Code §5310 requires the board of Redwood Acres to distribute an annual policy statement to members 30 to 90 days before the end of our fiscal year. This is the same window that applies to the annual budget report under §5300, so the two documents are often prepared together.
+
+The statement must give members information about our policies and, at a minimum, include the items §5310 lists, such as:
+
+- The name and address of the person designated to receive official communications for the association.
+- A general description of the association's policies and practices for enforcing lien rights and other legal remedies to collect delinquent assessments.
+- A statement describing our discipline policy, including any schedule of penalties for violations (see also §5855, which governs notice and hearing procedures when the board considers discipline).
+- A summary of dispute-resolution options, including the internal dispute resolution ("IDR") procedures under §§5900–5920 and the alternative dispute resolution ("ADR") summary that §5965 requires us to provide annually.
+- Information on any requirements for association approval of physical changes to property, along with the architectural review procedures under §4765.
+- The mailing address for overnight payment of assessments.
+- Notice of a member's option to receive general notices by individual delivery, consistent with the delivery elections described in §4040.
+
+Before distribution, the board should confirm the statement reflects our current operating policies and current statutory references. Because several of these disclosures track specific statutory language—particularly the §5965 ADR summary, which must include the exact notice language the statute prescribes—it is worth reviewing the current code text each year, since the Legislature amends these provisions from time to time.
+
+Preparing an accurate, complete annual policy statement is more than a compliance task; it is one of the clearest ways we keep members informed about how our community operates and how disputes are resolved.
+
+## Resale disclosure
+
+When an owner sells, California requires a specific package of association records to reach the buyer, and we are the source for most of it. Civil Code §4525 lists what the seller must provide the prospective purchaser: our Covenants, Conditions and Restrictions and bylaws, our operating rules, the age-restriction statement if one applies, the current annual budget report and annual policy statement, assessment and reserve information, any approved change in assessments not yet in effect, outstanding violation notices affecting the unit, and information about pending claims and litigation.
+
+Our obligation runs on a clock. Under §4530, when an owner or the owner's agent makes a written request, we must deliver the requested documents within **10 days**. We may charge a reasonable fee based on our actual cost to procure, prepare, reproduce, and deliver them, but the amount must be itemized on the statutory form in §4528 and disclosed before we bill it. We cannot fold unrelated charges into that fee, and we cannot withhold the package because the selling owner owes assessments.
+
+The reserve and assessment lines are where mistakes become expensive, because a buyer relies on them. Report the current regular assessment, any approved increase not yet in effect, any special assessment already levied or approved, and the reserve information drawn from our most recent study — the same figures that appear in our annual budget report under §5300. A resale package that contradicts the annual report is a predictable source of disputes and a difficult one to defend.
+
+Practical steps that keep this clean: designate one person, typically our manager, to receive and fill §4530 requests; keep a dated log of what was sent, to whom, and when; refresh the standing document set whenever the budget report, policy statement, or rules change; and never release a package without confirming the assessment and violation entries against current records. When a request arrives while litigation is pending or a violation on the unit is unresolved, confirm the required disclosure language with association counsel before responding.
 
 ___
 \newpage
@@ -1587,7 +1650,7 @@ There should be no policy that deems an application approved if no action is tak
 
 Most US state common-interest statutes, and most well-drafted CC&Rs, require an architectural decision within a defined period after a complete application is received — typically 30 to 60 days. Some jurisdictions provide that an application is deemed approved if the association does not act within the stated period; others require an explicit decision and treat silence as nothing more than a procedural failure.
 
-The deadline ordinarily runs from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.
+The deadline ordinarily runs from the date the application is *complete*, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.
 
 When the AC approves an application, the approval should specify any conditions (for example, completion deadlines, color codes, or matching existing materials). When it denies an application, the denial must state the specific standard the proposal does not meet, so the member can either appeal or revise and resubmit.
 

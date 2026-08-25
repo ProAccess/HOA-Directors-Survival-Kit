@@ -173,7 +173,7 @@
             ]
         },
         "corp_structure/governing_hierarchy": {
-            "target_length_words_max": 150
+            "target_length_words_max": 100
         },
         "corp_structure/quasi_government": [],
         "disclosures/annual_disclosure": [],
