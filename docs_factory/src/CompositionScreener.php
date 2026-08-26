@@ -13,7 +13,7 @@ namespace HOAKit;
 class CompositionScreener
 {
     private const SHINGLE_SIZE = 5;
-    private const CITATION_PATTERN = '/§+\s*[0-9][0-9.\-]*/u';
+    private const CITATION_PATTERN = '/(?:§+\s*|(?:civil\s+code\s+)?sections?\s+)[0-9][0-9.\-]*/iu';
 
     private array $tuning;
 
@@ -480,9 +480,13 @@ class CompositionScreener
      */
     public static function canonicalCitation(string $citation): string
     {
-        // Trailing sentence punctuation would otherwise split one citation into two.
-        $clean = rtrim((string)preg_replace('/\s+/', '', $citation), '.-');
-        return (string)preg_replace('/^\x{00A7}+/u', '§', $clean);
+        // Trailing sentence punctuation and equivalent prose prefixes would otherwise
+        // split one citation into multiple redundancy buckets.
+        $clean = strtolower(trim((string)preg_replace('/\s+/', ' ', $citation)));
+        $clean = rtrim($clean, '.-');
+        $clean = (string)preg_replace('/^(?:civil code\s+)?sections?\s+/i', '§', $clean);
+        $clean = (string)preg_replace('/^\x{00A7}+\s*/u', '§', $clean);
+        return (string)preg_replace('/\s+/', '', $clean);
     }
 
     /** @return array<int, string> */

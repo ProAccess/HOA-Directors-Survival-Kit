@@ -32,8 +32,7 @@
         "disclosures": {
             "description": "Member and buyer disclosure obligations",
             "topic_keys": {
-                "annual_disclosure": "Required annual disclosure package contents and deadline",
-                "assessment_disclosure": "Assessment, special assessment, and lien disclosure rules",
+                "general_disclosures": "Required disclosures and deadlines, including any required annual, assessment, those requested by members, or other. Don't include resale disclosures as they are covered separately.",
                 "resale_disclosure": "Documents required at time of unit resale"
             }
         },
@@ -43,7 +42,7 @@
                 "ballot_requirements": "Secret ballot, double-envelope, and mail ballot rules",
                 "candidate_eligibility": "Candidate qualification and disqualification rules",
                 "inspector": "Inspector of elections role, qualifications, duties",
-                "quorum": "Quorum thresholds for elections and owner votes",
+                "quorum": "Quorum thresholds for director elections and owner votes",
                 "timeline": "Required election notice and preparation timeline"
             }
         },

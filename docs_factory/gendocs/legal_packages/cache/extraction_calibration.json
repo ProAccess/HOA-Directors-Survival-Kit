@@ -808,6 +808,83 @@
                     "tokens_per_base_char": 0.21072,
                     "duration_ms": 6670,
                     "at": "2026-08-24T22:28:40+00:00"
+                },
+                {
+                    "flow": "recommendation",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 4123,
+                    "output_tokens": 5399,
+                    "tokens_per_base_char": 1.30948,
+                    "duration_ms": 72698,
+                    "at": "2026-08-25T21:47:47+00:00"
+                },
+                {
+                    "flow": "recommendation",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 1872,
+                    "output_tokens": 2949,
+                    "tokens_per_base_char": 1.57532,
+                    "duration_ms": 39136,
+                    "at": "2026-08-25T22:34:23+00:00"
+                },
+                {
+                    "flow": "recommendation",
+                    "attempt": 1,
+                    "ok": false,
+                    "truncated": false,
+                    "base_len": 4123,
+                    "output_tokens": 0,
+                    "tokens_per_base_char": 0,
+                    "duration_ms": 90283,
+                    "at": "2026-08-25T22:41:24+00:00"
+                },
+                {
+                    "flow": "recommendation",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2027,
+                    "output_tokens": 2188,
+                    "tokens_per_base_char": 1.07943,
+                    "duration_ms": 29569,
+                    "at": "2026-08-25T23:03:27+00:00"
+                },
+                {
+                    "flow": "recommendation",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2027,
+                    "output_tokens": 2365,
+                    "tokens_per_base_char": 1.16675,
+                    "duration_ms": 31152,
+                    "at": "2026-08-25T23:09:37+00:00"
+                },
+                {
+                    "flow": "recommendation",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2027,
+                    "output_tokens": 2003,
+                    "tokens_per_base_char": 0.98816,
+                    "duration_ms": 27206,
+                    "at": "2026-08-25T23:14:09+00:00"
+                },
+                {
+                    "flow": "recommendation",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2027,
+                    "output_tokens": 1999,
+                    "tokens_per_base_char": 0.98619,
+                    "duration_ms": 29464,
+                    "at": "2026-08-25T23:20:43+00:00"
                 }
             ]
         }

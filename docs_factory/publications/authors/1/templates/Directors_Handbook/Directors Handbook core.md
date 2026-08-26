@@ -1455,7 +1455,7 @@ For most associations, records exist in a mix of:
 
 Members generally have a statutory right to inspect and copy specified Association records. The exact list of accessible records, the response timeframes, the format in which records must be provided, and what may be redacted vary by jurisdiction.
 
-{contextTopic("disclosures/annual_disclosure")}
+{contextTopic("disclosures/general_disclosures")}
 
 A few principles that apply broadly:
 

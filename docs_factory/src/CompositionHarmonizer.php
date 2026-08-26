@@ -16,7 +16,7 @@ namespace HOAKit;
  */
 class CompositionHarmonizer
 {
-    private const CITATION_PATTERN = '/§+\s*[0-9][0-9.\-]*/u';
+    private const CITATION_PATTERN = '/(?:§+\s*|(?:civil\s+code\s+)?sections?\s+)[0-9][0-9.\-]*/iu';
 
     private array $tuning;
 
@@ -117,9 +117,10 @@ class CompositionHarmonizer
             '',
             'WHAT TO FIX',
             '1. Redundancy: if two entries explain the same rule, requirement, deadline, or definition, keep the fullest explanation where it first belongs and reduce the later one to a brief reference or remove it.',
-            '2. Repeated citations: cite a statute in full where it is first relied upon. Later entries in this passage may refer back to it in short form or omit it, provided the reader can still tell which authority governs. Do not repeat a full citation merely because the source entry contained it.',
-            '3. Awkward adjacency: fix abrupt transitions, repeated lead-ins ("As noted above...", "The Davis-Stirling Act requires..."), and restated setup. Add brief connective phrasing where it genuinely helps the passage flow.',
-            '4. Sequencing: if a later entry assumes something the reader has already been told, trim that assumption rather than repeating it.',
+            '2. Repeated legal mechanisms: if adjacent entries discuss the same delivery method, notice standard, defined term, procedural actor, or compliance mechanism, explain it once and make later entries use a short cross-reference or apply it to the new step only. Do not re-explain phrases such as "individual delivery" or "individual notice" in full each time they appear.',
+            '3. Repeated citations: cite a statute in full where it is first relied upon. Treat equivalent forms such as "§4040," "Civil Code §4040," and "Civil Code section 4040" as the same citation. Later entries in this passage may refer back to it in short form or omit it, provided the reader can still tell which authority governs. Do not repeat a full citation merely because the source entry contained it.',
+            '4. Awkward adjacency: fix abrupt transitions, repeated lead-ins ("As noted above...", "The Davis-Stirling Act requires..."), and restated setup. Add brief connective phrasing where it genuinely helps the passage flow.',
+            '5. Sequencing: if a later entry assumes something the reader has already been told, trim that assumption rather than repeating it.',
             '',
             'WHAT TO PRESERVE',
             '1. Every substantive rule, obligation, deadline, dollar figure, percentage, and procedural step present anywhere in the passage must survive somewhere in your output. Consolidate freely; do not discard substance.',

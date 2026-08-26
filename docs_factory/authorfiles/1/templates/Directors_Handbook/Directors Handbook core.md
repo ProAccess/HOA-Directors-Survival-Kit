@@ -1097,13 +1097,9 @@ Our members have a right to understand how their assessments are used. Clear fin
 
 {ifThen(state === "California", "California Civil Code § 5205 requires that the Association make specified financial records available to members for inspection and copying within ten business days of a written request.")}
 
-## Annual disclosure
+## General disclosures
 
-{contextTopic("disclosures/annual_disclosure")}
-
-## Assessment disclosure
-
-{contextTopic("disclosures/assessment_disclosure")}
+{contextTopic("disclosures/general_disclosures")}
 
 ## Resale disclosure
 
@@ -1480,7 +1476,7 @@ For most associations, records exist in a mix of:
 
 Members generally have a statutory right to inspect and copy specified Association records. The exact list of accessible records, the response timeframes, the format in which records must be provided, and what may be redacted vary by jurisdiction.
 
-{contextTopic("disclosures/annual_disclosure")}
+{contextTopic("disclosures/general_disclosures")}
 
 A few principles that apply broadly:
 
@@ -1608,9 +1604,19 @@ For the elections component, larger associations may want to engage a profession
 
 Preparation starts months ahead.
 
+### A quorum is required
+
 {contextTopic("election/quorum")}
 
-### At least three months before the meeting
+### Ballot requirements
+
+{contextTopic("election/ballot_requirements")}
+
+### Election timeline
+
+{contextTopic("election/timeline")}
+
+#### At least three months before the meeting
 
 Appoint an ad hoc Nominating Committee to develop a slate of qualified candidates — one for each opening. (See the Nominating Committee charter in our Committees' Handbook.)
 
@@ -1618,7 +1624,7 @@ Send members a notice announcing Board openings and inviting anyone interested i
 
 {contextTopic("election/candidate_eligibility")}
 
-### Two months before the meeting
+#### Two months before the meeting
 
 Appoint an Awards Committee. (See the charter in our Committees' Handbook.)
 
@@ -1626,7 +1632,7 @@ Appoint one or three Election Inspectors to oversee election fairness. Inspector
 
 {ifThen(ballot_counters > 1, "About the same time we appoint " + ballot_counters + " or so pairs of ballot counters (a reader and a tally marker in each pair) to assist the Election Inspectors(s) in counting ballots. They, too, should be independent third parties, unrelated to candidates or Board members and not employed by the Association.", "")}
 
-### At least forty-five days before the meeting
+#### At least forty-five days before the meeting
 
 The Nominating Committee completes its nominations and forwards any nominee statements to our {ifThen(!hasText(mg_type, "self"), mg_ref, "Secretary")} for inclusion in our [Annual Meeting and ballot announcement mailer](#elections_packet).
 

@@ -988,7 +988,7 @@ nav ul li {
     <p>This guide is for everyday users. You do not need to edit code or YAML files.</p>
     <div id="what-you-can-do" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What You Can Do</h2>
-    <p>In the Publication Properties window, you can: - Turn the cover on or off. - Choose which cover design to use.</p>
+    <p>In the Publication Properties window, you can: * Turn the cover on or off. * Choose which cover design to use.</p>
     </div>
     <div id="what-you-will-click" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What You Will Click</h2>
@@ -1084,12 +1084,12 @@ nav ul li {
     </div>
     <div id="key-finding-root-cause-fixed" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Key Finding (Root Cause Fixed)</h2>
-    <p>When a user selected a new cover template (for example <code>cover-example-2.svg</code>), the YAML field <code>cover_template</code> changed, but stale <code>cover.output_path</code> / <code>cover.output_jpg</code> / <code>cover.output_pdf</code> often still pointed to the previous cover (for example <code>cover-example-1</code>).</p>
+    <p>When a user selected a new cover template (for example <code>cover-example-2.svg</code> ), the YAML field <code>cover_template</code> changed, but stale <code>cover.output_path</code> / <code>cover.output_jpg</code> / <code>cover.output_pdf</code> often still pointed to the previous cover (for example <code>cover-example-1</code> ).</p>
     <p>Because the converter prioritizes those raster/path fields, publish could still use the old cover.</p>
     </div>
     <div id="fix-summary" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Fix Summary</h2>
-    <p>Implemented in <code>pages/publish.php</code>: - Cover selection now uses canonical card URL (<code>data-url</code> first). - On template selection, stale <code>cover.output_path</code>, <code>cover.output_jpg</code>, <code>cover.output_jpeg</code>, <code>cover.output_png</code>, and <code>cover.output_pdf</code> are cleared from in-memory YAML mirror. - Sibling outputs are reseeded from selected template base (<code>.png</code>, <code>.jpg</code>, <code>.pdf</code>) so converter resolution aligns with selected template. - Save path (<code>savePublicationPropertiesModal</code>) now detects template change and clears stale output path when no fresh composition output exists. - Secondary save path (<code>savePublicationPropertiesFromModal</code>) also persists selected template metadata and derived sibling output assets for consistency.</p>
+    <p>Implemented in <code>pages/publish.php</code> : * Cover selection now uses canonical card URL (<code>data-url</code> first). * On template selection, stale <code>cover.output_path</code>, <code>cover.output_jpg</code>, <code>cover.output_jpeg</code>, <code>cover.output_png</code>, and <code>cover.output_pdf</code> are cleared from in-memory YAML mirror. * Sibling outputs are reseeded from selected template base (<code>.png</code>, <code>.jpg</code>, <code>.pdf</code>) so converter resolution aligns with selected template. * Save path (<code>savePublicationPropertiesModal</code>) now detects template change and clears stale output path when no fresh composition output exists. * Secondary save path (<code>savePublicationPropertiesFromModal</code>) also persists selected template metadata and derived sibling output assets for consistency.</p>
     </div>
     <div id="runtime-modes" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Runtime Modes</h2>
@@ -1112,7 +1112,7 @@ nav ul li {
     </div>
     <div id="publish-time-cover-resolution-converter" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Publish-Time Cover Resolution (Converter)</h2>
-    <p>In <code>docs_factory/utilities/convert_md.php</code>, DOCX cover logic now: 1. Prefers template/document local cover assets first. 2. Prefers raster assets for DOCX (<code>jpg/jpeg/png</code>), not SVG. 3. Uses PDF first-page rasterization fallback when needed. 4. Uses ZIP-level DOCX prepend for deterministic first-page placement. 5. Uses a dedicated zero-margin cover section to maximize cover occupancy.</p>
+    <p>In <code>docs_factory/utilities/convert_md.php</code> , DOCX cover logic now: 1. Prefers template/document local cover assets first. 2. Prefers raster assets for DOCX (<code>jpg/jpeg/png</code>), not SVG. 3. Uses PDF first-page rasterization fallback when needed. 4. Uses ZIP-level DOCX prepend for deterministic first-page placement. 5. Uses a dedicated zero-margin cover section to maximize cover occupancy.</p>
     </div>
     <div id="known-related-risks" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Known Related Risks</h2>

@@ -1,13 +1,13 @@
 {
     "jurisdiction": "us/nv",
-    "jurisdiction_label": "United States \u2014 Nevada",
+    "jurisdiction_label": "United States — Nevada",
     "version": "0.1",
     "effective_date": "2026-05-30",
     "last_verified": "",
     "next_review_due": "",
     "sources": [
         {
-            "citation": "NRS \u00a7\u00a7 116.3103, 116.31031, 116.31034, 116.4117",
+            "citation": "NRS §§ 116.3103, 116.31031, 116.31034, 116.4117",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
@@ -20,7 +20,7 @@
             ]
         },
         {
-            "citation": "NRS \u00a7\u00a7 116.3115, 116.31151, 116.31152, 116.4109",
+            "citation": "NRS §§ 116.3115, 116.31151, 116.31152, 116.4109",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
@@ -33,7 +33,7 @@
             ]
         },
         {
-            "citation": "NRS \u00a7\u00a7 116.3103, 116.31085",
+            "citation": "NRS §§ 116.3103, 116.31085",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
@@ -51,20 +51,19 @@
             ]
         },
         {
-            "citation": "NRS \u00a7\u00a7 116.31151, 116.4109, 116.4117",
+            "citation": "NRS §§ 116.31151, 116.4109, 116.4117",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
             "content_hash": "",
             "notes": "Section-level draft mapping for NV; verify exact subsection applicability during human legal review.",
             "topic_keys": [
-                "disclosures/annual_disclosure",
-                "disclosures/assessment_disclosure",
+                "disclosures/general_disclosures",
                 "disclosures/resale_disclosure"
             ]
         },
         {
-            "citation": "NRS \u00a7\u00a7 116.31034, 116.3108, 116.31083",
+            "citation": "NRS §§ 116.31034, 116.3108, 116.31083",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
@@ -79,7 +78,7 @@
             ]
         },
         {
-            "citation": "NRS \u00a7\u00a7 116.31031, 116.4117, 116.31184",
+            "citation": "NRS §§ 116.31031, 116.4117, 116.31184",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
@@ -93,7 +92,7 @@
             ]
         },
         {
-            "citation": "NRS \u00a7\u00a7 116.3108, 116.31083, 116.31085",
+            "citation": "NRS §§ 116.3108, 116.31083, 116.31085",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
@@ -108,7 +107,7 @@
             ]
         },
         {
-            "citation": "NRS \u00a7\u00a7 116.31151, 116.31152, 116.3115",
+            "citation": "NRS §§ 116.31151, 116.31152, 116.3115",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",
@@ -121,7 +120,7 @@
             ]
         },
         {
-            "citation": "NRS \u00a7\u00a7 116.31031, 116.4117",
+            "citation": "NRS §§ 116.31031, 116.4117",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "",
             "last_change_check": "",

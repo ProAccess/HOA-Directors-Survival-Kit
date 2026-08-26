@@ -3667,7 +3667,7 @@ function tkmTopicFiles(string $base, string $jKey, string $topicKey): array
     $files = [];
     foreach (scandir($dir) ?: [] as $name) {
         if ($name === '.' || $name === '..') continue;
-        if (!preg_match('/^' . preg_quote($sub, '/') . '\.md$/', $name)) {
+        if (!preg_match('/^' . preg_quote($sub, '/') . '(?:--ctx-[a-z0-9_\-]+)?\.md$/', $name)) {
             continue;
         }
         $full = $dir . '/' . $name;
@@ -3805,7 +3805,7 @@ function tkmPreviewMutation(array $params, string $operation): array
     $allowManifest = tkmFlag($params, 'allow_overwrite_manifest', false);
     $allowCatalog = tkmFlag($params, 'allow_overwrite_catalog', false);
     $allowFiles = tkmFlag($params, 'allow_overwrite_files', false);
-    $deleteFiles = tkmFlag($params, 'delete_files', false);
+    $deleteFiles = ($operation === 'retire') ? true : tkmFlag($params, 'delete_files', false);
 
     $manifest = loadManifest();
     $topicCategories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
@@ -3862,6 +3862,19 @@ function tkmPreviewMutation(array $params, string $operation): array
                 }
             }
         }
+    } elseif ($operation === 'retire' && $scope === 'subtopic') {
+        foreach ($jurisdictions as $jKey) {
+            foreach (tkmTopicFiles((string)$layerInfo['write_base'], $jKey, $from['topic_key']) as $row) {
+                $filePlan[] = [
+                    'layer' => $layerInfo['layer'],
+                    'jurisdiction' => $jKey,
+                    'src' => $row['full_path'],
+                    'dst' => null,
+                    'dst_exists' => false,
+                    'action' => 'delete',
+                ];
+            }
+        }
     } elseif ($operation === 'rename' && $scope === 'topic' && $toCategory !== null) {
         foreach ($jurisdictions as $jKey) {
             foreach (tkmCategoryFiles((string)$layerInfo['write_base'], $jKey, $from['category']) as $row) {
@@ -3878,6 +3891,19 @@ function tkmPreviewMutation(array $params, string $operation): array
                 if ($exists && !$allowFiles) {
                     $fileCollisions[] = $dst;
                 }
+            }
+        }
+    } elseif ($operation === 'retire' && $scope === 'topic') {
+        foreach ($jurisdictions as $jKey) {
+            foreach (tkmCategoryFiles((string)$layerInfo['write_base'], $jKey, $from['category']) as $row) {
+                $filePlan[] = [
+                    'layer' => $layerInfo['layer'],
+                    'jurisdiction' => $jKey,
+                    'src' => $row['full_path'],
+                    'dst' => null,
+                    'dst_exists' => false,
+                    'action' => 'delete',
+                ];
             }
         }
     }
@@ -3954,7 +3980,7 @@ function tkmApplyMutation(array $params, string $operation): array
     $scope = (string)($preview['mutation_scope'] ?? 'subtopic');
     $fromKey = (string)$preview['from_topic_key'];
     $toKey = (string)($preview['to_topic_key'] ?? '');
-    $deleteFiles = !empty($preview['flags']['delete_files']);
+    $deleteFiles = ($preview['operation'] === 'retire') || !empty($preview['flags']['delete_files']);
     $allowFiles = !empty($preview['flags']['allow_overwrite_files']);
 
     $from = ($scope === 'topic') ? tkmParseTopicCategory($fromKey) : tkmParseTopicKey($fromKey);
@@ -4072,31 +4098,9 @@ function tkmApplyMutation(array $params, string $operation): array
     $fileSkips = [];
 
     if ($operation === 'rename' && $scope === 'subtopic' && !empty($to['ok'])) {
-        foreach ((array)$preview['file_plan'] as $f) {
-            $src = (string)($f['src'] ?? '');
-            $dst = (string)($f['dst'] ?? '');
-            if ($src === '' || $dst === '' || !is_file($src)) continue;
-            $dstDir = dirname($dst);
-            if (!is_dir($dstDir)) {
-                @mkdir($dstDir, 0775, true);
-            }
-            if (is_file($dst) && !$allowFiles) {
-                $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'exists'];
-                continue;
-            }
-            if (is_file($dst) && $allowFiles) {
-                @unlink($dst);
-            }
-            if (@copy($src, $dst)) {
-                $filesCopied++;
-            } else {
-                $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'copy_failed'];
-            }
-        }
-    } elseif ($operation === 'rename' && $scope === 'topic' && !empty($toCategory['ok'])) {
-        foreach ((array)$preview['file_plan'] as $f) {
-            $src = (string)($f['src'] ?? '');
-            $dst = (string)($f['dst'] ?? '');
+        foreach ((array)$preview['file_plan'] as $planEntry) {
+            $src = (string)($planEntry['src'] ?? '');
+            $dst = (string)($planEntry['dst'] ?? '');
             if ($src === '' || $dst === '' || !is_file($src)) continue;
             $dstDir = dirname($dst);
             if (!is_dir($dstDir)) {
@@ -4113,6 +4117,35 @@ function tkmApplyMutation(array $params, string $operation): array
                 $filesCopied++;
                 if (@unlink($src)) {
                     $filesDeleted++;
+                } else {
+                    $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'delete_source_failed'];
+                }
+            } else {
+                $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'copy_failed'];
+            }
+        }
+    } elseif ($operation === 'rename' && $scope === 'topic' && !empty($toCategory['ok'])) {
+        foreach ((array)$preview['file_plan'] as $planEntry) {
+            $src = (string)($planEntry['src'] ?? '');
+            $dst = (string)($planEntry['dst'] ?? '');
+            if ($src === '' || $dst === '' || !is_file($src)) continue;
+            $dstDir = dirname($dst);
+            if (!is_dir($dstDir)) {
+                @mkdir($dstDir, 0775, true);
+            }
+            if (is_file($dst) && !$allowFiles) {
+                $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'exists'];
+                continue;
+            }
+            if (is_file($dst) && $allowFiles) {
+                @unlink($dst);
+            }
+            if (@copy($src, $dst)) {
+                $filesCopied++;
+                if (@unlink($src)) {
+                    $filesDeleted++;
+                } else {
+                    $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'delete_source_failed'];
                 }
             } else {
                 $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'copy_failed'];
@@ -4124,8 +4157,8 @@ function tkmApplyMutation(array $params, string $operation): array
                 $deleted = tkmDeleteCategoryFiles($base, $jKey, $from['category']);
                 $filesDeleted += (int)($deleted['files_deleted'] ?? 0);
             } else {
-                foreach (tkmTopicFiles($base, $jKey, $fromKey) as $f) {
-                    if (@unlink((string)$f['full_path'])) {
+                foreach (tkmTopicFiles($base, $jKey, $fromKey) as $topicFile) {
+                    if (@unlink((string)$topicFile['full_path'])) {
                         $filesDeleted++;
                     }
                 }

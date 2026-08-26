@@ -176,13 +176,26 @@
             "target_length_words_max": 100
         },
         "corp_structure/quasi_government": [],
-        "disclosures/annual_disclosure": [],
-        "disclosures/assessment_disclosure": [],
         "disclosures/resale_disclosure": [],
         "election/ballot_requirements": [],
         "election/candidate_eligibility": [],
         "election/inspector": [],
-        "election/quorum": [],
+        "election/quorum": {
+            "entry_purpose": "To inform directors about members' quorum thresholds for elections and owner votes",
+            "must_include": [
+                "Discussion of quorum for elections of directors and member votes"
+            ],
+            "must_avoid": [
+                "discussion of directors' quorum",
+                "referencing conditional quorum if law or documents require it; you have access to laws and governing documents so consult them",
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses",
+                "analysis narration or drafting-process commentary",
+                "tutorial-style HOA type explainers unless legally necessary for the topic",
+                "branchy narrative prose where expression-safe conditional wording is more accurate"
+            ]
+        },
         "election/timeline": [],
         "enforcement/adrs": {
             "must_include": [
@@ -244,6 +257,9 @@
         "rules/enforcement_consistency": [],
         "meetings/virtual_meetings": {
             "entry_purpose": "Explain whether virtual and hybrid meetings are permitted and, if so, authority, requirements and considerations for them."
+        },
+        "disclosures/general_disclosures": {
+            "entry_purpose": "Explain recurring disclosure obligations and delivery expectations, except resale disclosures as they are covered separately. Use unnumbered list(s) for itemizations."
         }
     }
 }
