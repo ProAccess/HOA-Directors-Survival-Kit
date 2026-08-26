@@ -181,11 +181,21 @@ function compositionApplyHarmonization(
         }
     }
 
-    $windows = (array)($screening['windows'] ?? []);
-    foreach ($windows as $window) {
-        if (empty($window['flagged'])) {
-            continue;
+    $windows = compositionSelectHarmonizationWindows((array)($screening['windows'] ?? []), (int)($tuning['harmonize_max_windows'] ?? 0));
+    $selectedWindowIds = [];
+    foreach ($windows as $selectedWindow) {
+        $selectedWindowIds[(string)($selectedWindow['window_id'] ?? '')] = true;
+    }
+    foreach ((array)($screening['windows'] ?? []) as $screenedWindow) {
+        if (!empty($screenedWindow['flagged']) && empty($selectedWindowIds[(string)($screenedWindow['window_id'] ?? '')])) {
+            $stats['skipped_windows'][] = [
+                'window_id' => (string)($screenedWindow['window_id'] ?? ''),
+                'reason' => 'Skipped by AI composition optimization window limit.',
+            ];
         }
+    }
+
+    foreach ($windows as $window) {
         $stats['windows_examined']++;
 
         $windowId = (string)($window['window_id'] ?? '');
@@ -196,7 +206,7 @@ function compositionApplyHarmonization(
                 'topic_keys' => (array)($window['topic_keys'] ?? []),
                 'triggers' => $triggers,
                 'completed_windows' => (int)$stats['windows_examined'] - 1,
-                'total_windows' => (int)($screening['flagged_count'] ?? 0),
+                'total_windows' => count($windows),
             ]);
         }
         $indexes = array_map('intval', (array)($window['occurrence_indexes'] ?? []));
@@ -228,7 +238,7 @@ function compositionApplyHarmonization(
                     'topic_keys' => (array)($window['topic_keys'] ?? []),
                     'status' => 'skipped',
                     'completed_windows' => (int)$stats['windows_examined'],
-                    'total_windows' => (int)($screening['flagged_count'] ?? 0),
+                    'total_windows' => count($windows),
                 ]);
             }
             continue;
@@ -238,7 +248,13 @@ function compositionApplyHarmonization(
 
         if (empty($harmonized['ok'])) {
             $stats['failed_windows']++;
-            $stats['skipped_windows'][] = ['window_id' => $windowId, 'reason' => (string)($harmonized['error'] ?? 'Unknown error.')];
+            $reason = (string)($harmonized['error'] ?? 'Unknown error.');
+            $stats['skipped_windows'][] = [
+                'window_id' => $windowId,
+                'reason' => str_contains(strtolower($reason), 'output token limit')
+                    ? 'AI composition optimization hit the output token limit; this window was left unchanged.'
+                    : $reason,
+            ];
             if ($progressCallback !== null) {
                 $progressCallback('window_end', [
                     'window_id' => $windowId,
@@ -246,7 +262,7 @@ function compositionApplyHarmonization(
                     'status' => 'failed',
                     'reason' => (string)($harmonized['error'] ?? 'Unknown error.'),
                     'completed_windows' => (int)$stats['windows_examined'],
-                    'total_windows' => (int)($screening['flagged_count'] ?? 0),
+                    'total_windows' => count($windows),
                 ]);
             }
             continue;
@@ -302,12 +318,44 @@ function compositionApplyHarmonization(
                 'topic_keys' => (array)($window['topic_keys'] ?? []),
                 'status' => 'ok',
                 'completed_windows' => (int)$stats['windows_examined'],
-                'total_windows' => (int)($screening['flagged_count'] ?? 0),
+                'total_windows' => count($windows),
             ]);
         }
     }
 
     return $stats;
+}
+
+function compositionSelectHarmonizationWindows(array $windows, int $maxWindows): array
+{
+    $flagged = array_values(array_filter($windows, static fn($window) => !empty($window['flagged'])));
+    if ($maxWindows === 0 || count($flagged) <= $maxWindows) {
+        return $flagged;
+    }
+
+    usort($flagged, static function ($a, $b) {
+        $score = static function ($window): array {
+            $signals = (array)($window['signals'] ?? []);
+            $signalCount = count(array_filter($signals));
+            $hasPhrase = !empty($signals['repeated_legal_phrase']) ? 1 : 0;
+            $hasHeading = !empty($signals['same_heading_proximity']) ? 1 : 0;
+            $hasCitation = !empty($signals['repeated_citation']) ? 1 : 0;
+            return [$signalCount, $hasPhrase, $hasHeading, $hasCitation];
+        };
+
+        $aScore = $score($a);
+        $bScore = $score($b);
+        for ($i = 0; $i < count($aScore); $i++) {
+            if ($aScore[$i] !== $bScore[$i]) {
+                return $bScore[$i] <=> $aScore[$i];
+            }
+        }
+
+        return ((int)preg_replace('/\D+/', '', (string)($a['window_id'] ?? '0')))
+            <=> ((int)preg_replace('/\D+/', '', (string)($b['window_id'] ?? '0')));
+    });
+
+    return array_slice($flagged, 0, $maxWindows);
 }
 
 // Set JSON response headers

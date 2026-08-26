@@ -1257,14 +1257,29 @@
 
         // Provide generation context to expression evaluation/Symfony processing.
         // This is consumed by contextTopic() overlay logic when enabled.
-        const assnIdForGeneration = (typeof fields !== 'undefined' && fields?.assn_ID?.value) ? fields.assn_ID.value : '';
-        const aiEnhanceEnabled = (typeof window.isCreateAiEnhanceEnabled === 'function') ? !!window.isCreateAiEnhanceEnabled() : false;
+        const testProfileAssnId = (() => {
+            if (!isAuthorModeTestPublish || !selectedProfile?.filename) return '';
+            const match = String(selectedProfile.filename).match(/Profile_([^.\/]+)\.json$/i);
+            return match && match[1] ? match[1] : '';
+        })();
+        const assnIdForGeneration = testProfileAssnId || ((typeof fields !== 'undefined' && fields?.assn_ID?.value) ? fields.assn_ID.value : '');
+        const aiEnhanceEnabled = (typeof authorModeOptions?.aiEnhanceEnabled === 'boolean') ?
+            authorModeOptions.aiEnhanceEnabled :
+            ((typeof window.isCreateAiEnhanceEnabled === 'function') ? !!window.isCreateAiEnhanceEnabled() : false);
         const generationRunId = `${buildLocalRunStamp()}-${Math.random().toString(36).slice(2, 8)}`;
         const derivedFolderFromPath = (() => {
             const m = String(current_template_folder_path || '').match(/\/documents\/([^/]+)\/?$/);
             return m && m[1] ? m[1] : '';
         })();
-        const generatedFolderForRun = sel_pub_generated_folder || derivedFolderFromPath || '';
+        const authorTemplateFolderForRun = (() => {
+            if (!isAuthorModeTestPublish) return '';
+            return String(current_template_folder_path || '')
+                .replace(/^\/+|\/+$/g, '')
+                .split('/')
+                .filter(Boolean)
+                .pop() || '';
+        })();
+        const generatedFolderForRun = sel_pub_generated_folder || derivedFolderFromPath || authorTemplateFolderForRun || '';
         let governingHealthSummary = null;
         window._createDocGenerationContext = {
             assn_id: assnIdForGeneration,
@@ -1283,7 +1298,7 @@
             // Centralized switch for detailed report traces.
             report_trace: <?php echo $generation_report_detailed_trace_enabled ? 'true' : 'false'; ?>,
             // Sentinel mode: contextTopic() defers content until the document settles.
-            composition_prescan_enabled: <?php echo !empty($composition_tuning['prescan_enabled']) ? 'true' : 'false'; ?> && !isAuthorModeTestPublish && !!assnIdForGeneration && !!generatedFolderForRun,
+            composition_prescan_enabled: <?php echo !empty($composition_tuning['prescan_enabled']) ? 'true' : 'false'; ?> && !!assnIdForGeneration && !!generatedFolderForRun,
             composition_rewrite_enabled: <?php echo !empty($composition_tuning['rewrite_enabled']) ? 'true' : 'false'; ?>,
             composition_dry_run: <?php echo !empty($composition_tuning['dry_run']) ? 'true' : 'false'; ?>
         };
@@ -1699,8 +1714,8 @@
                     if (governingOverlayActive) {
                         const harmonizationEnabled = !!window?._createDocGenerationContext?.composition_rewrite_enabled && !window?._createDocGenerationContext?.composition_dry_run;
                         const harmonizationMsg = harmonizationEnabled ?
-                            'Harmonization is enabled: nearby duplicate lead-in wording may be reduced.' :
-                            'Harmonization is not enabled for this run.';
+                            'AI composition optimization is enabled: nearby duplicate lead-in wording may be reduced.' :
+                            'AI composition optimization is not enabled for this run.';
                         docWindow_param.document.getElementById('genStatus').innerHTML += `<br><span style="color:#555; font-size:0.9em;">${harmonizationMsg}</span>`;
                     }
 
@@ -1886,46 +1901,77 @@
         // document with its {variables} never evaluated.
         let compositionFinalizeDone = false;
         let duplicateTopicCheckDone = false;
+        const postCompositionFinalize = async (enableAiRewrite) => {
+            const finalizeData = new FormData();
+            finalizeData.append('action', 'compositionFinalize');
+            finalizeData.append('markdown', String(textMarkup || ''));
+            finalizeData.append('assn_id', assnIdForGeneration);
+            finalizeData.append('generated_doc_folder', generatedFolderForRun);
+            finalizeData.append('generation_run_id', generationRunId);
+            finalizeData.append('template_id', [sel_pub_folder, sel_pub_filename].filter(Boolean).join('/'));
+            finalizeData.append('jurisdiction_key', String(window?.fields?.state_abbr?.value ? ('us/' + String(window.fields.state_abbr.value).toLowerCase()) : ''));
+            finalizeData.append('create_ai_enhance_enabled', enableAiRewrite ? '1' : '0');
+
+            const finalizeResp = await fetch('<?php echo $url_symfony_processor; ?>', {
+                method: 'POST',
+                body: finalizeData
+            });
+            return await finalizeResp.json();
+        };
+        const applyCompositionFinalizeResult = (finalizeResult) => {
+            textMarkup = finalizeResult.markdown;
+            textDisplay = textMarkup;
+            window._compositionResult = {
+                substituted: finalizeResult.substituted,
+                unresolved: finalizeResult.unresolved || [],
+                window_count: finalizeResult.window_count,
+                flagged_count: finalizeResult.flagged_count,
+                report_path: finalizeResult.report_path,
+                harmonization_fallback: !!finalizeResult.harmonization_fallback
+            };
+            console.log(`🧩 Composition: ${finalizeResult.substituted} entries placed, ${finalizeResult.flagged_count}/${finalizeResult.window_count} windows flagged`);
+            if (finalizeResult.harmonization_fallback) {
+                console.warn('⚠️ Composition: published with context-topic substitution but without AI composition optimization because rewrite failed or timed out.');
+            }
+
+            if ((finalizeResult.unresolved || []).length > 0) {
+                console.warn('⚠️ Composition: unresolved sentinels', finalizeResult.unresolved);
+                genErrors.push(`Composition could not restore ${finalizeResult.unresolved.length} Context Entry placeholder(s).`);
+                genErrNum++;
+            }
+        };
         const finalizeCompositionEntries = async () => {
             try {
-                const finalizeData = new FormData();
-                finalizeData.append('action', 'compositionFinalize');
-                finalizeData.append('markdown', String(textMarkup || ''));
-                finalizeData.append('assn_id', assnIdForGeneration);
-                finalizeData.append('generated_doc_folder', generatedFolderForRun);
-                finalizeData.append('generation_run_id', generationRunId);
-                finalizeData.append('template_id', [sel_pub_folder, sel_pub_filename].filter(Boolean).join('/'));
-                finalizeData.append('jurisdiction_key', String(window?.fields?.state_abbr?.value ? ('us/' + String(window.fields.state_abbr.value).toLowerCase()) : ''));
-                finalizeData.append('create_ai_enhance_enabled', aiEnhanceEnabled ? '1' : '0');
+                let finalizeResult = await postCompositionFinalize(aiEnhanceEnabled);
 
-                const finalizeResp = await fetch('<?php echo $url_symfony_processor; ?>', {
-                    method: 'POST',
-                    body: finalizeData
-                });
-                const finalizeResult = await finalizeResp.json();
+                if ((!finalizeResult?.success || typeof finalizeResult.markdown !== 'string') && aiEnhanceEnabled) {
+                    console.warn('⚠️ AI composition optimization failed; retrying substitution without AI rewrite.', finalizeResult);
+                    finalizeResult = await postCompositionFinalize(false);
+                    if (finalizeResult && typeof finalizeResult.markdown === 'string') {
+                        finalizeResult.harmonization_fallback = true;
+                    }
+                }
 
                 if (!finalizeResult?.success || typeof finalizeResult.markdown !== 'string') {
                     throw new Error(finalizeResult?.error || 'compositionFinalize returned no markdown');
                 }
 
-                textMarkup = finalizeResult.markdown;
-                textDisplay = textMarkup;
-                window._compositionResult = {
-                    substituted: finalizeResult.substituted,
-                    unresolved: finalizeResult.unresolved || [],
-                    window_count: finalizeResult.window_count,
-                    flagged_count: finalizeResult.flagged_count,
-                    report_path: finalizeResult.report_path
-                };
-                console.log(`🧩 Composition: ${finalizeResult.substituted} entries placed, ${finalizeResult.flagged_count}/${finalizeResult.window_count} windows flagged`);
-
-                if ((finalizeResult.unresolved || []).length > 0) {
-                    console.warn('⚠️ Composition: unresolved sentinels', finalizeResult.unresolved);
-                    genErrors.push(`Composition could not restore ${finalizeResult.unresolved.length} Context Entry placeholder(s).`);
-                    genErrNum++;
-                }
+                applyCompositionFinalizeResult(finalizeResult);
                 return true;
             } catch (compositionError) {
+                if (aiEnhanceEnabled) {
+                    try {
+                        console.warn('⚠️ AI composition optimization request failed; retrying substitution without AI rewrite.', compositionError);
+                        const fallbackResult = await postCompositionFinalize(false);
+                        if (fallbackResult?.success && typeof fallbackResult.markdown === 'string') {
+                            fallbackResult.harmonization_fallback = true;
+                            applyCompositionFinalizeResult(fallbackResult);
+                            return true;
+                        }
+                    } catch (fallbackError) {
+                        console.error('❌ Composition fallback substitution failed:', fallbackError);
+                    }
+                }
                 console.error('❌ Composition finalize failed:', compositionError);
                 genErrors.push(`Composition finalize failed: ${compositionError.message}`);
                 genErrNum++;
@@ -2191,7 +2237,7 @@
                         if (await finalizeCompositionEntries()) {
                             processedContent = textMarkup;
                             console.log(`🧩 Composition: entries substituted; running one more pass to resolve their expressions`);
-                            showProcessingMessage('Resolving expressions after harmonization...');
+                            showProcessingMessage('Resolving expressions after AI composition optimization...');
                             passNumber++;
                             continue;
                         }

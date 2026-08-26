@@ -298,10 +298,12 @@ if ($legal_alias_mode !== 'warn' && $legal_alias_mode !== 'error') {
 //   similarity_threshold     higher => fewer windows flagged
 //   sentence_dup_threshold   higher => only near-identical sentences flagged
 //   flag_repeated_citations  true   => flag when 2+ entries cite the same statute
+//   flag_repeated_phrases    true   => flag repeated legal/action phrase clusters
 //   flag_same_heading_proximity true => flag neighbours under one heading even when
 //                                    wording does not overlap (catches awkward seams,
 //                                    which the lexical signals cannot see)
 //   same_heading_gap_chars   higher => more of those neighbours flagged
+//   harmonize_max_windows    max AI rewrite windows per run; 0 means unlimited
 //
 // SAFETY
 //   'prescan_enabled' => false disables the whole tier, including sentinels.
@@ -311,13 +313,15 @@ $composition_tuning = [
     'rewrite_enabled'        => in_array(strtolower(trim((string)(getenv('COMPOSITION_REWRITE_ENABLED') ?: '1'))), ['1', 'true', 'yes', 'on'], true),
     'dry_run'                => in_array(strtolower(trim((string)(getenv('COMPOSITION_DRY_RUN') ?: '0'))), ['1', 'true', 'yes', 'on'], true),
     'harmonize_same_category_only' => !in_array(strtolower(trim((string)(getenv('COMPOSITION_HARMONIZE_SAME_CATEGORY_ONLY') ?: '1'))), ['0', 'false', 'no', 'off'], true),
-    'harmonize_timeout_secs' => (int)(getenv('COMPOSITION_HARMONIZE_TIMEOUT_SECS') ?: 90),
+    'harmonize_timeout_secs' => (int)(getenv('COMPOSITION_HARMONIZE_TIMEOUT_SECS') ?: 25),
+    'harmonize_max_windows' => (int)(getenv('COMPOSITION_HARMONIZE_MAX_WINDOWS') ?: 3),
     'adjacency_char_gap'     => (int)(getenv('COMPOSITION_ADJACENCY_CHAR_GAP') ?: 1200),
     'window_max_entries'     => (int)(getenv('COMPOSITION_WINDOW_MAX_ENTRIES') ?: 4),
     'window_max_chars'       => (int)(getenv('COMPOSITION_WINDOW_MAX_CHARS') ?: 8000),
     'similarity_threshold'   => (float)(getenv('COMPOSITION_SIMILARITY_THRESHOLD') ?: 0.12),
     'sentence_dup_threshold' => (float)(getenv('COMPOSITION_SENTENCE_DUP_THRESHOLD') ?: 0.60),
     'flag_repeated_citations' => !in_array(strtolower(trim((string)(getenv('COMPOSITION_FLAG_REPEATED_CITATIONS') ?: '1'))), ['0', 'false', 'no', 'off'], true),
+    'flag_repeated_phrases' => !in_array(strtolower(trim((string)(getenv('COMPOSITION_FLAG_REPEATED_PHRASES') ?: '1'))), ['0', 'false', 'no', 'off'], true),
     'flag_same_heading_proximity' => !in_array(strtolower(trim((string)(getenv('COMPOSITION_FLAG_SAME_HEADING_PROXIMITY') ?: '1'))), ['0', 'false', 'no', 'off'], true),
     'same_heading_gap_chars' => (int)(getenv('COMPOSITION_SAME_HEADING_GAP_CHARS') ?: 600),
 ];
@@ -333,6 +337,12 @@ if ($composition_tuning['same_heading_gap_chars'] < 0) {
 }
 if ($composition_tuning['window_max_chars'] < 1000) {
     $composition_tuning['window_max_chars'] = 1000;
+}
+if ($composition_tuning['harmonize_timeout_secs'] < 5) {
+    $composition_tuning['harmonize_timeout_secs'] = 5;
+}
+if ($composition_tuning['harmonize_max_windows'] < 0) {
+    $composition_tuning['harmonize_max_windows'] = 0;
 }
 foreach (['similarity_threshold', 'sentence_dup_threshold'] as $compositionRatioKey) {
     if ($composition_tuning[$compositionRatioKey] < 0) {
@@ -350,8 +360,11 @@ $composition_tuning['thresholds_version'] = 'thr-' . substr(hash('sha256', json_
     $composition_tuning['similarity_threshold'],
     $composition_tuning['sentence_dup_threshold'],
     $composition_tuning['flag_repeated_citations'],
+    $composition_tuning['flag_repeated_phrases'],
     $composition_tuning['flag_same_heading_proximity'],
     $composition_tuning['same_heading_gap_chars'],
+    $composition_tuning['harmonize_timeout_secs'],
+    $composition_tuning['harmonize_max_windows'],
 ])), 0, 10);
 
 // Secrets must come from environment variables, not source-controlled files.

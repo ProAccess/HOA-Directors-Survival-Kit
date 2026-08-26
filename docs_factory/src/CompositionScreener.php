@@ -26,6 +26,7 @@ class CompositionScreener
             'similarity_threshold' => 0.12,
             'sentence_dup_threshold' => 0.60,
             'flag_repeated_citations' => true,
+            'flag_repeated_phrases' => true,
             'flag_same_heading_proximity' => true,
             'same_heading_gap_chars' => 600,
             'thresholds_version' => 'thr-unversioned',
@@ -54,7 +55,7 @@ class CompositionScreener
             $fits = count($current) < (int)$this->tuning['window_max_entries']
                 && ($currentChars + $chars) <= (int)$this->tuning['window_max_chars'];
 
-            if ($fits && $this->areNeighbours($previous, $occurrence)) {
+            if ($fits && $this->canShareWindow($previous, $occurrence) && $this->areNeighbours($previous, $occurrence)) {
                 $current[] = $occurrence;
                 $currentChars += $chars;
                 continue;
@@ -105,6 +106,7 @@ class CompositionScreener
                     'shingles' => $this->shingles($this->normalize($content)),
                     'sentences' => $this->sentences($content),
                     'citations' => $this->citations($content),
+                    'legal_phrases' => $this->legalPhrases($content),
                 ];
             }
 
@@ -132,11 +134,13 @@ class CompositionScreener
             }
 
             $repeatedCitations = $this->repeatedCitations($profiles);
+            $repeatedPhrases = $this->repeatedLegalPhrases($profiles);
 
             $signals = [
                 'block_similarity' => $maxJaccard >= (float)$this->tuning['similarity_threshold'],
                 'duplicate_sentence' => $maxSentence >= (float)$this->tuning['sentence_dup_threshold'],
                 'repeated_citation' => !empty($this->tuning['flag_repeated_citations']) && !empty($repeatedCitations),
+                'repeated_legal_phrase' => !empty($this->tuning['flag_repeated_phrases']) && !empty($repeatedPhrases),
                 'same_heading_proximity' => !empty($this->tuning['flag_same_heading_proximity'])
                     && $this->sameHeadingProximity((array)$window['occurrences']),
             ];
@@ -160,6 +164,7 @@ class CompositionScreener
                 'pair_scores' => $pairScores,
                 'duplicate_sentences' => array_slice($duplicateSentences, 0, 10),
                 'repeated_citations' => $repeatedCitations,
+                'repeated_phrases' => array_slice($repeatedPhrases, 0, 15),
             ];
         }
 
@@ -193,9 +198,9 @@ class CompositionScreener
         $md .= "they can repeat a rule or cite the same statute twice. This report measures that. ";
         if (!empty($harmonization['enabled'])) {
             if (!empty($harmonization['rewritten_entries'])) {
-                $md .= "Entries in flagged windows were harmonized so the passage reads as one continuous discussion.\n\n";
+                $md .= "Entries in flagged windows received AI composition optimization so the passage reads as one continuous discussion.\n\n";
             } else {
-                $md .= "Harmonization was enabled, but no entries were rewritten.\n\n";
+                $md .= "AI composition optimization was enabled, but no entries were rewritten.\n\n";
             }
         } else {
             $md .= "Nothing has been rewritten.\n\n";
@@ -218,7 +223,7 @@ class CompositionScreener
         $flagged = array_values(array_filter($windows, static fn($w) => !empty($w['flagged'])));
 
         if (!empty($harmonization)) {
-            $md .= "## Harmonization\n\n";
+            $md .= "## AI Composition Optimization\n\n";
             $md .= '- Enabled: ' . (!empty($harmonization['enabled']) ? 'yes' : 'no') . "\n";
             $md .= '- AI Enhance enabled: ' . (!empty($harmonization['ai_enhance_enabled']) ? 'yes' : 'no') . "\n";
             $md .= '- Rewrite switch enabled: ' . (!empty($harmonization['rewrite_enabled']) ? 'yes' : 'no') . "\n";
@@ -231,17 +236,17 @@ class CompositionScreener
                     . "\n";
             }
             $md .= "\n";
-            $md .= "Every flagged window is sent to the AI to be recomposed as one continuous passage. ";
-            $md .= "A window is flagged when neighbouring entries repeat wording, repeat a sentence, cite the same statute twice, or simply sit close together under the same heading.\n\n";
+            $md .= "Every selected flagged window is sent to the AI to be recomposed as one continuous passage. ";
+            $md .= "A window is flagged when neighbouring entries repeat wording, repeat a sentence, repeat legal phrases, cite the same statute twice, or simply sit close together under the same heading.\n\n";
 
-            $md .= '- Windows sent for harmonization: ' . (int)($harmonization['windows_examined'] ?? 0) . "\n";
-            $md .= '- Windows harmonized successfully: ' . (int)($harmonization['harmonized_windows'] ?? 0) . "\n";
-            $md .= '- Windows left unchanged after a failed or skipped harmonization: ' . (int)($harmonization['failed_windows'] ?? 0) . "\n";
-            $md .= '- Entries rewritten for harmonization: ' . (int)($harmonization['rewritten_entries'] ?? 0) . "\n\n";
+            $md .= '- Windows sent for AI composition optimization: ' . (int)($harmonization['windows_examined'] ?? 0) . "\n";
+            $md .= '- Windows optimized successfully: ' . (int)($harmonization['harmonized_windows'] ?? 0) . "\n";
+            $md .= '- Windows left unchanged after failed or skipped optimization: ' . (int)($harmonization['failed_windows'] ?? 0) . "\n";
+            $md .= '- Entries rewritten by AI composition optimization: ' . (int)($harmonization['rewritten_entries'] ?? 0) . "\n\n";
 
             $skipped = is_array($harmonization['skipped_windows'] ?? null) ? $harmonization['skipped_windows'] : [];
             if (!empty($skipped)) {
-                $md .= "### Windows left unchanged\n\n";
+                $md .= "### Windows left without AI composition optimization\n\n";
                 foreach ($skipped as $skip) {
                     $md .= '- ' . (string)($skip['window_id'] ?? '') . ': ' . (string)($skip['reason'] ?? '') . "\n";
                 }
@@ -250,7 +255,7 @@ class CompositionScreener
 
             $notes = is_array($harmonization['window_notes'] ?? null) ? $harmonization['window_notes'] : [];
             if (!empty($notes)) {
-                $md .= "### What was harmonized\n\n";
+                $md .= "### What Was Optimized\n\n";
                 foreach ($notes as $note) {
                     $triggers = is_array($note['triggers'] ?? null) ? $note['triggers'] : [];
                     $md .= '- ' . (string)($note['window_id'] ?? '');
@@ -295,6 +300,9 @@ class CompositionScreener
                 if (!empty($window['repeated_citations'])) {
                     $md .= '- Repeated citations: ' . implode(', ', (array)$window['repeated_citations']) . "\n";
                 }
+                if (!empty($window['repeated_phrases'])) {
+                    $md .= '- Repeated legal phrases: ' . implode(', ', array_slice((array)$window['repeated_phrases'], 0, 10)) . "\n";
+                }
                 $reasons = array_keys(array_filter((array)($window['signals'] ?? [])));
                 $md .= '- Triggered by: ' . (empty($reasons) ? 'n/a' : implode(', ', $reasons)) . "\n\n";
 
@@ -310,7 +318,7 @@ class CompositionScreener
         $md .= "## Settings that produced this report\n\n";
         $md .= "Change one value in `docs_factory/config.php`, regenerate, and compare.\n\n";
         $md .= "| Setting | Value |\n|---|---|\n";
-        foreach (['adjacency_char_gap', 'window_max_entries', 'window_max_chars', 'similarity_threshold', 'sentence_dup_threshold', 'flag_repeated_citations', 'flag_same_heading_proximity', 'same_heading_gap_chars', 'thresholds_version'] as $key) {
+        foreach (['adjacency_char_gap', 'window_max_entries', 'window_max_chars', 'similarity_threshold', 'sentence_dup_threshold', 'flag_repeated_citations', 'flag_repeated_phrases', 'flag_same_heading_proximity', 'same_heading_gap_chars', 'harmonize_timeout_secs', 'harmonize_max_windows', 'thresholds_version'] as $key) {
             $value = $tuning[$key] ?? '';
             if (is_bool($value)) {
                 $value = $value ? 'true' : 'false';
@@ -324,6 +332,8 @@ class CompositionScreener
         $md .= "- Real redundancy missed: lower `similarity_threshold`, or raise `adjacency_char_gap`.\n";
         $md .= "- Only exact repeats matter: raise `sentence_dup_threshold` toward 0.8.\n";
         $md .= "- Citation repeats are noisy for this jurisdiction: set `flag_repeated_citations` to false.\n";
+        $md .= "- Repeated legal phrases are noisy for this jurisdiction: set `flag_repeated_phrases` to false.\n";
+        $md .= "- AI composition optimization takes too long: lower `harmonize_max_windows` or `harmonize_timeout_secs`.\n";
         $md .= "- Awkward seams between entries are being missed: raise `same_heading_gap_chars`.\n";
         $md .= "- Entries under one heading are being harmonized when they read fine apart: lower `same_heading_gap_chars`, or set `flag_same_heading_proximity` to false.\n";
 
@@ -350,6 +360,23 @@ class CompositionScreener
         }
 
         return false;
+    }
+
+    private function canShareWindow(array $previous, array $next): bool
+    {
+        if (empty($this->tuning['harmonize_same_category_only'])) {
+            return true;
+        }
+
+        $previousCategory = $this->topicCategory((string)($previous['topic_key'] ?? ''));
+        $nextCategory = $this->topicCategory((string)($next['topic_key'] ?? ''));
+        return $previousCategory !== '' && $previousCategory === $nextCategory;
+    }
+
+    private function topicCategory(string $topicKey): string
+    {
+        $parts = explode('/', $topicKey, 2);
+        return strtolower(trim((string)($parts[0] ?? '')));
     }
 
     private function areNeighbours(array $previous, array $next): bool
@@ -457,6 +484,238 @@ class CompositionScreener
     }
 
     /** @return array<int, string> */
+    private function legalPhrases(string $text): array
+    {
+        $words = $this->normalizedWords($text);
+        if (count($words) < 2) {
+            return [];
+        }
+
+        $phrases = [];
+        $count = count($words);
+        for ($size = 2; $size <= 5; $size++) {
+            for ($i = 0; $i + $size <= $count; $i++) {
+                $candidate = $this->trimPhraseWords(array_slice($words, $i, $size));
+                if (!$this->isUsefulLegalPhrase($candidate)) {
+                    continue;
+                }
+                $phrases[implode(' ', $candidate)] = true;
+            }
+        }
+
+        $out = array_keys($phrases);
+        sort($out, SORT_STRING);
+        return $out;
+    }
+
+    /** @return array<int, string> */
+    private function normalizedWords(string $text): array
+    {
+        $normalized = $this->normalize($text);
+        if ($normalized === '') {
+            return [];
+        }
+
+        return array_values(array_filter(explode(' ', $normalized), static fn($word) => $word !== ''));
+    }
+
+    /** @param array<int, string> $words @return array<int, string> */
+    private function trimPhraseWords(array $words): array
+    {
+        while (!empty($words) && $this->isPhraseStopword((string)$words[0])) {
+            array_shift($words);
+        }
+        while (!empty($words) && $this->isPhraseStopword((string)$words[count($words) - 1])) {
+            array_pop($words);
+        }
+        return array_values($words);
+    }
+
+    /** @param array<int, string> $words */
+    private function isUsefulLegalPhrase(array $words): bool
+    {
+        if (count($words) < 2) {
+            return false;
+        }
+
+        $significant = 0;
+        $hasConceptWord = false;
+        foreach ($words as $word) {
+            if ($this->isPhraseConnectorStopword($word)) {
+                return false;
+            }
+            if (!$this->isPhraseStopword($word) && strlen($word) > 2) {
+                $significant++;
+            }
+            if ($this->isLegalConceptWord($word)) {
+                $hasConceptWord = true;
+            }
+        }
+
+        return $significant >= 2 && $hasConceptWord;
+    }
+
+    private function isPhraseStopword(string $word): bool
+    {
+        static $stopwords = null;
+        if ($stopwords === null) {
+            $stopwords = array_fill_keys([
+                'a',
+                'after',
+                'an',
+                'and',
+                'are',
+                'as',
+                'at',
+                'be',
+                'been',
+                'before',
+                'by',
+                'each',
+                'every',
+                'for',
+                'from',
+                'has',
+                'have',
+                'if',
+                'in',
+                'into',
+                'is',
+                'it',
+                'its',
+                'of',
+                'on',
+                'or',
+                'our',
+                'should',
+                'that',
+                'the',
+                'their',
+                'them',
+                'these',
+                'this',
+                'to',
+                'under',
+                'using',
+                'when',
+                'where',
+                'which',
+                'who',
+                'with',
+                'within',
+            ], true);
+        }
+
+        return isset($stopwords[$word]);
+    }
+
+    private function isPhraseConnectorStopword(string $word): bool
+    {
+        static $connectors = null;
+        if ($connectors === null) {
+            $connectors = array_fill_keys([
+                'and',
+                'are',
+                'be',
+                'been',
+                'each',
+                'has',
+                'have',
+                'is',
+                'or',
+                'that',
+                'these',
+                'this',
+                'was',
+                'were',
+                'which',
+            ], true);
+        }
+
+        return isset($connectors[$word]);
+    }
+
+    private function isLegalConceptWord(string $word): bool
+    {
+        static $conceptWords = null;
+        if ($conceptWords === null) {
+            $conceptWords = array_fill_keys([
+                'access',
+                'approval',
+                'approve',
+                'assessment',
+                'assessments',
+                'ballot',
+                'ballots',
+                'board',
+                'budget',
+                'candidate',
+                'candidates',
+                'collection',
+                'deadline',
+                'decision',
+                'deliver',
+                'delivered',
+                'delivery',
+                'director',
+                'directors',
+                'disclosure',
+                'disclosures',
+                'document',
+                'documents',
+                'duty',
+                'election',
+                'elections',
+                'enforcement',
+                'fine',
+                'fines',
+                'hearing',
+                'inspection',
+                'inspector',
+                'lien',
+                'meeting',
+                'meetings',
+                'member',
+                'members',
+                'method',
+                'minutes',
+                'notice',
+                'notices',
+                'participation',
+                'policy',
+                'preference',
+                'preferences',
+                'procedure',
+                'procedures',
+                'quorum',
+                'record',
+                'recordkeeping',
+                'records',
+                'request',
+                'requirement',
+                'requirements',
+                'reserve',
+                'reserves',
+                'review',
+                'right',
+                'rights',
+                'rule',
+                'rules',
+                'secret',
+                'standard',
+                'standards',
+                'statutory',
+                'timeline',
+                'vote',
+                'votes',
+                'voting',
+            ], true);
+        }
+
+        return isset($conceptWords[$word]);
+    }
+
+    /** @return array<int, string> */
     private function citations(string $text): array
     {
         if (!preg_match_all(self::CITATION_PATTERN, $text, $matches)) {
@@ -501,6 +760,24 @@ class CompositionScreener
 
         $repeated = array_keys(array_filter($counts, static fn($n) => $n >= 2));
         sort($repeated, SORT_STRING);
+        return $repeated;
+    }
+
+    /** @return array<int, string> */
+    private function repeatedLegalPhrases(array $profiles): array
+    {
+        $counts = [];
+        foreach ($profiles as $profile) {
+            foreach (array_unique((array)($profile['legal_phrases'] ?? [])) as $phrase) {
+                $counts[$phrase] = ($counts[$phrase] ?? 0) + 1;
+            }
+        }
+
+        $repeated = array_keys(array_filter($counts, static fn($n) => $n >= 2));
+        usort($repeated, static function ($a, $b) use ($counts) {
+            $byCount = $counts[$b] <=> $counts[$a];
+            return $byCount !== 0 ? $byCount : strcmp((string)$a, (string)$b);
+        });
         return $repeated;
     }
 

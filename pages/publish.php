@@ -4284,6 +4284,9 @@
 
                 console.log(`📋 Using test profile for validation: ${selectedProfile.filename || 'Selected Profile'}`);
                 console.log(`🆔 Extracted association ID for template processing: ${testProfileAssociationID}`);
+                const templateIdForLegal = String(templateName || '').replace(/[^a-zA-Z0-9]/g, '_');
+                const legalOptCheckboxForGeneration = document.querySelector(`#legalOpt_${templateIdForLegal}`);
+                const legalOptimizationEnabledForGeneration = !legalOptCheckboxForGeneration || legalOptCheckboxForGeneration.checked;
 
                 try {
                     // Load template content (or use pre-processed content from validation)
@@ -4313,11 +4316,14 @@
                         console.log('🔄 Manually reset included files registry (fallback)');
                     }
 
-                    // Use enhanced genDoc2() with author mode options  
-                    startTimedStatus('Processing includes and expressions...');
+                    // Use enhanced genDoc2() with author mode options
+                    startTimedStatus(legalOptimizationEnabledForGeneration ?
+                        'Processing includes, expressions, and AI composition optimization...' :
+                        'Processing includes and expressions...');
                     const genResult = await genDoc2(templateFolderPath, templateContent, null, {
                         isAuthorMode: true,
                         selectedProfile: selectedProfile,
+                        aiEnhanceEnabled: legalOptimizationEnabledForGeneration,
                         validationMode: true, // Always do validation first
                         skipPreValidation: !!preProcessedContent // Avoid duplicate base-template validation when already validated above
                     });
