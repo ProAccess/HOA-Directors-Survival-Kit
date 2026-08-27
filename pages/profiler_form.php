@@ -9503,7 +9503,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // Rebuilt per expression because let() can introduce variables mid-run.
                     const currentDataForEvaluation = buildCurrentEvaluationData(templateData);
 
-                    const evalContext = { templateDir };
+                    const evalContext = {
+                        templateDir
+                    };
                     if (/^\s*contextTopic\s*\(/i.test(String(storedExpr.innerExpression || ''))) {
                         evalContext.heading_level_in_effect = headingLevelBeforeOffset(text, storedExpr.startIndex);
                     }

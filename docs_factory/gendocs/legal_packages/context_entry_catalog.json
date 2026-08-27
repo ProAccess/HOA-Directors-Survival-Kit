@@ -227,8 +227,12 @@
                 "detailed discussion of alternative dispute resolution"
             ]
         },
-        "fiduciary/business_judgment": [],
-        "fiduciary/due_diligence": [],
+        "fiduciary/business_judgment": {
+            "target_length_words_max": 250
+        },
+        "fiduciary/due_diligence": {
+            "target_length_words_max": 150
+        },
         "fiduciary/duty_of_loyalty": {
             "must_include": [
                 "material relative to duty of loyalty"
@@ -237,7 +241,9 @@
                 "material common to other fiduciary duties because those are covered elsewhere"
             ]
         },
-        "fiduciary/liability_exposure": [],
+        "fiduciary/liability_exposure": {
+            "target_length_words_max": 250
+        },
         "fiduciary/standard_of_care": [],
         "meetings/executive_session": [],
         "meetings/member_participation": {

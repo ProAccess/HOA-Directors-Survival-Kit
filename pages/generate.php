@@ -562,24 +562,11 @@
         });
     }
 
-    function getCompositionSentinelCount(markup) {
-        return (String(markup || '').match(/<!--ctx:[^>]*-->/g) || []).length;
-    }
-
     function buildCompositionFinalizeStatus(markup, progress = null) {
         if (window._createDocGenerationContext?.composition_deferred_ai_optimization ||
             !window._createDocGenerationContext?.create_ai_enhance_enabled) {
             return {
                 headline: 'Assembling components and evaluating expressions...',
-                detail: '',
-            };
-        }
-
-        const sentinelCount = getCompositionSentinelCount(markup);
-
-        if (sentinelCount > 0) {
-            return {
-                headline: `AI analysis/optimization in progress... ([${sentinelCount}] context topic entries)`,
                 detail: '',
             };
         }

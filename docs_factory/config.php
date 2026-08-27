@@ -29,6 +29,12 @@ if (file_exists(__DIR__ . '/../.env')) {
     }
 }
 
+// Set default timezone for application logging and report generation (defaults to America/Los_Angeles, env-overridable via APP_TIMEZONE or TZ).
+$default_timezone = trim((string)(getenv('APP_TIMEZONE') ?: getenv('TZ') ?: 'America/Los_Angeles'));
+if ($default_timezone !== '') {
+    date_default_timezone_set($default_timezone);
+}
+
 // --- External binary paths (env-overridable for production/Docker; MAMP/Homebrew paths as fallback) ---
 // Resolution order: explicit env var -> `command -v` on PATH -> known install locations.
 // Set R_BIN/PANDOC_BIN/RSVG_BIN/GS_BIN in .env to override on hosts where none of this applies.

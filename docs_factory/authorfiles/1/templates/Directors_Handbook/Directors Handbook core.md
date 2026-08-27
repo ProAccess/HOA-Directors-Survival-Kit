@@ -58,7 +58,7 @@ As a director you operate in a layered environment — business, legal, politica
 ![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left adjust_frame_ht=-2}
 Few new HOA directors arrive with formal business-management experience, and that's fine — but it does create a common trap. The natural instinct is to manage Association business the way one manages personal affairs: informally, by instinct, and in whatever order things come up. However, the complexity of the issues and the fiduciary duties attached to them call for a more disciplined approach.
 
-Professionals in every field — doctors, accountants, engineers, public officials — stay current through journals, newsletters, and conferences. As HOA directors we have the same obligation: to follow accepted practices and standards for community association management. We do that primarily through {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev, "HOA industry")} publications and events.
+We have obligations imposed upon us by {state} law and our governing documents and must follow generally accepted standards and practices in our industry. Professionals in every field — doctors, accountants, engineers, public officials — stay current on such standards in their respective fields through journals, newsletters, and conferences. As HOA directors we do so primarily through {ifThen(valueExists(edu_org), edu_org, "HOA industry")} publications and events.
 
 ## The legal environment
 
@@ -91,6 +91,10 @@ The moment you take your seat, you inherit the duties set out in {state + " stat
 
 If a rule or a provision of our Bylaws or {docs_abbrev} is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
+#### We have a duty of care
+
+{contextTopic("fiduciary/standard_of_care")}
+
 #### We are obligated to study and investigate: Due diligence
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own personal affairs. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
@@ -112,6 +116,14 @@ Budget for these consultations under *Legal Services* or *Professional Services*
 #### We have a duty of loyalty
 
 {contextTopic("fiduciary/duty_of_loyalty")}
+
+### Legal exposure as a director
+
+Directors making good-faith decisions to protect the Association are generally protected by the business judgment rule and by D&O insurance — *provided* they act within the scope of their authority and in compliance with the governing documents.
+
+{contextTopic("fiduciary/liability_exposure")}
+
+{contextTopic("fiduciary/business_judgment")}
 
 ## The social environment
 
@@ -1202,90 +1214,6 @@ The Treasurer should present, at least annually, a short Board briefing that ali
 ___
 \newpage
 
-# Architectural review{#architectural_review}
-
-Few areas generate more friction between Boards and members than architectural review. Members feel strongly about their own homes; the Association has a fiduciary duty to protect the appearance and value of the community as a whole. A clear, fair, and consistent review process serves both interests.
-
-## Why we have architectural review
-
-Our {docs_abbrev} grant the Association authority over exterior modifications visible from common areas or neighboring properties. The purpose is not aesthetic policing for its own sake — it is to:
-
-* Protect property values across all {num_homes} {dwelling_type}s by maintaining a coherent appearance.
-* Prevent modifications that would damage common-area components or shift maintenance obligations onto the Association.
-* Ensure changes comply with city ordinances, building codes, and our governing documents.
-* Give members a predictable process so they know what is allowed and how to seek approval.
-
-{contextTopic("architectural/approval_authority")}
-
-## Our review structure
-
-Our {arc_name} ({arc_abbrev}) is the body that reviews architectural applications. {arc_article} of our {docs_abbrev} establishes its authority. The Board oversees the {arc_abbrev}, hears appeals, grants variances on rejected applications when warranted, and approves changes to architectural standards.
-
-Committee members are appointed by the Board. We seek members with relevant skill (architecture, construction, landscaping, or careful judgment about visual harmony) and a track record of fair-minded service.
-
-## The application process
-
-For any significant exterior modification, members must submit an application *before* beginning work. Typical applications include:
-
-* Paint color changes
-* Roof material or color changes
-* Window or door replacement where appearance changes
-* Fencing, gates, walls
-* Patios, decks, pergolas, awnings
-* Landscaping changes affecting common views
-* Solar panels, antennas, satellite dishes (subject to applicable law that may limit our authority)
-* Air conditioning units or other visible mechanical equipment
-* Storage sheds and outbuildings
-
-The member submits the application with sufficient documentation — drawings, dimensions, materials, colors, and a site plan — to allow the {arc_abbrev} to render an informed decision.
-
-## Decision standards and timeline
-
-The {arc_abbrev} evaluates applications against published architectural standards (in the *Architectural Standards* section of the Residents' Handbook), not against personal taste. Decisions should be:
-
-* **Reasonable** — supported by an articulable standard.
-* **Consistent** — similar projects produce similar decisions.
-* **Documented** — the decision and its rationale recorded in writing.
-* **Timely** — issued within the period our governing documents and applicable law require.
-
-There should be no policy that deems an application approved if no action is taken within a certain time limit as that would indicate a procedural lapse and denial of due process.
-
-{contextTopic("architectural/decision_timeline")}
-
-When the {arc_abbrev} approves an application, the approval should specify any conditions (for example, completion deadlines, color codes, or matching existing materials). When it denies an application, the denial must state the specific standard the proposal does not meet, so the member can either appeal or revise and resubmit.
-
-## Appeals and variances
-
-A member whose application is denied may appeal to the Board.
-
-{contextTopic("architectural/appeal_rights")}
-
-The Board hears the appeal at a properly noticed meeting and may:
-
-* Affirm the {arc_abbrev}'s decision.
-* Reverse the decision.
-* Grant a *variance* — an exception to a standard for a specific property when strict application would create unfair hardship and the variance does not damage community interests.
-
-Variances should be granted sparingly and documented thoroughly. A pattern of variances effectively rewrites the standard; if the Board finds itself granting many similar variances, the standard itself probably needs to be revised through the rules-modification process described in our *Guidelines for Rules Creation/Modification*.
-
-## Enforcement of architectural rules
-
-When exterior work has been done without prior approval, follow the same enforcement chain documented in [*Rules creation and enforcement*](#rules_enforcement) — starting with a *Request to correct condition* or *Final notice to submit application*. Do not allow unapproved work to stand uncontested; doing so weakens the Board's position to enforce the standard against future applicants (estoppel by neglect).
-
-## Common pitfalls
-
-* **Aesthetic-only denials.** A denial based purely on personal taste, without reference to a published standard, will not survive a member challenge.
-* **Inconsistent treatment.** If a similar modification was approved last year, denying this year's creates exposure. Track decisions; when standards change, update the published standards before denying on the new basis.
-* **Silent timeouts.** Failing to act within the required period may result in the application being deemed approved by default. Track every application from receipt to decision.
-* **Conflicts of interest.** A {arc_abbrev} member should recuse from review of their own application, a relative's, or a neighbor's where a personal interest exists. See [*Ethics — Conflict of interest*](#ethics_conflicts).
-
-## Keeping standards current
-
-Review architectural standards every two to three years. Materials, technologies, and aesthetics evolve; standards that don't evolve produce more appeals and more variances. The {arc_abbrev} should propose updates; the Board adopts changes through the rules-modification process described in the Policies section of this binder.
-
-___
-\newpage
-
 # Vendor management and capital projects{#vendor_management}
 
 Most of the Association's spending flows through outside vendors — landscapers, painters, roofers, plumbers, accountants, attorneys, and reserve consultants. Disciplined vendor management is one of the highest-leverage things a Board can do to control cost and quality.
@@ -1596,12 +1524,6 @@ Within a few weeks of any significant incident, conduct a brief debrief:
 * What should change in the plan?
 
 Update the plan and the contact list. File the debrief with the Board records. Each emergency, used well, makes the next one less of one.
-
-## A note on legal exposure
-
-In an emergency, directors making good-faith decisions to protect the Association are generally protected by the business judgment rule and by D&O insurance — *provided* they act within the scope of their authority and in compliance with the governing documents. The plan described above is part of how directors stay within that protection.
-
-{contextTopic("fiduciary/business_judgment")}
 
 ___
 \newpage
@@ -2454,6 +2376,13 @@ Board of Directors
 ___
 \newpage
 
+### Due Process requirements
+
+{contextTopic("enforcement/due_process")}
+
+___
+\newpage
+
 ### Notice of hearing
 
 We send this *Notice of hearing* once other methods to elicit compliance have failed. It is the key enforcement notice that also helps us to meet requirements of our governing documents and state laws for due process.
@@ -2520,7 +2449,95 @@ Prepare thoroughly to avoid continuances. Compile all documents, evidence, and w
 
 An owner's absence does not cancel the hearing. Continue, consider facts favorable to the absent owner, and make an objective determination. Unless extenuating circumstances are clear, failing to assess a penalty weakens future enforcement. If a violation is confirmed, apply penalties consistent with our fine schedule.
 
-The {ifThen(!hasText(mg_type, "self"), "{mg_reference} or ", "")}Secretary should then notify the owner in writing per Bylaws requirements, levy the assessment, track payments, and add interest charges as provided.
+The {ifThen(!hasText(mg_type, "self"), "{mg_reference} or ", "")}Secretary should then notify the owner in writing per requirements, levy the assessment, track payments, and add interest charges as provided.
+
+### The fine schedule
+
+{contextTopic("enforcement/fine_schedule")}
+
+___
+\newpage
+
+# Architectural review{#architectural_review}
+
+Few areas generate more friction between Boards and members than architectural review and enforcement. Members feel strongly about their own homes; the Association has a fiduciary duty to protect the appearance and value of the community as a whole. A clear, fair, and consistent review process serves both interests.
+
+## Why we have architectural review
+
+Our {docs_abbrev} grant the Association authority over exterior modifications visible from common areas or neighboring properties. The purpose is not aesthetic policing for its own sake — it is to:
+
+* Protect property values across all {num_homes} {dwelling_type}s by maintaining a coherent appearance.
+* Prevent modifications that would damage common-area components or shift maintenance obligations onto the Association.
+* Ensure changes comply with city ordinances, building codes, and our governing documents.
+* Give members a predictable process so they know what is allowed and how to seek approval.
+
+{contextTopic("architectural/approval_authority")}
+
+## Our review structure
+
+Our {arc_name} ({arc_abbrev}) is the body that reviews architectural applications. {arc_article} of our {docs_abbrev} establishes its authority. The Board oversees the {arc_abbrev}, hears appeals, grants variances on rejected applications when warranted, and approves changes to architectural standards.
+
+Committee members are appointed by the Board. We seek members with relevant skill (architecture, construction, landscaping, or careful judgment about visual harmony) and a track record of fair-minded service.
+
+## The application process
+
+For any significant exterior modification, members must submit an application *before* beginning work. Typical applications include:
+
+* Paint color changes
+* Roof material or color changes
+* Window or door replacement where appearance changes
+* Fencing, gates, walls
+* Patios, decks, pergolas, awnings
+* Landscaping changes affecting common views
+* Solar panels, antennas, satellite dishes (subject to applicable law that may limit our authority)
+* Air conditioning units or other visible mechanical equipment
+* Storage sheds and outbuildings
+
+The member submits the application with sufficient documentation — drawings, dimensions, materials, colors, and a site plan — to allow the {arc_abbrev} to render an informed decision.
+
+## Decision standards and timeline
+
+The {arc_abbrev} evaluates applications against published architectural standards (in the *Architectural Standards* section of the Residents' Handbook), not against personal taste. Decisions should be:
+
+* **Reasonable** — supported by an articulable standard.
+* **Consistent** — similar projects produce similar decisions.
+* **Documented** — the decision and its rationale recorded in writing.
+* **Timely** — issued within the period our governing documents and applicable law require.
+
+There should be no policy that deems an application approved if no action is taken within a certain time limit as that would indicate a procedural lapse and denial of due process.
+
+{contextTopic("architectural/decision_timeline")}
+
+When the {arc_abbrev} approves an application, the approval should specify any conditions (for example, completion deadlines, color codes, or matching existing materials). When it denies an application, the denial must state the specific standard the proposal does not meet, so the member can either appeal or revise and resubmit.
+
+## Appeals and variances
+
+A member whose application is denied may appeal to the Board.
+
+{contextTopic("architectural/appeal_rights")}
+
+The Board hears the appeal at a properly noticed meeting and may:
+
+* Affirm the {arc_abbrev}'s decision.
+* Reverse the decision.
+* Grant a *variance* — an exception to a standard for a specific property when strict application would create unfair hardship and the variance does not damage community interests.
+
+Variances should be granted sparingly and documented thoroughly. A pattern of variances effectively rewrites the standard; if the Board finds itself granting many similar variances, the standard itself probably needs to be revised through the rules-modification process described in our *Guidelines for Rules Creation/Modification*.
+
+## Enforcement of architectural rules
+
+When exterior work has been done without prior approval, follow the same enforcement chain documented in [*Rules creation and enforcement*](#rules_enforcement) — starting with a *Request to correct condition* or *Final notice to submit application*. Do not allow unapproved work to stand uncontested; doing so weakens the Board's position to enforce the standard against future applicants (estoppel by neglect).
+
+## Common pitfalls
+
+* **Aesthetic-only denials.** A denial based purely on personal taste, without reference to a published standard, will not survive a member challenge.
+* **Inconsistent treatment.** If a similar modification was approved last year, denying this year's creates exposure. Track decisions; when standards change, update the published standards before denying on the new basis.
+* **Silent timeouts.** Failing to act within the required period may result in the application being deemed approved by default. Track every application from receipt to decision.
+* **Conflicts of interest.** A {arc_abbrev} member should recuse from review of their own application, a relative's, or a neighbor's where a personal interest exists. See [*Ethics — Conflict of interest*](#ethics_conflicts).
+
+## Keeping standards current
+
+Review architectural standards every two to three years. Materials, technologies, and aesthetics evolve; standards that don't evolve produce more appeals and more variances. The {arc_abbrev} should propose updates; the Board adopts changes through the rules-modification process described in the Policies section of this binder.
 
 ___
 \newpage
