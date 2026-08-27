@@ -2476,7 +2476,7 @@ Notice date: [date of notice]
 To: [owner of {dwelling_type}]
 Re: [alleged violation]
 
-A consequence of living in a high-density {assn_type} is that some of our actions may affect others. Therefore, {ifThen(state === "California", "before purchasing your " + dwelling_type + ", you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R's, Bylaws and rules of " + formal_name + ".", "when purchasing your {dwelling_type} you agreed to become bound by the CC&R's, Bylaws and rules of " + formal_name + ".")} This was intended to protect all parties.
+A consequence of living in a high-density {assn_type} is that some of our actions may affect others. Therefore, {ifThen(state === "California", "before purchasing your " + dwelling_type + ", you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R's, Bylaws and rules of " + formal_name + ".", "when purchasing your " + dwelling_type + " you agreed to become bound by the CC&R's, Bylaws and rules of " + formal_name + ".")} This was intended to protect all parties.
 
 We each received a copy of our {docs_abbrev} and Bylaws before purchasing our {dwelling_type} s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your {dwelling_type}.
 

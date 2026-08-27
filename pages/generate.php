@@ -567,29 +567,37 @@
     }
 
     function buildCompositionFinalizeStatus(markup, progress = null) {
-        const sentinelCount = getCompositionSentinelCount(markup);
-        const topic = String(progress?.current_topic_key || '').trim();
-        const attentionTopic = topic !== '' ? topic : 'pending topic identification';
+        if (window._createDocGenerationContext?.composition_deferred_ai_optimization ||
+            !window._createDocGenerationContext?.create_ai_enhance_enabled) {
+            return {
+                headline: 'Assembling components and evaluating expressions...',
+                detail: '',
+            };
+        }
 
-        const completed = Number(progress?.completed_windows || 0);
-        const total = Number(progress?.total_windows || 0);
-        const windowPart = total > 0 ? ` [window ${Math.min(completed + 1, total)}/${total}]` : '';
+        const sentinelCount = getCompositionSentinelCount(markup);
 
         if (sentinelCount > 0) {
             return {
-                headline: `AI optimization in progress... ([${sentinelCount}] context topic entries)${windowPart}`,
-                detail: `Requiring special attention: ${attentionTopic}`,
+                headline: `AI analysis/optimization in progress... ([${sentinelCount}] context topic entries)`,
+                detail: '',
             };
         }
 
         return {
-            headline: `AI optimization in progress...${windowPart}`,
-            detail: `Requiring special attention: ${attentionTopic}`,
+            headline: 'AI analysis/optimization in progress...',
+            detail: '',
         };
     }
 
     function buildCompositionFinalizeElapsed(elapsedSecs) {
         return `Elapsed: ${elapsedSecs}s`;
+    }
+
+    // Publish-row variant: the row is a single line. Topic/subtopic and window detail
+    // are available in the composition report instead (viewable via the admin-only button).
+    function buildPublishRowAiStatus(progress) {
+        return 'AI analysis/optimization in progress...';
     }
 
     async function fetchCompositionProgress(assnId, docFolder, runId) {
@@ -624,6 +632,12 @@
         let lastProgress = null;
 
         let status = buildCompositionFinalizeStatus(markup, lastProgress);
+        const publishRowActive = typeof window._publishStartTimedStatus === 'function' &&
+            !window._createDocGenerationContext?.composition_deferred_ai_optimization &&
+            window._createDocGenerationContext?.create_ai_enhance_enabled;
+        if (publishRowActive) {
+            window._publishStartTimedStatus(buildPublishRowAiStatus(lastProgress));
+        }
         showProcessingMessage(
             status.headline,
             status.detail,
@@ -637,6 +651,9 @@
                     const progress = await fetchCompositionProgress(assnId, docFolder, runId);
                     if (progress) {
                         lastProgress = progress;
+                        if (publishRowActive) {
+                            window._publishStartTimedStatus(buildPublishRowAiStatus(lastProgress));
+                        }
                     }
                 } finally {
                     inFlight = false;
@@ -653,6 +670,9 @@
 
         return () => {
             clearInterval(timerId);
+            if (publishRowActive) {
+                window._publishStartTimedStatus('Assembling components and evaluating expressions...');
+            }
         };
     }
 
@@ -1299,6 +1319,8 @@
             report_trace: <?php echo $generation_report_detailed_trace_enabled ? 'true' : 'false'; ?>,
             // Sentinel mode: contextTopic() defers content until the document settles.
             composition_prescan_enabled: <?php echo !empty($composition_tuning['prescan_enabled']) ? 'true' : 'false'; ?> && !!assnIdForGeneration && !!generatedFolderForRun,
+            composition_deferred_ai_optimization: false,
+            composition_save_preoptimized_debug: <?php echo !empty($composition_save_preoptimized_debug) ? 'true' : 'false'; ?>,
             composition_rewrite_enabled: <?php echo !empty($composition_tuning['rewrite_enabled']) ? 'true' : 'false'; ?>,
             composition_dry_run: <?php echo !empty($composition_tuning['dry_run']) ? 'true' : 'false'; ?>
         };
@@ -1911,6 +1933,14 @@
             finalizeData.append('template_id', [sel_pub_folder, sel_pub_filename].filter(Boolean).join('/'));
             finalizeData.append('jurisdiction_key', String(window?.fields?.state_abbr?.value ? ('us/' + String(window.fields.state_abbr.value).toLowerCase()) : ''));
             finalizeData.append('create_ai_enhance_enabled', enableAiRewrite ? '1' : '0');
+            finalizeData.append('defer_ai_optimization', '0');
+            finalizeData.append('is_author_mode_test_publish', window._createDocGenerationContext?.is_author_mode_test_publish ? '1' : '0');
+            if (window._createDocGenerationContext?.composition_save_preoptimized_debug) {
+                const debugBaseName = String(sel_pub_generated_folder || generatedFolderForRun || 'document')
+                    .replace(/[^a-zA-Z0-9_-]/g, '_')
+                    .replace(/^_+|_+$/g, '') || 'document';
+                finalizeData.append('pre_optimized_filename', `${debugBaseName}_pre-optimized.md`);
+            }
 
             const finalizeResp = await fetch('<?php echo $url_symfony_processor; ?>', {
                 method: 'POST',
@@ -1927,11 +1957,20 @@
                 window_count: finalizeResult.window_count,
                 flagged_count: finalizeResult.flagged_count,
                 report_path: finalizeResult.report_path,
+                // Relative to userfiles/<assn>/documents/ so openFile can fetch it via file_functions.php.
+                report_relpath: finalizeResult.report_path ?
+                    `${generatedFolderForRun}/reports/${String(finalizeResult.report_path).split('/').pop()}` :
+                    '',
+                // Test Publish may resolve to a test-profile assn_id different from fields.assn_ID.value.
+                report_assn_id: assnIdForGeneration,
                 harmonization_fallback: !!finalizeResult.harmonization_fallback
             };
             console.log(`🧩 Composition: ${finalizeResult.substituted} entries placed, ${finalizeResult.flagged_count}/${finalizeResult.window_count} windows flagged`);
             if (finalizeResult.harmonization_fallback) {
-                console.warn('⚠️ Composition: published with context-topic substitution but without AI composition optimization because rewrite failed or timed out.');
+                const fallbackReason = finalizeResult.harmonization_fallback_reason || 'the optimization request failed or timed out';
+                console.warn('⚠️ Composition: published with context-topic substitution but without AI composition optimization because rewrite failed or timed out.', fallbackReason);
+                genErrors.push(`AI composition optimization did not run, so this document was published without it: ${fallbackReason}`);
+                genErrNum++;
             }
 
             if ((finalizeResult.unresolved || []).length > 0) {
@@ -1945,10 +1984,12 @@
                 let finalizeResult = await postCompositionFinalize(aiEnhanceEnabled);
 
                 if ((!finalizeResult?.success || typeof finalizeResult.markdown !== 'string') && aiEnhanceEnabled) {
+                    const aiFailureReason = String(finalizeResult?.error || 'the optimization request returned no usable result');
                     console.warn('⚠️ AI composition optimization failed; retrying substitution without AI rewrite.', finalizeResult);
                     finalizeResult = await postCompositionFinalize(false);
                     if (finalizeResult && typeof finalizeResult.markdown === 'string') {
                         finalizeResult.harmonization_fallback = true;
+                        finalizeResult.harmonization_fallback_reason = aiFailureReason;
                     }
                 }
 
@@ -1965,6 +2006,7 @@
                         const fallbackResult = await postCompositionFinalize(false);
                         if (fallbackResult?.success && typeof fallbackResult.markdown === 'string') {
                             fallbackResult.harmonization_fallback = true;
+                            fallbackResult.harmonization_fallback_reason = String(compositionError?.message || compositionError);
                             applyCompositionFinalizeResult(fallbackResult);
                             return true;
                         }
@@ -1987,7 +2029,7 @@
 
         while (passNumber <= maxPasses) {
             console.log(`🔄 Processing pass ${passNumber}: checking for includes and expressions`);
-            showProcessingMessage(`Building document content (pass ${passNumber})...`);
+            showProcessingMessage('Assembling components and evaluating expressions...');
             let contentChanged = false;
             let includesFoundThisPass = false;
 
@@ -2237,7 +2279,7 @@
                         if (await finalizeCompositionEntries()) {
                             processedContent = textMarkup;
                             console.log(`🧩 Composition: entries substituted; running one more pass to resolve their expressions`);
-                            showProcessingMessage('Resolving expressions after AI composition optimization...');
+                            showProcessingMessage('Assembling components and evaluating expressions...');
                             passNumber++;
                             continue;
                         }

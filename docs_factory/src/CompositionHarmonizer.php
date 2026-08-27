@@ -61,12 +61,24 @@ class CompositionHarmonizer
             $totalChars += strlen((string)$entry['content']);
         }
 
+        // Learned budget instead of a fixed cap: a static number goes stale as models,
+        // pricing, and verbosity change, silently truncating output until someone notices.
+        $calibrator = \HOAKit\AI\AiCallCalibrator::forFlow('composition_harmonize', $this->modelName());
+        $budget = $calibrator->maxTokens(
+            $totalChars,
+            (float)($this->tuning['harmonize_token_multiplier'] ?? 1.6),
+            2000,
+            (int)($this->tuning['harmonize_token_ceiling'] ?? 16000)
+        );
+
+        $startedAt = microtime(true);
         $result = $client->createMessage(
             [['role' => 'user', 'content' => $this->buildUserPrompt($entries, $jurisdictionKey)]],
             $this->buildSystemPrompt(),
-            $this->maxTokensFor($totalChars),
+            $budget,
             null
         );
+        $calibrator->record($totalChars, $result, $startedAt);
 
         if (empty($result['ok']) || !is_array($result['response'] ?? null)) {
             return $this->failure((string)($result['error'] ?? 'AI request failed.'));
@@ -84,6 +96,78 @@ class CompositionHarmonizer
         }
 
         return $this->parseResponse($raw, $entries);
+    }
+
+    public function harmonizeWindowWithRecovery(array $entries, string $jurisdictionKey = ''): array
+    {
+        $first = $this->harmonizeWindow($entries, $jurisdictionKey);
+        if (!empty($first['ok']) || !$this->isTokenLimitFailure($first)) {
+            return $first;
+        }
+
+        $retryTuning = $this->tuning + [
+            'harmonize_token_multiplier' => 2.5,
+            'harmonize_token_ceiling' => 32000,
+        ];
+        $retry = new self($retryTuning);
+        $second = $retry->harmonizeWindow($entries, $jurisdictionKey);
+        if (!empty($second['ok'])) {
+            $second['recovery_strategy'] = 'larger_output_budget';
+            return $second;
+        }
+
+        if (count($entries) < 3 || !$this->isTokenLimitFailure($second)) {
+            return $second;
+        }
+
+        $mergedEntries = [];
+        $notes = [];
+        $chunks = array_chunk($entries, 2);
+        foreach ($chunks as $chunkIndex => $chunk) {
+            if (count($chunk) < 2) {
+                $mergedEntries[(int)$chunk[0]['occurrence_index']] = ['entry' => (string)$chunk[0]['content']];
+                continue;
+            }
+
+            $chunkResult = $retry->harmonizeWindow($chunk, $jurisdictionKey);
+            if (empty($chunkResult['ok'])) {
+                return [
+                    'ok' => false,
+                    'error' => 'AI composition optimization hit the output token limit after retrying and splitting the window.',
+                    'entries' => [],
+                    'notes' => '',
+                    'recovery_strategy' => 'split_windows_failed',
+                ];
+            }
+
+            foreach ((array)($chunkResult['entries'] ?? []) as $index => $entry) {
+                $mergedEntries[(int)$index] = $entry;
+            }
+            if (trim((string)($chunkResult['notes'] ?? '')) !== '') {
+                $notes[] = (string)$chunkResult['notes'];
+            }
+        }
+
+        ksort($mergedEntries, SORT_NUMERIC);
+        return [
+            'ok' => true,
+            'entries' => $mergedEntries,
+            'notes' => implode(' ', $notes),
+            'recovery_strategy' => 'split_windows',
+        ];
+    }
+
+    /**
+     * Covers both truncation signals: a whole-response cutoff caught by
+     * AiCallCalibrator::wasTruncated(), and a per-entry cutoff caught by
+     * AbstractAiClient::looksTruncated() during parseResponse(). Both mean the same
+     * thing — the AI ran out of output budget — and both should trigger the
+     * larger-budget retry / window-splitting recovery below.
+     */
+    private function isTokenLimitFailure(array $result): bool
+    {
+        $error = strtolower((string)($result['error'] ?? ''));
+        return str_contains($error, 'output token limit') || str_contains($error, 'truncated text');
     }
 
     /** @return array<int, string> Distinct statute citations found in the text. */
@@ -139,6 +223,7 @@ class CompositionHarmonizer
             '5. Total output length across all entries should be at or below the total input length. Harmonization removes redundancy; it does not expand.',
             '6. Do not add headings, preamble, process narration, or explanation of your edits inside entry text.',
             '7. Each entry you return must be complete publication-ready prose. Never stop mid-sentence.',
+            '8. The template engine cannot parse a {variableName} placeholder written inside the string arguments of a function call such as ifThen(...). If a function call already embeds a variable using string concatenation, for example " + dwelling_type + ", keep that exact concatenation style. Never convert it to a nested {dwelling_type} placeholder.',
             '',
             'STYLE',
             '1. Plain English, active voice, concise paragraphs, avoid bloat.',
@@ -245,6 +330,13 @@ class CompositionHarmonizer
                 );
             }
 
+            if ($this->hasNestedBraceVariable($entryText) && !$this->hasNestedBraceVariable($byIndex[$index])) {
+                return $this->failure(
+                    'AI introduced a {variable} placeholder nested inside another expression for occurrence '
+                        . $index . ', which this template engine cannot evaluate.'
+                );
+            }
+
             // Omitted entries are unchanged by contract, so only real edits are carried forward.
             if ($entryText !== $byIndex[$index]) {
                 $out[$index] = ['status' => 'modified', 'entry' => $entryText];
@@ -317,6 +409,31 @@ class CompositionHarmonizer
         return $missing;
     }
 
+    /**
+     * The document's expression parser balances braces without regard to quoting, so a
+     * {variableName} placeholder written inside the string arguments of an outer
+     * {funcCall(...)} expression is swallowed as part of that outer expression instead of
+     * being evaluated on its own, and is left in the published document verbatim.
+     */
+    private function hasNestedBraceVariable(string $text): bool
+    {
+        $depth = 0;
+        $len = strlen($text);
+        for ($i = 0; $i < $len; $i++) {
+            $ch = $text[$i];
+            if ($ch === '{') {
+                if ($depth >= 1 && preg_match('/^\{[a-zA-Z_][a-zA-Z0-9_]*\}/', substr($text, $i))) {
+                    return true;
+                }
+                $depth++;
+            } elseif ($ch === '}') {
+                $depth = max(0, $depth - 1);
+            }
+        }
+
+        return false;
+    }
+
     private function sharesTopicCategory(array $entries): bool
     {
         $category = null;
@@ -336,10 +453,9 @@ class CompositionHarmonizer
     }
 
     /** Budget assumes the worst case where every entry in the window comes back rewritten. */
-    private function maxTokensFor(int $totalChars): int
+    private function modelName(): string
     {
-        $estimated = (int)ceil($totalChars / 3.0);
-        return max(2000, min(16000, (int)ceil($estimated * 1.6)));
+        return trim((string)(getenv('AI_COMPOSITION_MODEL') ?: getenv('AI_LEGAL_MODEL') ?: ''));
     }
 
     private function makeClient(): ?\HOAKit\AI\AiClientInterface

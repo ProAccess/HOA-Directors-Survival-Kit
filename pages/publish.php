@@ -1023,6 +1023,7 @@
     const COVER_SESSION_USER_ID = <?php echo json_encode($_SESSION['uid'] ?? null); ?>;
     const COVER_SESSION_ASSN_ID = <?php echo json_encode($_SESSION['assn_ID'] ?? null); ?>;
     const COVER_IS_AUTHOR_MODE = <?php echo json_encode(isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']); ?>;
+    const CURRENT_USER_IS_ADMIN = <?php echo json_encode(isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN); ?>;
     // Debug flag for cover merge logging; ties to PHP $debug (and HOA_CONFIG.debug) by default
     if (typeof window.COVER_MERGE_DEBUG === 'undefined') {
         window.COVER_MERGE_DEBUG = (window?.HOA_CONFIG?.debug === true) || <?php echo isset($debug) && $debug ? 'true' : 'false'; ?>;
@@ -3000,15 +3001,25 @@
                             </div>
                             <input type="hidden" class="publish-format-select" value="${publishFormats[0]?.value || 'html'}" />
                             <div class="author-mode-text" style="margin: 0 0 6px 0; display: flex; align-items: center; gap: 6px;">
-                                <input type="checkbox" id="legalOpt_${templateId}" checked style="cursor: pointer; transform: scale(1.1);" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization.">
+                                <input type="checkbox" class="legal-optimization-checkbox" id="legalOpt_${templateId}" checked style="cursor: pointer; transform: scale(1.1);" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization.">
                                 <label for="legalOpt_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer; color: #555;" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization.">Legal optimization</label>
                             </div>
                             <button class="dialog-button button-default" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;" 
-                                    onclick="testPublishTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}')).catch(e => console.error('Error in testPublishTemplate:', e));" 
+                                    onclick="testPublishTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'), this.closest('td').querySelector('.legal-optimization-checkbox')?.checked).catch(e => console.error('Error in testPublishTemplate:', e));"
                                     id="testPublish_${templateId}">
                                 <span class="author-mode-text">🧪 Test Publish</span>
                                 <span class="normal-mode-text">📄 Publish</span>
                             </button>
+                            ${CURRENT_USER_IS_ADMIN ? `
+                            <button class="dialog-button author-mode-text" style="padding: 4px; font-size: 12px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;"
+                                    onclick="viewOptimizationReport('${pubName}')"
+                                    id="viewOptimizationReport_${templateId}"
+                                    data-toggle="tooltip"
+                                    data-placement="top"
+                                    data-original-title="Shows the composition/AI optimization report from the most recent Test Publish run.">
+                                📊 Optimization Report
+                            </button>
+                            ` : ''}
                             <div style="display: flex; gap: 8px; width: 100%;">
                                 <button class="dialog-button" style="padding: 4px; font-size: 12px; box-sizing: border-box; flex: 1; margin: 0;" 
                                         onclick="previewTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'))" 
@@ -4104,7 +4115,7 @@
                     // For template-specific calls, don't show success message in main error area
                     // Template row will handle its own success status
                     if (!templateName) {
-                        errMsgEl.innerHTML = `<span class="success">&#9989; Successfully converted ${markdownFile.substring(markdownFile.indexOf("/")+1)} to ${formatDisplayName}. Your document is ready for download.</span>`;
+                        errMsgEl.innerHTML = `<span class="success">&#9989; Conversion to ${formatDisplayName} completed. Finalizing the document...</span>`;
                     }
 
                     // After success message displays for 3 seconds, scroll to preview
@@ -4202,11 +4213,13 @@
     }
 
     // Main publishing function
-    async function pubDoc(templateName = null, rootMdFile = null, selectedFormat = null, preProcessedContent = null, templateRowId = null) {
+    async function pubDoc(templateName = null, rootMdFile = null, selectedFormat = null, preProcessedContent = null, templateRowId = null, aiOptimizationEnabled = null) {
         const errMsgEl = document.getElementById('publish_pubGenErrMsg');
         const assn_ID = fields.assn_ID.value;
         const propsContainer = document.getElementById('yamlEditorControlsContainer');
         let statusTimerHandle = null;
+        let statusStartedAt = null;
+        let statusBaseMessage = '';
         const updatePubDocStatus = (message) => {
             if (!templateRowId) return;
             showProcessingStatusInTemplateRow(
@@ -4220,16 +4233,27 @@
                 clearInterval(statusTimerHandle);
                 statusTimerHandle = null;
             }
+            statusStartedAt = null;
+            statusBaseMessage = '';
         };
         const startTimedStatus = (baseMessage) => {
-            stopTimedStatus();
-            const startedAt = Date.now();
-            updatePubDocStatus(`${baseMessage} (0s)`);
+            statusBaseMessage = baseMessage;
+            if (statusStartedAt === null) {
+                statusStartedAt = Date.now();
+            }
+            const updateElapsedStatus = () => {
+                const elapsedSecs = Math.max(0, Math.floor((Date.now() - statusStartedAt) / 1000));
+                updatePubDocStatus(`${statusBaseMessage} (${elapsedSecs}s)`);
+            };
+            updateElapsedStatus();
+            if (statusTimerHandle) {
+                return;
+            }
             statusTimerHandle = setInterval(() => {
-                const elapsedSecs = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
-                updatePubDocStatus(`${baseMessage} (${elapsedSecs}s)`);
+                updateElapsedStatus();
             }, 1000);
         };
+        window._publishStartTimedStatus = startTimedStatus;
 
         try {
             updatePubDocStatus('Saving settings...');
@@ -4284,9 +4308,20 @@
 
                 console.log(`📋 Using test profile for validation: ${selectedProfile.filename || 'Selected Profile'}`);
                 console.log(`🆔 Extracted association ID for template processing: ${testProfileAssociationID}`);
-                const templateIdForLegal = String(templateName || '').replace(/[^a-zA-Z0-9]/g, '_');
-                const legalOptCheckboxForGeneration = document.querySelector(`#legalOpt_${templateIdForLegal}`);
-                const legalOptimizationEnabledForGeneration = !legalOptCheckboxForGeneration || legalOptCheckboxForGeneration.checked;
+                const templateIdForLegal = String(templateRowId || templateName || '').replace(/[^a-zA-Z0-9]/g, '_');
+                const legalOptCheckboxForGeneration = document.getElementById(`legalOpt_${templateIdForLegal}`);
+                const legalOptimizationEnabledForGeneration = typeof aiOptimizationEnabled === 'boolean'
+                    ? aiOptimizationEnabled
+                    : !!legalOptCheckboxForGeneration && legalOptCheckboxForGeneration.checked;
+                console.log('🔧 Legal optimization handoff:', {
+                    templateName,
+                    templateRowId,
+                    checkboxId: `legalOpt_${templateIdForLegal}`,
+                    checkboxFound: !!legalOptCheckboxForGeneration,
+                    checked: legalOptCheckboxForGeneration ? legalOptCheckboxForGeneration.checked : null,
+                    explicitOverride: aiOptimizationEnabled,
+                    enabled: legalOptimizationEnabledForGeneration
+                });
 
                 try {
                     // Load template content (or use pre-processed content from validation)
@@ -4317,9 +4352,7 @@
                     }
 
                     // Use enhanced genDoc2() with author mode options
-                    startTimedStatus(legalOptimizationEnabledForGeneration ?
-                        'Processing includes, expressions, and AI composition optimization...' :
-                        'Processing includes and expressions...');
+                    startTimedStatus('Assembling components and evaluating expressions...');
                     const genResult = await genDoc2(templateFolderPath, templateContent, null, {
                         isAuthorMode: true,
                         selectedProfile: selectedProfile,
@@ -4327,7 +4360,6 @@
                         validationMode: true, // Always do validation first
                         skipPreValidation: !!preProcessedContent // Avoid duplicate base-template validation when already validated above
                     });
-                    stopTimedStatus();
 
                     if (!genResult.success && genResult.errorType === 'TEMPLATE_VALIDATION_FAILED') {
                         // Template has errors - always show detailed error information
@@ -4377,10 +4409,10 @@
                         // 🚀 UNIFIED PIPELINE: Both Test & Debug and Test Publish now use the same enhanced conversion
 
                         const convertResult = await convertProcessedTemplate(genResult.processedContent, selectedPublication, testProfileAssociationID, errMsgEl);
-                        stopTimedStatus();
 
                         if (convertResult.success) {
                             console.log("🎉 Template conversion successful - proceeding with preview setup");
+                            stopTimedStatus();
                             updatePubDocStatus('Preparing preview...');
                             await addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, isTemplateSpecificCall);
 
@@ -4441,7 +4473,6 @@
                     errMsgEl,
                     templateName
                 );
-                stopTimedStatus();
 
                 if (!result.success) {
                     errMsgEl.innerHTML += `<b>Error publishing ${selectedPublication.name}:</b> ${result.message}<br>`;
@@ -4464,6 +4495,8 @@
                         enablePackagePublishTab();
 
                         // Show success message with preview options but no packaging info
+                        stopTimedStatus();
+                        updatePubDocStatus('Preparing preview...');
                         await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall);
 
                     } else {
@@ -4472,6 +4505,8 @@
 
                         // 🎯 UX ENHANCEMENT: Normal mode now gets same embedded preview containers as author mode
                         // This provides consistent preview experience for all users
+                        stopTimedStatus();
+                        updatePubDocStatus('Preparing preview...');
                         await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall);
                     }
 
@@ -6387,7 +6422,6 @@
         // Extract templateId from selectedTemplate
         const templateName = selectedTemplate.publicationName || selectedTemplate.selectedMdFile?.split('/')[0] || 'unknown';
         const templateId = templateName.replace(/[^a-zA-Z0-9]/g, '_');
-
         console.log('🎯 Redirecting validation errors to template row:', templateId);
 
         // Hide the global validation error section since we're now using template rows
@@ -20386,16 +20420,88 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
     }
 
     /**
+     * Displays the composition/AI optimization report from the most recent Test Publish run
+     * (window._compositionResult, populated by generate.php's applyCompositionFinalizeResult).
+     */
+    async function viewOptimizationReport(pubName) {
+        if (!CURRENT_USER_IS_ADMIN) {
+            return;
+        }
+        const compositionResult = window._compositionResult || null;
+        const reportRelPath = compositionResult?.report_relpath || '';
+
+        if (!reportRelPath) {
+            showAlert({
+                title: 'No Optimization Report Yet',
+                message: 'Run Test Publish for this template first, then use this button to view its composition/AI optimization report.'
+            });
+            return;
+        }
+
+        try {
+            // Test Publish may run against a test-profile assn_id different from fields.assn_ID.value.
+            const assn_ID = compositionResult.report_assn_id || fields.assn_ID.value;
+            const formData = new FormData();
+            formData.append('action', 'readDocumentReport');
+            formData.append('assn_ID', assn_ID);
+            formData.append('pathFile', reportRelPath);
+
+            const response = await fetch(FILE_UTILS_URL, {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+
+            if (result.error || typeof result.content !== 'string') {
+                throw new Error(result.error || 'Report content was empty.');
+            }
+
+            const escapedContent = result.content
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            showDialog({
+                modal: true,
+                title: `Optimization Report — ${pubName}`,
+                dialogMsg: `<pre style="white-space: pre-wrap; word-break: break-word; max-height: 65vh; overflow-y: auto; font-size: 12px;">${escapedContent}</pre>`,
+                width: 'min(92vw, 900px)',
+                buttons: [
+                    { text: 'Close', class: 'btn btn-secondary', onclick: 'closeDialog(event)' }
+                ]
+            });
+        } catch (error) {
+            console.error('Error loading optimization report:', error);
+            showAlert({
+                title: 'Could Not Load Report',
+                message: `Failed to load the optimization report: ${error.message}`
+            });
+        }
+    }
+
+    /**
      * Publish a template (handles both author-mode Test Publish and normal-mode Publish)
      * In author-mode: Validates template expressions before publishing
      * In normal-mode: Skips validation (templates already validated by authors)
      */
-    async function testPublishTemplate(templateName, rootMdFile) {
+    async function testPublishTemplate(templateName, rootMdFile, legalOptimizationEnabledOverride = null) {
         const isAuthorMode = isCurrentlyInAuthorMode();
         const modeLabel = isAuthorMode ? 'Test publishing' : 'Publishing';
         console.log(`${isAuthorMode ? '🧪' : '📄'} ${modeLabel}: ${templateName}/${rootMdFile}`);
 
         const templateId = templateName.replace(/[^a-zA-Z0-9]/g, '_');
+        const legalOptimizationCheckbox = document.getElementById(`legalOpt_${templateId}`);
+        const legalOptimizationEnabled = typeof legalOptimizationEnabledOverride === 'boolean'
+            ? legalOptimizationEnabledOverride
+            : !!legalOptimizationCheckbox && legalOptimizationCheckbox.checked;
+        console.log('🔧 Test Publish checkbox state:', {
+            templateName,
+            templateId,
+            checkboxFound: !!legalOptimizationCheckbox,
+            checked: legalOptimizationCheckbox ? legalOptimizationCheckbox.checked : null,
+            explicitOverride: legalOptimizationEnabledOverride,
+            enabled: legalOptimizationEnabled
+        });
         // Note: status_${templateId} div removed - now using template-status-${templateId} in table row
 
         // 🧹 COMPREHENSIVE STATUS CLEARING at start of each Test Publish attempt
@@ -20650,7 +20756,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             const processedContent = validationResult?.result?.processedContent || validationResult?.processedContent || null;
             window.Logger.debug(`Calling pubDoc() with template: ${templateName}/${rootMdFile}, format: ${selectedFormat}, processedContent: ${processedContent ? 'provided' : 'will load fresh'}`);
-            const pubDocResult = await pubDoc(templateName, rootMdFile, selectedFormat, processedContent, templateId);
+            const pubDocResult = await pubDoc(templateName, rootMdFile, selectedFormat, processedContent, templateId, legalOptimizationEnabled);
             if (!pubDocResult || pubDocResult.success !== true) {
                 throw new Error('Publish pipeline did not complete successfully.');
             }

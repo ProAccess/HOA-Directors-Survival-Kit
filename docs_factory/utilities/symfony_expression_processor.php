@@ -244,7 +244,7 @@ function compositionApplyHarmonization(
             continue;
         }
 
-        $harmonized = $harmonizer->harmonizeWindow($windowEntries, (string)($prescan['jurisdiction_key'] ?? ''));
+        $harmonized = $harmonizer->harmonizeWindowWithRecovery($windowEntries, (string)($prescan['jurisdiction_key'] ?? ''));
 
         if (empty($harmonized['ok'])) {
             $stats['failed_windows']++;
@@ -273,7 +273,7 @@ function compositionApplyHarmonization(
             $stats['window_notes'][] = [
                 'window_id' => $windowId,
                 'triggers' => $triggers,
-                'notes' => (string)$harmonized['notes'],
+                'notes' => trim((string)($harmonized['notes'] ?? '') . (!empty($harmonized['recovery_strategy']) ? ' Recovery: ' . $harmonized['recovery_strategy'] . '.' : '')),
             ];
         }
 
@@ -289,7 +289,7 @@ function compositionApplyHarmonization(
             $entryKey = (string)$windowEntry['entry_key'];
             $ok = $ledger->rewriteEntryContent($entryKey, $rewritten, [
                 'window_id' => $windowId,
-                'strategy' => 'ai_harmonize_window',
+                'strategy' => 'ai_composition_optimization' . (!empty($harmonized['recovery_strategy']) ? '_' . $harmonized['recovery_strategy'] : ''),
                 'notes' => (string)($harmonized['notes'] ?? ''),
             ]);
             if (!$ok) {
@@ -303,7 +303,7 @@ function compositionApplyHarmonization(
                 'topic_key' => (string)$windowEntry['topic_key'],
                 'occurrence_index' => $idx,
                 'window_id' => $windowId,
-                'strategy' => 'ai_harmonize_window',
+                'strategy' => 'ai_composition_optimization' . (!empty($harmonized['recovery_strategy']) ? '_' . $harmonized['recovery_strategy'] : ''),
                 'notes' => (string)($harmonized['notes'] ?? ''),
                 'citations_before' => \HOAKit\CompositionHarmonizer::citations($currentText),
                 'citations_after' => \HOAKit\CompositionHarmonizer::citations($rewritten),
@@ -326,6 +326,80 @@ function compositionApplyHarmonization(
     return $stats;
 }
 
+function compositionOptimizeSavedRun(string $assnId, string $docFolder, string $runId, bool $aiEnhanceEnabled = true): array
+{
+    global $composition_tuning;
+
+    $ledger = new HOAKit\CompositionLedger($assnId, $docFolder, $runId);
+    $settledMarkdown = $ledger->readSettledMarkdown();
+    if (!$ledger->isUsable() || $settledMarkdown === '' || empty($ledger->readStore())) {
+        return ['success' => false, 'error' => 'Saved composition run is unavailable or incomplete.'];
+    }
+
+    $originalSubstitution = $ledger->substitute($settledMarkdown);
+    if (!empty($originalSubstitution['unresolved'])) {
+        return ['success' => false, 'error' => 'Saved composition run contains unresolved context topics.'];
+    }
+
+    $prescan = is_file($ledger->prescanPath())
+        ? json_decode((string)@file_get_contents($ledger->prescanPath()), true)
+        : null;
+    if (!is_array($prescan)) {
+        $prescan = $ledger->buildPrescan($settledMarkdown, '', '');
+        $ledger->writePrescan($prescan);
+    }
+
+    $screener = new HOAKit\CompositionScreener($composition_tuning ?? []);
+    $windows = $screener->buildWindows((array)($prescan['occurrences'] ?? []));
+    $screening = $screener->screen($windows, $ledger->readStore());
+    $preFlaggedCount = (int)($screening['flagged_count'] ?? 0);
+    $harmonization = compositionApplyHarmonization($ledger, $prescan, $screening, $composition_tuning ?? [], $aiEnhanceEnabled);
+    if (!empty($harmonization['rewritten_entries'])) {
+        $screening = $screener->screen($windows, $ledger->readStore());
+    }
+    $harmonization['pre_flagged_count'] = $preFlaggedCount;
+    $harmonization['post_flagged_count'] = (int)($screening['flagged_count'] ?? 0);
+    $screening['harmonization'] = $harmonization;
+    $artifactPaths = compositionWriteArtifacts($ledger, $screener, $prescan, $screening, $assnId, $docFolder, $runId);
+    $substitution = $ledger->substitute($settledMarkdown);
+    if (empty($substitution['unresolved'])) {
+        @file_put_contents($ledger->optimizedMarkdownPath(), $substitution['markdown']);
+    }
+    $debugDiffPath = '';
+    if (!empty($GLOBALS['debug']) && $originalSubstitution['markdown'] !== $substitution['markdown']) {
+        $sourceTemp = tempnam(sys_get_temp_dir(), 'composition_source_');
+        $optimizedTemp = tempnam(sys_get_temp_dir(), 'composition_optimized_');
+        if ($sourceTemp !== false && $optimizedTemp !== false) {
+            @file_put_contents($sourceTemp, $originalSubstitution['markdown']);
+            @file_put_contents($optimizedTemp, $substitution['markdown']);
+            $diff = shell_exec('diff -u -- ' . escapeshellarg($sourceTemp) . ' ' . escapeshellarg($optimizedTemp));
+            @unlink($sourceTemp);
+            @unlink($optimizedTemp);
+            if (is_string($diff) && $diff !== '') {
+                $debugDiffPath = $ledger->debugDiffPath();
+                @file_put_contents($debugDiffPath, $diff);
+            }
+        }
+    }
+    if (empty($substitution['unresolved'])) {
+        $ledger->discardStore();
+    }
+
+    return [
+        'success' => true,
+        'markdown' => $substitution['markdown'],
+        'substituted' => $substitution['substituted'],
+        'unresolved' => $substitution['unresolved'],
+        'window_count' => $screening['window_count'] ?? 0,
+        'flagged_count' => $screening['flagged_count'] ?? 0,
+        'harmonization' => $harmonization,
+        'report_path' => (string)($artifactPaths['composition_report_path'] ?? ''),
+        'rewrite_report_path' => (string)($artifactPaths['rewrite_report_path'] ?? ''),
+        'optimized_markdown_path' => $ledger->optimizedMarkdownPath(),
+        'debug_diff_path' => $debugDiffPath,
+    ];
+}
+
 function compositionSelectHarmonizationWindows(array $windows, int $maxWindows): array
 {
     $flagged = array_values(array_filter($windows, static fn($window) => !empty($window['flagged'])));
@@ -342,8 +416,8 @@ function compositionSelectHarmonizationWindows(array $windows, int $maxWindows):
             $hasCitation = !empty($signals['repeated_citation']) ? 1 : 0;
             return [$signalCount, $hasPhrase, $hasHeading, $hasCitation];
         };
-
         $aScore = $score($a);
+
         $bScore = $score($b);
         for ($i = 0; $i < count($aScore); $i++) {
             if ($aScore[$i] !== $bScore[$i]) {
@@ -604,6 +678,12 @@ try {
             session_write_close();
         }
 
+        // AI optimization of several windows runs for minutes. The default web
+        // execution limit aborts it mid-run, which silently degrades the document
+        // to unoptimized output instead of failing visibly.
+        set_time_limit(0);
+        ignore_user_abort(true);
+
         // Replaces contextTopic() sentinels in the settled document, then writes the
         // Phase 1 prescan and Phase 2 screening artifacts for that run.
         $markdown = (string)($_POST['markdown'] ?? '');
@@ -613,6 +693,8 @@ try {
         $templateId = trim((string)($_POST['template_id'] ?? ''));
         $jurisdictionKey = trim((string)($_POST['jurisdiction_key'] ?? ''));
         $aiEnhanceEnabled = compositionToBool($_POST['create_ai_enhance_enabled'] ?? false);
+        $deferAiOptimization = compositionToBool($_POST['defer_ai_optimization'] ?? false);
+        $isAuthorModeTestPublish = compositionToBool($_POST['is_author_mode_test_publish'] ?? false);
 
         $ledger = new HOAKit\CompositionLedger($assnId, $docFolder, $runId);
 
@@ -632,11 +714,38 @@ try {
 
             $prescan = $ledger->buildPrescan($markdown, $templateId, $jurisdictionKey);
             $ledger->writePrescan($prescan);
+            $ledger->writeSettledMarkdown($markdown);
 
             $screener = new HOAKit\CompositionScreener($composition_tuning ?? []);
             $windows = $screener->buildWindows((array)($prescan['occurrences'] ?? []));
             $screening = $screener->screen($windows, $ledger->readStore());
             $preHarmonizationFlaggedCount = (int)($screening['flagged_count'] ?? 0);
+
+            // Preserve a readable, resolved baseline for local debugging only.
+            // The source template Markdown is never modified by this artifact.
+            $preOptimized = $ledger->substitute($markdown);
+            $preOptimizedFilename = trim((string)($_POST['pre_optimized_filename'] ?? ''));
+            $preOptimizedPath = '';
+            if (
+                !empty($GLOBALS['composition_save_preoptimized_debug'])
+                && empty($preOptimized['unresolved'])
+                && $preOptimizedFilename !== ''
+            ) {
+                $safeFilename = basename(str_replace('\\', '/', $preOptimizedFilename));
+                if ($safeFilename === $preOptimizedFilename && preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]*_pre-optimized\.md$/', $safeFilename)) {
+                    $debugBase = $isAuthorModeTestPublish && !empty($_SESSION['author_id'])
+                        ? rtrim((string)$path_authorfiles, '/') . '/' . (string)$_SESSION['author_id'] . '/templates/'
+                        : rtrim((string)$path_userfiles, '/') . '/' . $assnId . '/documents/';
+                    $debugPath = $debugBase . trim($docFolder, '/') . '/' . $safeFilename;
+                    $debugDir = dirname($debugPath);
+                    if (!is_dir($debugDir)) {
+                        @mkdir($debugDir, 0777, true);
+                    }
+                    if (@file_put_contents($debugPath, $preOptimized['markdown']) !== false) {
+                        $preOptimizedPath = $debugPath;
+                    }
+                }
+            }
 
             compositionWriteProgress($assnId, $docFolder, $runId, [
                 'phase' => 'harmonizing',
@@ -660,14 +769,29 @@ try {
                 ]);
             };
 
-            $harmonization = compositionApplyHarmonization(
-                $ledger,
-                $prescan,
-                $screening,
-                $composition_tuning ?? [],
-                $aiEnhanceEnabled,
-                $progressCallback
-            );
+            $harmonization = $deferAiOptimization
+                ? [
+                    'enabled' => false,
+                    'deferred' => true,
+                    'ai_enhance_enabled' => $aiEnhanceEnabled,
+                    'rewrite_enabled' => !empty(($composition_tuning ?? [])['rewrite_enabled']),
+                    'dry_run' => !empty(($composition_tuning ?? [])['dry_run']),
+                    'windows_examined' => 0,
+                    'harmonized_windows' => 0,
+                    'failed_windows' => 0,
+                    'rewritten_entries' => 0,
+                    'skipped_windows' => [],
+                    'window_notes' => [],
+                    'rewritten_entry_details' => [],
+                ]
+                : compositionApplyHarmonization(
+                    $ledger,
+                    $prescan,
+                    $screening,
+                    $composition_tuning ?? [],
+                    $aiEnhanceEnabled,
+                    $progressCallback
+                );
 
             // Re-screen after any rewrite so report and counters reflect final output.
             if (!empty($harmonization['rewritten_entries'])) {
@@ -689,7 +813,7 @@ try {
 
             $artifactPaths = compositionWriteArtifacts($ledger, $screener, $prescan, $screening, $assnId, $docFolder, $runId);
 
-            if (empty($substitution['unresolved'])) {
+            if (empty($substitution['unresolved']) && !$deferAiOptimization) {
                 $ledger->discardStore();
             }
 
@@ -706,8 +830,23 @@ try {
                 'window_count' => $screening['window_count'] ?? 0,
                 'flagged_count' => $screening['flagged_count'] ?? 0,
                 'harmonization' => $harmonization,
+                'optimization_pending' => $deferAiOptimization,
+                'run_id' => $runId,
+                'pre_optimized_path' => $preOptimizedPath,
             ];
         }
+    } elseif ($action === 'compositionOptimize') {
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
+
+        set_time_limit(0);
+        ignore_user_abort(true);
+
+        $assnId = trim((string)($_POST['assn_id'] ?? ''));
+        $docFolder = trim((string)($_POST['generated_doc_folder'] ?? ''));
+        $runId = trim((string)($_POST['generation_run_id'] ?? ''));
+        $response = compositionOptimizeSavedRun($assnId, $docFolder, $runId, true);
     } elseif ($action === 'compositionProgress') {
         if (session_status() === PHP_SESSION_ACTIVE) {
             session_write_close();
@@ -760,6 +899,17 @@ try {
 
     echo json_encode($response);
 } catch (\Throwable $e) {
+    // Without this the endpoint fails as an unexplained HTTP 500: the message
+    // only reaches the response body, which no log captures.
+    error_log(sprintf(
+        'symfony_expression_processor action=%s %s: %s at %s:%d',
+        (string)($_POST['action'] ?? '(none)'),
+        get_class($e),
+        $e->getMessage(),
+        $e->getFile(),
+        $e->getLine()
+    ));
+
     $errorResponse = [
         'success' => false,
         'error' => $e->getMessage(),

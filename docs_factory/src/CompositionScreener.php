@@ -187,66 +187,82 @@ class CompositionScreener
         $tuning = (array)($screening['tuning'] ?? []);
         $harmonization = (array)($screening['harmonization'] ?? []);
 
-        $md = "# Composition analysis\n\n";
-        $md .= '- Generated at: ' . date('c') . "\n";
+        $md = "# Optimization report\n\n";
+        $md .= '- Generated: ' . date('c') . "\n";
         $md .= '- Template: ' . (string)($prescan['template_id'] ?? '') . "\n";
         $md .= '- Jurisdiction: ' . (string)($prescan['jurisdiction_key'] ?? '') . "\n";
         $md .= '- Run: ' . (string)($prescan['run_id'] ?? '') . "\n\n";
 
-        $md .= "## What this report is\n\n";
-        $md .= "Context Entries are written to stand alone. When several land close together, ";
-        $md .= "they can repeat a rule or cite the same statute twice. This report measures that. ";
+        $md .= "## What this report tells you\n\n";
+        $md .= "This document is assembled from many separate pieces of legal content, each written to stand on its own. ";
+        $md .= "When two pieces land close together and say something similar, that reads as repetitive to the homeowner. ";
+        $md .= "This report shows where that happened and, if AI optimization was turned on, what was done about it.\n\n";
         if (!empty($harmonization['enabled'])) {
             if (!empty($harmonization['rewritten_entries'])) {
-                $md .= "Entries in flagged windows received AI composition optimization so the passage reads as one continuous discussion.\n\n";
+                $md .= "AI optimization ran and combined the repetitive sections it found so the passage reads as one smooth discussion.\n\n";
             } else {
-                $md .= "AI composition optimization was enabled, but no entries were rewritten.\n\n";
+                $md .= "AI optimization ran, but did not find anything worth rewriting.\n\n";
             }
         } else {
-            $md .= "Nothing has been rewritten.\n\n";
+            $md .= "AI optimization was turned off for this run, so nothing was rewritten.\n\n";
         }
 
-        $md .= "## Entries placed\n\n";
-        $md .= '- Occurrences: ' . (int)($stats['occurrence_count'] ?? 0) . "\n";
-        $md .= '- Distinct topics: ' . (int)($stats['distinct_topics'] ?? 0) . "\n";
-        $md .= '- Repeated topics: ' . (int)($stats['repeated_topics'] ?? 0) . "\n";
+        $md .= "## Content placed in the document\n\n";
+        $md .= '- Pieces of legal content inserted: ' . (int)($stats['occurrence_count'] ?? 0) . "\n";
+        $md .= '- Different topics covered: ' . (int)($stats['distinct_topics'] ?? 0) . "\n";
+        $md .= '- Topics that appear more than once: ' . (int)($stats['repeated_topics'] ?? 0) . "\n";
         if (!empty($stats['entries_missing_from_store'])) {
-            $md .= '- Entries missing from store: ' . (int)$stats['entries_missing_from_store'] . "\n";
+            $md .= '- Pieces that could not be found and were skipped: ' . (int)$stats['entries_missing_from_store'] . "\n";
         }
         $md .= "\n";
 
-        $md .= "## Windows examined\n\n";
-        $md .= '- Windows: ' . (int)($screening['window_count'] ?? 0) . "\n";
-        $md .= '- Flagged: ' . (int)($screening['flagged_count'] ?? 0) . "\n\n";
+        $md .= "## Repetition check\n\n";
+        $md .= "The system groups nearby pieces of content together and checks each group for repeated wording, repeated sentences, or repeated legal citations.\n\n";
+        $md .= '- Groups checked: ' . (int)($screening['window_count'] ?? 0) . "\n";
+        $md .= '- Groups found repetitive: ' . (int)($screening['flagged_count'] ?? 0) . "\n\n";
 
         $windows = (array)($screening['windows'] ?? []);
         $flagged = array_values(array_filter($windows, static fn($w) => !empty($w['flagged'])));
 
         if (!empty($harmonization)) {
-            $md .= "## AI Composition Optimization\n\n";
-            $md .= '- Enabled: ' . (!empty($harmonization['enabled']) ? 'yes' : 'no') . "\n";
-            $md .= '- AI Enhance enabled: ' . (!empty($harmonization['ai_enhance_enabled']) ? 'yes' : 'no') . "\n";
-            $md .= '- Rewrite switch enabled: ' . (!empty($harmonization['rewrite_enabled']) ? 'yes' : 'no') . "\n";
-            $md .= '- Dry run: ' . (!empty($harmonization['dry_run']) ? 'yes' : 'no') . "\n";
+            $md .= "## AI optimization\n\n";
+            $md .= '- Turned on for this run: ' . (!empty($harmonization['enabled']) ? 'yes' : 'no') . "\n";
+            $md .= '- Legal optimization checkbox was checked: ' . (!empty($harmonization['ai_enhance_enabled']) ? 'yes' : 'no') . "\n";
+            $md .= '- Test-only preview (nothing saved): ' . (!empty($harmonization['dry_run']) ? 'yes' : 'no') . "\n";
             if (isset($harmonization['pre_flagged_count']) || isset($harmonization['post_flagged_count'])) {
-                $md .= '- Flagged windows (pre → post): '
+                $md .= '- Repetitive groups before → after optimization: '
                     . (int)($harmonization['pre_flagged_count'] ?? 0)
                     . ' → '
                     . (int)($harmonization['post_flagged_count'] ?? 0)
                     . "\n";
             }
             $md .= "\n";
-            $md .= "Every selected flagged window is sent to the AI to be recomposed as one continuous passage. ";
-            $md .= "A window is flagged when neighbouring entries repeat wording, repeat a sentence, repeat legal phrases, cite the same statute twice, or simply sit close together under the same heading.\n\n";
+            $md .= "Every repetitive group found above is sent to the AI to be rewritten as one continuous passage instead of several overlapping ones.\n\n";
 
-            $md .= '- Windows sent for AI composition optimization: ' . (int)($harmonization['windows_examined'] ?? 0) . "\n";
-            $md .= '- Windows optimized successfully: ' . (int)($harmonization['harmonized_windows'] ?? 0) . "\n";
-            $md .= '- Windows left unchanged after failed or skipped optimization: ' . (int)($harmonization['failed_windows'] ?? 0) . "\n";
-            $md .= '- Entries rewritten by AI composition optimization: ' . (int)($harmonization['rewritten_entries'] ?? 0) . "\n\n";
+            $md .= '- Repetitive groups sent to the AI: ' . (int)($harmonization['windows_examined'] ?? 0) . "\n";
+            $md .= '- Groups the AI successfully rewrote: ' . (int)($harmonization['harmonized_windows'] ?? 0) . "\n";
+            $md .= '- Groups left unchanged (rewrite failed or was skipped): ' . (int)($harmonization['failed_windows'] ?? 0) . "\n";
+            $md .= '- Individual sections rewritten: ' . (int)($harmonization['rewritten_entries'] ?? 0) . "\n";
+
+            $rewriteDetails = is_array($harmonization['rewritten_entry_details'] ?? null)
+                ? $harmonization['rewritten_entry_details']
+                : [];
+            $totalBeforeChars = 0;
+            $totalAfterChars = 0;
+            foreach ($rewriteDetails as $rewrite) {
+                $totalBeforeChars += strlen((string)($rewrite['before_text'] ?? ''));
+                $totalAfterChars += strlen((string)($rewrite['after_text'] ?? ''));
+            }
+            if ($totalBeforeChars > 0) {
+                $reductionPct = round((1 - ($totalAfterChars / $totalBeforeChars)) * 100, 1);
+                $md .= '- How much shorter the rewritten sections are: ' . ($reductionPct >= 0 ? $reductionPct . '% shorter' : abs($reductionPct) . '% longer')
+                    . ' (' . $totalBeforeChars . ' characters before, ' . $totalAfterChars . ' after)' . "\n";
+            }
+            $md .= "\n";
 
             $skipped = is_array($harmonization['skipped_windows'] ?? null) ? $harmonization['skipped_windows'] : [];
             if (!empty($skipped)) {
-                $md .= "### Windows left without AI composition optimization\n\n";
+                $md .= "### Sections the AI could not optimize\n\n";
                 foreach ($skipped as $skip) {
                     $md .= '- ' . (string)($skip['window_id'] ?? '') . ': ' . (string)($skip['reason'] ?? '') . "\n";
                 }
@@ -255,12 +271,12 @@ class CompositionScreener
 
             $notes = is_array($harmonization['window_notes'] ?? null) ? $harmonization['window_notes'] : [];
             if (!empty($notes)) {
-                $md .= "### What Was Optimized\n\n";
+                $md .= "### What changed\n\n";
                 foreach ($notes as $note) {
                     $triggers = is_array($note['triggers'] ?? null) ? $note['triggers'] : [];
                     $md .= '- ' . (string)($note['window_id'] ?? '');
                     if (!empty($triggers)) {
-                        $md .= ' (flagged by ' . implode(', ', array_map('strval', $triggers)) . ')';
+                        $md .= ' (found because: ' . implode(', ', array_map([$this, 'describeSignal'], $triggers)) . ')';
                     }
                     $md .= ': ' . (string)($note['notes'] ?? '') . "\n";
                 }
@@ -271,52 +287,59 @@ class CompositionScreener
                 ? $harmonization['rewritten_entry_details']
                 : [];
             if (!empty($rewrites)) {
-                $md .= "### Rewritten entries\n\n";
+                $md .= "### Sections that were rewritten\n\n";
                 foreach ($rewrites as $rewrite) {
-                    $md .= '- Entry key: ' . (string)($rewrite['entry_key'] ?? '')
-                        . '; Topic: ' . (string)($rewrite['topic_key'] ?? '')
-                        . '; Occurrence: ' . (int)($rewrite['occurrence_index'] ?? 0)
-                        . '; Window: ' . (string)($rewrite['window_id'] ?? '')
-                        . '; Method: ' . (string)($rewrite['strategy'] ?? '')
-                        . "\n";
+                    $beforeChars = strlen((string)($rewrite['before_text'] ?? ''));
+                    $afterChars = strlen((string)($rewrite['after_text'] ?? ''));
+                    $entryPct = $beforeChars > 0 ? round((1 - ($afterChars / $beforeChars)) * 100, 1) : 0.0;
+
+                    $md .= '- Topic "' . (string)($rewrite['topic_key'] ?? '') . '"';
+                    if ($beforeChars > 0) {
+                        $md .= ' — ' . ($entryPct >= 0 ? $entryPct . '% shorter' : abs($entryPct) . '% longer')
+                            . ' (' . $beforeChars . ' → ' . $afterChars . ' characters)';
+                    }
+                    // Technical identifiers, kept for correlating with the JSON artifacts and diagnosing retries/splits.
+                    $md .= ' _(group ' . (string)($rewrite['window_id'] ?? '') . ', occurrence #' . (int)($rewrite['occurrence_index'] ?? 0)
+                        . ', entry `' . (string)($rewrite['entry_key'] ?? '') . '`, method `' . (string)($rewrite['strategy'] ?? '') . '`)_';
+                    $md .= "\n";
                 }
                 $md .= "\n";
             }
         }
 
         if (empty($flagged)) {
-            $md .= "No windows exceeded the configured thresholds.\n\n";
+            $md .= "No repetitive sections were found in this document.\n\n";
         } else {
-            $md .= "### Flagged windows\n\n";
+            $md .= "### Repetitive sections found\n\n";
             foreach ($flagged as $window) {
-                $md .= '#### ' . (string)$window['window_id'] . ' — ' . implode(' + ', (array)$window['topic_keys']) . "\n\n";
+                $md .= '#### ' . implode(' + ', (array)$window['topic_keys']) . ' _(group ' . (string)($window['window_id'] ?? '') . ')_' . "\n\n";
                 $heading = implode(' › ', (array)($window['heading_path'] ?? []));
                 if ($heading !== '') {
-                    $md .= '- Section: ' . $heading . "\n";
+                    $md .= '- Found under this heading: ' . $heading . "\n";
                 }
-                $md .= '- Occurrences: ' . implode(', ', (array)$window['occurrence_indexes']) . "\n";
-                $md .= '- Block similarity: ' . (float)($window['scores']['max_jaccard'] ?? 0) . "\n";
-                $md .= '- Sentence similarity: ' . (float)($window['scores']['max_sentence_similarity'] ?? 0) . "\n";
+                $md .= '- Occurrence numbers involved: ' . implode(', ', (array)($window['occurrence_indexes'] ?? [])) . "\n";
+                $md .= '- Wording overlap score: ' . (float)($window['scores']['max_jaccard'] ?? 0) . ' (0 = no overlap, 1 = identical wording)' . "\n";
+                $md .= '- Duplicate sentence score: ' . (float)($window['scores']['max_sentence_similarity'] ?? 0) . ' (0 = no repeated sentences, 1 = an identical sentence appears twice)' . "\n";
                 if (!empty($window['repeated_citations'])) {
-                    $md .= '- Repeated citations: ' . implode(', ', (array)$window['repeated_citations']) . "\n";
+                    $md .= '- Same legal citation cited more than once: ' . implode(', ', (array)$window['repeated_citations']) . "\n";
                 }
                 if (!empty($window['repeated_phrases'])) {
                     $md .= '- Repeated legal phrases: ' . implode(', ', array_slice((array)$window['repeated_phrases'], 0, 10)) . "\n";
                 }
                 $reasons = array_keys(array_filter((array)($window['signals'] ?? [])));
-                $md .= '- Triggered by: ' . (empty($reasons) ? 'n/a' : implode(', ', $reasons)) . "\n\n";
+                $md .= '- Why this was flagged: ' . (empty($reasons) ? 'n/a' : implode(', ', array_map([$this, 'describeSignal'], $reasons))) . "\n\n";
 
                 foreach (array_slice((array)($window['duplicate_sentences'] ?? []), 0, 3) as $dup) {
-                    $md .= '  - Near-duplicate (' . (float)$dup['score'] . "):\n";
-                    $md .= '    - #' . (int)$dup['a'] . ': ' . $this->clip((string)$dup['a_text']) . "\n";
-                    $md .= '    - #' . (int)$dup['b'] . ': ' . $this->clip((string)$dup['b_text']) . "\n";
+                    $md .= '  - Near-identical sentences (similarity ' . (float)$dup['score'] . "):\n";
+                    $md .= '    - ' . $this->clip((string)$dup['a_text']) . "\n";
+                    $md .= '    - ' . $this->clip((string)$dup['b_text']) . "\n";
                 }
                 $md .= "\n";
             }
         }
 
-        $md .= "## Settings that produced this report\n\n";
-        $md .= "Change one value in `docs_factory/config.php`, regenerate, and compare.\n\n";
+        $md .= "## Advanced settings (for developers)\n\n";
+        $md .= "The numbers below control how sensitive the repetition check is. Change one value in `docs_factory/config.php`, regenerate, and compare.\n\n";
         $md .= "| Setting | Value |\n|---|---|\n";
         foreach (['adjacency_char_gap', 'window_max_entries', 'window_max_chars', 'similarity_threshold', 'sentence_dup_threshold', 'flag_repeated_citations', 'flag_repeated_phrases', 'flag_same_heading_proximity', 'same_heading_gap_chars', 'harmonize_timeout_secs', 'harmonize_max_windows', 'thresholds_version'] as $key) {
             $value = $tuning[$key] ?? '';
@@ -328,17 +351,32 @@ class CompositionScreener
         $md .= "\n";
 
         $md .= "## How to tune\n\n";
-        $md .= "- Too many windows flagged: raise `similarity_threshold`, or lower `adjacency_char_gap`.\n";
-        $md .= "- Real redundancy missed: lower `similarity_threshold`, or raise `adjacency_char_gap`.\n";
-        $md .= "- Only exact repeats matter: raise `sentence_dup_threshold` toward 0.8.\n";
+        $md .= "- Too many groups flagged as repetitive: raise `similarity_threshold`, or lower `adjacency_char_gap`.\n";
+        $md .= "- Real repetition being missed: lower `similarity_threshold`, or raise `adjacency_char_gap`.\n";
+        $md .= "- Only exact repeats should count: raise `sentence_dup_threshold` toward 0.8.\n";
         $md .= "- Citation repeats are noisy for this jurisdiction: set `flag_repeated_citations` to false.\n";
         $md .= "- Repeated legal phrases are noisy for this jurisdiction: set `flag_repeated_phrases` to false.\n";
-        $md .= "- AI composition optimization takes too long: lower `harmonize_max_windows` or `harmonize_timeout_secs`.\n";
-        $md .= "- Awkward seams between entries are being missed: raise `same_heading_gap_chars`.\n";
-        $md .= "- Entries under one heading are being harmonized when they read fine apart: lower `same_heading_gap_chars`, or set `flag_same_heading_proximity` to false.\n";
+        $md .= "- AI optimization takes too long: lower `harmonize_max_windows` or `harmonize_timeout_secs`.\n";
+        $md .= "- Awkward seams between sections are being missed: raise `same_heading_gap_chars`.\n";
+        $md .= "- Sections under one heading are being combined when they read fine apart: lower `same_heading_gap_chars`, or set `flag_same_heading_proximity` to false.\n";
 
         return $md;
     }
+
+    /** Plain-language label for an internal screening signal key. */
+    private function describeSignal(string $signal): string
+    {
+        $labels = [
+            'block_similarity' => 'similar wording nearby',
+            'duplicate_sentence' => 'a duplicate sentence',
+            'repeated_citation' => 'the same legal citation repeated',
+            'repeated_legal_phrase' => 'the same legal phrase repeated',
+            'same_heading_proximity' => 'sitting close together under the same heading',
+        ];
+
+        return $labels[$signal] ?? $signal;
+    }
+
 
     /** Awkward seams are not lexical, so proximity under a shared heading is flagged on its own. */
     private function sameHeadingProximity(array $occurrences): bool

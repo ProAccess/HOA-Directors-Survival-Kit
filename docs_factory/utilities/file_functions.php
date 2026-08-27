@@ -811,6 +811,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         exit; // Stop script after handling action
 
+    } elseif ($action === 'readDocumentReport') {
+        // Composition/AI-optimization reports always live under userfiles/<assn>/documents/,
+        // regardless of whether the requesting session is currently in Author mode, so this
+        // action deliberately ignores getFileOperationBasePath()'s author/normal mode switch.
+        global $path_userfiles;
+        header('Content-Type: application/json');
+
+        if (!isset($_SESSION['user_type']) || (int)$_SESSION['user_type'] !== USER_TYPE_ADMIN) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Access Denied: Admin access required.']);
+            exit;
+        }
+
+        $pathFile = validatePath($pathFile);
+        $reportsBaseDir = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/documents/';
+        $filePath = $reportsBaseDir . $pathFile;
+
+        $realBaseDir = realpath($reportsBaseDir);
+        $realFileDir = realpath(dirname($filePath));
+        if (
+            $realBaseDir === false || $realFileDir === false || strpos($realFileDir, $realBaseDir) !== 0
+            || strpos($pathFile, '/reports/') === false || substr($pathFile, -3) !== '.md'
+        ) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Access Denied: Path is outside allowed directory.']);
+            exit;
+        }
+
+        if (file_exists($filePath) && is_readable($filePath)) {
+            $content = file_get_contents($filePath);
+            if ($content === false) {
+                http_response_code(500);
+                echo json_encode(['error' => 'Failed to read file content.']);
+            } else {
+                echo json_encode(['content' => $content, 'error' => null]);
+            }
+        } else {
+            http_response_code(404);
+            echo json_encode(['error' => 'File not found or not readable.']);
+        }
+        exit;
     } elseif ($action === 'renameFile') {
         $oldPathFile = $pathFile ?? '';
         $newFileName = $_POST['newFileName'] ?? '';
@@ -7616,7 +7657,7 @@ function convertRmdToFormat($assn_ID, $rmdPath, $format)
 
 function cleanupTempFiles()
 {
-    global $publish_config, $debug;
+    global $publish_config, $debug, $path_userfiles, $path_authorfiles;
 
     // Honor cleanup toggles from config.php
     $cleanupConfig = $publish_config['cleanup_config'] ?? [];
@@ -7711,6 +7752,36 @@ function cleanupTempFiles()
                     error_log("Deleted old test/debug file: $file (age: {$fileAge}s)");
                 }
             }
+        }
+    }
+
+    // Remove debug-only pre-optimization snapshots from generated document and
+    // author-template directories after the configured test/debug retention period.
+    $preoptimizedRoots = [
+        rtrim((string)$path_userfiles, '/'),
+        rtrim((string)$path_authorfiles, '/'),
+    ];
+    foreach (array_filter(array_unique($preoptimizedRoots)) as $root) {
+        if (!is_dir($root)) {
+            continue;
+        }
+
+        try {
+            $iterator = new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS),
+                RecursiveIteratorIterator::LEAVES_ONLY
+            );
+            foreach ($iterator as $fileInfo) {
+                if (!$fileInfo->isFile() || !preg_match('/_pre-optimized\.md$/i', $fileInfo->getFilename())) {
+                    continue;
+                }
+                $fileAge = $currentTime - $fileInfo->getMTime();
+                if ($fileAge > $testDebugMaxAge && @unlink($fileInfo->getPathname())) {
+                    error_log("Deleted old pre-optimized debug file: " . $fileInfo->getPathname() . " (age: {$fileAge}s)");
+                }
+            }
+        } catch (Throwable $cleanupError) {
+            error_log('Pre-optimized debug cleanup scan failed: ' . $cleanupError->getMessage());
         }
     }
 

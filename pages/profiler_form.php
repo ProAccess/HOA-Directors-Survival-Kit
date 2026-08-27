@@ -9503,9 +9503,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // Rebuilt per expression because let() can introduce variables mid-run.
                     const currentDataForEvaluation = buildCurrentEvaluationData(templateData);
 
-                    const evalContext = {
-                        templateDir
-                    };
+                    const evalContext = { templateDir };
                     if (/^\s*contextTopic\s*\(/i.test(String(storedExpr.innerExpression || ''))) {
                         evalContext.heading_level_in_effect = headingLevelBeforeOffset(text, storedExpr.startIndex);
                     }
@@ -11879,7 +11877,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ['{includeOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Silent if file not found. Useful for shared value definitions. E.g., includeOnce("shared_values.md")'],
             ['{require("filename")}', 'Includes the contents of a file at this location. Always includes even if duplicate. Shows ERROR if file not found. E.g., require("required_section.md")'],
             ['{requireOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Shows ERROR if file not found. Best for critical dependencies. E.g., requireOnce("essential_values.md")'],
-            ['{contextTopic("topic/subtopic")}', 'Inserts a legal Context Entry resolved by topic/subtopic. Single parameter only. E.g., {contextTopic("disclosures/general_disclosures")}.'],
+            ['{contextTopic("topic/subtopic")}', 'Inserts a legal Context Entry resolved by topic/subtopic. Single parameter only. E.g., {contextTopic("disclosures/annual_disclosure")}.'],
             ['{let("variable_name", value)}', 'Creates a runtime variable for use in subsequent expressions. Returns empty string (no inline output). E.g., {let("total_dues_income", num_homes * dues_monthly * 12)} creates variable for use as {total_dues_income}.'],
             ['{requireFieldLength(fieldname, minimum_length, "error message")}', 'Validation function that returns an error message if the field value is shorter than the minimum length. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldLength(city, 2, "Please enter the city name.")}'],
             ['{requireFieldMin(fieldname, minimum_value, "error message")}', 'Validation function that returns an error message if the numeric field value is below the minimum. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldMin(num_directors, 3, "A minimum of 3 directors is required.")}'],

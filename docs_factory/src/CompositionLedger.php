@@ -186,6 +186,36 @@ class CompositionLedger
         return $this->baseDir() . 'screening_' . $this->runId . '.json';
     }
 
+    public function settledMarkdownPath(): string
+    {
+        return $this->baseDir() . 'settled_' . $this->runId . '.md';
+    }
+
+    public function optimizedMarkdownPath(): string
+    {
+        return $this->baseDir() . 'optimized_' . $this->runId . '.md';
+    }
+    public function debugDiffPath(): string
+    {
+        return $this->baseDir() . 'composition_diff_' . $this->runId . '.diff';
+    }
+
+    public function writeSettledMarkdown(string $markdown): bool
+    {
+        $dir = $this->baseDir();
+        if (!is_dir($dir) && !@mkdir($dir, 0777, true) && !is_dir($dir)) {
+            return false;
+        }
+        return @file_put_contents($this->settledMarkdownPath(), $markdown) !== false;
+    }
+
+    public function readSettledMarkdown(): string
+    {
+        return is_file($this->settledMarkdownPath())
+            ? (string)@file_get_contents($this->settledMarkdownPath())
+            : '';
+    }
+
     public function readStore(): array
     {
         $path = $this->storePath();

@@ -85,6 +85,10 @@ Defined in `$composition_tuning` in `docs_factory/config.php` .
 * `similarity_threshold` (float 0..1)
 * `sentence_dup_threshold` (float 0..1)
 * `flag_repeated_citations` (bool)
+* `flag_repeated_phrases` (bool)
+* `harmonize_timeout_secs` (int)
+* `harmonize_max_windows` (int; `0` means unlimited)
+* `COMPOSITION_SAVE_PREOPTIMIZED_DEBUG` (environment flag; requires `$debug = true`)
 * `thresholds_version` (derived hash of threshold values)
 
 ### Practical tuning loop
@@ -95,6 +99,11 @@ Defined in `$composition_tuning` in `docs_factory/config.php` .
 4. Change one threshold.
 5. Regenerate and compare flagged windows.
 
+When the optimization checkbox is checked, AI composition optimization runs after
+assembly/evaluation and before HTML, PDF, or DOCX conversion. When it is unchecked,
+the document is converted without AI optimization. This applies to both normal Create
+Document and Author/Test Publish.
+
 ## Data Artifacts
 
 For each run:
@@ -102,6 +111,9 @@ For each run:
  `userfiles/[assn_id]/documents/[generated_doc_folder]/.composition/`
 
 * `entries_[run].json` (ephemeral run store)
+* `settled_[run].md` (sentinel document retained for deferred optimization)
+* `optimized_[run].md` (deferred optimized output, when optimization completes)
+* `[document-name]_pre-optimized.md` (debug-only resolved pre-optimization snapshot)
 * `prescan_[run].json` (Phase 1 output)
 * `screening_[run].json` (Phase 2 output)
 
@@ -168,7 +180,7 @@ Window keys:
 
 ## Process Flow
 
-Server action: `compositionFinalize` in `docs_factory/utilities/symfony_expression_processor.php` .
+Server actions: `compositionFinalize` and `compositionOptimize` in `docs_factory/utilities/symfony_expression_processor.php` .
 
 `pages/generate.php` calls this after expression passes complete when composition prescan is enabled.
 
@@ -178,9 +190,11 @@ High-level sequence:
 2. Generate loop settles includes/expressions.
 3. Finalize action builds prescan.
 4. Finalize action runs screening.
-5. Finalize action substitutes sentinels.
-6. Report and JSON artifacts are written.
-7. Guard ensures no sentinel remains in final markdown.
+5. Finalize action substitutes sentinels and returns the first publishable markdown.
+6. Finalize action writes the settled markdown, run store, report, and JSON artifacts.
+7. After initial publication, `compositionOptimize` may rewrite flagged windows and write
+  the optimized markdown/report without replacing the first output automatically.
+8. Guard ensures no sentinel remains in final markdown.
 
 ## Monitoring and Feedback
 
