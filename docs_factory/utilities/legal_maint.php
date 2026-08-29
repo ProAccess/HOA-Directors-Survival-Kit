@@ -2913,6 +2913,84 @@ function stripAuthorityUpdateGuidanceNotesFromEntry(string $content): string
     return trim((string)$text);
 }
 
+function normalizeContextEntryTextForSimilarity(string $text): string
+{
+    $text = stripAuthorityUpdateGuidanceNotesFromEntry($text);
+    $text = function_exists('mb_strtolower') ? mb_strtolower($text, 'UTF-8') : strtolower($text);
+    $text = preg_replace('/[^\p{L}\p{N}\s]+/u', ' ', (string)$text);
+    $text = preg_replace('/\s+/u', ' ', (string)$text);
+    return trim((string)$text);
+}
+
+function contextEntryTextMeetsDeterministicParameters(string $text, array $params): bool
+{
+    global $legal_check_cache_policy;
+
+    $trimmed = trim($text);
+    if ($trimmed === '' || \HOAKit\AI\AbstractAiClient::looksTruncated($trimmed)) {
+        return false;
+    }
+
+    $wordCountTolerance = is_array($legal_check_cache_policy ?? null)
+        ? (float)($legal_check_cache_policy['word_count_tolerance'] ?? 0.10)
+        : 0.10;
+    $wordCountTolerance = max(0.0, min(0.50, $wordCountTolerance));
+    $wordCount = \HOAKit\AI\AbstractAiClient::countWords($trimmed);
+    $minWords = (int)($params['target_length_words_min'] ?? 0);
+    $maxWords = (int)($params['target_length_words_max'] ?? 0);
+    if ($minWords > 0 && $wordCount < (int)floor($minWords * (1 - $wordCountTolerance))) {
+        return false;
+    }
+    if ($maxWords > 0 && $wordCount > (int)ceil($maxWords * (1 + $wordCountTolerance))) {
+        return false;
+    }
+
+    $normalized = normalizeContextEntryTextForSimilarity($trimmed);
+    foreach (array_values(is_array($params['must_include'] ?? null) ? $params['must_include'] : []) as $term) {
+        $needle = normalizeContextEntryTextForSimilarity((string)$term);
+        if ($needle !== '' && strpos($normalized, $needle) === false) {
+            return false;
+        }
+    }
+    foreach (array_values(is_array($params['must_avoid'] ?? null) ? $params['must_avoid'] : []) as $term) {
+        $needle = normalizeContextEntryTextForSimilarity((string)$term);
+        if ($needle !== '' && strpos($normalized, $needle) !== false) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+function contextEntryTextIsMinorEditOf(string $current, string $baseline, array $params): bool
+{
+    global $legal_check_cache_policy;
+
+    if (!contextEntryTextMeetsDeterministicParameters($current, $params)) {
+        return false;
+    }
+    $currentNorm = normalizeContextEntryTextForSimilarity($current);
+    $baselineNorm = normalizeContextEntryTextForSimilarity($baseline);
+    if ($currentNorm === '' || $baselineNorm === '') {
+        return false;
+    }
+    if ($currentNorm === $baselineNorm) {
+        return true;
+    }
+    $maxLen = max(strlen($currentNorm), strlen($baselineNorm));
+    if ($maxLen === 0) {
+        return false;
+    }
+
+    $distance = levenshtein($currentNorm, $baselineNorm);
+    $similarity = 1 - ($distance / $maxLen);
+    $threshold = is_array($legal_check_cache_policy ?? null)
+        ? (float)($legal_check_cache_policy['minor_edit_similarity_threshold'] ?? 0.95)
+        : 0.95;
+    $threshold = max(0.80, min(1.0, $threshold));
+    return $similarity >= $threshold;
+}
+
 function buildDeterministicRecommendation(string $previousText, array $item, array $sourcesConsulted, array $rules): array
 {
     // Deterministic logic cannot complete a cut-off entry, so it must not report a
@@ -3072,9 +3150,9 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
 }
 
 /**
- * A completed same-day run may only be replayed while the Context Entry files it was built
- * from are unchanged. Clearing or editing an entry must trigger a real regeneration instead
- * of returning the previous run's records.
+ * A completed run may be replayed while the Context Entry still matches either the
+ * source text reviewed by the run, the accepted text that run already activated,
+ * or a minor editorial variation that still satisfies deterministic catalog guardrails.
  */
 function checkRunMatchesCurrentEntryText(array $run): bool
 {
@@ -3084,8 +3162,16 @@ function checkRunMatchesCurrentEntryText(array $run): bool
         if (!array_key_exists('canonical_text', $record)) continue;
         $path = (string)($record['entity']['path'] ?? '');
         if ($path === '') continue;
-        $current = is_file($path) ? (string)@file_get_contents($path) : '';
-        if (stripAuthorityUpdateGuidanceNotesFromEntry($current) !== (string)$record['canonical_text']) {
+        $current = stripAuthorityUpdateGuidanceNotesFromEntry(is_file($path) ? (string)@file_get_contents($path) : '');
+        $canonicalText = stripAuthorityUpdateGuidanceNotesFromEntry((string)$record['canonical_text']);
+        $acceptedText = stripAuthorityUpdateGuidanceNotesFromEntry((string)($record['accepted_text'] ?? ''));
+        $acceptedApplied = !empty($record['auto_applied'])
+            && in_array((string)($record['decision'] ?? ''), ['accepted', 'accepted_with_edits'], true)
+            && $acceptedText !== '';
+        $params = is_array($record['context_entry_parameters'] ?? null) ? $record['context_entry_parameters'] : [];
+        $matchesCanonical = $current === $canonicalText || contextEntryTextIsMinorEditOf($current, $canonicalText, $params);
+        $matchesAccepted = $acceptedApplied && ($current === $acceptedText || contextEntryTextIsMinorEditOf($current, $acceptedText, $params));
+        if (!$matchesCanonical && !$matchesAccepted) {
             return false;
         }
     }
@@ -4509,7 +4595,7 @@ switch ($action) {
             $resuming = !$forceRun && $sameRunScope && (($existingRun['status'] ?? '') !== 'completed') && $existingIsFresh;
 
             $existingCount = (int)($existingRun['record_count'] ?? 0);
-            if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingIsFresh && $existingCount > 0 && checkRunMatchesCurrentEntryText($existingRun)) {
+            if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingCount > 0 && checkRunMatchesCurrentEntryText($existingRun)) {
                 $stamped = stampRulesSourceVerificationDates($jKey, $layer, $sourceIndex, $verifyAll);
                 jsonExit([
                     'ok' => true,
@@ -4526,7 +4612,8 @@ switch ($action) {
                     'processed_count' => (int)($existingRun['completed_count'] ?? $existingRun['record_count'] ?? 0),
                     'total_count' => (int)($existingRun['total_count'] ?? $existingRun['record_count'] ?? 0),
                     'resumed' => false,
-                    'fresh' => true,
+                    'cached' => true,
+                    'fresh' => $existingIsFresh,
                     'stamped_sources' => $stamped,
                 ]);
             }

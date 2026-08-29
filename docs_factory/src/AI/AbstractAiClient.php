@@ -151,11 +151,11 @@ abstract class AbstractAiClient implements AiClientInterface
             '',
             'CONTENT RULES',
             '1. When no target_length_words_max is supplied in Context Entry Parameters, text returned usually will range between 100-500 words with no hard minimum or maximum; complex topics may require more. Include essential information, with example(s) only when genuinely helpful. Keep concise. Avoid bloat.',
-            '2. When the customization context includes explicit Context Entry Parameters, treat them as overriding instructions for this topic that supersede every other length or style guideline here. Follow any provided entry_purpose, placement_mode, structure_hint, must_include, must_avoid, variable_focus, and target_length_words_min/max values. target_length_words_max is a hard ceiling: your returned text must not exceed it. If the current text already exceeds that ceiling, condensing it to fit is itself a required improvement — preserve the authority-grounded substance and board-action guidance, and cut repetition, preamble, and tutorial detail until the text fits. Report the change rather than returning the over-length text unchanged.',
+            '2. When the customization context includes explicit Context Entry Parameters, treat them as overriding instructions for this topic that supersede every other length or style guideline here. Follow any provided entry_purpose, placement_mode, structure_hint, must_include, must_avoid, variable_focus, and target_length_words_min/max values. Treat word-count targets as satisfied when within roughly 10% of the requested minimum/maximum. If the current text is materially outside that tolerance, adjusting it to fit is itself a required improvement — preserve the authority-grounded substance and board-action guidance, and cut repetition, preamble, tutorial detail, and hedging when reducing length. Report the change rather than returning materially out-of-range text unchanged.',
             '3. Keep revisions minimal, publication-ready, and practical.',
             $isNewEntry
                 ? '4. Ground every statement in the supplied authority excerpts where they exist; where no authority covers a point, frame it as governance best practice. Never return unchanged or empty text — this topic has no text yet, so a complete new entry is required.'
-                : '4. If a source excerpt is provided, compare the current text against that excerpt and revise the draft only if you find inconsistency with the authority(s) or identify another significant improvement opportunity. Otherwise, return the unchanged text instead of merely adding a citation note. Exception: never return text unchanged when it exceeds target_length_words_max — condense it to fit as required by CONTENT RULE 2.',
+                : '4. If a source excerpt is provided, compare the current text against that excerpt and revise the draft only if you find inconsistency with the authority(s) or identify another significant improvement opportunity. Otherwise, return the unchanged text instead of merely adding a citation note. Exception: never return text unchanged when it is materially outside target_length_words_min/max tolerance — adjust it to fit as required by CONTENT RULE 2.',
             '5. If you recommend changes, you may either change the original text if changes are minor, or you may completely supersede the original text, whichever best suits the specific case and promotes clarity.',
             '6. Use provided variable catalog context (from formfields) as authoritative for variable names and meanings.',
             '7. Do not assume a specific association profile value unless explicitly provided.',
@@ -290,20 +290,26 @@ abstract class AbstractAiClient implements AiClientInterface
 
         $suggestedText = $this->extractRevisedText($rawResponseText, $previousText);
 
+        $minWords = (int)($entryParams['target_length_words_min'] ?? 0);
         $maxWords = (int)($entryParams['target_length_words_max'] ?? 0);
+        $wordCountTolerance = self::targetLengthTolerance();
+        $minAllowedWords = $minWords > 0 ? (int)floor($minWords * (1 - $wordCountTolerance)) : 0;
+        $maxAllowedWords = $maxWords > 0 ? (int)ceil($maxWords * (1 + $wordCountTolerance)) : 0;
         $wordCount = self::countWords($suggestedText);
         $lengthRetried = false;
 
-        // Prompt instructions alone do not guarantee the ceiling is honored, so enforce it with one condensing pass.
-        if ($maxWords > 0 && $wordCount > $maxWords) {
+        // Prompt instructions alone do not guarantee the target range is honored, so allow one repair pass outside a 10% tolerance band.
+        if (($maxAllowedWords > 0 && $wordCount > $maxAllowedWords) || ($minAllowedWords > 0 && $wordCount > 0 && $wordCount < $minAllowedWords)) {
             $lengthRetried = true;
+            $lengthInstruction = ($maxAllowedWords > 0 && $wordCount > $maxAllowedWords)
+                ? ('Your response was ' . $wordCount . ' words, which is outside the configured tolerance above the target maximum of ' . $maxWords . ' words. Return the same guidance condensed to roughly ' . $maxWords . ' words, and no more than ' . $maxAllowedWords . ' words.')
+                : ('Your response was ' . $wordCount . ' words, which is outside the configured tolerance below the target minimum of ' . $minWords . ' words. Return the same guidance expanded to roughly ' . $minWords . ' words, and at least ' . $minAllowedWords . ' words.');
             $condenseMessages = array_merge($messages, [
                 ['role' => 'assistant', 'content' => $rawResponseText],
-                ['role' => 'user', 'content' => 'Your response was ' . $wordCount . ' words, which exceeds the hard ceiling of '
-                    . $maxWords . ' words set by target_length_words_max. Return the same guidance condensed to ' . $maxWords
-                    . ' words or fewer. Preserve every authority-grounded statement and board-action instruction; cut repetition,'
-                    . ' preamble, tutorial detail, and hedging. Keep all template expressions valid and every conditional branch'
-                    . ' grammatical. Return only the revised ' . $topicType . ' text, with no commentary and no word count.'],
+                ['role' => 'user', 'content' => $lengthInstruction
+                    . ' Preserve every authority-grounded statement and board-action instruction. When condensing, cut repetition,'
+                    . ' preamble, tutorial detail, and hedging. When expanding, add only useful board-action guidance grounded in the supplied context.'
+                    . ' Keep all template expressions valid and every conditional branch grammatical. Return only the revised ' . $topicType . ' text, with no commentary and no word count.'],
             ]);
 
             $condenseStartedAt = microtime(true);
@@ -315,8 +321,9 @@ abstract class AbstractAiClient implements AiClientInterface
                 if (trim((string)$condenseRaw) !== '') {
                     $condensed = $this->extractRevisedText($condenseRaw, $previousText);
                     $condensedWords = self::countWords($condensed);
-                    // Only take the retry if it actually helped and was not cut off mid-sentence.
-                    if ($condensedWords > 0 && $condensedWords < $wordCount && !self::looksTruncated($condensed)) {
+                    $retryHelped = ($maxAllowedWords > 0 && $wordCount > $maxAllowedWords && $condensedWords < $wordCount)
+                        || ($minAllowedWords > 0 && $wordCount < $minAllowedWords && $condensedWords > $wordCount);
+                    if ($condensedWords > 0 && $retryHelped && !self::looksTruncated($condensed)) {
                         $suggestedText = $condensed;
                         $wordCount = $condensedWords;
                         $result = $condenseResult;
@@ -327,9 +334,13 @@ abstract class AbstractAiClient implements AiClientInterface
 
         $stillTruncated = self::looksTruncated($suggestedText);
         $confidence = $stillTruncated ? 0.3 : 0.75;
-        $lengthExceeded = ($maxWords > 0 && $wordCount > $maxWords);
+        $lengthExceeded = ($maxAllowedWords > 0 && $wordCount > $maxAllowedWords);
+        $lengthBelowMinimum = ($minAllowedWords > 0 && $wordCount > 0 && $wordCount < $minAllowedWords);
         if ($lengthExceeded) {
             $confidence = min($confidence, 0.5);
+        }
+        if ($lengthBelowMinimum) {
+            $confidence = min($confidence, 0.6);
         }
 
         return [
@@ -340,13 +351,31 @@ abstract class AbstractAiClient implements AiClientInterface
             'source_text_truncated' => $sourceTruncated,
             'still_truncated' => $stillTruncated,
             'word_count' => $wordCount,
+            'target_length_words_min' => $minWords,
             'target_length_words_max' => $maxWords,
+            'target_length_tolerance' => $wordCountTolerance,
+            'length_min_allowed_words' => $minAllowedWords,
+            'length_max_allowed_words' => $maxAllowedWords,
             'length_limit_exceeded' => $lengthExceeded,
+            'length_below_minimum' => $lengthBelowMinimum,
             'length_retry_attempted' => $lengthRetried,
             'provider' => $this->getProviderName(),
             'model' => $this->model,
             'request_id' => $result['request_id'] ?? '',
         ];
+    }
+
+    protected static function targetLengthTolerance(): float
+    {
+        $policy = $GLOBALS['legal_check_cache_policy'] ?? [];
+        $tolerance = is_array($policy) ? (float)($policy['word_count_tolerance'] ?? 0.10) : 0.10;
+        if ($tolerance < 0.0) {
+            return 0.0;
+        }
+        if ($tolerance > 0.50) {
+            return 0.50;
+        }
+        return $tolerance;
     }
 
     public static function countWords(string $text): int

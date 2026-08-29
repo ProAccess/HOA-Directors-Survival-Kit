@@ -267,6 +267,23 @@ if ($legal_check_auto_apply['previous_text_short_threshold'] < 0) {
     $legal_check_auto_apply['previous_text_short_threshold'] = 0;
 }
 
+// Legal synthesis cache reuse policy. Normal Generate should preserve small human edits;
+// Force regenerate remains the explicit override for a new AI draft.
+$legal_check_cache_policy = [
+    'minor_edit_similarity_threshold' => (float)(getenv('LEGAL_CHECK_MINOR_EDIT_SIMILARITY_THRESHOLD') ?: 0.95),
+    'word_count_tolerance' => (float)(getenv('LEGAL_CHECK_WORD_COUNT_TOLERANCE') ?: 0.10),
+];
+if ($legal_check_cache_policy['minor_edit_similarity_threshold'] < 0.80) {
+    $legal_check_cache_policy['minor_edit_similarity_threshold'] = 0.80;
+} elseif ($legal_check_cache_policy['minor_edit_similarity_threshold'] > 1.0) {
+    $legal_check_cache_policy['minor_edit_similarity_threshold'] = 1.0;
+}
+if ($legal_check_cache_policy['word_count_tolerance'] < 0.0) {
+    $legal_check_cache_policy['word_count_tolerance'] = 0.0;
+} elseif ($legal_check_cache_policy['word_count_tolerance'] > 0.50) {
+    $legal_check_cache_policy['word_count_tolerance'] = 0.50;
+}
+
 // Legal content alias enforcement (pre-release default is strict fail-fast).
 // Allowed values: "error" (block legacy aliases), "warn" (allow + deprecation warning)
 $legal_alias_mode = strtolower(trim((string)(getenv('LEGAL_ALIAS_MODE') ?: 'error')));

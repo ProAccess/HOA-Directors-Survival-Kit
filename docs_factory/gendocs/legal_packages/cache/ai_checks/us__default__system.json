@@ -1,10 +1,10 @@
 {
-    "run_id": "run_de0da8c5b2824489",
-    "checked_at": "2026-08-28T19:34:46-07:00",
+    "run_id": "run_af15e57fbae4c503",
+    "checked_at": "2026-08-29T13:14:50-07:00",
     "jurisdiction": "us/default",
     "level": "system",
-    "category": "corp_structure",
-    "topic_key": "corp_structure/entity_type",
+    "category": "rules",
+    "topic_key": "rules/amendment_procedures",
     "source_index": null,
     "context_key": "",
     "record_count": 1,
@@ -13,52 +13,44 @@
     "status": "completed",
     "records": [
         {
-            "record_id": "chk_93b4965656230374deda",
+            "record_id": "chk_340a39c4f8e323e885ae",
             "record_stage": "synthesis",
             "source_index": null,
             "context_key": "",
-            "checked_at": "2026-08-28T19:35:01-07:00",
+            "checked_at": "2026-08-29T13:15:12-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
                 "type": "context_entry",
-                "topic_key": "corp_structure/entity_type",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/corp_structure/entity_type.md"
+                "topic_key": "rules/amendment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/rules/amendment_procedures.md"
             },
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-08-28T19:34:46-07:00",
+                    "consulted_at": "2026-08-29T13:14:50-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 },
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-08-28T19:34:46-07:00",
+                    "consulted_at": "2026-08-29T13:14:50-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 },
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-08-28T19:34:46-07:00",
+                    "consulted_at": "2026-08-29T13:14:50-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
             ],
-            "previous_text": "",
-            "canonical_text": "",
-            "superseded_record_id": "",
-            "recommended_text": "{formal_name}\u2014known to us as {assn_name}\u2014is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation, so our governing documents and state nonprofit corporation law shape how we operate\", \"an unincorporated association, so our governing documents and applicable common-interest ownership law\u2014including the Uniform Common Interest Ownership Act where adopted\u2014shape how we operate\")}.\n\nPractically, our {num_directors} directors act only as a board, in properly noticed meetings, and each owes the association duties of care, loyalty, and good faith. Personal preferences yield to the association's interests.\n\nConsistent with CAI's national guidance, we keep entity records current and orderly: {ifThen(incorporated, \"file required annual or biennial reports and maintain a registered agent, \")}maintain accurate minutes of every board and membership meeting, hold association funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.",
-            "accepted_text": "{formal_name}\u2014known to us as {assn_name}\u2014is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation, so our governing documents and state nonprofit corporation law shape how we operate\", \"an unincorporated association, so our governing documents and applicable common-interest ownership law\u2014including the Uniform Common Interest Ownership Act where adopted\u2014shape how we operate\")}.\n\nPractically, our {num_directors} directors act only as a board, in properly noticed meetings, and each owes the association duties of care, loyalty, and good faith. Personal preferences yield to the association's interests.\n\nConsistent with CAI's national guidance, we keep entity records current and orderly: {ifThen(incorporated, \"file required annual or biennial reports and maintain a registered agent, \")}maintain accurate minutes of every board and membership meeting, hold association funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.",
-            "context_entry_parameters": {
-                "entry_purpose": "Clarify corporate form and general governance consequences for directors and members.",
-                "target_length_words_max": 150,
-                "must_include": [
-                    "jurisdiction-appropriate authority framing without undue repetition",
-                    "plain-language general governance guidance",
-                    "publication-ready prose suitable for direct insertion"
-                ]
-            },
+            "previous_text": "Adopting or changing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Follow the adoption procedure.* In states following the Uniform Common Interest Ownership Act, and as a matter of good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at an open board meeting, and delivers the adopted rule to owners before enforcing it. UCIOA-based statutes also let a set percentage of owners petition for a special meeting to repeal a board-adopted rule, so expect and plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
+            "canonical_text": "Adopting or changing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Follow the adoption procedure.* In states following the Uniform Common Interest Ownership Act, and as a matter of good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at an open board meeting, and delivers the adopted rule to owners before enforcing it. UCIOA-based statutes also let a set percentage of owners petition for a special meeting to repeal a board-adopted rule, so expect and plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
+            "superseded_record_id": "chk_6ac75ee6fcc6e9f4f075",
+            "recommended_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Respect subject-matter limits.* Statutes based on the Uniform Common Interest Ownership Act restrict rules that would interfere with owners' display of political or religious signs, peaceful assembly, or owner-to-owner communication about association matters, and they require rules to be reasonable. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Under UCIOA-based statutes, and as good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at a board meeting open to owners, and delivers the adopted rule to owners before enforcing it. UCIOA also lets a set percentage of owners petition for a special meeting to consider repealing a board-adopted rule, so plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
+            "accepted_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Respect subject-matter limits.* Statutes based on the Uniform Common Interest Ownership Act restrict rules that would interfere with owners' display of political or religious signs, peaceful assembly, or owner-to-owner communication about association matters, and they require rules to be reasonable. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Under UCIOA-based statutes, and as good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at a board meeting open to owners, and delivers the adopted rule to owners before enforcing it. UCIOA also lets a set percentage of owners petition for a special meeting to consider repealing a board-adopted rule, so plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
+            "context_entry_parameters": [],
             "risk_classification": "substantive",
             "confidence": 0.75,
             "decision": "accepted",
@@ -68,7 +60,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "author"
             },
-            "reviewed_at": "2026-08-28T19:55:54-07:00",
+            "reviewed_at": "2026-08-29T13:16:37-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -85,12 +77,12 @@
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
             ],
-            "applied_at": "2026-08-28T19:56:02-07:00",
+            "applied_at": "2026-08-29T13:16:43-07:00",
             "applied_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com"
             }
         }
     ],
-    "updated_at": "2026-08-28T19:35:01-07:00"
+    "updated_at": "2026-08-29T13:15:12-07:00"
 }

@@ -2,16 +2,16 @@
     "_comment": "Rules metadata for us/default jurisdiction. Fallback for all US states without a specific jurisdiction package. Content should apply broadly to most US states.",
     "jurisdiction": "us/default",
     "jurisdiction_label": "United States \u2014 general",
-    "version": "1.4",
+    "version": "1.8",
     "effective_date": "2025-01-01",
-    "last_verified": "2026-08-28",
+    "last_verified": "2026-08-29",
     "next_review_due": "2026-12-01",
     "sources": [
         {
             "citation": "Community Associations Institute (CAI) national guidelines",
             "url": "",
-            "last_verified": "2026-08-28T19:48:13-07:00",
-            "last_change_check": "2026-08-28T19:48:13-07:00",
+            "last_verified": "2026-08-29T13:15:12-07:00",
+            "last_change_check": "2026-08-29T13:15:12-07:00",
             "content_hash": "",
             "notes": "",
             "topic_keys": []
@@ -19,8 +19,8 @@
         {
             "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
             "url": "",
-            "last_verified": "2026-08-28T19:48:13-07:00",
-            "last_change_check": "2026-08-28T19:48:13-07:00",
+            "last_verified": "2026-08-29T13:15:12-07:00",
+            "last_change_check": "2026-08-29T13:15:12-07:00",
             "content_hash": "",
             "notes": "",
             "topic_keys": []
@@ -28,8 +28,8 @@
         {
             "citation": "General US nonprofit corporate governance",
             "url": "",
-            "last_verified": "2026-08-28T19:48:13-07:00",
-            "last_change_check": "2026-08-28T19:48:13-07:00",
+            "last_verified": "2026-08-29T13:15:12-07:00",
+            "last_change_check": "2026-08-29T13:15:12-07:00",
             "content_hash": "",
             "notes": "",
             "topic_keys": []

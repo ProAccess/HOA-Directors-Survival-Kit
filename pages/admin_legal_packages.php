@@ -317,7 +317,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         /* Stacked Language Review sections, one per jurisdiction level. */
         .ec-review-level {
-            border: 1px solid #e3e6e8;
+            border: 1px solid <?php echo $color_border_dark; ?>;
             border-left: 6px solid #d6dbdf;
             border-radius: 4px;
             margin-top: 12px;
@@ -343,7 +343,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             gap: 8px;
             padding: 6px 10px;
             background: #f6f8f9;
-            border-bottom: 1px solid #e3e6e8;
+            border-bottom: 1px solid <?php echo $color_border_dark; ?>;
             font-size: 0.88em;
             cursor: pointer;
         }
@@ -358,6 +358,61 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         .ec-review-level-summary {
             margin-left: auto;
             font-size: 0.95em;
+            font-weight: 700;
+            border-radius: 4px;
+            padding: 3px 8px;
+            background: #eceff0;
+            color: #495057;
+            border: 1px solid #d6dbdf;
+        }
+
+        .ec-review-level-summary.cached {
+            background: #e8f2ff;
+            color: <?php echo $color_dark_norm; ?>;
+            border-color: <?php echo $color_medium_norm; ?>;
+        }
+
+        .ec-review-level-summary.action-needed {
+            background: #fff8e8;
+            color: #8b5e3c;
+            border-color: #d29a52;
+        }
+
+        .ec-review-level-summary.error {
+            background: #fff2f3;
+            color: #721c24;
+            border-color: #dc3545;
+        }
+
+        .ec-review-level-summary.complete {
+            background: #eefaf3;
+            color: #1d6b3a;
+            border-color: #2ecc71;
+        }
+
+        .ec-review-level-outcome {
+            border: 1px solid #ffe0a3;
+            border-left: 5px solid #f0ad4e;
+            border-radius: 4px;
+            background: #fff8e8;
+            color: #5f4712;
+            padding: 8px 10px;
+            margin: 8px 0;
+            font-size: 0.9em;
+        }
+
+        .ec-review-level-outcome.error {
+            border-color: #f5c6cb;
+            border-left-color: #dc3545;
+            background: #fff2f3;
+            color: #721c24;
+        }
+
+        .ec-review-level-outcome.info {
+            border-color: #d6e9f8;
+            border-left-color: #5bc0de;
+            background: #f2f9fc;
+            color: #245269;
         }
 
         .ec-review-level-chip {
@@ -1387,7 +1442,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             <!-- ====== EDIT CONTENT TAB ====== -->
             <div class="tab-pane fade show active" id="tab-edit-content" role="tabpanel">
-                <div class="border rounded mb-3" id="ecLangSynthesisSection" style="background:#fff7ec">
+                <div class="rounded mb-3" id="ecLangSynthesisSection" style="background:#fff7ec;border:1.5px solid #d29a52">
                     <div class="d-flex flex-wrap align-items-center p-2" style="gap:10px;cursor:pointer" onclick="_ecToggleLangSynthesisCollapse()">
                         <i class="fa fa-caret-right" id="ecLangSynthesisCaret" style="font-size:1.4em;width:1em;text-align:center;color:#8b5e3c"></i>
                         <strong><i class="fa fa-magic"></i> Language Synthesis</strong>
@@ -6613,14 +6668,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         async function _runSynthesisPass(jKey, synthesisScope = 'all', synthesisTarget = '', forceRegenerate = false, skipConfirm = false, suppressAlert = false) {
-            const bail = (message) => {
+            const bail = (reasonCode, message, severity = 'warning') => {
                 console.warn('[synthesis] bailed for', jKey, '->', message);
+                _ecSetSynthesisOutcome(jKey, {
+                    ok: false,
+                    generatedCount: 0,
+                    reasonCode,
+                    severity,
+                    message,
+                });
                 if (message && !suppressAlert) alert(message);
-                return message;
+                return _ecSynthesisOutcome(jKey);
             };
 
             if (_isCheckRunning(jKey)) {
-                return bail('A check is already running for ' + jKey + '; this level was skipped.');
+                return bail('already_running', 'A check is already running for ' + jKey + '; this level was skipped.');
             }
             if (!_srcAccordionState[jKey] || !Array.isArray(_srcAccordionState[jKey].sources)) {
                 await _loadJurisdictionSources(jKey);
@@ -6629,17 +6691,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const state = _srcAccordionState[jKey] || {};
             const sources = Array.isArray(state.sources) ? state.sources : [];
             if (sources.length === 0) {
-                return bail('No sources are configured for ' + jKey + ' in this level. Add at least one source before running synthesis.');
+                return bail('no_sources', 'No sources are configured for ' + jKey + ' in this level. Add at least one source before running synthesis.');
             }
 
             if (forceRegenerate) {
                 try {
                     const aiStatus = await call('getAIPhase0Status');
                     if (!aiStatus || !aiStatus.configured) {
-                        return bail('Force regeneration requires a configured AI provider, but no AI API key is available to this web request. Configure AI_API_KEY in the MAMP/web-server environment, then try again.');
+                        return bail('ai_not_configured', 'Force regeneration requires a configured AI provider, but no AI API key is available to this web request. Configure AI_API_KEY in the MAMP/web-server environment, then try again.', 'error');
                     }
                 } catch (e) {
-                    return bail('Unable to verify AI configuration before force regeneration: ' + (e.message || String(e)));
+                    return bail('ai_status_check_failed', 'Unable to verify AI configuration before force regeneration: ' + (e.message || String(e)), 'error');
                 }
             }
 
@@ -6664,7 +6726,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 'Run synthesis pass now?\n\nScope: ' + scopeSummary + '\n\nThis generates draft topic/subtopic language from verified sources in the currently consulted source set.';
             if (!skipConfirm && !confirm(confirmationText)) {
                 console.log('[synthesis] cancelled at confirm() for', jKey);
-                return;
+                return bail('operator_cancelled', 'Synthesis was cancelled before this level ran.', 'info');
             }
             console.log('[synthesis] starting pass for', jKey, {
                 scope: synthesisScope,
@@ -6796,10 +6858,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const statusEl = document.getElementById('synthesis-status-' + safeId);
                 if (statusEl) statusEl.innerHTML = '<span class="text-muted">Saving results…</span>';
                 await Promise.all([
-                    _loadJurisdictionSources(jKey).then(() => _loadCheckResults(jKey, true)),
+                    _loadJurisdictionSources(jKey).then(() => _loadCheckResults(jKey, false)),
                 ]);
                 if (statusEl) statusEl.innerHTML = '';
                 postRunMessage = 'Synthesis pass complete for ' + scopeSummary + '. ' + count + ' synthesis record(s) ready for review.';
+                _ecSetSynthesisOutcome(jKey, {
+                    ok: true,
+                    generatedCount: count,
+                    reasonCode: r && r.cached ? 'cached_result' : (count === 0 ? 'no_records_created' : 'generated'),
+                    severity: count === 0 ? 'warning' : 'info',
+                    message: postRunMessage,
+                });
 
                 // One-time operator note: if an update recently scaffolded missing
                 // Context Entry files, surface that here so users understand why
@@ -6817,6 +6886,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     postRunMessage += '\n\nNo synthesis records were created for this scope. ' +
                         'Most often this means there is still no resolvable Context Entry file at this level/fallback chain, ' +
                         'or no sources are configured for this jurisdiction and layer.';
+                    _ecSetSynthesisOutcome(jKey, {
+                        ok: false,
+                        generatedCount: 0,
+                        reasonCode: 'no_records_created',
+                        severity: 'warning',
+                        message: postRunMessage,
+                    });
                 }
             } catch (e) {
                 if (String(e && e.name || '') === 'AbortError') {
@@ -6826,9 +6902,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         } else {
                             postRunMessage = 'Synthesis pass for ' + scopeSummary + ' reached the 90-minute safety cap and was paused. Saved progress is preserved; rerun synthesis pass to continue.';
                         }
+                        _ecSetSynthesisOutcome(jKey, {
+                            ok: false,
+                            generatedCount: 0,
+                            reasonCode: timeoutReason === 'idle' ? 'idle_timeout' : 'absolute_timeout',
+                            severity: 'error',
+                            message: postRunMessage,
+                        });
                     }
                 } else {
                     postRunMessage = _friendlyActionError('check_run', e.message);
+                    _ecSetSynthesisOutcome(jKey, {
+                        ok: false,
+                        generatedCount: 0,
+                        reasonCode: 'request_failed',
+                        severity: 'error',
+                        message: postRunMessage,
+                    });
                 }
             } finally {
                 clearPollTimer();
@@ -6839,7 +6929,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     alert(postRunMessage);
                 }
             }
-            return postRunMessage;
+            return _ecSynthesisOutcome(jKey) || {
+                ok: false,
+                generatedCount: 0,
+                reasonCode: 'unknown',
+                severity: 'warning',
+                message: postRunMessage || 'No synthesis result was returned for this level.',
+            };
         }
 
         async function _runSourceCheck(jKey, sourceIndex) {
@@ -10015,23 +10111,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // The applicable jurisdiction levels for the selected "Specific jurisdiction", with
         // N/A sentinels and duplicate keys removed. Each level keeps its own records file, so
         // the review panel renders one section per level rather than one jurisdiction at a time.
-        function _ecReviewLevelDefs() {
+        function _ecReviewLevelDefs(onlyKeys = null) {
             const specificJKey = _ecCurrentSynthesisJurisdiction();
             if (!specificJKey) return [];
+            const allowed = Array.isArray(onlyKeys) ? new Set(onlyKeys.map(key => String(key || '').trim()).filter(Boolean)) : null;
             const seen = new Set();
             return _ecAllLevelDefs(specificJKey).filter(level => {
                 const key = String(level.key || '').trim();
                 if (!key || key === 'none/none' || seen.has(key)) return false;
+                if (allowed && !allowed.has(key)) return false;
                 seen.add(key);
                 return true;
             });
         }
 
-        function _ecRenderLanguageSynthesisHost() {
+        function _ecRenderLanguageSynthesisHost(onlyKeys = null, source = 'review') {
             const hostWrap = document.getElementById('ecLangCheckPanelHostWrap');
             if (!hostWrap) return [];
             const noteEl = document.getElementById('ecLangReviewTargetNote');
-            const levels = _ecReviewLevelDefs();
+            const levels = _ecReviewLevelDefs(onlyKeys);
             if (!levels.length) {
                 hostWrap.innerHTML = '';
                 hostWrap.dataset.levelSignature = '';
@@ -10039,9 +10137,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return [];
             }
             if (noteEl) {
-                noteEl.textContent = 'Reviewing all ' + levels.length + ' jurisdiction levels, most local first. ' +
-                    'Each section below is a separate record set; accepting a draft writes to that level\u2019s Context Entry file. ' +
-                    'Levels still needing action open automatically; click a heading to expand or collapse it.';
+                const subject = source === 'generate' ?
+                    ('Showing results for ' + levels.length + ' selected jurisdiction level' + (levels.length === 1 ? '' : 's') + '.') :
+                    ('Reviewing all ' + levels.length + ' jurisdiction levels, most local first.');
+                noteEl.textContent = subject + ' Each section below is a separate record set; accepting a draft writes to that level\u2019s Context Entry file. ' +
+                    'Sections needing action open automatically; click a heading to expand or collapse it.';
             }
 
             // Same tier names and colors as the Coverage legend and the Context Entry level
@@ -10059,7 +10159,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             // Rebuilding orphans panels already moved into these hosts, so only rebuild when
             // the set of levels actually changes.
-            const signature = levels.map(level => level.key).join('|');
+            const signature = source + '|' + levels.map(level => level.key).join('|');
             if (hostWrap.dataset.levelSignature !== signature) {
                 hostWrap.innerHTML = levels.map(level => {
                     const safeId = _safeId(level.key);
@@ -10078,6 +10178,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<span class="ec-review-level-summary text-muted" id="ec-review-summary-' + safeId + '"></span>' +
                         '</div>' +
                         '<div class="ec-review-level-body" id="ec-review-body-' + safeId + '" style="display:none">' +
+                        '<div id="ec-review-outcome-' + safeId + '"></div>' +
                         '<div id="check-panel-host-' + safeId + '"></div></div>' +
                         '</div>';
                 }).join('');
@@ -10095,6 +10196,85 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             body.style.display = expand ? 'block' : 'none';
             caret.classList.toggle('fa-caret-right', !expand);
             caret.classList.toggle('fa-caret-down', expand);
+        }
+
+        function _ecSetSynthesisOutcome(jKey, outcome) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            state.synthesisOutcome = Object.assign({
+                jurisdiction: jKey,
+                ok: false,
+                generatedCount: 0,
+                reasonCode: 'unknown',
+                severity: 'warning',
+                message: '',
+                updatedAt: new Date().toISOString(),
+            }, outcome || {});
+            _ecUpdateReviewLevelSummary(jKey);
+            return state.synthesisOutcome;
+        }
+
+        function _ecSynthesisOutcome(jKey) {
+            return (_srcAccordionState[jKey] || {}).synthesisOutcome || null;
+        }
+
+        function _ecSynthesisOutcomeTitle(outcome) {
+            const code = String(outcome && outcome.reasonCode || 'unknown');
+            const titles = {
+                already_running: 'Skipped: another check is already running',
+                no_sources: 'No review item generated: no sources configured',
+                ai_not_configured: 'No review item generated: AI is not configured',
+                ai_status_check_failed: 'No review item generated: AI configuration could not be verified',
+                operator_cancelled: 'Generation cancelled',
+                cached_result: 'No new AI request: existing result reused',
+                no_records_created: 'No review item generated',
+                idle_timeout: 'Generation paused: no progress detected',
+                absolute_timeout: 'Generation paused: time limit reached',
+                request_failed: 'No review item generated: request failed',
+                unknown: 'No synthesis result was returned',
+            };
+            return titles[code] || titles.unknown;
+        }
+
+        function _ecSynthesisOutcomeDetail(outcome) {
+            if (!outcome) return '';
+            const code = String(outcome.reasonCode || 'unknown');
+            if (code === 'no_records_created') {
+                return 'The server completed the run but created no Language Review record for this level. Most often this means there is no resolvable Context Entry file for the selected scope, or the selected topic was filtered out before synthesis.';
+            }
+            if (code === 'cached_result') {
+                return 'The app reused an existing result for this level because the current Context Entry still matches the text reviewed or activated by that run. Use Force regenerate if you need a fresh draft from the current sources and guidance.';
+            }
+            return String(outcome.message || '').trim();
+        }
+
+        function _ecRenderReviewLevelOutcome(jKey, info) {
+            const outcomeEl = document.getElementById('ec-review-outcome-' + _safeId(jKey));
+            if (!outcomeEl) return;
+            const outcome = _ecSynthesisOutcome(jKey);
+            const hasRecords = info && Number(info.total || 0) > 0;
+            if (!outcome && hasRecords) {
+                outcomeEl.innerHTML = '';
+                return;
+            }
+            if (!outcome && !hasRecords) {
+                outcomeEl.innerHTML = '<div class="ec-review-level-outcome">' +
+                    '<strong>No review records found for this level.</strong><br>' +
+                    'Run Generate Jurisdiction-aligned Language for this scope, or check that the level has configured sources and a resolvable Context Entry file.' +
+                    '</div>';
+                return;
+            }
+            const generatedCount = Number(outcome.generatedCount || 0);
+            const showNotice = !outcome.ok || generatedCount === 0 || outcome.reasonCode === 'cached_result';
+            if (!showNotice) {
+                outcomeEl.innerHTML = '';
+                return;
+            }
+            const severity = String(outcome.severity || 'warning') === 'error' ? 'error' : (String(outcome.severity || '') === 'info' ? 'info' : '');
+            const detail = _ecSynthesisOutcomeDetail(outcome);
+            outcomeEl.innerHTML = '<div class="ec-review-level-outcome ' + severity + '">' +
+                '<strong>' + escapeHtml(_ecSynthesisOutcomeTitle(outcome)) + '</strong>' +
+                (detail ? '<br>' + escapeHtml(detail) : '') +
+                '</div>';
         }
 
         // A level still needs the operator while any synthesis record is pending review, or is
@@ -10117,22 +10297,44 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 else if (decision === 'rejected') counts.rejected++;
             });
             counts.total = counts.pending + counts.readyToActivate + counts.activated + counts.rejected;
-            counts.needsAttention = (counts.pending + counts.readyToActivate) > 0;
+            const outcome = _ecSynthesisOutcome(jKey);
+            counts.needsAttention = (counts.pending + counts.readyToActivate) > 0 ||
+                (!!outcome && !outcome.ok && Number(outcome.generatedCount || 0) === 0);
             return counts;
         }
 
-        function _ecUpdateReviewLevelSummary(jKey) {
+        function _ecUpdateReviewLevelSummary(jKey, source = null) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const summaryMode = source || state.reviewSummaryMode || 'review';
             const info = _ecReviewLevelAttention(jKey);
             const summaryEl = document.getElementById('ec-review-summary-' + _safeId(jKey));
             if (summaryEl) {
                 const parts = [];
-                if (info.pending) parts.push(info.pending + ' pending review');
-                if (info.readyToActivate) parts.push(info.readyToActivate + ' approved, not yet activated');
-                if (info.activated) parts.push(info.activated + ' activated');
-                if (info.rejected) parts.push(info.rejected + ' rejected');
-                summaryEl.textContent = info.total === 0 ? 'No review records' : parts.join('  \u00b7  ');
-                summaryEl.className = 'ec-review-level-summary ' + (info.needsAttention ? 'text-danger' : 'text-muted');
+                const outcome = _ecSynthesisOutcome(jKey);
+                const cachedGenerateResult = summaryMode === 'generate' && outcome && outcome.reasonCode === 'cached_result';
+                if (outcome && (!outcome.ok || outcome.reasonCode === 'cached_result')) {
+                    parts.push(_ecSynthesisOutcomeTitle(outcome));
+                }
+                if (!cachedGenerateResult) {
+                    if (info.pending) parts.push(info.pending + ' pending review');
+                    if (info.readyToActivate) parts.push(info.readyToActivate + ' approved, not yet activated');
+                    if (info.activated) parts.push(info.activated + ' activated');
+                    if (info.rejected) parts.push(info.rejected + ' rejected');
+                }
+                summaryEl.textContent = info.total === 0 ? (parts[0] || 'No review records') : parts.join('  \u00b7  ');
+                let summaryState = 'complete';
+                if (outcome && String(outcome.severity || '') === 'error') {
+                    summaryState = 'error';
+                } else if (cachedGenerateResult) {
+                    summaryState = 'cached';
+                } else if (info.needsAttention) {
+                    summaryState = 'action-needed';
+                } else if (outcome && outcome.reasonCode === 'cached_result') {
+                    summaryState = 'cached';
+                }
+                summaryEl.className = 'ec-review-level-summary ' + summaryState;
             }
+            _ecRenderReviewLevelOutcome(jKey, info);
             return info;
         }
 
@@ -10145,15 +10347,26 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // Sequential, not parallel: _ecEnsureLanguageSynthesisScaffolding re-renders the shared
         // Sources accordion, so each level's panel must be moved into its host before the next
         // level's scaffolding pass runs.
-        async function _ecShowAllReviewLevels(scrollToFirst = false) {
-            const levels = _ecRenderLanguageSynthesisHost();
+        async function _ecShowAllReviewLevels(scrollToFirst = false, onlyKeys = null, source = 'review') {
+            const levels = _ecRenderLanguageSynthesisHost(onlyKeys, source);
             let scrollTarget = null;
             let anyNeedsAttention = false;
             for (const level of levels) {
+                const state = _srcAccordionState[level.key] || (_srcAccordionState[level.key] = {});
+                state.reviewSummaryMode = source;
+                const outcome = _ecSynthesisOutcome(level.key);
+                const cachedOnly = source === 'generate' && outcome && outcome.reasonCode === 'cached_result';
+                if (cachedOnly) {
+                    const info = _ecUpdateReviewLevelSummary(level.key, source);
+                    _ecToggleReviewLevel(level.key, false);
+                    continue;
+                }
                 await _ecEnsureLanguageSynthesisScaffolding(level.key);
                 await _showCheckPanel(level.key, false);
-                const info = _ecApplyReviewLevelAttention(level.key);
-                if (info.needsAttention) {
+                const info = _ecUpdateReviewLevelSummary(level.key, source);
+                const shouldOpen = info.needsAttention && !cachedOnly;
+                _ecToggleReviewLevel(level.key, shouldOpen);
+                if (shouldOpen) {
                     anyNeedsAttention = true;
                     if (!scrollTarget) {
                         scrollTarget = document.getElementById('ec-review-body-' + _safeId(level.key));
@@ -10162,7 +10375,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             // Nothing outstanding anywhere would otherwise leave every section collapsed,
             // making the button look inert.
-            if (!anyNeedsAttention) {
+            if (!anyNeedsAttention && source !== 'generate') {
                 levels.forEach(level => _ecToggleReviewLevel(level.key, true));
             }
             if (scrollToFirst && scrollTarget) {
@@ -10336,12 +10549,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     // Each level is isolated: a failure on one must not abandon the levels after it.
                     try {
                         await _ecEnsureLanguageSynthesisScaffolding(levelKey);
-                        const message = await _runSynthesisPass(levelKey, scope, target, forceRegenerate, true, true);
-                        console.log('[synthesis] --- level done ---', levelKey, '-> message:', message);
-                        levelMessages.push('[' + levelKey + '] ' + (message || 'No result message returned.'));
+                        const outcome = await _runSynthesisPass(levelKey, scope, target, forceRegenerate, true, true);
+                        const message = outcome && outcome.message ? outcome.message : 'No result message returned.';
+                        console.log('[synthesis] --- level done ---', levelKey, '-> outcome:', outcome);
+                        levelMessages.push('[' + levelKey + '] ' + message);
                     } catch (e) {
                         console.error('[synthesis] --- level FAILED ---', levelKey, e);
-                        levelMessages.push('[' + levelKey + '] Failed: ' + (e && e.message ? e.message : String(e)));
+                        const message = 'Failed: ' + (e && e.message ? e.message : String(e));
+                        _ecSetSynthesisOutcome(levelKey, {
+                            ok: false,
+                            generatedCount: 0,
+                            reasonCode: 'request_failed',
+                            severity: 'error',
+                            message,
+                        });
+                        levelMessages.push('[' + levelKey + '] ' + message);
                     }
                 }
             } finally {
@@ -10353,7 +10575,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             // Open the review panel automatically so results are visible without an extra click.
-            await _ecShowAllReviewLevels(true);
+            await _ecShowAllReviewLevels(true, levelKeys, 'generate');
         }
 
         async function _ecToggleLanguageReview() {
@@ -10366,7 +10588,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 _ecReviewLevelDefs().forEach(level => _ecToggleReviewLevel(level.key, false));
                 return;
             }
-            await _ecShowAllReviewLevels(true);
+            await _ecShowAllReviewLevels(true, null, 'review');
         }
 
         function _ecPopulateJurisdictionSelector() {
