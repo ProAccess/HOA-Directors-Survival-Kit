@@ -26,7 +26,7 @@
             "topic_keys": {
                 "entity_type": "Legal entity classification (mutual benefit corp, nonprofit, etc.)",
                 "governing_hierarchy": "Priority order: Statutes, CC&Rs, Bylaws, Rules",
-                "quasi_government": "Quasi-government or mini-government legal characterization"
+                "quasi_government": "Consequences of being both a business but also with requirements to operate as a mini-government"
             }
         },
         "disclosures": {
@@ -51,7 +51,7 @@
             "topic_keys": {
                 "adrs": "Alternative dispute resolution requirements before litigation",
                 "due_process": "Required notice and hearing procedures before imposing fines",
-                "fine_schedule": "Statutory limits or guidance on fine amounts",
+                "fine_schedule": "Statutory limits or guidance on setting fine amounts for infractions",
                 "idrs": "Internal dispute resolution requirements"
             }
         },

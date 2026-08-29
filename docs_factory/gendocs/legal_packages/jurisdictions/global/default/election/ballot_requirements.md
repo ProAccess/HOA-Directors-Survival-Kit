@@ -1,1 +1,13 @@
-Election ballots should be distributed and returned using a process that protects ballot secrecy, verifies voter eligibility, and preserves a clear chain of custody through tabulation and retention periods required by governing documents and applicable law.
+Ballots are the record of our members' voice, so we handle them with the same care we give our financial records. Our Bylaws and {docs_abbrev} control the mechanics; where they are silent, the practices below reflect widely accepted association and nonprofit governance standards.
+
+*Before ballots go out.* Fix a record date and prepare a voting list from the membership records showing each eligible {dwelling_type} and the person entitled to cast its vote. Confirm any eligibility conditions our governing documents impose, such as suspension of voting rights for delinquency, and resolve questions before mailing rather than at the meeting. Ballots should identify the association, state the offices or questions being voted on, list candidates in a neutral order, state the number of votes each member may cast, and give a clear deadline, delivery address, and instructions.
+
+*Distribution.* Send ballots to every eligible member at the address of record, using the delivery method our documents require, and allow enough time for return before the {month_annual_meeting} meeting. Keep proof of the mailing date and the list of who received ballots.
+
+*Secrecy and eligibility.* A double-envelope system protects both goals: the outer envelope carries the member's name, address, and signature for eligibility verification; the sealed inner envelope holds the unmarked-for-identity ballot. Verify and log the outer envelope, then separate it from the inner envelope before opening, so no one can match a vote to a voter.
+
+*Chain of custody.* Return ballots to a neutral custodian — an independent inspector of elections, a professional teller, or a designated committee that includes no candidate and no candidate's household member. Store unopened ballots in a locked, single-access location, and log every transfer. Directors running for a seat should not handle, count, or store ballots.
+
+*Tabulation.* Count in a setting open to member observation, apply quorum and vote-threshold rules from our governing documents, document challenged ballots and how each was resolved, and have the tellers sign a written tally that the Secretary enters in the minutes.
+
+*Retention.* Preserve ballots, envelopes, proxies, the voting list, and tally sheets for the period our documents and applicable law require, and at minimum until any challenge window closes. As {ifThenElse(incorporated, "an incorporated association, we also observe the member-list and record-inspection expectations that apply to nonprofit corporations", "an unincorporated association, we follow the same recordkeeping discipline as a matter of good governance")}.

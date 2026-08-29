@@ -1946,8 +1946,7 @@
                 report_path: finalizeResult.report_path,
                 // Relative to userfiles/<assn>/documents/ so openFile can fetch it via file_functions.php.
                 report_relpath: finalizeResult.report_path ?
-                    `${generatedFolderForRun}/reports/${String(finalizeResult.report_path).split('/').pop()}` :
-                    '',
+                    `${generatedFolderForRun}/reports/${String(finalizeResult.report_path).split('/').pop()}` : '',
                 // Test Publish may resolve to a test-profile assn_id different from fields.assn_ID.value.
                 report_assn_id: assnIdForGeneration,
                 harmonization_fallback: !!finalizeResult.harmonization_fallback

@@ -1,16 +1,9 @@
 {assn_name}'s authority to review exterior modifications derives from our {docs_abbrev} and is also governed by California Civil Code §4765, which applies whenever our governing documents require association approval before a member may make a physical change to the member's separate interest or to the common area.
 
-In reviewing and deciding such requests, we must follow a procedure that satisfies several requirements. The procedure must:
+Our procedure must be in writing and conducted in good faith, in a manner that is *fair, reasonable, and expeditious*. Decisions must follow that procedure and be consistent with law. Every decision must be in writing and delivered to the requesting member; a denial must also explain the reasons and describe the reconsideration procedure.
 
-- be in writing;
-- be conducted in good faith and in a manner that is *fair, reasonable, and expeditious*;
-- require that a decision on any proposed change be made in accordance with the procedure, be consistent with any governing provision of law, and not be in violation of any governing provision of law;
-- if a proposed change is disapproved, provide the requesting member a written explanation of why the request was denied and a description of the procedure for reconsideration of the decision; and
+A member whose request is denied is entitled to reconsideration by the board at an open meeting — unless the board, or a body with the same membership, already made the decision at a properly noticed open meeting. Reconsideration is not internal dispute resolution.
 
-If a proposed change is disapproved, the member is entitled to reconsideration by the Board, at an open meeting, at the member's request. This reconsideration does not, however, constitute a dispute-resolution procedure that would replace internal dispute resolution or alternative dispute resolution under other provisions of the law.
+Our annual policy statement must describe the changes requiring approval and include a copy of this procedure.
 
-Section 4765 also requires that any decision on a proposed change, and the reasons for it, be in writing and, if disapproved, delivered to the member requesting the change.
-
-Separately, §4765(c) requires that, as part of our annual policy statement, we provide members with notice of any requirements for association approval of physical changes to property. That notice must describe the types of changes that require association approval and include a copy of the procedure used to review and approve or disapprove a proposed change.
-
-As always, applying these standards evenhandedly and keeping clear written records of each request and decision protects both our members and the association.
+Apply these standards evenhandedly and document every decision.

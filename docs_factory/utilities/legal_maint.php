@@ -1665,6 +1665,79 @@ function aiChecksFile(string $jKey, string $layer): string
     return aiChecksDir() . '/' . $safeJ . '__' . $safeL . '.json';
 }
 
+// ============================================================================
+// LAST-SAVED TIMESTAMP TRACKING
+//
+// Tracks when a Context Entry file was last written, by ANY means (a direct
+// manual Save in the editor, or Accepted/Accepted with Edits in the Review
+// dialog) — clicking Save in either place is, in effect, approving that text,
+// so there is one single "last saved" fact per topic/jurisdiction/layer/
+// context, always overwritten by whichever save happened most recently.
+// Independent of the AI check-run history so it works even for files that
+// were never run through AI synthesis at all.
+// ============================================================================
+
+function lastSavedFile(string $jKey, string $layer): string
+{
+    $dir = systemBase() . '/cache/last_saved';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0775, true);
+    }
+    $safeJ = str_replace('/', '__', $jKey);
+    $safeL = $layer === 'author' ? 'author' : 'system';
+    return $dir . '/' . $safeJ . '__' . $safeL . '.json';
+}
+
+function lastSavedKey(string $topicKey, string $contextKey): string
+{
+    $ctx = normalizeContextKey($contextKey);
+    return $ctx === '' ? $topicKey : ($topicKey . '|' . $ctx);
+}
+
+function recordLastSaved(string $jKey, string $layer, string $topicKey, string $contextKey): void
+{
+    $path = lastSavedFile($jKey, $layer);
+    $map = [];
+    if (is_file($path)) {
+        $decoded = json_decode((string)@file_get_contents($path), true);
+        if (is_array($decoded)) {
+            $map = $decoded;
+        }
+    }
+    $map[lastSavedKey($topicKey, $contextKey)] = date('c');
+    @file_put_contents($path, json_encode($map, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+}
+
+function getLastSaved(string $jKey, string $layer, string $topicKey, string $contextKey): string
+{
+    $path = lastSavedFile($jKey, $layer);
+    if (is_file($path)) {
+        $decoded = json_decode((string)@file_get_contents($path), true);
+        $found = is_array($decoded) ? (string)($decoded[lastSavedKey($topicKey, $contextKey)] ?? '') : '';
+        if ($found !== '') {
+            return $found;
+        }
+    }
+
+    // Fall back to the AI check-run history for accepts/activations that happened before this
+    // sidecar existed, or for any run this function was never wired into. applied_at (when the
+    // text was actually written to disk) is preferred over reviewed_at (when it was decided).
+    $run = loadCheckRun($jKey, $layer);
+    if (!empty($run) && is_array($run['records'] ?? null)) {
+        $wantContext = normalizeContextKey($contextKey);
+        foreach ($run['records'] as $record) {
+            if (strtolower(trim((string)($record['record_stage'] ?? 'synthesis'))) === 'evidence') continue;
+            $dec = (string)($record['decision'] ?? '');
+            if ($dec !== 'accepted' && $dec !== 'accepted_with_edits') continue;
+            if ((string)($record['entity']['topic_key'] ?? '') !== $topicKey) continue;
+            if (normalizeContextKey((string)($record['context_key'] ?? '')) !== $wantContext) continue;
+            return (string)($record['applied_at'] ?? $record['reviewed_at'] ?? '');
+        }
+    }
+
+    return '';
+}
+
 function loadCheckRun(string $jKey, string $layer): array
 {
     $path = aiChecksFile($jKey, $layer);
@@ -2996,6 +3069,27 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
         $deterministic['notes'] = trim((string)($deterministic['notes'] ?? '')) . ' Fallback reason: Claude comparison unavailable (' . $fallbackReason . ').';
     }
     return $deterministic;
+}
+
+/**
+ * A completed same-day run may only be replayed while the Context Entry files it was built
+ * from are unchanged. Clearing or editing an entry must trigger a real regeneration instead
+ * of returning the previous run's records.
+ */
+function checkRunMatchesCurrentEntryText(array $run): bool
+{
+    foreach (($run['records'] ?? []) as $record) {
+        if (!is_array($record)) continue;
+        if (strtolower(trim((string)($record['record_stage'] ?? 'synthesis'))) !== 'synthesis') continue;
+        if (!array_key_exists('canonical_text', $record)) continue;
+        $path = (string)($record['entity']['path'] ?? '');
+        if ($path === '') continue;
+        $current = is_file($path) ? (string)@file_get_contents($path) : '';
+        if (stripAuthorityUpdateGuidanceNotesFromEntry($current) !== (string)$record['canonical_text']) {
+            return false;
+        }
+    }
+    return true;
 }
 
 /**
@@ -4415,7 +4509,7 @@ switch ($action) {
             $resuming = !$forceRun && $sameRunScope && (($existingRun['status'] ?? '') !== 'completed') && $existingIsFresh;
 
             $existingCount = (int)($existingRun['record_count'] ?? 0);
-            if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingIsFresh && $existingCount > 0) {
+            if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingIsFresh && $existingCount > 0 && checkRunMatchesCurrentEntryText($existingRun)) {
                 $stamped = stampRulesSourceVerificationDates($jKey, $layer, $sourceIndex, $verifyAll);
                 jsonExit([
                     'ok' => true,
@@ -4789,6 +4883,49 @@ switch ($action) {
             jsonExit(['ok' => true, 'record_id' => $recordId]);
         }
 
+    case 'discardCheckResult': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $recordId = trim((string)($params['record_id'] ?? ''));
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '' || $recordId === '') jsonExit(['error' => 'Missing jurisdiction or record_id.'], 400);
+
+            $run = loadCheckRun($jKey, $layer);
+            if (empty($run) || !is_array($run['records'] ?? null)) {
+                jsonExit(['error' => 'No check results found for this jurisdiction.'], 404);
+            }
+
+            $originalCount = count($run['records']);
+            $run['records'] = array_values(array_filter($run['records'], static function ($record) use ($recordId) {
+                if (($record['record_id'] ?? '') === $recordId) {
+                    $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                    if ($recordStage === 'evidence') {
+                        return true;
+                    }
+                    return false;
+                }
+                return true;
+            }));
+
+            if (count($run['records']) === $originalCount) {
+                jsonExit(['error' => 'record_id not found or is read-only evidence.'], 404);
+            }
+
+            $run['record_count'] = count($run['records']);
+            $run['updated_at'] = date('c');
+
+            saveCheckRun($jKey, $layer, $run);
+            appendAuditLog('aiCheckRecordDiscarded', [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'record_id' => $recordId,
+            ]);
+
+            jsonExit(['ok' => true, 'record_id' => $recordId]);
+        }
+
     case 'updateCheckResultDecision': {
             requireLegalMaint();
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
@@ -4847,6 +4984,10 @@ switch ($action) {
                 $record['accepted_text'] = $acceptedText;
                 $record['decision_notes'] = $decisionNotes;
                 $record['context_key'] = $contextKey;
+                // A fresh decision/edit is not yet reflected on disk, regardless of whether
+                // this record was previously activated — otherwise the client can't tell a
+                // stale "already applied" record apart from one with new pending changes.
+                $record['auto_applied'] = false;
                 if (is_array($contextEntryParams)) {
                     // The review UI only submits user-editable fields (purpose,
                     // placement, length, structure, must-include/avoid, variable
@@ -4873,6 +5014,12 @@ switch ($action) {
                     'role' => 'author',
                 ];
                 $record['reviewed_at'] = date('c');
+                // Clicking Accepted/Accepted with Edits here is, in effect, approving this
+                // text — same "last saved" fact as a direct manual edit, so it must overwrite
+                // whatever was recorded there before.
+                if ($decision === 'accepted' || $decision === 'accepted_with_edits') {
+                    recordLastSaved($jKey, $layer, (string)($record['entity']['topic_key'] ?? ''), $contextKey);
+                }
                 $found = true;
                 break;
             }
@@ -5210,6 +5357,9 @@ switch ($action) {
                     continue;
                 }
 
+                $previousWords = trim($previousContent) !== '' ? count(preg_split('/\s+/', trim($previousContent))) : 0;
+                $acceptedWords = trim($acceptedText) !== '' ? count(preg_split('/\s+/', trim($acceptedText))) : 0;
+
                 $entry = [
                     'topic_key'       => $topicKey,
                     'type'            => $type,
@@ -5218,6 +5368,9 @@ switch ($action) {
                     'previous_length' => strlen($previousContent),
                     'accepted_length' => strlen($acceptedText),
                     'delta'           => strlen($acceptedText) - strlen($previousContent),
+                    'previous_words'  => $previousWords,
+                    'accepted_words'  => $acceptedWords,
+                    'delta_words'     => $acceptedWords - $previousWords,
                     'previous_hash'   => hash('sha256', $previousContent),
                     'accepted_hash'   => hash('sha256', $acceptedText),
                     'record_id'       => (string)($record['record_id'] ?? ''),
@@ -5238,6 +5391,8 @@ switch ($action) {
                         'uid'   => (int)($_SESSION['uid'] ?? 0),
                         'email' => (string)($_SESSION['user_email'] ?? ''),
                     ];
+                    // Writing accepted text to disk here is also, in effect, a save.
+                    recordLastSaved($jKey, $layer, $topicKey, $contextKey);
                 }
 
                 $applied[] = $entry;
@@ -5325,12 +5480,18 @@ switch ($action) {
                 }
 
                 $record['decision'] = $decision;
+                // See updateCheckResultDecision: a fresh decision invalidates any prior
+                // "already applied" state so the record is treated as pending activation again.
+                $record['auto_applied'] = false;
                 $record['reviewed_by'] = [
                     'uid' => (int)($_SESSION['uid'] ?? 0),
                     'email' => (string)($_SESSION['user_email'] ?? ''),
                     'role' => 'author',
                 ];
                 $record['reviewed_at'] = date('c');
+                if ($decision === 'accepted' || $decision === 'accepted_with_edits') {
+                    recordLastSaved($jKey, $layer, (string)($record['entity']['topic_key'] ?? ''), (string)($record['context_key'] ?? ''));
+                }
                 $updated++;
             }
             unset($record);
@@ -5352,6 +5513,47 @@ switch ($action) {
                 'blocked_truncated_count' => count($blockedTruncated),
                 'blocked_truncated' => $blockedTruncated,
             ]);
+        }
+
+    case 'bulkDiscardCheckResults': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $recordIds = (array)($params['record_ids'] ?? []);
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '' || empty($recordIds)) jsonExit(['error' => 'Missing jurisdiction or record_ids.'], 400);
+
+            $run = loadCheckRun($jKey, $layer);
+            if (empty($run) || !is_array($run['records'] ?? null)) {
+                jsonExit(['error' => 'No check results found for this jurisdiction.'], 404);
+            }
+
+            $idSet = array_flip(array_map('strval', $recordIds));
+            $discardedCount = 0;
+            $run['records'] = array_values(array_filter($run['records'], static function ($record) use ($idSet, &$discardedCount) {
+                $recId = (string)($record['record_id'] ?? '');
+                if (isset($idSet[$recId])) {
+                    $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                    if ($recordStage !== 'evidence') {
+                        $discardedCount++;
+                        return false;
+                    }
+                }
+                return true;
+            }));
+
+            $run['record_count'] = count($run['records']);
+            $run['updated_at'] = date('c');
+
+            saveCheckRun($jKey, $layer, $run);
+            appendAuditLog('aiCheckRecordsBulkDiscarded', [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'count' => $discardedCount,
+            ]);
+
+            jsonExit(['ok' => true, 'discarded_count' => $discardedCount]);
         }
 
     case 'getCheckStatistics': {
@@ -5462,12 +5664,23 @@ switch ($action) {
             if ($full === null) {
                 jsonExit(['content' => '', 'exists' => false]);
             }
+            $lastSavedAt = getLastSaved($jKey, $layer, $topicKey, (string)($resolved['context_key'] ?? ''));
+            if ($lastSavedAt === '') {
+                // No sidecar entry and no matching AI check-run record (e.g. this Context
+                // Entry was hand-authored and never went through Accept/Activate at all) —
+                // the filesystem's own mtime is the best remaining signal of "last modified".
+                $mtime = @filemtime($full);
+                if ($mtime !== false) {
+                    $lastSavedAt = date('c', $mtime);
+                }
+            }
             jsonExit([
                 'content' => file_get_contents($full),
                 'exists' => true,
                 'layer' => $layer,
                 'isCanonical' => (bool)($resolved['isCanonical'] ?? false),
                 'context_key' => (string)($resolved['context_key'] ?? ''),
+                'last_saved_at' => $lastSavedAt,
             ]);
         }
 
@@ -5505,6 +5718,11 @@ switch ($action) {
             if (file_put_contents($full, $content) === false) {
                 jsonExit(['error' => 'Write failed. Check directory permissions.'], 500);
             }
+
+            // Clicking Save here is, in effect, approving this text — record it as the latest
+            // save for this exact topic/jurisdiction/layer, overwriting whatever was there.
+            recordLastSaved($jKey, $layer, $topicKey, $contextKey);
+
             jsonExit(['ok' => true, 'layer' => $layer, 'path' => $rel, 'context_key' => $contextKey]);
         }
 

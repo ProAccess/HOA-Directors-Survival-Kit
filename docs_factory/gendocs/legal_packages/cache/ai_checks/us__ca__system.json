@@ -1,34 +1,34 @@
 {
-    "run_id": "run_94c01e3aa76d4ccf",
-    "checked_at": "2026-08-25T23:20:07+00:00",
+    "run_id": "run_5a83ff6b0fa9caf7",
+    "checked_at": "2026-08-28T19:47:53-07:00",
     "jurisdiction": "us/ca",
     "level": "system",
-    "category": "election",
-    "topic_key": "election/quorum",
+    "category": "corp_structure",
+    "topic_key": "corp_structure/entity_type",
     "source_index": null,
     "context_key": "",
-    "record_count": 2,
-    "completed_count": 2,
+    "record_count": 1,
+    "completed_count": 1,
     "total_count": 1,
     "status": "completed",
     "records": [
         {
-            "record_id": "chk_887db59cb0ab00c6ad56",
+            "record_id": "chk_11ced0801ca93a3609c7",
             "record_stage": "synthesis",
             "source_index": null,
             "context_key": "",
-            "checked_at": "2026-08-25T22:41:24+00:00",
+            "checked_at": "2026-08-28T19:48:12-07:00",
             "jurisdiction": "us/ca",
             "level": "system",
             "entity": {
                 "type": "context_entry",
-                "topic_key": "disclosures/general_disclosures",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/disclosures/general_disclosures.md"
+                "topic_key": "corp_structure/entity_type",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/corp_structure/entity_type.md"
             },
             "sources_consulted": [
                 {
                     "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 0,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
                     "change_effective_date": "2025-01-01",
@@ -36,7 +36,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 1,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -44,7 +44,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 2,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -52,7 +52,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74935 (Executive Sessions)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 3,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4935&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -60,7 +60,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75100 et seq. (Elections)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 4,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5100&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -68,7 +68,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75200 et seq. (Member Record Inspection)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 5,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5200&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -76,7 +76,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75300 (Annual Budget Report)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 6,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5300&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -84,7 +84,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75310 (Annual Policy Statement)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 7,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5310&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -92,7 +92,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75855 (Discipline procedures and notice)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 8,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5855&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -100,7 +100,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75900 et seq. (Internal Dispute Resolution)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 9,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5900&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -108,7 +108,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75925 et seq. (Pre-litigation ADR; Request for Resolution)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 10,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5925&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -116,7 +116,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75965 (ADR notice in annual policy statement)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 11,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5965&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -124,7 +124,7 @@
                 },
                 {
                     "citation": "California Corporations Code \u00a77210 et seq. (Nonprofit Mutual Benefit Corporations)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 12,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7210&lawCode=CORP",
                     "change_effective_date": "2025-01-01",
@@ -132,7 +132,7 @@
                 },
                 {
                     "citation": "California Corporations Code \u00a77231 (Director duty of care and business judgment protection)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 13,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231&lawCode=CORP",
                     "change_effective_date": "2025-01-01",
@@ -140,7 +140,7 @@
                 },
                 {
                     "citation": "California Evidence Code \u00a7\u00a71115-1128 (Mediation confidentiality)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 14,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1115&lawCode=EVID",
                     "change_effective_date": "2025-01-01",
@@ -148,7 +148,7 @@
                 },
                 {
                     "citation": "California Code of Civil Procedure \u00a7\u00a71285 et seq. (Confirmation of arbitration awards)",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 15,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1285&lawCode=CCP",
                     "change_effective_date": "2025-01-01",
@@ -156,222 +156,29 @@
                 },
                 {
                     "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
-                    "consulted_at": "2026-08-25T22:39:41+00:00",
+                    "consulted_at": "2026-08-28T19:47:53-07:00",
                     "source_index": 16,
                     "url": "https://scocal.stanford.edu/opinion/lamden-v-la-jolla-shores-clubdominium-homeowners-association-31613",
                     "change_effective_date": "2025-01-01",
                     "notes": "California Supreme Court \u2014 judicial deference to HOA board decisions on ordinary maintenance matters."
                 }
             ],
-            "previous_text": "{assn_name} owes its members several recurring disclosures under the Davis\u2011Stirling Act. Because our fiscal year begins in {month_fiscal_start}, we count the annual delivery windows backward from the last day of the preceding month.\n\nBoth annual packages must reach each member by individual delivery (Civil Code \u00a7\u00a75320, 4040) \u2014 using the delivery method the member selected under \u00a74041, and to as many as two addresses if the member has asked for that (\u00a74040(b)).\n\n*Annual Budget Report \u2014 \u00a75300.* Distribute 30 to 90 days before the end of our fiscal year. Unless our governing documents impose more stringent standards, it must include:\n\n- A pro forma operating budget for the coming fiscal year showing estimated revenue and expenses on an accrual basis;\n- A summary of our reserves based on the most recent reserve study, presented on a line\u2011item basis, showing each major component's current estimated replacement cost, remaining life, and useful life, plus the estimated cash reserves needed, the accumulated cash reserves actually set aside, the percentage the amount set aside bears to the amount needed, and the current deficiency in reserve funding expressed on a per\u2011unit basis;\n- A summary of the reserve funding plan the board adopted, including a statement whether the board has determined to defer or not undertake repair or replacement of any major component with a remaining life of 30 years or less, with the justification for that decision;\n- A statement whether the board has determined or anticipates that one or more special assessments will be required to repair, replace, or restore any major component or to provide adequate reserves, and if so the estimated amount, commencement date, and duration;\n- A statement of the mechanisms by which the board will fund reserves \u2014 assessments, borrowing, use of other assets, deferral of selected repairs or replacements, or alternative mechanisms;\n- A general statement describing the procedures used to calculate and establish reserves;\n- A statement whether we have any outstanding loans with an original term of more than one year, including payee, interest rate, amount outstanding, annual payment, and scheduled retirement date;\n- A summary of our property, general liability, earthquake, flood, and fidelity insurance policies \u2014 insurer, type of insurance, policy limits, and deductibles \u2014 with the statutory caution that the summary is not a substitute for reviewing the policies and that members should consult their own broker about individual coverage needs.\n\nWe may distribute the budget report in summary form if the summary carries the required conspicuous notice that the complete report is available on request at no cost to the member (\u00a75320).\n\n*Annual Policy Statement \u2014 \u00a75310.* Distribute in the same 30\u2011to\u201190\u2011day window. It must include the name and address of the person designated to receive official communications; notice of the two\u2011address option under \u00a74040(b); the location designated for posting general notices, if any; notice of the right to receive general notices by individual delivery and how to request it; notice of the right to receive board meeting minutes and how to request them; our assessment collection policy statement required by \u00a75730; a description of our practices in enforcing lien rights and other remedies for assessment defaults; a description of our discipline policy, if any, including any schedule of monetary penalties; a summary of dispute resolution procedures under \u00a75920 (internal dispute resolution) and \u00a75965 (pre\u2011litigation ADR, including the exact statutory language \u00a75965 requires); a summary of any requirement that members obtain association approval before making a physical change to property (\u00a74765); the mailing address for overnight payment of assessments; and any other information required by law or our governing documents, or that the board finds appropriate.\n\n*Other recurring notices.* Individual notice of any regular assessment increase or special assessment must go out not less than 30 nor more than 60 days before it becomes due (\u00a75615), and members must receive prompt individual notice if a policy summarized in the budget report lapses or is canceled (\u00a75810).\n\nPractical tip: calendar both mailings early, assign the financial exhibits to our manager or accountant well in advance, and keep proof of delivery. The separate 10\u2011day notice owed a member before a discipline or damage\u2011reimbursement hearing (\u00a75855) is a different obligation and is not satisfied by the annual policy statement.",
-            "canonical_text": "{assn_name} must distribute two annual disclosure packages to every member, both governed by the Davis\u2011Stirling Act. Because our fiscal year begins in {month_fiscal_start}, we count the delivery window backward from the last day of the preceding month.\n\n*Annual Budget Report \u2014 California Civil Code \u00a75300.* We must distribute this report 30 to 90 days before the end of our fiscal year. Unless our governing documents impose more stringent standards, it must include:\n\n- A pro forma operating budget for the coming fiscal year, showing estimated revenue and expenses on an accrual basis;\n- A summary of our reserves based on the most recent reserve study, presented on a line\u2011item basis, showing each major component's current estimated replacement cost, remaining life, and useful life, and \u2014 as of the end of the fiscal year the study covers \u2014 the estimated cash reserves needed, the accumulated cash reserves actually set aside, and the percentage that the amount set aside bears to the amount needed;\n- A statement whether the board has determined to defer or not undertake repair or replacement of any major component with a remaining life of 30 years or less, including the justification for that decision;\n- A statement whether the board anticipates one or more special assessments to repair, replace, or restore any major component or to provide adequate reserves, and if so the estimated amount, commencement date, and duration;\n- A statement of the mechanisms by which the board will fund reserves \u2014 assessments, borrowing, use of other assets, deferral of selected repairs or replacements, or alternative mechanisms;\n- A general statement describing the procedures used to calculate and establish reserves for future repair, replacement, or additions to major components;\n- A statement whether we have any outstanding loans with an original term of more than one year, including the payee, interest rate, amount outstanding, annual payment, and when the loan is scheduled to be retired;\n- A summary of our property, general liability, earthquake, flood, and fidelity insurance policies \u2014 insurer, type of insurance, policy limits, and deductibles \u2014 together with the statutory caution that the summary is not a substitute for reviewing the policies themselves and that members should consult their own insurance broker about their individual coverage needs.\n\n*Annual Policy Statement \u2014 California Civil Code \u00a75310.* We must distribute this statement in the same 30\u2011to\u201190\u2011day window. It must include:\n\n- The name and address of the person designated to receive official communications;\n- Notice that a member may request that notices be sent to as many as two different specified addresses (\u00a74040(b));\n- The location, if any, designated for posting general notices;\n- Notice of a member's right to receive general notices by individual delivery, and the steps to request it;\n- Notice of a member's right to receive copies of board meeting minutes, and the steps to request them;\n- Our assessment collection policy statement required by \u00a75730;\n- A description of our policies and practices in enforcing lien rights or other legal remedies for default in payment of assessments;\n- A description of our discipline policy, if any, including any schedule of monetary penalties for violations;\n- A summary of dispute resolution procedures under \u00a7\u00a75920 (internal dispute resolution) and 5965 (pre\u2011litigation ADR, including the statutory ADR language \u00a75965 requires);\n- A summary of any requirement that members obtain association approval before making a physical change to property (\u00a74765);\n- The mailing address for overnight payment of assessments;\n- Any other information required by law or our governing documents, or that the board determines is appropriate.\n\nPractical tip: calendar both mailings early, assign preparation of the financial exhibits to our manager or accountant well in advance, and keep proof of delivery. The separate 10\u2011day notice the board owes a member before a discipline or damage\u2011reimbursement hearing (\u00a75855) is a different obligation and is not satisfied by the annual policy statement.",
-            "superseded_record_id": "chk_4577f998b55409112381",
-            "recommended_text": "{assn_name} must distribute two annual disclosure packages to every member, both governed by the Davis\u2011Stirling Act. Because our fiscal year begins in {month_fiscal_start}, we count the delivery window backward from the last day of the preceding month.\n\n*Annual Budget Report \u2014 California Civil Code \u00a75300.* We must distribute this report 30 to 90 days before the end of our fiscal year. Unless our governing documents impose more stringent standards, it must include:\n\n- A pro forma operating budget for the coming fiscal year, showing estimated revenue and expenses on an accrual basis;\n- A summary of our reserves based on the most recent reserve study, presented on a line\u2011item basis, showing each major component's current estimated replacement cost, remaining life, and useful life, and \u2014 as of the end of the fiscal year the study covers \u2014 the estimated cash reserves needed, the accumulated cash reserves actually set aside, and the percentage that the amount set aside bears to the amount needed;\n- A statement whether the board has determined to defer or not undertake repair or replacement of any major component with a remaining life of 30 years or less, including the justification for that decision;\n- A statement whether the board anticipates one or more special assessments to repair, replace, or restore any major component or to provide adequate reserves, and if so the estimated amount, commencement date, and duration;\n- A statement of the mechanisms by which the board will fund reserves \u2014 assessments, borrowing, use of other assets, deferral of selected repairs or replacements, or alternative mechanisms;\n- A general statement describing the procedures used to calculate and establish reserves for future repair, replacement, or additions to major components;\n- A statement whether we have any outstanding loans with an original term of more than one year, including the payee, interest rate, amount outstanding, annual payment, and when the loan is scheduled to be retired;\n- A summary of our property, general liability, earthquake, flood, and fidelity insurance policies \u2014 insurer, type of insurance, policy limits, and deductibles \u2014 together with the statutory caution that the summary is not a substitute for reviewing the policies themselves and that members should consult their own insurance broker about their individual coverage needs.\n\n*Annual Policy Statement \u2014 California Civil Code \u00a75310.* We must distribute this statement in the same 30\u2011to\u201190\u2011day window. It must include:\n\n- The name and address of the person designated to receive official communications;\n- Notice that a member may request that notices be sent to as many as two different specified addresses (\u00a74040(b));\n- The location, if any, designated for posting general notices;\n- Notice of a member's right to receive general notices by individual delivery, and the steps to request it;\n- Notice of a member's right to receive copies of board meeting minutes, and the steps to request them;\n- Our assessment collection policy statement required by \u00a75730;\n- A description of our policies and practices in enforcing lien rights or other legal remedies for default in payment of assessments;\n- A description of our discipline policy, if any, including any schedule of monetary penalties for violations;\n- A summary of dispute resolution procedures under \u00a7\u00a75920 (internal dispute resolution) and 5965 (pre\u2011litigation ADR, including the statutory ADR language \u00a75965 requires);\n- A summary of any requirement that members obtain association approval before making a physical change to property (\u00a74765);\n- The mailing address for overnight payment of assessments;\n- Any other information required by law or our governing documents, or that the board determines is appropriate.\n\nPractical tip: calendar both mailings early, assign preparation of the financial exhibits to our manager or accountant well in advance, and keep proof of delivery. The separate 10\u2011day notice the board owes a member before a discipline or damage\u2011reimbursement hearing (\u00a75855) is a different obligation and is not satisfied by the annual policy statement.",
-            "accepted_text": "{assn_name} must distribute two annual disclosure packages to every member, both governed by the Davis\u2011Stirling Act. Because our fiscal year begins in {month_fiscal_start}, we count the delivery window backward from the last day of the preceding month.\n\n*Annual Budget Report \u2014 California Civil Code \u00a75300.* We must distribute this report 30 to 90 days before the end of our fiscal year. Unless our governing documents impose more stringent standards, it must include:\n\n- A pro forma operating budget for the coming fiscal year, showing estimated revenue and expenses on an accrual basis;\n- A summary of our reserves based on the most recent reserve study, presented on a line\u2011item basis, showing each major component's current estimated replacement cost, remaining life, and useful life, and \u2014 as of the end of the fiscal year the study covers \u2014 the estimated cash reserves needed, the accumulated cash reserves actually set aside, and the percentage that the amount set aside bears to the amount needed;\n- A statement whether the board has determined to defer or not undertake repair or replacement of any major component with a remaining life of 30 years or less, including the justification for that decision;\n- A statement whether the board anticipates one or more special assessments to repair, replace, or restore any major component or to provide adequate reserves, and if so the estimated amount, commencement date, and duration;\n- A statement of the mechanisms by which the board will fund reserves \u2014 assessments, borrowing, use of other assets, deferral of selected repairs or replacements, or alternative mechanisms;\n- A general statement describing the procedures used to calculate and establish reserves for future repair, replacement, or additions to major components;\n- A statement whether we have any outstanding loans with an original term of more than one year, including the payee, interest rate, amount outstanding, annual payment, and when the loan is scheduled to be retired;\n- A summary of our property, general liability, earthquake, flood, and fidelity insurance policies \u2014 insurer, type of insurance, policy limits, and deductibles \u2014 together with the statutory caution that the summary is not a substitute for reviewing the policies themselves and that members should consult their own insurance broker about their individual coverage needs.\n\n*Annual Policy Statement \u2014 California Civil Code \u00a75310.* We must distribute this statement in the same 30\u2011to\u201190\u2011day window. It must include:\n\n- The name and address of the person designated to receive official communications;\n- Notice that a member may request that notices be sent to as many as two different specified addresses (\u00a74040(b));\n- The location, if any, designated for posting general notices;\n- Notice of a member's right to receive general notices by individual delivery, and the steps to request it;\n- Notice of a member's right to receive copies of board meeting minutes, and the steps to request them;\n- Our assessment collection policy statement required by \u00a75730;\n- A description of our policies and practices in enforcing lien rights or other legal remedies for default in payment of assessments;\n- A description of our discipline policy, if any, including any schedule of monetary penalties for violations;\n- A summary of dispute resolution procedures under \u00a7\u00a75920 (internal dispute resolution) and 5965 (pre\u2011litigation ADR, including the statutory ADR language \u00a75965 requires);\n- A summary of any requirement that members obtain association approval before making a physical change to property (\u00a74765);\n- The mailing address for overnight payment of assessments;\n- Any other information required by law or our governing documents, or that the board determines is appropriate.\n\nPractical tip: calendar both mailings early, assign preparation of the financial exhibits to our manager or accountant well in advance, and keep proof of delivery. The separate 10\u2011day notice the board owes a member before a discipline or damage\u2011reimbursement hearing (\u00a75855) is a different obligation and is not satisfied by the annual policy statement.",
+            "previous_text": "",
+            "canonical_text": "",
+            "superseded_record_id": "",
+            "recommended_text": "{formal_name} is a {assn_type} governed by the Davis-Stirling Common Interest Development Act (Civil Code \u00a74000 et seq.), which applies whether or not we are incorporated. We are {ifThenElse(incorporated, \"incorporated as a nonprofit mutual benefit corporation, so the Nonprofit Mutual Benefit Corporation Law (Corporations Code \u00a77110 et seq.) also governs our board's authority and procedures\", \"not incorporated, so Davis-Stirling and our governing documents supply the rules for our board's authority and procedures\")}.\n\nPractical consequences for our board:\n\nDirectors must act in good faith, in what they reasonably believe to be our association's best interests, and with the care an ordinarily prudent person would use (Corporations Code \u00a77231). Directors who do so \u2014 including by reasonably relying on qualified professionals \u2014 are protected in their decisions, and courts generally defer to good-faith board judgments on maintenance and similar matters (*Lamden v. La Jolla Shores Clubdominium HOA* (1999) 21 Cal.4th 249).\n\nDocument that diligence in our minutes.",
+            "accepted_text": "{formal_name} is a {assn_type} governed by the Davis-Stirling Common Interest Development Act (Civil Code \u00a74000 et seq.), which applies whether or not we are incorporated. We are {ifThenElse(incorporated, \"incorporated as a nonprofit mutual benefit corporation, so the Nonprofit Mutual Benefit Corporation Law (Corporations Code \u00a77110 et seq.) also governs our board's authority and procedures\", \"not incorporated, so Davis-Stirling and our governing documents supply the rules for our board's authority and procedures\")}.\n\nPractical consequences for our board:\n\nDirectors must act in good faith, in what they reasonably believe to be our association's best interests, and with the care an ordinarily prudent person would use (Corporations Code \u00a77231). Directors who do so \u2014 including by reasonably relying on qualified professionals \u2014 are protected in their decisions, and courts generally defer to good-faith board judgments on maintenance and similar matters (*Lamden v. La Jolla Shores Clubdominium HOA* (1999) 21 Cal.4th 249).\n\nDocument that diligence in our minutes.",
             "context_entry_parameters": {
-                "entry_purpose": "Explain recurring disclosure obligations and delivery expectations, except resale disclosures as they are covered separately. Use unnumbered list(s) for itemizations."
-            },
-            "risk_classification": "low_risk",
-            "confidence": 0.62,
-            "decision": "accepted",
-            "decision_notes": "Deterministic fallback kept text unchanged; consulted source citations were not explicitly present in the current text and should be reviewed in the Sources workflow. Fallback reason: Claude comparison unavailable (cURL error: Operation timed out after 90002 milliseconds with 0 bytes received).",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-08-25T22:42:16+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_2e1fa3cf7fe0f25d36cd",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-08-25T23:20:43+00:00",
-            "jurisdiction": "us/ca",
-            "level": "system",
-            "entity": {
-                "type": "context_entry",
-                "topic_key": "election/quorum",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/election/quorum.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 0,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Core HOA statute. Review CAI-CLAC legislative updates each December for changes effective January 1."
-                },
-                {
-                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 1,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member election to receive general notices by individual delivery."
-                },
-                {
-                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 2,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
-                },
-                {
-                    "citation": "California Civil Code \u00a74935 (Executive Sessions)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 3,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4935&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Permitted topics for closed board sessions."
-                },
-                {
-                    "citation": "California Civil Code \u00a75100 et seq. (Elections)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 4,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5100&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Election procedures, ballots, inspector of elections."
-                },
-                {
-                    "citation": "California Civil Code \u00a75200 et seq. (Member Record Inspection)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 5,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5200&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member rights to inspect association records; redaction rules."
-                },
-                {
-                    "citation": "California Civil Code \u00a75300 (Annual Budget Report)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 6,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5300&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents and 30-90 day distribution window."
-                },
-                {
-                    "citation": "California Civil Code \u00a75310 (Annual Policy Statement)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 7,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5310&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents include IDR procedures, ADR notice, record-inspection rights."
-                },
-                {
-                    "citation": "California Civil Code \u00a75855 (Discipline procedures and notice)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 8,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5855&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required hearing procedure before imposing fines or other discipline."
-                },
-                {
-                    "citation": "California Civil Code \u00a75900 et seq. (Internal Dispute Resolution)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 9,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5900&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Meet-and-confer requirements; default procedure in \u00a75915."
-                },
-                {
-                    "citation": "California Civil Code \u00a75925 et seq. (Pre-litigation ADR; Request for Resolution)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 10,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5925&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Pre-suit ADR requirement, Request for Resolution form, certificate of compliance."
-                },
-                {
-                    "citation": "California Civil Code \u00a75965 (ADR notice in annual policy statement)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 11,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5965&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Annual disclosure requirement for ADR provisions."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77210 et seq. (Nonprofit Mutual Benefit Corporations)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 12,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7210&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Governance, director duties, indemnification."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77231 (Director duty of care and business judgment protection)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 13,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Codifies the business judgment rule for nonprofit mutual benefit corp directors."
-                },
-                {
-                    "citation": "California Evidence Code \u00a7\u00a71115-1128 (Mediation confidentiality)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 14,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1115&lawCode=EVID",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Confidentiality of statements and writings made during mediation."
-                },
-                {
-                    "citation": "California Code of Civil Procedure \u00a7\u00a71285 et seq. (Confirmation of arbitration awards)",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 15,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1285&lawCode=CCP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Court confirmation of binding arbitration awards."
-                },
-                {
-                    "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
-                    "consulted_at": "2026-08-25T23:20:07+00:00",
-                    "source_index": 16,
-                    "url": "https://scocal.stanford.edu/opinion/lamden-v-la-jolla-shores-clubdominium-homeowners-association-31613",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "California Supreme Court \u2014 judicial deference to HOA board decisions on ordinary maintenance matters."
-                }
-            ],
-            "previous_text": "Quorum is the minimum level of member participation required before a membership vote counts. It matters most in our elections, so we should settle the question before ballots go out \u2014 not after they are opened.\n\n*Votes that must be by secret ballot.* Election and removal of directors, assessments that legally require a member vote, amendments to the governing documents, and grants of exclusive use of common area must be held by secret ballot under the election procedures of Civil Code \u00a7 5100 et seq.\n\n*Whether a quorum applies.* For those votes, a quorum is required only if our {docs_abbrev}, Bylaws, or other law imposes one. Where a quorum is required, each ballot the inspector of elections receives counts as a member present for quorum purposes (Civ. Code \u00a7 5115). That rule is why chasing ballots is the most effective quorum strategy we have.\n\n*If quorum fails at a director election.* When our governing documents require a quorum for an election of directors and it is not reached, the meeting may be adjourned to a date at least 20 days later, at which the quorum is 20 percent of our members voting in person, by proxy, or by secret ballot (Civ. Code \u00a7 5115). Give members notice of the reconvened meeting and follow that path exactly; we cannot simply declare the candidates elected because turnout was low.\n\n*Before any member vote, we should:*\n\n- Confirm in writing the quorum threshold that applies to the specific action, citing the governing document provision or statute we relied on.\n- Verify that individual notice went to every {dwelling_type} by each member's preferred delivery method, or by the statutory default method when no valid preference is on file (Civ. Code \u00a7\u00a7 4040, 4041).\n- Have the inspector of elections announce whether quorum was met before ballots are counted.\n- Record the quorum determination and the vote result in the minutes.",
-            "canonical_text": "Quorum is the minimum participation required before a vote counts. Two quorums matter to us: the board's and the membership's.\n\n*Board quorum.* Our Bylaws set how many directors must be present to conduct business, and we should confirm that number before each meeting. {ifThen(incorporated, \"Because we are incorporated, the Nonprofit Mutual Benefit Corporation Law also applies, under which a majority of the authorized number of directors constitutes a quorum unless our Bylaws provide otherwise (Corp. Code \u00a7 7210 et seq.). \")}Without a quorum, directors may discuss but should take no binding action. Note the failure of quorum in the minutes and reschedule rather than voting.\n\n*Member votes.* Elections and removals of directors, assessments legally requiring a member vote, amendments to the governing documents, and grants of exclusive use of common area must be held by secret ballot (Civ. Code \u00a7 5100). For those votes, a quorum is required only if our {docs_abbrev}, Bylaws, or other law imposes one. Where a quorum is required, each ballot received by the inspector of elections counts as a member present for quorum purposes (Civ. Code \u00a7 5115).\n\n*If quorum fails at a director election.* When our documents require a quorum and it is not reached at a meeting to elect directors, the board may adjourn the meeting to a date at least 20 days later, at which the quorum is 20 percent of the members voting in person, by proxy, or by secret ballot (Civ. Code \u00a7 5115). Follow that path exactly; do not simply declare the candidates elected.\n\n*Before any vote, we should:*\n- Confirm in writing the quorum threshold that applies to the specific action.\n- Verify that individual notice went to every {dwelling_type} by each member's preferred delivery method, or by the statutory default method when no valid preference is on file (Civ. Code \u00a7\u00a7 4040, 4041).\n- Have the inspector of elections announce whether quorum was met before ballots are counted.\n- Record the quorum determination and the vote result in the minutes.",
-            "superseded_record_id": "chk_5e7e82b68eaa1b6cacb7",
-            "recommended_text": "Quorum is the minimum member participation required before a member vote counts.\n\n*Votes that must be by secret ballot.* Election and removal of directors, assessments legally requiring a member vote, amendments to the governing documents, and grants of exclusive use of common area must be held by secret ballot under the statutory election procedures (Civ. Code \u00a7 5100).\n\n*How ballots count toward quorum.* Where our {docs_abbrev} or Bylaws set a quorum for a member vote, each ballot received by the inspector of elections counts as a member present for quorum purposes (Civ. Code \u00a7 5115). The inspector determines and announces whether quorum has been achieved before ballots are opened and tallied.\n\n*If quorum falls short at a director election.* When quorum is not reached at a meeting to elect directors, the board may adjourn the meeting to a date at least 20 days later. At that adjourned meeting, quorum for the election is 20 percent of the members voting in person, by proxy, or by secret ballot (Civ. Code \u00a7 5115). Follow that path exactly; directors are not seated simply by declaring the candidates elected.\n\n*Before any member vote, we should:*\n- Identify the quorum threshold that applies to the specific action, and state it in the election rules and in the ballot materials sent to members.\n- Deliver individual notice to every {dwelling_type} by each member's preferred delivery method, or by the default method when no valid preference is on file (Civ. Code \u00a7\u00a7 4040, 4041).\n- Encourage participation early \u2014 reminders, drop-off options, and a clear ballot deadline are the most reliable way to reach quorum the first time.\n- Record the inspector's quorum determination and the vote results in the minutes.",
-            "accepted_text": "Quorum is the minimum member participation required before a member vote counts.\n\n*Votes that must be by secret ballot.* Election and removal of directors, assessments legally requiring a member vote, amendments to the governing documents, and grants of exclusive use of common area must be held by secret ballot under the statutory election procedures (Civ. Code \u00a7 5100).\n\n*How ballots count toward quorum.* Where our {docs_abbrev} or Bylaws set a quorum for a member vote, each ballot received by the inspector of elections counts as a member present for quorum purposes (Civ. Code \u00a7 5115). The inspector determines and announces whether quorum has been achieved before ballots are opened and tallied.\n\n*If quorum falls short at a director election.* When quorum is not reached at a meeting to elect directors, the board may adjourn the meeting to a date at least 20 days later. At that adjourned meeting, quorum for the election is 20 percent of the members voting in person, by proxy, or by secret ballot (Civ. Code \u00a7 5115). Follow that path exactly; directors are not seated simply by declaring the candidates elected.\n\n*Before any member vote, we should:*\n- Identify the quorum threshold that applies to the specific action, and state it in the election rules and in the ballot materials sent to members.\n- Deliver individual notice to every {dwelling_type} by each member's preferred delivery method, or by the default method when no valid preference is on file (Civ. Code \u00a7\u00a7 4040, 4041).\n- Encourage participation early \u2014 reminders, drop-off options, and a clear ballot deadline are the most reliable way to reach quorum the first time.\n- Record the inspector's quorum determination and the vote results in the minutes.",
-            "context_entry_parameters": {
-                "entry_purpose": "To inform directors about members' quorum thresholds for elections and owner votes",
+                "entry_purpose": "Clarify corporate form and general governance consequences for directors and members.",
+                "target_length_words_max": 150,
                 "must_include": [
-                    "Discussion of quorum for elections of directors and member votes"
-                ],
-                "must_avoid": [
-                    "discussion of directors' quorum",
-                    "referencing conditional quorum if law or documents require it; you have access to laws and governing documents so consult them",
-                    "legal advice phrasing",
-                    "fabricated citations",
-                    "dangling conditional clauses",
-                    "analysis narration or drafting-process commentary",
-                    "tutorial-style HOA type explainers unless legally necessary for the topic",
-                    "branchy narrative prose where expression-safe conditional wording is more accurate"
+                    "jurisdiction-appropriate authority framing without undue repetition",
+                    "plain-language general governance guidance",
+                    "publication-ready prose suitable for direct insertion"
                 ]
             },
             "risk_classification": "substantive",
-            "confidence": 0.75,
+            "confidence": 0.5,
             "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
@@ -379,7 +186,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "author"
             },
-            "reviewed_at": "2026-08-25T23:25:48+00:00",
+            "reviewed_at": "2026-08-28T19:55:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -396,12 +203,12 @@
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
             ],
-            "applied_at": "2026-08-25T23:27:20+00:00",
+            "applied_at": "2026-08-28T19:55:34-07:00",
             "applied_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com"
             }
         }
     ],
-    "updated_at": "2026-08-25T23:20:43+00:00"
+    "updated_at": "2026-08-28T19:48:12-07:00"
 }

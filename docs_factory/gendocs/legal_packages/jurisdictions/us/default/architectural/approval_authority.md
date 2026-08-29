@@ -1,3 +1,11 @@
-In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.
+Our authority to review exterior modifications comes from our {docs_abbrev} and the architectural rules the board adopts under them. That authority is real, but not unlimited.
 
-Many state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.
+Best practice, consistent with CAI guidance and the Uniform Common Interest Ownership Act where adopted:
+
+- Adopt written standards before applying them, and make them available to owners.
+- Use a written application and review procedure with defined decision deadlines.
+- Decide in good faith on the adopted standards, treating similarly situated owners alike.
+- Put denials in writing, state the reasons, and give the owner a chance to be heard or appeal.
+- Record decisions in minutes or a review log so precedent is traceable.
+
+Decisions made without an adopted standard, or standards applied unevenly, invite challenge regardless of the authority our {docs_abbrev} grant. When a request raises a question our standards do not answer, amend the standards prospectively rather than improvise a one-off ruling.

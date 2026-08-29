@@ -285,6 +285,117 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             border: 1px solid #d6dbdf;
         }
 
+        .cep-level-btn {
+            color: #fff;
+            border: 1px solid transparent;
+            opacity: 0.72;
+        }
+
+        .cep-level-btn.active {
+            opacity: 1;
+            box-shadow: 0 0 0 2px #5dade2;
+        }
+
+        .cep-level-btn.level-local {
+            background: <?php echo $color_dark_norm; ?>;
+        }
+
+        .cep-level-btn.level-us-default {
+            background: <?php echo $color_medium_norm; ?>;
+        }
+
+        .cep-level-btn.level-global-default {
+            background: <?php echo substr($color_light_norm, 0, 7); ?>;
+        }
+
+        .cep-level-btn.na {
+            background: #ecf0f1;
+            color: #6c757d;
+            border: 1px solid #d6dbdf;
+            opacity: 1;
+        }
+
+        /* Stacked Language Review sections, one per jurisdiction level. */
+        .ec-review-level {
+            border: 1px solid #e3e6e8;
+            border-left: 6px solid #d6dbdf;
+            border-radius: 4px;
+            margin-top: 12px;
+            background: #fff;
+        }
+
+        .ec-review-level.level-local {
+            border-left-color: <?php echo $color_dark_norm; ?>;
+        }
+
+        .ec-review-level.level-us-default {
+            border-left-color: <?php echo $color_medium_norm; ?>;
+        }
+
+        .ec-review-level.level-global-default {
+            border-left-color: <?php echo substr($color_light_norm, 0, 7); ?>;
+        }
+
+        .ec-review-level-head {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 6px 10px;
+            background: #f6f8f9;
+            border-bottom: 1px solid #e3e6e8;
+            font-size: 0.88em;
+            cursor: pointer;
+        }
+
+        .ec-review-level-caret {
+            font-size: 1.4em;
+            width: 1em;
+            text-align: center;
+            color: #8b5e3c;
+        }
+
+        .ec-review-level-summary {
+            margin-left: auto;
+            font-size: 0.95em;
+        }
+
+        .ec-review-level-chip {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .ec-review-level-chip.level-local {
+            background: <?php echo $color_dark_norm; ?>;
+        }
+
+        .ec-review-level-chip.level-us-default {
+            background: <?php echo $color_medium_norm; ?>;
+        }
+
+        .ec-review-level-chip.level-global-default {
+            background: <?php echo substr($color_light_norm, 0, 7); ?>;
+        }
+
+        .ec-review-level-tier {
+            font-weight: 700;
+        }
+
+        .ec-review-level-key {
+            font-family: monospace;
+            font-size: 0.9em;
+            color: #6c757d;
+            background: #eceff0;
+            border-radius: 3px;
+            padding: 1px 5px;
+        }
+
+        .ec-review-level-body {
+            padding: 4px 10px 10px 10px;
+        }
+
         .lp-legend {
             display: flex;
             flex-wrap: wrap;
@@ -1276,6 +1387,57 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             <!-- ====== EDIT CONTENT TAB ====== -->
             <div class="tab-pane fade show active" id="tab-edit-content" role="tabpanel">
+                <div class="border rounded mb-3" id="ecLangSynthesisSection" style="background:#fff7ec">
+                    <div class="d-flex flex-wrap align-items-center p-2" style="gap:10px;cursor:pointer" onclick="_ecToggleLangSynthesisCollapse()">
+                        <i class="fa fa-caret-right" id="ecLangSynthesisCaret" style="font-size:1.4em;width:1em;text-align:center;color:#8b5e3c"></i>
+                        <strong><i class="fa fa-magic"></i> Language Synthesis</strong>
+                        <small class="text-muted">Generate AI-drafted Context Entry text for a jurisdiction's topics using verified, currently configured sources, then review and approve results.</small>
+                    </div>
+                    <div id="ecLangSynthesisBody" style="display:none;padding:0 8px 8px 8px">
+                        <div class="d-flex flex-wrap align-items-center justify-content-end" style="gap:12px">
+                            <div class="d-flex" style="gap:6px">
+                                <select id="ecSynthesisScope" class="form-control form-control-sm" style="width:190px">
+                                    <option value="all">All</option>
+                                    <option value="topic">Topic</option>
+                                    <option value="topic_key">Topic/Subtopic</option>
+                                </select>
+                                <select id="ecSynthesisTarget" class="form-control form-control-sm" style="width:240px;display:none">
+                                    <option value="">Select…</option>
+                                </select>
+                                <div class="d-flex align-items-center border rounded" style="gap:8px;padding:4px 8px;background:#fff" title="Choose which jurisdiction level(s) to generate text for. Defaults are based on the 'Specific jurisdiction:' selection below.">
+                                    <label class="form-check mb-0 d-flex align-items-center" for="ecSynthLevelSpecific" style="gap:3px">
+                                        <input class="form-check-input position-static m-0" type="checkbox" id="ecSynthLevelSpecific">
+                                        <span class="small" id="ecSynthLevelSpecificLabel">Local jurisdiction</span>
+                                    </label>
+                                    <label class="form-check mb-0 d-flex align-items-center" for="ecSynthLevelUsDefault" style="gap:3px">
+                                        <input class="form-check-input position-static m-0" type="checkbox" id="ecSynthLevelUsDefault">
+                                        <span class="small" id="ecSynthLevelUsDefaultLabel">Nation default</span>
+                                    </label>
+                                    <label class="form-check mb-0 d-flex align-items-center" for="ecSynthLevelGlobalDefault" style="gap:3px">
+                                        <input class="form-check-input position-static m-0" type="checkbox" id="ecSynthLevelGlobalDefault">
+                                        <span class="small" id="ecSynthLevelGlobalDefaultLabel">Global default</span>
+                                    </label>
+                                </div>
+                                <label class="form-check mb-0 d-flex align-items-center" for="ecForceSynthesis" style="gap:4px" title="Force AI regeneration of text using guidance editable by clicking subtopic in first column.">
+                                    <input class="form-check-input position-static m-0" type="checkbox" id="ecForceSynthesis" title="Force AI regeneration of text using guidance editable by clicking subtopic in first column.">
+                                    <span class="small">Force regenerate</span>
+                                </label>
+                                <button class="btn btn-sm btn-outline-primary" id="ecBtnGenerateLanguage" title="Generate text for selected jurisdiction's topic(s), unless current text substantially meets previously specified guidance. Guidance can be edited by clicking subtopic in first column." onclick="_ecRunSynthesisForCurrentJurisdiction()">
+                                    <i class="fa fa-magic"></i> Generate Jurisdiction-aligned Language
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary" id="ecBtnToggleLanguageReview" title="Show or hide the review panel with recommended text, decisions, and apply controls for this jurisdiction." onclick="_ecToggleLanguageReview()">
+                                    <i class="fa fa-list"></i> View Language Review
+                                </button>
+                            </div>
+                        </div>
+                        <div id="ecSynthesisScopeSummary" class="text-muted mt-2" style="font-size:0.85em">Scope: All (0 Topic/Subtopics)</div>
+                        <div id="ecLangStatus" style="font-size:0.85em;margin-top:6px"></div>
+                        <div id="ecLangLoadNote" class="text-muted" style="font-size:0.82em;margin-top:2px"></div>
+                        <div id="ecLangReviewTargetNote" class="text-muted" style="font-size:0.82em;margin-top:2px;font-weight:600"></div>
+                        <div id="ecLangCheckPanelHostWrap" style="margin-top:8px"></div>
+                    </div>
+                </div>
+
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
                     <div style="min-width:130px;max-width:180px;flex:1">
                         <label for="ecJurisdiction" class="mb-1"><strong>Specific jurisdiction:</strong></label>
@@ -1382,39 +1544,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 </div>
 
                 <div id="ecSummary" class="d-flex flex-wrap mb-2" style="gap:10px"></div>
-
-                <div class="border rounded p-2 mb-3" id="ecLangSynthesisSection" style="background:#fff7ec">
-                    <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:12px">
-                        <div>
-                            <strong><i class="fa fa-magic"></i> Language Synthesis</strong>
-                            <small class="text-muted d-block mt-1">Generate AI-drafted Context Entry text for this jurisdiction's topics using verified, currently configured sources, then review and approve results below.</small>
-                        </div>
-                        <div class="d-flex" style="gap:6px">
-                            <select id="ecSynthesisScope" class="form-control form-control-sm" style="width:190px">
-                                <option value="all">All</option>
-                                <option value="topic">Topic</option>
-                                <option value="topic_key">Topic/Subtopic</option>
-                            </select>
-                            <select id="ecSynthesisTarget" class="form-control form-control-sm" style="width:240px;display:none">
-                                <option value="">Select…</option>
-                            </select>
-                            <label class="form-check mb-0 d-flex align-items-center" for="ecForceSynthesis" style="gap:4px" title="Ignore any existing Language Review result for the selected scope and ask AI to generate a replacement using the guidance currently in effect. The replacement retains the prior draft as Previous Text for comparison. This makes a paid AI request and requires confirmation.">
-                                <input class="form-check-input position-static m-0" type="checkbox" id="ecForceSynthesis" title="Ignore any existing Language Review result for the selected scope and ask AI to generate a replacement using the guidance currently in effect. The replacement retains the prior draft as Previous Text for comparison. This makes a paid AI request and requires confirmation.">
-                                <span class="small">Force regenerate</span>
-                            </label>
-                            <button class="btn btn-sm btn-outline-info" id="ecBtnGenerateLanguage" title="Run AI synthesis for this jurisdiction's topics using currently configured sources. This does not re-check source relevance." onclick="_ecRunSynthesisForCurrentJurisdiction()">
-                                <i class="fa fa-magic"></i> Generate Jurisdiction-aligned Language
-                            </button>
-                            <button class="btn btn-sm btn-outline-secondary" id="ecBtnToggleLanguageReview" title="Show or hide the review panel with recommended text, decisions, and apply controls for this jurisdiction." onclick="_ecToggleLanguageReview()">
-                                <i class="fa fa-list"></i> View Language Review
-                            </button>
-                        </div>
-                    </div>
-                    <div id="ecSynthesisScopeSummary" class="text-muted mt-2" style="font-size:0.85em">Scope: All (0 Topic/Subtopics)</div>
-                    <div id="ecLangStatus" style="font-size:0.85em;margin-top:6px"></div>
-                    <div id="ecLangLoadNote" class="text-muted" style="font-size:0.82em;margin-top:2px"></div>
-                    <div id="ecLangCheckPanelHostWrap" style="margin-top:8px"></div>
-                </div>
 
                 <div class="text-muted lp-legend mb-2">
                     <span style="font-weight:600; color:#495057; margin-right:4px;">Legend:</span>
@@ -2105,25 +2234,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
     <!-- ============ OPTIONAL GENERATED LANGUAGE PARAMETERS MODAL ============ -->
     <div class="modal fade" id="contextEntryParamsModal" tabindex="-1" role="dialog">
-        <div class="modal-dialog modal-lg" role="document" style="max-width:min(1150px, 96vw)">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document" style="max-width:min(1150px, 96vw)">
             <div class="modal-content">
-                <div class="modal-header">
+                <div class="modal-header flex-wrap" style="row-gap:6px">
                     <h5 class="modal-title">Topic — Language Synthesis Guidance</h5>
+                    <div class="d-flex flex-wrap align-items-center" style="gap:6px;margin-left:auto;margin-right:12px">
+                        <button class="btn btn-sm btn-secondary" data-dismiss="modal">Done</button>
+                        <button class="btn btn-sm btn-primary" id="btnSaveContextEntryParamsHeader" disabled>Save Parameters</button>
+                    </div>
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" id="cepJurisdiction">
-                    <input type="hidden" id="cepLayer">
-                    <input type="hidden" id="cepTopicKey">
-                    <input type="hidden" id="cepContextKey">
-
-                    <div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:8px">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between w-100" style="gap:8px">
                         <p class="mb-0"><strong>Topic/Subtopic:</strong> <span id="cepTopicDisplay"></span></p>
                         <div class="d-flex" style="gap:6px">
                             <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCepPrev" disabled>&lt; Previous</button>
                             <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCepNext" disabled>Next &gt;</button>
                         </div>
                     </div>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="cepJurisdiction">
+                    <input type="hidden" id="cepLayer">
+                    <input type="hidden" id="cepTopicKey">
+                    <input type="hidden" id="cepContextKey">
 
                     <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
                         <div class="mb-2"><strong>Topic Baseline Context</strong></div>
@@ -2270,6 +2402,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 <textarea id="cepParamVariableFocus" class="form-control" rows="4"></textarea>
                             </div>
                         </div>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <div class="border rounded p-2" style="background:#fff">
+                        <div class="mb-2"><strong>Current Context Entry Text by Jurisdiction Level</strong></div>
+                        <div id="cepLevelButtonsWrap" class="d-flex flex-wrap mb-2" style="gap:6px"></div>
+                        <textarea id="cepLevelText" class="form-control" rows="8" readonly style="font-family:monospace;white-space:pre-wrap;background:#fafafa;overflow-y:hidden;resize:none"></textarea>
+                        <div class="text-muted mt-1" style="font-size:0.85em"><span id="cepLevelCounts"></span></div>
                     </div>
                 </div>
                 <div class="modal-footer d-flex justify-content-between flex-wrap" style="gap:8px">
@@ -2598,6 +2739,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         'Unable to load verification results right now.';
                 case 'check_dismiss':
                     return 'Unable to dismiss this result right now.';
+                case 'check_discard':
+                    return 'Unable to discard draft recommendation(s) right now.';
                 case 'check_review':
                     return 'Unable to save your review decision right now.';
                 case 'author_stamp':
@@ -3261,6 +3404,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         let _srcAccordionState = {};
         let _aiPhase0Loaded = false;
         let _activeCheckReview = null;
+        // Multi-level generation is a sequential batch of per-jurisdiction requests, each with
+        // its own per-topic counter; this carries the batch position for the status ticker.
+        let _ecSynthesisBatch = null;
         const _checkProgressIntervals = {};
         const _checkAbortControllers = {};
 
@@ -3375,6 +3521,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _restoreCheckboxPref('ecLevelSpecific');
             _restoreCheckboxPref('ecLevelUsDefault');
             _restoreCheckboxPref('ecLevelGlobalDefault');
+            _ecToggleLangSynthesisCollapse(!!_getAdminPref('ecLangSynthesisExpanded', false));
             _restoreValuePref('ecSynthesisScope');
             _restoreValuePref('sourcesLayer');
             _restoreValuePref('sourcesFilter');
@@ -3706,7 +3853,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const lead = opLabel || (mode === 'all' ?
                 'Verifying all sources' :
                 ('Verifying ' + sourceLabel));
-            lines.push('<strong>' + escapeHtml(lead) + '</strong>');
+            // Language Synthesis (opLabel is only ever passed for that flow) uses the same
+            // processing.gif indicator as the rest of the app (generate.php, edit.php, etc.)
+            // instead of the CSS fa-spinner icon, in its own <img> so it can be sized freely
+            // without being constrained by the surrounding text's font-size. Sources-tab verify
+            // tickers keep the existing fa-spinner treatment.
+            const spinnerHtml = opLabel ?
+                '<img src="<?php echo $url_path_kit_images; ?>processing.gif" width="28" height="28" style="vertical-align:middle;margin-right:12px">' :
+                '<i class="fa fa-spinner fa-spin verify-spinner" style="margin-right:10px"></i>';
+            lines.push(spinnerHtml + '<strong>' + escapeHtml(lead) + '</strong>');
             const phaseText = (opLabel && String(phase || '').toLowerCase().startsWith('starting verification')) ?
                 'Starting synthesis…' : phase;
             lines.push(escapeHtml(phaseText) + ' · ' + _formatElapsed(elapsed) + ' elapsed');
@@ -3955,7 +4110,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // or relabel the Sources tab's Verify buttons, and it renders its own
             // status in the Topics tab rather than the Sources tab's ticker
             // elements.
-            const opLabel = scopeLabel ? ('Generating jurisdiction-aligned language (' + scopeLabel + ')') : 'Generating jurisdiction-aligned language';
+            const batch = _ecSynthesisBatch;
+            const batchText = (batch && Number(batch.total) > 1) ?
+                (' \u2014 jurisdiction level ' + batch.index + ' of ' + batch.total + ': ' + (batch.label || jKey)) : '';
+            const opLabel = (scopeLabel ? ('Generating jurisdiction-aligned language (' + scopeLabel + ')') : 'Generating jurisdiction-aligned language') + batchText;
             _setCheckRunning(jKey, running, 'all', null, {
                 skipVerifyButtons: true,
                 tickerIds: {
@@ -3965,6 +4123,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 },
                 tickerOpLabel: opLabel,
             });
+
+            // The panel is collapsed by default; expand it while running so the spinner/status
+            // is actually visible instead of running silently behind the caret.
+            if (running) {
+                _ecToggleLangSynthesisCollapse(true);
+            }
 
             if (String((_ecState && _ecState.jurisdiction) || '') === String(jKey || '')) {
                 const btn = document.getElementById('ecBtnGenerateLanguage');
@@ -4826,14 +4990,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div><strong>Accepted w/ edits:</strong> <span id="stat-edited-' + safeId + '">—</span></div>' +
                 '<div><strong>Rejected:</strong> <span id="stat-rejected-' + safeId + '">—</span></div>' +
                 '</div>' +
-                '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
-                '<div><strong>Auto-applicable (conf ≥ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '; if previous text ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD)) + ' chars, delta ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '):</strong> <span id="stat-auto-' + safeId + '">Loading…</span></div>' +
-                '</div>' +
-                '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
-                '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="Write accepted text back to canonical Context Entry files, bump the package version, and mark applied records in this check run." onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
-                '<i class="fa fa-check-double"></i> Activate Approved Language</button>' +
-                '<span id="synthesis-status-' + safeId + '" style="font-size:0.82em;margin-left:12px;text-align:left"></span>' +
-                '</div>' +
                 '</div>';
 
             // Evidence Review section (collapsible, default collapsed)
@@ -4868,30 +5024,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             h += '<div class="font-weight-bold mb-1" style="font-size:0.95em">Draft Recommendation Review</div>';
 
-            // Bulk action buttons
-            const showBulkActions = records.length > 1;
-            h += '<div id="bulk-actions-' + safeId + '" class="d-flex flex-wrap mb-2" style="gap:6px;' + (showBulkActions ? '' : 'display:none;') + '">' +
-                '<label style="font-size:0.85em;margin-right:12px"><input type="checkbox" id="check-select-all-' + safeId + '" onchange="_toggleSelectAll(\'' + jKey + '\')" /> Select all in view</label>' +
-                '<button class="btn btn-sm btn-outline-secondary check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'deferred\')">Return Selected to Pending</button>' +
-                '<button class="btn btn-sm btn-outline-danger check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'rejected\')">Reject Selected</button>' +
-                '<button class="btn btn-sm btn-outline-success check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'accepted\')">Accept Selected</button>' +
-                '</div>';
-
-            // Auto-apply rules panel
-            h += '<div class="border rounded p-2 mb-2" style="background:#f0f8ff">' +
-                '<div class="font-weight-bold mb-1">Auto-apply Rules</div>' +
-                '<div class="d-flex flex-wrap align-items-center" style="gap:12px;font-size:0.9em">' +
-                '<div>' +
-                '<label>Min confidence: <input type="number" id="auto-conf-' + safeId + '" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '" /></label>' +
-                '</div>' +
-                '<div>' +
-                '<label>Max change size: <input type="number" id="auto-delta-' + safeId + '" class="form-control-sm" style="width:100px" min="0" max="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT)) + '" step="50" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '" /> chars</label>' +
-                '</div>' +
-                '<button class="btn btn-sm btn-primary" title="Automatically mark matching pending records as accepted using the confidence and max-change-size thresholds shown above." onclick="_autoApplyMatching(\'' + jKey + '\', \'' + safeId + '\')">Auto-apply matching records</button>' +
-                '</div>' +
-                '</div>';
-
-            // Filter controls
+            // Filter controls precede the actions that operate on the filtered set.
             h += '<div class="d-flex flex-wrap align-items-center mb-2" style="gap:8px">' +
                 '<div class="text-muted" style="font-size:0.85em">Showing ' + records.length + ' result(s)' + (activeSourceIndex !== null && canFilterBySource ? ' for the selected source' : '') + '</div>' +
                 '<div class="d-flex align-items-center" style="gap:6px">' +
@@ -4920,9 +5053,36 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div>' +
                 '</div>';
 
+            // Auto-apply rules panel, with the count it drives shown alongside its thresholds.
+            h += '<div class="border rounded p-2 mb-2" style="background:#f0f8ff">' +
+                '<div class="font-weight-bold mb-1">Auto-apply Rules</div>' +
+                '<div class="d-flex flex-wrap align-items-center" style="gap:12px;font-size:0.9em">' +
+                '<div>' +
+                '<label>Min confidence: <input type="number" id="auto-conf-' + safeId + '" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '" /></label>' +
+                '</div>' +
+                '<div>' +
+                '<label>Max change size: <input type="number" id="auto-delta-' + safeId + '" class="form-control-sm" style="width:100px" min="0" max="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT)) + '" step="50" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '" /> chars</label>' +
+                '</div>' +
+                '<button class="btn btn-sm btn-primary" title="Automatically mark matching pending records as accepted using the confidence and max-change-size thresholds shown above." onclick="_autoApplyMatching(\'' + jKey + '\', \'' + safeId + '\')">Auto-apply matching records</button>' +
+                '</div>' +
+                '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px;font-size:0.9em">' +
+                '<strong>Auto-applicable (conf ≥ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '; if previous text ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD)) + ' chars, delta ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '):</strong> <span id="stat-auto-' + safeId + '">Loading…</span>' +
+                '</div>' +
+                '</div>';
+
+            // Bulk action buttons
+            const showBulkActions = records.length > 1;
+            h += '<div id="bulk-actions-' + safeId + '" class="d-flex flex-wrap mb-2" style="gap:6px;' + (showBulkActions ? '' : 'display:none;') + '">' +
+                '<label style="font-size:0.85em;margin-right:12px"><input type="checkbox" id="check-select-all-' + safeId + '" onchange="_toggleSelectAll(\'' + jKey + '\')" /> Select all in view</label>' +
+                '<button class="btn btn-sm btn-outline-secondary check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'deferred\')">Return Selected to Pending</button>' +
+                '<button class="btn btn-sm btn-outline-danger check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'rejected\')">Reject Selected</button>' +
+                '<button class="btn btn-sm btn-outline-success check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'accepted\')">Accept Selected</button>' +
+                '<button class="btn btn-sm btn-outline-danger check-bulk-btn ml-auto" data-safeid="' + safeId + '" disabled onclick="_bulkDiscardCheckRecords(\'' + jKey + '\')" title="Completely remove selected draft recommendations from the review panel.">Discard Selected Drafts</button>' +
+                '</div>';
+
             h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.88em">' +
                 '<thead class="thead-light"><tr>' +
-                '<th>Topic / Source</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
+                '<th style="width:1%"></th><th>Topic / Source</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
                 '</tr></thead><tbody>';
             for (const group of grouped) {
                 const topic = group.topic;
@@ -4975,14 +5135,44 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         h += '<button class="btn btn-sm btn-outline-primary mr-1" title="Open the full review dialog for this topic to compare previous vs recommended text, adjust accepted text, and set decision notes." ' +
                             'onclick="_openCheckReview(\'' + jKey + '\',\'' + recordId + '\')">Review</button>';
                     }
-                    if (!isEvidence && dec === 'deferred') {
-                        h += '<button class="btn btn-sm btn-outline-secondary" ' +
-                            'onclick="_dismissCheckRecord(\'' + jKey + '\',\'' + recordId + '\')">Dismiss</button>';
+                    if (!isEvidence) {
+                        if (dec === 'deferred') {
+                            h += '<button class="btn btn-sm btn-outline-secondary mr-1" title="Dismiss this recommendation without applying changes (marks decision as rejected)." ' +
+                                'onclick="_dismissCheckRecord(\'' + jKey + '\',\'' + recordId + '\')">Dismiss</button>';
+                        } else {
+                            h += '<button class="btn btn-sm btn-outline-secondary mr-1" title="Cancel review decision and return record to pending status." ' +
+                                'onclick="_setCheckDecision(\'' + jKey + '\',\'' + recordId + '\',\'deferred\')">Cancel Review</button>';
+                        }
+                        h += '<button class="btn btn-sm btn-outline-danger" title="Discard this generated draft recommendation completely so it is removed from the review panel." ' +
+                            'onclick="_discardCheckRecord(\'' + jKey + '\',\'' + recordId + '\')">Discard Draft</button>';
                     }
                     h += '</td></tr>';
                 });
             }
             h += '</tbody></table></div>';
+
+            // Terminal, least-reversible action: placed after the review work it commits.
+            // Enabled only when at least one non-evidence record in the FULL run (not just the
+            // paginated/filtered view) has an accepted decision ready to write to disk. The
+            // decision field is never cleared once applied, so already-applied records must be
+            // excluded via auto_applied (set server-side by applyAcceptedDecisions) or the
+            // button would stay enabled forever after the first activation.
+            const hasApprovedLanguage = run.records.some(r => {
+                const stage = String(r && r.record_stage || 'synthesis');
+                const dec = String(r && r.decision || '');
+                return stage !== 'evidence' && !r?.auto_applied && (dec === 'accepted' || dec === 'accepted_with_edits');
+            });
+            const applyBtnTitle = hasApprovedLanguage ?
+                'Write accepted text back to canonical Context Entry files, bump the package version, and mark applied records in this check run.' :
+                'No approved (accepted) language is ready to activate yet.';
+            h += '<div class="border rounded p-2 mt-2 d-flex align-items-center justify-content-end flex-wrap" style="background:#f9f9f9;gap:12px">' +
+                '<span id="synthesis-status-' + safeId + '" style="font-size:0.82em;text-align:right"></span>' +
+                '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="' + escapeHtml(applyBtnTitle) + '"' +
+                (hasApprovedLanguage ? '' : ' disabled') +
+                ' onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
+                '<i class="fa fa-check-double"></i> Activate Approved Language</button>' +
+                '</div>';
+
             panel.innerHTML = h;
 
             document.getElementById('stat-deferred-' + safeId).textContent = decisionStats.deferred;
@@ -5028,6 +5218,69 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _toggleSelectAll(jKey) {
             // This is wired via the HTML event handler
+        }
+
+        async function _setCheckDecision(jKey, recordId, decision) {
+            const layer = document.getElementById('sourcesLayer').value;
+            try {
+                await call('updateCheckResultDecision', {
+                    jurisdiction: jKey,
+                    layer,
+                    record_id: recordId,
+                    decision: decision
+                });
+                await _loadCheckResults(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_review', e.message));
+            }
+        }
+
+        async function _discardCheckRecord(jKey, recordId) {
+            const layer = document.getElementById('sourcesLayer').value;
+            if (!recordId) return;
+            if (!confirm('Discard this draft recommendation? The unwanted AI draft will be removed from the review panel.')) {
+                return;
+            }
+            try {
+                await call('discardCheckResult', {
+                    jurisdiction: jKey,
+                    layer,
+                    record_id: recordId
+                });
+                await _loadCheckResults(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_discard', e.message));
+            }
+        }
+
+        async function _bulkDiscardCheckRecords(jKey) {
+            const safeId = _safeId(jKey);
+            const panel = document.getElementById('check-panel-' + safeId);
+            if (!panel) return;
+
+            const checkboxes = panel.querySelectorAll('.check-row-cb:checked');
+            if (checkboxes.length === 0) {
+                alert('No records selected.');
+                return;
+            }
+
+            const recordIds = Array.from(checkboxes).map(cb => cb.getAttribute('data-record-id')).filter(Boolean);
+            const layer = document.getElementById('sourcesLayer').value;
+
+            if (!confirm('Discard ' + recordIds.length + ' selected draft recommendation(s)? They will be removed from the review panel.')) {
+                return;
+            }
+
+            try {
+                await call('bulkDiscardCheckResults', {
+                    jurisdiction: jKey,
+                    layer,
+                    record_ids: recordIds
+                });
+                await _loadCheckResults(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_discard', e.message));
+            }
         }
 
         async function _bulkUpdateDecision(jKey, decision) {
@@ -5140,9 +5393,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // Build confirmation with file list and delta summary
             let msg = 'Apply accepted text to ' + preview.applied_count + ' file(s)?\n\n';
             for (const f of preview.applied) {
-                const delta = f.delta >= 0 ? ('+' + f.delta) : String(f.delta);
+                const deltaChars = f.delta >= 0 ? ('+' + f.delta) : String(f.delta);
+                const deltaWordsNum = typeof f.delta_words === 'number' ? f.delta_words : null;
+                const deltaWords = deltaWordsNum !== null ? (deltaWordsNum >= 0 ? ('+' + deltaWordsNum) : String(deltaWordsNum)) : null;
+                const wordInfo = deltaWords !== null ? (deltaWords + ' words, ') : '';
                 const ck = String(f.context_key || '');
-                msg += '• ' + f.topic_key + ' [' + ck + ']  [' + delta + ' chars]\n';
+                msg += '• ' + f.topic_key + ' [' + ck + ']  [' + wordInfo + deltaChars + ' chars]\n';
             }
             if (preview.skipped_count > 0) {
                 msg += '\n' + preview.skipped_count + ' record(s) will be skipped (already current or missing text).';
@@ -5171,8 +5427,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (result.errors && result.errors.length) {
                 summary += '\n\nErrors:\n' + result.errors.map(e => e.topic_key + ': ' + e.reason).join('\n');
             }
-
-            alert(summary);
+            if (result.error_count) {
+                alert(summary);
+            }
 
             // Reload check results and jurisdiction body to reflect version bump.
             // Keep this separate so a refresh issue does not masquerade as apply failure.
@@ -5185,6 +5442,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'Please reopen this jurisdiction in Sources to refresh the UI.' +
                     (details ? ('\n\nDetails: ' + details) : ''));
             }
+
+            // Shown inline next to the (now re-rendered, likely disabled) button instead of an
+            // alert() the operator must dismiss — set after reload since re-rendering the panel
+            // recreates this span.
+            const statusEl = document.getElementById('synthesis-status-' + _safeId(jKey));
+            if (statusEl) statusEl.textContent = summary;
         }
 
         function _findCheckRecord(jKey, recordId) {
@@ -5353,10 +5616,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _updateContextEntryParamsSaveButtonState() {
             const btn = document.getElementById('btnSaveContextEntryParams');
-            if (!btn) return;
+            const headerBtn = document.getElementById('btnSaveContextEntryParamsHeader');
             const paramsChanged = _contextEntryParamsChanged();
             const descriptionsChanged = _topicCategoryDescriptionsChanged();
-            btn.disabled = !(paramsChanged || descriptionsChanged);
+            const disabled = !(paramsChanged || descriptionsChanged);
+            if (btn) btn.disabled = disabled;
+            if (headerBtn) headerBtn.disabled = disabled;
         }
 
         function _contextEntryDialogTopics() {
@@ -5520,6 +5785,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _setContextEntryParamsBaseline();
             _updateContextEntryParamsSaveButtonState();
             _updateContextEntryNavButtons();
+            _cepRenderLevelPreview(jKey, String(topicKey || ''), layer);
             $('#contextEntryParamsModal').modal('show');
         }
 
@@ -5674,15 +5940,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return words + ' words · ' + value.length + ' characters';
         }
 
-        function _crUpdateReviewCounts() {
+        // Clicking Save in any dialog (direct manual edit, or Accepted/Accepted with Edits in
+        // the Review Suggested Update dialog) is, in effect, approving that text — there is
+        // one shared "last saved" fact per topic/jurisdiction/layer/context, always overwritten
+        // by whichever save happened most recently (see recordLastSaved() in legal_maint.php).
+        // getFile() already returns it directly, so no separate lookup/fetch is needed here.
+        function _lastSavedText(lastSavedAt) {
+            return lastSavedAt ? ('Saved: ' + fmtDateText(lastSavedAt)) : '';
+        }
+
+        function _crUpdateReviewCounts(record = null) {
             [
-                ['crPreviousText', 'crPreviousCounts'],
-                ['crRecommendedText', 'crRecommendedCounts'],
-                ['crAcceptedText', 'crAcceptedCounts'],
-            ].forEach(([taId, outId]) => {
+                ['crPreviousText', 'crPreviousCounts', null],
+                ['crRecommendedText', 'crRecommendedCounts', record && record.checked_at ? ('Generated: ' + fmtDateText(record.checked_at)) : null],
+                ['crAcceptedText', 'crAcceptedCounts', (record && (record.decision === 'accepted' || record.decision === 'accepted_with_edits') && record.reviewed_at) ? ('Saved: ' + fmtDateText(record.reviewed_at)) : null],
+            ].forEach(([taId, outId, dateLine]) => {
                 const ta = document.getElementById(taId);
                 const out = document.getElementById(outId);
-                if (ta && out) out.textContent = _crCountsFor(ta.value);
+                if (!ta || !out) return;
+                out.textContent = _crCountsFor(ta.value) + (dateLine ? ' · ' + dateLine : '');
             });
         }
 
@@ -5874,7 +6150,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _renderModalContextKeyDatalist(recordContextKey);
             document.getElementById('crContextKey').value = recordContextKey;
             _setCheckReviewActionState(record);
-            _crUpdateReviewCounts();
+            _crUpdateReviewCounts(record);
             _crGuidanceLoadedFor = null;
             _crCloseGuidancePanel();
             $('#checkReviewModal').modal('show');
@@ -6062,12 +6338,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _showCheckPanel(jKey, scrollToPanel = false) {
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             const panel = _moveCheckPanelToHost(jKey, null);
-            if (!panel) return;
+            if (!panel) return Promise.resolve();
 
             _hideAllSourceResultHosts(jKey);
             state.activeSourcePanel = null;
             panel.style.display = 'block';
-            _refreshCheckPanel(jKey);
+            const refreshed = _refreshCheckPanel(jKey);
 
             if (scrollToPanel) {
                 panel.scrollIntoView({
@@ -6075,6 +6351,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     block: 'nearest'
                 });
             }
+            return refreshed;
         }
 
         async function _refreshCheckPanel(jKey) {
@@ -6091,6 +6368,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
                 state.checkPanelRecords = data.records || [];
                 _renderCheckPanelContent(jKey);
+                // Refresh the heading badge only; collapsing here would close a section the
+                // operator is actively reviewing.
+                _ecUpdateReviewLevelSummary(jKey);
             } catch (e) {
                 alert(_friendlyActionError('check_results', e.message));
             }
@@ -6332,8 +6612,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        async function _runSynthesisPass(jKey, synthesisScope = 'all', synthesisTarget = '', forceRegenerate = false) {
-            if (_isCheckRunning(jKey)) return;
+        async function _runSynthesisPass(jKey, synthesisScope = 'all', synthesisTarget = '', forceRegenerate = false, skipConfirm = false, suppressAlert = false) {
+            const bail = (message) => {
+                console.warn('[synthesis] bailed for', jKey, '->', message);
+                if (message && !suppressAlert) alert(message);
+                return message;
+            };
+
+            if (_isCheckRunning(jKey)) {
+                return bail('A check is already running for ' + jKey + '; this level was skipped.');
+            }
             if (!_srcAccordionState[jKey] || !Array.isArray(_srcAccordionState[jKey].sources)) {
                 await _loadJurisdictionSources(jKey);
             }
@@ -6341,20 +6629,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const state = _srcAccordionState[jKey] || {};
             const sources = Array.isArray(state.sources) ? state.sources : [];
             if (sources.length === 0) {
-                alert('No sources are configured for ' + jKey + ' in this level. Add at least one source before running synthesis.');
-                return;
+                return bail('No sources are configured for ' + jKey + ' in this level. Add at least one source before running synthesis.');
             }
 
             if (forceRegenerate) {
                 try {
                     const aiStatus = await call('getAIPhase0Status');
                     if (!aiStatus || !aiStatus.configured) {
-                        alert('Force regeneration requires a configured AI provider, but no AI API key is available to this web request. Configure AI_API_KEY in the MAMP/web-server environment, then try again.');
-                        return;
+                        return bail('Force regeneration requires a configured AI provider, but no AI API key is available to this web request. Configure AI_API_KEY in the MAMP/web-server environment, then try again.');
                     }
                 } catch (e) {
-                    alert('Unable to verify AI configuration before force regeneration: ' + (e.message || String(e)));
-                    return;
+                    return bail('Unable to verify AI configuration before force regeneration: ' + (e.message || String(e)));
                 }
             }
 
@@ -6377,9 +6662,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const confirmationText = forceRegenerate ?
                 'Force regeneration replaces the existing Language Review result for this scope.\n\nScope: ' + scopeSummary + '\n\nThe prior recommended draft will appear as Previous Text in the new review record. Unrelated review records are retained. This makes a new AI request using the guidance currently in effect. Continue?' :
                 'Run synthesis pass now?\n\nScope: ' + scopeSummary + '\n\nThis generates draft topic/subtopic language from verified sources in the currently consulted source set.';
-            if (!confirm(confirmationText)) {
+            if (!skipConfirm && !confirm(confirmationText)) {
+                console.log('[synthesis] cancelled at confirm() for', jKey);
                 return;
             }
+            console.log('[synthesis] starting pass for', jKey, {
+                scope: synthesisScope,
+                target: synthesisTarget,
+                forceRegenerate,
+                skipConfirm,
+                suppressAlert
+            });
 
             const layer = document.getElementById('sourcesLayer').value;
             const currentContextKey = _getCheckContextKey(jKey);
@@ -6493,10 +6786,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     payload.topic_key = synthesisTarget;
                 }
 
+                console.log('[synthesis] sending runSourceValidityCheck payload for', jKey, payload);
                 const r = await call('runSourceValidityCheck', payload, {
                     signal: controller.signal
                 });
                 const count = (r.record_count || 0);
+                console.log('[synthesis] response for', jKey, '-> record_count:', count, 'raw:', r);
                 const safeId = _safeId(jKey);
                 const statusEl = document.getElementById('synthesis-status-' + safeId);
                 if (statusEl) statusEl.innerHTML = '<span class="text-muted">Saving results…</span>';
@@ -6539,10 +6834,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 clearPollTimer();
                 delete _checkAbortControllers[jKey];
                 _setSynthesisRunning(jKey, false);
-                if (postRunMessage) {
+                console.log('[synthesis] finished pass for', jKey, '-> postRunMessage:', postRunMessage, 'suppressAlert:', suppressAlert);
+                if (postRunMessage && !suppressAlert) {
                     alert(postRunMessage);
                 }
             }
+            return postRunMessage;
         }
 
         async function _runSourceCheck(jKey, sourceIndex) {
@@ -6721,6 +7018,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _ecState.jurisdiction = next;
             _previewJurisdiction = next;
             _ecSyncLevelLabels(next);
+            _ecSyncSynthesisLevelCheckboxes(next);
             ecLoadContentGrid(next);
             _ecRenderLanguageSynthesisHost();
         });
@@ -6751,6 +7049,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('btnCRReject').addEventListener('click', () => _saveCheckReview('rejected'));
         document.getElementById('btnCRDefer').addEventListener('click', () => _saveCheckReview('deferred'));
         document.getElementById('btnSaveContextEntryParams').addEventListener('click', _saveContextEntryParamsFromDialog);
+        document.getElementById('btnSaveContextEntryParamsHeader').addEventListener('click', _saveContextEntryParamsFromDialog);
         document.getElementById('btnCepPrev').addEventListener('click', () => _contextEntryNavigate(-1));
         document.getElementById('btnCepNext').addEventListener('click', () => _contextEntryNavigate(1));
         document.getElementById('btnSaveTopicCategoryDescriptions').addEventListener('click', _saveTopicCategoryDescriptionsFromDialog);
@@ -6800,6 +7099,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // Guidance editor can open on top of the review modal; Bootstrap 4 does not stack z-indexes itself.
         $('#contextEntryParamsModal').on('shown.bs.modal', function() {
+            // scrollHeight is unreliable while the modal is display:none, so the level-text
+            // textarea can only be auto-sized correctly once it is actually visible.
+            const levelText = document.getElementById('cepLevelText');
+            if (levelText) {
+                levelText.style.height = 'auto';
+                levelText.style.height = levelText.scrollHeight + 'px';
+                const modalBody = levelText.closest('.modal-body');
+                if (modalBody) modalBody.scrollTop = modalBody.scrollHeight;
+            }
             if (!_cepOpenedFromReview) return;
             this.style.zIndex = '1060';
             const backdrops = document.querySelectorAll('.modal-backdrop');
@@ -9669,6 +9977,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     renderInitializedJurisdictionIndicator(_previewJurisdiction, list);
                     _ecPopulateJurisdictionSelector();
                     _ecSyncLevelLabels(_ecState.jurisdiction);
+                    _ecSyncSynthesisLevelCheckboxes(_ecState.jurisdiction);
                     ecLoadContentGrid(_ecState.jurisdiction);
                     _ecRenderLanguageSynthesisHost();
                 }
@@ -9690,22 +9999,184 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return String((_ecState && _ecState.jurisdiction) || _previewJurisdiction || '').trim();
         }
 
+        // Collapsed by default so this panel (a distinct AI-generation concern) never visually
+        // separates the table's own display/filter selectors from the table itself.
+        function _ecToggleLangSynthesisCollapse(forceExpanded) {
+            const body = document.getElementById('ecLangSynthesisBody');
+            const caret = document.getElementById('ecLangSynthesisCaret');
+            if (!body || !caret) return;
+            const expand = typeof forceExpanded === 'boolean' ? forceExpanded : (body.style.display === 'none');
+            body.style.display = expand ? 'block' : 'none';
+            caret.classList.toggle('fa-caret-right', !expand);
+            caret.classList.toggle('fa-caret-down', expand);
+            _setAdminPref('ecLangSynthesisExpanded', expand);
+        }
+
+        // The applicable jurisdiction levels for the selected "Specific jurisdiction", with
+        // N/A sentinels and duplicate keys removed. Each level keeps its own records file, so
+        // the review panel renders one section per level rather than one jurisdiction at a time.
+        function _ecReviewLevelDefs() {
+            const specificJKey = _ecCurrentSynthesisJurisdiction();
+            if (!specificJKey) return [];
+            const seen = new Set();
+            return _ecAllLevelDefs(specificJKey).filter(level => {
+                const key = String(level.key || '').trim();
+                if (!key || key === 'none/none' || seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+        }
+
         function _ecRenderLanguageSynthesisHost() {
             const hostWrap = document.getElementById('ecLangCheckPanelHostWrap');
-            if (!hostWrap) return;
-            const jKey = _ecCurrentSynthesisJurisdiction();
-            if (!jKey) {
+            if (!hostWrap) return [];
+            const noteEl = document.getElementById('ecLangReviewTargetNote');
+            const levels = _ecReviewLevelDefs();
+            if (!levels.length) {
                 hostWrap.innerHTML = '';
-                return;
+                hostWrap.dataset.levelSignature = '';
+                if (noteEl) noteEl.textContent = '';
+                return [];
             }
-            const safeId = _safeId(jKey);
-            const hostId = 'check-panel-host-' + safeId;
-            const existingHost = document.getElementById(hostId);
-            if (existingHost && existingHost.parentElement === hostWrap) {
-                return;
+            if (noteEl) {
+                noteEl.textContent = 'Reviewing all ' + levels.length + ' jurisdiction levels, most local first. ' +
+                    'Each section below is a separate record set; accepting a draft writes to that level\u2019s Context Entry file. ' +
+                    'Levels still needing action open automatically; click a heading to expand or collapse it.';
             }
 
-            hostWrap.innerHTML = '<div id="' + hostId + '" style="margin-top:8px"></div>';
+            // Same tier names and colors as the Coverage legend and the Context Entry level
+            // preview buttons, so a stacked section is identifiable at a glance.
+            const tierNameById = {
+                specific: 'Local jurisdiction',
+                us_default: 'Nation default',
+                global_default: 'Global default',
+            };
+            const colorClassById = {
+                specific: 'level-local',
+                us_default: 'level-us-default',
+                global_default: 'level-global-default',
+            };
+
+            // Rebuilding orphans panels already moved into these hosts, so only rebuild when
+            // the set of levels actually changes.
+            const signature = levels.map(level => level.key).join('|');
+            if (hostWrap.dataset.levelSignature !== signature) {
+                hostWrap.innerHTML = levels.map(level => {
+                    const safeId = _safeId(level.key);
+                    const colorClass = colorClassById[level.id] || 'level-local';
+                    const tierName = tierNameById[level.id] || level.id;
+                    const placeName = String(level.label || '').trim();
+                    const placeHtml = (placeName && placeName !== tierName) ?
+                        ('<span>' + escapeHtml(placeName) + '</span>') : '';
+                    return '<div class="ec-review-level ' + colorClass + '">' +
+                        '<div class="ec-review-level-head" onclick="_ecToggleReviewLevel(\'' + level.key + '\')">' +
+                        '<i class="fa fa-caret-right ec-review-level-caret" id="ec-review-caret-' + safeId + '"></i>' +
+                        '<span class="ec-review-level-chip ' + colorClass + '"></span>' +
+                        '<span class="ec-review-level-tier">' + escapeHtml(tierName) + '</span>' +
+                        placeHtml +
+                        '<span class="ec-review-level-key">' + escapeHtml(level.key) + '</span>' +
+                        '<span class="ec-review-level-summary text-muted" id="ec-review-summary-' + safeId + '"></span>' +
+                        '</div>' +
+                        '<div class="ec-review-level-body" id="ec-review-body-' + safeId + '" style="display:none">' +
+                        '<div id="check-panel-host-' + safeId + '"></div></div>' +
+                        '</div>';
+                }).join('');
+                hostWrap.dataset.levelSignature = signature;
+            }
+            return levels;
+        }
+
+        function _ecToggleReviewLevel(jKey, forceExpanded) {
+            const safeId = _safeId(jKey);
+            const body = document.getElementById('ec-review-body-' + safeId);
+            const caret = document.getElementById('ec-review-caret-' + safeId);
+            if (!body || !caret) return;
+            const expand = typeof forceExpanded === 'boolean' ? forceExpanded : (body.style.display === 'none');
+            body.style.display = expand ? 'block' : 'none';
+            caret.classList.toggle('fa-caret-right', !expand);
+            caret.classList.toggle('fa-caret-down', expand);
+        }
+
+        // A level still needs the operator while any synthesis record is pending review, or is
+        // approved but not yet written to the canonical file (accepted && !auto_applied).
+        function _ecReviewLevelAttention(jKey) {
+            const records = (_srcAccordionState[jKey] || {}).checkPanelRecords || [];
+            const counts = {
+                pending: 0,
+                readyToActivate: 0,
+                activated: 0,
+                rejected: 0,
+            };
+            records.forEach(record => {
+                if (String(record && record.record_stage || 'synthesis') === 'evidence') return;
+                const decision = String(record && record.decision || '');
+                const accepted = decision === 'accepted' || decision === 'accepted_with_edits';
+                if (decision === 'deferred') counts.pending++;
+                else if (accepted && !record.auto_applied) counts.readyToActivate++;
+                else if (accepted) counts.activated++;
+                else if (decision === 'rejected') counts.rejected++;
+            });
+            counts.total = counts.pending + counts.readyToActivate + counts.activated + counts.rejected;
+            counts.needsAttention = (counts.pending + counts.readyToActivate) > 0;
+            return counts;
+        }
+
+        function _ecUpdateReviewLevelSummary(jKey) {
+            const info = _ecReviewLevelAttention(jKey);
+            const summaryEl = document.getElementById('ec-review-summary-' + _safeId(jKey));
+            if (summaryEl) {
+                const parts = [];
+                if (info.pending) parts.push(info.pending + ' pending review');
+                if (info.readyToActivate) parts.push(info.readyToActivate + ' approved, not yet activated');
+                if (info.activated) parts.push(info.activated + ' activated');
+                if (info.rejected) parts.push(info.rejected + ' rejected');
+                summaryEl.textContent = info.total === 0 ? 'No review records' : parts.join('  \u00b7  ');
+                summaryEl.className = 'ec-review-level-summary ' + (info.needsAttention ? 'text-danger' : 'text-muted');
+            }
+            return info;
+        }
+
+        function _ecApplyReviewLevelAttention(jKey) {
+            const info = _ecUpdateReviewLevelSummary(jKey);
+            _ecToggleReviewLevel(jKey, info.needsAttention);
+            return info;
+        }
+
+        // Sequential, not parallel: _ecEnsureLanguageSynthesisScaffolding re-renders the shared
+        // Sources accordion, so each level's panel must be moved into its host before the next
+        // level's scaffolding pass runs.
+        async function _ecShowAllReviewLevels(scrollToFirst = false) {
+            const levels = _ecRenderLanguageSynthesisHost();
+            let scrollTarget = null;
+            let anyNeedsAttention = false;
+            for (const level of levels) {
+                await _ecEnsureLanguageSynthesisScaffolding(level.key);
+                await _showCheckPanel(level.key, false);
+                const info = _ecApplyReviewLevelAttention(level.key);
+                if (info.needsAttention) {
+                    anyNeedsAttention = true;
+                    if (!scrollTarget) {
+                        scrollTarget = document.getElementById('ec-review-body-' + _safeId(level.key));
+                    }
+                }
+            }
+            // Nothing outstanding anywhere would otherwise leave every section collapsed,
+            // making the button look inert.
+            if (!anyNeedsAttention) {
+                levels.forEach(level => _ecToggleReviewLevel(level.key, true));
+            }
+            if (scrollToFirst && scrollTarget) {
+                scrollTarget.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest'
+                });
+            }
+        }
+
+        function _ecReviewLevelBodies() {
+            const hostWrap = document.getElementById('ecLangCheckPanelHostWrap');
+            if (!hostWrap) return [];
+            return Array.from(hostWrap.querySelectorAll('.ec-review-level-body'));
         }
 
         // The synthesis/review machinery (_renderCheckPanelContent,
@@ -9715,7 +10186,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // jurisdiction even if the user has never opened it in the Sources tab.
         async function _ecEnsureLanguageSynthesisScaffolding(jKey) {
             const safeId = _safeId(jKey);
-            if (!document.getElementById(safeId + '-body')) {
+            // The panel element can also be missing after the review host was rebuilt, even
+            // though the accordion body still exists.
+            if (!document.getElementById(safeId + '-body') || !document.getElementById('check-panel-' + safeId)) {
                 const filterInput = document.getElementById('sourcesFilter');
                 const previousFilter = filterInput ? filterInput.value : '';
                 if (filterInput) filterInput.value = jKey;
@@ -9817,21 +10290,83 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
 
-            await _ecEnsureLanguageSynthesisScaffolding(jKey);
-            _ecRenderLanguageSynthesisHost();
+            const levelKeys = _ecSynthesisLevelKeysToGenerate(jKey);
+            if (levelKeys.length === 0) {
+                alert('Select at least one jurisdiction level to generate for.');
+                return;
+            }
+
             const forceRegenerate = !!document.getElementById('ecForceSynthesis')?.checked;
-            await _runSynthesisPass(jKey, scope, target, forceRegenerate);
+            const scopeSummary = _ecSynthesisScopeLabel(scope, target);
+            const levelLabels = _ecAllLevelDefs(jKey)
+                .filter(level => levelKeys.includes(level.key))
+                .map(level => level.label || level.key);
+            const confirmationText = (forceRegenerate ?
+                    'Force regeneration replaces the existing Language Review result for this scope.\n\nScope: ' + scopeSummary + '\n\nThe prior recommended draft will appear as Previous Text in the new review record. Unrelated review records are retained. This makes a new AI request using the guidance currently in effect.' :
+                    'Run synthesis pass now?\n\nScope: ' + scopeSummary + '\n\nThis generates draft topic/subtopic language from verified sources in the currently consulted source set.') +
+                '\n\nJurisdiction level(s): ' + levelLabels.join(', ') +
+                (levelLabels.length > 1 ? '\n\nEach level runs as a separate request; this confirms all of them at once.' : '') +
+                '\n\nContinue?';
+            if (!confirm(confirmationText)) {
+                console.log('[synthesis] operator cancelled the upfront confirmation for', jKey, levelKeys);
+                return;
+            }
+            console.log('[synthesis] proceeding for jurisdiction', jKey, 'levels:', levelKeys, 'scope:', scope, 'target:', target);
+
+            // Runs are per-jurisdiction; sequential so progress for each level is clear, but
+            // confirmed once upfront above rather than once per level. suppressAlert=true on
+            // every call, since the per-level "Synthesis pass complete" alert would otherwise
+            // block the loop (alert() is synchronous) once per checked level; the messages are
+            // collected and shown as a single summary once all levels have run.
+            const levelMessages = [];
+            const levelLabelByKey = {};
+            _ecAllLevelDefs(jKey).forEach(level => {
+                levelLabelByKey[level.key] = level.label || level.key;
+            });
+            try {
+                let levelIndex = 0;
+                for (const levelKey of levelKeys) {
+                    levelIndex++;
+                    _ecSynthesisBatch = {
+                        index: levelIndex,
+                        total: levelKeys.length,
+                        label: levelLabelByKey[levelKey] || levelKey,
+                    };
+                    console.log('[synthesis] --- level start ---', levelKey, levelIndex + '/' + levelKeys.length);
+                    // Each level is isolated: a failure on one must not abandon the levels after it.
+                    try {
+                        await _ecEnsureLanguageSynthesisScaffolding(levelKey);
+                        const message = await _runSynthesisPass(levelKey, scope, target, forceRegenerate, true, true);
+                        console.log('[synthesis] --- level done ---', levelKey, '-> message:', message);
+                        levelMessages.push('[' + levelKey + '] ' + (message || 'No result message returned.'));
+                    } catch (e) {
+                        console.error('[synthesis] --- level FAILED ---', levelKey, e);
+                        levelMessages.push('[' + levelKey + '] Failed: ' + (e && e.message ? e.message : String(e)));
+                    }
+                }
+            } finally {
+                _ecSynthesisBatch = null;
+            }
+            console.log('[synthesis] all levels complete. Messages:', levelMessages);
+            if (levelMessages.length) {
+                alert(levelMessages.join('\n\n'));
+            }
+
+            // Open the review panel automatically so results are visible without an extra click.
+            await _ecShowAllReviewLevels(true);
         }
 
         async function _ecToggleLanguageReview() {
-            const jKey = _ecCurrentSynthesisJurisdiction();
-            if (!jKey) {
+            if (!_ecCurrentSynthesisJurisdiction()) {
                 alert('Select a jurisdiction first.');
                 return;
             }
-            await _ecEnsureLanguageSynthesisScaffolding(jKey);
-            _ecRenderLanguageSynthesisHost();
-            _toggleCheckPanel(jKey, true);
+            const bodies = _ecReviewLevelBodies();
+            if (bodies.length && bodies.some(body => body.style.display !== 'none')) {
+                _ecReviewLevelDefs().forEach(level => _ecToggleReviewLevel(level.key, false));
+                return;
+            }
+            await _ecShowAllReviewLevels(true);
         }
 
         function _ecPopulateJurisdictionSelector() {
@@ -10116,19 +10651,31 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _ecAllLevelDefs(selectedJKey) {
             const keyText = String(selectedJKey || '');
-            const countryCode = (keyText.split('/')[0] || 'us').toLowerCase();
+            const keyParts = keyText.split('/');
+            const countryCode = (keyParts[0] || 'us').toLowerCase();
+            const regionCode = (keyParts[1] || '').toLowerCase();
             const nationDefaultKey = countryCode + '/default';
+            // Global/default has no "local" or "nation default" tier beneath it — both would
+            // otherwise resolve to the same key as the Global default column, making all three
+            // columns identical. Keep the column labels fixed and give those two tiers a
+            // sentinel key that never matches real content, so only Global default lights up.
+            const isGlobalSelection = countryCode === 'global';
+            // Likewise, selecting a nation's own default (e.g. us/default) as the specific
+            // jurisdiction means there is no sub-national tier beneath it: the picked
+            // jurisdiction itself IS the nation default, so real content belongs in the
+            // Nation default column, and Local jurisdiction becomes N/A (sentinel).
+            const isNationDefaultSelection = !isGlobalSelection && regionCode === 'default';
 
             return [{
                     id: 'specific',
-                    key: selectedJKey,
-                    label: _ecDisplayNameForJKey(selectedJKey) || 'Specific jurisdiction',
+                    key: (isGlobalSelection || isNationDefaultSelection) ? 'none/none' : selectedJKey,
+                    label: (isGlobalSelection || isNationDefaultSelection) ? 'Local jurisdiction' : (_ecDisplayNameForJKey(selectedJKey) || 'Specific jurisdiction'),
                     checkboxId: 'ecLevelSpecific',
                 },
                 {
                     id: 'us_default',
-                    key: nationDefaultKey,
-                    label: _ecDisplayNameForJKey(nationDefaultKey),
+                    key: isGlobalSelection ? 'none/none' : (isNationDefaultSelection ? selectedJKey : nationDefaultKey),
+                    label: isGlobalSelection ? 'Nation default' : _ecDisplayNameForJKey(isNationDefaultSelection ? selectedJKey : nationDefaultKey),
                     checkboxId: 'ecLevelUsDefault',
                 },
                 {
@@ -10150,8 +10697,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _ecSyncLevelLabels(selectedJKey) {
             const specificLabel = document.getElementById('ecLevelSpecificLabel');
             if (specificLabel) {
-                const lbl = _ecDisplayNameForJKey(selectedJKey) || 'Local jurisdiction';
-                specificLabel.textContent = 'Local: ' + lbl;
+                const specific = _ecAllLevelDefs(selectedJKey).find(level => level.id === 'specific');
+                const lbl = (specific && specific.label) || 'Local jurisdiction';
+                specificLabel.textContent = lbl.startsWith('Local') ? lbl : ('Local: ' + lbl);
             }
 
             const nationDefaultLabel = document.getElementById('ecLevelUsDefaultLabel');
@@ -10161,6 +10709,57 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     nationDefaultLabel.textContent = nation.label;
                 }
             }
+        }
+
+        // Labels/defaults for the "which jurisdiction level(s) to generate for" checkboxes in
+        // the Language Synthesis panel — same labels and N/A logic as the Current Context Entry
+        // Text by Jurisdiction Level buttons (_cepRenderLevelPreview), so a level that's not
+        // applicable (resolves to the same jurisdiction as another level) is unchecked/disabled.
+        function _ecSyncSynthesisLevelCheckboxes(selectedJKey) {
+            const checkboxIdByLevelId = {
+                specific: 'ecSynthLevelSpecific',
+                us_default: 'ecSynthLevelUsDefault',
+                global_default: 'ecSynthLevelGlobalDefault',
+            };
+            const levels = _ecAllLevelDefs(selectedJKey);
+            levels.forEach(level => {
+                const checkboxId = checkboxIdByLevelId[level.id];
+                if (!checkboxId) return;
+                const cb = document.getElementById(checkboxId);
+                if (!cb) return;
+                const isNotApplicable = level.key === 'none/none';
+                cb.checked = !isNotApplicable;
+                cb.disabled = isNotApplicable;
+                cb.dataset.levelKey = level.key;
+
+                const labelSpan = document.getElementById(checkboxId + 'Label');
+                if (labelSpan) {
+                    labelSpan.textContent = level.label || level.key || '';
+                }
+            });
+        }
+
+        // Resolved from _ecAllLevelDefs at call time rather than from a dataset attribute
+        // written during the last sync, so a stale/never-synced checkbox can't drop a level.
+        function _ecSynthesisLevelKeysToGenerate(selectedJKey) {
+            const checkboxIdByLevelId = {
+                specific: 'ecSynthLevelSpecific',
+                us_default: 'ecSynthLevelUsDefault',
+                global_default: 'ecSynthLevelGlobalDefault',
+            };
+            const jKey = String(selectedJKey || _ecCurrentSynthesisJurisdiction() || '').trim();
+            if (!jKey) return [];
+            const seen = new Set();
+            return _ecAllLevelDefs(jKey)
+                .filter(level => {
+                    const key = String(level.key || '').trim();
+                    if (!key || key === 'none/none' || seen.has(key)) return false;
+                    const cb = document.getElementById(checkboxIdByLevelId[level.id]);
+                    if (!cb || !cb.checked) return false;
+                    seen.add(key);
+                    return true;
+                })
+                .map(level => String(level.key).trim());
         }
 
         function _ecCloseDialog() {
@@ -10310,7 +10909,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const text = textarea.value;
             const trimmed = text.trim();
             const words = trimmed ? trimmed.split(/\s+/).length : 0;
-            counter.textContent = words + ' words · ' + text.length + ' characters';
+            const ctx = _ecState.editor || {};
+            const savedLine = _lastSavedText(ctx.lastSavedAt);
+            counter.textContent = words + ' words · ' + text.length + ' characters' + (savedLine ? ' · ' + savedLine : '');
             return true;
         }
 
@@ -10534,7 +11135,79 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return {
                 exists: !!data.exists,
                 content: String(data.content || ''),
+                lastSavedAt: String(data.last_saved_at || ''),
             };
+        }
+
+        // Renders the 3 jurisdiction-level buttons in the Language Synthesis Guidance dialog
+        // and shows the current Context Entry text + word/char count for whichever is active.
+        // Default selection is the most local applicable level (leftmost non-N/A button).
+        async function _cepRenderLevelPreview(jKey, topicKey, layer) {
+            const wrap = document.getElementById('cepLevelButtonsWrap');
+            const textArea = document.getElementById('cepLevelText');
+            const counts = document.getElementById('cepLevelCounts');
+            if (!wrap || !textArea || !counts) return;
+
+            const colorClassById = {
+                specific: 'level-local',
+                us_default: 'level-us-default',
+                global_default: 'level-global-default',
+            };
+            const levels = _ecAllLevelDefs(jKey);
+
+            const autoSizeTextarea = () => {
+                textArea.style.height = 'auto';
+                textArea.style.height = textArea.scrollHeight + 'px';
+                // Resizing shifts everything below it, which reads as the dialog "jumping".
+                // .modal-dialog-scrollable makes .modal-body the scroll container (header/
+                // footer stay pinned), so that's the only element that needs scrolling.
+                const modalBody = wrap.closest('.modal-body');
+                if (modalBody) modalBody.scrollTop = modalBody.scrollHeight;
+            };
+
+            const loadLevel = async (level) => {
+                if (!level || level.key === 'none/none') {
+                    textArea.value = '';
+                    counts.textContent = 'Not applicable at this jurisdiction level.';
+                    autoSizeTextarea();
+                    return;
+                }
+                textArea.value = 'Loading…';
+                counts.textContent = '';
+                autoSizeTextarea();
+                try {
+                    const loaded = await _ecLoadCellFile(topicKey, layer, level.key);
+                    textArea.value = loaded.exists ? loaded.content : '(no Context Entry found at this jurisdiction level)';
+                    const trimmed = loaded.content.trim();
+                    const words = trimmed ? trimmed.split(/\s+/).length : 0;
+                    const savedLine = _lastSavedText(loaded.lastSavedAt);
+                    counts.textContent = words + ' words · ' + loaded.content.length + ' characters' + (savedLine ? ' · ' + savedLine : '');
+                } catch (e) {
+                    textArea.value = '';
+                    counts.textContent = 'Failed to load: ' + (e.message || String(e));
+                }
+                autoSizeTextarea();
+            };
+
+            wrap.innerHTML = levels.map((level, idx) => {
+                const isNotApplicable = level.key === 'none/none';
+                const colorClass = isNotApplicable ? 'na' : (colorClassById[level.id] || '');
+                return '<button type="button" class="btn btn-sm cep-level-btn ' + colorClass + (idx === 0 ? ' active' : '') +
+                    '" data-level-idx="' + idx + '"' + (isNotApplicable ? ' disabled title="Not applicable: this tier resolves to the same jurisdiction as another column."' : '') + '>' +
+                    escapeHtml(level.label || level.key) + '</button>';
+            }).join('');
+
+            wrap.querySelectorAll('.cep-level-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    wrap.querySelectorAll('.cep-level-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const idx = parseInt(btn.getAttribute('data-level-idx'), 10);
+                    loadLevel(levels[idx]);
+                });
+            });
+
+            const defaultLevel = levels.find(l => l.key !== 'none/none') || levels[0];
+            await loadLevel(defaultLevel);
         }
 
         function _ecDependencyForTopic(topicKey) {
@@ -10994,7 +11667,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
 
-            const _ecFormatLevelHeader = (level) => _ecDisplayNameForJKey(String(level && level.key ? level.key : ''));
+            // Column headers show the resolved jurisdiction name (e.g. "California (US)") so
+            // authors can see at a glance which jurisdiction backs each column. The only
+            // constraint: a "Global default"-style label must never appear in the Local
+            // jurisdiction or Nation default columns — _ecAllLevelDefs() already overrides
+            // level.label to a fixed role name ("Local jurisdiction"/"Nation default") for the
+            // degenerate cases where those tiers would otherwise resolve to Global default.
+            const _ecFormatLevelHeader = (level) => (level && level.label) || '';
 
             const selectedLevels = _ecSelectedLevelDefs(_ecState.jurisdiction);
             const rows = _ecSortRowsForDisplay(_ecFilteredRows());
@@ -11028,7 +11707,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             selectedLevels.forEach((level, idx) => {
                 const dividerClass = idx < selectedLevels.length - 1 ? ' jurisdiction-divider' : '';
                 const displayLabel = _ecFormatLevelHeader(level);
-                const titleLabel = String(level.label || level.key || displayLabel);
+                const titleLabel = String(level.key || displayLabel);
                 h += '<th class="jurisdiction-col' + dividerClass + '" title="' + escapeHtml(titleLabel) + '">' + escapeHtml(displayLabel) + '</th>';
             });
             h += '</tr></thead><tbody>';
@@ -11078,9 +11757,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const levelClass = isExisting ? _ecJurisdictionLevelClass(level.key) : 'empty';
                     const title = _ecCellTitle(entry, level);
                     const label = isExisting ? 'Edit Context Entry' : 'Create Context Entry';
+                    const isNotApplicableLevel = level.key === 'none/none';
                     const handler = '_ecOpenCell(' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(level.key) + ')';
                     h += '<td class="sub-col ec-box-cell' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">' +
-                        '<button type="button" class="lp-cell lp-cell-button ' + levelClass + '" title="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" aria-label="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" onclick=\'' + handler + '\'></button>' +
+                        (isNotApplicableLevel ?
+                            '<button type="button" class="lp-cell lp-cell-button empty" disabled title="' + escapeHtml(level.label + ' does not apply when the specific jurisdiction is Global/default.') + '"></button>' :
+                            '<button type="button" class="lp-cell lp-cell-button ' + levelClass + '" title="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" aria-label="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" onclick=\'' + handler + '\'></button>') +
                         '</td>';
                 });
 
@@ -11189,6 +11871,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     jurisdiction: jKey,
                     layer,
                     content,
+                    lastSavedAt: current.lastSavedAt || '',
                     isNew: false,
                 });
             } catch (e) {
@@ -11228,7 +11911,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _ecState.editor = ctx;
             const label = 'Context Entry';
             const title = (ctx.isNew ? 'Create ' : 'Edit ') + label + ' Insert • ' + ctx.topicKey;
-            const levels = _ecAllLevelDefs(_ecState.jurisdiction);
+            const levels = _ecAllLevelDefs(_ecState.jurisdiction).filter(level => level.key !== 'none/none');
             const levelOptions = levels.map(level => {
                 const selected = String(level.key || '') === String(ctx.jurisdiction || '') ? ' selected' : '';
                 return '<option value="' + escapeHtml(level.key || '') + '"' + selected + '>' + escapeHtml(level.label || level.key || '') + '</option>';
@@ -11362,7 +12045,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
                 ctx.content = ta.value;
                 ctx.isNew = false;
+                ctx.lastSavedAt = new Date().toISOString();
                 ecLoadContentGrid(_ecState.jurisdiction);
+                _ecUpdateEditorCounts();
 
                 const statusEl = document.getElementById('ecSaveStatus');
                 if (statusEl) {

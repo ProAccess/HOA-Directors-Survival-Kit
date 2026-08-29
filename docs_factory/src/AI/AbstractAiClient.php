@@ -122,10 +122,19 @@ abstract class AbstractAiClient implements AiClientInterface
             ];
         }
 
-        if ($previousText === '' || empty($normalizedSources)) {
+        $entryParams = is_array($recommendationContext['context_entry_parameters'] ?? null)
+            ? array_filter($recommendationContext['context_entry_parameters'], static function ($v) {
+                return is_array($v) ? !empty($v) : trim((string)$v) !== '';
+            })
+            : [];
+
+        // An entry with no text yet is authored from its catalog parameters, not revised.
+        $isNewEntry = ($previousText === '');
+
+        if (empty($normalizedSources) && empty($entryParams)) {
             return [
                 'ok' => false,
-                'error' => 'Insufficient context for recommendation generation (empty text or missing sources).',
+                'error' => 'Insufficient context for recommendation generation (no consulted sources and no context entry parameters).',
                 'suggested_text' => $previousText,
                 'confidence' => 0.0,
             ];
@@ -136,13 +145,17 @@ abstract class AbstractAiClient implements AiClientInterface
             'You are an expert in homeowners association governance and a veteran board leader writing for intelligent volunteer homeowners who are not lawyers.',
             '',
             'PRIMARY OBJECTIVE',
-            'Review the provided ' . $topicType . ' against the cited authority(s) and, if you see inconsistency with that authority(s) or identify another significant improvement opportunity, suggest an improved version that accurately reflects the authority(s) text.',
+            $isNewEntry
+                ? ('No ' . $topicType . ' text exists for this topic yet. Author a new ' . $topicType . ' entry from scratch that satisfies the Context Entry Parameters supplied below and accurately reflects any cited authority(s).')
+                : ('Review the provided ' . $topicType . ' against the cited authority(s) and, if you see inconsistency with that authority(s) or identify another significant improvement opportunity, suggest an improved version that accurately reflects the authority(s) text.'),
             '',
             'CONTENT RULES',
             '1. When no target_length_words_max is supplied in Context Entry Parameters, text returned usually will range between 100-500 words with no hard minimum or maximum; complex topics may require more. Include essential information, with example(s) only when genuinely helpful. Keep concise. Avoid bloat.',
             '2. When the customization context includes explicit Context Entry Parameters, treat them as overriding instructions for this topic that supersede every other length or style guideline here. Follow any provided entry_purpose, placement_mode, structure_hint, must_include, must_avoid, variable_focus, and target_length_words_min/max values. target_length_words_max is a hard ceiling: your returned text must not exceed it. If the current text already exceeds that ceiling, condensing it to fit is itself a required improvement — preserve the authority-grounded substance and board-action guidance, and cut repetition, preamble, and tutorial detail until the text fits. Report the change rather than returning the over-length text unchanged.',
             '3. Keep revisions minimal, publication-ready, and practical.',
-            '4. If a source excerpt is provided, compare the current text against that excerpt and revise the draft only if you find inconsistency with the authority(s) or identify another significant improvement opportunity. Otherwise, return the unchanged text instead of merely adding a citation note. Exception: never return text unchanged when it exceeds target_length_words_max — condense it to fit as required by CONTENT RULE 2.',
+            $isNewEntry
+                ? '4. Ground every statement in the supplied authority excerpts where they exist; where no authority covers a point, frame it as governance best practice. Never return unchanged or empty text — this topic has no text yet, so a complete new entry is required.'
+                : '4. If a source excerpt is provided, compare the current text against that excerpt and revise the draft only if you find inconsistency with the authority(s) or identify another significant improvement opportunity. Otherwise, return the unchanged text instead of merely adding a citation note. Exception: never return text unchanged when it exceeds target_length_words_max — condense it to fit as required by CONTENT RULE 2.',
             '5. If you recommend changes, you may either change the original text if changes are minor, or you may completely supersede the original text, whichever best suits the specific case and promotes clarity.',
             '6. Use provided variable catalog context (from formfields) as authoritative for variable names and meanings.',
             '7. Do not assume a specific association profile value unless explicitly provided.',
@@ -179,7 +192,9 @@ abstract class AbstractAiClient implements AiClientInterface
             'Return only the revised text body with no added headings, labels, analysis commentary, or markdown code fences.',
         ]);
 
-        $userPrompt = 'Current ' . $topicType . ":\n\n" . $previousText;
+        $userPrompt = $isNewEntry
+            ? ('There is no existing ' . $topicType . " for this topic. Write it from scratch using the Context Entry Parameters and authorities below.")
+            : ('Current ' . $topicType . ":\n\n" . $previousText);
 
         $sourceLines = [];
         foreach ($normalizedSources as $idx => $source) {
@@ -192,7 +207,11 @@ abstract class AbstractAiClient implements AiClientInterface
             }
             $sourceLines[] = $entry;
         }
-        $userPrompt .= "\n\nConsulted authorities (use all relevant items):\n" . implode("\n", $sourceLines);
+        if (!empty($sourceLines)) {
+            $userPrompt .= "\n\nConsulted authorities (use all relevant items):\n" . implode("\n", $sourceLines);
+        } else {
+            $userPrompt .= "\n\nNo jurisdiction-specific authority was supplied for this topic. Frame the guidance as governance best practice and do not cite or invent statutes.";
+        }
 
         $excerptBlocks = [];
         foreach ($normalizedSources as $idx => $source) {
@@ -207,7 +226,9 @@ abstract class AbstractAiClient implements AiClientInterface
         if ($contextBlock !== '') {
             $userPrompt .= "\n\nCustomization context (template variable catalog and topic guidance):\n" . $contextBlock;
         }
-        $userPrompt .= "\n\nProvide only the revised " . $topicType . " text for direct insertion into a document. Do not include headings such as Analysis/Revised, and do not include explanatory notes. If the current text already matches the authority(s), return the unchanged text body only. Otherwise, rewrite the affected language to align with the authority(s).";
+        $userPrompt .= $isNewEntry
+            ? ("\n\nProvide only the new " . $topicType . " text for direct insertion into a document. Do not include headings such as Analysis/Revised, and do not include explanatory notes. Returning empty text is not acceptable.")
+            : ("\n\nProvide only the revised " . $topicType . " text for direct insertion into a document. Do not include headings such as Analysis/Revised, and do not include explanatory notes. If the current text already matches the authority(s), return the unchanged text body only. Otherwise, rewrite the affected language to align with the authority(s).");
 
         $sourceTruncated = self::looksTruncated($previousText);
         if ($sourceTruncated) {
@@ -219,6 +240,11 @@ abstract class AbstractAiClient implements AiClientInterface
         $messages = [['role' => 'user', 'content' => $userPrompt]];
         $calibrator = AiCallCalibrator::forFlow('recommendation', (string)$this->model);
         $baseChars = mb_strlen($previousText);
+        if ($isNewEntry) {
+            // Budgeting off zero base chars would starve the call, so size it from the target length.
+            $targetWords = (int)($entryParams['target_length_words_max'] ?? 0);
+            $baseChars = $targetWords > 0 ? (int)round($targetWords * 6.5) : 2500;
+        }
         $budget = $calibrator->maxTokens($baseChars, 1.0, max(2000, $maxTokens));
 
         $startedAt = microtime(true);
@@ -264,9 +290,6 @@ abstract class AbstractAiClient implements AiClientInterface
 
         $suggestedText = $this->extractRevisedText($rawResponseText, $previousText);
 
-        $entryParams = is_array($recommendationContext['context_entry_parameters'] ?? null)
-            ? $recommendationContext['context_entry_parameters']
-            : [];
         $maxWords = (int)($entryParams['target_length_words_max'] ?? 0);
         $wordCount = self::countWords($suggestedText);
         $lengthRetried = false;

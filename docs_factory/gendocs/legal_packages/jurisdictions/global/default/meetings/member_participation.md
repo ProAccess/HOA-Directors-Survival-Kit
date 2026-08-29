@@ -1,5 +1,11 @@
-<!-- Context Entry scaffold created by Update System Records
-Topic/Subtopic: meetings/member_participation
-Created: 2026-07-22
-Replace this placeholder with finalized language.
--->
+Members are the owners of {ifThenElse(valueExists("assn_name"), assn_name, "our association")}, and the board serves at their pleasure. Our {ifThenElse(valueExists("docs_abbrev"), docs_abbrev, "governing documents")}, bylaws, and applicable law control the specifics of member participation; the practices below reflect CAI-recommended standards and generally accepted nonprofit governance principles.
+
+*Access.* We give advance notice of open meetings with an agenda, and we welcome members to attend in person or by the remote option we make available. Members who cannot attend may submit written comments for the board's consideration before the meeting.
+
+*Opportunity to be heard.* We reserve a designated open forum at each open board meeting so members can address the board on association business. During the forum the board listens; directors do not debate the speaker or take action on matters that were not noticed on the agenda. The presiding officer refers substantive requests to staff or management for research, or places them on a future agenda, and the board reports back.
+
+*Reasonable limits, applied evenly.* Participation rules protect the board's ability to conduct business and every member's chance to speak. Typical limits include a sign-up sheet, a set time per speaker (three minutes is common), one turn per person, a total cap on forum length, and a requirement that remarks concern association business and remain free of personal attacks or disclosure of confidential matters. The presiding officer enforces these limits consistently for everyone, including directors' friends and critics alike.
+
+*What participation is not.* Open meetings are working sessions of the board, not membership meetings. Members observe but do not join board deliberation, make motions, or vote unless the board invites comment on a specific item. Portions of a meeting properly closed to discuss confidential matters remain closed. Voting and nomination rights belong to membership meetings and elections.
+
+*Follow-through.* Minutes should record that a forum was held and note topics raised, without transcribing debate. Acknowledging every speaker and reporting the outcome of referred items is what turns a comment period into genuine participation.

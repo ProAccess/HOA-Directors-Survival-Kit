@@ -127,9 +127,14 @@
         }
     },
     "topic_overrides": {
-        "architectural/appeal_rights": [],
-        "architectural/approval_authority": [],
+        "architectural/appeal_rights": {
+            "target_length_words_max": 150
+        },
+        "architectural/approval_authority": {
+            "target_length_words_max": 150
+        },
         "architectural/decision_timeline": {
+            "target_length_words_max": 150,
             "must_include": [
                 "legal requirements",
                 "process",
@@ -165,7 +170,7 @@
         },
         "corp_structure/entity_type": {
             "entry_purpose": "Clarify corporate form and general governance consequences for directors and members.",
-            "target_length_words_max": 200,
+            "target_length_words_max": 150,
             "must_include": [
                 "jurisdiction-appropriate authority framing without undue repetition",
                 "plain-language general governance guidance",
@@ -231,9 +236,13 @@
             "target_length_words_max": 250
         },
         "fiduciary/due_diligence": {
-            "target_length_words_max": 150
+            "target_length_words_max": 150,
+            "must_avoid": [
+                "material common to other fiduciary duties because those are covered elsewhere"
+            ]
         },
         "fiduciary/duty_of_loyalty": {
+            "target_length_words_max": 200,
             "must_include": [
                 "material relative to duty of loyalty"
             ],
@@ -244,7 +253,12 @@
         "fiduciary/liability_exposure": {
             "target_length_words_max": 250
         },
-        "fiduciary/standard_of_care": [],
+        "fiduciary/standard_of_care": {
+            "target_length_words_max": 150,
+            "must_avoid": [
+                "material common to other fiduciary duties because those are covered elsewhere"
+            ]
+        },
         "meetings/executive_session": [],
         "meetings/member_participation": {
             "must_include": [

@@ -1,121 +1,82 @@
 {
-    "run_id": "run_589d8d89e7e941eb",
-    "checked_at": "2026-07-17T22:17:13+00:00",
+    "run_id": "run_b40bc9a80bf10350",
+    "checked_at": "2026-08-28T20:00:45-07:00",
     "jurisdiction": "global/default",
     "level": "system",
-    "category": "all",
-    "topic_key": "",
-    "source_index": 0,
-    "context_key": "auto.infer",
-    "record_count": 2,
-    "completed_count": 0,
-    "total_count": 2,
+    "category": "meetings",
+    "topic_key": "meetings/notice_requirement",
+    "source_index": null,
+    "context_key": "",
+    "record_count": 1,
+    "completed_count": 1,
+    "total_count": 1,
     "status": "completed",
     "records": [
         {
-            "record_id": "chk_e2b23c71697b58051dba",
-            "checked_at": "2026-05-18T22:13:49+00:00",
+            "record_id": "chk_e93046c93f38093c4a00",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-08-28T20:01:01-07:00",
             "jurisdiction": "global/default",
             "level": "system",
             "entity": {
-                "type": "snippet",
-                "topic_key": "fiduciary/standard_of_care",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/fiduciary/standard_of_care.snippet.md"
+                "type": "context_entry",
+                "topic_key": "meetings/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/meetings/notice_requirement.md"
             },
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) best practices",
-                    "consulted_at": "2026-05-18T22:13:49+00:00",
+                    "consulted_at": "2026-08-28T20:00:45-07:00",
+                    "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 },
                 {
                     "citation": "General US nonprofit corporate governance principles",
-                    "consulted_at": "2026-05-18T22:13:49+00:00",
+                    "consulted_at": "2026-08-28T20:00:45-07:00",
+                    "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
             ],
-            "previous_text": "As a director, you are a fiduciary \u2014 legally obligated to exercise reasonable care, act in good faith, and serve the interests of all members. This means making informed decisions, avoiding conflicts of interest, and following your association's governing documents and applicable law. When in doubt on significant matters, consult a qualified professional.\n",
-            "recommended_text": "As a director, you are a fiduciary \u2014 legally obligated to exercise reasonable care, act in good faith, and serve the interests of all members. This means making informed decisions, avoiding conflicts of interest, and following your association's governing documents and applicable law. When in doubt on significant matters, consult a qualified professional.\n\n_Suggested authority update for this snippet: review against Community Associations Institute (CAI) best practices (effective 2025-01-01)._",
-            "accepted_text": "As a director, you are a fiduciary \u2014 legally obligated to exercise reasonable care, act in good faith, and serve the interests of all members. This means making informed decisions, avoiding conflicts of interest, and following your association's governing documents and applicable law. When in doubt on significant matters, consult a qualified professional.\n\n_Suggested authority update for this snippet: review against Community Associations Institute (CAI) best practices (effective 2025-01-01)._",
+            "previous_text": "Board meetings should be open to members with reasonable advance notice. Your governing documents and applicable law in your jurisdiction control the required notice period, delivery methods, and agenda-handling requirements.\n\nAt minimum, boards should maintain a consistent process for:\n\n- Providing written notice by approved channels.\n- Giving enough advance time for member awareness and participation.\n- Identifying agenda topics before action is taken.\n\nExecutive-session meetings should be limited to permitted confidential topics under governing documents and applicable law.",
+            "canonical_text": "Board meetings should be open to members with reasonable advance notice. Your governing documents and applicable law in your jurisdiction control the required notice period, delivery methods, and agenda-handling requirements.\n\nAt minimum, boards should maintain a consistent process for:\n\n- Providing written notice by approved channels.\n- Giving enough advance time for member awareness and participation.\n- Identifying agenda topics before action is taken.\n\nExecutive-session meetings should be limited to permitted confidential topics under governing documents and applicable law.",
+            "superseded_record_id": "",
+            "recommended_text": "Our board meetings should be open to members, and members should receive notice far enough in advance to plan to attend. Our {docs_abbrev}, Bylaws, and any applicable law in {state_abbr} control the required notice period, the permitted delivery methods, and how agendas must be handled. Where those sources differ, follow the stricter requirement.\n\nAs a matter of consistent practice, our board should:\n\n- Deliver written notice only through channels approved in our governing documents (for example, mailing, hand delivery, community posting, or email to members who have consented to electronic delivery).\n- Allow enough lead time for members to learn of the meeting and arrange to participate.\n- Identify agenda topics in the notice, and avoid taking action on significant matters that were not noticed, unless an emergency provision applies.\n- Keep a record of each notice \u2014 its content, the date sent or posted, and the method used \u2014 with the meeting minutes.\n\nExecutive sessions should be limited to the confidential matters our governing documents and applicable law allow, such as pending or threatened litigation, legal advice, contract negotiations, personnel matters, and individual member discipline or delinquency. Best practice is to note in the open-meeting minutes that an executive session was held and the general subject discussed, and to take formal action in open session whenever possible.\n\n{ifThenElse(incorporated, \"Because \" + assn_name + \" is incorporated, our nonprofit corporation statute and Bylaws also govern notice for board and membership meetings, and decisions made without proper notice can be challenged later.\", \"Even though \" + assn_name + \" is unincorporated, sound corporate governance practice still calls for documented notice, because decisions made without proper notice can be challenged later.\")}\n\nWhen we are unsure whether a notice practice satisfies a specific legal requirement, our board should confirm with association counsel before relying on it.",
+            "accepted_text": "Our board meetings should be open to members, and members should receive notice far enough in advance to plan to attend. Our {docs_abbrev}, Bylaws, and any applicable law in {state_abbr} control the required notice period, the permitted delivery methods, and how agendas must be handled. Where those sources differ, follow the stricter requirement.\n\nAs a matter of consistent practice, our board should:\n\n- Deliver written notice only through channels approved in our governing documents (for example, mailing, hand delivery, community posting, or email to members who have consented to electronic delivery).\n- Allow enough lead time for members to learn of the meeting and arrange to participate.\n- Identify agenda topics in the notice, and avoid taking action on significant matters that were not noticed, unless an emergency provision applies.\n- Keep a record of each notice \u2014 its content, the date sent or posted, and the method used \u2014 with the meeting minutes.\n\nExecutive sessions should be limited to the confidential matters our governing documents and applicable law allow, such as pending or threatened litigation, legal advice, contract negotiations, personnel matters, and individual member discipline or delinquency. Best practice is to note in the open-meeting minutes that an executive session was held and the general subject discussed, and to take formal action in open session whenever possible.\n\n{ifThenElse(incorporated, \"Because \" + assn_name + \" is incorporated, our nonprofit corporation statute and Bylaws also govern notice for board and membership meetings, and decisions made without proper notice can be challenged later.\", \"Even though \" + assn_name + \" is unincorporated, sound corporate governance practice still calls for documented notice, because decisions made without proper notice can be challenged later.\")}\n\nWhen we are unsure whether a notice practice satisfies a specific legal requirement, our board should confirm with association counsel before relying on it.",
+            "context_entry_parameters": [],
             "risk_classification": "substantive",
-            "confidence": 0.62,
-            "decision": "deferred",
-            "decision_notes": "Deterministic recommendation generated by appending a source-review note because the source citation was not found in the current text.",
+            "confidence": 0.75,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-05-18T22:13:49+00:00",
+            "reviewed_at": "2026-08-28T20:03:31-07:00",
             "provider": "anthropic",
-            "model": "claude-opus-4-7",
+            "model": "claude-opus-5",
             "prompt_version": "1.0",
             "token_usage": {
                 "input_tokens": 0,
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_4cacb15551b846954512",
-            "checked_at": "2026-05-18T22:13:50+00:00",
-            "jurisdiction": "global/default",
-            "level": "system",
-            "entity": {
-                "type": "snippet",
-                "topic_key": "fiduciary/business_judgment",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/fiduciary/business_judgment.snippet.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "Community Associations Institute (CAI) best practices",
-                    "consulted_at": "2026-05-18T22:13:49+00:00",
-                    "change_effective_date": "2025-01-01"
-                },
-                {
-                    "citation": "General US nonprofit corporate governance principles",
-                    "consulted_at": "2026-05-18T22:13:49+00:00",
-                    "change_effective_date": "2025-01-01"
                 }
             ],
-            "previous_text": "Directors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the decisions later prove unwise. This protection is commonly called the *business judgment rule*. It does not protect decisions made in bad faith, with a conflict of interest, without reasonable inquiry, or in violation of law or the governing documents.\n",
-            "recommended_text": "Directors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the decisions later prove unwise. This protection is commonly called the *business judgment rule*. It does not protect decisions made in bad faith, with a conflict of interest, without reasonable inquiry, or in violation of law or the governing documents.\n\n_Suggested authority update for this snippet: review against Community Associations Institute (CAI) best practices (effective 2025-01-01)._",
-            "accepted_text": "Directors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the decisions later prove unwise. This protection is commonly called the *business judgment rule*. It does not protect decisions made in bad faith, with a conflict of interest, without reasonable inquiry, or in violation of law or the governing documents.\n\n_Suggested authority update for this snippet: review against Community Associations Institute (CAI) best practices (effective 2025-01-01)._",
-            "risk_classification": "substantive",
-            "confidence": 0.62,
-            "decision": "deferred",
-            "decision_notes": "Deterministic recommendation generated by appending a source-review note because the source citation was not found in the current text.",
-            "reviewed_by": {
+            "applied_at": "2026-08-28T20:03:37-07:00",
+            "applied_by": {
                 "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-05-18T22:13:50+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-7",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
-    "updated_at": "2026-07-17T22:17:13+00:00"
+    "updated_at": "2026-08-28T20:01:01-07:00"
 }
