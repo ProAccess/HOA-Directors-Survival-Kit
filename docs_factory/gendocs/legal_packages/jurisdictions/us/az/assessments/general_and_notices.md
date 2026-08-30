@@ -1,0 +1,9 @@
+Assessments fund our operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend line by line.
+
+Adopt that budget at a properly noticed board meeting and record the vote in the minutes. Arizona's open meeting requirements ({ifThenElse(hasText(assn_type, "Condo"), "A.R.S. § 33-1248", "A.R.S. § 33-1804")}) give members the right to attend and observe, and the minutes become the record that ties each assessment figure to a board action rather than to an administrative decision no one can trace.
+
+Every assessment notice should answer the questions a member will ask: how much, for what period, when it is due, on what authority, and what happens if it is not paid on time. State the due date, late charges, interest, and collection consequences plainly rather than burying them, because those are the terms most often disputed later. When we change the amount or the payment schedule, send notice far enough ahead that owners can adjust their budgets, and use the delivery method our {docs_abbrev} requires.
+
+Keep the paper trail. Retain the adopted budget, the assessment schedule, the notice text, the mailing or email list, and proof of what was sent and when. Members may inspect association financial and corporate records ({ifThenElse(hasText(assn_type, "Condo"), "A.R.S. § 33-1258", "A.R.S. § 33-1805")}), so our ledgers and notices should be accurate and easy to retrieve on request. The same records feed the resale disclosure and payoff information we must furnish when a home sells ({ifThenElse(hasText(assn_type, "Condo"), "A.R.S. § 33-1260", "A.R.S. § 33-1806")}).
+
+Collection efforts fail more often on a defective notice than on the underlying debt, so treat notice discipline as part of collecting, not paperwork after the fact.

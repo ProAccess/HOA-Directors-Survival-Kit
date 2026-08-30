@@ -1,0 +1,9 @@
+Minutes are our official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.
+
+Record the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and the fact that the board met in executive session, described in general terms. For consequential decisions, briefly note what the board relied on — the bid, the reserve study, the professional opinion — because that is what later demonstrates diligence.
+
+Leave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite arguments over accuracy while exposing candid discussion. Never carry executive session content, attorney-client advice, or a member's personal, health, or financial details into open-meeting minutes.
+
+Arizona anchors this practice. Under A.R.S. {ifThenElse(hasText(assn_type, "Condominium"), "§ 33-1248", "§ 33-1804")}, board meetings are open to members, and only enumerated matters may be taken into executive session — legal advice from the association's attorney, pending or contemplated litigation, personal, health, or financial information about a member, employee, or contractor, job performance and compensation of employees, and a member's appeal of a violation. Note that an executive session occurred and the general subject; keep the substance out of the open record.
+
+Under A.R.S. {ifThenElse(hasText(assn_type, "Condominium"), "§ 33-1258", "§ 33-1805")}, minutes are association records that members may examine and copy on request, subject to the statute's limited exceptions and its response deadline. Adopt a consistent format, verify the current statutory text before responding to a records request, and approve minutes at the next regular meeting so our record never falls behind the decisions it documents.

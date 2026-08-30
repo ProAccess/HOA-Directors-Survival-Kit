@@ -1,0 +1,3 @@
+Our governing framework is a hierarchy: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our board-adopted rules. A provision lower on that list cannot override one above it.
+
+So we cannot solve a {docs_abbrev} problem by adopting a rule. Before adopting any rule, we should confirm it is authorized by, and consistent with, the {docs_abbrev} and bylaws. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.

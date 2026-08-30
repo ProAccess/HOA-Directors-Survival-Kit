@@ -1,0 +1,11 @@
+When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it.
+
+Arizona handles resale disclosure through parallel statutes — A.R.S. § 33-1260 for condominiums and § 33-1806 for planned communities — so ours works from {ifThenElse(hasText(assn_type, "Condominium"), "§ 33-1260", "§ 33-1806")}. The seller is responsible for delivering the information to the buyer; our job is to furnish it *within ten days after we receive written notice of the pending sale.* Treat that notice as a clock that has started, not as routine correspondence.
+
+The statement we furnish includes our {docs_name}, bylaws, and rules; the amount of the regular assessment and any unpaid assessments, penalties, or other charges tied to that {dwelling_type}; the name and address of our contact person for the sale; the operating budget and reserve balances; a summary of our insurance coverage; disclosure of pending litigation involving us (other than covered injury or property-damage claims); and any known violation of our documents affecting that {dwelling_type}, including unapproved alterations.
+
+Fees are capped and must be handled through escrow. We may charge no more than $400 in the aggregate for preparing the statement, plus up to $100 for rush service when rush handling is requested and agreed to, and up to $50 for an updated statement or re-inspection. Those amounts are collected at close of escrow, and we may not add other charges for the disclosure. Failing to deliver on time exposes us to a statutory penalty payable to the buyer and can delay or derail the closing.
+
+Accuracy is the other half of the job. A resale statement that contradicts our approved budget, reserve figures, or ledger is difficult to defend once a buyer has relied on it. Before every release, verify the assessment balance and any violation entries against current records.
+
+Make it repeatable: one designated recipient for resale requests, a dated log of what was delivered and to whom, and a standing document set refreshed whenever the budget, rules, or insurance change. When litigation is pending or a violation on the {dwelling_type} is unresolved, have counsel review the wording before we send it.

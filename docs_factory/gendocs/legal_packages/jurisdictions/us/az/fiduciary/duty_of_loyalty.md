@@ -1,0 +1,7 @@
+The duty of loyalty means one thing: the association's interests come ahead of a director's own. It binds every director, including the one whose motives are beyond question.
+
+Conflicts surface more often than boards expect — a director's company bidding on our work, a relative in line for a contract, a claim against the association, a delinquent account while the board sets collection policy, or a proposed rule that affects one director's {dwelling_type} differently.
+
+Arizona law is specific here. When a contract, decision, or other action by or on behalf of the board would benefit a director, or that director's parent, grandparent, spouse, child, or sibling (or a parent or spouse of any of those people), that director must declare the conflict in an open board meeting before any discussion or action on the issue and is prohibited from voting on it. A.R.S. §§ 33-1243, 33-1811. Record the declaration and the abstention in the minutes.
+
+Two companion loyalty obligations round this out: information learned as a director — member financial details, executive session discussion, legal advice — is not ours to use or repeat, and association funds, property, and staff time serve association purposes only. Confirm any stricter procedure in our governing documents before approving an interested transaction.

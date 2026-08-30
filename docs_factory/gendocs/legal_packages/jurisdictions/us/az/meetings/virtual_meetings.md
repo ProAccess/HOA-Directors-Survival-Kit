@@ -1,0 +1,11 @@
+Arizona expressly allows electronic board meetings. Under {ifThenElse(hasText(lowerCase(assn_type), "condo"), "A.R.S. § 33-1248", "A.R.S. § 33-1804")}, our board may hold a *properly noticed* meeting by means of a technological device. That open-meeting statute applies notwithstanding contrary language in our {docs_abbrev} or bylaws, so we do not need a document amendment to meet by video or telephone — though we should still honor any additional procedures our own documents impose.
+
+Open-meeting rights travel with the format. Board meetings and regularly scheduled committee meetings must stay open to members and to anyone a member designates in writing, and those attending must be able to speak at an appropriate point in the deliberations. Choose a platform where attending members can hear everything and be heard. The board may set reasonable time limits on member speakers, and should announce them at the start.
+
+Notice carries extra weight here. Give at least 48 hours' notice of board meetings and put the access details in the notice itself — link, dial-in number, and any passcode — alongside the agenda. For a hybrid meeting, list both the physical location and the electronic access information.
+
+Members may record the open portions of our meetings, and the board may adopt reasonable rules governing that recording. Adopt those rules in advance rather than improvising mid-meeting, and decide deliberately whether the association will record, since recordings create retention and privacy questions.
+
+Executive session belongs on a separate link members cannot join. Recess the open session, move the directors to the closed channel, then return everyone to the open meeting before resuming regular business.
+
+Plan the mechanics before the meeting: roll call, quorum confirmation, how votes are taken and recorded in the minutes, comment management, and what happens if the connection drops. Assign someone other than the chair to monitor the electronic channel so raised hands are not missed.

@@ -150,11 +150,19 @@ function safePath(string $base, string $relative): string|false
     $relative = ltrim($relative, '/');
     $full = $base . '/' . $relative;
     $real = realpath($full);
-    // For files that don't exist yet, check the directory is safe
+    // For files whose directory tree doesn't exist yet (e.g. first Context Entry ever
+    // written for a jurisdiction/category pair), walk up to the nearest existing ancestor
+    // instead of requiring the immediate parent to already exist.
     if ($real === false) {
-        $dir = realpath(dirname($full));
-        if ($dir === false) return false;
-        $real = $dir . '/' . basename($full);
+        $dir = dirname($full);
+        $tailParts = [basename($full)];
+        while (($existingDir = realpath($dir)) === false) {
+            $parent = dirname($dir);
+            if ($parent === $dir) return false; // reached filesystem root without an existing ancestor
+            $tailParts[] = basename($dir);
+            $dir = $parent;
+        }
+        $real = $existingDir . '/' . implode('/', array_reverse($tailParts));
     }
     // Must start with base
     $realBase = realpath($base);
@@ -3179,6 +3187,23 @@ function checkRunMatchesCurrentEntryText(array $run): bool
 }
 
 /**
+ * True if a topic key falls within the given scope filters (empty filters match
+ * everything). Shared by the record-preservation logic in `runSourceValidityCheck`
+ * and the progress-count helpers below, so "in scope" means the same thing in both
+ * places.
+ */
+function topicKeyMatchesScope(string $topicKey, string $topicKeyFilter, string $categoryFilter): bool
+{
+    if ($topicKeyFilter !== '') {
+        return $topicKey === $topicKeyFilter;
+    }
+    if ($categoryFilter !== '' && $categoryFilter !== 'all') {
+        return str_starts_with($topicKey, $categoryFilter . '/');
+    }
+    return true;
+}
+
+/**
  * Count distinct topic keys that have a synthesis-stage record. This is the
  * meaningful "completed" unit for progress reporting: a 'verify all' run can
  * accumulate far more total records than topics (one evidence record per
@@ -3186,8 +3211,13 @@ function checkRunMatchesCurrentEntryText(array $run): bool
  * count($records) is NOT a valid "completed" number against total topic
  * count and can exceed it (e.g. "234/38"). Distinct synthesized topics is
  * always <= the total topic count.
+ *
+ * $records may include topics preserved from OTHER scopes (categories/topic_keys)
+ * carried forward from a prior run — see runSourceValidityCheck's record
+ * preservation — so $topicKeyFilter/$categoryFilter restrict the count to the
+ * current request's scope, or progress would show e.g. "8 of 2 synthesized".
  */
-function countDistinctSynthesizedTopics(array $records): int
+function countDistinctSynthesizedTopics(array $records, string $topicKeyFilter = '', string $categoryFilter = ''): int
 {
     $topics = [];
     foreach ($records as $r) {
@@ -3196,6 +3226,7 @@ function countDistinctSynthesizedTopics(array $records): int
         if ($stage !== 'synthesis') continue;
         $topicKey = trim((string)($r['entity']['topic_key'] ?? ''));
         if ($topicKey === '') continue;
+        if (!topicKeyMatchesScope($topicKey, $topicKeyFilter, $categoryFilter)) continue;
         $topics[$topicKey] = true;
     }
     return count($topics);
@@ -3204,9 +3235,10 @@ function countDistinctSynthesizedTopics(array $records): int
 /**
  * Count distinct topic keys that have at least one evidence-stage record.
  * Used as the "completed" number for evidence_only (source relevance check)
- * runs, which deliberately never create synthesis records.
+ * runs, which deliberately never create synthesis records. See
+ * countDistinctSynthesizedTopics() for why the scope filters matter.
  */
-function countDistinctTopicsWithEvidence(array $records): int
+function countDistinctTopicsWithEvidence(array $records, string $topicKeyFilter = '', string $categoryFilter = ''): int
 {
     $topics = [];
     foreach ($records as $r) {
@@ -3215,6 +3247,7 @@ function countDistinctTopicsWithEvidence(array $records): int
         if ($stage !== 'evidence') continue;
         $topicKey = trim((string)($r['entity']['topic_key'] ?? ''));
         if ($topicKey === '') continue;
+        if (!topicKeyMatchesScope($topicKey, $topicKeyFilter, $categoryFilter)) continue;
         $topics[$topicKey] = true;
     }
     return count($topics);
@@ -3341,7 +3374,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $activityRun['status'] = 'running';
         $activityRun['records'] = $records;
         $activityRun['record_count'] = count($records);
-        $activityRun['completed_count'] = countDistinctSynthesizedTopics($records);
+        $activityRun['completed_count'] = countDistinctSynthesizedTopics($records, $topicKeyFilter, $category);
         $activityRun['total_count'] = count($inv);
         $activityRun['current_activity'] = [
             'stage' => 'evidence',
@@ -3444,7 +3477,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             $evidenceOnlyRun['status'] = 'running';
             $evidenceOnlyRun['records'] = $records;
             $evidenceOnlyRun['record_count'] = count($records);
-            $evidenceOnlyRun['completed_count'] = countDistinctTopicsWithEvidence($records);
+            $evidenceOnlyRun['completed_count'] = countDistinctTopicsWithEvidence($records, $topicKeyFilter, $category);
             $evidenceOnlyRun['total_count'] = count($inv);
             $evidenceOnlyRun['current_activity'] = [
                 'stage' => 'evidence',
@@ -3470,7 +3503,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $synthesizingRun['status'] = 'running';
         $synthesizingRun['records'] = $records;
         $synthesizingRun['record_count'] = count($records);
-        $synthesizingRun['completed_count'] = countDistinctSynthesizedTopics($records);
+        $synthesizingRun['completed_count'] = countDistinctSynthesizedTopics($records, $topicKeyFilter, $category);
         $synthesizingRun['total_count'] = count($inv);
         $synthesizingRun['current_activity'] = [
             'stage' => 'synthesis',
@@ -3547,7 +3580,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $currentRun['status'] = 'running';
         $currentRun['records'] = $records;
         $currentRun['record_count'] = count($records);
-        $currentRun['completed_count'] = countDistinctSynthesizedTopics($records);
+        $currentRun['completed_count'] = countDistinctSynthesizedTopics($records, $topicKeyFilter, $category);
         $currentRun['total_count'] = count($inv);
         $currentRun['current_activity'] = [
             'stage' => 'synthesis',
@@ -4672,28 +4705,29 @@ switch ($action) {
 
             $records = [];
             $supersededRecords = [];
-            if ($forceRun && !empty($previousRunSnapshot['records']) && is_array($previousRunSnapshot['records'])) {
+            // Always carry forward records outside THIS run's scope, not just for force/
+            // single-source runs — otherwise a normal Generate for one category silently wipes
+            // out records from a prior category (e.g. sequential multi-select Generate calls,
+            // which reuse the same jurisdiction+layer check-run file one category at a time).
+            if (!empty($previousRunSnapshot['records']) && is_array($previousRunSnapshot['records'])) {
                 foreach ($previousRunSnapshot['records'] as $existingRecord) {
                     if (!is_array($existingRecord)) continue;
                     $existingStage = strtolower(trim((string)($existingRecord['record_stage'] ?? 'synthesis')));
                     $existingTopicKey = trim((string)($existingRecord['entity']['topic_key'] ?? ''));
                     $existingContextKey = normalizeContextKey((string)($existingRecord['context_key'] ?? ''));
-                    $isInForcedScope = $existingStage === 'synthesis'
+                    $existingRecordSourceIndex = isset($existingRecord['source_index']) && is_numeric($existingRecord['source_index']) ? (int)$existingRecord['source_index'] : null;
+                    $isInCurrentScope = $existingStage === 'synthesis'
                         && $existingContextKey === $contextKey
                         && ($topicKey === '' || $existingTopicKey === $topicKey)
-                        && ($scopeCategory === 'all' || str_starts_with($existingTopicKey, $scopeCategory . '/'));
+                        && ($scopeCategory === 'all' || str_starts_with($existingTopicKey, $scopeCategory . '/'))
+                        && (!(!$verifyAll && $sourceIndex !== null) || $existingRecordSourceIndex === $sourceIndex);
 
-                    if ($isInForcedScope) {
-                        $supersededRecords[] = $existingRecord;
-                    } else {
-                        $records[] = $existingRecord;
-                    }
-                }
-            } elseif (!$verifyAll && $sourceIndex !== null && !empty($previousRunSnapshot['records']) && is_array($previousRunSnapshot['records'])) {
-                foreach ($previousRunSnapshot['records'] as $existingRecord) {
-                    if (!is_array($existingRecord)) continue;
-                    $existingRecordSourceIndex = isset($existingRecord['source_index']) && is_numeric($existingRecord['source_index']) ? (int)$existingRecord['source_index'] : null;
-                    if ($existingRecordSourceIndex === $sourceIndex) {
+                    if ($isInCurrentScope) {
+                        // Regenerated fresh below; force runs feed the prior text back in as
+                        // "previous text" for comparison, normal runs just recreate it.
+                        if ($forceRun) {
+                            $supersededRecords[] = $existingRecord;
+                        }
                         continue;
                     }
                     $records[] = $existingRecord;
@@ -4734,8 +4768,8 @@ switch ($action) {
             $run = $existingRun;
             $run['record_count'] = count($records);
             $run['completed_count'] = ($runMode === 'evidence_only')
-                ? countDistinctTopicsWithEvidence($records)
-                : countDistinctSynthesizedTopics($records);
+                ? countDistinctTopicsWithEvidence($records, $topicKey, $scopeCategory)
+                : countDistinctSynthesizedTopics($records, $topicKey, $scopeCategory);
             $run['total_count'] = $totalCount > 0 ? $totalCount : count($records);
             $run['records'] = $records;
             unset($run['current_activity']);
@@ -4822,7 +4856,9 @@ switch ($action) {
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
             $decisionFilter = trim((string)($params['decision'] ?? ''));
             $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
-            $limit = max(1, min(500, (int)($params['limit'] ?? 200)));
+            // Only caps supplementary evidence-stage records (see below) — synthesis-stage
+            // records, the actionable review content, are never truncated by this value.
+            $limit = max(1, min(5000, (int)($params['limit'] ?? 300)));
 
             if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
 
@@ -4895,9 +4931,26 @@ switch ($action) {
                     return (($r['decision'] ?? '') === $decisionFilter);
                 }));
             }
-            if (count($records) > $limit) {
-                $records = array_slice($records, 0, $limit);
+            // Synthesis records are the actionable review content and must NEVER be silently
+            // truncated — a jurisdiction with many local subdivisions/topics can legitimately
+            // have far more than any fixed page size, and an operator who generated text has no
+            // way to know it was hidden unless told. Evidence records are supplementary
+            // read-only reference data (collapsed by default in the UI) and CAN be capped
+            // safely; only they are subject to $limit. Split first, so an evidence backlog never
+            // even has the chance to crowd out synthesis records the way a single combined
+            // array_slice() used to.
+            $synthesisRecords = array_values(array_filter($records, static function ($r) {
+                return strtolower(trim((string)($r['record_stage'] ?? 'synthesis'))) !== 'evidence';
+            }));
+            $evidenceRecords = array_values(array_filter($records, static function ($r) {
+                return strtolower(trim((string)($r['record_stage'] ?? 'synthesis'))) === 'evidence';
+            }));
+            $evidenceTotal = count($evidenceRecords);
+            $evidenceTruncated = $evidenceTotal > $limit;
+            if ($evidenceTruncated) {
+                $evidenceRecords = array_slice($evidenceRecords, 0, $limit);
             }
+            $records = array_merge($synthesisRecords, $evidenceRecords);
 
             jsonExit([
                 'exists' => true,
@@ -4908,6 +4961,9 @@ switch ($action) {
                 'record_count' => (int)($run['record_count'] ?? count($records)),
                 'processed_count' => (int)($run['completed_count'] ?? count($records)),
                 'total_count' => (int)($run['total_count'] ?? count($records)),
+                'evidence_truncated' => $evidenceTruncated,
+                'evidence_total' => $evidenceTotal,
+                'evidence_returned' => count($evidenceRecords),
                 'jurisdiction' => $jKey,
                 'level' => $layer,
                 'category' => $run['category'] ?? '',

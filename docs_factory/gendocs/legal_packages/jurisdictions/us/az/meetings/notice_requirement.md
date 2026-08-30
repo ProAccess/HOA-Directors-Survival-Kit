@@ -1,0 +1,11 @@
+Board meeting notice in Arizona is a short deadline, and it is not flexible. Under A.R.S. {ifThenElse(hasText(assn_type, "Condo"), "§ 33-1248", "§ 33-1804")}, notice of each board meeting must be given to members at least *48 hours* before the meeting, by newsletter, conspicuous posting, or any other reasonable means the board determines. Where our {docs_abbrev} or bylaws call for longer notice or a specific delivery method, the stricter requirement controls.
+
+Two practical points keep us out of trouble. First, pick a delivery method the board has actually adopted and can repeat — a posting location, an email list, the community website, or a newsletter — rather than whatever is convenient that week. Second, count the 48 hours backward from the meeting start time, not from the day of the meeting, and build in a cushion so a late-breaking agenda item never squeezes the notice period.
+
+Although the statute does not dictate the content of board meeting notice, sound practice is to state the date, time, and place — or the electronic access information for a meeting held by technological means — and to circulate the agenda with it. Members are entitled to attend and to speak at an appropriate time, and an advance agenda makes that right meaningful and our meetings shorter.
+
+Emergency meetings are the narrow exception. The board may call one to discuss business or take action that cannot wait the required 48 hours. When we use that route, the minutes must state the reason that necessitated the emergency meeting, and those minutes are read and approved at the next regularly scheduled board meeting.
+
+Keep proof. A dated copy of the notice and agenda, a photo of the posting or a record of the email or newsletter distribution, and the meeting minutes together answer nearly every later challenge.
+
+Notice for membership meetings runs on a different and usually longer schedule set by our bylaws, so confirm those requirements separately before calling an annual or special meeting.

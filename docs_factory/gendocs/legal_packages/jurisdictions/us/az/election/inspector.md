@@ -1,0 +1,9 @@
+Someone impartial must run our election. Depending on our governing documents, the role may be called an inspector of elections, an election committee, or an administrator, but the function is the same: take custody of ballots, verify voter eligibility, resolve routine challenges, supervise the count, and report the result.
+
+Independence is the point. Whoever handles and counts ballots should not be a candidate, a director standing for election, or a person under a candidate's direct control. Our manager, our accountant, a committee of non-candidate volunteers, or a professional election service can each be appropriate, depending on the size and temperature of the election.
+
+Start with our own documents. Check whether our {docs_abbrev} or bylaws already define who may serve and what that person must do; where they are silent, the board should adopt written procedures before the appointment is made. Put the duties in writing: who holds the ballots and where, how eligibility is verified against the membership roster, how challenges are decided, who may observe the count, how a tie is resolved, and how results are certified and entered in the minutes.
+
+Build the procedures around Arizona's ballot rules for association voting (A.R.S. §§ 33-1250 and 33-1812), including the handling of absentee ballots, so the inspector's instructions match what the statute expects of the association.
+
+Treat ballots, envelopes, tally sheets, and the certification as association records subject to member inspection rights (A.R.S. §§ 33-1258 and 33-1805), and retain them for at least a year, or longer if our documents or retention policy require. Where our {docs_abbrev} is stricter than the statute, follow our documents.

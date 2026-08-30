@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/co",
-    "jurisdiction_label": "United States — Colorado",
+    "jurisdiction_label": "United States \u2014 Colorado",
     "version": "0.1",
     "effective_date": "2026-05-30",
     "last_verified": "",
     "next_review_due": "",
     "sources": [
         {
-            "citation": "C.R.S. §§ 38-33.3-302, 38-33.3-209.5, 38-33.3-123",
+            "citation": "C.R.S. \u00a7\u00a7 38-33.3-302, 38-33.3-209.5, 38-33.3-123",
             "url": "https://leg.colorado.gov/colorado-revised-statutes",
-            "last_verified": "2026-05-31T02:15:55+00:00",
-            "last_change_check": "2026-05-31T02:15:55+00:00",
+            "last_verified": "2026-08-29T17:52:53-07:00",
+            "last_change_check": "2026-08-29T17:52:53-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
             "topic_keys": [
@@ -20,10 +20,10 @@
             ]
         },
         {
-            "citation": "C.R.S. §§ 38-33.3-316, 38-33.3-209.4, 38-33.3-317",
+            "citation": "C.R.S. \u00a7\u00a7 38-33.3-316, 38-33.3-209.4, 38-33.3-317",
             "url": "https://leg.colorado.gov/colorado-revised-statutes",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:52:53-07:00",
+            "last_change_check": "2026-08-29T17:52:53-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
             "topic_keys": [
@@ -33,10 +33,10 @@
             ]
         },
         {
-            "citation": "C.R.S. §§ 38-33.3-302, 38-33.3-303, 38-33.3-209.5",
+            "citation": "C.R.S. \u00a7\u00a7 38-33.3-302, 38-33.3-303, 38-33.3-209.5",
             "url": "https://leg.colorado.gov/colorado-revised-statutes",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:52:53-07:00",
+            "last_change_check": "2026-08-29T17:52:53-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
             "topic_keys": [
@@ -46,10 +46,10 @@
             ]
         },
         {
-            "citation": "C.R.S. §§ 38-33.3-317, 38-33.3-209.4, 38-33.3-316",
+            "citation": "C.R.S. \u00a7\u00a7 38-33.3-317, 38-33.3-209.4, 38-33.3-316",
             "url": "https://leg.colorado.gov/colorado-revised-statutes",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:52:53-07:00",
+            "last_change_check": "2026-08-29T17:52:53-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
             "topic_keys": [
@@ -58,10 +58,10 @@
             ]
         },
         {
-            "citation": "C.R.S. §§ 38-33.3-308, 38-33.3-310, 38-33.3-310.5",
+            "citation": "C.R.S. \u00a7\u00a7 38-33.3-308, 38-33.3-310, 38-33.3-310.5",
             "url": "https://leg.colorado.gov/colorado-revised-statutes",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:52:53-07:00",
+            "last_change_check": "2026-08-29T17:52:53-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
             "topic_keys": [
@@ -73,10 +73,10 @@
             ]
         },
         {
-            "citation": "C.R.S. §§ 38-33.3-123, 38-33.3-209.5, 38-33.3-302",
+            "citation": "C.R.S. \u00a7\u00a7 38-33.3-123, 38-33.3-209.5, 38-33.3-302",
             "url": "https://leg.colorado.gov/colorado-revised-statutes",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:52:53-07:00",
+            "last_change_check": "2026-08-29T17:52:53-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
             "topic_keys": [
@@ -87,10 +87,10 @@
             ]
         },
         {
-            "citation": "C.R.S. §§ 38-33.3-303, 38-33.3-302, 38-33.3-209.5",
+            "citation": "C.R.S. \u00a7\u00a7 38-33.3-303, 38-33.3-302, 38-33.3-209.5",
             "url": "https://leg.colorado.gov/colorado-revised-statutes",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:52:53-07:00",
+            "last_change_check": "2026-08-29T17:52:53-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
             "topic_keys": [
@@ -102,10 +102,10 @@
             ]
         },
         {
-            "citation": "C.R.S. §§ 38-33.3-308, 38-33.3-310, 38-33.3-317",
+            "citation": "C.R.S. \u00a7\u00a7 38-33.3-308, 38-33.3-310, 38-33.3-317",
             "url": "https://leg.colorado.gov/colorado-revised-statutes",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:52:53-07:00",
+            "last_change_check": "2026-08-29T17:52:53-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
             "topic_keys": [
@@ -117,10 +117,10 @@
             ]
         },
         {
-            "citation": "C.R.S. §§ 38-33.3-209.4, 38-33.3-317, 38-33.3-316",
+            "citation": "C.R.S. \u00a7\u00a7 38-33.3-209.4, 38-33.3-317, 38-33.3-316",
             "url": "https://leg.colorado.gov/colorado-revised-statutes",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:52:53-07:00",
+            "last_change_check": "2026-08-29T17:52:53-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
             "topic_keys": [
@@ -130,10 +130,10 @@
             ]
         },
         {
-            "citation": "C.R.S. §§ 38-33.3-209.5, 38-33.3-302, 38-33.3-123",
+            "citation": "C.R.S. \u00a7\u00a7 38-33.3-209.5, 38-33.3-302, 38-33.3-123",
             "url": "https://leg.colorado.gov/colorado-revised-statutes",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:52:53-07:00",
+            "last_change_check": "2026-08-29T17:52:53-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for CO; section citations mapped to CCIOA with official Colorado portal entry URL retained for stability.",
             "topic_keys": [

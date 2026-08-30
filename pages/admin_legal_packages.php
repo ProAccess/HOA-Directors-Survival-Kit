@@ -1456,7 +1456,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     <option value="topic">Topic</option>
                                     <option value="topic_key">Topic/Subtopic</option>
                                 </select>
-                                <select id="ecSynthesisTarget" class="form-control form-control-sm" style="width:240px;display:none">
+                                <select id="ecSynthesisTarget" class="form-control form-control-sm" style="width:280px;display:none" multiple size="4" title="Hold Cmd (Mac) or Ctrl (Windows) and click to select multiple, or Shift-click for a range.">
                                     <option value="">Select…</option>
                                 </select>
                                 <div class="d-flex align-items-center border rounded" style="gap:8px;padding:4px 8px;background:#fff" title="Choose which jurisdiction level(s) to generate text for. Defaults are based on the 'Specific jurisdiction:' selection below.">
@@ -1482,6 +1482,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 </button>
                                 <button class="btn btn-sm btn-outline-secondary" id="ecBtnToggleLanguageReview" title="Show or hide the review panel with recommended text, decisions, and apply controls for this jurisdiction." onclick="_ecToggleLanguageReview()">
                                     <i class="fa fa-list"></i> View Language Review
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary" id="ecBtnViewSynthesisAuditLog" title="Open the Audit Log tab filtered to this jurisdiction to see every Generate request and its result, including runs whose records are not currently visible in the review panel." onclick="_ecViewAuditLogForJurisdiction()">
+                                    <i class="fa fa-history"></i> View Audit Log
                                 </button>
                             </div>
                         </div>
@@ -2645,7 +2648,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             ecEditAuthorLevel: 'Toggle between editing the shared system baseline and creating or updating your personal author-layer override.',
             ecAIReview: 'When enabled, opening a content cell starts with an AI review before you edit. Normally, this is unnecessary if you already have generated jurisdiction-aligned language for that topic/subtopic.',
             ecSynthesisScope: 'Choose whether to generate language for all Topic/Subtopics, one Topic, or one specific Topic/Subtopic.',
-            ecSynthesisTarget: 'Select the Topic or Topic/Subtopic to generate when scope is not All.',
+            ecSynthesisTarget: 'Select one or more Topics or Topic/Subtopics to generate when scope is not All. Hold Cmd (Mac) or Ctrl (Windows) and click to select multiple, or Shift-click for a range.',
             btnAIRefreshStatus: 'Reload the AI provider and connection status.',
             btnAITestConnection: 'Run a live connection test against the AI provider.',
             sourcesLayer: 'Choose whether you are viewing the system base or the author override layer.',
@@ -3604,8 +3607,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _bindCheckboxPref('ecLevelSpecific');
             _bindCheckboxPref('ecLevelUsDefault');
             _bindCheckboxPref('ecLevelGlobalDefault');
+            // Restored inside _ecSyncSynthesisLevelCheckboxes (runs on jurisdiction load/change),
+            // not via _restoreCheckboxPref, since that sync also owns the N/A-disable logic.
+            _bindCheckboxPref('ecSynthLevelSpecific');
+            _bindCheckboxPref('ecSynthLevelUsDefault');
+            _bindCheckboxPref('ecSynthLevelGlobalDefault');
             _bindValuePref('ecSynthesisScope');
-            _bindValuePref('ecSynthesisTarget');
+            _bindMultiSelectPref('ecSynthesisTarget');
             _bindValuePref('sourcesLayer');
             _bindValuePref('sourcesFilter', 'sourcesFilter', 'input');
             _bindValuePref('occCacheTemplateFilter', 'occCacheTemplateFilter', 'input');
@@ -3880,6 +3888,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return '';
         }
 
+        // 0..1 fraction of the CURRENT category/topic_key run only (not the whole
+        // multi-level/multi-topic batch); NaN/±Infinity/out-of-range are clamped to 0.
+        function _synthesisProgressFraction(processed, total, scopeMeta = null) {
+            const expected = Number(scopeMeta && scopeMeta.expected_total || 0);
+            const effectiveTotal = expected > 0 ? expected : total;
+            if (!Number.isFinite(processed) || !Number.isFinite(effectiveTotal) || effectiveTotal <= 0) return 0;
+            return Math.max(0, Math.min(1, processed / effectiveTotal));
+        }
+
+        // Thin inline progress bar; no new CSS classes needed since it is fully inline-styled
+        // to match the ticker's ad hoc markup elsewhere in this file.
+        function _renderProgressBar(fraction, color = '#8b5e3c') {
+            const pct = Math.round(Math.max(0, Math.min(1, Number(fraction) || 0)) * 100);
+            return '<div style="background:#e9e2d8;border-radius:3px;height:6px;overflow:hidden;margin-top:3px">' +
+                '<div style="background:' + color + ';height:100%;width:' + pct + '%;transition:width 0.3s ease"></div>' +
+                '</div>';
+        }
+
         function _phaseLabelFromActivity(mode, progress, sourceLabel) {
             const activity = progress && progress.current_activity;
             const topicKey = (activity && typeof activity === 'object') ? String(activity.topic_key || '').trim() : '';
@@ -3921,6 +3947,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 'Starting synthesis…' : phase;
             lines.push(escapeHtml(phaseText) + ' · ' + _formatElapsed(elapsed) + ' elapsed');
 
+            // Overall batch progress bar: how far through the whole multi-level/multi-topic
+            // Generate run we are, counting the current run's own internal progress as a
+            // fractional contribution so the bar advances smoothly instead of jumping once per
+            // level/topic. Only shown when there is actually more than one run in the batch.
+            const batch = opLabel ? _ecSynthesisBatch : null;
+            if (batch && Number(batch.runTotal) > 1) {
+                const currentRunFraction = progress ?
+                    _synthesisProgressFraction(Number(progress.processed_count || 0), Number(progress.total_count || 0), scopeMeta) :
+                    0;
+                const batchFraction = ((Number(batch.runIndex) - 1) + currentRunFraction) / Number(batch.runTotal);
+                lines.push('<span class="text-muted">Overall: run ' + batch.runIndex + ' of ' + batch.runTotal + '</span>' +
+                    _renderProgressBar(batchFraction, '#d29a52'));
+            }
+
             if (progress) {
                 const processed = Number(progress.processed_count || 0);
                 const total = Number(progress.total_count || 0);
@@ -3936,7 +3976,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (progressLine) meta.push(progressLine);
                 if (stageParts.length) meta.push(stageParts.join(' · '));
                 if (meta.length) {
-                    lines.push('<span class="text-muted">' + escapeHtml(meta.join(' · ')) + '</span>');
+                    lines.push('<span class="text-muted">' + escapeHtml(meta.join(' · ')) + '</span>' +
+                        (progressLine ? _renderProgressBar(_synthesisProgressFraction(processed, total, scopeMeta)) : ''));
                 }
             }
 
@@ -4166,8 +4207,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // status in the Topics tab rather than the Sources tab's ticker
             // elements.
             const batch = _ecSynthesisBatch;
-            const batchText = (batch && Number(batch.total) > 1) ?
-                (' \u2014 jurisdiction level ' + batch.index + ' of ' + batch.total + ': ' + (batch.label || jKey)) : '';
+            const batchParts = [];
+            if (batch && Number(batch.levelTotal) > 1) {
+                batchParts.push('Level ' + batch.levelIndex + ' of ' + batch.levelTotal + ' (' + (batch.levelLabel || jKey) + ')');
+            }
+            if (batch && Number(batch.targetTotal) > 1) {
+                batchParts.push('Item ' + batch.targetIndex + ' of ' + batch.targetTotal);
+            }
+            const batchText = batchParts.length ? (' \u2014 ' + batchParts.join(' \u00b7 ')) : '';
             const opLabel = (scopeLabel ? ('Generating jurisdiction-aligned language (' + scopeLabel + ')') : 'Generating jurisdiction-aligned language') + batchText;
             _setCheckRunning(jKey, running, 'all', null, {
                 skipVerifyButtons: true,
@@ -5050,10 +5097,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // Evidence Review section (collapsible, default collapsed)
             const relevantEvidenceRecords = filteredEvidenceRecords.filter(ev => !!(ev?.source_evidence?.is_relevant));
             const relevantSourcesCount = relevantEvidenceRecords.length;
+            // Only evidence records (supplementary, read-only) can ever be capped by the server;
+            // synthesis records — the actionable review content — are never truncated. Surface it
+            // plainly rather than silently dropping records the operator has no way to notice.
+            const evidenceTruncatedNote = run.evidence_truncated ?
+                ('<div class="text-warning" style="font-size:0.82em;margin-top:4px"><i class="fa fa-exclamation-triangle"></i> Showing ' +
+                    Number(run.evidence_returned || 0) + ' of ' + Number(run.evidence_total || 0) +
+                    ' evidence records (server display limit). Synthesis/review records above are never limited.</div>') : '';
             h += '<div class="border rounded p-2 mb-2" style="background:#fff7ec">' +
                 '<div style="cursor:pointer;user-select:none" onclick="const evt = document.getElementById(\'evidence-' + safeId + '\'); evt.style.display = evt.style.display === \'none\' ? \'block\' : \'none\'; const caret = event.currentTarget.querySelector(\'i.fa\'); if (caret) caret.classList.toggle(\'fa-caret-right\'); caret.classList.toggle(\'fa-caret-down\');">' +
                 '<i class="fa fa-caret-right" style="margin-right:6px"></i><span class="font-weight-bold">Evidence Review</span> <span class="text-muted" style="font-size:0.9em">[' + relevantSourcesCount + ' relevant sources]</span>' +
                 '</div>' +
+                evidenceTruncatedNote +
                 '<div id="evidence-' + safeId + '" style="display:none;margin-top:8px">' +
                 '<div class="text-muted" style="font-size:0.82em;margin-bottom:6px">Source relevance records are read-only evidence traces. For each topic, each source was checked for relevance. They are not written back to Context Entry files.</div>';
 
@@ -5441,7 +5496,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '\n\n' + preview.skipped_count + ' record(s) skipped: ' +
                     preview.skipped.map(s => s.topic_key + ' — ' + s.reason).join('; ') :
                     '';
-                alert('No accepted records are ready to apply.' + skippedMsg);
+                const errorMsg = preview.error_count > 0 ?
+                    '\n\n' + preview.error_count + ' record(s) failed: ' +
+                    preview.errors.map(e => e.topic_key + ' — ' + e.reason).join('; ') :
+                    '';
+                alert('No accepted records are ready to apply.' + skippedMsg + errorMsg);
                 return;
             }
 
@@ -5486,11 +5545,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 alert(summary);
             }
 
-            // Reload check results and jurisdiction body to reflect version bump.
+            // Reload check results and jurisdiction body to reflect version bump, and refresh
+            // the Jurisdiction Context Entries grid so the newly-activated file's content
+            // indicator appears without requiring a manual reload of the Topics tab.
             // Keep this separate so a refresh issue does not masquerade as apply failure.
             try {
                 await _loadCheckResults(jKey, true);
                 await _loadJurisdictionSources(jKey);
+                const gridJKey = String(_ecState.jurisdiction || jKey || '').trim();
+                if (gridJKey) await ecLoadContentGrid(gridJKey);
             } catch (refreshErr) {
                 const details = String(refreshErr && refreshErr.message ? refreshErr.message : '').trim();
                 alert('Accepted changes were applied, but the Sources view did not refresh automatically.\n\n' +
@@ -6419,7 +6482,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     layer,
                     context_key: _getCheckContextKey(jKey),
                     decision,
-                    limit: 200
+                    limit: 1000
                 });
                 state.checkPanelRecords = data.records || [];
                 _renderCheckPanelContent(jKey);
@@ -6466,7 +6529,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     jurisdiction: jKey,
                     layer,
                     context_key: requestedContextKey,
-                    limit: 200
+                    limit: 1000
                 });
 
                 // If no results are found for the current context key (common after
@@ -7001,7 +7064,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 jurisdiction: jKey,
                                 layer,
                                 context_key: _getCheckContextKey(jKey),
-                                limit: 200
+                                limit: 1000
                             });
                             if (existing && existing.exists && Array.isArray(existing.records) && existing.records.length > 0) {
                                 state.checkRun = existing;
@@ -10187,7 +10250,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return levels;
         }
 
-        function _ecToggleReviewLevel(jKey, forceExpanded) {
+        // Clicking a section header only toggles CSS display — it must also make sure that
+        // level's panel content has actually been loaded at least once, since a level the
+        // operator never opened via "View Language Review" or "Generate" this session has an
+        // empty, never-populated panel underneath (expanding it would otherwise reveal nothing).
+        async function _ecToggleReviewLevel(jKey, forceExpanded) {
             const safeId = _safeId(jKey);
             const body = document.getElementById('ec-review-body-' + safeId);
             const caret = document.getElementById('ec-review-caret-' + safeId);
@@ -10196,6 +10263,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             body.style.display = expand ? 'block' : 'none';
             caret.classList.toggle('fa-caret-right', !expand);
             caret.classList.toggle('fa-caret-down', expand);
+            if (expand) {
+                const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+                if (!state.checkRun) {
+                    await _ecEnsureLanguageSynthesisScaffolding(jKey);
+                    await _showCheckPanel(jKey, false);
+                    _ecUpdateReviewLevelSummary(jKey);
+                }
+            }
         }
 
         function _ecSetSynthesisOutcome(jKey, outcome) {
@@ -10354,17 +10429,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             for (const level of levels) {
                 const state = _srcAccordionState[level.key] || (_srcAccordionState[level.key] = {});
                 state.reviewSummaryMode = source;
-                const outcome = _ecSynthesisOutcome(level.key);
-                const cachedOnly = source === 'generate' && outcome && outcome.reasonCode === 'cached_result';
-                if (cachedOnly) {
-                    const info = _ecUpdateReviewLevelSummary(level.key, source);
-                    _ecToggleReviewLevel(level.key, false);
-                    continue;
-                }
+                // A cached ("no new AI request") outcome means nothing changed on THIS call, but
+                // an already-accepted record from a prior run may still be sitting there unread
+                // and not yet activated. Always load/scaffold the panel so that record is visible
+                // and actionable; only the auto-open/summary noise is suppressed for cache hits.
                 await _ecEnsureLanguageSynthesisScaffolding(level.key);
                 await _showCheckPanel(level.key, false);
                 const info = _ecUpdateReviewLevelSummary(level.key, source);
-                const shouldOpen = info.needsAttention && !cachedOnly;
+                const shouldOpen = info.needsAttention;
                 _ecToggleReviewLevel(level.key, shouldOpen);
                 if (shouldOpen) {
                     anyNeedsAttention = true;
@@ -10417,15 +10489,29 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return String(document.getElementById('ecSynthesisScope')?.value || 'all').trim();
         }
 
-        function _ecCurrentSynthesisTarget() {
-            return String(document.getElementById('ecSynthesisTarget')?.value || '').trim();
+        // Multi-select: the operator can Cmd/Ctrl-click (or Shift-click for a range) to pick
+        // several Topics or Topic/Subtopics at once instead of running Generate once per item.
+        function _ecCurrentSynthesisTargets() {
+            const el = document.getElementById('ecSynthesisTarget');
+            if (!el) return [];
+            return Array.from(el.selectedOptions || [])
+                .map(o => String(o.value || '').trim())
+                .filter(Boolean);
         }
 
-        function _ecSynthesisScopeLabel(scope, target) {
+        function _ecSynthesisScopeLabel(scope, targets) {
             const s = String(scope || 'all').trim();
-            const t = String(target || '').trim();
-            if (s === 'topic') return t ? ('Topic: ' + t) : 'Topic';
-            if (s === 'topic_key') return t ? ('Topic/Subtopic: ' + t) : 'Topic/Subtopic';
+            const list = Array.isArray(targets) ? targets.filter(Boolean) : (String(targets || '').trim() ? [String(targets).trim()] : []);
+            if (s === 'topic') {
+                if (list.length === 0) return 'Topic';
+                if (list.length === 1) return 'Topic: ' + list[0];
+                return list.length + ' Topics: ' + list.join(', ');
+            }
+            if (s === 'topic_key') {
+                if (list.length === 0) return 'Topic/Subtopic';
+                if (list.length === 1) return 'Topic/Subtopic: ' + list[0];
+                return list.length + ' Topic/Subtopics: ' + list.join(', ');
+            }
             return 'All Topic/Subtopics';
         }
 
@@ -10451,41 +10537,39 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             targetSel.style.display = '';
-            const current = String(targetSel.value || _getAdminPref('ecSynthesisTarget', '') || '');
+            const currentSelected = _ecCurrentSynthesisTargets();
+            const storedTargets = Array.isArray(_getAdminPref('ecSynthesisTarget', null)) ? _getAdminPref('ecSynthesisTarget', []) : [];
+            const wanted = new Set((currentSelected.length ? currentSelected : storedTargets).map(v => String(v || '')));
 
             if (scope === 'topic') {
                 const topics = Array.from(new Set(rows.map(r => String(r?.category || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
-                let html = '<option value="">Select topic…</option>';
+                let html = '';
                 for (const t of topics) {
-                    const sel = (t === current) ? ' selected' : '';
-                    html += '<option value="' + escapeHtml(t) + '"' + sel + '>' + escapeHtml(t) + '</option>';
+                    html += '<option value="' + escapeHtml(t) + '"' + (wanted.has(t) ? ' selected' : '') + '>' + escapeHtml(t) + '</option>';
                 }
                 targetSel.innerHTML = html;
-                if (current) targetSel.value = current;
-                const selectedTopic = String(targetSel.value || '').trim();
-                if (!selectedTopic) {
-                    setSummary('Scope: Topic (select one topic)');
+                const selectedTopics = _ecCurrentSynthesisTargets();
+                if (selectedTopics.length === 0) {
+                    setSummary('Scope: Topic (select one or more topics)');
                 } else {
-                    const topicCount = rows.filter(r => String(r?.category || '').trim() === selectedTopic).length;
-                    setSummary('Scope: Topic -> ' + selectedTopic + ' (' + topicCount + ' Topic/Subtopics)');
+                    const topicCount = rows.filter(r => selectedTopics.includes(String(r?.category || '').trim())).length;
+                    setSummary('Scope: ' + _ecSynthesisScopeLabel('topic', selectedTopics) + ' (' + topicCount + ' Topic/Subtopics)');
                 }
                 return;
             }
 
-            let html = '<option value="">Select Topic/Subtopic…</option>';
+            let html = '';
             for (const row of rows) {
                 const key = String(row?.topic_key || '').trim();
                 if (!key) continue;
-                const sel = (key === current) ? ' selected' : '';
-                html += '<option value="' + escapeHtml(key) + '"' + sel + '>' + escapeHtml(key) + '</option>';
+                html += '<option value="' + escapeHtml(key) + '"' + (wanted.has(key) ? ' selected' : '') + '>' + escapeHtml(key) + '</option>';
             }
             targetSel.innerHTML = html;
-            if (current) targetSel.value = current;
-            const selectedKey = String(targetSel.value || '').trim();
-            if (!selectedKey) {
-                setSummary('Scope: Topic/Subtopic (select one)');
+            const selectedKeys = _ecCurrentSynthesisTargets();
+            if (selectedKeys.length === 0) {
+                setSummary('Scope: Topic/Subtopic (select one or more)');
             } else {
-                setSummary('Scope: Topic/Subtopic -> ' + selectedKey + ' (1 item)');
+                setSummary('Scope: ' + _ecSynthesisScopeLabel('topic_key', selectedKeys));
             }
         }
 
@@ -10497,9 +10581,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             const scope = _ecCurrentSynthesisScope();
-            const target = _ecCurrentSynthesisTarget();
-            if (scope !== 'all' && !target) {
-                alert(scope === 'topic' ? 'Select a Topic for synthesis.' : 'Select a Topic/Subtopic for synthesis.');
+            // 'all' has no target list; a single empty-string target keeps the loop below uniform.
+            const targets = scope === 'all' ? [''] : _ecCurrentSynthesisTargets();
+            if (scope !== 'all' && targets.length === 0) {
+                alert(scope === 'topic' ? 'Select one or more Topics for synthesis.' : 'Select one or more Topic/Subtopics for synthesis.');
                 return;
             }
 
@@ -10510,66 +10595,78 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             const forceRegenerate = !!document.getElementById('ecForceSynthesis')?.checked;
-            const scopeSummary = _ecSynthesisScopeLabel(scope, target);
+            const scopeSummary = _ecSynthesisScopeLabel(scope, targets);
             const levelLabels = _ecAllLevelDefs(jKey)
                 .filter(level => levelKeys.includes(level.key))
                 .map(level => level.label || level.key);
+            const runCount = levelKeys.length * targets.length;
             const confirmationText = (forceRegenerate ?
                     'Force regeneration replaces the existing Language Review result for this scope.\n\nScope: ' + scopeSummary + '\n\nThe prior recommended draft will appear as Previous Text in the new review record. Unrelated review records are retained. This makes a new AI request using the guidance currently in effect.' :
                     'Run synthesis pass now?\n\nScope: ' + scopeSummary + '\n\nThis generates draft topic/subtopic language from verified sources in the currently consulted source set.') +
                 '\n\nJurisdiction level(s): ' + levelLabels.join(', ') +
-                (levelLabels.length > 1 ? '\n\nEach level runs as a separate request; this confirms all of them at once.' : '') +
+                (runCount > 1 ? '\n\nThis runs ' + runCount + ' separate request(s) (one per level per selected item); this confirms all of them at once.' : '') +
                 '\n\nContinue?';
             if (!confirm(confirmationText)) {
-                console.log('[synthesis] operator cancelled the upfront confirmation for', jKey, levelKeys);
+                console.log('[synthesis] operator cancelled the upfront confirmation for', jKey, levelKeys, targets);
                 return;
             }
-            console.log('[synthesis] proceeding for jurisdiction', jKey, 'levels:', levelKeys, 'scope:', scope, 'target:', target);
+            console.log('[synthesis] proceeding for jurisdiction', jKey, 'levels:', levelKeys, 'scope:', scope, 'targets:', targets);
 
-            // Runs are per-jurisdiction; sequential so progress for each level is clear, but
-            // confirmed once upfront above rather than once per level. suppressAlert=true on
-            // every call, since the per-level "Synthesis pass complete" alert would otherwise
-            // block the loop (alert() is synchronous) once per checked level; the messages are
-            // collected and shown as a single summary once all levels have run.
+            // Runs are per-jurisdiction/per-target; sequential so progress for each is clear, but
+            // confirmed once upfront above rather than once per run. suppressAlert=true on every
+            // call, since the per-run "Synthesis pass complete" alert would otherwise block the
+            // loop (alert() is synchronous) once per checked level/target; the messages are
+            // collected and shown as a single summary once everything has run.
             const levelMessages = [];
             const levelLabelByKey = {};
             _ecAllLevelDefs(jKey).forEach(level => {
                 levelLabelByKey[level.key] = level.label || level.key;
             });
             try {
+                let runIndex = 0;
                 let levelIndex = 0;
                 for (const levelKey of levelKeys) {
                     levelIndex++;
-                    _ecSynthesisBatch = {
-                        index: levelIndex,
-                        total: levelKeys.length,
-                        label: levelLabelByKey[levelKey] || levelKey,
-                    };
-                    console.log('[synthesis] --- level start ---', levelKey, levelIndex + '/' + levelKeys.length);
-                    // Each level is isolated: a failure on one must not abandon the levels after it.
-                    try {
-                        await _ecEnsureLanguageSynthesisScaffolding(levelKey);
-                        const outcome = await _runSynthesisPass(levelKey, scope, target, forceRegenerate, true, true);
-                        const message = outcome && outcome.message ? outcome.message : 'No result message returned.';
-                        console.log('[synthesis] --- level done ---', levelKey, '-> outcome:', outcome);
-                        levelMessages.push('[' + levelKey + '] ' + message);
-                    } catch (e) {
-                        console.error('[synthesis] --- level FAILED ---', levelKey, e);
-                        const message = 'Failed: ' + (e && e.message ? e.message : String(e));
-                        _ecSetSynthesisOutcome(levelKey, {
-                            ok: false,
-                            generatedCount: 0,
-                            reasonCode: 'request_failed',
-                            severity: 'error',
-                            message,
-                        });
-                        levelMessages.push('[' + levelKey + '] ' + message);
+                    await _ecEnsureLanguageSynthesisScaffolding(levelKey);
+                    let targetIndex = 0;
+                    for (const target of targets) {
+                        targetIndex++;
+                        runIndex++;
+                        _ecSynthesisBatch = {
+                            runIndex,
+                            runTotal: runCount,
+                            levelIndex,
+                            levelTotal: levelKeys.length,
+                            levelLabel: levelLabelByKey[levelKey] || levelKey,
+                            targetIndex,
+                            targetTotal: targets.length,
+                        };
+                        const tag = levelKey + (target ? ' · ' + target : '');
+                        console.log('[synthesis] --- run start ---', tag, runIndex + '/' + runCount);
+                        // Each run is isolated: a failure on one must not abandon the runs after it.
+                        try {
+                            const outcome = await _runSynthesisPass(levelKey, scope, target, forceRegenerate, true, true);
+                            const message = outcome && outcome.message ? outcome.message : 'No result message returned.';
+                            console.log('[synthesis] --- run done ---', tag, '-> outcome:', outcome);
+                            levelMessages.push('[' + tag + '] ' + message);
+                        } catch (e) {
+                            console.error('[synthesis] --- run FAILED ---', tag, e);
+                            const message = 'Failed: ' + (e && e.message ? e.message : String(e));
+                            _ecSetSynthesisOutcome(levelKey, {
+                                ok: false,
+                                generatedCount: 0,
+                                reasonCode: 'request_failed',
+                                severity: 'error',
+                                message,
+                            });
+                            levelMessages.push('[' + tag + '] ' + message);
+                        }
                     }
                 }
             } finally {
                 _ecSynthesisBatch = null;
             }
-            console.log('[synthesis] all levels complete. Messages:', levelMessages);
+            console.log('[synthesis] all runs complete. Messages:', levelMessages);
             if (levelMessages.length) {
                 alert(levelMessages.join('\n\n'));
             }
@@ -10589,6 +10686,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             await _ecShowAllReviewLevels(true, null, 'review');
+        }
+
+        // Every Generate request (aiCheckStarted/aiCheckCompleted) is recorded in the audit
+        // log regardless of whether its records are currently visible in the review panel
+        // (e.g. truncated out by the record display limit) — the audit log is the durable
+        // record of what was actually produced, for exactly this kind of debugging.
+        function _ecViewAuditLogForJurisdiction() {
+            const jKey = _ecCurrentSynthesisJurisdiction();
+            if (!jKey) {
+                alert('Select a jurisdiction first.');
+                return;
+            }
+            const jSel = document.getElementById('auditJurisdiction');
+            if (jSel) {
+                const hasOption = Array.from(jSel.options || []).some(opt => opt.value === jKey);
+                if (hasOption) jSel.value = jKey;
+            }
+            const tabLink = document.querySelector('#lpTabs a[href="#tab-audit"]');
+            if (tabLink) {
+                $(tabLink).tab('show');
+            }
+            loadAudit();
         }
 
         function _ecPopulateJurisdictionSelector() {
@@ -10950,7 +11069,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const cb = document.getElementById(checkboxId);
                 if (!cb) return;
                 const isNotApplicable = level.key === 'none/none';
-                cb.checked = !isNotApplicable;
+                if (isNotApplicable) {
+                    cb.checked = false;
+                } else {
+                    // Preserve the user's last-checked choice per level; default checked when never set.
+                    const storedChecked = _getAdminPref(checkboxId, null);
+                    cb.checked = (storedChecked === null || storedChecked === undefined) ? true : !!storedChecked;
+                }
                 cb.disabled = isNotApplicable;
                 cb.dataset.levelKey = level.key;
 

@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/az",
-    "jurisdiction_label": "United States — Arizona",
-    "version": "0.1",
+    "jurisdiction_label": "United States \u2014 Arizona",
+    "version": "0.9",
     "effective_date": "2026-05-30",
-    "last_verified": "",
+    "last_verified": "2026-08-29",
     "next_review_due": "",
     "sources": [
         {
-            "citation": "A.R.S. §§ 33-1817, 33-1242",
+            "citation": "A.R.S. \u00a7\u00a7 33-1817, 33-1242",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01242.htm",
-            "last_verified": "2026-05-31T02:17:14+00:00",
-            "last_change_check": "2026-05-31T02:17:14+00:00",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -20,10 +20,10 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1803, 33-1255",
+            "citation": "A.R.S. \u00a7\u00a7 33-1803, 33-1255",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm",
-            "last_verified": "2026-05-31T02:12:05+00:00",
-            "last_change_check": "2026-05-31T02:12:05+00:00",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -33,10 +33,10 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1241, 33-1801",
+            "citation": "A.R.S. \u00a7\u00a7 33-1241, 33-1801",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01801.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -45,10 +45,10 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1213, 33-1246, 33-1817",
+            "citation": "A.R.S. \u00a7\u00a7 33-1213, 33-1246, 33-1817",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01213.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01246.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -56,10 +56,10 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1241, 33-1242, 33-1801",
+            "citation": "A.R.S. \u00a7\u00a7 33-1241, 33-1242, 33-1801",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01242.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01801.htm",
-            "last_verified": "2026-05-31T02:12:21+00:00",
-            "last_change_check": "2026-05-31T02:12:21+00:00",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -67,19 +67,19 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1248, 33-1258, 33-1804, 33-1805",
+            "citation": "A.R.S. \u00a7\u00a7 33-1248, 33-1258, 33-1804, 33-1805",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01258.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01804.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01805.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": []
         },
         {
-            "citation": "A.R.S. §§ 33-1258, 33-1805",
+            "citation": "A.R.S. \u00a7\u00a7 33-1258, 33-1805",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01258.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01805.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -88,19 +88,19 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1258, 33-1805, 33-1255, 33-1803",
+            "citation": "A.R.S. \u00a7\u00a7 33-1258, 33-1805, 33-1255, 33-1803",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01258.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01805.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": []
         },
         {
-            "citation": "A.R.S. §§ 33-1260, 33-1806",
+            "citation": "A.R.S. \u00a7\u00a7 33-1260, 33-1806",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01260.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01806.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -108,10 +108,10 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1250, 33-1812",
+            "citation": "A.R.S. \u00a7\u00a7 33-1250, 33-1812",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01250.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01812.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -120,10 +120,10 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1243, 33-1810",
+            "citation": "A.R.S. \u00a7\u00a7 33-1243, 33-1810",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01243.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01810.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -133,10 +133,10 @@
             ]
         },
         {
-            "citation": "A.R.S. § 33-1249",
+            "citation": "A.R.S. \u00a7 33-1249",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01249.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -144,10 +144,10 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1248, 33-1804",
+            "citation": "A.R.S. \u00a7\u00a7 33-1248, 33-1804",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01804.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -160,10 +160,10 @@
             ]
         },
         {
-            "citation": "A.R.S. § 33-1270",
+            "citation": "A.R.S. \u00a7 33-1270",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01270.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -172,10 +172,10 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1242, 33-1803",
+            "citation": "A.R.S. \u00a7\u00a7 33-1242, 33-1803",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01242.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -185,10 +185,10 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1243, 33-1811",
+            "citation": "A.R.S. \u00a7\u00a7 33-1243, 33-1811",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01243.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01811.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -198,10 +198,10 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1255, 33-1803",
+            "citation": "A.R.S. \u00a7\u00a7 33-1255, 33-1803",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -209,10 +209,10 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1255, 33-1803, 33-1258, 33-1805",
+            "citation": "A.R.S. \u00a7\u00a7 33-1255, 33-1803, 33-1258, 33-1805",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01258.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01805.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:04-07:00",
+            "last_change_check": "2026-08-29T17:26:04-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -220,10 +220,10 @@
             ]
         },
         {
-            "citation": "A.R.S. §§ 33-1246, 33-1817",
+            "citation": "A.R.S. \u00a7\u00a7 33-1246, 33-1817",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01246.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm",
-            "last_verified": "",
-            "last_change_check": "",
+            "last_verified": "2026-08-29T17:26:05-07:00",
+            "last_change_check": "2026-08-29T17:26:05-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [

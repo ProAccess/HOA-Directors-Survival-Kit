@@ -1,0 +1,11 @@
+Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports, then allocate the total according to the formula in our {docs_name}.
+
+That allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.
+
+Arizona also caps how fast the regular assessment can rise. Unless the declaration is more restrictive, an association may not impose a regular assessment more than twenty percent greater than the immediately preceding fiscal year's assessment without the approval of a majority of the members (A.R.S. § 33-1803 for planned communities; A.R.S. § 33-1242 for condominiums). Three practical consequences follow. Measure the proposed increase against the prior fiscal year's regular assessment, not against a mid-year adjusted figure. Read our own {docs_abbrev} first, because a stricter cap or a lower vote threshold in our documents controls. And if a member vote is needed, schedule it far enough ahead that the vote is completed and counted before the new fiscal year begins.
+
+Adopt the budget and the assessment at a properly noticed open board meeting. Board meetings are open to members, with only the narrow executive session exceptions Arizona law allows (A.R.S. §§ 33-1248, 33-1804), so the discussion that produces the number belongs in the open portion of the meeting.
+
+Then document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, the percentage increase over the prior year, and the result of any member vote. Members may examine association financial and business records on request (A.R.S. §§ 33-1258, 33-1805), so the working papers behind the assessment should be organized as we go rather than reconstructed under pressure.
+
+Finally, confirm the notice content, delivery method, and timing our {docs_abbrev} require before sending the budget and assessment notice, and send it early enough that owners can plan for the change.
