@@ -1,0 +1,9 @@
+Assessments fund our operations, maintenance, insurance, and reserves. Authority to levy them comes from our recorded {docs_name}, and every figure should trace back to a budget the board has adopted and can defend.
+
+Florida is specific about notice, and the deadlines are not optional. An assessment may not be levied at a board meeting unless notice of that meeting was given to members at least 14 days in advance, and the notice must state that assessments will be considered and describe the nature of the assessment. Notice must be mailed, delivered, or electronically transmitted to members and posted conspicuously on the property. For the annual budget meeting, a copy of the proposed budget — or a notice stating that a copy is available on request and how to obtain it — must go out at least 14 days before the meeting. See Fla. Stat. §§ 720.303, 720.306, 718.111, and 718.112.
+
+Member-facing assessment notices should answer four questions plainly: how much, for what period, on what authority, and what happens if payment is late. State late charges, interest, and collection consequences in the notice rather than burying them; those terms are the ones most often disputed later. Money collected for a stated purpose, including special assessments, must be used only for that purpose.
+
+Keep the paper trail. Tie each figure to the adopted budget, deliver notices by the methods our {docs_abbrev} and statute require, and retain proof of what was sent, posted, and when — an affidavit of mailing and posting is inexpensive insurance. Collection efforts fail more often on a defective notice than on the underlying debt.
+
+Finally, read the statutes together with our {docs_abbrev}, which may require more notice or additional steps than Florida law does. Where the documents are stricter, follow the documents.

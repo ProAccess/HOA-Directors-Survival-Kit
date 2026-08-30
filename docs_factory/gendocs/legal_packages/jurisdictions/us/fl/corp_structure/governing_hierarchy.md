@@ -1,0 +1,3 @@
+Our governing documents work as a hierarchy. In order of precedence: applicable Florida law, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our board-adopted rules. A lower-ranking provision cannot override a higher one.
+
+Practically, we cannot fix a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require and recorded in the county's public records. Rules fill gaps and add procedural detail; they never rewrite recorded covenants. When in doubt, read from the top down.

@@ -1,0 +1,3 @@
+Our governing framework is a hierarchy: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it. Under NRS 116.1104, Chapter 116 generally may not be varied by agreement, waived, or evaded, and NRS 116.1206 treats governing-document provisions that violate the chapter as conforming to it by operation of law.
+
+So we cannot solve a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require.

@@ -1,0 +1,9 @@
+Virtual and hybrid meetings can materially improve member attendance, but the format we choose has to fit both our governing documents and Nevada law. Before adopting one, confirm that our {docs_abbrev} and bylaws permit remote participation, and review the current meeting requirements in NRS Chapter 116 — including NRS 116.3108 and 116.31083 — with our manager or counsel, since these provisions are amended frequently.
+
+Notice carries extra weight in this format. State the access method, the link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information, and keep the physical location open and staffed for members who do not participate online.
+
+Plan the mechanics before the meeting rather than during it. Decide in advance how directors and members will be identified, how quorum will be confirmed, how votes will be taken and recorded in the minutes, how member comment periods will be managed, and what happens if the connection fails mid-meeting. Assign someone other than the chair to monitor the electronic channel so raised hands, chat questions, and dial-in participants are not overlooked.
+
+Two cautions. First, executive session requires a channel members cannot access, so set up a separate secure session and return to the open channel before taking any action that must occur in open meeting. Second, recording creates retention and privacy obligations, so decide deliberately whether to record and, if we do, apply a consistent retention practice rather than recording by default.
+
+Once we settle on a workable approach, adopt it as a written board policy covering notice content, access, identification, voting, and technical failure, so each meeting runs the same way regardless of who is chairing.

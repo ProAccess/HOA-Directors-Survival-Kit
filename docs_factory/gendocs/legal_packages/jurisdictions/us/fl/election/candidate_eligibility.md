@@ -1,0 +1,9 @@
+Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.
+
+Eligibility starts with our {docs_abbrev} and bylaws, which typically require a candidate to be an owner of record and may bar co-owners of the same {dwelling_type} from serving at the same time. Florida law then overlays statutory limits on who may serve and how candidates are nominated: {ifThenElse(hasText(assn_type, "Condo"), "Fla. Stat. § 718.112 governs condominium election procedures and director eligibility, including disqualification for unpaid monetary obligations owed to the association and for certain felony convictions", "Fla. Stat. § 720.306 governs homeowners' association election procedures and director eligibility, including disqualification for assessment delinquency and for certain felony convictions")}. Where our documents impose a qualification the statute does not allow, the statute controls.
+
+Before rejecting a nomination, confirm the underlying facts against our records, identify the exact document or statutory provision relied on, and have counsel confirm the current statutory language and any required notice or cure period. Statutory candidate-eligibility deadlines are strict, so check dates as carefully as substance.
+
+If we do disqualify, notify the candidate in writing, state the specific provision relied on, and give a genuine opportunity to cure where cure is possible — most often by paying the delinquent balance before the applicable cutoff. Record the decision and its basis in the minutes or election file.
+
+Candidate eligibility is among the most litigated aspects of association elections. A documented, evenly applied process is our best protection.

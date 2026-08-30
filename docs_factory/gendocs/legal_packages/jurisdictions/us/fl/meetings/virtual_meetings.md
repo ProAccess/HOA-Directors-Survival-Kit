@@ -1,0 +1,9 @@
+Virtual and hybrid meetings can materially improve member attendance, but the format does not change our notice, quorum, or record-keeping obligations. Before adopting one, confirm that our {docs_abbrev} and bylaws permit remote participation and that the format satisfies the meeting requirements of {ifThenElse(hasText(assn_type, "condo"), "the Florida Condominium Act, Chapter 718", "Chapter 720, Florida Statutes")}, along with our incorporation status and any electronic-notice consents members have given.
+
+Notice carries extra weight in this format. State the access method, the link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. Post and deliver that notice on the same timeline and by the same methods we use for in-person meetings. For a hybrid meeting, give both the physical location and the electronic access information.
+
+Plan the mechanics before the meeting rather than during it. Decide how directors and members will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails mid-meeting. Assign someone other than the chair to monitor the electronic channel so remote participants are not overlooked.
+
+Two cautions. First, any closed portion of a board meeting requires a channel members cannot access, so set up a separate secure session and return to the open channel before taking action. Second, recording creates retention and privacy questions, so decide deliberately whether to record rather than doing so by default.
+
+Minutes remain part of our official records whatever the format, so approve and retain them exactly as we would for an in-person meeting. Confirm current Florida requirements before each meeting season, since the statutes in this area change frequently.

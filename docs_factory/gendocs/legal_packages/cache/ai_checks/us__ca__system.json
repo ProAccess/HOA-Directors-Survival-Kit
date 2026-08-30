@@ -1,15 +1,15 @@
 {
-    "run_id": "run_833b08b2c5563e5b",
-    "checked_at": "2026-08-29T12:15:04-07:00",
+    "run_id": "run_b63eea51a105958e",
+    "checked_at": "2026-08-30T09:32:48-07:00",
     "jurisdiction": "us/ca",
     "level": "system",
-    "category": "reserves",
-    "topic_key": "reserves/funding_standard",
+    "category": "all",
+    "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 1,
-    "completed_count": 1,
-    "total_count": 1,
+    "record_count": 15,
+    "completed_count": 14,
+    "total_count": 14,
     "status": "completed",
     "records": [
         {
@@ -195,7 +195,862 @@
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
             ]
+        },
+        {
+            "record_id": "chk_2b490a756f2cf64a0e33",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "architectural/appeal_rights",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/architectural/appeal_rights.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "Our decision on a proposed change must be made in good faith and may not be unreasonable, arbitrary, or capricious (Civil Code \u00a74765(a)(2)), and it must be consistent with governing law and our governing documents (\u00a74765(a)(3)).\n\nEvery decision must be in writing. If we disapprove, the written decision must explain why and describe the procedure for reconsideration by the Board (\u00a74765(a)(4)).\n\nA disapproved applicant is entitled to reconsideration by the Board at an open meeting, unless the disapproval was made by the Board, or by a body with the same membership as the Board, at a meeting held under the open meeting rules. Reconsideration is not internal dispute resolution under \u00a75905 (\u00a74765(a)(5)).\n\nPractically: document our reasons, deliver the written decision promptly, calendar any reconsideration request onto an open meeting agenda, and keep the record with the application file.",
+            "recommended_text": "Our decision on a proposed change must be made in good faith and may not be unreasonable, arbitrary, or capricious (Civil Code \u00a74765(a)(2)), and it must be consistent with governing law and our governing documents (\u00a74765(a)(3)).\n\nEvery decision must be in writing. If we disapprove, the written decision must explain why and describe the procedure for reconsideration by the Board (\u00a74765(a)(4)).\n\nA disapproved applicant is entitled to reconsideration by the Board at an open meeting, unless the disapproval was made by the Board, or by a body with the same membership as the Board, at a meeting held under the open meeting rules. Reconsideration is not internal dispute resolution under \u00a75905 (\u00a74765(a)(5)).\n\nPractically: document our reasons, deliver the written decision promptly, calendar any reconsideration request onto an open meeting agenda, and keep the record with the application file.",
+            "accepted_text": "Our decision on a proposed change must be made in good faith and may not be unreasonable, arbitrary, or capricious (Civil Code \u00a74765(a)(2)), and it must be consistent with governing law and our governing documents (\u00a74765(a)(3)).\n\nEvery decision must be in writing. If we disapprove, the written decision must explain why and describe the procedure for reconsideration by the Board (\u00a74765(a)(4)).\n\nA disapproved applicant is entitled to reconsideration by the Board at an open meeting, unless the disapproval was made by the Board, or by a body with the same membership as the Board, at a meeting held under the open meeting rules. Reconsideration is not internal dispute resolution under \u00a75905 (\u00a74765(a)(5)).\n\nPractically: document our reasons, deliver the written decision promptly, calendar any reconsideration request onto an open meeting agenda, and keep the record with the application file.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_b00295f1f737e964c488",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "architectural/approval_authority",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/architectural/approval_authority.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "{assn_name}'s authority to review exterior modifications derives from our {docs_abbrev} and is also governed by California Civil Code \u00a74765, which applies whenever our governing documents require association approval before a member may make a physical change to the member's separate interest or to the common area.\n\nOur procedure must be in writing and conducted in good faith, in a manner that is *fair, reasonable, and expeditious*. Decisions must follow that procedure and be consistent with law. Every decision must be in writing and delivered to the requesting member; a denial must also explain the reasons and describe the reconsideration procedure.\n\nA member whose request is denied is entitled to reconsideration by the board at an open meeting \u2014 unless the board, or a body with the same membership, already made the decision at a properly noticed open meeting. Reconsideration is not internal dispute resolution.\n\nOur annual policy statement must describe the changes requiring approval and include a copy of this procedure.\n\nApply these standards evenhandedly and document every decision.",
+            "recommended_text": "{assn_name}'s authority to review exterior modifications derives from our {docs_abbrev} and is also governed by California Civil Code \u00a74765, which applies whenever our governing documents require association approval before a member may make a physical change to the member's separate interest or to the common area.\n\nOur procedure must be in writing and conducted in good faith, in a manner that is *fair, reasonable, and expeditious*. Decisions must follow that procedure and be consistent with law. Every decision must be in writing and delivered to the requesting member; a denial must also explain the reasons and describe the reconsideration procedure.\n\nA member whose request is denied is entitled to reconsideration by the board at an open meeting \u2014 unless the board, or a body with the same membership, already made the decision at a properly noticed open meeting. Reconsideration is not internal dispute resolution.\n\nOur annual policy statement must describe the changes requiring approval and include a copy of this procedure.\n\nApply these standards evenhandedly and document every decision.",
+            "accepted_text": "{assn_name}'s authority to review exterior modifications derives from our {docs_abbrev} and is also governed by California Civil Code \u00a74765, which applies whenever our governing documents require association approval before a member may make a physical change to the member's separate interest or to the common area.\n\nOur procedure must be in writing and conducted in good faith, in a manner that is *fair, reasonable, and expeditious*. Decisions must follow that procedure and be consistent with law. Every decision must be in writing and delivered to the requesting member; a denial must also explain the reasons and describe the reconsideration procedure.\n\nA member whose request is denied is entitled to reconsideration by the board at an open meeting \u2014 unless the board, or a body with the same membership, already made the decision at a properly noticed open meeting. Reconsideration is not internal dispute resolution.\n\nOur annual policy statement must describe the changes requiring approval and include a copy of this procedure.\n\nApply these standards evenhandedly and document every decision.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_c77d9b277455ba5b9ea8",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "architectural/decision_timeline",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/architectural/decision_timeline.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "State law does not set a fixed deadline for architectural decisions; it requires our procedure to be fair, reasonable, and expeditious, and our governing documents supply the actual timeline \u2014 commonly 30 to 60 days after a complete application.\n\nConfirm completeness at intake and request missing items promptly in writing; information requests should never be used to stall the clock.\n\nDecide in good faith and apply only our published standards.\n\nDeliver every decision in writing. A denial must explain why the change was disapproved and describe how the owner may request reconsideration by the board \u2014 heard at an open meeting unless the board itself made the original decision.\n\nSilence is not approval, but missed deadlines weaken enforcement. Log the completion date, decision date, and delivery method in the file.",
+            "recommended_text": "State law does not set a fixed deadline for architectural decisions; it requires our procedure to be fair, reasonable, and expeditious, and our governing documents supply the actual timeline \u2014 commonly 30 to 60 days after a complete application.\n\nConfirm completeness at intake and request missing items promptly in writing; information requests should never be used to stall the clock.\n\nDecide in good faith and apply only our published standards.\n\nDeliver every decision in writing. A denial must explain why the change was disapproved and describe how the owner may request reconsideration by the board \u2014 heard at an open meeting unless the board itself made the original decision.\n\nSilence is not approval, but missed deadlines weaken enforcement. Log the completion date, decision date, and delivery method in the file.",
+            "accepted_text": "State law does not set a fixed deadline for architectural decisions; it requires our procedure to be fair, reasonable, and expeditious, and our governing documents supply the actual timeline \u2014 commonly 30 to 60 days after a complete application.\n\nConfirm completeness at intake and request missing items promptly in writing; information requests should never be used to stall the clock.\n\nDecide in good faith and apply only our published standards.\n\nDeliver every decision in writing. A denial must explain why the change was disapproved and describe how the owner may request reconsideration by the board \u2014 heard at an open meeting unless the board itself made the original decision.\n\nSilence is not approval, but missed deadlines weaken enforcement. Log the completion date, decision date, and delivery method in the file.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_7f21bae3abdc7a8b7107",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "assessments/general_and_notices",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/assessments/general_and_notices.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because ours is a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code \u00a74000 and following){ifThen(incorporated === true, \" and as a nonprofit corporation, by the Nonprofit Mutual Benefit Corporation Law in the Corporations Code (\u00a77110 and following)\")}.\n\nThe purpose of the notice rules is to make sure important assessment information actually reaches each member. Certain assessment-related notices must be delivered individually. Under California Civil Code \u00a74040, when a provision of the Davis-Stirling Act requires delivery by \"individual delivery\" or \"individual notice,\" we must deliver that document using the preferred delivery method the member has specified under \u00a74041 (for example, first-class mail to a designated address or, if the member has agreed to it in writing, email, facsimile, or another electronic method).\n\nIf a member has not provided a valid delivery method under \u00a74041, \u00a74040 directs us to deliver the document by first-class mail, postage prepaid, to the member's mailing address so that no member is left uninformed.\n\nBecause notices about assessment increases and special assessments generally require individual delivery, we should confirm that we have current delivery preferences on file for every member before sending them. Keeping these preferences up to date helps ensure our notices are both timely and legally effective.\n\nAs a best practice, {ifThen(lengthOf(assn_name) > 2, assn_name, \"our association\")} should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget report, and consult our attorney whenever a proposed action raises questions.",
+            "recommended_text": "Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because ours is a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code \u00a74000 and following){ifThen(incorporated === true, \" and as a nonprofit corporation, by the Nonprofit Mutual Benefit Corporation Law in the Corporations Code (\u00a77110 and following)\")}.\n\nThe purpose of the notice rules is to make sure important assessment information actually reaches each member. Certain assessment-related notices must be delivered individually. Under California Civil Code \u00a74040, when a provision of the Davis-Stirling Act requires delivery by \"individual delivery\" or \"individual notice,\" we must deliver that document using the preferred delivery method the member has specified under \u00a74041 (for example, first-class mail to a designated address or, if the member has agreed to it in writing, email, facsimile, or another electronic method).\n\nIf a member has not provided a valid delivery method under \u00a74041, \u00a74040 directs us to deliver the document by first-class mail, postage prepaid, to the member's mailing address so that no member is left uninformed.\n\nBecause notices about assessment increases and special assessments generally require individual delivery, we should confirm that we have current delivery preferences on file for every member before sending them. Keeping these preferences up to date helps ensure our notices are both timely and legally effective.\n\nAs a best practice, {ifThen(lengthOf(assn_name) > 2, assn_name, \"our association\")} should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget report, and consult our attorney whenever a proposed action raises questions.",
+            "accepted_text": "Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because ours is a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code \u00a74000 and following){ifThen(incorporated === true, \" and as a nonprofit corporation, by the Nonprofit Mutual Benefit Corporation Law in the Corporations Code (\u00a77110 and following)\")}.\n\nThe purpose of the notice rules is to make sure important assessment information actually reaches each member. Certain assessment-related notices must be delivered individually. Under California Civil Code \u00a74040, when a provision of the Davis-Stirling Act requires delivery by \"individual delivery\" or \"individual notice,\" we must deliver that document using the preferred delivery method the member has specified under \u00a74041 (for example, first-class mail to a designated address or, if the member has agreed to it in writing, email, facsimile, or another electronic method).\n\nIf a member has not provided a valid delivery method under \u00a74041, \u00a74040 directs us to deliver the document by first-class mail, postage prepaid, to the member's mailing address so that no member is left uninformed.\n\nBecause notices about assessment increases and special assessments generally require individual delivery, we should confirm that we have current delivery preferences on file for every member before sending them. Keeping these preferences up to date helps ensure our notices are both timely and legally effective.\n\nAs a best practice, {ifThen(lengthOf(assn_name) > 2, assn_name, \"our association\")} should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget report, and consult our attorney whenever a proposed action raises questions.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_2733bab3bdf447e8ecbf",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "assessments/regular_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/assessments/regular_assessment_procedures.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "California Civil Code \u00a7 5300 requires that our annual budget report be distributed to all members 30 to 90 days before the end of each fiscal year. Unless our governing documents impose more stringent standards, that report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement about the reserve funding plan, and related reserve and funding disclosures.\n\nCalifornia Civil Code \u00a7 5600 requires {assn_name} to levy regular and special assessments sufficient to perform our obligations under the governing documents and the Davis-Stirling Act. The same section prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied.\n\nRegarding limits on raising regular dues, California Civil Code \u00a7 5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year \u2014 and even that increase is permitted only if it is based on a budget that met the \u00a7 5300 distribution requirement. In other words, if we did not properly distribute the annual budget report, we cannot rely on the 20% board-only increase at all. Our own governing documents may set a stricter cap or add procedural steps, so we should follow whichever limit is more restrictive.\n\nIn practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and any governing-document limit, and keep that basis clear in our meeting records.",
+            "recommended_text": "California Civil Code \u00a7 5300 requires that our annual budget report be distributed to all members 30 to 90 days before the end of each fiscal year. Unless our governing documents impose more stringent standards, that report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement about the reserve funding plan, and related reserve and funding disclosures.\n\nCalifornia Civil Code \u00a7 5600 requires {assn_name} to levy regular and special assessments sufficient to perform our obligations under the governing documents and the Davis-Stirling Act. The same section prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied.\n\nRegarding limits on raising regular dues, California Civil Code \u00a7 5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year \u2014 and even that increase is permitted only if it is based on a budget that met the \u00a7 5300 distribution requirement. In other words, if we did not properly distribute the annual budget report, we cannot rely on the 20% board-only increase at all. Our own governing documents may set a stricter cap or add procedural steps, so we should follow whichever limit is more restrictive.\n\nIn practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and any governing-document limit, and keep that basis clear in our meeting records.",
+            "accepted_text": "California Civil Code \u00a7 5300 requires that our annual budget report be distributed to all members 30 to 90 days before the end of each fiscal year. Unless our governing documents impose more stringent standards, that report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement about the reserve funding plan, and related reserve and funding disclosures.\n\nCalifornia Civil Code \u00a7 5600 requires {assn_name} to levy regular and special assessments sufficient to perform our obligations under the governing documents and the Davis-Stirling Act. The same section prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied.\n\nRegarding limits on raising regular dues, California Civil Code \u00a7 5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year \u2014 and even that increase is permitted only if it is based on a budget that met the \u00a7 5300 distribution requirement. In other words, if we did not properly distribute the annual budget report, we cannot rely on the 20% board-only increase at all. Our own governing documents may set a stricter cap or add procedural steps, so we should follow whichever limit is more restrictive.\n\nIn practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and any governing-document limit, and keep that basis clear in our meeting records.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_3ca22f81f6b749ba19a4",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "assessments/special_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/assessments/special_assessment_procedures.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, required notices, and member approval where our governing documents or applicable law require a vote.\n\nUnder California Civil Code \u00a7 5605(b), the board generally may not impose a special assessment that, in any fiscal year, exceeds 5% of our budgeted gross expenses for that fiscal year *without* the approval of a majority of a quorum of members voting at a meeting or by written ballot. In other words, special assessments at or below that 5% threshold can usually be levied by board action alone, while those above it require member approval. There are limited emergency exceptions under \u00a7 5610 (for example, an extraordinary expense required by court order, one necessary to repair or maintain the common area where a threat to personal safety is discovered, or one that could not reasonably have been foreseen when the budget was prepared), but those exceptions are narrow and should be relied upon only with care.\n\nKeep in mind two important qualifications:\n\n- Any member vote on an assessment that legally requires one must be conducted by secret ballot under the election procedures of Civil Code \u00a7 5100 and following, not by a show of hands or informal poll. Section 5100(a) expressly applies these secret-ballot procedures to \"elections regarding assessments legally requiring a vote,\" so this is not merely best practice but a statutory requirement.\n\n- Our own governing documents (the CC&Rs and bylaws) may impose *stricter* limits than state law, such as a lower dollar cap, a higher approval percentage, or additional notice requirements. Where our documents are more restrictive, we must follow the more restrictive rule. Always check both the statute and our governing documents before proceeding.\n\nBecause the interplay between the statutory thresholds, the emergency exceptions, and our governing documents can be tricky, we should consult our attorney before levying any special assessment.",
+            "recommended_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, required notices, and member approval where our governing documents or applicable law require a vote.\n\nUnder California Civil Code \u00a7 5605(b), the board generally may not impose a special assessment that, in any fiscal year, exceeds 5% of our budgeted gross expenses for that fiscal year *without* the approval of a majority of a quorum of members voting at a meeting or by written ballot. In other words, special assessments at or below that 5% threshold can usually be levied by board action alone, while those above it require member approval. There are limited emergency exceptions under \u00a7 5610 (for example, an extraordinary expense required by court order, one necessary to repair or maintain the common area where a threat to personal safety is discovered, or one that could not reasonably have been foreseen when the budget was prepared), but those exceptions are narrow and should be relied upon only with care.\n\nKeep in mind two important qualifications:\n\n- Any member vote on an assessment that legally requires one must be conducted by secret ballot under the election procedures of Civil Code \u00a7 5100 and following, not by a show of hands or informal poll. Section 5100(a) expressly applies these secret-ballot procedures to \"elections regarding assessments legally requiring a vote,\" so this is not merely best practice but a statutory requirement.\n\n- Our own governing documents (the CC&Rs and bylaws) may impose *stricter* limits than state law, such as a lower dollar cap, a higher approval percentage, or additional notice requirements. Where our documents are more restrictive, we must follow the more restrictive rule. Always check both the statute and our governing documents before proceeding.\n\nBecause the interplay between the statutory thresholds, the emergency exceptions, and our governing documents can be tricky, we should consult our attorney before levying any special assessment.",
+            "accepted_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, required notices, and member approval where our governing documents or applicable law require a vote.\n\nUnder California Civil Code \u00a7 5605(b), the board generally may not impose a special assessment that, in any fiscal year, exceeds 5% of our budgeted gross expenses for that fiscal year *without* the approval of a majority of a quorum of members voting at a meeting or by written ballot. In other words, special assessments at or below that 5% threshold can usually be levied by board action alone, while those above it require member approval. There are limited emergency exceptions under \u00a7 5610 (for example, an extraordinary expense required by court order, one necessary to repair or maintain the common area where a threat to personal safety is discovered, or one that could not reasonably have been foreseen when the budget was prepared), but those exceptions are narrow and should be relied upon only with care.\n\nKeep in mind two important qualifications:\n\n- Any member vote on an assessment that legally requires one must be conducted by secret ballot under the election procedures of Civil Code \u00a7 5100 and following, not by a show of hands or informal poll. Section 5100(a) expressly applies these secret-ballot procedures to \"elections regarding assessments legally requiring a vote,\" so this is not merely best practice but a statutory requirement.\n\n- Our own governing documents (the CC&Rs and bylaws) may impose *stricter* limits than state law, such as a lower dollar cap, a higher approval percentage, or additional notice requirements. Where our documents are more restrictive, we must follow the more restrictive rule. Always check both the statute and our governing documents before proceeding.\n\nBecause the interplay between the statutory thresholds, the emergency exceptions, and our governing documents can be tricky, we should consult our attorney before levying any special assessment.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_d4908e6cc859b040feb9",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "corp_structure/quasi_government",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/corp_structure/quasi_government.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 2,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "Although {assn_name} is {ifThenElse(incorporated, \"a nonprofit mutual benefit *corporation*\", \"an unincorporated association\")}, it is important to understand that the Legislature intended communities like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities \u2014 small, democratic bodies that perform some of the functions of a municipal government, complete with expectations of transparency and respect for members' rights. That comparison has limits, though: we are not an actual government, and our authority comes from our governing documents and state law rather than from a city charter.\n\n# We're an unusual sort of business\n\nThis makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code (see the Nonprofit Mutual Benefit Corporation Law, beginning at Corporations Code \u00a77110) and the Davis-Stirling Common Interest Development Act (California Civil Code \u00a74000 and following), which together govern how associations like ours must operate.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a community like ours, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and record-access requirements built into the Davis-Stirling Act, including the member record inspection rules (Civil Code \u00a75200 and following) and the annual disclosures the board must send to members each year (see Civil Code \u00a7\u00a75300 and 5310).\n\n# Most decisions must be made in an *open* meeting\n\nThe same goes for how the board makes decisions. Under the Open Meeting Act, our board generally must act only at a properly noticed meeting, and the law specifically prohibits directors from taking action on association business by a series of emails or other communications outside a meeting (Civil Code \u00a74910). The Act does allow the board to meet in *executive session* for a limited set of sensitive topics \u2014 litigation, contract formation, member discipline, personnel matters, and certain member payment-plan discussions (Civil Code \u00a74935) \u2014 but those are narrow exceptions, not a general license for private decision-making.\n\nSo when in doubt, bring the discussion into a noticed, open meeting where our members can observe. It's a requirement ordinary businesses simply don't face, and honoring it protects both the board and the community.",
+            "recommended_text": "Although {assn_name} is {ifThenElse(incorporated, \"a nonprofit mutual benefit *corporation*\", \"an unincorporated association\")}, it is important to understand that the Legislature intended communities like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities \u2014 small, democratic bodies that perform some of the functions of a municipal government, complete with expectations of transparency and respect for members' rights. That comparison has limits, though: we are not an actual government, and our authority comes from our governing documents and state law rather than from a city charter.\n\n# We're an unusual sort of business\n\nThis makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code (see the Nonprofit Mutual Benefit Corporation Law, beginning at Corporations Code \u00a77110) and the Davis-Stirling Common Interest Development Act (California Civil Code \u00a74000 and following), which together govern how associations like ours must operate.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a community like ours, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and record-access requirements built into the Davis-Stirling Act, including the member record inspection rules (Civil Code \u00a75200 and following) and the annual disclosures the board must send to members each year (see Civil Code \u00a7\u00a75300 and 5310).\n\n# Most decisions must be made in an *open* meeting\n\nThe same goes for how the board makes decisions. Under the Open Meeting Act, our board generally must act only at a properly noticed meeting, and the law specifically prohibits directors from taking action on association business by a series of emails or other communications outside a meeting (Civil Code \u00a74910). The Act does allow the board to meet in *executive session* for a limited set of sensitive topics \u2014 litigation, contract formation, member discipline, personnel matters, and certain member payment-plan discussions (Civil Code \u00a74935) \u2014 but those are narrow exceptions, not a general license for private decision-making.\n\nSo when in doubt, bring the discussion into a noticed, open meeting where our members can observe. It's a requirement ordinary businesses simply don't face, and honoring it protects both the board and the community.",
+            "accepted_text": "Although {assn_name} is {ifThenElse(incorporated, \"a nonprofit mutual benefit *corporation*\", \"an unincorporated association\")}, it is important to understand that the Legislature intended communities like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities \u2014 small, democratic bodies that perform some of the functions of a municipal government, complete with expectations of transparency and respect for members' rights. That comparison has limits, though: we are not an actual government, and our authority comes from our governing documents and state law rather than from a city charter.\n\n# We're an unusual sort of business\n\nThis makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code (see the Nonprofit Mutual Benefit Corporation Law, beginning at Corporations Code \u00a77110) and the Davis-Stirling Common Interest Development Act (California Civil Code \u00a74000 and following), which together govern how associations like ours must operate.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a community like ours, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and record-access requirements built into the Davis-Stirling Act, including the member record inspection rules (Civil Code \u00a75200 and following) and the annual disclosures the board must send to members each year (see Civil Code \u00a7\u00a75300 and 5310).\n\n# Most decisions must be made in an *open* meeting\n\nThe same goes for how the board makes decisions. Under the Open Meeting Act, our board generally must act only at a properly noticed meeting, and the law specifically prohibits directors from taking action on association business by a series of emails or other communications outside a meeting (Civil Code \u00a74910). The Act does allow the board to meet in *executive session* for a limited set of sensitive topics \u2014 litigation, contract formation, member discipline, personnel matters, and certain member payment-plan discussions (Civil Code \u00a74935) \u2014 but those are narrow exceptions, not a general license for private decision-making.\n\nSo when in doubt, bring the discussion into a noticed, open meeting where our members can observe. It's a requirement ordinary businesses simply don't face, and honoring it protects both the board and the community.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_e901fcb0627b703ca13f",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "corp_structure/governing_hierarchy",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/corp_structure/governing_hierarchy.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "When our governing documents disagree with one another, California law decides which one prevails. Civil Code \u00a74205 sets the order of authority for a common interest development: the law comes first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list is unenforceable to the extent it conflicts with one above it.\n\nWhere a statute sets a floor and our documents demand more, the stricter provision governs, which is why \"the law only requires this much\" is rarely a complete answer until someone has also read our documents.",
+            "recommended_text": "When our governing documents disagree with one another, California law decides which one prevails. Civil Code \u00a74205 sets the order of authority for a common interest development: the law comes first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list is unenforceable to the extent it conflicts with one above it.\n\nWhere a statute sets a floor and our documents demand more, the stricter provision governs, which is why \"the law only requires this much\" is rarely a complete answer until someone has also read our documents.",
+            "accepted_text": "When our governing documents disagree with one another, California law decides which one prevails. Civil Code \u00a74205 sets the order of authority for a common interest development: the law comes first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list is unenforceable to the extent it conflicts with one above it.\n\nWhere a statute sets a floor and our documents demand more, the stricter provision governs, which is why \"the law only requires this much\" is rarely a complete answer until someone has also read our documents.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_82e80e4e231da9f6233e",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "election/ballot_requirements",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/election/ballot_requirements.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "Under California Civil Code \u00a75100, our elections on assessments that legally require a vote, the election and removal of directors, amendments to our governing documents, and grants of exclusive use of common area must be held by secret ballot, following the procedures in \u00a7\u00a75100\u20135145 \u2014 regardless of anything contrary in our governing documents.\n\nCivil Code \u00a75105 requires us to adopt election operating rules that protect fairness and ballot integrity. Those rules must, among other things:\n\n- Provide equal access to association media, newsletters, and our website: if any candidate or member advocating a point of view is given access during a campaign for purposes reasonably related to the election, all candidates and members advocating a point of view get equal access.\n- Provide access to common area meeting space, if any exists, at no cost to candidates and to members advocating a point of view during a campaign.\n- Specify candidate qualifications and the nomination procedure.\n- Specify voter qualifications, the voting power of each membership, the authenticity and effect of proxies, and the voting period.\n- Specify the method of selecting one or three independent third parties as inspector(s) of elections and authorize the inspector(s) to appoint and oversee assistants.\n- Require retention of election materials \u2014 returned ballots, signed voter envelopes, the voter list of names and addresses (and parcel numbers, where applicable), proxies, and the candidate registration list.\n\nAdopting or amending these rules is a rule change, so we should follow the Act's notice-and-comment procedure before the board takes final action.\n\nSeparately, when the Act calls for delivery by *individual delivery* or *individual notice* \u2014 as several election notices do \u2014 \u00a74040 requires us to use the delivery method each member has designated under \u00a74041, and it supplies a default method when a member has not provided a valid preference.\n\nBefore each election cycle, we should refresh our election rules, our member delivery-preference records, and our notice and ballot templates so they match current law.",
+            "recommended_text": "Under California Civil Code \u00a75100, our elections on assessments that legally require a vote, the election and removal of directors, amendments to our governing documents, and grants of exclusive use of common area must be held by secret ballot, following the procedures in \u00a7\u00a75100\u20135145 \u2014 regardless of anything contrary in our governing documents.\n\nCivil Code \u00a75105 requires us to adopt election operating rules that protect fairness and ballot integrity. Those rules must, among other things:\n\n- Provide equal access to association media, newsletters, and our website: if any candidate or member advocating a point of view is given access during a campaign for purposes reasonably related to the election, all candidates and members advocating a point of view get equal access.\n- Provide access to common area meeting space, if any exists, at no cost to candidates and to members advocating a point of view during a campaign.\n- Specify candidate qualifications and the nomination procedure.\n- Specify voter qualifications, the voting power of each membership, the authenticity and effect of proxies, and the voting period.\n- Specify the method of selecting one or three independent third parties as inspector(s) of elections and authorize the inspector(s) to appoint and oversee assistants.\n- Require retention of election materials \u2014 returned ballots, signed voter envelopes, the voter list of names and addresses (and parcel numbers, where applicable), proxies, and the candidate registration list.\n\nAdopting or amending these rules is a rule change, so we should follow the Act's notice-and-comment procedure before the board takes final action.\n\nSeparately, when the Act calls for delivery by *individual delivery* or *individual notice* \u2014 as several election notices do \u2014 \u00a74040 requires us to use the delivery method each member has designated under \u00a74041, and it supplies a default method when a member has not provided a valid preference.\n\nBefore each election cycle, we should refresh our election rules, our member delivery-preference records, and our notice and ballot templates so they match current law.",
+            "accepted_text": "Under California Civil Code \u00a75100, our elections on assessments that legally require a vote, the election and removal of directors, amendments to our governing documents, and grants of exclusive use of common area must be held by secret ballot, following the procedures in \u00a7\u00a75100\u20135145 \u2014 regardless of anything contrary in our governing documents.\n\nCivil Code \u00a75105 requires us to adopt election operating rules that protect fairness and ballot integrity. Those rules must, among other things:\n\n- Provide equal access to association media, newsletters, and our website: if any candidate or member advocating a point of view is given access during a campaign for purposes reasonably related to the election, all candidates and members advocating a point of view get equal access.\n- Provide access to common area meeting space, if any exists, at no cost to candidates and to members advocating a point of view during a campaign.\n- Specify candidate qualifications and the nomination procedure.\n- Specify voter qualifications, the voting power of each membership, the authenticity and effect of proxies, and the voting period.\n- Specify the method of selecting one or three independent third parties as inspector(s) of elections and authorize the inspector(s) to appoint and oversee assistants.\n- Require retention of election materials \u2014 returned ballots, signed voter envelopes, the voter list of names and addresses (and parcel numbers, where applicable), proxies, and the candidate registration list.\n\nAdopting or amending these rules is a rule change, so we should follow the Act's notice-and-comment procedure before the board takes final action.\n\nSeparately, when the Act calls for delivery by *individual delivery* or *individual notice* \u2014 as several election notices do \u2014 \u00a74040 requires us to use the delivery method each member has designated under \u00a74041, and it supplies a default method when a member has not provided a valid preference.\n\nBefore each election cycle, we should refresh our election rules, our member delivery-preference records, and our notice and ballot templates so they match current law.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_d9b0790e49bb2af29ce8",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "enforcement/adrs",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/enforcement/adrs.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "Alternative dispute resolution (\"ADR\") at {assn_name} is governed by California Civil Code \u00a7\u00a75925\u20135965, which impose a *pre-litigation ADR requirement* on certain civil actions between our association and a member. These rules are separate from the internal dispute resolution (\"meet and confer\") procedures of \u00a7\u00a75900\u20135920, which give a member and the board a no-cost way to work a disagreement out in-house before anyone looks outward.\n\n*What \"ADR\" means (\u00a75925).* ADR is mediation, arbitration, conciliation, or another nonjudicial procedure that involves a neutral party in the decision-making process. The form chosen may be binding or nonbinding, with the voluntary consent of the parties.\n\n*Covered claims (\u00a7\u00a75925, 5930).* An \"enforcement action\" is a civil action or proceeding \u2014 other than a cross-complaint \u2014 for enforcement of the Davis-Stirling Act, the Nonprofit Mutual Benefit Corporation Law, or our governing documents. Neither our association nor a member may file such an action in superior court unless the parties have first endeavored to submit the dispute to ADR. The requirement reaches actions solely for declaratory, injunctive, or writ relief, or for that relief together with a claim for monetary damages not exceeding the small claims jurisdictional limits stated in Code of Civil Procedure \u00a7\u00a7116.220 and 116.221. It does not apply to a small claims action and, except as otherwise provided by law, does not apply to an assessment dispute.\n\n*The Request for Resolution (\u00a75935).* Before filing, the prospective plaintiff serves a written *Request for Resolution* on the other party. It must include a brief description of the dispute, a request for ADR, and a notice that the recipient has 30 days to respond or the request is deemed rejected. If the recipient is a member, a copy of this article (\u00a7\u00a75925\u20135965) must be included. Silence for 30 days counts as rejection. If the request is accepted, ADR must be completed within 90 days after acceptance unless the parties extend that period by written stipulation. The parties select the format and the neutral, and they bear the costs of the ADR.\n\n*Tolling and filing (\u00a7\u00a75945, 5950).* Serving a Request for Resolution before the applicable limitations period expires tolls that period during the 30-day response window and, if ADR is accepted, while ADR is conducted. When the enforcement action is filed, the filing party must file a certificate with the initial pleading stating that ADR was completed, that another party did not accept the terms offered for ADR, or that preliminary or temporary injunctive relief is necessary. Omitting the certificate is grounds for a demurrer or motion to strike.\n\n*After filing (\u00a7\u00a75955, 5960).* The parties may stipulate to send a filed case to ADR, and the action is stayed while that occurs. Where attorney's fees may be awarded under \u00a75975(c), the court may consider whether a party's refusal to participate in ADR before filing was reasonable.\n\n*Annual notice (\u00a7\u00a75310(a)(6), 5965).* We must annually give members a summary of this article that specifically references it, in our annual policy statement, including this statutory language:\n\n\"Failure of a member of the association to comply with the alternative dispute resolution requirements of Section 5930 of the Civil Code may result in the loss of the member's right to sue the association or another member of the association regarding enforcement of the governing documents or the applicable law.\"",
+            "recommended_text": "Alternative dispute resolution (\"ADR\") at {assn_name} is governed by California Civil Code \u00a7\u00a75925\u20135965, which impose a *pre-litigation ADR requirement* on certain civil actions between our association and a member. These rules are separate from the internal dispute resolution (\"meet and confer\") procedures of \u00a7\u00a75900\u20135920, which give a member and the board a no-cost way to work a disagreement out in-house before anyone looks outward.\n\n*What \"ADR\" means (\u00a75925).* ADR is mediation, arbitration, conciliation, or another nonjudicial procedure that involves a neutral party in the decision-making process. The form chosen may be binding or nonbinding, with the voluntary consent of the parties.\n\n*Covered claims (\u00a7\u00a75925, 5930).* An \"enforcement action\" is a civil action or proceeding \u2014 other than a cross-complaint \u2014 for enforcement of the Davis-Stirling Act, the Nonprofit Mutual Benefit Corporation Law, or our governing documents. Neither our association nor a member may file such an action in superior court unless the parties have first endeavored to submit the dispute to ADR. The requirement reaches actions solely for declaratory, injunctive, or writ relief, or for that relief together with a claim for monetary damages not exceeding the small claims jurisdictional limits stated in Code of Civil Procedure \u00a7\u00a7116.220 and 116.221. It does not apply to a small claims action and, except as otherwise provided by law, does not apply to an assessment dispute.\n\n*The Request for Resolution (\u00a75935).* Before filing, the prospective plaintiff serves a written *Request for Resolution* on the other party. It must include a brief description of the dispute, a request for ADR, and a notice that the recipient has 30 days to respond or the request is deemed rejected. If the recipient is a member, a copy of this article (\u00a7\u00a75925\u20135965) must be included. Silence for 30 days counts as rejection. If the request is accepted, ADR must be completed within 90 days after acceptance unless the parties extend that period by written stipulation. The parties select the format and the neutral, and they bear the costs of the ADR.\n\n*Tolling and filing (\u00a7\u00a75945, 5950).* Serving a Request for Resolution before the applicable limitations period expires tolls that period during the 30-day response window and, if ADR is accepted, while ADR is conducted. When the enforcement action is filed, the filing party must file a certificate with the initial pleading stating that ADR was completed, that another party did not accept the terms offered for ADR, or that preliminary or temporary injunctive relief is necessary. Omitting the certificate is grounds for a demurrer or motion to strike.\n\n*After filing (\u00a7\u00a75955, 5960).* The parties may stipulate to send a filed case to ADR, and the action is stayed while that occurs. Where attorney's fees may be awarded under \u00a75975(c), the court may consider whether a party's refusal to participate in ADR before filing was reasonable.\n\n*Annual notice (\u00a7\u00a75310(a)(6), 5965).* We must annually give members a summary of this article that specifically references it, in our annual policy statement, including this statutory language:\n\n\"Failure of a member of the association to comply with the alternative dispute resolution requirements of Section 5930 of the Civil Code may result in the loss of the member's right to sue the association or another member of the association regarding enforcement of the governing documents or the applicable law.\"",
+            "accepted_text": "Alternative dispute resolution (\"ADR\") at {assn_name} is governed by California Civil Code \u00a7\u00a75925\u20135965, which impose a *pre-litigation ADR requirement* on certain civil actions between our association and a member. These rules are separate from the internal dispute resolution (\"meet and confer\") procedures of \u00a7\u00a75900\u20135920, which give a member and the board a no-cost way to work a disagreement out in-house before anyone looks outward.\n\n*What \"ADR\" means (\u00a75925).* ADR is mediation, arbitration, conciliation, or another nonjudicial procedure that involves a neutral party in the decision-making process. The form chosen may be binding or nonbinding, with the voluntary consent of the parties.\n\n*Covered claims (\u00a7\u00a75925, 5930).* An \"enforcement action\" is a civil action or proceeding \u2014 other than a cross-complaint \u2014 for enforcement of the Davis-Stirling Act, the Nonprofit Mutual Benefit Corporation Law, or our governing documents. Neither our association nor a member may file such an action in superior court unless the parties have first endeavored to submit the dispute to ADR. The requirement reaches actions solely for declaratory, injunctive, or writ relief, or for that relief together with a claim for monetary damages not exceeding the small claims jurisdictional limits stated in Code of Civil Procedure \u00a7\u00a7116.220 and 116.221. It does not apply to a small claims action and, except as otherwise provided by law, does not apply to an assessment dispute.\n\n*The Request for Resolution (\u00a75935).* Before filing, the prospective plaintiff serves a written *Request for Resolution* on the other party. It must include a brief description of the dispute, a request for ADR, and a notice that the recipient has 30 days to respond or the request is deemed rejected. If the recipient is a member, a copy of this article (\u00a7\u00a75925\u20135965) must be included. Silence for 30 days counts as rejection. If the request is accepted, ADR must be completed within 90 days after acceptance unless the parties extend that period by written stipulation. The parties select the format and the neutral, and they bear the costs of the ADR.\n\n*Tolling and filing (\u00a7\u00a75945, 5950).* Serving a Request for Resolution before the applicable limitations period expires tolls that period during the 30-day response window and, if ADR is accepted, while ADR is conducted. When the enforcement action is filed, the filing party must file a certificate with the initial pleading stating that ADR was completed, that another party did not accept the terms offered for ADR, or that preliminary or temporary injunctive relief is necessary. Omitting the certificate is grounds for a demurrer or motion to strike.\n\n*After filing (\u00a7\u00a75955, 5960).* The parties may stipulate to send a filed case to ADR, and the action is stayed while that occurs. Where attorney's fees may be awarded under \u00a75975(c), the court may consider whether a party's refusal to participate in ADR before filing was reasonable.\n\n*Annual notice (\u00a7\u00a75310(a)(6), 5965).* We must annually give members a summary of this article that specifically references it, in our annual policy statement, including this statutory language:\n\n\"Failure of a member of the association to comply with the alternative dispute resolution requirements of Section 5930 of the Civil Code may result in the loss of the member's right to sue the association or another member of the association regarding enforcement of the governing documents or the applicable law.\"",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_a276313302cbb4a4c1cd",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "enforcement/due_process",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/enforcement/due_process.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "California Civil Code \u00a75855 sets the due-process steps our board must follow before imposing discipline on a member or charging a member to reimburse the association for the cost of repairing damage to the common area caused by that member, a guest, or a tenant.\n\nAt least 10 days before the meeting at which the board will consider the matter, we must give the member written notice by individual delivery under Section 4040. That notice must state the date, time, and place of the meeting, the nature of the alleged violation or the damage for which a charge may be imposed, and a statement that the member has a right to attend and address the board at the meeting.\n\nThe board must meet in executive session if the member so requests, and that request must be noted in the meeting minutes.\n\nIf the board imposes discipline or a monetary charge, we must notify the member in writing of the decision by individual delivery within 15 days following the action. A disciplinary action or reimbursement charge does not take effect unless the board first satisfies these notice and hearing requirements.\n\nA few practical points worth remembering:\n\n- The 10-day advance notice and the 15-day post-decision notice are outer minimums; building in extra time helps avoid disputes over delivery.\n- \"Individual delivery\" means delivery in the manner the member has elected under Sections 4040 and 4041, so keeping member delivery preferences current matters.\n- Section 5855 governs procedure only. It does not create the board's authority to discipline or to charge for damage; that authority must come from our {docs_abbrev} and applicable law.\n\nFollowing these steps consistently protects both the member's right to be heard and the enforceability of our board's decisions.",
+            "recommended_text": "California Civil Code \u00a75855 sets the due-process steps our board must follow before imposing discipline on a member or charging a member to reimburse the association for the cost of repairing damage to the common area caused by that member, a guest, or a tenant.\n\nAt least 10 days before the meeting at which the board will consider the matter, we must give the member written notice by individual delivery under Section 4040. That notice must state the date, time, and place of the meeting, the nature of the alleged violation or the damage for which a charge may be imposed, and a statement that the member has a right to attend and address the board at the meeting.\n\nThe board must meet in executive session if the member so requests, and that request must be noted in the meeting minutes.\n\nIf the board imposes discipline or a monetary charge, we must notify the member in writing of the decision by individual delivery within 15 days following the action. A disciplinary action or reimbursement charge does not take effect unless the board first satisfies these notice and hearing requirements.\n\nA few practical points worth remembering:\n\n- The 10-day advance notice and the 15-day post-decision notice are outer minimums; building in extra time helps avoid disputes over delivery.\n- \"Individual delivery\" means delivery in the manner the member has elected under Sections 4040 and 4041, so keeping member delivery preferences current matters.\n- Section 5855 governs procedure only. It does not create the board's authority to discipline or to charge for damage; that authority must come from our {docs_abbrev} and applicable law.\n\nFollowing these steps consistently protects both the member's right to be heard and the enforceability of our board's decisions.",
+            "accepted_text": "California Civil Code \u00a75855 sets the due-process steps our board must follow before imposing discipline on a member or charging a member to reimburse the association for the cost of repairing damage to the common area caused by that member, a guest, or a tenant.\n\nAt least 10 days before the meeting at which the board will consider the matter, we must give the member written notice by individual delivery under Section 4040. That notice must state the date, time, and place of the meeting, the nature of the alleged violation or the damage for which a charge may be imposed, and a statement that the member has a right to attend and address the board at the meeting.\n\nThe board must meet in executive session if the member so requests, and that request must be noted in the meeting minutes.\n\nIf the board imposes discipline or a monetary charge, we must notify the member in writing of the decision by individual delivery within 15 days following the action. A disciplinary action or reimbursement charge does not take effect unless the board first satisfies these notice and hearing requirements.\n\nA few practical points worth remembering:\n\n- The 10-day advance notice and the 15-day post-decision notice are outer minimums; building in extra time helps avoid disputes over delivery.\n- \"Individual delivery\" means delivery in the manner the member has elected under Sections 4040 and 4041, so keeping member delivery preferences current matters.\n- Section 5855 governs procedure only. It does not create the board's authority to discipline or to charge for damage; that authority must come from our {docs_abbrev} and applicable law.\n\nFollowing these steps consistently protects both the member's right to be heard and the enforceability of our board's decisions.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_1b430b42a96a109efac3",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "enforcement/idrs",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/enforcement/idrs.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "Internal Dispute Resolution (IDR) for {assn_name} is governed by California Civil Code \u00a7\u00a75900\u20135920. The statute requires that we provide a *fair, reasonable, and expeditious* procedure for resolving disputes between our association and a member, and that we make that procedure available to a member at no cost. In practice this process is commonly called \"meet and confer.\"\n\nIDR applies to a dispute between our association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (\u00a75900).\n\n*Required elements (\u00a7\u00a75905, 5910).* We must adopt an IDR procedure that, at minimum:\n\n- May be invoked by either our association or a member;\n- Provides that either party may request a meeting and requires the parties to meet and confer in good faith if the other party agrees to participate;\n- Provides that a member may not be charged a fee to participate;\n- Provides that a resolution reached is memorialized in writing and, if signed by both parties and consistent with the law and our governing documents, is enforceable.\n\n*Default procedure (\u00a75915).* If we have not adopted our own fair, reasonable, and expeditious procedure, the statutory default in \u00a75915 applies. Under the default:\n\n- Either party may request the other to meet and confer to resolve the dispute; a request by a member must be in writing;\n- A request by our association must be delivered by individual delivery to the member (see \u00a74040);\n- The member may refuse a request to meet and confer, but our association may not refuse a member's request;\n- The board must designate a director to meet and confer on our association's behalf;\n- A resolution reached and agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the person signing for our association is authorized to bind the board.\n\n*Annual disclosure (\u00a75310).* Our annual policy statement must summarize the IDR procedure available to members under this article.\n\n*Relationship to other proceedings.* IDR does not replace the disciplinary process under \u00a75855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by \u00a7\u00a75925\u20135965 as a prerequisite to filing certain civil actions, and from the separate ADR summary that \u00a75965 requires in our annual policy statement.",
+            "recommended_text": "Internal Dispute Resolution (IDR) for {assn_name} is governed by California Civil Code \u00a7\u00a75900\u20135920. The statute requires that we provide a *fair, reasonable, and expeditious* procedure for resolving disputes between our association and a member, and that we make that procedure available to a member at no cost. In practice this process is commonly called \"meet and confer.\"\n\nIDR applies to a dispute between our association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (\u00a75900).\n\n*Required elements (\u00a7\u00a75905, 5910).* We must adopt an IDR procedure that, at minimum:\n\n- May be invoked by either our association or a member;\n- Provides that either party may request a meeting and requires the parties to meet and confer in good faith if the other party agrees to participate;\n- Provides that a member may not be charged a fee to participate;\n- Provides that a resolution reached is memorialized in writing and, if signed by both parties and consistent with the law and our governing documents, is enforceable.\n\n*Default procedure (\u00a75915).* If we have not adopted our own fair, reasonable, and expeditious procedure, the statutory default in \u00a75915 applies. Under the default:\n\n- Either party may request the other to meet and confer to resolve the dispute; a request by a member must be in writing;\n- A request by our association must be delivered by individual delivery to the member (see \u00a74040);\n- The member may refuse a request to meet and confer, but our association may not refuse a member's request;\n- The board must designate a director to meet and confer on our association's behalf;\n- A resolution reached and agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the person signing for our association is authorized to bind the board.\n\n*Annual disclosure (\u00a75310).* Our annual policy statement must summarize the IDR procedure available to members under this article.\n\n*Relationship to other proceedings.* IDR does not replace the disciplinary process under \u00a75855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by \u00a7\u00a75925\u20135965 as a prerequisite to filing certain civil actions, and from the separate ADR summary that \u00a75965 requires in our annual policy statement.",
+            "accepted_text": "Internal Dispute Resolution (IDR) for {assn_name} is governed by California Civil Code \u00a7\u00a75900\u20135920. The statute requires that we provide a *fair, reasonable, and expeditious* procedure for resolving disputes between our association and a member, and that we make that procedure available to a member at no cost. In practice this process is commonly called \"meet and confer.\"\n\nIDR applies to a dispute between our association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (\u00a75900).\n\n*Required elements (\u00a7\u00a75905, 5910).* We must adopt an IDR procedure that, at minimum:\n\n- May be invoked by either our association or a member;\n- Provides that either party may request a meeting and requires the parties to meet and confer in good faith if the other party agrees to participate;\n- Provides that a member may not be charged a fee to participate;\n- Provides that a resolution reached is memorialized in writing and, if signed by both parties and consistent with the law and our governing documents, is enforceable.\n\n*Default procedure (\u00a75915).* If we have not adopted our own fair, reasonable, and expeditious procedure, the statutory default in \u00a75915 applies. Under the default:\n\n- Either party may request the other to meet and confer to resolve the dispute; a request by a member must be in writing;\n- A request by our association must be delivered by individual delivery to the member (see \u00a74040);\n- The member may refuse a request to meet and confer, but our association may not refuse a member's request;\n- The board must designate a director to meet and confer on our association's behalf;\n- A resolution reached and agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the person signing for our association is authorized to bind the board.\n\n*Annual disclosure (\u00a75310).* Our annual policy statement must summarize the IDR procedure available to members under this article.\n\n*Relationship to other proceedings.* IDR does not replace the disciplinary process under \u00a75855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by \u00a7\u00a75925\u20135965 as a prerequisite to filing certain civil actions, and from the separate ADR summary that \u00a75965 requires in our annual policy statement.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_9f9d32fde81e92f060d8",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "meetings/executive_session",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/meetings/executive_session.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "California Civil Code \u00a74935 allows our board to adjourn to, or meet solely in, executive session to consider litigation, matters relating to the formation of contracts with third parties, member discipline, or personnel matters. The board may also meet in executive session with a member, at that member's request, to discuss the member's payment of assessments.\n\nBeyond these permitted subjects, the statute directs the board to use executive session in specific situations. If a member's payment delinquency may become the subject of a lien or foreclosure, the board must meet in executive session to discuss that matter if the member so requests, and the board must meet with the member in executive session before recording a lien if the member requests such a meeting. When the board considers or imposes discipline on a member (see Civil Code \u00a75855), that deliberation must occur in executive session, and the affected member is entitled to attend.\n\nTo protect confidentiality and the privacy interests these rules safeguard, discussions properly held in executive session should stay within that session. At the same time, the law requires transparency about the fact that such sessions occurred: any matter discussed in executive session must be generally noted in the minutes of the next meeting that is open to the entire membership.\n\nA few practical reminders help us apply this correctly:\n\n- Executive session is the exception, not the rule. Our members have a strong statutory right to attend board meetings, so we should reserve closed sessions for the limited subjects the law identifies.\n\n- \"Generally noted\" means we record that an executive session took place and the general nature of what was addressed (for example, \"pending litigation\" or \"a personnel matter\"), without disclosing confidential specifics.\n\n- Formal action that must be taken by the board should still be reflected appropriately, consistent with our open-meeting obligations.\n\nWhen in doubt about whether a particular topic qualifies for executive session, we should consult our legal counsel before closing the meeting.",
+            "recommended_text": "California Civil Code \u00a74935 allows our board to adjourn to, or meet solely in, executive session to consider litigation, matters relating to the formation of contracts with third parties, member discipline, or personnel matters. The board may also meet in executive session with a member, at that member's request, to discuss the member's payment of assessments.\n\nBeyond these permitted subjects, the statute directs the board to use executive session in specific situations. If a member's payment delinquency may become the subject of a lien or foreclosure, the board must meet in executive session to discuss that matter if the member so requests, and the board must meet with the member in executive session before recording a lien if the member requests such a meeting. When the board considers or imposes discipline on a member (see Civil Code \u00a75855), that deliberation must occur in executive session, and the affected member is entitled to attend.\n\nTo protect confidentiality and the privacy interests these rules safeguard, discussions properly held in executive session should stay within that session. At the same time, the law requires transparency about the fact that such sessions occurred: any matter discussed in executive session must be generally noted in the minutes of the next meeting that is open to the entire membership.\n\nA few practical reminders help us apply this correctly:\n\n- Executive session is the exception, not the rule. Our members have a strong statutory right to attend board meetings, so we should reserve closed sessions for the limited subjects the law identifies.\n\n- \"Generally noted\" means we record that an executive session took place and the general nature of what was addressed (for example, \"pending litigation\" or \"a personnel matter\"), without disclosing confidential specifics.\n\n- Formal action that must be taken by the board should still be reflected appropriately, consistent with our open-meeting obligations.\n\nWhen in doubt about whether a particular topic qualifies for executive session, we should consult our legal counsel before closing the meeting.",
+            "accepted_text": "California Civil Code \u00a74935 allows our board to adjourn to, or meet solely in, executive session to consider litigation, matters relating to the formation of contracts with third parties, member discipline, or personnel matters. The board may also meet in executive session with a member, at that member's request, to discuss the member's payment of assessments.\n\nBeyond these permitted subjects, the statute directs the board to use executive session in specific situations. If a member's payment delinquency may become the subject of a lien or foreclosure, the board must meet in executive session to discuss that matter if the member so requests, and the board must meet with the member in executive session before recording a lien if the member requests such a meeting. When the board considers or imposes discipline on a member (see Civil Code \u00a75855), that deliberation must occur in executive session, and the affected member is entitled to attend.\n\nTo protect confidentiality and the privacy interests these rules safeguard, discussions properly held in executive session should stay within that session. At the same time, the law requires transparency about the fact that such sessions occurred: any matter discussed in executive session must be generally noted in the minutes of the next meeting that is open to the entire membership.\n\nA few practical reminders help us apply this correctly:\n\n- Executive session is the exception, not the rule. Our members have a strong statutory right to attend board meetings, so we should reserve closed sessions for the limited subjects the law identifies.\n\n- \"Generally noted\" means we record that an executive session took place and the general nature of what was addressed (for example, \"pending litigation\" or \"a personnel matter\"), without disclosing confidential specifics.\n\n- Formal action that must be taken by the board should still be reflected appropriately, consistent with our open-meeting obligations.\n\nWhen in doubt about whether a particular topic qualifies for executive session, we should consult our legal counsel before closing the meeting.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_6607a8f9f18d37163de5",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-08-30T09:25:13-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "rules/amendment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/rules/amendment_procedures.md"
+            },
+            "source_evidence": {
+                "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                "topic_keys": [],
+                "relevance_score": 2,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
+                    "consulted_at": "2026-08-30T09:25:13-07:00",
+                    "source_index": 2,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
+                }
+            ],
+            "previous_text": "California Civil Code \u00a74360 sets the baseline process for changing our operating rules. Before the board adopts, amends, or repeals a covered operating rule, we must give members general notice of the proposed rule change\u2014including the text of the proposed change and the date, time, and place of the board meeting\u2014at least 28 days before that action.\n\nAt the meeting, the board considers the proposed change, giving members a reasonable opportunity to comment before the board votes. After the board acts, we must deliver general notice of the decision to members within 15 days.\n\nThere is a narrow exception for emergencies. Under \u00a74360(d), the board may adopt an operating rule without the advance notice described above if it determines that an immediate rule change is necessary to address an imminent threat to public health or safety, or an imminent risk of substantial economic loss to the association. An emergency rule is temporary: it is effective for no more than 120 days, unless the emergency rule provides for a shorter effective period, and it may not be readopted under the emergency provision.\n\nAs a best practice, {assn_name} should keep a written rule-change record documenting each procedural step\u2014when and how the 28-day notice went out, the member comments received, the board's action and vote, and the post-adoption notice within 15 days. A clean record helps demonstrate that we followed the required process should a rule change ever be questioned.",
+            "recommended_text": "California Civil Code \u00a74360 sets the baseline process for changing our operating rules. Before the board adopts, amends, or repeals a covered operating rule, we must give members general notice of the proposed rule change\u2014including the text of the proposed change and the date, time, and place of the board meeting\u2014at least 28 days before that action.\n\nAt the meeting, the board considers the proposed change, giving members a reasonable opportunity to comment before the board votes. After the board acts, we must deliver general notice of the decision to members within 15 days.\n\nThere is a narrow exception for emergencies. Under \u00a74360(d), the board may adopt an operating rule without the advance notice described above if it determines that an immediate rule change is necessary to address an imminent threat to public health or safety, or an imminent risk of substantial economic loss to the association. An emergency rule is temporary: it is effective for no more than 120 days, unless the emergency rule provides for a shorter effective period, and it may not be readopted under the emergency provision.\n\nAs a best practice, {assn_name} should keep a written rule-change record documenting each procedural step\u2014when and how the 28-day notice went out, the member comments received, the board's action and vote, and the post-adoption notice within 15 days. A clean record helps demonstrate that we followed the required process should a rule change ever be questioned.",
+            "accepted_text": "California Civil Code \u00a74360 sets the baseline process for changing our operating rules. Before the board adopts, amends, or repeals a covered operating rule, we must give members general notice of the proposed rule change\u2014including the text of the proposed change and the date, time, and place of the board meeting\u2014at least 28 days before that action.\n\nAt the meeting, the board considers the proposed change, giving members a reasonable opportunity to comment before the board votes. After the board acts, we must deliver general notice of the decision to members within 15 days.\n\nThere is a narrow exception for emergencies. Under \u00a74360(d), the board may adopt an operating rule without the advance notice described above if it determines that an immediate rule change is necessary to address an imminent threat to public health or safety, or an imminent risk of substantial economic loss to the association. An emergency rule is temporary: it is effective for no more than 120 days, unless the emergency rule provides for a shorter effective period, and it may not be readopted under the emergency provision.\n\nAs a best practice, {assn_name} should keep a written rule-change record documenting each procedural step\u2014when and how the 28-day notice went out, the member comments received, the board's action and vote, and the post-adoption notice within 15 days. A clean record helps demonstrate that we followed the required process should a rule change ever be questioned.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-08-30T09:25:13-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
         }
     ],
-    "updated_at": "2026-08-29T12:15:34-07:00"
+    "last_source_index": 2,
+    "updated_at": "2026-08-30T09:32:48-07:00"
 }

@@ -1,0 +1,13 @@
+A special assessment is a significant event for our members, and the board should treat it as one.
+
+*Start with the limits.* NRS Chapter 116 does not set a general percentage cap on special assessments, so the operative ceiling is usually in our own {docs_abbrev} — many declarations and bylaws require owner approval above a stated dollar amount or percentage of the annual budget. Identify that limit before announcing anything, and where both the statute and our documents speak to a requirement, follow the stricter one.
+
+*Respect the allocation.* Under NRS 116.3115, common expenses are assessed against the units in accordance with the allocations set out in the declaration. We cannot reapportion a special assessment to suit a particular project or to spare a subset of owners. Under NRS 116.31151 the board distributes operating and reserve budget information to owners annually; before levying, confirm whether the assessment effectively amends our adopted budget and therefore triggers that distribution and ratification process.
+
+*Act in the open.* NRS 116.31083 requires notice and an agenda for board meetings, and NRS 116.31085 gives owners the right to speak on agenda items. List the proposed assessment as its own agenda item, take comment, and record the motion and vote in the minutes.
+
+*Write a complete notice.* State the purpose, the total amount, each owner's share and how it was calculated, the payment schedule, the declaration or statutory provision authorizing the levy, and whether owner approval is required or was obtained.
+
+*Explain why reserves are not covering it.* Nevada expects us to maintain a reserve study and to review reserve adequacy on the schedule set by NRS 116.31152, so members will reasonably ask what changed. A clear answer — an unanticipated failure, an uninsured loss, or a funding shortfall the board has already begun correcting — preserves confidence better than procedural correctness alone.
+
+*Keep the file.* Retain bids, engineering reports, insurance correspondence, and the board's deliberations. NRS 116.3103 measures directors by good faith and ordinary prudence, and NRS 116.4117 lets owners sue for failure to comply with the chapter or our governing documents; that file is our defense. Also make sure the assessment and any unpaid balances are reported accurately in resale packages under NRS 116.4109, and confirm current notice, approval, and collection requirements before we proceed.

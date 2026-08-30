@@ -1,0 +1,11 @@
+Owners may attend, and speak at, meetings of the units' owners and of the executive board. NRS 116.31085. Treat that participation as a feature rather than an obstacle: a board that hears objections early usually avoids litigating them later.
+
+Nevada requires the opportunity to be heard to appear on the face of our agendas. Under NRS 116.31083, the board's agenda must include a period devoted to comments by units' owners on any matter affecting the community or the association, together with discussion of those comments, and members' meeting agendas must give owners a reasonable opportunity to comment as well (NRS 116.3108).
+
+The board may adopt reasonable rules governing how often, how long, and how many times an owner speaks. Set those rules in advance, publish them, and announce them at the start of each meeting so enforcement never looks personal. A per-speaker time limit, a total comment period, a sign-up sheet, and a rule directing comments to the board rather than to other attendees will handle nearly every meeting. Owners may generally record open board meetings by audiotape or similar means, so we may regulate equipment placement but should not treat recording itself as misconduct.
+
+Know the limit on what follows. Except in an emergency, the board may not take action on a matter raised from the floor until that matter has been placed on an agenda as an item on which action may be taken. The right answer to an unexpected proposal is almost always, "We will place it on the next agenda."
+
+Members have no general right to attend executive session. An owner who is the subject of a hearing on an alleged violation is entitled to notice, may attend and testify, may ask that the hearing be held in open session, and may be excluded while the board deliberates. Matters discussed in executive session must be generally noted in the minutes.
+
+Finally, participation rights do not license abuse. NRS 116.31184 makes it unlawful to threaten or harass a director, officer, employee, or owner over association business. Check our {docs_abbrev} for any broader participation rights we must honor.

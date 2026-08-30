@@ -1355,12 +1355,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             <!-- ====== REVIEW STATUS TAB ====== -->
             <div class="tab-pane fade" id="tab-review" role="tabpanel">
-                <p class="text-muted">
-                    Review-due dates per jurisdiction. <strong>Stamp Author Reviewed</strong> stamps the
-                    top-level <code>last_verified</code> and bumps the package version. Use
-                    <strong>Stamp Attorney Reviewed</strong> after an external attorney review;
-                    this records an audit event but does <em>not</em> bump the version.
-                </p>
+                <div style="border-style:solid; border-width:.5px; padding: 15px 15px 0px 15px;; margin-bottom:10px">
+                    <p class="text-muted">
+                        <em>Sources</em> are the legal authorities and supporting materials used to ensure fidelity of generated text to governing authority. Select a jurisdiction below to view and verify its sources. Verification can be conducted at any time but should be conducted <em>at least</em> once annually so changes in laws can be applied.<br><br><strong>Stamp Author Reviewed</strong> and <strong>Stamp Attorney Reviewed</strong> stamps are provided as an administrative aid although lack of a stamp does not imply that jurisdiction is unverified and will not prevent generation of documents. <strong>Stamp Author Reviewed</strong> is intended for after an internal review; this updates the <em>last-verified</em> date and bumps the package version. Use <strong>Stamp Attorney Reviewed</strong> after an external attorney review; this records an audit event but does <em>not</em> bump the version.
+                    </p>
+                </div>
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
                     <div>
                         <label for="reviewLayer" class="mb-1"><strong>Level:</strong></label>
@@ -1665,6 +1664,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             </div>
                         </div>
                         <div id="aiPhase0StatusWrap" class="text-muted mt-2" style="font-size:0.9em">Not loaded.</div>
+                    </div>
+                </div>
+                <div style="border-style:solid; border-width:.5px; padding: 15px 15px 0px 15px;">
+                    <div style="line-height:1.5; margin-bottom:10px">
+                        <p class="text-muted">
+                            <em>Sources</em> are the legal authorities and supporting materials used to ensure fidelity of generated text to governing authority. <em>Verfication</em> verifies sources are current and relevant to topics and subtopics. It can be conducted at any time but should be conducted at least once annually — preferably toward the end of the year — so changes in laws can be applied.
+                            (Review and approval happen in the <strong>Topics</strong> tab, where the system generates and edits jurisdiction-aligned language.)
+                        </p>
                     </div>
                 </div>
 
@@ -2800,6 +2807,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 case 'check_discard':
                     return 'Unable to discard draft recommendation(s) right now.';
                 case 'check_review':
+                    if (msg.includes('truncated') || msg.includes('regenerate')) {
+                        return 'This recommendation appears truncated or incomplete. Please regenerate it or complete the text before accepting it.';
+                    }
                     return 'Unable to save your review decision right now.';
                 case 'author_stamp':
                     return 'Unable to stamp author review right now.';
@@ -4176,7 +4186,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const runAll = !!running && mode === 'all';
                 const runSource = !!running && mode === 'source';
 
-                const allLabel = runAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources';
+                const allLabel = runAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Source Relevance';
                 if (headBtn) {
                     headBtn.disabled = runAll;
                     headBtn.innerHTML = allLabel;
@@ -4190,7 +4200,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const thisSourceRunning = runSource && btnIndex === sourceIndex;
                     const disable = runAll || thisSourceRunning;
                     btn.disabled = disable;
-                    btn.innerHTML = thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source';
+                    btn.innerHTML = thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify source relevance';
                 });
             }
 
@@ -4202,7 +4212,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _setSynthesisRunning(jKey, running, scopeLabel = '') {
             // Language synthesis is a distinct operation from source relevance
-            // checking (Verify Source / Verify All Sources). It must not disable
+            // checking (Verify Source / Verify All Source Relevance). It must not disable
             // or relabel the Sources tab's Verify buttons, and it renders its own
             // status in the Topics tab rather than the Sources tab's ticker
             // elements.
@@ -4347,16 +4357,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const safeId = 'lp-acc-' + j.replace(/[^a-z0-9]/gi, '-');
                 const isRunningAll = _isCheckRunningAll(j);
                 h += '<div id="' + safeId + '" data-jurisdiction="' + escapeHtml(j) + '" style="margin-bottom:16px">' +
-                    '<div style="margin-bottom:8px">' +
-                    '<span id="verify-all-status-head-' + safeId + '" style="font-size:0.82em;min-width:260px;text-align:right;display:inline-block;margin-right:6px">' +
-                    (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
-                    '</span>' +
-                    '<button class="btn btn-sm btn-outline-info" ' +
-                    'id="verify-all-head-' + safeId + '" ' + (isRunningAll ? 'disabled ' : '') +
-                    'title="Run a fast, no-AI relevance check for every source under this level, matching each source to the topics it likely applies to. This does not generate any Context Entry text; use \'Generate Jurisdiction-aligned Language\' in the Topics tab afterward to synthesize text with AI." ' +
-                    'onclick="_runJurisdictionCheck(\'' + j + '\')">' +
-                    (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
-                    '</div>' +
                     '<div id="' + safeId + '-body">' +
                     '<div class="lp-loading">Loading…</div>' +
                     '</div></div>';
@@ -4463,7 +4463,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const canVerifyAll = sources.length > 0;
             const resumableHint = hasResumableRun ? '<span class="badge badge-info ml-2">Resume available</span>' : '';
             const verifyAllTitle = canVerifyAll ?
-                'Run a fast, no-AI relevance check for every source under this level, matching each source to the topics it likely applies to. This does not generate any Context Entry text; use "Generate Jurisdiction-aligned Language" afterward to synthesize text with AI.' :
+                'Run a fast, no-AI relevance check for every source under this level, matching each source to the topics it likely applies to. This does not generate any Context Entry text or approval decision. Review and approval begins under the Topics tab, where you can generate jurisdiction-aligned language and then accept or reject the recommendations.' :
                 'No sources are configured for this jurisdiction in the selected level. Add a source first.';
 
             h += '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
@@ -4477,7 +4477,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div>' +
                 '<div class="d-flex align-items-center" style="gap:6px;margin-top:8px">' +
                 '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(verifyAllTitle) + '" id="verify-all-' + safeId + '" ' + ((isRunningAll || !canVerifyAll) ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
-                (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
+                (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Source Relevance') + '</button>' +
                 '<span id="verify-all-status-pane-' + safeId + '" style="font-size:0.82em;margin-left:12px;text-align:left">' +
                 (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
                 '</span>' +
@@ -4525,9 +4525,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const sessionVerifyMode = _sessionVerifiedSourceMode(jKey, i);
                 const verifyModeLabel = sessionVerifyMode === 'ai' ? 'Verified by AI' : 'Verified manually';
                 const verificationStateLabel = stateKey === 'overdue' ? 'Overdue' :
-                    (stateKey === 'stale' ? 'Stale' :
-                        (stateKey === 'verified' ? 'Verified current' :
-                            (stateKey === 'timestamp-only' ? 'Timestamp only (no check result yet)' : 'Not verified yet')));
+                    (stateKey === 'stale' ? 'Due soon' :
+                        (stateKey === 'verified' ? 'Current' :
+                            (stateKey === 'timestamp-only' ? 'Needs verification' : 'Not verified yet')));
                 const verificationStateBadge = '<span class="lp-source-status-badge ' + stateKey + '">' +
                     escapeHtml(verificationStateLabel) +
                     '</span>';
@@ -4575,7 +4575,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</span>' +
                     '<button class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableSourceButton ? 'disabled ' : '') + 'title="Run a fast, no-AI relevance check for only this source, matching it to the topics it likely applies to. This does not generate any Context Entry text; use \'Generate Jurisdiction-aligned Language\' afterward to synthesize text with AI." ' +
                     'onclick="_runSourceCheck(\'' + jKey + '\',' + i + ')">' +
-                    (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source') + '</button>' +
+                    (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify source relevance') + '</button>' +
                     '<button class="btn btn-sm btn-outline-success" ' + (sessionVerified ? 'disabled ' : '') + 'title="' + verifySourceTitle + '" ' +
                     'onclick="_srcMarkVerified(\'' + jKey + '\',' + i + ')"><i class="fa fa-check"></i> ' + verifySourceLabel + '</button>' +
                     '<button class="btn btn-sm btn-outline-primary" title="Edit this source citation, URL, or notes. Saving changes will re-enable manual verification for this source in the current session." ' +
@@ -4932,6 +4932,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const safeId = _safeId(jKey);
             const panel = document.getElementById('check-panel-' + safeId);
             if (!panel) return;
+            const hostId = String((panel.parentElement && panel.parentElement.id) || '');
+            const isSourcesHost = /^src-.*-results$/.test(hostId);
             const state = _srcAccordionState[jKey] || {};
             const run = state.checkRun || null;
             if (!run || !Array.isArray(run.records) || run.records.length === 0) {
@@ -5133,6 +5135,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             h += '</div></div>';
 
             h += '<div class="font-weight-bold mb-1" style="font-size:0.95em">Draft Recommendation Review</div>';
+            if (isSourcesHost) {
+                h += '<div class="text-muted mb-2" style="font-size:0.85em">Review and approval controls are available in the <strong>Topics</strong> tab.</div>';
+            }
 
             // Filter controls precede the actions that operate on the filtered set.
             h += '<div class="d-flex flex-wrap align-items-center mb-2" style="gap:8px">' +
@@ -5163,32 +5168,36 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div>' +
                 '</div>';
 
-            // Auto-apply rules panel, with the count it drives shown alongside its thresholds.
-            h += '<div class="border rounded p-2 mb-2" style="background:#f0f8ff">' +
-                '<div class="font-weight-bold mb-1">Auto-apply Rules</div>' +
-                '<div class="d-flex flex-wrap align-items-center" style="gap:12px;font-size:0.9em">' +
-                '<div>' +
-                '<label>Min confidence: <input type="number" id="auto-conf-' + safeId + '" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '" /></label>' +
-                '</div>' +
-                '<div>' +
-                '<label>Max change size: <input type="number" id="auto-delta-' + safeId + '" class="form-control-sm" style="width:100px" min="0" max="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT)) + '" step="50" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '" /> chars</label>' +
-                '</div>' +
-                '<button class="btn btn-sm btn-primary" title="Automatically mark matching pending records as accepted using the confidence and max-change-size thresholds shown above." onclick="_autoApplyMatching(\'' + jKey + '\', \'' + safeId + '\')">Auto-apply matching records</button>' +
-                '</div>' +
-                '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px;font-size:0.9em">' +
-                '<strong>Auto-applicable (conf ≥ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '; if previous text ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD)) + ' chars, delta ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '):</strong> <span id="stat-auto-' + safeId + '">Loading…</span>' +
-                '</div>' +
-                '</div>';
+            if (!isSourcesHost) {
+                // Auto-apply rules panel, with the count it drives shown alongside its thresholds.
+                h += '<div class="border rounded p-2 mb-2" style="background:#f0f8ff">' +
+                    '<div class="font-weight-bold mb-1">Auto-apply Rules</div>' +
+                    '<div class="d-flex flex-wrap align-items-center" style="gap:12px;font-size:0.9em">' +
+                    '<div>' +
+                    '<label>Min confidence: <input type="number" id="auto-conf-' + safeId + '" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '" /></label>' +
+                    '</div>' +
+                    '<div>' +
+                    '<label>Max change size: <input type="number" id="auto-delta-' + safeId + '" class="form-control-sm" style="width:100px" min="0" max="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT)) + '" step="50" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '" /> chars</label>' +
+                    '</div>' +
+                    '<button class="btn btn-sm btn-primary" title="Automatically mark matching pending records as accepted using the confidence and max-change-size thresholds shown above." onclick="_autoApplyMatching(\'' + jKey + '\', \'' + safeId + '\')">Auto-apply matching records</button>' +
+                    '</div>' +
+                    '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px;font-size:0.9em">' +
+                    '<strong>Auto-applicable (conf ≥ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '; if previous text ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD)) + ' chars, delta ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '):</strong> <span id="stat-auto-' + safeId + '">Loading…</span>' +
+                    '</div>' +
+                    '</div>';
+            }
 
-            // Bulk action buttons
-            const showBulkActions = records.length > 1;
-            h += '<div id="bulk-actions-' + safeId + '" class="d-flex flex-wrap mb-2" style="gap:6px;' + (showBulkActions ? '' : 'display:none;') + '">' +
-                '<label style="font-size:0.85em;margin-right:12px"><input type="checkbox" id="check-select-all-' + safeId + '" onchange="_toggleSelectAll(\'' + jKey + '\')" /> Select all in view</label>' +
-                '<button class="btn btn-sm btn-outline-secondary check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'deferred\')">Return Selected to Pending</button>' +
-                '<button class="btn btn-sm btn-outline-danger check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'rejected\')">Reject Selected</button>' +
-                '<button class="btn btn-sm btn-outline-success check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'accepted\')">Accept Selected</button>' +
-                '<button class="btn btn-sm btn-outline-danger check-bulk-btn ml-auto" data-safeid="' + safeId + '" disabled onclick="_bulkDiscardCheckRecords(\'' + jKey + '\')" title="Completely remove selected draft recommendations from the review panel.">Discard Selected Drafts</button>' +
-                '</div>';
+            if (!isSourcesHost) {
+                // Bulk action buttons
+                const showBulkActions = records.length > 1;
+                h += '<div id="bulk-actions-' + safeId + '" class="d-flex flex-wrap mb-2" style="gap:6px;' + (showBulkActions ? '' : 'display:none;') + '">' +
+                    '<label style="font-size:0.85em;margin-right:12px"><input type="checkbox" id="check-select-all-' + safeId + '" onchange="_toggleSelectAll(\'' + jKey + '\')" /> Select all in view</label>' +
+                    '<button class="btn btn-sm btn-outline-secondary check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'deferred\')">Return Selected to Pending</button>' +
+                    '<button class="btn btn-sm btn-outline-danger check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'rejected\')">Reject Selected</button>' +
+                    '<button class="btn btn-sm btn-outline-success check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'accepted\')">Accept Selected</button>' +
+                    '<button class="btn btn-sm btn-outline-danger check-bulk-btn ml-auto" data-safeid="' + safeId + '" disabled onclick="_bulkDiscardCheckRecords(\'' + jKey + '\')" title="Completely remove selected draft recommendations from the review panel.">Discard Selected Drafts</button>' +
+                    '</div>';
+            }
 
             h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.88em">' +
                 '<thead class="thead-light"><tr>' +
@@ -5212,15 +5221,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 group.records.forEach((r, idx) => {
                     const dec = r.decision || '';
-                    const decLabel = dec === 'deferred' ? 'Pending' : dec.replace(/_/g, ' ');
+                    const isAcceptedDecision = dec === 'accepted' || dec === 'accepted_with_edits';
+                    const isActivatedDecision = !!r.auto_applied && isAcceptedDecision;
+                    const decLabel = dec === 'deferred' ? 'Pending' :
+                        dec === 'accepted' ? (isActivatedDecision ? 'Activated' : 'Accepted') :
+                        dec === 'accepted_with_edits' ? (isActivatedDecision ? 'Activated with edits' : 'Accepted with edits') :
+                        dec === 'rejected' ? 'Rejected' :
+                        dec.replace(/_/g, ' ');
                     const stage = String(r.record_stage || 'synthesis');
                     const isEvidence = stage === 'evidence';
                     const changed = (r.previous_text || '') !== (r.recommended_text || '');
-                    const isAcceptedDecision = dec === 'accepted' || dec === 'accepted_with_edits';
-                    const showDecisionCheck = changed && (dec === 'accepted' || dec === 'accepted_with_edits');
+                    const showDecisionCheck = changed && isAcceptedDecision;
                     const decisionDisplay = (showDecisionCheck ? '<span class="text-success mr-1" title="Text changed">✓</span>' : '') + escapeHtml(decLabel);
                     const changeBadge = changed ?
-                        (isAcceptedDecision ? '<span class="badge badge-light border">Change accepted</span>' : '<span class="badge badge-warning">Change recommended</span>') :
+                        (isActivatedDecision ? '<span class="badge badge-success border">Activated</span>' :
+                            (isAcceptedDecision ? '<span class="badge badge-light border">Accepted</span>' : '<span class="badge badge-warning">Change recommended</span>')) :
                         '<span class="badge badge-secondary">Unchanged</span>';
                     const recordId = r.record_id || '';
                     const sourceLabel = sourceLabelForRecord(r);
@@ -5231,7 +5246,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const sourceMeta = (displayMode === 'canonical' && canonicalSourceCount > 1) ? (' · representing ' + canonicalSourceCount + ' sources') : '';
                     const topicLabel = '<strong>' + escapeHtml(topic) + '</strong>';
                     h += '<tr data-record-id="' + escapeHtml(recordId) + '">' +
-                        '<td><input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" /></td>' +
+                        '<td>' + (isSourcesHost ? '' : '<input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" />') + '</td>' +
                         '<td><div>' + topicLabel + '</div>' +
                         '<div class="text-muted" style="font-size:0.85em">' + escapeHtml(sourceLabel + contextLabel + stageLabel + sourceMeta) + '</div></td>' +
                         '<td>' + changeBadge + '</td>' +
@@ -5241,11 +5256,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<td>';
                     if (isEvidence) {
                         h += '<span class="text-muted" style="font-size:0.85em">Read-only evidence</span>';
+                    } else if (isSourcesHost) {
+                        h += '<span class="text-muted" style="font-size:0.85em">Review in Topics tab</span>';
                     } else {
                         h += '<button class="btn btn-sm btn-outline-primary mr-1" title="Open the full review dialog for this topic to compare previous vs recommended text, adjust accepted text, and set decision notes." ' +
                             'onclick="_openCheckReview(\'' + jKey + '\',\'' + recordId + '\')">Review</button>';
                     }
-                    if (!isEvidence) {
+                    if (!isEvidence && !isSourcesHost) {
                         if (dec === 'deferred') {
                             h += '<button class="btn btn-sm btn-outline-secondary mr-1" title="Dismiss this recommendation without applying changes (marks decision as rejected)." ' +
                                 'onclick="_dismissCheckRecord(\'' + jKey + '\',\'' + recordId + '\')">Dismiss</button>';
@@ -5267,21 +5284,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // decision field is never cleared once applied, so already-applied records must be
             // excluded via auto_applied (set server-side by applyAcceptedDecisions) or the
             // button would stay enabled forever after the first activation.
-            const hasApprovedLanguage = run.records.some(r => {
-                const stage = String(r && r.record_stage || 'synthesis');
-                const dec = String(r && r.decision || '');
-                return stage !== 'evidence' && !r?.auto_applied && (dec === 'accepted' || dec === 'accepted_with_edits');
-            });
-            const applyBtnTitle = hasApprovedLanguage ?
-                'Write accepted text back to canonical Context Entry files, bump the package version, and mark applied records in this check run.' :
-                'No approved (accepted) language is ready to activate yet.';
-            h += '<div class="border rounded p-2 mt-2 d-flex align-items-center justify-content-end flex-wrap" style="background:#f9f9f9;gap:12px">' +
-                '<span id="synthesis-status-' + safeId + '" style="font-size:0.82em;text-align:right"></span>' +
-                '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="' + escapeHtml(applyBtnTitle) + '"' +
-                (hasApprovedLanguage ? '' : ' disabled') +
-                ' onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
-                '<i class="fa fa-check-double"></i> Activate Approved Language</button>' +
-                '</div>';
+            if (!isSourcesHost) {
+                const hasApprovedLanguage = run.records.some(r => {
+                    const stage = String(r && r.record_stage || 'synthesis');
+                    const dec = String(r && r.decision || '');
+                    return stage !== 'evidence' && !r?.auto_applied && (dec === 'accepted' || dec === 'accepted_with_edits');
+                });
+                const applyBtnTitle = hasApprovedLanguage ?
+                    'Write accepted text back to canonical Context Entry files, bump the package version, and mark applied records in this check run.' :
+                    'No approved (accepted) language is ready to activate yet.';
+                h += '<div class="border rounded p-2 mt-2 d-flex align-items-center justify-content-end flex-wrap" style="background:#f9f9f9;gap:12px">' +
+                    '<span id="synthesis-status-' + safeId + '" style="font-size:0.82em;text-align:right"></span>' +
+                    '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="' + escapeHtml(applyBtnTitle) + '"' +
+                    (hasApprovedLanguage ? '' : ' disabled') +
+                    ' onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
+                    '<i class="fa fa-check-double"></i> Activate Approved Language</button>' +
+                    '</div>';
+            }
 
             panel.innerHTML = h;
 
@@ -5289,7 +5308,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             document.getElementById('stat-accepted-' + safeId).textContent = decisionStats.accepted;
             document.getElementById('stat-edited-' + safeId).textContent = decisionStats.accepted_with_edits;
             document.getElementById('stat-rejected-' + safeId).textContent = decisionStats.rejected;
-            document.getElementById('stat-auto-' + safeId).textContent = autoApplicableCount + ' record(s)';
+            const autoStat = document.getElementById('stat-auto-' + safeId);
+            if (autoStat) autoStat.textContent = autoApplicableCount + ' record(s)';
 
             // Wire up select-all checkbox
             const selectAllCb = document.getElementById('check-select-all-' + safeId);
@@ -6706,7 +6726,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (count === 0) {
                     postRunMessage = 'Relevance check completed but found 0 matches.\n\nNo sources were auto-marked Verified in this run. Use Mark as Verified only after manual source review.';
                 } else {
-                    postRunMessage = 'Relevance check complete. ' + count + ' source-topic relevance record(s) saved. Use "Generate Jurisdiction-aligned Language" to synthesize Context Entry text for these topics.';
+                    postRunMessage = 'Relevance check complete. ' + count + ' source-topic matches recorded. Use the Topics tab to review and approve the draft language.';
                 }
             } catch (e) {
                 if (String(e && e.name || '') === 'AbortError') {
@@ -6915,8 +6935,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const r = await call('runSourceValidityCheck', payload, {
                     signal: controller.signal
                 });
-                const count = (r.record_count || 0);
-                console.log('[synthesis] response for', jKey, '-> record_count:', count, 'raw:', r);
+                // processed_count is the scoped count of distinct synthesized topics for THIS
+                // request (see countDistinctSynthesizedTopics scope filters server-side);
+                // record_count is the run's total record count including preserved evidence-stage
+                // records from other scopes/passes, which would misreport "N synthesis records"
+                // when N is actually mostly or entirely leftover evidence.
+                const rawCount = Number(r && r.processed_count || 0);
+                const distinctCount = Number(r && r.distinct_topic_count || rawCount);
+                const count = distinctCount;
+                console.log('[synthesis] response for', jKey, '-> processed_count:', rawCount, 'distinct_topic_count:', distinctCount, 'raw:', r);
                 const safeId = _safeId(jKey);
                 const statusEl = document.getElementById('synthesis-status-' + safeId);
                 if (statusEl) statusEl.innerHTML = '<span class="text-muted">Saving results…</span>';
@@ -6924,7 +6951,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     _loadJurisdictionSources(jKey).then(() => _loadCheckResults(jKey, false)),
                 ]);
                 if (statusEl) statusEl.innerHTML = '';
-                postRunMessage = 'Synthesis pass complete for ' + scopeSummary + '. ' + count + ' synthesis record(s) ready for review.';
+                postRunMessage = 'Synthesis pass complete for ' + scopeSummary + '. ' + count + ' topic-level synthesis record(s) ready for review.';
                 _ecSetSynthesisOutcome(jKey, {
                     ok: true,
                     generatedCount: count,
@@ -7089,7 +7116,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 } else {
                     await _loadJurisdictionSources(jKey);
                     await _loadCheckResults(jKey, true);
-                    postRunMessage = 'Relevance check complete. ' + count + ' source-topic relevance record(s) saved. Use "Generate Jurisdiction-aligned Language" to synthesize Context Entry text for these topics.';
+                    postRunMessage = 'Relevance check complete. ' + count + ' source-topic matches recorded. Use the Topics tab to review and approve the draft language.';
                 }
             } catch (e) {
                 if (String(e && e.name || '') === 'AbortError') {

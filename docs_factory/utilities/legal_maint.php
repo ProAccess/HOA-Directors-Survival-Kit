@@ -3162,11 +3162,19 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
  * source text reviewed by the run, the accepted text that run already activated,
  * or a minor editorial variation that still satisfies deterministic catalog guardrails.
  */
-function checkRunMatchesCurrentEntryText(array $run): bool
+function checkRunMatchesCurrentEntryText(array $run, string $topicKeyFilter = '', string $categoryFilter = ''): bool
 {
+    // A run whose in-scope records are ALL evidence-stage (e.g. leftover from a Verify-All
+    // pass, preserved across scopes by runSourceValidityCheck's record-preservation) has
+    // nothing here to compare, so the loop below would never find a mismatch and this would
+    // vacuously return true — reporting "cached, nothing to do" even though NO synthesis has
+    // ever actually run for this scope. $checkedAny guards against that.
+    $checkedAny = false;
     foreach (($run['records'] ?? []) as $record) {
         if (!is_array($record)) continue;
         if (strtolower(trim((string)($record['record_stage'] ?? 'synthesis'))) !== 'synthesis') continue;
+        $topicKey = trim((string)($record['entity']['topic_key'] ?? ''));
+        if (!topicKeyMatchesScope($topicKey, $topicKeyFilter, $categoryFilter)) continue;
         if (!array_key_exists('canonical_text', $record)) continue;
         $path = (string)($record['entity']['path'] ?? '');
         if ($path === '') continue;
@@ -3179,11 +3187,12 @@ function checkRunMatchesCurrentEntryText(array $run): bool
         $params = is_array($record['context_entry_parameters'] ?? null) ? $record['context_entry_parameters'] : [];
         $matchesCanonical = $current === $canonicalText || contextEntryTextIsMinorEditOf($current, $canonicalText, $params);
         $matchesAccepted = $acceptedApplied && ($current === $acceptedText || contextEntryTextIsMinorEditOf($current, $acceptedText, $params));
+        $checkedAny = true;
         if (!$matchesCanonical && !$matchesAccepted) {
             return false;
         }
     }
-    return true;
+    return $checkedAny;
 }
 
 /**
@@ -3253,8 +3262,14 @@ function countDistinctTopicsWithEvidence(array $records, string $topicKeyFilter 
     return count($topics);
 }
 
-function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = '', string $runMode = 'full', array $supersededRecords = []): array
+function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = '', string $runMode = 'full', array $supersededRecords = [], ?string $progressCategoryFilter = null): array
 {
+    // A "verify all" request calls this function once PER CATEGORY, with $category set to
+    // that single category each time. Progress markers must scope to the request's OVERALL
+    // category filter ('all' for verify-all), not the current iteration's single category, or
+    // progress would reset toward 0 every time processing moves to the next category even
+    // though earlier categories' completed topics are still done.
+    $progressCategory = $progressCategoryFilter ?? $category;
     global $ai_provider, $ai_model, $ai_legal_model, $ai_prompt_version;
 
     $modelForLegal = trim((string)($ai_legal_model ?? ''));
@@ -3374,7 +3389,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $activityRun['status'] = 'running';
         $activityRun['records'] = $records;
         $activityRun['record_count'] = count($records);
-        $activityRun['completed_count'] = countDistinctSynthesizedTopics($records, $topicKeyFilter, $category);
+        $activityRun['completed_count'] = countDistinctSynthesizedTopics($records, $topicKeyFilter, $progressCategory);
         $activityRun['total_count'] = count($inv);
         $activityRun['current_activity'] = [
             'stage' => 'evidence',
@@ -3477,7 +3492,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             $evidenceOnlyRun['status'] = 'running';
             $evidenceOnlyRun['records'] = $records;
             $evidenceOnlyRun['record_count'] = count($records);
-            $evidenceOnlyRun['completed_count'] = countDistinctTopicsWithEvidence($records, $topicKeyFilter, $category);
+            $evidenceOnlyRun['completed_count'] = countDistinctTopicsWithEvidence($records, $topicKeyFilter, $progressCategory);
             $evidenceOnlyRun['total_count'] = count($inv);
             $evidenceOnlyRun['current_activity'] = [
                 'stage' => 'evidence',
@@ -3503,7 +3518,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $synthesizingRun['status'] = 'running';
         $synthesizingRun['records'] = $records;
         $synthesizingRun['record_count'] = count($records);
-        $synthesizingRun['completed_count'] = countDistinctSynthesizedTopics($records, $topicKeyFilter, $category);
+        $synthesizingRun['completed_count'] = countDistinctSynthesizedTopics($records, $topicKeyFilter, $progressCategory);
         $synthesizingRun['total_count'] = count($inv);
         $synthesizingRun['current_activity'] = [
             'stage' => 'synthesis',
@@ -3580,7 +3595,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $currentRun['status'] = 'running';
         $currentRun['records'] = $records;
         $currentRun['record_count'] = count($records);
-        $currentRun['completed_count'] = countDistinctSynthesizedTopics($records, $topicKeyFilter, $category);
+        $currentRun['completed_count'] = countDistinctSynthesizedTopics($records, $topicKeyFilter, $progressCategory);
         $currentRun['total_count'] = count($inv);
         $currentRun['current_activity'] = [
             'stage' => 'synthesis',
@@ -4627,8 +4642,13 @@ switch ($action) {
                 && ($existingSourceIndex === $sourceIndex);
             $resuming = !$forceRun && $sameRunScope && (($existingRun['status'] ?? '') !== 'completed') && $existingIsFresh;
 
-            $existingCount = (int)($existingRun['record_count'] ?? 0);
-            if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingCount > 0 && checkRunMatchesCurrentEntryText($existingRun)) {
+            // Scoped to synthesis-stage records actually in THIS request's scope — total
+            // record_count would count leftover evidence-stage records from other passes and
+            // could be nonzero even when zero synthesis has ever run for this scope, which
+            // previously made checkRunMatchesCurrentEntryText() vacuously return true (nothing
+            // to compare) and falsely report "cached, nothing to do".
+            $existingSynthesisCount = countDistinctSynthesizedTopics($existingRun['records'] ?? [], $topicKey, $scopeCategory);
+            if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingSynthesisCount > 0 && checkRunMatchesCurrentEntryText($existingRun, $topicKey, $scopeCategory)) {
                 $stamped = stampRulesSourceVerificationDates($jKey, $layer, $sourceIndex, $verifyAll);
                 jsonExit([
                     'ok' => true,
@@ -4754,7 +4774,8 @@ switch ($action) {
                         $strictSourceMatch,
                         $contextKey,
                         $runMode,
-                        $supersededRecords
+                        $supersededRecords,
+                        $scopeCategory
                     );
                     $records = $result['records'] ?? $records;
                     $totalCount += (int)($result['total_count'] ?? 0);
@@ -4830,6 +4851,10 @@ switch ($action) {
                 }));
             }
 
+            $distinctTopicCount = $runMode === 'evidence_only'
+                ? countDistinctTopicsWithEvidence($records, $topicKey, $scopeCategory)
+                : countDistinctSynthesizedTopics($records, $topicKey, $scopeCategory);
+
             jsonExit([
                 'ok' => true,
                 'run_id' => $run['run_id'],
@@ -4844,6 +4869,7 @@ switch ($action) {
                 'record_count' => $sourceRecordCount,
                 'source_record_count' => $sourceRecordCount,
                 'processed_count' => $sourceRecordCount,
+                'distinct_topic_count' => $distinctTopicCount,
                 'total_count' => $sourceRecordCount,
                 'resumed' => $resuming,
                 'stamped_sources' => $stamped,
@@ -5127,10 +5153,12 @@ switch ($action) {
                 $record['accepted_text'] = $acceptedText;
                 $record['decision_notes'] = $decisionNotes;
                 $record['context_key'] = $contextKey;
-                // A fresh decision/edit is not yet reflected on disk, regardless of whether
-                // this record was previously activated — otherwise the client can't tell a
-                // stale "already applied" record apart from one with new pending changes.
-                $record['auto_applied'] = false;
+                // Preserve the already-applied state for records that were accepted and
+                // written to disk earlier; otherwise a later review save on another record
+                // makes the panel incorrectly flip these back to "Change recommended".
+                if (($decision === 'rejected' || $decision === 'deferred')) {
+                    $record['auto_applied'] = false;
+                }
                 if (is_array($contextEntryParams)) {
                     // The review UI only submits user-editable fields (purpose,
                     // placement, length, structure, must-include/avoid, variable
@@ -5623,9 +5651,11 @@ switch ($action) {
                 }
 
                 $record['decision'] = $decision;
-                // See updateCheckResultDecision: a fresh decision invalidates any prior
-                // "already applied" state so the record is treated as pending activation again.
-                $record['auto_applied'] = false;
+                // Preserve the already-applied flag for records that were already accepted and
+                // written to canonical files, even when a different record is reviewed later.
+                if (($decision === 'rejected' || $decision === 'deferred')) {
+                    $record['auto_applied'] = false;
+                }
                 $record['reviewed_by'] = [
                     'uid' => (int)($_SESSION['uid'] ?? 0),
                     'email' => (string)($_SESSION['user_email'] ?? ''),

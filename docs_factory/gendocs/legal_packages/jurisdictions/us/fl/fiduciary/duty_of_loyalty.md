@@ -1,0 +1,7 @@
+The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It applies to every director, including the one whose motives are beyond question.
+
+Conflicts arise more often than boards expect. A director whose company bids on our work, whose relative stands to receive a contract, who has a claim against the association, who is delinquent while the board sets collection policy, or whose {dwelling_type} is affected differently by a proposed rule holds an interest that needs to be disclosed.
+
+Disclosure comes first, then abstention where impartiality could reasonably be questioned. Record both in the minutes. Florida law and our {docs_abbrev} may prescribe a specific procedure for approving a transaction in which a director, or a director's relative, has an interest — typically disclosure of the material facts and approval by the disinterested directors. Confirm those requirements before we vote on any interested transaction, and document that we followed them.
+
+Two related obligations belong here. Confidential information learned as a director — member financial details, executive session discussion, legal advice — is not ours to use or repeat. And association funds, property, and staff time are for association purposes only.

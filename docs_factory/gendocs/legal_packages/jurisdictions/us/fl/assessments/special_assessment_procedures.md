@@ -1,0 +1,11 @@
+A special assessment is a significant event for our members, and the board should treat it as one.
+
+*Check the limits first.* Florida's community association statutes concentrate on notice, purpose, and use of funds rather than capping the amount a board may levy. The dollar or percentage ceiling that matters to us usually comes from our {docs_abbrev} — many declarations and bylaws limit what the board may impose in a year without membership approval and set the vote and quorum needed to exceed that limit. Determine before announcing anything whether the amount we need fits within our documents and any applicable statutory requirement, and follow whichever is stricter. If a member vote is required, calendar the meeting, quorum, and voting mechanics before committing to a schedule.
+
+*Give proper notice.* Under Fla. Stat. §§ 720.303(2) and 718.112(2), notice of the board meeting at which a special assessment will be considered must be provided to members and posted in advance — generally at least 14 days — and must state that a special assessment will be considered and describe its nature. Our written notice to owners should also state the purpose, the total amount, how each owner's share was calculated, the payment schedule, the authority for the levy, and whether owner approval is required.
+
+*Restrict the money to its stated purpose.* Fla. Stat. §§ 720.308 and 718.116 require that funds collected under a special assessment be used only for the specific purpose stated in the notice. Deposit the funds so they can be tracked separately, and address any surplus remaining after the work is finished as those sections direct rather than absorbing it silently into operations.
+
+*Explain why reserves are not covering it.* Members reasonably ask, and a clear answer — an unanticipated failure, an uninsured loss, or a shortfall already being corrected — does more to preserve confidence than procedural correctness alone.
+
+*Keep the file.* Bids, engineering reports, insurance correspondence, notices, and the minutes of our deliberation belong in the official records under Fla. Stat. §§ 720.303(4) and 718.111(12). If the assessment is later challenged, that file is our defense.

@@ -1,0 +1,9 @@
+Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.
+
+Eligibility for our board comes from two sources that must be read together: our {docs_abbrev} and bylaws, and Nevada law. NRS 116.31034 governs the election of executive board members and sets the ground rules for candidacy, including required candidate disclosures and the statutory grounds that disqualify a person from serving. Before we reject any nomination, we should confirm the current text of that section and the accompanying regulations rather than relying on a document provision that may have been superseded.
+
+That last point matters more than it may seem. Under NRS 116.1104, the requirements of Chapter 116 generally cannot be varied by agreement, waived, or evaded, and under NRS 116.1206 provisions of our governing documents that conflict with the chapter are deemed to conform to it by operation of law. A qualification written into our documents years ago is therefore not automatically enforceable today.
+
+Handle any disqualification carefully. Notify the candidate in writing, identify the specific statutory or document provision relied on, and give a real opportunity to cure where cure is possible — for example, paying a delinquent balance or supplying a missing disclosure. Record the decision, the basis for it, and the date in the minutes or the election file.
+
+Getting this wrong carries real exposure: NRS 116.4117 allows an owner to bring a civil action against the association or its directors for failure to comply with the chapter or our governing documents, and disputed candidacies are among the most common triggers. When the statute's application to a particular candidate is genuinely unclear, we should get counsel's read before the ballots print, not after.

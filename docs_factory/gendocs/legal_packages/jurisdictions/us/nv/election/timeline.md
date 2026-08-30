@@ -1,0 +1,11 @@
+Elections fail on the calendar more often than on the count. Work backward from the annual meeting — ours is held in {month_annual_meeting} — and build a written timeline covering the call for candidates, the nomination deadline, candidate disclosures and statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement of results, and record retention.
+
+Several of those dates are fixed by NRS Chapter 116 rather than by convenience: the notice window and notice contents for the meeting of the units' owners (NRS 116.3108), and the solicitation of nominations, distribution of ballots, and the minimum time owners must be given to return them in board elections (NRS 116.31034). Identify which dates come from the statute and treat them as immovable.
+
+Where our own {docs_abbrev} and bylaws set an earlier or stricter deadline that does not conflict with the statute, follow the stricter one. Where they conflict with Chapter 116, the statute controls: its provisions may not be varied by agreement, waived or evaded (NRS 116.1104), and a governing-document provision that violates the chapter is deemed to conform to the chapter by operation of law (NRS 116.1206). {ifThen(incorporated, "Incorporation does not change that ranking for " + assn_name + "; where provisions governing business entities conflict with Chapter 116, Chapter 116 prevails (NRS 116.11085). ")}
+
+Build in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have, and a missed statutory deadline generally cannot be cured after the fact. Set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.
+
+Assign each step to a named person — a director, the manager, or an independent election agent — so no task sits unowned, and record completion dates as you go.
+
+Confirm current NRS Chapter 116 notice and election timing requirements each cycle, since the statutes are amended regularly. Keep the completed timeline, notices, and mailing records with our election records; owners may bring a civil action for failure to comply with the chapter or our governing documents (NRS 116.4117), and contemporaneous records are our best evidence that each step occurred on time.

@@ -1,0 +1,9 @@
+Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Florida treats them as official records of {assn_name}, so draft them with that audience in mind.
+
+Record the essentials: the date, time, and place; who attended; that a quorum was present; and each motion and its outcome. Florida asks for more than a bare tally — for every matter voted on at a board meeting, the minutes must show each director's vote or abstention. "Motion carried" is not enough. For consequential decisions, briefly note what the board relied on — the bid, the reserve study, the engineer's report, counsel's recommendation — because that is what later demonstrates diligence.
+
+Leave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Do not carry attorney-client advice, litigation strategy, personnel matters, or members' personal and financial details into open-meeting minutes; those are the subjects our closed sessions and records-inspection exemptions exist to protect. Note only that the closed session occurred and its general nature.
+
+Keep minutes for both board meetings and member meetings in written form, or in a form that can be converted to writing within a reasonable time, and retain them for at least seven years. When a member submits a written records request, minutes must be made available for inspection or copying within 10 business days — and that applies to unapproved drafts as well, so a slow approval cycle is no shelter. If {assn_name} is required to post official records on a website or app, confirm which minutes must be posted and how quickly.
+
+Practical habit: adopt one consistent format, have the secretary circulate a draft within days of each meeting, and approve minutes at the next regular meeting so the record never falls behind.

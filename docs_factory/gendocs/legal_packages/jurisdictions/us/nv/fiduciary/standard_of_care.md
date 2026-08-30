@@ -1,0 +1,5 @@
+Every director owes the association a duty of care: act on an informed basis, in good faith, and with the care an ordinarily prudent person would use in a like position under similar circumstances. NRS 116.3103 sets the standard for members of our executive board; read it alongside our bylaws.
+
+In practice that is a short list of habits. Read the board packet before the meeting. Ask the question you are unsure about instead of deferring to the most confident voice in the room. Know our budget and reserve position well enough to spot a proposal we cannot afford. Attend consistently; a director who misses most meetings cannot exercise real judgment.
+
+The standard is objective, so good intentions alone do not satisfy it. It does not, however, demand expertise. We are expected to be diligent volunteers, not engineers or attorneys, which is why reasonable reliance on qualified professionals supports the standard rather than undercuts it.

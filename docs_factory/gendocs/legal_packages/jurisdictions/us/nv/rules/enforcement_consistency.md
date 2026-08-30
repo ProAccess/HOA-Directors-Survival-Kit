@@ -1,0 +1,9 @@
+Selective enforcement is worse than no rule at all. It hands an owner the argument that we singled them out, it undermines the rules we do enforce, and it weakens our position if a fine or other sanction is ever challenged.
+
+Consistency does not mean mechanical identity. It means comparable violations produce comparable responses, and that any departure has a reason we can state and have recorded: a first offense versus a fifth, an owner who cured immediately versus one who ignored notices, a safety hazard versus a cosmetic issue.
+
+Nevada law supplies the backbone of that consistency. Under NRS 116.31031 we may sanction only for a violation of the governing documents, after written notice identifying the violation and, except where health or safety is at stake, an opportunity to cure, with the sanction proportionate to the violation and imposed under the fine schedule and procedures adopted for the association. Hearings on alleged violations are conducted in executive session under NRS 116.31085, and owners retain the right to bring a civil action to enforce Chapter 116 and our {docs_abbrev} under NRS 116.4117. Running every matter through the same statutory steps is the easiest way to make our decisions defensible.
+
+Watch the recurring failure modes: enforcing against an owner who criticized the board; ignoring a long-tolerated violation and then enforcing abruptly without warning that our practice has changed; exempting directors, managers, or their neighbors; and enforcing a rule that was never properly adopted or delivered to owners.
+
+Practical safeguards: keep a violation log so patterns are visible; use the same notice, cure, and hearing sequence every time; before reviving a dormant rule, announce the change in practice and allow a reasonable cure period; document the reason whenever we vary from the usual response; and review enforcement decisions periodically for uniformity across the community.

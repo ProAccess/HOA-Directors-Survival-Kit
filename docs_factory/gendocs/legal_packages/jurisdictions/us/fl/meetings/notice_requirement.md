@@ -1,0 +1,9 @@
+Florida sets the baseline for board meeting notice, and our {docs_abbrev} and bylaws may require more — never less. Fla. Stat. §§ 720.303(2) and 718.112(2)(c) supply the rules our board follows.
+
+*Post it, with an agenda.* Notice of a board meeting must be posted conspicuously in the community for at least 48 continuous hours before the meeting, and the notice must identify the agenda items the board will consider. Where our community has no location for conspicuous posting, notice must instead be mailed, delivered, or electronically transmitted to owners at least seven days in advance. If we are required to maintain a website or mobile application for official records, post the notice and agenda there as well.
+
+*Fourteen days for money and rules.* When the board will consider a special assessment — or adopt or amend rules governing use of {dwelling_type}s or parcels — notice must be mailed, delivered, or electronically transmitted to owners and posted conspicuously at least 14 days in advance. A notice for an assessment meeting must state that assessments will be considered and describe the nature of the assessments. Electronic delivery works only for owners who have consented in writing to receive notice that way.
+
+*Emergencies are narrow.* Florida allows the board to act without the usual notice only in a genuine emergency — a circumstance requiring immediate action that could not reasonably have been anticipated, not a decision we would simply prefer to make quickly. When we use that route, record the nature of the emergency in the minutes and ratify the action at the next properly noticed meeting.
+
+*Keep proof.* Retain a dated copy of each notice and agenda, a photograph or affidavit showing where and when it was posted, and the mailing or transmission record. That file resolves most later challenges, and notice records are part of our official records subject to owner inspection.

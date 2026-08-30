@@ -1,0 +1,11 @@
+Minutes are our association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. In Nevada, they are also a statutory duty, not merely good practice.
+
+NRS 116.31083 sets the content for board meeting minutes: the date, time and place; the substance of all matters proposed, discussed or decided; and a record of each board member's vote on every matter decided by vote. If an owner who addresses the board asks that his or her remarks be reflected, note their substance; if the owner submits written remarks, include the copy. Nevada minutes therefore go further than the bare "motion carried" style used in some states — record how each director voted, not just the outcome.
+
+Except in an emergency, the board must also record each meeting by audiotape or another means of sound reproduction. Keep that recording with the minutes.
+
+For executive session, note generally in the minutes the nature of the matters discussed, and stop there. Deliberations, attorney-client advice, personnel discussions, and owners' personal or financial details stay out of the open-meeting record. Under NRS 116.31085, maintain minutes of any decision concerning an alleged violation by an owner and, on request, provide that owner a copy.
+
+On availability: make board meeting minutes available for review at the association's business office or another suitable location no later than 30 days after the meeting, or, if they are approved later than that, within 15 days after the meeting at which they were approved. Furnish copies to owners who request them in writing, within the time and at the cost the statute allows. Minutes of unit owners' meetings follow NRS 116.3108 and deserve the same discipline.
+
+Practically, assign one recorder, use a consistent template, circulate a draft promptly, approve at the next meeting, and file approved minutes, recordings and supporting materials with the association's permanent records. For consequential decisions — a bid award, a reserve study, a special assessment — briefly note the information the board relied on. That notation is what later demonstrates diligence.
