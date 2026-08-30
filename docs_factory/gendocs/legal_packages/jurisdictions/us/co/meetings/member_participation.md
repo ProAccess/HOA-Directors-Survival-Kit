@@ -1,0 +1,11 @@
+Owners have a real right to be present and to be heard, and our meetings should be run on the assumption that hearing objections early prevents disputes later.
+
+Under CCIOA, regular and special meetings of the executive board — *and of any committee of the board* — are open to attendance by members or their representatives, and meeting agendas must be made reasonably available for member review (C.R.S. § 38-33.3-308). Members must also be given a reasonable opportunity to speak regarding any matter affecting the community or {ifThenElse(valueExists("assn_name"), assn_name, "the association")} before the board takes formal action on it, in addition to any general comment period we offer.
+
+The board may impose reasonable time restrictions on speakers. Adopt them in advance, publish them, and announce them at the start of each meeting so enforcement never looks personal: a per-speaker time limit, a total time for member comment, a sign-up sheet, and a rule that remarks are addressed to the chair rather than to other members will handle nearly every gathering.
+
+Participation has limits worth stating plainly. Members may be excluded from executive session, which is available only for the narrow matters CCIOA allows, and the board should announce the general subject before adjourning into it and return to open session for any vote. Hearing a topic raised from the floor is not the same as acting on it; when a proposal arrives unannounced, the right response is usually to direct it to the next agenda so notice and the agenda requirement are satisfied.
+
+Support the right by making meetings findable. Our annual disclosures should list the date, time, and place of the annual meeting and of regular and special board meetings (C.R.S. § 38-33.3-209.4), and minutes should record who spoke to what.
+
+Finally, check our {docs_abbrev} and bylaws: they may grant members broader participation, longer comment periods, or remote-access rights, and the more generous provision controls in our practice.

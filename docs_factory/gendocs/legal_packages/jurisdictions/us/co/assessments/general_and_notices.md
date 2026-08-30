@@ -1,0 +1,9 @@
+Assessments fund our operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name} and from the Colorado Common Interest Ownership Act (CCIOA), C.R.S. § 38-33.3-101 *et seq.*, which confirms the association's power to assess and collect common expenses (§ 38-33.3-302). The dollar amount comes from a budget the board adopts and can defend line by line.
+
+*Regular billing notices.* Every assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and when payment is due. State the due date and the consequences of late payment plainly rather than burying them, because those are the terms most often disputed later.
+
+*Delinquency notices.* CCIOA requires us to adopt and follow a written policy governing collection of unpaid assessments (§ 38-33.3-209.5), and it requires written notice to the owner before a delinquent account is referred for collection or legal action (§ 38-33.3-123). Our statutory lien (§ 38-33.3-316) secures the debt, but collection efforts fail more often on a defective notice than on the underlying obligation. Follow our adopted policy exactly, every time, for every owner.
+
+*Keep the paper trail.* Tie each billed figure to the adopted budget. Deliver notices by the method our {docs_abbrev} and CCIOA require, send them to the address the owner has designated for notices, and retain proof of what was sent, to whom, and when. Records supporting assessments and collection activity are association records subject to member inspection under § 38-33.3-317, so assume every notice will eventually be read by someone other than the recipient.
+
+Before each budget cycle, have the board confirm current CCIOA requirements and read them together with our {docs_abbrev}, then update our notice templates and collection policy to match.

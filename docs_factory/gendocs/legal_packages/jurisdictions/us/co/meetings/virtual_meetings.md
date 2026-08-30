@@ -1,0 +1,9 @@
+Colorado's Common Interest Ownership Act (CCIOA) governs how our meetings are called, noticed, and conducted — see C.R.S. §§ 38-33.3-308 (meetings and notice), 38-33.3-310 (voting and proxies), and the related executive session and record provisions. Before we adopt a virtual or hybrid format, confirm two things: that our {docs_abbrev} and bylaws permit members and directors to participate by electronic means, and that the format we intend to use satisfies the current statutory notice and participation requirements. Because these provisions have been amended repeatedly, verify the current text rather than relying on an older summary or a prior year's practice.
+
+Notice carries extra weight in this format. State the access method, the meeting link or dial-in number, and any instructions members need directly in the notice, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information so no member has to guess how to attend.
+
+Plan the mechanics before the meeting, not during it. Decide in advance how directors and members will be identified, how quorum will be confirmed and announced, how votes will be taken and recorded in the minutes, how member comment will be managed, and what happens if the connection drops mid-meeting. Assign someone other than the chair to monitor the electronic channel so remote participants are not overlooked when they ask to be heard.
+
+Two cautions. First, executive session must occur on a channel members cannot access, and it remains limited to the topics the statute allows — plan a separate secure session and record the required summary in the minutes when the board reconvenes.
+
+Second, recording a meeting creates retention and privacy obligations. Decide deliberately whether to record, announce that decision at the start of the meeting, and apply the same practice consistently.

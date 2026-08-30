@@ -1,0 +1,5 @@
+Every director owes our association a duty of care: act in good faith, in a manner reasonably believed to be in the association's best interests, and with the care an ordinarily prudent person in a like position would use under similar circumstances, including reasonable inquiry before voting.
+
+In practice that is a short list of habits: read the packet before the meeting; ask the question you are unsure about rather than deferring to the most confident voice in the room; know our budget and reserve position well enough to spot an unaffordable proposal; and attend consistently, since a director who misses most meetings cannot exercise informed judgment.
+
+The standard is objective — good intentions alone do not satisfy it — but it does not demand expertise. We are diligent volunteers, not engineers or attorneys, so reasonable reliance on qualified professionals is part of meeting the standard, not an admission of inadequacy. Our minutes should show what the board reviewed before any significant vote.

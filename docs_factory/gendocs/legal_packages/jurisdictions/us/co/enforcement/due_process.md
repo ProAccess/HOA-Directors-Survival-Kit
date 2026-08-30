@@ -1,0 +1,11 @@
+Before we impose a fine, suspend a privilege, or charge a member for damage, that member is entitled to fair process: written notice of what is alleged and what is proposed, a real opportunity to respond, and a decision made under a consistent written procedure.
+
+Colorado's Common Interest Ownership Act requires us to adopt and follow written responsible governance policies, including a covenant and rule enforcement policy addressing notice, hearing, and fines (C.R.S. § 38-33.3-209.5), and it conditions our authority to fine on notice and an opportunity to be heard (§ 38-33.3-302). The statutory rules on how notice must be delivered, what cure period must precede a fine, and how large a fine may be have been amended in recent sessions, so we should confirm the current text of § 38-33.3-209.5 before revising our policy or sending notices. Our enforcement and dispute-resolution policies must also be made available to members as part of our required disclosures (§ 38-33.3-209.4).
+
+The notice should identify the specific conduct alleged, the provision of our {docs_abbrev} or rules it violates, the action under consideration, and the date, time, and place of the hearing, with enough lead time for the member to prepare. Treat any statutory interval as a floor, not a target.
+
+At the hearing, let the member speak and present evidence, and decide on what is actually before us rather than on recollection or unrelated complaints. Enforcement matters may be handled in executive session under § 38-33.3-308, but the resulting action belongs in our minutes and in the member's file, kept with the privacy protections that apply to association records under § 38-33.3-317. Any director with a personal stake in the dispute should disclose it and step aside (§§ 38-33.3-303, 38-33.3-310.5).
+
+Before escalating to litigation, weigh the alternative dispute resolution path our policy describes; CCIOA expects us to consider it (§ 38-33.3-123).
+
+Consistency matters as much as procedure. Comparable violations should produce comparable outcomes, and any departure should have a documented reason.

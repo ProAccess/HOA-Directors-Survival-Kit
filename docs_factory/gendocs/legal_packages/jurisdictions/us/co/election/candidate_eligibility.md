@@ -1,0 +1,9 @@
+Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.
+
+Eligibility for our board comes first from our {docs_abbrev} and bylaws. Common requirements include being an owner of record, being current on assessments, or barring two co-owners of the same {dwelling_type} from serving simultaneously. Before we rely on any of them, confirm the requirement actually appears in our documents and that state law permits it; a qualification we merely assume exists will not survive a challenge.
+
+Assign one person — typically the secretary or an election committee — to verify eligibility against the ownership records and assessment ledger as of a stated cutoff date, and to use the same records for every candidate. Inconsistent verification is a bigger risk than any single disputed nomination.
+
+Handle disqualification carefully. Notify the candidate in writing, identify the specific document or statutory provision relied on, and allow a real opportunity to cure where cure is possible, such as paying a delinquent balance before ballots are prepared. Record the decision and its basis in the minutes, and keep the supporting documentation with the election file.
+
+Because candidate eligibility is among the most contested aspects of association elections, we should confirm current {state} requirements on permitted qualifications, required notice, and any cure or reinstatement rights before rejecting a nomination. When the answer is close, ask counsel — seating a candidate we could have excluded is far less damaging than excluding one we should have seated.

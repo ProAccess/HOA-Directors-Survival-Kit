@@ -1,0 +1,9 @@
+A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place — or the electronic access information — and identify the agenda items the board expects to consider, so owners can decide whether to attend.
+
+Two details cause most problems. The first is the delivery method: posting in a conspicuous place, mail, email, or website posting may each be required or merely permitted, and the method that is most convenient for us is not automatically sufficient. The second is the deadline, which is counted in days before the meeting and does not bend for scheduling pressure.
+
+Colorado's Common Interest Ownership Act addresses board and owner meetings and owner participation at C.R.S. §§ 38-33.3-308 and 38-33.3-310, and § 38-33.3-209.5 requires associations to adopt written responsible governance policies, including one covering the conduct of meetings. Our adopted meeting policy, read together with our {docs_abbrev}, should state exactly how and when we give notice — and we should follow it consistently rather than improvising meeting to meeting.
+
+Emergency meetings are the recognized exception, and they are narrower than boards assume. An emergency means a circumstance requiring immediate action that could not reasonably have been foreseen — not a decision we would simply prefer to make quickly. When we use that route, record the nature of the emergency in the minutes and ratify the action at the next regular meeting.
+
+Keep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Before scheduling, confirm the current notice period, agenda, and delivery requirements, and follow our {docs_abbrev} wherever it demands more than the statute.
