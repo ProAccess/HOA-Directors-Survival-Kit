@@ -249,6 +249,37 @@ $legal_check_auto_apply = [
     'previous_text_short_threshold' => (int)(getenv('LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD') ?: 5),
 ];
 
+// Source review scheduling policy:
+// - Verification during the configured end-of-year window (default Oct 1 through
+//   shortly after Jan 1) counts for the upcoming Jan 1 cycle.
+// - Verification outside the window keeps the next upcoming Jan 1 due date.
+// This helps prevent a mid-year verification from skipping the year-end legal
+// update cycle.
+$source_review_schedule = [
+    'auto_set_next_review_due_on_verify' => strtolower(trim((string)(getenv('SOURCE_REVIEW_AUTO_SET_DUE_ON_VERIFY') ?: '1'))) !== '0',
+    'anchor_month' => (int)(getenv('SOURCE_REVIEW_ANCHOR_MONTH') ?: 1),
+    'anchor_day' => (int)(getenv('SOURCE_REVIEW_ANCHOR_DAY') ?: 1),
+    'window_start_month' => (int)(getenv('SOURCE_REVIEW_WINDOW_START_MONTH') ?: 10),
+    'window_start_day' => (int)(getenv('SOURCE_REVIEW_WINDOW_START_DAY') ?: 1),
+    'post_anchor_grace_days' => (int)(getenv('SOURCE_REVIEW_POST_ANCHOR_GRACE_DAYS') ?: 45),
+];
+
+if ($source_review_schedule['anchor_month'] < 1 || $source_review_schedule['anchor_month'] > 12) {
+    $source_review_schedule['anchor_month'] = 1;
+}
+if ($source_review_schedule['anchor_day'] < 1 || $source_review_schedule['anchor_day'] > 31) {
+    $source_review_schedule['anchor_day'] = 1;
+}
+if ($source_review_schedule['window_start_month'] < 1 || $source_review_schedule['window_start_month'] > 12) {
+    $source_review_schedule['window_start_month'] = 10;
+}
+if ($source_review_schedule['window_start_day'] < 1 || $source_review_schedule['window_start_day'] > 31) {
+    $source_review_schedule['window_start_day'] = 1;
+}
+if ($source_review_schedule['post_anchor_grace_days'] < 0) {
+    $source_review_schedule['post_anchor_grace_days'] = 0;
+}
+
 if ($legal_check_auto_apply['min_confidence_default'] < 0) {
     $legal_check_auto_apply['min_confidence_default'] = 0.0;
 } elseif ($legal_check_auto_apply['min_confidence_default'] > 1) {

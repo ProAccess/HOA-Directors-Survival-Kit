@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/fl",
     "jurisdiction_label": "United States \u2014 Florida",
-    "version": "0.2",
+    "version": "0.3",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-08-29",
-    "next_review_due": "",
+    "last_verified": "2026-08-30",
+    "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
-            "last_verified": "2026-08-29T23:12:50-07:00",
-            "last_change_check": "2026-08-29T23:12:50-07:00",
+            "last_verified": "2026-08-30T14:58:03-07:00",
+            "last_change_check": "2026-08-30T14:58:03-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -22,8 +22,8 @@
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.308, 718.116",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308 | https://www.flsenate.gov/Laws/Statutes/2025/718.116",
-            "last_verified": "2026-08-29T23:12:50-07:00",
-            "last_change_check": "2026-08-29T23:12:50-07:00",
+            "last_verified": "2026-08-30T14:58:03-07:00",
+            "last_change_check": "2026-08-30T14:58:03-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -35,8 +35,8 @@
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.303, 720.306, 718.111, 718.112",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/720.306 | https://www.flsenate.gov/Laws/Statutes/2025/718.111 | https://www.flsenate.gov/Laws/Statutes/2025/718.112",
-            "last_verified": "2026-08-29T23:12:50-07:00",
-            "last_change_check": "2026-08-29T23:12:50-07:00",
+            "last_verified": "2026-08-30T14:58:03-07:00",
+            "last_change_check": "2026-08-30T14:58:03-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -53,8 +53,8 @@
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.303, 720.401, 718.111, 718.503",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/720.401 | https://www.flsenate.gov/Laws/Statutes/2025/718.111 | https://www.flsenate.gov/Laws/Statutes/2025/718.503",
-            "last_verified": "2026-08-29T23:12:50-07:00",
-            "last_change_check": "2026-08-29T23:12:50-07:00",
+            "last_verified": "2026-08-30T14:58:03-07:00",
+            "last_change_check": "2026-08-30T14:58:03-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -65,8 +65,8 @@
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.308, 718.116, 720.401, 718.503",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308 | https://www.flsenate.gov/Laws/Statutes/2025/718.116 | https://www.flsenate.gov/Laws/Statutes/2025/720.401 | https://www.flsenate.gov/Laws/Statutes/2025/718.503",
-            "last_verified": "2026-08-29T23:12:50-07:00",
-            "last_change_check": "2026-08-29T23:12:50-07:00",
+            "last_verified": "2026-08-30T14:58:03-07:00",
+            "last_change_check": "2026-08-30T14:58:03-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": []
@@ -74,8 +74,8 @@
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.306, 718.112",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.306 | https://www.flsenate.gov/Laws/Statutes/2025/718.112",
-            "last_verified": "2026-08-29T23:12:50-07:00",
-            "last_change_check": "2026-08-29T23:12:50-07:00",
+            "last_verified": "2026-08-30T14:58:03-07:00",
+            "last_change_check": "2026-08-30T14:58:03-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -89,8 +89,8 @@
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.305, 718.303",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.305 | https://www.flsenate.gov/Laws/Statutes/2025/718.303",
-            "last_verified": "2026-08-29T23:12:50-07:00",
-            "last_change_check": "2026-08-29T23:12:50-07:00",
+            "last_verified": "2026-08-30T14:58:03-07:00",
+            "last_change_check": "2026-08-30T14:58:03-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -103,8 +103,8 @@
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.303, 718.111",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/718.111",
-            "last_verified": "2026-08-29T23:12:50-07:00",
-            "last_change_check": "2026-08-29T23:12:50-07:00",
+            "last_verified": "2026-08-30T14:58:03-07:00",
+            "last_change_check": "2026-08-30T14:58:03-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -118,8 +118,8 @@
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.303, 718.111, 718.112",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/718.111 | https://www.flsenate.gov/Laws/Statutes/2025/718.112",
-            "last_verified": "2026-08-29T23:12:50-07:00",
-            "last_change_check": "2026-08-29T23:12:50-07:00",
+            "last_verified": "2026-08-30T14:58:03-07:00",
+            "last_change_check": "2026-08-30T14:58:03-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -131,8 +131,8 @@
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.303, 720.306, 718.112, 718.303",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/720.306 | https://www.flsenate.gov/Laws/Statutes/2025/718.112 | https://www.flsenate.gov/Laws/Statutes/2025/718.303",
-            "last_verified": "2026-08-29T23:12:50-07:00",
-            "last_change_check": "2026-08-29T23:12:50-07:00",
+            "last_verified": "2026-08-30T14:58:03-07:00",
+            "last_change_check": "2026-08-30T14:58:03-07:00",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [

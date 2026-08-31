@@ -1,10 +1,10 @@
 # Documentation Index
 
-This folder contains all architectural, operational, and user-facing documentation for the Directors' Survival Kit application.
+This folder orginally was intended to contain all architectural, operational, and user-facing documentation for the Directors' Survival Kit application. Documentation was moved into docs_factory/author_files/1/templates/HOA_Directors_Survival_Kit/ directory, enabling convenient publishing using the app's own, powerful publishing capability.
 
 ## Structure
 
-This folder holds internal engineering documentation only — deployment specs, schemas, 
+This folder holds internal engineering documentation only — deployment specs, schemas,
 diagrams, implementation notes, and the jurisdiction rollout research workbench. It is never
 published and nothing here is mirrored anywhere.
 
@@ -30,7 +30,7 @@ docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/
 Edit chapter files **directly there** — there is no separate source folder and no sync step.
 The master files at the template root, `Authors Guide.md` and `Administrators Guide.md` , each
 contain an ordered list of `{requireOnce("...")}` calls — the same composition primitive
-`Directors Handbook.md` uses. Reading order for each guide is defined once, in that list; 
+`Directors Handbook.md` uses. Reading order for each guide is defined once, in that list;
 because order lives in the master file instead of the filename, chapter files are **not
 numbered**, and the same chapter file can be required in a different position — or by the
 other guide — without renaming anything.
@@ -51,11 +51,10 @@ other guide — without renaming anything.
 * **appendices/** — `Jurisdiction_Author_System_Layers.md`: visual map of legal authority layers and author/system workflow layers.
 * **reference-rollout/** — California source-path references published alongside the Administrators Guide.
 * **diagrams/** — Editable `.drawio` sources for the images shown in `Architecture_Diagrams.md`. Re-export after editing:
-  
 
 ```bash
   drawio -x -f png -t -o "../images-md/<name>.png" "<name>.drawio"
-  ```
+```
 
 * **images-md/** — Rendered images (including the diagram PNGs) and cover artwork used by published chapters, referenced as `images-md/<file>` from any chapter.
 
@@ -96,7 +95,6 @@ when there is only one copy.
 * Purpose: Plain-language orientation to the Jurisdiction Context Engine for readers with no prior exposure to this system, including a glossary of its unusual vocabulary (Context Entry, jurisdiction fallback chain, system vs author layer).
 * Scope: Read before the Technical Guide or the Context Entries User Guide.
 * Notes: Keep this in sync if core vocabulary or the resolution flow changes; it is intentionally simpler prose than the Technical Guide.
-
 * **docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Technical_Guide.md**
 * Purpose: Canonical maintainer entry point for the Jurisdiction Context Engine — architecture, resolver behavior, taxonomy, and safe-change playbooks.
 * Scope: Supersedes the older "AI Legal Inserts" and "AI Legal Research and Language Synthesis" documentation sets, which were absorbed and removed under the Source Assimilation Rule below.
@@ -105,6 +103,7 @@ when there is only one copy.
 ### Source Assimilation Rule
 
 When material from an older or duplicate document is folded into a canonical chapter:
+
 1. Validate that the source text still matches current implementation and terminology.
 2. Merge the validated material into the canonical destination document.
 3. If a source file is substantially absorbed, delete it rather than keeping duplicate prose in two places.
@@ -114,22 +113,18 @@ When material from an older or duplicate document is folded into a canonical cha
 * Purpose: Defines required structure for AI review records (source checks, recommendations, human decisions, evidence, model metadata).
 * Scope: Intended for backend validation and long-term audit consistency.
 * Notes: Keep schema versioned; add fields in backward-compatible ways when possible.
-
 * **docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/AI_Phase0_Operator_Runbook.md**
 * Purpose: Provides operator-level verification steps for Phase 0 status and connection testing.
 * Scope: Day-to-day validation and troubleshooting guidance.
 * Notes: Keep aligned with UI labels and backend action names.
-
 * **Docker_Deployment_Architecture_Draft.md**
 * Purpose: Defines recommended service topology, persistence, environment strategy, and rollout path for containerized deployment.
 * Scope: Draft architecture to guide implementation and handoff planning.
 * Notes: Keep this as a living draft until deployment scripts are finalized.
-
 * **Docker_Deployment_Implementation_Spec.md**
 * Purpose: Converts architecture guidance into implementation-ready structure and checklists.
 * Scope: Baseline for creating Dockerfiles, compose files, and deployment runbook.
 * Notes: Keep synchronized with `docs_factory/config.php` path conventions and Phase 0 AI settings.
-
 * **docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/appendices/Jurisdiction_Author_System_Layers.md**
 * Purpose: Helps new contributors separate legal authority hierarchy from template authoring/publishing workflow.
 * Scope: Fast orientation aid and shared vocabulary for debugging and architecture discussion.

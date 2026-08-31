@@ -2366,8 +2366,110 @@ function stampRulesSourceVerificationDates(string $jKey, string $layer, ?int $so
     }
     unset($src);
 
+    if (shouldAutoSetNextReviewDueOnVerify()) {
+        $rulesDoc['next_review_due'] = computeNextReviewDueDateFromVerification(new DateTimeImmutable($timestamp));
+    }
+
     @file_put_contents($rulesPath, json_encode($rulesDoc, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
     return $updated;
+}
+
+function shouldAutoSetNextReviewDueOnVerify(): bool
+{
+    global $source_review_schedule;
+    if (!is_array($source_review_schedule)) return true;
+    return !empty($source_review_schedule['auto_set_next_review_due_on_verify']);
+}
+
+function sourceReviewScheduleConfig(): array
+{
+    global $source_review_schedule;
+
+    $cfg = is_array($source_review_schedule) ? $source_review_schedule : [];
+    $anchorMonth = (int)($cfg['anchor_month'] ?? 1);
+    $anchorDay = (int)($cfg['anchor_day'] ?? 1);
+    $windowStartMonth = (int)($cfg['window_start_month'] ?? 10);
+    $windowStartDay = (int)($cfg['window_start_day'] ?? 1);
+    $graceDays = (int)($cfg['post_anchor_grace_days'] ?? 45);
+
+    if ($anchorMonth < 1 || $anchorMonth > 12) $anchorMonth = 1;
+    if ($anchorDay < 1 || $anchorDay > 31) $anchorDay = 1;
+    if ($windowStartMonth < 1 || $windowStartMonth > 12) $windowStartMonth = 10;
+    if ($windowStartDay < 1 || $windowStartDay > 31) $windowStartDay = 1;
+    if ($graceDays < 0) $graceDays = 0;
+
+    return [
+        'anchor_month' => $anchorMonth,
+        'anchor_day' => $anchorDay,
+        'window_start_month' => $windowStartMonth,
+        'window_start_day' => $windowStartDay,
+        'post_anchor_grace_days' => $graceDays,
+    ];
+}
+
+function createSafeDate(int $year, int $month, int $day): DateTimeImmutable
+{
+    $month = max(1, min(12, $month));
+    $lastDay = cal_days_in_month(CAL_GREGORIAN, $month, $year);
+    $day = max(1, min($lastDay, $day));
+    return new DateTimeImmutable(sprintf('%04d-%02d-%02d', $year, $month, $day));
+}
+
+function computeNextReviewDueDateFromVerification(?DateTimeImmutable $verifiedAt = null): string
+{
+    $verifiedAt = $verifiedAt ?: new DateTimeImmutable('now');
+    $cfg = sourceReviewScheduleConfig();
+
+    $year = (int)$verifiedAt->format('Y');
+    $anchorThisYear = createSafeDate($year, $cfg['anchor_month'], $cfg['anchor_day']);
+    $anchorNextYear = createSafeDate($year + 1, $cfg['anchor_month'], $cfg['anchor_day']);
+
+    $windowForThisYearStart = createSafeDate($year - 1, $cfg['window_start_month'], $cfg['window_start_day']);
+    $windowForThisYearEnd = $anchorThisYear->modify('+' . $cfg['post_anchor_grace_days'] . ' days');
+    $windowForNextYearStart = createSafeDate($year, $cfg['window_start_month'], $cfg['window_start_day']);
+    $windowForNextYearEnd = $anchorNextYear->modify('+' . $cfg['post_anchor_grace_days'] . ' days');
+
+    $countsForAnchorYear = null;
+    if ($verifiedAt >= $windowForThisYearStart && $verifiedAt <= $windowForThisYearEnd) {
+        $countsForAnchorYear = $year;
+    } elseif ($verifiedAt >= $windowForNextYearStart && $verifiedAt <= $windowForNextYearEnd) {
+        $countsForAnchorYear = $year + 1;
+    }
+
+    if ($countsForAnchorYear !== null) {
+        return createSafeDate($countsForAnchorYear + 1, $cfg['anchor_month'], $cfg['anchor_day'])->format('Y-m-d');
+    }
+
+    // Outside the configured verification window, keep next review due at the
+    // next upcoming cycle anchor.
+    $nextAnchor = ($verifiedAt <= $anchorThisYear) ? $anchorThisYear : $anchorNextYear;
+    return $nextAnchor->format('Y-m-d');
+}
+
+function effectiveRulesLastVerified(array $rules): string
+{
+    $direct = trim((string)($rules['last_verified'] ?? ''));
+    if ($direct !== '') {
+        return $direct;
+    }
+
+    $latestTs = 0;
+    if (!is_array($rules['sources'] ?? null)) {
+        return '';
+    }
+
+    foreach ($rules['sources'] as $src) {
+        if (!is_array($src)) continue;
+        $value = trim((string)($src['last_verified'] ?? ''));
+        if ($value === '') continue;
+        $ts = strtotime($value);
+        if ($ts === false) continue;
+        if ($ts > $latestTs) {
+            $latestTs = $ts;
+        }
+    }
+
+    return $latestTs > 0 ? date('c', $latestTs) : '';
 }
 
 function fetchSourceExcerptForRecommendation(array $source, int $maxChars = 4000): string
@@ -6527,7 +6629,18 @@ switch ($action) {
                 // Include system rows when Sources & Review is in system level.
                 foreach ($includeSystem ? ['system' => $sys] : [] as $layer => $rules) {
                     $hasRules = is_array($rules) && !empty($rules);
+                    $effectiveLastVerified = $hasRules ? effectiveRulesLastVerified($rules) : '';
                     $due = $rules['next_review_due'] ?? '';
+                    if ($hasRules && !$due) {
+                        $sourceCount = is_array($rules['sources'] ?? null) ? count($rules['sources']) : 0;
+                        if ($effectiveLastVerified !== '' && $sourceCount > 0) {
+                            try {
+                                $due = computeNextReviewDueDateFromVerification(new DateTimeImmutable($effectiveLastVerified));
+                            } catch (\Exception $e) {
+                                // Keep due empty if effective last_verified is malformed.
+                            }
+                        }
+                    }
                     $daysUntilDue = null;
                     $status = 'unknown';
                     if ($hasRules && $due) {
@@ -6550,7 +6663,7 @@ switch ($action) {
                         'jurisdiction_title'  => $titleLabel,
                         'layer'               => $layer,
                         'version'             => $rules['version'] ?? '',
-                        'last_verified'       => $rules['last_verified'] ?? '',
+                        'last_verified'       => $effectiveLastVerified,
                         'next_review_due'     => $due,
                         'days_until_due'      => $daysUntilDue,
                         'status'              => $status,
@@ -6564,7 +6677,18 @@ switch ($action) {
                 if ($includeAuthor && $selectedAuthorBase !== '') {
                     $auth = loadRulesJsonFromBase($jKey, $selectedAuthorBase);
                     if (!empty($auth)) {
+                        $effectiveLastVerified = effectiveRulesLastVerified($auth);
                         $due = $auth['next_review_due'] ?? '';
+                        if (!$due) {
+                            $sourceCount = is_array($auth['sources'] ?? null) ? count($auth['sources']) : 0;
+                            if ($effectiveLastVerified !== '' && $sourceCount > 0) {
+                                try {
+                                    $due = computeNextReviewDueDateFromVerification(new DateTimeImmutable($effectiveLastVerified));
+                                } catch (\Exception $e) {
+                                    // Keep due empty if effective last_verified is malformed.
+                                }
+                            }
+                        }
                         $daysUntilDue = null;
                         $status = 'unknown';
                         if ($due) {
@@ -6587,7 +6711,7 @@ switch ($action) {
                             'jurisdiction_title'  => $titleLabel,
                             'layer'               => 'author',
                             'version'             => $auth['version'] ?? '',
-                            'last_verified'       => $auth['last_verified'] ?? '',
+                            'last_verified'       => $effectiveLastVerified,
                             'next_review_due'     => $due,
                             'days_until_due'      => $daysUntilDue,
                             'status'              => $status,
@@ -6691,6 +6815,9 @@ switch ($action) {
             $timestamp = date('c');
             $sources[$idx]['last_verified'] = $timestamp;
             $sources[$idx]['last_change_check'] = $timestamp;
+            if (shouldAutoSetNextReviewDueOnVerify()) {
+                $existing['next_review_due'] = computeNextReviewDueDateFromVerification(new DateTimeImmutable($timestamp));
+            }
             $existing['sources'] = $sources;
             file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 

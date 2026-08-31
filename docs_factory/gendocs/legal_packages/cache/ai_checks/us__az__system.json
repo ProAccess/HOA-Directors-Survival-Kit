@@ -1,6 +1,6 @@
 {
-    "run_id": "run_d8dbd6c65b09b32a",
-    "checked_at": "2026-08-30T13:19:08-07:00",
+    "run_id": "run_5479b01893853a39",
+    "checked_at": "2026-08-30T15:06:49-07:00",
     "jurisdiction": "us/az",
     "level": "system",
     "category": "all",
@@ -44883,5 +44883,5 @@
             ]
         }
     ],
-    "updated_at": "2026-08-30T13:19:10-07:00"
+    "updated_at": "2026-08-30T15:06:50-07:00"
 }

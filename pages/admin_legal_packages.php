@@ -77,6 +77,23 @@ if ($current_user_state_abbr === '' && !empty($_SESSION['uid']) && isset($conn) 
 // the checklist notes near the Coverage pane + tab wiring are completed.
 $show_coverage_matrix_tab = false;
 
+$source_review_schedule_cfg = is_array($source_review_schedule ?? null) ? $source_review_schedule : [];
+$srAnchorMonth = (int)($source_review_schedule_cfg['anchor_month'] ?? 1);
+$srAnchorDay = (int)($source_review_schedule_cfg['anchor_day'] ?? 1);
+$srWindowStartMonth = (int)($source_review_schedule_cfg['window_start_month'] ?? 10);
+$srWindowStartDay = (int)($source_review_schedule_cfg['window_start_day'] ?? 1);
+$srPostAnchorGraceDays = max(0, (int)($source_review_schedule_cfg['post_anchor_grace_days'] ?? 45));
+
+if ($srAnchorMonth < 1 || $srAnchorMonth > 12) $srAnchorMonth = 1;
+if ($srWindowStartMonth < 1 || $srWindowStartMonth > 12) $srWindowStartMonth = 10;
+$srAnchorDay = max(1, min($srAnchorDay, cal_days_in_month(CAL_GREGORIAN, $srAnchorMonth, 2001)));
+$srWindowStartDay = max(1, min($srWindowStartDay, cal_days_in_month(CAL_GREGORIAN, $srWindowStartMonth, 2001)));
+
+$srAnchorBase = DateTimeImmutable::createFromFormat('Y-n-j', '2001-' . $srAnchorMonth . '-' . $srAnchorDay) ?: new DateTimeImmutable('2001-01-01');
+$srWindowStartBase = DateTimeImmutable::createFromFormat('Y-n-j', '2001-' . $srWindowStartMonth . '-' . $srWindowStartDay) ?: new DateTimeImmutable('2001-10-01');
+$srWindowEndBase = $srAnchorBase->modify('+' . $srPostAnchorGraceDays . ' days');
+$srVerificationWindowText = $srWindowStartBase->format('M j') . ' to ' . $srWindowEndBase->format('M j');
+
 $endpoint = '/docs_factory/utilities/legal_maint.php';
 $depRepoRoot = realpath(__DIR__ . '/..') ?: '';
 $depPathRoots = [
@@ -1355,7 +1372,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             <!-- ====== REVIEW STATUS TAB ====== -->
             <div class="tab-pane fade" id="tab-review" role="tabpanel">
-                <div style="border-style:solid; border-width:.5px; padding: 15px 15px 0px 15px;; margin-bottom:10px">
+                <div style="border-style:solid; border-width:.5px; padding: 10px 10px 0px 10px;; margin-bottom:10px">
                     <p class="text-muted">
                         <em>Sources</em> are the legal authorities and supporting materials used to ensure fidelity of generated text to governing authority. Select a jurisdiction below to view and verify its sources. Verification can be conducted at any time but should be conducted <em>at least</em> once annually so changes in laws can be applied.<br><br><strong>Stamp Author Reviewed</strong> and <strong>Stamp Attorney Reviewed</strong> stamps are provided as an administrative aid although lack of a stamp does not imply that jurisdiction is unverified and will not prevent generation of documents. <strong>Stamp Author Reviewed</strong> is intended for after an internal review; this updates the <em>last-verified</em> date and bumps the package version. Use <strong>Stamp Attorney Reviewed</strong> after an external attorney review; this records an audit event but does <em>not</em> bump the version.
                     </p>
@@ -1380,6 +1397,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <button class="btn btn-sm btn-outline-secondary" id="btnReviewRefreshFilters" title="Refresh review table with current layer filters.">
                             <i class="fa fa-sync"></i> Apply Filters
                         </button>
+                    </div>
+                    <div id="reviewRefreshStatus" class="text-muted" style="font-size:0.82em;min-height:1.2em;align-self:center">
+                        Last refreshed: pending
                     </div>
                 </div>
                 <div id="reviewTableWrap" class="lp-loading">Loading…</div>
@@ -1441,6 +1461,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             <!-- ====== EDIT CONTENT TAB ====== -->
             <div class="tab-pane fade show active" id="tab-edit-content" role="tabpanel">
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
+                    <div style="min-width:130px;max-width:180px;flex:1">
+                        <label for="ecJurisdiction" class="mb-1"><strong>Working jurisdiction:</strong></label>
+                        <select id="ecJurisdiction" class="form-control form-control-sm" style="width:100%"></select>
+                    </div>
+                </div>
+
                 <div class="rounded mb-3" id="ecLangSynthesisSection" style="background:#fff7ec;border:1.5px solid #d29a52">
                     <div class="d-flex flex-wrap align-items-center p-2" style="gap:10px;cursor:pointer" onclick="_ecToggleLangSynthesisCollapse()">
                         <i class="fa fa-caret-right" id="ecLangSynthesisCaret" style="font-size:1.4em;width:1em;text-align:center;color:#8b5e3c"></i>
@@ -1458,7 +1485,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 <select id="ecSynthesisTarget" class="form-control form-control-sm" style="width:280px;display:none" multiple size="4" title="Hold Cmd (Mac) or Ctrl (Windows) and click to select multiple, or Shift-click for a range.">
                                     <option value="">Select…</option>
                                 </select>
-                                <div class="d-flex align-items-center border rounded" style="gap:8px;padding:4px 8px;background:#fff" title="Choose which jurisdiction level(s) to generate text for. Defaults are based on the 'Specific jurisdiction:' selection below.">
+                                <div class="d-flex align-items-center border rounded" style="gap:8px;padding:4px 8px;background:#fff" title="Choose which jurisdiction level(s) to generate text for. Defaults are based on the 'Working jurisdiction:' selection above.">
                                     <label class="form-check mb-0 d-flex align-items-center" for="ecSynthLevelSpecific" style="gap:3px">
                                         <input class="form-check-input position-static m-0" type="checkbox" id="ecSynthLevelSpecific">
                                         <span class="small" id="ecSynthLevelSpecificLabel">Local jurisdiction</span>
@@ -1496,10 +1523,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 </div>
 
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
-                    <div style="min-width:130px;max-width:180px;flex:1">
-                        <label for="ecJurisdiction" class="mb-1"><strong>Specific jurisdiction:</strong></label>
-                        <select id="ecJurisdiction" class="form-control form-control-sm" style="width:100%"></select>
-                    </div>
                     <div>
                         <label for="ecCategoryFilter" class="mb-1"><strong>Topic:</strong></label>
                         <select id="ecCategoryFilter" class="form-control form-control-sm" style="width:170px">
@@ -1666,10 +1689,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <div id="aiPhase0StatusWrap" class="text-muted mt-2" style="font-size:0.9em">Not loaded.</div>
                     </div>
                 </div>
-                <div style="border-style:solid; border-width:.5px; padding: 15px 15px 0px 15px;">
-                    <div style="line-height:1.5; margin-bottom:10px">
+                <div style="border-style:solid; border-width:.5px; padding: 10px 10px 0px 10px;   margin-bottom:10px">
+                    <div style="line-height:1.5;">
                         <p class="text-muted">
-                            <em>Sources</em> are the legal authorities and supporting materials used to ensure fidelity of generated text to governing authority. <em>Verfication</em> verifies sources are current and relevant to topics and subtopics. It can be conducted at any time but should be conducted at least once annually — preferably toward the end of the year — so changes in laws can be applied.
+                            <em>Sources</em> are the legal authorities and supporting materials used to ensure fidelity of generated text to governing authority. <em>Verification</em> confirms sources are current and relevant to topics and subtopics. It can be conducted at any time but should be conducted at least once annually near year-end (configured review window: <?php echo htmlspecialchars($srVerificationWindowText, ENT_QUOTES, 'UTF-8'); ?>) so legal updates can be captured before drafting.
                             (Review and approval happen in the <strong>Topics</strong> tab, where the system generates and edits jurisdiction-aligned language.)
                         </p>
                     </div>
@@ -1812,7 +1835,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div class="border rounded p-2 mb-2" style="background:#f8f9fb">
                         <div style="font-weight:600;margin-bottom:4px">Line Link Level Legend</div>
                         <div class="lp-legend">
-                            <span class="lp-legend-item"><span class="lp-cell dep-level-specific"></span><span>specific jurisdiction</span></span>
+                            <span class="lp-legend-item"><span class="lp-cell dep-level-specific"></span><span>working jurisdiction</span></span>
                             <span class="lp-legend-item"><span class="lp-cell dep-level-us-default"></span><span>nation/default fallback</span></span>
                             <span class="lp-legend-item"><span class="lp-cell dep-level-global-default"></span><span>global/default fallback</span></span>
                         </div>
@@ -2646,10 +2669,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             coverageJurisdictions: 'Choose up to five jurisdictions to compare side by side.',
             coverageCategoryFilter: 'Narrow the coverage matrix to one topic.',
             coverageTopicFilter: 'Search the coverage matrix by Topic/Subtopic, description, or keyword.',
-            ecJurisdiction: 'Choose which specific jurisdiction appears in the Edit by Topic grid when the Specific jurisdiction level is enabled.',
+            ecJurisdiction: 'Choose which working jurisdiction appears in the Edit by Topic grid when the Working jurisdiction level is enabled.',
             ecCategoryFilter: 'Limit the Edit by Topic grid to one topic so you can work through a narrower slice of content.',
             ecTopicFilter: 'Filter the Edit by Topic grid by Topic/Subtopic, description, or keyword to jump straight to the legal content you want to inspect.',
-            ecLevelSpecific: 'Show or hide the column group for the currently selected specific jurisdiction.',
+            ecLevelSpecific: 'Show or hide the column group for the currently selected working jurisdiction.',
             ecLevelUsDefault: 'Show or hide the nation-level default fallback for the selected jurisdiction (for example us/default or ca/default).',
             ecLevelGlobalDefault: 'Show or hide the fallback content from global/default so you can compare jurisdiction-specific text against the global baseline.',
             ecEditAuthorLevel: 'Toggle between editing the shared system baseline and creating or updating your personal author-layer override.',
@@ -2874,6 +2897,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         async function loadReviewStatus() {
+            const refreshStatus = document.getElementById('reviewRefreshStatus');
+            if (refreshStatus) {
+                refreshStatus.classList.remove('text-danger');
+                refreshStatus.classList.add('text-muted');
+                refreshStatus.textContent = 'Refreshing review status…';
+            }
             try {
                 const data = await call('getReviewStatus', _reviewStatusFilterParams());
                 _reviewRows = data.rows || [];
@@ -2881,9 +2910,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 renderReviewTable(data.rows);
                 populateJurisdictionDropdowns(data.rows);
                 applyControlTooltips(document.getElementById('tab-review'));
+                if (refreshStatus) {
+                    const stamp = new Date().toLocaleTimeString([], {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    });
+                    refreshStatus.textContent = 'Last refreshed: ' + stamp;
+                }
             } catch (e) {
                 document.getElementById('reviewTableWrap').innerHTML =
                     '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('review_status', e.message)) + '</div>';
+                if (refreshStatus) {
+                    const stamp = new Date().toLocaleTimeString([], {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    });
+                    refreshStatus.classList.remove('text-muted');
+                    refreshStatus.classList.add('text-danger');
+                    refreshStatus.textContent = 'Refresh failed at ' + stamp;
+                }
             }
         }
 
@@ -3034,7 +3081,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             let h = '<table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
                 '<th>Jurisdiction</th><th>Layer</th><th>Version</th><th>Last verified</th>' +
-                '<th>Next review</th><th>Days</th><th>Status</th><th>Sources</th><th></th></tr></thead><tbody>';
+                '<th>Next review</th><th>Days</th><th>Status <i class="fa fa-info-circle text-muted" title="Status may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th><th>Sources</th><th></th></tr></thead><tbody>';
             for (const r of filteredRows) {
                 const rowAuthorUid = Number.isFinite(parseInt(r.author_uid, 10)) ? parseInt(r.author_uid, 10) : null;
                 const nonSelfAuthorRow = r.layer === 'author' && rowAuthorUid !== null && rowAuthorUid !== CURRENT_ADMIN_UID;
@@ -4523,7 +4570,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const thisSourceRunning = isRunning && runMode === 'source' && runSourceIndex === i;
                 const sessionVerified = !!((state.sessionVerifiedSources || {})[String(i)]);
                 const sessionVerifyMode = _sessionVerifiedSourceMode(jKey, i);
-                const verifyModeLabel = sessionVerifyMode === 'ai' ? 'Verified by AI' : 'Verified manually';
+                const verifyModeLabel = sessionVerifyMode === 'ai' ? 'Relevance checked by AI' : 'Reviewed manually';
+                const verifiedToday = _isSameDayIso(s.last_verified);
                 const verificationStateLabel = stateKey === 'overdue' ? 'Overdue' :
                     (stateKey === 'stale' ? 'Due soon' :
                         (stateKey === 'verified' ? 'Current' :
@@ -4536,11 +4584,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     escapeHtml(verifyModeLabel) +
                     '</span>' :
                     '';
-                const disableSourceButton = isRunningAll || thisSourceRunning || sessionVerified;
-                const verifySourceLabel = sessionVerified ? 'Verified' : 'Mark as Verified';
-                const verifySourceTitle = sessionVerified ?
-                    'This source has already been marked verified in this session. Edit the source to re-enable manual verification.' :
-                    'Mark this source as manually verified for this session without running AI verification. Use this after you personally review the source.';
+                const disableVerifySourceButton = isRunningAll || thisSourceRunning || verifiedToday;
+                const verifySourceButtonTitle = verifiedToday ?
+                    'This source was already verified today. Edit the source to clear verification stamps before running another relevance check.' :
+                    'Run a fast, no-AI relevance check for only this source, matching it to the topics it likely applies to.';
+                const disableMarkReviewedButton = sessionVerified || verifiedToday;
+                const verifySourceLabel = disableMarkReviewedButton ? 'Marked reviewed' : 'Mark reviewed (manual)';
+                const verifySourceTitle = disableMarkReviewedButton ?
+                    'This source is already marked reviewed for today. Edit the source to re-enable manual marking.' :
+                    'Mark this source as manually reviewed without running AI relevance checking. Use this only after you personally verify the source.';
                 h += '<div id="source-card-' + safeId + '-' + i + '" class="lp-source-card ' + stateKey + (sourcePanelOpen ? ' source-open' : '') + '">' +
                     '<div class="d-flex align-items-center justify-content-between mb-1" style="gap:8px">' +
                     '<div class="d-flex align-items-center lp-source-toggle" style="gap:8px;flex:1;cursor:pointer" title="Show or hide this source\'s verification results." onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">' +
@@ -4573,20 +4625,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<span id="verify-source-status-' + safeId + '-' + i + '" style="font-size:0.82em;min-width:260px;text-align:right">' +
                     (thisSourceRunning ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
                     '</span>' +
-                    '<button class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableSourceButton ? 'disabled ' : '') + 'title="Run a fast, no-AI relevance check for only this source, matching it to the topics it likely applies to. This does not generate any Context Entry text; use \'Generate Jurisdiction-aligned Language\' afterward to synthesize text with AI." ' +
+                    '<button type="button" class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableVerifySourceButton ? 'disabled ' : '') + 'title="' + escapeHtml(verifySourceButtonTitle) + '" ' +
                     'onclick="_runSourceCheck(\'' + jKey + '\',' + i + ')">' +
-                    (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify source relevance') + '</button>' +
-                    '<button class="btn btn-sm btn-outline-success" ' + (sessionVerified ? 'disabled ' : '') + 'title="' + verifySourceTitle + '" ' +
+                    (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : (verifiedToday ? '<i class="fa fa-check-circle"></i> Verified today' : '<i class="fa fa-robot"></i> Verify source relevance')) + '</button>' +
+                    '<button type="button" class="btn btn-sm btn-outline-success" ' + (disableMarkReviewedButton ? 'disabled ' : '') + 'title="' + verifySourceTitle + '" ' +
                     'onclick="_srcMarkVerified(\'' + jKey + '\',' + i + ')"><i class="fa fa-check"></i> ' + verifySourceLabel + '</button>' +
-                    '<button class="btn btn-sm btn-outline-primary" title="Edit this source citation, URL, or notes. Saving changes will re-enable manual verification for this source in the current session." ' +
+                    '<button type="button" class="btn btn-sm btn-outline-primary" title="Edit this source citation, URL, or notes. Saving changes will re-enable manual verification for this source in the current session." ' +
                     'onclick="_srcStartEdit(\'' + jKey + '\',' + i + ')"><i class="fa fa-edit"></i> Edit</button>' +
-                    '<button class="btn btn-sm btn-outline-danger" title="Delete this source from this jurisdiction\'s rules file. This cannot be undone from the current screen." ' +
+                    '<button type="button" class="btn btn-sm btn-outline-danger" title="Delete this source from this jurisdiction\'s rules file. This cannot be undone from the current screen." ' +
                     'onclick="_srcDelete(\'' + jKey + '\',' + i + ')"><i class="fa fa-trash"></i></button>' +
                     '</div></div></div>' +
                     '<div id="' + formId + '-edit" style="display:none;margin-top:8px">' +
                     '<div class="d-flex justify-content-end mb-2" style="gap:6px">' +
-                    '<button class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">Cancel</button>' +
-                    '<button class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
+                    '<button type="button" class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">Cancel</button>' +
+                    '<button type="button" class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
                     '<i class="fa fa-save"></i> Save</button>' +
                     '</div>' +
                     '<div class="form-group mb-2">' +
@@ -4605,9 +4657,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     escapeHtml(s.notes || '') + '" placeholder="Scope, conditions…">' +
                     '</div>' +
                     '<div class="d-flex" style="gap:6px">' +
-                    '<button class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">' +
+                    '<button type="button" class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">' +
                     'Cancel</button>' +
-                    '<button class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
+                    '<button type="button" class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
                     '<i class="fa fa-save"></i> Save</button>' +
                     '</div></div>' +
                     '</div>' +
@@ -4633,8 +4685,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<input type="text" class="form-control form-control-sm" id="src-new-' + safeId + '-notes" placeholder="Scope, conditions…">' +
                 '</div>' +
                 '<div class="d-flex" style="gap:6px">' +
-                '<button class="btn btn-sm btn-success" onclick="_srcSaveNew(\'' + jKey + '\')"><i class="fa fa-plus"></i> Add Source</button>' +
-                '<button class="btn btn-sm btn-secondary" onclick="_srcCancelNew(\'' + jKey + '\')">Cancel</button>' +
+                '<button type="button" class="btn btn-sm btn-success" onclick="_srcSaveNew(\'' + jKey + '\')"><i class="fa fa-plus"></i> Add Source</button>' +
+                '<button type="button" class="btn btn-sm btn-secondary" onclick="_srcCancelNew(\'' + jKey + '\')">Cancel</button>' +
                 '</div></div>';
 
             body.innerHTML = h;
@@ -4875,10 +4927,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             const state = _srcAccordionState[jKey];
+            const prior = Object.assign({}, state.sources[i] || {});
+            const updatedUrl = (document.getElementById(formId + '-url').value || '').trim();
+            const updatedNotes = (document.getElementById(formId + '-notes').value || '').trim();
+            const sourceChanged =
+                String(prior.citation || '').trim() !== citation ||
+                String(prior.url || '').trim() !== updatedUrl ||
+                String(prior.notes || '').trim() !== updatedNotes;
             state.sources[i] = Object.assign({}, state.sources[i], {
                 citation,
-                url: (document.getElementById(formId + '-url').value || '').trim(),
-                notes: (document.getElementById(formId + '-notes').value || '').trim(),
+                url: updatedUrl,
+                notes: updatedNotes,
+                // Source edits invalidate prior verification stamps and should
+                // re-enable verify/review actions immediately.
+                last_verified: sourceChanged ? '' : (state.sources[i].last_verified || ''),
+                last_change_check: sourceChanged ? '' : (state.sources[i].last_change_check || ''),
             });
             _clearSessionVerifiedSource(jKey, i);
             await _srcPersist(jKey);
@@ -4896,14 +4959,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         async function _srcMarkVerified(jKey, i) {
             const layer = document.getElementById('sourcesLayer').value;
+            const yBefore = window.scrollY || 0;
             try {
-                await call('markSourceVerified', {
+                const marked = await call('markSourceVerified', {
                     jurisdiction: jKey,
                     layer,
                     source_index: i
                 });
                 _markSessionVerifiedSources(jKey, [i], 'manual');
+                const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+                if (Array.isArray(state.sources) && state.sources[i] && typeof state.sources[i] === 'object') {
+                    state.sources[i].last_verified = String(marked && marked.last_verified || state.sources[i].last_verified || '');
+                    state.sources[i].last_change_check = String(marked && marked.last_change_check || state.sources[i].last_change_check || '');
+                }
                 await _loadJurisdictionSources(jKey);
+                window.scrollTo(0, yBefore);
             } catch (e) {
                 alert(_friendlyActionError('source_stamp', e.message));
             }
@@ -6724,9 +6794,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     await _loadCheckResults(jKey, true);
                 }
                 if (count === 0) {
-                    postRunMessage = 'Relevance check completed but found 0 matches.\n\nNo sources were auto-marked Verified in this run. Use Mark as Verified only after manual source review.';
+                    postRunMessage = 'Relevance check completed but found 0 matches.\n\nNo sources were auto-marked verified in this run. Use Mark reviewed (manual) only after manual source review.';
                 } else {
-                    postRunMessage = 'Relevance check complete. ' + count + ' source-topic matches recorded. Use the Topics tab to review and approve the draft language.';
+                    postRunMessage = 'Relevance check complete. ' + count + ' source-topic matches were recorded. Next: open the Topics tab, run Generate Jurisdiction-aligned Language, then review and approve drafts there.';
                 }
             } catch (e) {
                 if (String(e && e.name || '') === 'AbortError') {
@@ -7116,7 +7186,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 } else {
                     await _loadJurisdictionSources(jKey);
                     await _loadCheckResults(jKey, true);
-                    postRunMessage = 'Relevance check complete. ' + count + ' source-topic matches recorded. Use the Topics tab to review and approve the draft language.';
+                    postRunMessage = 'Relevance check complete. ' + count + ' source-topic matches were recorded. Next: open the Topics tab, run Generate Jurisdiction-aligned Language, then review and approve drafts there.';
                 }
             } catch (e) {
                 if (String(e && e.name || '') === 'AbortError') {
@@ -10004,6 +10074,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         $('#lpTabs a[data-toggle="tab"]').on('shown.bs.tab', function(e) {
             const target = e.target.getAttribute('href');
             if (target === '#tab-coverage') loadCoverage();
+            else if (target === '#tab-review') loadReviewStatus();
             else if (target === '#tab-edit-content') ecInitTab();
             else if (target === '#tab-cache') {
                 if (!cacheLoaded) loadCacheStats();
@@ -10198,7 +10269,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _setAdminPref('ecLangSynthesisExpanded', expand);
         }
 
-        // The applicable jurisdiction levels for the selected "Specific jurisdiction", with
+        // The applicable jurisdiction levels for the selected "Working jurisdiction", with
         // N/A sentinels and duplicate keys removed. Each level keeps its own records file, so
         // the review panel renders one section per level rather than one jurisdiction at a time.
         function _ecReviewLevelDefs(onlyKeys = null) {
@@ -11037,7 +11108,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return [{
                     id: 'specific',
                     key: (isGlobalSelection || isNationDefaultSelection) ? 'none/none' : selectedJKey,
-                    label: (isGlobalSelection || isNationDefaultSelection) ? 'Local jurisdiction' : (_ecDisplayNameForJKey(selectedJKey) || 'Specific jurisdiction'),
+                    label: (isGlobalSelection || isNationDefaultSelection) ? 'Local jurisdiction' : (_ecDisplayNameForJKey(selectedJKey) || 'Working jurisdiction'),
                     checkboxId: 'ecLevelSpecific',
                 },
                 {
@@ -12135,7 +12206,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const handler = '_ecOpenCell(' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(level.key) + ')';
                     h += '<td class="sub-col ec-box-cell' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">' +
                         (isNotApplicableLevel ?
-                            '<button type="button" class="lp-cell lp-cell-button empty" disabled title="' + escapeHtml(level.label + ' does not apply when the specific jurisdiction is Global/default.') + '"></button>' :
+                            '<button type="button" class="lp-cell lp-cell-button empty" disabled title="' + escapeHtml(level.label + ' does not apply when the working jurisdiction is Global/default.') + '"></button>' :
                             '<button type="button" class="lp-cell lp-cell-button ' + levelClass + '" title="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" aria-label="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" onclick=\'' + handler + '\'></button>') +
                         '</td>';
                 });
