@@ -779,6 +779,36 @@ function loadSourceDiscoveryProgress(string $progressId): array
     return is_array($data) ? $data : [];
 }
 
+/**
+ * Stop requests use their own sentinel file rather than a flag inside the progress
+ * file, because the running loop rewrites progress each iteration and would
+ * otherwise overwrite a stop that arrived mid-iteration.
+ */
+function sourceDiscoveryCancelPath(string $progressId): string
+{
+    $path = sourceDiscoveryProgressPath($progressId);
+    return $path === '' ? '' : $path . '.cancel';
+}
+
+function requestSourceDiscoveryCancel(string $progressId): bool
+{
+    $path = sourceDiscoveryCancelPath($progressId);
+    if ($path === '') return false;
+    return @file_put_contents($path, date('c')) !== false;
+}
+
+function sourceDiscoveryCancelRequested(string $progressId): bool
+{
+    $path = sourceDiscoveryCancelPath($progressId);
+    return $path !== '' && is_file($path);
+}
+
+function clearSourceDiscoveryCancel(string $progressId): void
+{
+    $path = sourceDiscoveryCancelPath($progressId);
+    if ($path !== '' && is_file($path)) @unlink($path);
+}
+
 function initialSourceRulesJson(string $jKey): array
 {
     $label = $jKey;
@@ -910,13 +940,19 @@ function sourceDiscoveryPolicy(): array
 {
     global $source_discovery_policy;
 
-    $policy = is_array($source_discovery_policy) ? $source_discovery_policy : [];
+    // config.php owns these values and already clamps them; duplicating defaults here
+    // would let a stale literal silently override the configured policy.
+    if (!is_array($source_discovery_policy)) {
+        throw new RuntimeException('Source discovery policy is unavailable because docs_factory/config.php was not loaded.');
+    }
+
     return [
-        'minimum_confidence' => max(0.0, min(1.0, (float)($policy['minimum_confidence'] ?? 0.80))),
-        'require_https_url' => !empty($policy['require_https_url']),
-        'require_reachable_url' => !empty($policy['require_reachable_url']),
-        'require_official_domain' => !empty($policy['require_official_domain']),
-        'request_timeout_secs' => max(5, (int)($policy['request_timeout_secs'] ?? 20)),
+        'minimum_confidence' => (float)$source_discovery_policy['minimum_confidence'],
+        'require_https_url' => (bool)$source_discovery_policy['require_https_url'],
+        'require_reachable_url' => (bool)$source_discovery_policy['require_reachable_url'],
+        'require_official_domain' => (bool)$source_discovery_policy['require_official_domain'],
+        'request_timeout_secs' => (int)$source_discovery_policy['request_timeout_secs'],
+        'max_topics_per_run' => (int)$source_discovery_policy['max_topics_per_run'],
     ];
 }
 
@@ -6913,6 +6949,15 @@ switch ($action) {
             jsonExit(['ok' => true, 'progress' => loadSourceDiscoveryProgress($progressId)]);
         }
 
+    case 'cancelSourceDiscovery': {
+            requireLegalMaint();
+            $progressId = (string)($params['progress_id'] ?? '');
+            if ($progressId === '' || !requestSourceDiscoveryCancel($progressId)) {
+                jsonExit(['error' => 'Unable to request a stop for this source search.'], 400);
+            }
+            jsonExit(['ok' => true, 'cancel_requested' => true]);
+        }
+
     case 'getFile': {
             requireLegalMaint();
             $jKey    = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
@@ -8201,7 +8246,8 @@ switch ($action) {
             }
 
             $policy = sourceDiscoveryPolicy();
-            $topics = array_slice(sourceDiscoveryTopicDefinitions($requestedTopics), 0, (int)($policy['max_topics_per_run'] ?? 20));
+            $availableTopics = sourceDiscoveryTopicDefinitions($requestedTopics);
+            $topics = array_slice($availableTopics, 0, (int)$policy['max_topics_per_run']);
             if (count($topics) === 0) {
                 jsonExit(['error' => 'No valid Topic/Subtopics were selected.'], 400);
             }
@@ -8227,6 +8273,7 @@ switch ($action) {
             $parseRetries = 0;
             $unreadableResponses = 0;
             $processed = 0;
+            $canceled = false;
             $totalRequested = count($jurisdictionKeys) * count($topics);
             if ($progressId !== '' && session_status() === PHP_SESSION_ACTIVE) {
                 session_write_close();
@@ -8235,6 +8282,12 @@ switch ($action) {
             foreach (array_keys($jurisdictionKeys) as $jKey) {
                 $jurisdiction = $knownJurisdictions[$jKey] ?? ['key' => $jKey, 'label' => $jKey];
                 foreach ($topics as $topic) {
+                    // Sources admitted so far are already saved, so stopping here loses no work.
+                    if (sourceDiscoveryCancelRequested($progressId) ||
+                        (function_exists('connection_aborted') && connection_aborted())) {
+                        $canceled = true;
+                        break 2;
+                    }
                     saveSourceDiscoveryProgress($progressId, [
                         'status' => 'running',
                         'processed' => $processed,
@@ -8333,8 +8386,9 @@ switch ($action) {
                 }
             }
 
+            clearSourceDiscoveryCancel($progressId);
             saveSourceDiscoveryProgress($progressId, [
-                'status' => 'completed',
+                'status' => $canceled ? 'canceled' : 'completed',
                 'processed' => $processed,
                 'total' => $totalRequested,
                 'jurisdiction' => '',
@@ -8345,6 +8399,9 @@ switch ($action) {
                 'layer' => $layer,
                 'jurisdiction_count' => count($jurisdictionKeys),
                 'topic_count' => count($topics),
+                'run_status' => $canceled ? 'canceled' : 'completed',
+                'processed' => $processed,
+                'total_requested' => $totalRequested,
                 'summary' => $summary,
                 'parse_retries' => $parseRetries,
                 'unreadable_responses' => $unreadableResponses,
@@ -8355,7 +8412,13 @@ switch ($action) {
             jsonExit([
                 'ok' => true,
                 'layer' => $layer,
-                'minimum_confidence' => (float)($policy['minimum_confidence'] ?? 0.80),
+                'minimum_confidence' => (float)$policy['minimum_confidence'],
+                'run_status' => $canceled ? 'canceled' : 'completed',
+                'processed' => $processed,
+                'total_requested' => $totalRequested,
+                'topics_used' => count($topics),
+                'topics_available' => count($availableTopics),
+                'topics_truncated' => max(0, count($availableTopics) - count($topics)),
                 'summary' => $summary,
                 'outcomes' => $outcomes,
             ]);

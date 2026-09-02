@@ -1420,7 +1420,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     </div>
                                     <div style="min-width:280px;flex:1">
                                         <label for="sourceDiscoveryTopics" class="mb-1"><strong>Topic/Subtopics:</strong> <span class="text-muted">(optional)</span></label>
-                                        <textarea id="sourceDiscoveryTopics" class="form-control form-control-sm" rows="2" placeholder="Leave blank to use the first configured group of topics"></textarea>
+                                        <textarea id="sourceDiscoveryTopics" class="form-control form-control-sm" rows="2" placeholder="For example: election/quorum. Leave blank for all topics"></textarea>
                                         <small class="text-muted">Use topic/subtopic names, such as meetings/notice_requirement.</small>
                                     </div>
                                 </div>
@@ -8683,6 +8683,46 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return false;
         }
 
+        let _sourceDiscoveryActiveProgressId = '';
+        let _sourceDiscoveryStopRequested = false;
+
+        async function _stopSourceDiscovery() {
+            if (!_sourceDiscoveryActiveProgressId || _sourceDiscoveryStopRequested) return false;
+            if (!confirm('Stop this source search?\n\nSources already found have been saved and will be kept. Topics not yet searched will be skipped.')) return false;
+            _sourceDiscoveryStopRequested = true;
+            const stopBtn = document.getElementById('btnStopSourceDiscovery');
+            if (stopBtn) {
+                stopBtn.disabled = true;
+                stopBtn.textContent = 'Stopping…';
+            }
+            try {
+                await call('cancelSourceDiscovery', {
+                    progress_id: _sourceDiscoveryActiveProgressId
+                });
+            } catch (e) {
+                _sourceDiscoveryStopRequested = false;
+                if (stopBtn) {
+                    stopBtn.disabled = false;
+                    stopBtn.textContent = 'Stop';
+                }
+                alert('Unable to stop the search: ' + (e && e.message ? e.message : String(e)));
+            }
+            return false;
+        }
+
+        function _sourceDiscoveryProgressHtml(progress) {
+            const detail = progress && progress.topic_key ?
+                ': ' + escapeHtml(String(progress.jurisdiction || '')) + ' / ' + escapeHtml(String(progress.topic_key || '')) +
+                ' (' + Number(progress.processed || 0) + ' of ' + Number(progress.total || 0) + ')' : '…';
+            const stopLabel = _sourceDiscoveryStopRequested ? 'Stopping…' : 'Stop';
+            return '<img src="<?php echo $url_path_kit_images; ?>processing.gif" width="22" height="22" style="vertical-align:middle;margin-right:6px">' +
+                'Searching for proposed sources' + detail +
+                ' <button type="button" class="btn btn-sm btn-outline-danger ml-2" id="btnStopSourceDiscovery"' +
+                (_sourceDiscoveryStopRequested ? ' disabled' : '') +
+                ' title="Stop after the current topic. Sources already found are kept."' +
+                ' onclick="return _stopSourceDiscovery()">' + stopLabel + '</button>';
+        }
+
         const btnFindProposedSources = document.getElementById('btnFindProposedSources');
         if (btnFindProposedSources) {
             btnFindProposedSources.addEventListener('click', async () => {
@@ -8697,11 +8737,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     return;
                 }
 
+                _sourceDiscoveryActiveProgressId = progressId;
+                _sourceDiscoveryStopRequested = false;
                 const originalHtml = btnFindProposedSources.innerHTML;
                 btnFindProposedSources.disabled = true;
                 if (status) {
                     status.className = 'text-info';
-                    status.innerHTML = '<img src="<?php echo $url_path_kit_images; ?>processing.gif" width="22" height="22" style="vertical-align:middle;margin-right:6px"> Searching for proposed sources…';
+                    status.innerHTML = _sourceDiscoveryProgressHtml(null);
                 }
                 if (resultWrap) resultWrap.style.display = 'none';
                 progressTimer = setInterval(async () => {
@@ -8712,7 +8754,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         const progress = progressData && progressData.progress ? progressData.progress : {};
                         if (!status || !progress.topic_key) return;
                         status.className = 'text-info';
-                        status.innerHTML = '<img src="<?php echo $url_path_kit_images; ?>processing.gif" width="22" height="22" style="vertical-align:middle;margin-right:6px"> Searching for proposed sources: ' + escapeHtml(String(progress.jurisdiction || '')) + ' / ' + escapeHtml(String(progress.topic_key || '')) + ' (' + Number(progress.processed || 0) + ' of ' + Number(progress.total || 0) + ')';
+                        status.innerHTML = _sourceDiscoveryProgressHtml(progress);
                     } catch (_) {}
                 }, 1200);
 
@@ -8727,8 +8769,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     _saveSourceDiscoveryResult(data, jurisdictions, topicKeys);
                     await _screenSourceDiscoveryDuplicates(jurisdictions, data.layer || 'system');
                     if (status) {
-                        status.className = 'text-success';
-                        status.textContent = 'Source search complete.';
+                        const wasCanceled = String(data.run_status || '') === 'canceled';
+                        const truncated = Number(data.topics_truncated || 0);
+                        let msg = wasCanceled ?
+                            'Source search stopped after ' + Number(data.processed || 0) + ' of ' + Number(data.total_requested || 0) + ' searches. Sources found so far were saved.' :
+                            'Source search complete.';
+                        if (truncated > 0) {
+                            msg += ' Note: ' + truncated + ' of ' + Number(data.topics_available || 0) +
+                                ' Topic/Subtopics were not searched because of the per-run topic limit.';
+                        }
+                        status.className = wasCanceled || truncated > 0 ? 'text-warning' : 'text-success';
+                        status.textContent = msg;
                     }
                     await loadReviewStatus();
                 } catch (e) {
@@ -8738,6 +8789,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     }
                 } finally {
                     if (progressTimer) clearInterval(progressTimer);
+                    _sourceDiscoveryActiveProgressId = '';
+                    _sourceDiscoveryStopRequested = false;
                     btnFindProposedSources.disabled = false;
                     btnFindProposedSources.innerHTML = originalHtml;
                 }

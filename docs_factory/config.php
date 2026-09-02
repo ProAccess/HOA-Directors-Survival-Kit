@@ -284,7 +284,7 @@ if ($source_review_schedule['post_anchor_grace_days'] < 0) {
 // required rule can be added automatically; other proposals remain visible as
 // exceptions for review or repair.
 $source_discovery_policy = [
-    'minimum_confidence' => (float)(getenv('SOURCE_DISCOVERY_MINIMUM_CONFIDENCE') ?: 0.80),
+    'minimum_confidence' => (float)(getenv('SOURCE_DISCOVERY_MINIMUM_CONFIDENCE') ?: 0.75),
     'require_https_url' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_HTTPS_URL') ?: '1'))) !== '0',
     'require_reachable_url' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_REACHABLE_URL') ?: '1'))) !== '0',
     'require_official_domain' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_OFFICIAL_DOMAIN') ?: '1'))) !== '0',
