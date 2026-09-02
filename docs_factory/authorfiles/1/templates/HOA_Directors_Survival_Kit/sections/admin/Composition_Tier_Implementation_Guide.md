@@ -22,7 +22,7 @@ No AI rewriting is performed in this implementation.
 
 Sentinel format:
 
- `<!--ctx:[topic_key]:[content_hash]-[n]-->`
+ `&lt;!--ctx:[topic_key]:[content_hash]-[n]--&gt;`
 
 `[n]` is a per-run sequence number. Two insertions that resolve to byte-identical
 text therefore get separate store records ( `[content_hash]-1` , `[content_hash]-2` )

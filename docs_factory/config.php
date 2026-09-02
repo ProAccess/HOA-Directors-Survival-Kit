@@ -280,6 +280,29 @@ if ($source_review_schedule['post_anchor_grace_days'] < 0) {
     $source_review_schedule['post_anchor_grace_days'] = 0;
 }
 
+// AI source discovery admission policy. A source proposal that meets every
+// required rule can be added automatically; other proposals remain visible as
+// exceptions for review or repair.
+$source_discovery_policy = [
+    'minimum_confidence' => (float)(getenv('SOURCE_DISCOVERY_MINIMUM_CONFIDENCE') ?: 0.80),
+    'require_https_url' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_HTTPS_URL') ?: '1'))) !== '0',
+    'require_reachable_url' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_REACHABLE_URL') ?: '1'))) !== '0',
+    'require_official_domain' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_OFFICIAL_DOMAIN') ?: '1'))) !== '0',
+    'request_timeout_secs' => (int)(getenv('SOURCE_DISCOVERY_REQUEST_TIMEOUT_SECS') ?: 20),
+    'max_topics_per_run' => (int)(getenv('SOURCE_DISCOVERY_MAX_TOPICS_PER_RUN') ?: 20),
+];
+if ($source_discovery_policy['minimum_confidence'] < 0.0) {
+    $source_discovery_policy['minimum_confidence'] = 0.0;
+} elseif ($source_discovery_policy['minimum_confidence'] > 1.0) {
+    $source_discovery_policy['minimum_confidence'] = 1.0;
+}
+if ($source_discovery_policy['request_timeout_secs'] < 5) {
+    $source_discovery_policy['request_timeout_secs'] = 5;
+}
+if ($source_discovery_policy['max_topics_per_run'] < 1) {
+    $source_discovery_policy['max_topics_per_run'] = 1;
+}
+
 if ($legal_check_auto_apply['min_confidence_default'] < 0) {
     $legal_check_auto_apply['min_confidence_default'] = 0.0;
 } elseif ($legal_check_auto_apply['min_confidence_default'] > 1) {

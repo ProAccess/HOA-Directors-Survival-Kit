@@ -59,20 +59,20 @@ Everything above is shared jurisdiction content, common to every HOA in that sta
 
 ## Glossary
 
-| Term | Plain-language meaning |
-| --- | --- |
-| Jurisdiction Context Engine | The overall subsystem that stores and resolves jurisdiction-specific legal content for templates. |
-| Context Entry | One reusable, publication-ready piece of legal guidance text for one topic in one jurisdiction. |
-| Topic / Subtopic | The governed category a Context Entry is filed under (for example `meetings/open_meeting_notice` ), defined in `manifest.json` . |
-| Jurisdiction key | A code identifying where a Context Entry applies, such as `us/ca` , `us/default` , or `global/default` . |
-| Fallback chain | The order the system searches for content: specific jurisdiction, then `us/default` , then `global/default` . |
-| System layer | The shared baseline content layer used by all templates unless explicitly overridden. |
-| Author layer | A template author's local override of system content, without changing the shared baseline. |
-| Source | A citation plus URL identifying the legal authority (or best-practice reference) behind a Context Entry. |
-| Verify Source | The action that checks a source's citation/URL and produces suggested Context Entry updates for human review. |
-| Review record | The system's record of a suggested change and its human decision (accepted, rejected, deferred, etc.). |
-| Apply Accepted Text | The action that writes an accepted review decision into the actual Context Entry file used by templates. |
-| `contextTopic()` | The template function call that resolves and inserts a Context Entry by topic key at generation time. |
+| Term                        | Plain-language meaning                                                                                                                          |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jurisdiction Context Engine | The overall subsystem that stores and resolves jurisdiction-specific legal content for templates.                                               |
+| Context Entry               | One reusable, publication-ready piece of legal guidance text for one topic in one jurisdiction.                                                 |
+| Topic / Subtopic            | The governed category a Context Entry is filed under (for example`meetings/open_meeting_notice` ), defined in `manifest.json` .             |
+| Jurisdiction key            | A code identifying where a Context Entry applies, such as`us/ca` , `us/default` , or `global/default` .                                   |
+| Fallback chain              | The order the system searches for content: specific jurisdiction, then`us/default` , then `global/default` .                                |
+| System layer                | The shared baseline content layer used by all templates unless explicitly overridden.                                                           |
+| Author layer                | A template author's local override of system content, without changing the shared baseline.                                                     |
+| Source                      | A citation plus URL identifying the legal authority (or best-practice reference) behind a Context Entry.                                        |
+| Verify Source               | The action that checks a source's citation/URL and produces suggested Context Entry updates for human review.                                   |
+| Review record               | The system's record of a suggested change and its human decision (accepted, rejected, deferred, etc.).                                          |
+| Apply Accepted Text         | The action that writes an accepted review decision into the actual Context Entry file used by templates.                                        |
+| `contextTopic()`          | The template function call that resolves and inserts a Context Entry by topic key at generation time.                                           |
 | Governing-document override | An AI-extracted, HOA-specific customization from that HOA's own uploaded governing documents; highest priority, scoped to one association only. |
 
 ## Where To Go Next

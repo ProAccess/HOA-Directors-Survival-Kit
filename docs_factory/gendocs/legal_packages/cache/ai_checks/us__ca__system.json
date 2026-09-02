@@ -1,15 +1,15 @@
 {
-    "run_id": "run_c7e52d12ff4d7f2f",
-    "checked_at": "2026-08-30T13:49:06-07:00",
+    "run_id": "run_f262dc1a923b7011",
+    "checked_at": "2026-09-02T12:31:38-07:00",
     "jurisdiction": "us/ca",
     "level": "system",
     "category": "all",
     "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 595,
+    "record_count": 596,
     "completed_count": 35,
-    "total_count": 35,
+    "total_count": 1,
     "status": "completed",
     "records": [
         {
@@ -36306,7 +36306,74 @@
                     "notes": "Evidence relevance scoring record generated during source verification."
                 }
             ]
+        },
+        {
+            "record_id": "chk_784b1402c8ff048689d2",
+            "record_stage": "evidence",
+            "source_index": 18,
+            "context_key": "",
+            "checked_at": "2026-09-02T12:31:38-07:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "election/quorum",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/election/quorum.md"
+            },
+            "source_evidence": {
+                "citation": "Cal. Civ. Code \u00a7 5115 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 5100, 5103, 5110",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5115",
+                "topic_keys": [
+                    "election/quorum"
+                ],
+                "relevance_score": 10,
+                "is_relevant": true
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Cal. Civ. Code \u00a7 5115 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 5100, 5103, 5110",
+                    "consulted_at": "2026-09-02T12:31:38-07:00",
+                    "source_index": 18,
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5115",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Section 5115 governs secret ballot procedures for HOA director elections and, as amended by AB 1458 (2023), permits an adjourned meeting to proceed with a reduced 20 percent quorum for director elections; \u00a7\u00a7 5100, 5103 and 5110 supply related balloting and inspector of elections rules. Governing documents may set higher quorum requirements for other owner votes.",
+                    "topic_keys": [
+                        "election/quorum"
+                    ]
+                }
+            ],
+            "previous_text": "Quorum is the minimum member participation required before a member vote counts.\n\n*Votes that must be by secret ballot.* Election and removal of directors, assessments legally requiring a member vote, amendments to the governing documents, and grants of exclusive use of common area must be held by secret ballot under the statutory election procedures (Civ. Code \u00a7 5100).\n\n*How ballots count toward quorum.* Where our {docs_abbrev} or Bylaws set a quorum for a member vote, each ballot received by the inspector of elections counts as a member present for quorum purposes (Civ. Code \u00a7 5115). The inspector determines and announces whether quorum has been achieved before ballots are opened and tallied.\n\n*If quorum falls short at a director election.* When quorum is not reached at a meeting to elect directors, the board may adjourn the meeting to a date at least 20 days later. At that adjourned meeting, quorum for the election is 20 percent of the members voting in person, by proxy, or by secret ballot (Civ. Code \u00a7 5115). Follow that path exactly; directors are not seated simply by declaring the candidates elected.\n\n*Before any member vote, we should:*\n- Identify the quorum threshold that applies to the specific action, and state it in the election rules and in the ballot materials sent to members.\n- Deliver individual notice to every {dwelling_type} by each member's preferred delivery method, or by the default method when no valid preference is on file (Civ. Code \u00a7\u00a7 4040, 4041).\n- Encourage participation early \u2014 reminders, drop-off options, and a clear ballot deadline are the most reliable way to reach quorum the first time.\n- Record the inspector's quorum determination and the vote results in the minutes.",
+            "recommended_text": "Quorum is the minimum member participation required before a member vote counts.\n\n*Votes that must be by secret ballot.* Election and removal of directors, assessments legally requiring a member vote, amendments to the governing documents, and grants of exclusive use of common area must be held by secret ballot under the statutory election procedures (Civ. Code \u00a7 5100).\n\n*How ballots count toward quorum.* Where our {docs_abbrev} or Bylaws set a quorum for a member vote, each ballot received by the inspector of elections counts as a member present for quorum purposes (Civ. Code \u00a7 5115). The inspector determines and announces whether quorum has been achieved before ballots are opened and tallied.\n\n*If quorum falls short at a director election.* When quorum is not reached at a meeting to elect directors, the board may adjourn the meeting to a date at least 20 days later. At that adjourned meeting, quorum for the election is 20 percent of the members voting in person, by proxy, or by secret ballot (Civ. Code \u00a7 5115). Follow that path exactly; directors are not seated simply by declaring the candidates elected.\n\n*Before any member vote, we should:*\n- Identify the quorum threshold that applies to the specific action, and state it in the election rules and in the ballot materials sent to members.\n- Deliver individual notice to every {dwelling_type} by each member's preferred delivery method, or by the default method when no valid preference is on file (Civ. Code \u00a7\u00a7 4040, 4041).\n- Encourage participation early \u2014 reminders, drop-off options, and a clear ballot deadline are the most reliable way to reach quorum the first time.\n- Record the inspector's quorum determination and the vote results in the minutes.",
+            "accepted_text": "Quorum is the minimum member participation required before a member vote counts.\n\n*Votes that must be by secret ballot.* Election and removal of directors, assessments legally requiring a member vote, amendments to the governing documents, and grants of exclusive use of common area must be held by secret ballot under the statutory election procedures (Civ. Code \u00a7 5100).\n\n*How ballots count toward quorum.* Where our {docs_abbrev} or Bylaws set a quorum for a member vote, each ballot received by the inspector of elections counts as a member present for quorum purposes (Civ. Code \u00a7 5115). The inspector determines and announces whether quorum has been achieved before ballots are opened and tallied.\n\n*If quorum falls short at a director election.* When quorum is not reached at a meeting to elect directors, the board may adjourn the meeting to a date at least 20 days later. At that adjourned meeting, quorum for the election is 20 percent of the members voting in person, by proxy, or by secret ballot (Civ. Code \u00a7 5115). Follow that path exactly; directors are not seated simply by declaring the candidates elected.\n\n*Before any member vote, we should:*\n- Identify the quorum threshold that applies to the specific action, and state it in the election rules and in the ballot materials sent to members.\n- Deliver individual notice to every {dwelling_type} by each member's preferred delivery method, or by the default method when no valid preference is on file (Civ. Code \u00a7\u00a7 4040, 4041).\n- Encourage participation early \u2014 reminders, drop-off options, and a clear ballot deadline are the most reliable way to reach quorum the first time.\n- Record the inspector's quorum determination and the vote results in the minutes.",
+            "context_entry_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.9,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance identified for this topic/source pair.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-09-02T12:31:38-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5115",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
         }
     ],
-    "updated_at": "2026-08-30T13:49:06-07:00"
+    "last_source_index": 18,
+    "updated_at": "2026-09-02T12:31:38-07:00"
 }

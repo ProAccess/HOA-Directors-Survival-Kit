@@ -2296,10 +2296,20 @@
                 }
             }
 
-            const leftoverSentinels = (String(textMarkup || '').match(/<!--ctx:[^>]*-->/g) || []).length;
+            const generatedMarkdown = String(textMarkup || '');
+            const leftoverSentinelMatches = [...generatedMarkdown.matchAll(/<!--ctx:[^>]*-->/g)];
+            const leftoverSentinels = leftoverSentinelMatches.length;
             if (leftoverSentinels > 0) {
-                console.error(`❌ Composition: ${leftoverSentinels} sentinel(s) remain in the document`);
-                genErrors.push(`${leftoverSentinels} Context Entry placeholder(s) remain unresolved in the generated document.`);
+                const sentinelLocations = leftoverSentinelMatches.slice(0, 5).map(match => {
+                    const line = generatedMarkdown.slice(0, match.index || 0).split('\n').length;
+                    return `line ${line}: ${match[0]}`;
+                });
+                const remainingDetails = sentinelLocations.join('; ');
+                console.error(`❌ Composition: ${leftoverSentinels} sentinel(s) remain in the document`, sentinelLocations);
+                genErrors.push(
+                    `${leftoverSentinels} Context Entry placeholder(s) remain unresolved in the generated document (${remainingDetails}). ` +
+                    'For a documentation example, escape the opening < as &lt;. For a real Context Entry, use {contextTopic("topic/subtopic")} and verify that the topic resolves.'
+                );
                 genErrNum++;
             }
 

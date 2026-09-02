@@ -51,6 +51,8 @@
  *   --- Rollout maintenance (Phase 2) ---
  *   regenerateRolloutArtifacts – rebuild jurisdiction_research_scope.csv, ai_research_queue.csv, ai_research_batch_manifest.csv
  *   buildSourceResearchBatches – generate us_source_research_queue.csv and batch slice files from ai_research_queue.csv
+ *   previewSourceLibraryBootstrap – dry-run source library import plan from rollout research CSV
+ *   applySourceLibraryBootstrap – apply source library import plan to selected jurisdictions
  */
 
 session_start();
@@ -673,6 +675,960 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
             'ai_research_batch_manifest.csv'
         ]
     ];
+}
+
+function sourceBootstrapRolloutDir(): string
+{
+    $docsFactoryBase = realpath(__DIR__ . '/..') ?: '';
+    return $docsFactoryBase !== '' ? ($docsFactoryBase . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout') : '';
+}
+
+function normalizeSourceTopicKey(string $topicKey): string
+{
+    $value = strtolower(trim($topicKey));
+    return preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', $value) ? $value : '';
+}
+
+function sourceFieldTruthy(string $value): bool
+{
+    $v = strtolower(trim($value));
+    return in_array($v, ['1', 'true', 'yes', 'y'], true);
+}
+
+function normalizeSourceCitation(string $value): string
+{
+    return trim(preg_replace('/\s+/', ' ', $value));
+}
+
+function normalizeSourceUrlList(string $value): string
+{
+    $parts = preg_split('/\s*\|\s*/', trim($value)) ?: [];
+    $clean = [];
+    foreach ($parts as $part) {
+        $u = trim((string)$part);
+        if ($u === '') continue;
+        if (!in_array($u, $clean, true)) {
+            $clean[] = $u;
+        }
+    }
+    return implode(' | ', $clean);
+}
+
+function normalizeSourceIdentityKey(string $citation, string $url): string
+{
+    $c = strtolower(normalizeSourceCitation($citation));
+    $u = strtolower(normalizeSourceUrlList($url));
+    return hash('sha256', $c . '|' . $u);
+}
+
+function sourceCanonicalLocationKey(string $url): string
+{
+    $parts = preg_split('/\s*\|\s*/', normalizeSourceUrlList($url)) ?: [];
+    if (count($parts) !== 1) return '';
+
+    $parsed = parse_url((string)$parts[0]);
+    if (!is_array($parsed)) return '';
+
+    $scheme = strtolower((string)($parsed['scheme'] ?? ''));
+    $host = strtolower((string)($parsed['host'] ?? ''));
+    $path = (string)($parsed['path'] ?? '');
+    $query = (string)($parsed['query'] ?? '');
+    // A fragment identifies a distinct passage on the same page, so it stays part of the key.
+    $fragment = strtolower(trim((string)($parsed['fragment'] ?? '')));
+    if ($scheme === '' || $host === '') return '';
+
+    return $scheme . '://' . $host . $path
+        . ($query !== '' ? '?' . $query : '')
+        . ($fragment !== '' ? '#' . $fragment : '');
+}
+
+function sourceDuplicateGroupKey(array $source): string
+{
+    $location = sourceCanonicalLocationKey((string)($source['url'] ?? ''));
+    if ($location !== '') return 'location:' . $location;
+
+    return 'exact:' . normalizeSourceIdentityKey(
+        (string)($source['citation'] ?? ''),
+        (string)($source['url'] ?? '')
+    );
+}
+
+function sourceDiscoveryProgressPath(string $progressId): string
+{
+    $cleanId = preg_replace('/[^a-zA-Z0-9_\-]/', '', $progressId);
+    if ($cleanId === '') return '';
+    $cacheDir = systemBase() . '/cache/source_discovery_progress';
+    if (!is_dir($cacheDir)) @mkdir($cacheDir, 0775, true);
+    $uid = (int)($_SESSION['uid'] ?? 0);
+    return $cacheDir . '/uid_' . $uid . '_' . $cleanId . '.json';
+}
+
+function saveSourceDiscoveryProgress(string $progressId, array $progress): void
+{
+    $path = sourceDiscoveryProgressPath($progressId);
+    if ($path === '') return;
+    $progress['updated_at'] = date('c');
+    @file_put_contents($path, json_encode($progress, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+}
+
+function loadSourceDiscoveryProgress(string $progressId): array
+{
+    $path = sourceDiscoveryProgressPath($progressId);
+    if ($path === '' || !is_file($path)) return [];
+    $data = json_decode((string)@file_get_contents($path), true);
+    return is_array($data) ? $data : [];
+}
+
+function initialSourceRulesJson(string $jKey): array
+{
+    $label = $jKey;
+    foreach (allJurisdictions() as $jurisdiction) {
+        if ((string)($jurisdiction['key'] ?? '') === $jKey) {
+            $label = (string)($jurisdiction['label'] ?? $jKey);
+            break;
+        }
+    }
+
+    return [
+        'jurisdiction' => $jKey,
+        'jurisdiction_label' => $label,
+        'version' => '0.1',
+        'effective_date' => '',
+        'last_verified' => '',
+        'next_review_due' => '',
+        'sources' => [],
+    ];
+}
+
+function sourceDuplicateConsolidationPlan(string $jKey, string $layer): array
+{
+    $rules = loadRulesJson($jKey, $layer);
+    $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+    $groups = [];
+    foreach ($sources as $index => $source) {
+        if (!is_array($source)) continue;
+        $key = sourceDuplicateGroupKey($source);
+        $groups[$key][] = (int)$index;
+    }
+
+    $duplicates = [];
+    foreach ($groups as $key => $indices) {
+        if (count($indices) < 2) continue;
+        $keepIndex = $indices[0];
+        $duplicates[] = [
+            'key' => $key,
+            'keep_index' => $keepIndex,
+            'remove_indices' => array_values(array_slice($indices, 1)),
+            'citation' => (string)($sources[$keepIndex]['citation'] ?? ''),
+            'url' => (string)($sources[$keepIndex]['url'] ?? ''),
+            'records' => array_map(static function ($index) use ($sources, $keepIndex): array {
+                return [
+                    'index' => (int)$index,
+                    'role' => (int)$index === (int)$keepIndex ? 'keep' : 'merge',
+                    'citation' => (string)($sources[$index]['citation'] ?? ''),
+                    'url' => (string)($sources[$index]['url'] ?? ''),
+                    'last_verified' => (string)($sources[$index]['last_verified'] ?? ''),
+                    'topic_keys' => is_array($sources[$index]['topic_keys'] ?? null) ? array_values($sources[$index]['topic_keys']) : [],
+                ];
+            }, $indices),
+            'record_count' => count($indices),
+            'topic_keys' => array_values(array_unique(array_merge(...array_map(static function ($index) use ($sources) {
+                return is_array($sources[$index]['topic_keys'] ?? null) ? $sources[$index]['topic_keys'] : [];
+            }, $indices)))),
+        ];
+    }
+
+    return [
+        'rules' => $rules,
+        'source_count' => count($sources),
+        'duplicate_groups' => $duplicates,
+        'records_to_remove' => array_sum(array_map(static fn(array $group): int => count($group['remove_indices']), $duplicates)),
+    ];
+}
+
+function applySourceDuplicateConsolidation(string $jKey, string $layer): array
+{
+    $plan = sourceDuplicateConsolidationPlan($jKey, $layer);
+    $rules = $plan['rules'] ?? [];
+    $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+    if (empty($plan['duplicate_groups'])) {
+        return ['ok' => true, 'source_count_before' => count($sources), 'source_count_after' => count($sources), 'records_removed' => 0, 'groups_merged' => 0];
+    }
+
+    $groups = [];
+    foreach ($sources as $index => $source) {
+        if (!is_array($source)) continue;
+        $groups[sourceDuplicateGroupKey($source)][] = ['index' => (int)$index, 'source' => $source];
+    }
+
+    $consolidated = [];
+    foreach ($groups as $group) {
+        $keeper = $group[0]['source'];
+        if (count($group) === 1) {
+            $consolidated[] = $keeper;
+            continue;
+        }
+
+        $topics = [];
+        $citations = [];
+        $notes = [];
+        foreach ($group as $item) {
+            foreach ((array)($item['source']['topic_keys'] ?? []) as $topicKey) {
+                $normalized = normalizeSourceTopicKey((string)$topicKey);
+                if ($normalized !== '') $topics[$normalized] = true;
+            }
+            $citation = normalizeSourceCitation((string)($item['source']['citation'] ?? ''));
+            if ($citation !== '') $citations[$citation] = true;
+            $note = trim((string)($item['source']['notes'] ?? ''));
+            if ($note !== '') $notes[$note] = true;
+        }
+        $keeper['topic_keys'] = array_keys($topics);
+        sort($keeper['topic_keys']);
+        $keeper['consolidated_citations'] = array_keys($citations);
+        $keeper['consolidated_notes'] = array_keys($notes);
+        $keeper['consolidated_at'] = date('c');
+        $consolidated[] = $keeper;
+    }
+
+    $rules['sources'] = $consolidated;
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+    if (@file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+        return ['ok' => false, 'error' => 'Unable to save consolidated sources.'];
+    }
+
+    return [
+        'ok' => true,
+        'source_count_before' => count($sources),
+        'source_count_after' => count($consolidated),
+        'records_removed' => count($sources) - count($consolidated),
+        'groups_merged' => count($plan['duplicate_groups']),
+    ];
+}
+
+function sourceDiscoveryPolicy(): array
+{
+    global $source_discovery_policy;
+
+    $policy = is_array($source_discovery_policy) ? $source_discovery_policy : [];
+    return [
+        'minimum_confidence' => max(0.0, min(1.0, (float)($policy['minimum_confidence'] ?? 0.80))),
+        'require_https_url' => !empty($policy['require_https_url']),
+        'require_reachable_url' => !empty($policy['require_reachable_url']),
+        'require_official_domain' => !empty($policy['require_official_domain']),
+        'request_timeout_secs' => max(5, (int)($policy['request_timeout_secs'] ?? 20)),
+    ];
+}
+
+function sourceDiscoveryIsLikelyOfficialHost(string $host): bool
+{
+    $host = strtolower(trim($host));
+    if ($host === '') return false;
+
+    return str_ends_with($host, '.gov') ||
+        str_ends_with($host, '.gov.uk') ||
+        str_ends_with($host, '.gc.ca') ||
+        str_ends_with($host, '.gov.au') ||
+        str_ends_with($host, '.gov.za') ||
+        str_ends_with($host, '.gov.ae') ||
+        str_contains($host, 'legislature') ||
+        str_contains($host, 'leg.state.') ||
+        str_contains($host, 'parliament');
+}
+
+function sourceDiscoveryCheckUrl(string $url, int $timeoutSecs): array
+{
+    $url = trim($url);
+    if (!filter_var($url, FILTER_VALIDATE_URL)) {
+        return ['valid' => false, 'reachable' => false, 'http_status' => 0, 'host' => '', 'reason' => 'Invalid web address.'];
+    }
+
+    $parts = parse_url($url);
+    $host = strtolower((string)($parts['host'] ?? ''));
+    $scheme = strtolower((string)($parts['scheme'] ?? ''));
+    if (!in_array($scheme, ['http', 'https'], true)) {
+        return ['valid' => false, 'reachable' => false, 'http_status' => 0, 'host' => $host, 'reason' => 'Web address must use HTTP or HTTPS.'];
+    }
+
+    $ch = curl_init($url);
+    if ($ch === false) {
+        return ['valid' => true, 'reachable' => false, 'http_status' => 0, 'host' => $host, 'reason' => 'Unable to check web address.'];
+    }
+
+    curl_setopt_array($ch, [
+        CURLOPT_NOBODY => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => $timeoutSecs,
+        CURLOPT_USERAGENT => 'HOA-Directors-Survival-Kit/1.0',
+    ]);
+    curl_exec($ch);
+    $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $error = curl_error($ch);
+    curl_close($ch);
+
+    return [
+        'valid' => true,
+        'reachable' => $status >= 200 && $status < 400,
+        'http_status' => $status,
+        'host' => $host,
+        'reason' => $status >= 200 && $status < 400 ? '' : ($error !== '' ? $error : ('HTTP ' . $status)),
+    ];
+}
+
+function assessSourceDiscoveryCandidate(array $candidate): array
+{
+    $policy = sourceDiscoveryPolicy();
+    $citation = normalizeSourceCitation((string)($candidate['citation'] ?? ''));
+    $url = normalizeSourceUrlList((string)($candidate['url'] ?? ''));
+    $sourceFound = strtolower(trim((string)($candidate['source_found'] ?? 'yes')));
+    $confidence = max(0.0, min(1.0, (float)($candidate['confidence'] ?? 0)));
+    $reasons = [];
+    $hardFailure = false;
+    $needsReview = false;
+
+    if ($citation === '') {
+        $reasons[] = 'Citation is missing.';
+        $hardFailure = true;
+    }
+    if ($url === '') {
+        $reasons[] = 'Source web address is missing.';
+        $hardFailure = true;
+    }
+
+    $urlChecks = [];
+    $officialHostFound = false;
+    foreach (preg_split('/\s*\|\s*/', $url) ?: [] as $part) {
+        $check = sourceDiscoveryCheckUrl((string)$part, $policy['request_timeout_secs']);
+        $urlChecks[] = $check;
+        if (!$check['valid']) {
+            $hardFailure = true;
+            $reasons[] = $check['reason'];
+        } elseif ($policy['require_https_url'] && !str_starts_with(strtolower((string)$part), 'https://')) {
+            $hardFailure = true;
+            $reasons[] = 'Source web address must use HTTPS.';
+        } elseif ($policy['require_reachable_url'] && !$check['reachable']) {
+            $hardFailure = true;
+            $reasons[] = 'Source web address could not be reached (' . $check['reason'] . ').';
+        }
+        $officialHostFound = $officialHostFound || sourceDiscoveryIsLikelyOfficialHost((string)$check['host']);
+    }
+
+    if ($policy['require_official_domain'] && !$officialHostFound) {
+        $needsReview = true;
+        $reasons[] = 'Source does not appear to use an official government or legislative website.';
+    }
+    if ($confidence < $policy['minimum_confidence']) {
+        $needsReview = true;
+        $reasons[] = 'AI confidence is below the automatic-admission threshold.';
+    }
+    if ($sourceFound === 'uncertain') {
+        $needsReview = true;
+        $reasons[] = 'AI identified this source as uncertain.';
+    }
+
+    $status = $hardFailure ? 'blocked' : ($needsReview ? 'needs_review' : 'admitted');
+    return [
+        'status' => $status,
+        'citation' => $citation,
+        'url' => $url,
+        'confidence' => $confidence,
+        'reasons' => array_values(array_unique($reasons)),
+        'url_checks' => $urlChecks,
+    ];
+}
+
+function sourceDiscoveryTopicDefinitions(array $requestedTopicKeys = []): array
+{
+    $requested = [];
+    foreach ($requestedTopicKeys as $topicKey) {
+        $normalized = normalizeSourceTopicKey((string)$topicKey);
+        if ($normalized !== '') $requested[$normalized] = true;
+    }
+
+    $manifest = loadManifest();
+    $categories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
+    $topics = [];
+    foreach ($categories as $category => $categoryData) {
+        $topicKeys = is_array($categoryData['topic_keys'] ?? null) ? $categoryData['topic_keys'] : [];
+        foreach ($topicKeys as $subKey => $description) {
+            $topicKey = normalizeSourceTopicKey((string)$category . '/' . (string)$subKey);
+            if ($topicKey === '' || (!empty($requested) && !isset($requested[$topicKey]))) continue;
+            $topics[] = [
+                'topic_key' => $topicKey,
+                'description' => trim((string)$description),
+                'category_description' => trim((string)($categoryData['description'] ?? '')),
+            ];
+        }
+    }
+
+    return $topics;
+}
+
+function sourceDiscoveryParseProposal(string $text): array
+{
+    $text = trim($text);
+    $text = preg_replace('/^```(?:json)?\s*|\s*```$/i', '', $text) ?? $text;
+    $decoded = json_decode(trim($text), true);
+    if (!is_array($decoded)) {
+        $firstBrace = strpos($text, '{');
+        $lastBrace = strrpos($text, '}');
+        if ($firstBrace !== false && $lastBrace !== false && $lastBrace > $firstBrace) {
+            $decoded = json_decode(substr($text, $firstBrace, $lastBrace - $firstBrace + 1), true);
+        }
+    }
+    if (!is_array($decoded)) {
+        return ['error' => 'AI response did not include a readable source proposal.'];
+    }
+
+    $found = strtolower(trim((string)($decoded['source_found'] ?? $decoded['found'] ?? '')));
+    if ($found === '' && (!empty($decoded['source_citation']) || !empty($decoded['citation']) || !empty($decoded['source_url']) || !empty($decoded['url']))) {
+        $found = 'yes';
+    }
+    if (!in_array($found, ['yes', 'no', 'uncertain'], true)) {
+        return ['error' => 'AI response did not identify whether a source was found.'];
+    }
+
+    return [
+        'source_found' => $found,
+        'citation' => normalizeSourceCitation((string)($decoded['source_citation'] ?? $decoded['citation'] ?? '')),
+        'url' => normalizeSourceUrlList((string)($decoded['source_url'] ?? $decoded['url'] ?? '')),
+        'notes' => trim((string)($decoded['source_notes'] ?? $decoded['notes'] ?? '')),
+        'confidence' => max(0.0, min(1.0, (float)($decoded['confidence'] ?? 0))),
+        'fallback_recommendation' => trim((string)($decoded['fallback_recommendation'] ?? '')),
+    ];
+}
+
+function sourceDiscoveryPrompt(array $jurisdiction, array $topic): array
+{
+    $system = implode("\n", [
+        'You identify official legal authority for a homeowners association governance topic.',
+        'Return one compact JSON object only. Do not include markdown fences, analysis, citations outside JSON, or any other text.',
+        'Never invent citations, section numbers, URLs, or legal requirements.',
+        'Prefer statutes, regulations, court opinions, and official government guidance over commentary.',
+        'If you cannot identify a reliable source, set source_found to "no" and leave citation and URL empty.',
+        'confidence must be a number from 0 to 1. Use exactly these keys: source_found, source_citation, source_url, source_notes, confidence, fallback_recommendation.',
+        'Example: {"source_found":"yes","source_citation":"Nev. Rev. Stat. § 116.31031","source_url":"https://example.gov/statute","source_notes":"Short applicability note.","confidence":0.85,"fallback_recommendation":"use_local"}',
+    ]);
+    $request = [
+        'jurisdiction_key' => (string)($jurisdiction['key'] ?? ''),
+        'jurisdiction_name' => (string)($jurisdiction['label'] ?? ''),
+        'topic_key' => (string)($topic['topic_key'] ?? ''),
+        'topic_description' => (string)($topic['description'] ?? ''),
+        'category_description' => (string)($topic['category_description'] ?? ''),
+        'output_shape' => [
+            'source_found' => 'yes, no, or uncertain',
+            'source_citation' => 'citation text or empty',
+            'source_url' => 'official HTTPS web address or empty',
+            'source_notes' => 'short reason this authority applies',
+            'confidence' => 'number from 0 to 1',
+            'fallback_recommendation' => 'use_local, use_us_default, use_country_default, use_global_default, or manual_review_required',
+        ],
+    ];
+
+    return [$system, json_encode($request, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)];
+}
+
+function sourceDiscoveryRetryPrompt(string $userPrompt): string
+{
+    return $userPrompt . "\n\nYour prior response could not be read. Return only this one-line JSON object, using every key exactly as shown: " .
+        '{"source_found":"yes|no|uncertain","source_citation":"","source_url":"","source_notes":"","confidence":0.0,"fallback_recommendation":"manual_review_required"}';
+}
+
+function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposal, array $assessment, string $topicKey): array
+{
+    $rules = loadRulesJson($jKey, $layer);
+    if (empty($rules) || !is_array($rules)) {
+        $rules = initialSourceRulesJson($jKey);
+    }
+
+    $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+    $identity = sourceDuplicateGroupKey([
+        'citation' => (string)$assessment['citation'],
+        'url' => (string)$assessment['url'],
+    ]);
+    $now = date('c');
+    $merged = false;
+    foreach ($sources as $index => $source) {
+        if (!is_array($source)) continue;
+        $existingIdentity = sourceDuplicateGroupKey($source);
+        if (!hash_equals($identity, $existingIdentity)) continue;
+
+        $topics = array_values(array_unique(array_merge((array)($source['topic_keys'] ?? []), [$topicKey])));
+        sort($topics);
+        $sources[$index]['topic_keys'] = $topics;
+        $sources[$index]['admission_status'] = 'admitted';
+        $sources[$index]['discovery_confidence'] = (float)$assessment['confidence'];
+        $sources[$index]['discovered_at'] = $now;
+        $merged = true;
+        break;
+    }
+
+    if (!$merged) {
+        $sources[] = [
+            'citation' => (string)$assessment['citation'],
+            'url' => (string)$assessment['url'],
+            'last_verified' => '',
+            'last_change_check' => '',
+            'content_hash' => '',
+            'notes' => (string)($proposal['notes'] ?? ''),
+            'topic_keys' => [$topicKey],
+            'admission_status' => 'admitted',
+            'discovery_confidence' => (float)$assessment['confidence'],
+            'discovered_at' => $now,
+        ];
+    }
+    $rules['sources'] = $sources;
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+    if (@file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+        return ['ok' => false, 'error' => 'Unable to save admitted source.'];
+    }
+
+    return ['ok' => true, 'created' => !$merged, 'merged' => $merged];
+}
+
+function loadSourceBootstrapRows(string $dataset, ?string &$error = null): array
+{
+    $dir = sourceBootstrapRolloutDir();
+    if ($dir === '') {
+        $error = 'Unable to resolve rollout documentation directory.';
+        return [];
+    }
+
+    $fileByDataset = [
+        'all_queue' => $dir . '/ai_research_queue.csv',
+        'us_queue' => $dir . '/us_source_research_queue.csv',
+    ];
+    $key = isset($fileByDataset[$dataset]) ? $dataset : 'all_queue';
+    $path = $fileByDataset[$key];
+
+    if (!is_file($path)) {
+        $error = 'Dataset file not found: ' . basename($path) . '. Build/update rollout artifacts first.';
+        return [];
+    }
+
+    $h = @fopen($path, 'r');
+    if (!$h) {
+        $error = 'Unable to read dataset file: ' . basename($path);
+        return [];
+    }
+
+    $header = @fgetcsv($h, 0, ',', '"', '');
+    if (!is_array($header) || empty($header)) {
+        @fclose($h);
+        $error = 'Invalid CSV header in ' . basename($path);
+        return [];
+    }
+
+    $rows = [];
+    while (($row = @fgetcsv($h, 0, ',', '"', '')) !== false) {
+        if (!is_array($row)) continue;
+        if (count($row) < count($header)) {
+            $row = array_pad($row, count($header), '');
+        }
+        $rec = @array_combine($header, $row);
+        if (!is_array($rec)) continue;
+        $rows[] = $rec;
+    }
+    @fclose($h);
+
+    return $rows;
+}
+
+function buildSourceLibraryBootstrapPlan(string $layer, string $scopeMode, string $countryCode, array $selectedJurisdictions, string $dataset): array
+{
+    $error = null;
+    $rows = loadSourceBootstrapRows($dataset, $error);
+    if ($error !== null) {
+        return ['error' => $error];
+    }
+
+    $selectedSet = [];
+    foreach ($selectedJurisdictions as $j) {
+        $clean = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim((string)$j)));
+        if ($clean !== '') $selectedSet[$clean] = true;
+    }
+
+    $mode = strtolower(trim($scopeMode));
+    if (!in_array($mode, ['all', 'country', 'selected', 'missing_only'], true)) {
+        $mode = 'all';
+    }
+    $country = preg_replace('/[^a-z]/', '', strtolower(trim($countryCode)));
+    if ($mode === 'country' && $country === '') {
+        return ['error' => 'country_code is required when scope_mode is country.'];
+    }
+    if ($mode === 'selected' && count($selectedSet) === 0) {
+        return ['error' => 'At least one jurisdiction key is required when scope_mode is selected.'];
+    }
+
+    $stats = [
+        'dataset_rows' => count($rows),
+        'considered_rows' => 0,
+        'scope_filtered_out' => 0,
+        'missing_source_data' => 0,
+        'invalid_topic_key' => 0,
+        'invalid_jurisdiction' => 0,
+    ];
+
+    $missingOnlyCache = [];
+    $planned = [];
+
+    foreach ($rows as $row) {
+        $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim((string)($row['jurisdiction_key'] ?? ''))));
+        if ($jKey === '' || substr_count($jKey, '/') !== 1) {
+            $stats['invalid_jurisdiction']++;
+            continue;
+        }
+
+        $rowCountry = preg_replace('/[^a-z]/', '', strtolower(trim((string)($row['country_code'] ?? ''))));
+        $inScope = true;
+        if ($mode === 'country') {
+            $inScope = ($country !== '' && $rowCountry === $country);
+        } elseif ($mode === 'selected') {
+            $inScope = isset($selectedSet[$jKey]);
+        } elseif ($mode === 'missing_only') {
+            if (!array_key_exists($jKey, $missingOnlyCache)) {
+                $rules = loadRulesJson($jKey, $layer);
+                $sourceCount = is_array($rules['sources'] ?? null) ? count($rules['sources']) : 0;
+                $missingOnlyCache[$jKey] = ($sourceCount === 0);
+            }
+            $inScope = (bool)$missingOnlyCache[$jKey];
+        }
+        if (!$inScope) {
+            $stats['scope_filtered_out']++;
+            continue;
+        }
+
+        $stats['considered_rows']++;
+
+        $citation = normalizeSourceCitation((string)($row['source_citation'] ?? ''));
+        $url = normalizeSourceUrlList((string)($row['source_url'] ?? ''));
+        $notes = trim((string)($row['source_notes'] ?? ''));
+        $sourceFound = sourceFieldTruthy((string)($row['source_found'] ?? ''));
+        $topicKey = normalizeSourceTopicKey((string)($row['topic_key'] ?? ''));
+
+        if ($topicKey === '') {
+            $stats['invalid_topic_key']++;
+            continue;
+        }
+
+        if ($citation === '' && $url === '') {
+            if (!$sourceFound) {
+                $stats['missing_source_data']++;
+                continue;
+            }
+            $stats['missing_source_data']++;
+            continue;
+        }
+
+        $identity = normalizeSourceIdentityKey($citation, $url);
+        if (!isset($planned[$jKey])) {
+            $planned[$jKey] = [];
+        }
+        if (!isset($planned[$jKey][$identity])) {
+            $planned[$jKey][$identity] = [
+                'citation' => $citation,
+                'url' => $url,
+                'notes' => $notes,
+                'topic_keys' => [],
+                'row_count' => 0,
+            ];
+        }
+
+        $planned[$jKey][$identity]['topic_keys'][$topicKey] = true;
+        $planned[$jKey][$identity]['row_count']++;
+        if ($notes !== '') {
+            $existingNotes = trim((string)$planned[$jKey][$identity]['notes']);
+            if ($existingNotes === '') {
+                $planned[$jKey][$identity]['notes'] = $notes;
+            } elseif (!str_contains($existingNotes, $notes)) {
+                $planned[$jKey][$identity]['notes'] = $existingNotes . ' | ' . $notes;
+            }
+        }
+    }
+
+    $summary = [
+        'jurisdictions_considered' => 0,
+        'jurisdictions_missing_rules' => 0,
+        'planned_sources_total' => 0,
+        'would_add_sources' => 0,
+        'would_merge_sources' => 0,
+        'unchanged_sources' => 0,
+    ];
+    $jurisdictionSummaries = [];
+    $plan = [];
+
+    foreach ($planned as $jKey => $sourceMap) {
+        $rules = loadRulesJson($jKey, $layer);
+        $hasRules = !empty($rules) && is_array($rules);
+        $summary['jurisdictions_considered']++;
+        if (!$hasRules) {
+            $summary['jurisdictions_missing_rules']++;
+            $plan[$jKey] = [
+                'has_rules' => false,
+                'actions' => [],
+                'counts' => ['add' => 0, 'merge' => 0, 'unchanged' => 0],
+            ];
+            $jurisdictionSummaries[] = [
+                'jurisdiction' => $jKey,
+                'has_rules' => false,
+                'add' => 0,
+                'merge' => 0,
+                'unchanged' => 0,
+                'planned' => 0,
+            ];
+            continue;
+        }
+
+        $existingSources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+        $existingByKey = [];
+        foreach ($existingSources as $idx => $src) {
+            if (!is_array($src)) continue;
+            $existingByKey[normalizeSourceIdentityKey((string)($src['citation'] ?? ''), (string)($src['url'] ?? ''))] = (int)$idx;
+        }
+
+        $actions = [];
+        $counts = ['add' => 0, 'merge' => 0, 'unchanged' => 0];
+        foreach ($sourceMap as $identity => $candidate) {
+            $topicKeys = array_values(array_keys($candidate['topic_keys'] ?? []));
+            sort($topicKeys);
+            $candidate['topic_keys'] = $topicKeys;
+            $summary['planned_sources_total']++;
+
+            if (!array_key_exists($identity, $existingByKey)) {
+                $counts['add']++;
+                $summary['would_add_sources']++;
+                $actions[] = [
+                    'op' => 'add',
+                    'source_key' => $identity,
+                    'existing_index' => null,
+                    'candidate' => $candidate,
+                ];
+                continue;
+            }
+
+            $existingIndex = $existingByKey[$identity];
+            $existing = is_array($existingSources[$existingIndex] ?? null) ? $existingSources[$existingIndex] : [];
+            $existingTopics = [];
+            foreach ((array)($existing['topic_keys'] ?? []) as $tk) {
+                $nt = normalizeSourceTopicKey((string)$tk);
+                if ($nt !== '') $existingTopics[$nt] = true;
+            }
+            $newTopics = array_values(array_filter($candidate['topic_keys'], static function ($tk) use ($existingTopics) {
+                return !isset($existingTopics[$tk]);
+            }));
+
+            $existingNotes = trim((string)($existing['notes'] ?? ''));
+            $incomingNotes = trim((string)($candidate['notes'] ?? ''));
+            $notesWillChange = ($incomingNotes !== '' && ($existingNotes === '' || !str_contains($existingNotes, $incomingNotes)));
+
+            if (count($newTopics) === 0 && !$notesWillChange) {
+                $counts['unchanged']++;
+                $summary['unchanged_sources']++;
+                $actions[] = [
+                    'op' => 'unchanged',
+                    'source_key' => $identity,
+                    'existing_index' => $existingIndex,
+                    'candidate' => $candidate,
+                ];
+                continue;
+            }
+
+            $counts['merge']++;
+            $summary['would_merge_sources']++;
+            $actions[] = [
+                'op' => 'merge',
+                'source_key' => $identity,
+                'existing_index' => $existingIndex,
+                'new_topic_keys' => $newTopics,
+                'notes_append' => $notesWillChange ? $incomingNotes : '',
+                'candidate' => $candidate,
+            ];
+        }
+
+        $plan[$jKey] = [
+            'has_rules' => true,
+            'actions' => $actions,
+            'counts' => $counts,
+        ];
+        $jurisdictionSummaries[] = [
+            'jurisdiction' => $jKey,
+            'has_rules' => true,
+            'add' => (int)$counts['add'],
+            'merge' => (int)$counts['merge'],
+            'unchanged' => (int)$counts['unchanged'],
+            'planned' => (int)($counts['add'] + $counts['merge'] + $counts['unchanged']),
+        ];
+    }
+
+    usort($jurisdictionSummaries, static function (array $a, array $b): int {
+        $scoreA = (int)($a['add'] ?? 0) * 1000 + (int)($a['merge'] ?? 0) * 100 + (int)($a['planned'] ?? 0);
+        $scoreB = (int)($b['add'] ?? 0) * 1000 + (int)($b['merge'] ?? 0) * 100 + (int)($b['planned'] ?? 0);
+        if ($scoreA !== $scoreB) return $scoreB <=> $scoreA;
+        return strcmp((string)($a['jurisdiction'] ?? ''), (string)($b['jurisdiction'] ?? ''));
+    });
+
+    return [
+        'ok' => true,
+        'stats' => $stats,
+        'summary' => $summary,
+        'jurisdiction_summaries' => $jurisdictionSummaries,
+        'plan' => $plan,
+    ];
+}
+
+function applySourceLibraryBootstrapPlan(array $planData, string $layer, bool $dryRun): array
+{
+    if (!empty($planData['error'])) {
+        return ['error' => (string)$planData['error']];
+    }
+
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    $plan = is_array($planData['plan'] ?? null) ? $planData['plan'] : [];
+    $result = [
+        'jurisdictions_touched' => 0,
+        'sources_added' => 0,
+        'sources_merged' => 0,
+        'sources_unchanged' => 0,
+        'jurisdictions_missing_rules' => 0,
+        'write_errors' => [],
+        'by_jurisdiction' => [],
+    ];
+
+    foreach ($plan as $jKey => $entry) {
+        $hasRules = !empty($entry['has_rules']);
+        if (!$hasRules) {
+            $result['jurisdictions_missing_rules']++;
+            $result['by_jurisdiction'][$jKey] = [
+                'status' => 'missing_rules',
+                'added' => 0,
+                'merged' => 0,
+                'unchanged' => 0,
+            ];
+            continue;
+        }
+
+        $actions = is_array($entry['actions'] ?? null) ? $entry['actions'] : [];
+        if (empty($actions)) continue;
+
+        $rules = loadRulesJson((string)$jKey, $layer);
+        if (empty($rules) || !is_array($rules)) {
+            $result['jurisdictions_missing_rules']++;
+            $result['by_jurisdiction'][$jKey] = [
+                'status' => 'missing_rules',
+                'added' => 0,
+                'merged' => 0,
+                'unchanged' => 0,
+            ];
+            continue;
+        }
+
+        $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+        $changed = false;
+        $added = 0;
+        $merged = 0;
+        $unchanged = 0;
+
+        foreach ($actions as $action) {
+            $op = (string)($action['op'] ?? '');
+            if ($op === 'unchanged') {
+                $unchanged++;
+                $result['sources_unchanged']++;
+                continue;
+            }
+
+            $candidate = is_array($action['candidate'] ?? null) ? $action['candidate'] : [];
+            $citation = normalizeSourceCitation((string)($candidate['citation'] ?? ''));
+            $url = normalizeSourceUrlList((string)($candidate['url'] ?? ''));
+            $notes = trim((string)($candidate['notes'] ?? ''));
+            $topicKeys = array_values(array_filter(array_map(static function ($tk) {
+                return normalizeSourceTopicKey((string)$tk);
+            }, (array)($candidate['topic_keys'] ?? [])), static function ($tk) {
+                return $tk !== '';
+            }));
+            $topicKeys = array_values(array_unique($topicKeys));
+            sort($topicKeys);
+
+            if ($op === 'add') {
+                $sources[] = [
+                    'citation' => $citation,
+                    'url' => $url,
+                    'last_verified' => '',
+                    'last_change_check' => '',
+                    'content_hash' => '',
+                    'notes' => $notes,
+                    'topic_keys' => $topicKeys,
+                ];
+                $added++;
+                $result['sources_added']++;
+                $changed = true;
+                continue;
+            }
+
+            if ($op === 'merge') {
+                $idx = isset($action['existing_index']) ? (int)$action['existing_index'] : -1;
+                if ($idx < 0 || !isset($sources[$idx]) || !is_array($sources[$idx])) {
+                    continue;
+                }
+                $src = $sources[$idx];
+                $existingTopics = array_values(array_filter(array_map(static function ($tk) {
+                    return normalizeSourceTopicKey((string)$tk);
+                }, (array)($src['topic_keys'] ?? [])), static function ($tk) {
+                    return $tk !== '';
+                }));
+
+                $mergedTopics = array_values(array_unique(array_merge($existingTopics, $topicKeys)));
+                sort($mergedTopics);
+                $src['topic_keys'] = $mergedTopics;
+
+                if (trim((string)($src['notes'] ?? '')) === '' && $notes !== '') {
+                    $src['notes'] = $notes;
+                } elseif ($notes !== '' && !str_contains((string)$src['notes'], $notes)) {
+                    $src['notes'] = trim((string)$src['notes']) . ' | ' . $notes;
+                }
+
+                if (trim((string)($src['citation'] ?? '')) === '' && $citation !== '') {
+                    $src['citation'] = $citation;
+                }
+                if (trim((string)($src['url'] ?? '')) === '' && $url !== '') {
+                    $src['url'] = $url;
+                }
+
+                $sources[$idx] = $src;
+                $merged++;
+                $result['sources_merged']++;
+                $changed = true;
+            }
+        }
+
+        $result['by_jurisdiction'][$jKey] = [
+            'status' => $changed ? ($dryRun ? 'dry_run_changes' : 'updated') : 'no_change',
+            'added' => $added,
+            'merged' => $merged,
+            'unchanged' => $unchanged,
+        ];
+
+        if (!$changed) continue;
+        $result['jurisdictions_touched']++;
+
+        if ($dryRun) {
+            continue;
+        }
+
+        $rules['sources'] = $sources;
+        $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+        $ok = @file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        if ($ok === false) {
+            $result['write_errors'][] = [
+                'jurisdiction' => $jKey,
+                'error' => 'Write failed for rules.json',
+            ];
+            $result['by_jurisdiction'][$jKey]['status'] = 'write_error';
+        }
+    }
+
+    return $result;
 }
 
 /**
@@ -5918,6 +6874,45 @@ switch ($action) {
             jsonExit(['items' => $safe, 'jurisdiction' => $jKey]);
         }
 
+    case 'previewSourceDuplicateConsolidation': {
+            requireLegalMaint();
+            $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            $plan = sourceDuplicateConsolidationPlan($jKey, $layer);
+            jsonExit([
+                'ok' => true,
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'source_count' => $plan['source_count'],
+                'duplicate_groups' => $plan['duplicate_groups'],
+                'records_to_remove' => $plan['records_to_remove'],
+            ]);
+        }
+
+    case 'applySourceDuplicateConsolidation': {
+            requireLegalMaint();
+            $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            $result = applySourceDuplicateConsolidation($jKey, $layer);
+            if (empty($result['ok'])) jsonExit(['error' => (string)($result['error'] ?? 'Unable to consolidate duplicate sources.')], 500);
+            appendAuditLog('sourceDuplicateConsolidation', array_merge([
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+            ], $result));
+            jsonExit($result);
+        }
+
+    case 'getSourceDiscoveryProgress': {
+            requireLegalMaint();
+            $progressId = (string)($params['progress_id'] ?? '');
+            jsonExit(['ok' => true, 'progress' => loadSourceDiscoveryProgress($progressId)]);
+        }
+
     case 'getFile': {
             requireLegalMaint();
             $jKey    = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
@@ -7018,6 +8013,17 @@ switch ($action) {
                 'scaffold_error_count' => $result['scaffold_error_count'] ?? 0,
                 'artifacts_updated' => $result['artifacts'] ?? [],
             ]);
+
+            jsonExit([
+                'ok' => true,
+                'batch_size' => $batchSize,
+                'scope_rows' => (int)($result['scope_rows'] ?? 0),
+                'queue_rows' => (int)($result['queue_rows'] ?? 0),
+                'batches_created' => (int)($result['batches_created'] ?? 0),
+                'scaffold_created' => (int)($result['scaffold_created'] ?? 0),
+                'scaffold_existing' => (int)($result['scaffold_existing'] ?? 0),
+                'scaffold_error_count' => (int)($result['scaffold_error_count'] ?? 0),
+            ]);
         }
 
     case 'buildSourceResearchBatches': {
@@ -7166,6 +8172,263 @@ switch ($action) {
                     'us_source_research_queue.csv',
                     'us_source_research_batch_manifest.csv'
                 ], $batchFilesList),
+            ]);
+        }
+
+    case 'runAiSourceDiscovery': {
+            requireLegalMaint();
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            $progressId = preg_replace('/[^a-zA-Z0-9_\-]/', '', (string)($params['progress_id'] ?? ''));
+
+            $requestedJurisdictions = is_array($params['jurisdictions'] ?? null) ? $params['jurisdictions'] : [];
+            $requestedTopics = is_array($params['topic_keys'] ?? null) ? $params['topic_keys'] : [];
+            $jurisdictionKeys = [];
+            foreach ($requestedJurisdictions as $jKey) {
+                $normalized = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim((string)$jKey)));
+                if ($normalized !== '' && substr_count($normalized, '/') === 1) {
+                    $jurisdictionKeys[$normalized] = true;
+                }
+            }
+            if (count($jurisdictionKeys) === 0) {
+                jsonExit(['error' => 'Select at least one jurisdiction before finding sources.'], 400);
+            }
+
+            $knownJurisdictions = [];
+            foreach (allJurisdictions() as $jurisdiction) {
+                $key = (string)($jurisdiction['key'] ?? '');
+                if ($key !== '') $knownJurisdictions[$key] = $jurisdiction;
+            }
+
+            $policy = sourceDiscoveryPolicy();
+            $topics = array_slice(sourceDiscoveryTopicDefinitions($requestedTopics), 0, (int)($policy['max_topics_per_run'] ?? 20));
+            if (count($topics) === 0) {
+                jsonExit(['error' => 'No valid Topic/Subtopics were selected.'], 400);
+            }
+
+            try {
+                $client = makeConfiguredAiClient($ai_legal_model ?? null, $policy['request_timeout_secs']);
+            } catch (Throwable $e) {
+                jsonExit(['error' => 'Unable to prepare the AI source search: ' . $e->getMessage()], 500);
+            }
+            if (!$client->isConfigured()) {
+                jsonExit(['error' => 'AI source search is not configured. Add the AI service settings before trying again.'], 503);
+            }
+
+            $summary = [
+                'requested' => count($jurisdictionKeys) * count($topics),
+                'admitted' => 0,
+                'needs_review' => 0,
+                'blocked' => 0,
+                'no_authority_found' => 0,
+                'request_errors' => 0,
+            ];
+            $outcomes = [];
+            $parseRetries = 0;
+            $unreadableResponses = 0;
+            $processed = 0;
+            $totalRequested = count($jurisdictionKeys) * count($topics);
+            if ($progressId !== '' && session_status() === PHP_SESSION_ACTIVE) {
+                session_write_close();
+            }
+
+            foreach (array_keys($jurisdictionKeys) as $jKey) {
+                $jurisdiction = $knownJurisdictions[$jKey] ?? ['key' => $jKey, 'label' => $jKey];
+                foreach ($topics as $topic) {
+                    saveSourceDiscoveryProgress($progressId, [
+                        'status' => 'running',
+                        'processed' => $processed,
+                        'total' => $totalRequested,
+                        'jurisdiction' => $jKey,
+                        'topic_key' => (string)$topic['topic_key'],
+                    ]);
+                    [$systemPrompt, $userPrompt] = sourceDiscoveryPrompt($jurisdiction, $topic);
+                    $request = $client->createMessage([
+                        ['role' => 'user', 'content' => $userPrompt],
+                    ], $systemPrompt, 900);
+
+                    $baseOutcome = [
+                        'jurisdiction' => $jKey,
+                        'topic_key' => (string)$topic['topic_key'],
+                    ];
+                    if (empty($request['ok'])) {
+                        $summary['request_errors']++;
+                        $outcomes[] = array_merge($baseOutcome, [
+                            'status' => 'blocked',
+                            'reasons' => ['AI source search did not complete: ' . (string)($request['error'] ?? 'Unknown error.')],
+                        ]);
+                        $processed++;
+                        continue;
+                    }
+
+                    $text = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($request['response'] ?? null);
+                    $proposal = sourceDiscoveryParseProposal($text);
+                    if (!empty($proposal['error'])) {
+                        $parseRetries++;
+                        $retry = $client->createMessage([
+                            ['role' => 'user', 'content' => sourceDiscoveryRetryPrompt($userPrompt)],
+                        ], $systemPrompt, 1400);
+                        if (!empty($retry['ok'])) {
+                            $text = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($retry['response'] ?? null);
+                            $proposal = sourceDiscoveryParseProposal($text);
+                        }
+                    }
+                    if (!empty($proposal['error'])) {
+                        $summary['blocked']++;
+                        $unreadableResponses++;
+                        $outcomes[] = array_merge($baseOutcome, [
+                            'status' => 'blocked',
+                            'retry_attempted' => true,
+                            'reasons' => [(string)$proposal['error']],
+                        ]);
+                        $processed++;
+                        continue;
+                    }
+
+                    if (($proposal['source_found'] ?? '') === 'no') {
+                        $summary['no_authority_found']++;
+                        $outcomes[] = array_merge($baseOutcome, [
+                            'status' => 'no_authority_found',
+                            'fallback_recommendation' => (string)($proposal['fallback_recommendation'] ?? ''),
+                            'reasons' => [(string)($proposal['notes'] ?? 'No suitable local authority identified.')],
+                        ]);
+                        $processed++;
+                        continue;
+                    }
+
+                    $assessment = assessSourceDiscoveryCandidate([
+                        'citation' => $proposal['citation'] ?? '',
+                        'url' => $proposal['url'] ?? '',
+                        'source_found' => $proposal['source_found'] ?? '',
+                        'confidence' => $proposal['confidence'] ?? 0,
+                    ]);
+                    $status = (string)($assessment['status'] ?? 'blocked');
+                    $outcome = array_merge($baseOutcome, [
+                        'status' => $status,
+                        'citation' => (string)($assessment['citation'] ?? ''),
+                        'url' => (string)($assessment['url'] ?? ''),
+                        'notes' => (string)($proposal['notes'] ?? ''),
+                        'confidence' => (float)($assessment['confidence'] ?? 0),
+                        'reasons' => (array)($assessment['reasons'] ?? []),
+                        'fallback_recommendation' => (string)($proposal['fallback_recommendation'] ?? ''),
+                    ]);
+
+                    if ($status === 'admitted') {
+                        $write = addAdmittedDiscoveredSource($jKey, $layer, $proposal, $assessment, (string)$topic['topic_key']);
+                        if (!empty($write['ok'])) {
+                            $summary['admitted']++;
+                            $outcome['write_result'] = !empty($write['merged']) ? 'merged' : 'added';
+                        } else {
+                            $summary['blocked']++;
+                            $outcome['status'] = 'blocked';
+                            $outcome['reasons'][] = (string)($write['error'] ?? 'Unable to save admitted source.');
+                        }
+                    } elseif ($status === 'needs_review') {
+                        $summary['needs_review']++;
+                    } else {
+                        $summary['blocked']++;
+                    }
+                    $outcomes[] = $outcome;
+                    $processed++;
+                }
+            }
+
+            saveSourceDiscoveryProgress($progressId, [
+                'status' => 'completed',
+                'processed' => $processed,
+                'total' => $totalRequested,
+                'jurisdiction' => '',
+                'topic_key' => '',
+            ]);
+
+            appendAuditLog('aiSourceDiscovery', [
+                'layer' => $layer,
+                'jurisdiction_count' => count($jurisdictionKeys),
+                'topic_count' => count($topics),
+                'summary' => $summary,
+                'parse_retries' => $parseRetries,
+                'unreadable_responses' => $unreadableResponses,
+                'provider' => $client->getProviderName(),
+                'model' => $client->resolveEffectiveModel(),
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'layer' => $layer,
+                'minimum_confidence' => (float)($policy['minimum_confidence'] ?? 0.80),
+                'summary' => $summary,
+                'outcomes' => $outcomes,
+            ]);
+        }
+
+    case 'previewSourceLibraryBootstrap': {
+            requireLegalMaint();
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $scopeMode = (string)($params['scope_mode'] ?? 'all');
+            $countryCode = (string)($params['country_code'] ?? '');
+            $selected = is_array($params['jurisdictions'] ?? null) ? $params['jurisdictions'] : [];
+            $dataset = (string)($params['dataset'] ?? 'all_queue');
+
+            $plan = buildSourceLibraryBootstrapPlan($layer, $scopeMode, $countryCode, $selected, $dataset);
+            if (!empty($plan['error'])) {
+                jsonExit(['error' => $plan['error']], 400);
+            }
+
+            jsonExit([
+                'ok' => true,
+                'preview' => true,
+                'layer' => $layer,
+                'scope_mode' => $scopeMode,
+                'dataset' => $dataset,
+                'stats' => $plan['stats'] ?? [],
+                'summary' => $plan['summary'] ?? [],
+                'jurisdiction_summaries' => $plan['jurisdiction_summaries'] ?? [],
+                'plan' => $plan['plan'] ?? [],
+            ]);
+        }
+
+    case 'applySourceLibraryBootstrap': {
+            requireLegalMaint();
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+
+            $scopeMode = (string)($params['scope_mode'] ?? 'all');
+            $countryCode = (string)($params['country_code'] ?? '');
+            $selected = is_array($params['jurisdictions'] ?? null) ? $params['jurisdictions'] : [];
+            $dataset = (string)($params['dataset'] ?? 'all_queue');
+            $dryRun = !empty($params['dry_run']) && (string)$params['dry_run'] !== '0';
+
+            $plan = buildSourceLibraryBootstrapPlan($layer, $scopeMode, $countryCode, $selected, $dataset);
+            if (!empty($plan['error'])) {
+                jsonExit(['error' => $plan['error']], 400);
+            }
+
+            $apply = applySourceLibraryBootstrapPlan($plan, $layer, $dryRun);
+            if (!empty($apply['error'])) {
+                jsonExit(['error' => $apply['error']], 500);
+            }
+
+            appendAuditLog('sourceLibraryBootstrap' . ($dryRun ? 'PreviewApply' : 'Apply'), [
+                'layer' => $layer,
+                'scope_mode' => $scopeMode,
+                'dataset' => $dataset,
+                'dry_run' => $dryRun,
+                'jurisdictions_touched' => (int)($apply['jurisdictions_touched'] ?? 0),
+                'sources_added' => (int)($apply['sources_added'] ?? 0),
+                'sources_merged' => (int)($apply['sources_merged'] ?? 0),
+                'write_error_count' => count((array)($apply['write_errors'] ?? [])),
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'dry_run' => $dryRun,
+                'layer' => $layer,
+                'scope_mode' => $scopeMode,
+                'dataset' => $dataset,
+                'stats' => $plan['stats'] ?? [],
+                'summary' => $plan['summary'] ?? [],
+                'jurisdiction_summaries' => $plan['jurisdiction_summaries'] ?? [],
+                'result' => $apply,
             ]);
         }
 

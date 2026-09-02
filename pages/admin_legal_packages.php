@@ -1320,15 +1320,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         <!-- TAB NAV -->
         <ul class="nav nav-tabs" id="lpTabs" role="tablist">
             <li class="nav-item">
-                <a class="nav-link active" data-toggle="tab" href="#tab-edit-content" role="tab"
-                    title="Open legal topic content by jurisdiction tier and edit or create Context Entry content directly.">
-                    <i class="fa fa-edit"></i> Topics
+                <a class="nav-link active" data-toggle="tab" href="#tab-review" role="tab"
+                    title="See which jurisdictions are current, due soon, or overdue, then record author or attorney review decisions. Maintain jurisdiction source lists, run source verification, and review suggested legal content updates.">
+                    <i class="fa fa-calendar-check"></i> Sources
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" data-toggle="tab" href="#tab-review" role="tab"
-                    title="See which jurisdictions are current, due soon, or overdue, then record author or attorney review decisions. Maintain jurisdiction source lists, run source verification, and review suggested legal content updates.">
-                    <i class="fa fa-calendar-check"></i> Sources
+                <a class="nav-link" data-toggle="tab" href="#tab-edit-content" role="tab"
+                    title="Open legal topic content by jurisdiction tier and edit or create Context Entry content directly.">
+                    <i class="fa fa-edit"></i> Topics
                 </a>
             </li>
             <?php if ($show_coverage_matrix_tab): ?>
@@ -1371,11 +1371,194 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         <div class="tab-content py-3">
 
             <!-- ====== REVIEW STATUS TAB ====== -->
-            <div class="tab-pane fade" id="tab-review" role="tabpanel">
+            <div class="tab-pane fade show active" id="tab-review" role="tabpanel">
                 <div style="border-style:solid; border-width:.5px; padding: 10px 10px 0px 10px;; margin-bottom:10px">
                     <p class="text-muted">
-                        <em>Sources</em> are the legal authorities and supporting materials used to ensure fidelity of generated text to governing authority. Select a jurisdiction below to view and verify its sources. Verification can be conducted at any time but should be conducted <em>at least</em> once annually so changes in laws can be applied.<br><br><strong>Stamp Author Reviewed</strong> and <strong>Stamp Attorney Reviewed</strong> stamps are provided as an administrative aid although lack of a stamp does not imply that jurisdiction is unverified and will not prevent generation of documents. <strong>Stamp Author Reviewed</strong> is intended for after an internal review; this updates the <em>last-verified</em> date and bumps the package version. Use <strong>Stamp Attorney Reviewed</strong> after an external attorney review; this records an audit event but does <em>not</em> bump the version.
+                        <em>Sources</em> are records of the statutes, regulations, court decisions, and official guidance used to customize generated text to applicable governing authority. Each source record includes a citation and may include one or more links to the official material.
+                        Select a jurisdiction below to view and verify its sources. Verification can be conducted at any time but should be conducted <em>at least</em> once annually so changes in laws can be applied.<br><br>
+                        <strong>Stamp Author Reviewed</strong> and <strong>Stamp Attorney Reviewed</strong> stamps are provided as an administrative aid although lack of a stamp does not imply that jurisdiction is unverified and will not prevent generation of documents. <strong>Stamp Author Reviewed</strong> is intended for after an internal review, applies jurisdiction-wide, and <em>does not</em> indicate legal approval; this updates the <em>last-verified</em> date and bumps the package version. Use <strong>Stamp Attorney Reviewed</strong> after an external attorney review; this records an audit event but does <em>not</em> bump the version.
+                        <button type="button" id="btnShowSourceSetup" class="btn btn-link btn-sm p-0 ml-1 align-baseline" title="Open the Setup Source Library section at the top of this tab.">
+                            Show Setup
+                        </button>
+                        <button type="button" id="btnRestoreSourceDiscoveryResult" class="btn btn-link btn-sm p-0 ml-2 align-baseline" style="display:none" title="Reopen the most recent official-source search results saved in this browser.">
+                            Show last source search
+                        </button>
                     </p>
+                </div>
+                <div id="sourcesSetupSection" class="border rounded mb-3" style="background:#f8fbff;border:3px solid #2f4f71;box-shadow:inset 0 0 0 1px #7f9fbe;margin-top:20px">
+                    <div class="d-flex align-items-center px-3 py-2" style="cursor:pointer;border-bottom:2px solid #6f90b2;gap:10px" onclick="_toggleSourcesSetupSection()">
+                        <i class="fa fa-caret-down" id="sourcesSetupCaret" style="font-size:1.35em;color:#1f5d8f;background:#e7f1fb;border:1px solid #9fc3e6;border-radius:4px;padding:2px 8px;line-height:1"></i>
+                        <div style="flex:1">
+                            <strong id="sourcesSetupHeading" title="Set up the source library in this section. You can collapse it after setup is complete."><i class="fa fa-cogs"></i> Setup</strong>
+                            <small class="text-muted d-block mt-1">Set up and maintain jurisdiction source information.</small>
+                        </div>
+                    </div>
+                    <div id="sourcesSetupBody" style="padding:10px 10px 0 10px;display:block">
+                        <div id="sourcesManagementSections" style="display:block">
+                            <div class="border rounded p-2 mb-3" style="background:#ffffff;border-color:#c7d8ea">
+                                <div style="font-size:0.9em;line-height:1.45">
+                                    <strong>Choose a source-research path:</strong>
+                                    <ul class="text-muted mb-0" style="margin-top:6px; padding-left:18px">
+                                        <li><strong>Search for Official Sources</strong> asks AI to locate likely statutes, regulations, court decisions, or official guidance for the jurisdiction and topic you choose. Use this when first setting up the source library, when adding a jurisdiction, or when a source is missing or needs updating. Qualified results are saved automatically; reviewable results open a prefilled source form for your decision.</li>
+                                        <li><strong>Create Manual Research List</strong> is optional. It creates blank jurisdiction/topic tasks for research done outside this page. After a researcher fills in citations and links in that worksheet, use <strong>Import Worksheet Sources</strong> to preview and save them.</li>
+                                    </ul>
+                                </div>
+                                <div id="rolloutResultWrap" class="text-muted" style="font-size:0.85em; display:none; margin-top:10px"></div>
+                            </div>
+
+                            <div class="border rounded p-2 mb-3" style="background:#f4fbf7;border-color:#b8dbc8">
+                                <div class="d-flex align-items-center" style="gap:8px">
+                                    <i class="fa fa-search" style="color:#1f6d45"></i>
+                                    <strong id="findSourcesHeading" title="Ask AI to locate likely official legal sources for selected jurisdictions and topics. Qualified results are saved automatically; reviewable results need your decision.">Search for Official Sources</strong>
+                                </div>
+                                <small class="text-muted d-block mt-1">Use this to find jurisdiction statutes, regulations, court decisions, or official guidance for topics, enabling jurisdiction-aligned customization.</small>
+                                <div class="d-flex flex-wrap align-items-end mt-2" style="gap:12px">
+                                    <div style="min-width:320px;flex:1">
+                                        <label for="sourceDiscoveryJurisdictions" class="mb-1"><strong>Jurisdictions:</strong></label>
+                                        <textarea id="sourceDiscoveryJurisdictions" class="form-control form-control-sm" rows="2" placeholder="For example: us/ca, us/nv, us/tx"></textarea>
+                                        <small class="text-muted">Use commas, spaces, or new lines between jurisdiction keys.</small>
+                                    </div>
+                                    <div style="min-width:280px;flex:1">
+                                        <label for="sourceDiscoveryTopics" class="mb-1"><strong>Topic/Subtopics:</strong> <span class="text-muted">(optional)</span></label>
+                                        <textarea id="sourceDiscoveryTopics" class="form-control form-control-sm" rows="2" placeholder="Leave blank to use the first configured group of topics"></textarea>
+                                        <small class="text-muted">Use topic/subtopic names, such as meetings/notice_requirement.</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-wrap align-items-center mt-2" style="gap:8px">
+                                    <button type="button" class="btn btn-sm btn-success" id="btnFindProposedSources" title="Ask AI to find likely official sources for the selected jurisdictions and topics.">
+                                        <i class="fa fa-search"></i> Search for Official Sources
+                                    </button>
+                                    <span id="sourceDiscoveryStatus" class="text-muted" style="font-size:0.84em"></span>
+                                </div>
+                                <div id="sourceDiscoveryResultWrap" style="display:none;margin-top:8px"></div>
+                            </div>
+
+                            <div class="border rounded p-2 mb-3" style="background:#f7fbff;border-color:#bdd2e8">
+                                <div class="d-flex flex-wrap align-items-center" style="gap:10px">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" id="btnRunGuidedSetup" title="Create a blank source-research task list for all registered jurisdictions and current topics. Use this only when research will be completed outside this page.">
+                                        <i class="fa fa-list"></i> Create Manual Research List
+                                    </button>
+                                    <span id="setupQuickStatus" class="text-muted" style="font-size:0.84em"></span>
+                                </div>
+                                <div class="text-muted" style="font-size:0.82em;margin-top:6px">Optional: use this only to assign or complete research outside this page. It does not search for sources or change source records.</div>
+                            </div>
+
+                            <div id="setupAdvancedBody" style="display:none">
+                                <div class="border rounded p-2 mb-3" style="background:#f0f8ff">
+                                    <div class="d-flex flex-wrap align-items-start justify-content-between mb-2" style="gap:12px">
+                                        <div style="flex:1">
+                                            <strong id="setupRefreshHeading" title="Refresh setup lists after topic or jurisdiction changes so this page uses your latest structure."><span class="badge badge-primary mr-1">Step 1</span><i class="fa fa-cogs"></i> Refresh Setup Lists</strong>
+                                            <small class="text-muted d-block mt-1">Run this after adding or renaming topics or jurisdictions so this page uses the latest lists.</small>
+                                        </div>
+                                    </div>
+                                    <div id="rolloutStatusWrap" class="d-flex flex-wrap align-items-end" style="gap:12px; margin-bottom:12px">
+                                        <div>
+                                            <label for="rolloutBatchProfile" class="mb-1"><strong>Worksheet Group Size:</strong></label>
+                                            <select id="rolloutBatchProfile" class="form-control form-control-sm" style="width:200px">
+                                                <option value="75">Small (75 items/group) — easier review</option>
+                                                <option value="150" selected>Standard (150 items/group) — balanced</option>
+                                                <option value="250">Large (250 items/group) — faster processing</option>
+                                            </select>
+                                            <small class="text-muted d-block mt-1">Choose a size or enter a custom number:</small>
+                                            <input type="number" id="rolloutBatchCustom" class="form-control form-control-sm mt-1" placeholder="Custom size (25-5000)" min="25" max="5000" style="width:160px">
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary" id="btnRegenerateRollout" title="Refresh setup lists using the latest topics and jurisdictions. Requires system permission.">
+                                                <i class="fa fa-refresh"></i> Refresh Setup Lists
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="border rounded p-2 mb-3" style="background:#f8fcff">
+                                    <div class="d-flex flex-wrap align-items-start justify-content-between mb-2" style="gap:12px">
+                                        <div style="flex:1">
+                                            <strong title="Optional. Create smaller worksheet groups when one or more people will research sources outside this page."><span class="badge badge-primary mr-1">Step 2 (Optional)</span><i class="fa fa-cubes"></i> Prepare Research Worksheets</strong>
+                                            <small class="text-muted d-block mt-1">Use only when assigning source research to people outside this page.</small>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center" style="gap:10px">
+                                        <button class="btn btn-sm btn-outline-info" id="btnBuildSourceBatches" title="Optional. Create US research worksheets from the main research list when one or more people will gather sources outside this page.">
+                                            <i class="fa fa-cubes"></i> Prepare Research Worksheets
+                                        </button>
+                                    </div>
+                                    <div class="text-muted" style="font-size:0.82em;margin-top:8px">
+                                        Worksheets are smaller grouped lists for assignment. Use this only when assigning research to others.
+                                    </div>
+                                </div>
+                                <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
+                                    <div class="d-flex align-items-center" style="gap:10px;cursor:pointer" onclick="_toggleSourceBootstrapSetup()">
+                                        <i class="fa fa-caret-down" id="sourceBootstrapCaret" style="font-size:1.2em;color:#1f5d8f;background:#eef5fc;border:1px solid #c4d9ee;border-radius:4px;padding:2px 7px;line-height:1"></i>
+                                        <div style="flex:1">
+                                            <strong id="setupLoadSourcesHeading" title="Preview and import source details entered in a manual research worksheet."><i class="fa fa-wrench"></i> Import Worksheet Sources</strong>
+                                            <small class="text-muted d-block mt-1">Use only after someone has entered citations and links in a manual research worksheet. Preview the imports, then save the approved updates.</small>
+                                        </div>
+                                    </div>
+                                    <div id="sourceBootstrapBody" style="margin-top:10px">
+                                        <div class="d-flex flex-wrap align-items-end" style="gap:12px">
+                                            <div>
+                                                <label for="srcBootstrapScopeMode" class="mb-1"><strong>Where To Apply:</strong></label>
+                                                <select id="srcBootstrapScopeMode" class="form-control form-control-sm" style="width:220px">
+                                                    <option value="all" selected>All jurisdictions in list</option>
+                                                    <option value="country">One country</option>
+                                                    <option value="selected">Selected jurisdictions</option>
+                                                    <option value="missing_only">Only jurisdictions with no sources yet</option>
+                                                </select>
+                                            </div>
+                                            <div id="srcBootstrapCountryWrap" style="display:none">
+                                                <label for="srcBootstrapCountry" class="mb-1"><strong>Country:</strong></label>
+                                                <input id="srcBootstrapCountry" class="form-control form-control-sm" style="width:120px" placeholder="us, ca, au">
+                                            </div>
+                                            <div style="min-width:360px;max-width:100%">
+                                                <label for="srcBootstrapDataset" class="mb-1"><strong>Research List:</strong></label>
+                                                <select id="srcBootstrapDataset" class="form-control form-control-sm" style="width:100%;max-width:440px">
+                                                    <option value="all_queue" selected>All jurisdictions list (ai_research_queue.csv)</option>
+                                                    <option value="us_queue">US-only list (us_source_research_queue.csv)</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <small class="text-muted d-block mt-1">The selected list contains one jurisdiction/topic task per row, with fields for a source citation and source web address.</small>
+                                        <div id="srcBootstrapSelectedWrap" style="display:none;margin-top:10px">
+                                            <label for="srcBootstrapJurisdictions" class="mb-1"><strong>Jurisdictions:</strong></label>
+                                            <textarea id="srcBootstrapJurisdictions" class="form-control form-control-sm" rows="2" placeholder="us/ca, us/nv, us/fl"></textarea>
+                                            <small class="text-muted">Use commas, spaces, or new lines between jurisdiction keys.</small>
+                                        </div>
+                                        <div class="d-flex flex-wrap align-items-center" style="gap:8px;margin-top:10px">
+                                            <button type="button" class="btn btn-sm btn-outline-primary" id="btnPreviewSourceBootstrap" title="Preview source details supplied in the selected research worksheet before saving.">
+                                                <i class="fa fa-search"></i> Preview Worksheet Imports
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-primary" id="btnApplySourceBootstrap" title="Save the previewed source changes for the selected jurisdictions." disabled>
+                                                <i class="fa fa-download"></i> Apply Changes
+                                            </button>
+                                            <span id="srcBootstrapStatus" class="text-muted" style="font-size:0.84em"></span>
+                                        </div>
+                                        <small class="text-muted d-block mt-2">This imports source details entered in research worksheets. Sources added automatically by <strong>Find Proposed Sources</strong> are already saved and do not appear here.</small>
+                                        <div id="srcBootstrapResultWrap" class="text-muted" style="font-size:0.85em;margin-top:8px;display:none"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="sourceUpdateNormalHost"></div>
+
+                            <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">
+                                    <div>
+                                        <strong id="setupAiStatusHeading" title="Check whether AI settings are configured and whether the connection test succeeds.">AI Connection Status</strong>
+                                        <small class="text-muted ml-2">Current AI settings and quick connection check</small>
+                                    </div>
+                                    <div class="d-flex" style="gap:6px">
+                                        <button class="btn btn-sm btn-outline-secondary" id="btnAIRefreshStatus">
+                                            <i class="fa fa-sync"></i> Refresh Status
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-primary" id="btnAITestConnection">
+                                            <i class="fa fa-plug"></i> Test Connection
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="aiPhase0StatusWrap" class="text-muted mt-2" style="font-size:0.9em">Not loaded.</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
                     <div>
@@ -1460,7 +1643,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             </div>
 
             <!-- ====== EDIT CONTENT TAB ====== -->
-            <div class="tab-pane fade show active" id="tab-edit-content" role="tabpanel">
+            <div class="tab-pane fade" id="tab-edit-content" role="tabpanel">
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
                     <div style="min-width:130px;max-width:180px;flex:1">
                         <label for="ecJurisdiction" class="mb-1"><strong>Working jurisdiction:</strong></label>
@@ -1543,8 +1726,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <button class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#topicMutationModal" id="btnOpenRetireTopicSubtopic" title="Retire an existing Topic/Subtopic identifier with previewed impact checks before applying changes.">
                             <i class="fa fa-archive"></i> Retire Topic/Subtopic
                         </button>
-                        <button class="btn btn-sm btn-outline-secondary" id="btnUpdateAfterTopicChange" title="Required after adding, renaming, retiring, or moving Topic/Subtopic identifiers (or adding jurisdictions) so system records and research lists reflect your change.">
-                            <i class="fa fa-refresh"></i> Update System Records
+                        <button class="btn btn-sm btn-outline-secondary" id="btnUpdateAfterTopicChange" title="Run after topic or jurisdiction changes so setup lists reflect your latest updates.">
+                            <i class="fa fa-refresh"></i> Refresh Setup Lists
                         </button>
                     </div>
                     <div id="updateSystemRecordsInlineStatus" class="text-muted" style="width:100%;font-size:0.85em;display:none;"></div>
@@ -1638,63 +1821,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             <!-- ====== SOURCES TAB ====== -->
             <div class="tab-pane fade" id="tab-sources" role="tabpanel">
-                <div id="sourcesManagementSections" style="display:block">
-                    <div class="border rounded p-2 mb-3" style="background:#f0f8ff">
-                        <div class="d-flex flex-wrap align-items-start justify-content-between mb-2" style="gap:12px">
-                            <div style="flex:1">
-                                <strong><i class="fa fa-cogs"></i> Update System Records</strong>
-                                <small class="text-muted d-block mt-1">Use this required step after Topic/Subtopic or jurisdiction changes so system records and research lists are updated.</small>
-                            </div>
-                        </div>
-                        <div id="rolloutStatusWrap" class="d-flex flex-wrap align-items-end" style="gap:12px; margin-bottom:12px">
-                            <div>
-                                <label for="rolloutBatchProfile" class="mb-1"><strong>Batch Size Profile:</strong></label>
-                                <select id="rolloutBatchProfile" class="form-control form-control-sm" style="width:200px">
-                                    <option value="75">Compact (75 rows/batch) — easier review</option>
-                                    <option value="150" selected>Standard (150 rows/batch) — balanced</option>
-                                    <option value="250">Large (250 rows/batch) — faster throughput</option>
-                                </select>
-                                <small class="text-muted d-block mt-1">Choose a profile or leave custom:</small>
-                                <input type="number" id="rolloutBatchCustom" class="form-control form-control-sm mt-1" placeholder="Custom size (25–5000)" min="25" max="5000" style="width:160px">
-                            </div>
-                            <div>
-                                <button class="btn btn-sm btn-outline-primary" id="btnRegenerateRollout" title="Required after Topic/Subtopic or jurisdiction changes. Updates system records and research lists from current manifest and jurisdictions. Requires system permission.">
-                                    <i class="fa fa-refresh"></i> Update System Records
-                                </button>
-                            </div>
-                            <div>
-                                <button class="btn btn-sm btn-outline-info" id="btnBuildSourceBatches" title="Create US source-research batch files from the main ai_research_queue.csv for iterative source research execution.">
-                                    <i class="fa fa-cubes"></i> Build Source Batches
-                                </button>
-                            </div>
-                        </div>
-                        <div id="rolloutResultWrap" class="text-muted" style="font-size:0.85em; display:none"></div>
-                    </div>
-
-                    <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
-                        <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">
-                            <div>
-                                <strong>AI Phase 0 Status</strong>
-                                <small class="text-muted ml-2">Provider/model/config + connection test</small>
-                            </div>
-                            <div class="d-flex" style="gap:6px">
-                                <button class="btn btn-sm btn-outline-secondary" id="btnAIRefreshStatus">
-                                    <i class="fa fa-sync"></i> Refresh Status
-                                </button>
-                                <button class="btn btn-sm btn-outline-primary" id="btnAITestConnection">
-                                    <i class="fa fa-plug"></i> Test Connection
-                                </button>
-                            </div>
-                        </div>
-                        <div id="aiPhase0StatusWrap" class="text-muted mt-2" style="font-size:0.9em">Not loaded.</div>
-                    </div>
-                </div>
                 <div style="border-style:solid; border-width:.5px; padding: 10px 10px 0px 10px;   margin-bottom:10px">
                     <div style="line-height:1.5;">
                         <p class="text-muted">
-                            <em>Sources</em> are the legal authorities and supporting materials used to ensure fidelity of generated text to governing authority. <em>Verification</em> confirms sources are current and relevant to topics and subtopics. It can be conducted at any time but should be conducted at least once annually near year-end (configured review window: <?php echo htmlspecialchars($srVerificationWindowText, ENT_QUOTES, 'UTF-8'); ?>) so legal updates can be captured before drafting.
-                            (Review and approval happen in the <strong>Topics</strong> tab, where the system generates and edits jurisdiction-aligned language.)
+                            <em>Sources</em> are records of the statutes, regulations, court decisions, and official guidance used to customize generated text to applicable governing authority. <em>Verification</em> confirms sources are current and relevant to topics and subtopics. It can be conducted at any time but should be conducted at least once annually near year-end (configured review window: <?php echo htmlspecialchars($srVerificationWindowText, ENT_QUOTES, 'UTF-8'); ?>) so legal updates can be captured before drafting.
+                            (Review and approval happen in the <strong>Topics</strong> tab, where the system generates and edits jurisdiction-aligned language. Language is not approved as legally accurate until a qualified attorney has reviewed and approved it.)
                         </p>
+                        <div id="sourceDiscoveryReturnWrap" style="display:none;margin-bottom:10px">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" title="Return to the proposed-source results." onclick="return _returnToSourceDiscoveryResults()">
+                                <i class="fa fa-arrow-left"></i> Back to source search results
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -1712,6 +1849,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             placeholder="Type to filter (e.g., us, global, ca)…">
                     </div>
                 </div>
+                <div id="sourceDiscoveryReviewPanel" style="display:none"></div>
                 <div id="sourcesWrap" class="lp-loading">Loading…</div>
             </div>
 
@@ -2695,11 +2833,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             btnUsePreviewOccurrenceCache: 'Populate occurrence-cache filters from the active dependency preview context, then load matching rows.',
             btnClearOccurrenceCache: 'Delete occurrence-cache entries matching current filters. Use dry run first to preview.',
             occCacheDryRun: 'When enabled, shows what would be deleted without deleting files.',
-            rolloutBatchProfile: 'Select how many items should be processed per batch when finalizing system updates, or leave empty to use a custom value.',
-            rolloutBatchCustom: 'Enter a custom batch size (25–5000 rows per batch). Overrides any selected profile. Leave empty to use the profile.',
+            sourcesSetupHeading: 'Set up source information for jurisdictions in this section.',
+            setupRefreshHeading: 'Refresh setup lists after topic or jurisdiction changes.',
+            setupLoadSourcesHeading: 'Preview and import source details entered in a manual research worksheet.',
+            setupAiStatusHeading: 'Check current AI connection status and run a connection test.',
+            findSourcesHeading: 'Ask AI to locate likely official legal sources for selected jurisdictions and topics. Qualified results are saved automatically; reviewable results need your decision.',
+            rolloutBatchProfile: 'Select how many items to place in each worksheet group. Picking a profile clears any custom value.',
+            rolloutBatchCustom: 'Enter a custom size (25 to 5000 items per group). Entering a value clears the selected profile.',
+            btnRunGuidedSetup: 'Create a blank source-research task list for all registered jurisdictions and current topics. Use this only when research will be completed outside this page.',
+            btnToggleSetupAdvanced: 'Show or hide detailed setup controls used less often.',
             btnRegenerateRollout: 'Required after adding, renaming, retiring, or moving Topic/Subtopic identifiers (or adding jurisdictions). This updates system records and research lists so your change is recognized everywhere.',
             btnUpdateAfterTopicChange: 'Required after adding, renaming, retiring, or moving Topic/Subtopic identifiers (or adding jurisdictions). This updates system records and research lists so your change is recognized everywhere.',
-            btnBuildSourceBatches: 'Create US-specific source research batch files from the main ai_research_queue.csv for iterative source research. Requires ai_research_queue.csv to exist.',
+            btnBuildSourceBatches: 'Optional. Create smaller US research worksheet groups from the US research list when one or more people will gather sources outside this page.',
             auditJurisdiction: 'Filter the audit log down to one jurisdiction.',
             auditLimit: 'Choose how many audit log entries to show at once.',
             btnRefreshAudit: 'Reload the audit log using the current filters.',
@@ -3517,6 +3662,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         let _allJurisdictions = [];
         // Per-jurisdiction state: { rules, sources, openInDOM } keyed by jurisdiction
         let _srcAccordionState = {};
+        let _sourceSetupAutoCollapsed = false;
         let _aiPhase0Loaded = false;
         let _activeCheckReview = null;
         // Multi-level generation is a sequential batch of per-jurisdiction requests, each with
@@ -4314,15 +4460,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<span class="badge badge-warning">Missing API key</span>';
             wrap.innerHTML =
                 configured +
-                ' <strong class="ml-2">Provider:</strong> ' + escapeHtml(data.provider || '—') +
-                ' <strong class="ml-2">Model:</strong> ' + escapeHtml(data.model || '—') +
-                ' <strong class="ml-2">Effective:</strong> ' + escapeHtml(data.effective_model || data.model || '—') +
-                ' <strong class="ml-2">Legal model:</strong> ' + escapeHtml(data.legal_model || '—') +
-                ' <strong class="ml-2">Effective legal:</strong> ' + escapeHtml(data.effective_legal_model || data.legal_model || data.model || '—') +
-                ' <strong class="ml-2">Prompt:</strong> ' + escapeHtml(data.prompt_version || '—') +
-                '<br><span class="text-muted">API base: ' + escapeHtml(data.api_base || '—') +
+                ' <strong class="ml-2">AI service:</strong> ' + escapeHtml(data.provider || '—') +
+                ' <strong class="ml-2">Selected model:</strong> ' + escapeHtml(data.model || '—') +
+                ' <strong class="ml-2">Model in use:</strong> ' + escapeHtml(data.effective_model || data.model || '—') +
+                ' <strong class="ml-2">Legal model in use:</strong> ' + escapeHtml(data.effective_legal_model || data.legal_model || data.model || '—') +
+                '<br><span class="text-muted">Connection endpoint: ' + escapeHtml(data.api_base || '—') +
                 ' · timeout: ' + escapeHtml(String(data.timeout_secs ?? '—')) + 's' +
-                ' · schedule: ' + escapeHtml(data.default_schedule || '—') + '</span>';
+                ' · review timing policy: ' + escapeHtml(data.default_schedule || '—') + '</span>';
         }
 
         function _friendlyAIError(context, rawMessage = '') {
@@ -4378,8 +4522,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function renderSourcesAccordion() {
             const wrap = document.getElementById('sourcesWrap');
-            const filter = (document.getElementById('sourcesFilter').value || '').trim().toLowerCase();
-            const mgmtSections = document.getElementById('sourcesManagementSections');
+            const filterInput = document.getElementById('sourcesFilter');
+            const filter = (filterInput ? (filterInput.value || '') : '').trim().toLowerCase();
+            const mgmtSections = document.querySelector('#tab-sources #sourcesManagementSections');
+
+            _syncSourceBootstrapAutoCollapse();
 
             // Hide management sections when a jurisdiction filter is applied
             if (mgmtSections) {
@@ -4414,6 +4561,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // Load sources for all visible jurisdictions
             for (const j of visible) {
                 _loadJurisdictionSources(j);
+            }
+        }
+
+        function _hasAnyConfiguredSourcesInAccordionState() {
+            for (const jKey of Object.keys(_srcAccordionState || {})) {
+                const state = _srcAccordionState[jKey] || {};
+                const sources = Array.isArray(state.sources) ? state.sources : [];
+                if (sources.length > 0) return true;
+            }
+            return false;
+        }
+
+        function _syncSourceBootstrapAutoCollapse() {
+            const hasPref = _getAdminPref('sourceBootstrapExpanded', null) !== null;
+            if (hasPref || _sourceSetupAutoCollapsed) return;
+            if (_hasAnyConfiguredSourcesInAccordionState()) {
+                _toggleSourceBootstrapSetup(false, true);
+                _sourceSetupAutoCollapsed = true;
             }
         }
 
@@ -4466,6 +4631,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const state = _srcAccordionState[jKey] || {};
             const rules = state.rules || {};
             const sources = state.sources || [];
+            const duplicatePlan = state.duplicatePlan || null;
             const isRunning = _isCheckRunning(jKey);
             const runMode = state.checkRunMode || '';
             const runSourceIndex = state.checkRunSourceIndex;
@@ -4537,7 +4703,47 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
                 '<button class="btn btn-sm btn-outline-success" title="Add a new citation source entry for this jurisdiction so it can be reviewed and verified later." onclick="_srcAddNew(\'' + jKey + '\')">' +
                 '<i class="fa fa-plus"></i> Add Source</button>' +
+                '<button class="btn btn-sm btn-outline-secondary" title="Find records that point to the same exact official source location. This does not change any records." onclick="_srcPreviewDuplicateConsolidation(\'' + jKey + '\')">' +
+                '<i class="fa fa-clone"></i> Find duplicate sources</button>' +
                 '</div>';
+
+            if (duplicatePlan) {
+                const groups = Array.isArray(duplicatePlan.duplicate_groups) ? duplicatePlan.duplicate_groups : [];
+                if (groups.length === 0) {
+                    h += '<div class="alert alert-success py-2 px-3 mb-2">No duplicate sources found using the exact official source-location rule.</div>';
+                } else {
+                    h += '<div class="alert alert-warning py-2 px-3 mb-2">' +
+                        '<strong>Duplicate-source preview:</strong> ' + groups.length + ' group' + (groups.length === 1 ? '' : 's') +
+                        ' would merge ' + Number(duplicatePlan.records_to_remove || 0) + ' record' + (Number(duplicatePlan.records_to_remove || 0) === 1 ? '' : 's') +
+                        ', reducing this register from ' + Number(duplicatePlan.source_count || sources.length) + ' to ' +
+                        (Number(duplicatePlan.source_count || sources.length) - Number(duplicatePlan.records_to_remove || 0)) + '. ' +
+                        'The first record in each group is retained; topic links and prior citation/note variants are preserved.' +
+                        '<div class="mt-2 d-flex flex-wrap" style="gap:8px">' +
+                        '<button class="btn btn-sm btn-warning" onclick="_srcApplyDuplicateConsolidation(\'' + jKey + '\')"><i class="fa fa-compress"></i> Merge duplicate sources</button>' +
+                        '<button class="btn btn-sm btn-outline-secondary" onclick="_srcClearDuplicatePreview(\'' + jKey + '\')">Dismiss preview</button>' +
+                        '</div></div>';
+                    h += '<div class="border rounded p-2 mb-2" style="font-size:0.84em;max-height:320px;overflow:auto">';
+                    groups.slice(0, 20).forEach(group => {
+                        const records = Array.isArray(group.records) ? group.records : [];
+                        h += '<div class="mb-3">' +
+                            '<div class="text-muted" style="word-break:break-all">Same official location: ' + escapeHtml(String(group.url || '')) + '</div>';
+                        records.forEach(record => {
+                            const isKeep = String(record.role || '') === 'keep';
+                            const topics = (record.topic_keys || []).join(', ');
+                            h += '<div class="mt-1" style="padding-left:10px;border-left:3px solid ' + (isKeep ? '#2ecc71' : '#f39c12') + '">' +
+                                '<span class="badge badge-' + (isKeep ? 'success' : 'warning') + '">' + (isKeep ? 'Keep' : 'Merge into keeper') + '</span> ' +
+                                '<strong>' + escapeHtml(String(record.citation || '(no citation)')) + '</strong>' +
+                                '<div class="text-muted">Record #' + (Number(record.index || 0) + 1) +
+                                ' · verified: ' + escapeHtml(fmtDateText(record.last_verified || '') || '—') +
+                                ' · topics: ' + escapeHtml(topics || 'none') + '</div>' +
+                                '</div>';
+                        });
+                        h += '</div>';
+                    });
+                    if (groups.length > 20) h += '<div class="text-muted">Showing the first 20 groups.</div>';
+                    h += '</div>';
+                }
+            }
 
             if (sources.length === 0) {
                 h += '<p class="text-muted">No sources registered. Use <em>Add Source</em> to add one.</p>';
@@ -4998,6 +5204,59 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        async function _srcPreviewDuplicateConsolidation(jKey) {
+            const layer = document.getElementById('sourcesLayer').value;
+            try {
+                const plan = await call('previewSourceDuplicateConsolidation', {
+                    jurisdiction: jKey,
+                    layer
+                });
+                const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+                state.duplicatePlan = plan;
+                _renderJurisdictionBody(jKey);
+            } catch (e) {
+                alert(_friendlyActionError('sources_load', e.message));
+            }
+        }
+
+        function _srcClearDuplicatePreview(jKey) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            state.duplicatePlan = null;
+            _renderJurisdictionBody(jKey);
+        }
+
+        async function _srcApplyDuplicateConsolidation(jKey) {
+            const state = _srcAccordionState[jKey] || {};
+            const plan = state.duplicatePlan || {};
+            const count = Number(plan.records_to_remove || 0);
+            if (count === 0) return;
+            const groups = Array.isArray(plan.duplicate_groups) ? plan.duplicate_groups : [];
+            let detail = '';
+            groups.slice(0, 10).forEach(group => {
+                const records = Array.isArray(group.records) ? group.records : [];
+                const keeper = records.find(r => String(r.role || '') === 'keep');
+                const merged = records.filter(r => String(r.role || '') !== 'keep');
+                detail += '\n\nKEEP  #' + (Number(keeper?.index ?? 0) + 1) + ': ' + String(keeper?.citation || '(no citation)');
+                merged.forEach(r => {
+                    detail += '\nMERGE #' + (Number(r.index || 0) + 1) + ': ' + String(r.citation || '(no citation)');
+                });
+            });
+            if (groups.length > 10) detail += '\n\n…and ' + (groups.length - 10) + ' more group(s).';
+            if (!confirm('Merge ' + count + ' duplicate source record' + (count === 1 ? '' : 's') + ' for ' + jKey + '?' + detail + '\n\nTopic links and prior citation/note variants are retained on the kept record.')) return;
+            try {
+                const result = await call('applySourceDuplicateConsolidation', {
+                    jurisdiction: jKey,
+                    layer: document.getElementById('sourcesLayer').value
+                });
+                alert('Merged ' + Number(result.records_removed || 0) + ' duplicate source record' + (Number(result.records_removed || 0) === 1 ? '' : 's') + '.');
+                state.duplicatePlan = null; // Stale plan would otherwise keep offering an already-completed merge.
+                await _loadJurisdictionSources(jKey);
+                await loadReviewStatus();
+            } catch (e) {
+                alert(_friendlyActionError('source_save', e.message));
+            }
+        }
+
         function _renderCheckPanelContent(jKey) {
             const safeId = _safeId(jKey);
             const panel = document.getElementById('check-panel-' + safeId);
@@ -5026,6 +5285,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const filteredEvidenceRecords = (activeSourceIndex !== null && canFilterBySource) ?
                 evidenceRecordsAll.filter(r => Number.isInteger(r && r.source_index) && r.source_index === activeSourceIndex) :
                 evidenceRecordsAll;
+            const relevantEvidenceCount = filteredEvidenceRecords.filter(r => !!(r?.source_evidence?.is_relevant)).length;
 
             const groupKeyForRecord = r => {
                 const topic = String(r?.entity?.topic_key || '').trim() || '(unknown topic)';
@@ -5156,13 +5416,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 (activeSourceIndex !== null ? '<div class="mb-2"><strong>Source scope:</strong> ' + escapeHtml(String((state.sources && state.sources[activeSourceIndex] && state.sources[activeSourceIndex].citation) ? state.sources[activeSourceIndex].citation : ('Source #' + (activeSourceIndex + 1)))) + '</div>' : '') +
                 '<div class="mb-2"><strong>View:</strong> ' + (displayMode === 'canonical' ? 'Canonical (one per topic/context)' : 'Source records (all)') + '</div>' +
                 '<div class="d-flex flex-wrap" style="gap:16px">' +
-                '<div><strong>Total:</strong> ' + (records.length || 0) + '</div>' +
-                '<div><strong>Evidence:</strong> ' + (Number(run.stage_counts && run.stage_counts.evidence || 0)) + '</div>' +
-                '<div><strong>Synthesis:</strong> ' + (Number(run.stage_counts && run.stage_counts.synthesis || 0)) + '</div>' +
-                '<div><strong>Pending:</strong> <span id="stat-deferred-' + safeId + '">—</span></div>' +
-                '<div><strong>Accepted:</strong> <span id="stat-accepted-' + safeId + '">—</span></div>' +
-                '<div><strong>Accepted w/ edits:</strong> <span id="stat-edited-' + safeId + '">—</span></div>' +
-                '<div><strong>Rejected:</strong> <span id="stat-rejected-' + safeId + '">—</span></div>' +
+                '<div><strong>Recommendations in view:</strong> ' + (records.length || 0) + '</div>' +
+                '<div><strong>Evidence:</strong> ' + filteredEvidenceRecords.length + ' (' + relevantEvidenceCount + ' relevant)</div>' +
+                '<div><strong>Current-run synthesis:</strong> ' + synthesisRecordsAll.length + '</div>' +
+                '<div><strong>Current-run pending:</strong> <span id="stat-deferred-' + safeId + '">—</span></div>' +
+                '<div><strong>Current-run accepted:</strong> <span id="stat-accepted-' + safeId + '">—</span></div>' +
+                '<div><strong>Current-run accepted w/ edits:</strong> <span id="stat-edited-' + safeId + '">—</span></div>' +
+                '<div><strong>Current-run rejected:</strong> <span id="stat-rejected-' + safeId + '">—</span></div>' +
                 '</div>' +
                 '</div>';
 
@@ -7654,13 +7914,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             updateButtons.forEach(b => {
                 b.disabled = true;
-                b.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Updating…';
+                b.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Refreshing…';
             });
 
             if (inlineStatus) {
                 inlineStatus.className = 'text-info';
                 inlineStatus.style.display = 'block';
-                inlineStatus.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Updating system records…';
+                inlineStatus.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Refreshing setup lists…';
             }
             resultWrap.textContent = '';
             resultWrap.style.display = 'none';
@@ -7669,13 +7929,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const result = await call('regenerateRolloutArtifacts', {
                     batch_size: batchSize
                 });
-                let msg = `<strong>✓ Update completed</strong><br>`;
-                msg += `Batch size: ${result.batch_size}<br>`;
-                msg += `Scope rows: ${result.scope_rows} | Queue rows: ${result.queue_rows} | Batches: ${result.batches_created}<br>`;
+                let msg = `<strong>✓ Refresh complete</strong><br>`;
+                msg += `The source-update list is ready for ${Number(result.scope_rows || 0)} jurisdictions and ${Number(result.queue_rows || 0)} research tasks.<br>`;
                 if (typeof result.scaffold_created !== 'undefined') {
-                    msg += `Context Entry scaffolds: created ${Number(result.scaffold_created || 0)}, already present ${Number(result.scaffold_existing || 0)}, errors ${Number(result.scaffold_error_count || 0)}<br>`;
+                    const created = Number(result.scaffold_created || 0);
+                    const issues = Number(result.scaffold_error_count || 0);
+                    if (created > 0) {
+                        msg += `${created} missing topic record(s) were added so each topic can be updated.<br>`;
+                    }
+                    if (issues > 0) {
+                        msg += `<span class="text-warning">${issues} topic record(s) could not be prepared.</span><br>`;
+                    }
                 }
-                msg += `Artifacts: ${(result.artifacts_updated || []).join(', ')}<br>`;
+                msg += `<span class="text-muted">Next: have a researcher enter citations and links in the worksheet, then use Import Worksheet Sources to preview and save them.</span>`;
                 resultWrap.innerHTML = msg;
                 resultWrap.style.display = 'block';
                 resultWrap.className = 'text-success';
@@ -7693,13 +7959,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 if (inlineStatus) {
                     const scaffoldSummary = (typeof result.scaffold_created !== 'undefined') ?
-                        (', Scaffolds created: ' + Number(result.scaffold_created || 0)) :
+                        (', Missing topic records created: ' + Number(result.scaffold_created || 0)) :
                         '';
                     inlineStatus.className = 'text-success';
                     inlineStatus.style.display = 'block';
-                    inlineStatus.innerHTML = '<i class="fa fa-check-circle"></i> System records updated. Scope rows: ' +
-                        Number(result.scope_rows || 0) + ', Queue rows: ' + Number(result.queue_rows || 0) +
-                        ', Batches: ' + Number(result.batches_created || 0) + scaffoldSummary + '.';
+                    inlineStatus.innerHTML = '<i class="fa fa-check-circle"></i> Setup lists refreshed. Jurisdictions listed: ' +
+                        Number(result.scope_rows || 0) + ', Research tasks: ' + Number(result.queue_rows || 0) +
+                        ', Worksheet groups: ' + Number(result.batches_created || 0) + scaffoldSummary + '.';
                 }
 
                 // Refresh Topics table so newly scaffolded default files are
@@ -7721,6 +7987,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         }
                     }
                 } catch (_) {}
+                return result;
             } catch (e) {
                 resultWrap.innerHTML = `<strong style="color:#dc3545">✗ Error:</strong> ${escapeHtml(e.message)}`;
                 resultWrap.style.display = 'block';
@@ -7729,12 +7996,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (inlineStatus) {
                     inlineStatus.className = 'text-danger';
                     inlineStatus.style.display = 'block';
-                    inlineStatus.innerHTML = '<i class="fa fa-exclamation-triangle"></i> Update failed: ' + escapeHtml(e.message || 'Unknown error');
+                    inlineStatus.innerHTML = '<i class="fa fa-exclamation-triangle"></i> Refresh failed: ' + escapeHtml(e.message || 'Unknown error');
                 }
             } finally {
                 prevStates.forEach(s => {
                     s.el.disabled = s.disabled;
-                    s.el.innerHTML = '<i class="fa fa-refresh"></i> Update System Records';
+                    s.el.innerHTML = '<i class="fa fa-refresh"></i> Refresh Setup Lists';
                 });
             }
         }
@@ -7743,17 +8010,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const op = String(operationLabel || 'Operation').trim() || 'Operation';
             return new Promise((resolve) => {
                 _ecShowDialog({
-                    title: 'Update System Records Required',
+                    title: 'Refresh Setup Lists Required',
                     width: 'min(92vw, 700px)',
                     bodyHtml: '<p class="mb-2"><strong>' + escapeHtml(op) + ' successful.</strong></p>' +
-                        '<p class="mb-2">You must now run the required update so the system recognizes this change.</p>' +
-                        '<p class="mb-0 text-muted" style="font-size:0.9em">If you skip this step, system records and research lists may remain out of date.</p>',
+                        '<p class="mb-2">You must now refresh setup lists so this page can use your latest changes.</p>' +
+                        '<p class="mb-0 text-muted" style="font-size:0.9em">If you skip this step, some selections and research lists may be out of date.</p>',
                     buttons: [{
                             text: 'Cancel',
                             class: 'btn btn-outline-secondary',
                             onClick: () => {
                                 const proceedWithoutUpdate = confirm(
-                                    'Warning: this change may not be fully recognized until you run the required update.\n\nContinue without updating now?'
+                                    'Warning: this change may not be fully recognized until setup lists are refreshed.\n\nContinue without refreshing now?'
                                 );
                                 if (!proceedWithoutUpdate) return;
                                 _ecDismissDialogOverlayOnly();
@@ -7761,7 +8028,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             },
                         },
                         {
-                            text: 'Update',
+                            text: 'Refresh now',
                             class: 'btn btn-primary',
                             default: true,
                             onClick: async () => {
@@ -7795,7 +8062,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
         }
 
-        document.getElementById('btnBuildSourceBatches').addEventListener('click', async () => {
+        async function runPrepareResearchWorksheets(buttonEl = null, options = {}) {
             const profileVal = document.getElementById('rolloutBatchProfile').value;
             const customVal = document.getElementById('rolloutBatchCustom').value.trim();
             let batchSize = 150;
@@ -7806,9 +8073,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             const resultWrap = document.getElementById('rolloutResultWrap');
-            const btn = document.currentTarget || document.getElementById('btnBuildSourceBatches');
+            const btn = buttonEl || document.getElementById('btnBuildSourceBatches');
             btn.disabled = true;
-            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Building…';
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Preparing…';
             resultWrap.textContent = '';
             resultWrap.style.display = 'none';
 
@@ -7816,20 +8083,753 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const result = await call('buildSourceResearchBatches', {
                     batch_size: batchSize
                 });
-                let msg = `<strong>✓ Source batch files created</strong><br>`;
-                msg += `Batch size: ${result.batch_size}<br>`;
-                msg += `US rows: ${result.us_rows_total} | Batches generated: ${result.batches_generated}<br>`;
-                msg += `Artifacts: ${(result.artifacts_updated || []).join(', ')}<br>`;
+                let msg = `<strong>✓ Research worksheets prepared</strong><br>`;
+                msg += `Items per group: ${result.batch_size}<br>`;
+                msg += `US research tasks: ${result.us_rows_total} | Worksheet groups: ${result.batches_generated}<br>`;
+                msg += `Updated worksheet lists: ${(result.artifacts_updated || []).join(', ')}<br>`;
+                msg += `<span class="text-muted">Next: complete source citation and source URL columns in the US research list, then use <strong>Import Worksheet Sources</strong> to preview and save them.</span><br>`;
                 resultWrap.innerHTML = msg;
                 resultWrap.style.display = 'block';
                 resultWrap.className = 'text-success';
+                return result;
             } catch (e) {
                 resultWrap.innerHTML = `<strong style="color:#dc3545">✗ Error:</strong> ${escapeHtml(e.message)}`;
                 resultWrap.style.display = 'block';
                 resultWrap.className = 'text-danger';
+                throw e;
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fa fa-cubes"></i> Build Source Batches';
+                btn.innerHTML = '<i class="fa fa-cubes"></i> Create Research Worksheets';
+            }
+        }
+
+        document.getElementById('btnBuildSourceBatches').addEventListener('click', async (evt) => {
+            await runPrepareResearchWorksheets(evt.currentTarget);
+        });
+
+        async function runGuidedSetup() {
+            const btn = document.getElementById('btnRunGuidedSetup');
+            const statusEl = document.getElementById('setupQuickStatus');
+            const originalHtml = btn ? btn.innerHTML : '';
+
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Running…';
+            }
+            if (statusEl) {
+                statusEl.className = 'text-info';
+                statusEl.style.color = '';
+                statusEl.style.fontWeight = '';
+                statusEl.textContent = 'Preparing source list for all registered jurisdictions…';
+            }
+
+            try {
+                const result = await runRolloutArtifactsUpdate(document.getElementById('btnRegenerateRollout'));
+                const taskCount = Number(result && result.queue_rows || 0);
+                if (taskCount <= 0) {
+                    if (statusEl) {
+                        statusEl.className = '';
+                        statusEl.style.color = '#725b00';
+                        statusEl.style.fontWeight = '600';
+                        statusEl.textContent = 'No manual research tasks were created, so worksheet import controls remain hidden.';
+                    }
+                    return;
+                }
+                if (statusEl) {
+                    statusEl.className = 'text-success';
+                    statusEl.style.color = '';
+                    statusEl.style.fontWeight = '';
+                    statusEl.innerHTML = 'Manual research list created with ' + taskCount + ' blank task' + (taskCount === 1 ? '' : 's') + '. After citations and links are entered, use <em>Import Worksheet Sources</em> to preview and save them.';
+                }
+                _toggleSetupAdvanced(true);
+                _toggleSourceBootstrapSetup(true);
+                setTimeout(() => document.getElementById('setupAdvancedBody')?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                }), 80);
+            } catch (e) {
+                if (statusEl) {
+                    statusEl.className = 'text-danger';
+                    statusEl.textContent = 'Guided setup stopped: ' + (e && e.message ? e.message : 'Unknown error');
+                }
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHtml || '<i class="fa fa-list"></i> Create Manual Research List';
+                }
+            }
+        }
+
+        const btnRunGuidedSetup = document.getElementById('btnRunGuidedSetup');
+        if (btnRunGuidedSetup) {
+            btnRunGuidedSetup.addEventListener('click', runGuidedSetup);
+        }
+
+        // -- SOURCE LIBRARY BOOTSTRAP --------------------------------------------
+        let _srcBootstrapLastPreview = null;
+
+        function _syncSourceSetupQuickToggleLabel() {
+            const body = document.getElementById('sourcesSetupBody');
+            const btn = document.getElementById('btnShowSourceSetup');
+            if (!body || !btn) return;
+            const open = body.style.display !== 'none';
+            btn.textContent = open ? 'Hide Setup' : 'Show Setup';
+        }
+
+        function _slideSetupPanel(body, expand, duration = 250) {
+            if (!body) return;
+            body.style.transition = 'none';
+            body.style.overflow = 'hidden';
+
+            if (expand) {
+                body.style.display = 'block';
+                const targetHeight = body.scrollHeight;
+                body.style.height = '0px';
+                requestAnimationFrame(() => {
+                    body.style.transition = 'height ' + duration + 'ms ease';
+                    body.style.height = targetHeight + 'px';
+                });
+            } else {
+                body.style.height = body.scrollHeight + 'px';
+                requestAnimationFrame(() => {
+                    body.style.transition = 'height ' + duration + 'ms ease';
+                    body.style.height = '0px';
+                });
+            }
+
+            const finish = () => {
+                body.style.transition = '';
+                body.style.overflow = '';
+                body.style.height = '';
+                if (!expand) body.style.display = 'none';
+                body.removeEventListener('transitionend', finish);
+            };
+            body.addEventListener('transitionend', finish);
+        }
+
+        function _toggleSourcesSetupSection(forceExpanded = null, skipPersist = false) {
+            const body = document.getElementById('sourcesSetupBody');
+            const caret = document.getElementById('sourcesSetupCaret');
+            if (!body || !caret) return;
+            const expand = (typeof forceExpanded === 'boolean') ? forceExpanded : (body.style.display === 'none');
+            _slideSetupPanel(body, expand);
+            caret.classList.toggle('fa-caret-down', expand);
+            caret.classList.toggle('fa-caret-right', !expand);
+            if (!skipPersist) {
+                _setAdminPref('sourcesSetupExpanded', !!expand);
+            }
+            _syncSourceSetupQuickToggleLabel();
+        }
+
+        function _toggleSetupAdvanced(forceExpanded = null, skipPersist = false) {
+            const body = document.getElementById('setupAdvancedBody');
+            const btn = document.getElementById('btnToggleSetupAdvanced');
+            if (!body) return false;
+            const expand = (typeof forceExpanded === 'boolean') ? forceExpanded : (body.style.display === 'none');
+            _slideSetupPanel(body, expand);
+            if (btn) {
+                btn.innerHTML = '<i class="fa ' + (expand ? 'fa-caret-down' : 'fa-caret-right') + '" id="setupAdvancedCaret"></i> ' +
+                    (expand ? 'Hide advanced setup tools' : 'Show advanced setup tools');
+            }
+            if (!skipPersist) {
+                _setAdminPref('setupAdvancedExpanded', !!expand);
+            }
+            return true;
+        }
+
+        function _moveSourceUpdatesOutOfAdvanced() {
+            const host = document.getElementById('sourceUpdateNormalHost');
+            const heading = document.getElementById('setupLoadSourcesHeading');
+            const panel = heading ? heading.closest('.border.rounded') : null;
+            if (host && panel && panel.parentElement !== host) {
+                host.appendChild(panel);
+            }
+        }
+
+        function _openSourceBootstrapSetupFromIntro() {
+            const setupBody = document.getElementById('sourcesSetupBody');
+            const isOpen = !!setupBody && setupBody.style.display !== 'none';
+            _toggleSourcesSetupSection(!isOpen);
+            if (!isOpen) {
+                _toggleSourceBootstrapSetup(true);
+            }
+            const setupSection = document.getElementById('sourcesManagementSections');
+            if (setupSection) {
+                setupSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        function _toggleSourceBootstrapSetup(forceExpanded = null, skipPersist = false) {
+            const body = document.getElementById('sourceBootstrapBody');
+            const caret = document.getElementById('sourceBootstrapCaret');
+            if (!body || !caret) return;
+            const expand = (typeof forceExpanded === 'boolean') ? forceExpanded : (body.style.display === 'none');
+            _slideSetupPanel(body, expand);
+            caret.classList.toggle('fa-caret-down', expand);
+            caret.classList.toggle('fa-caret-right', !expand);
+            if (!skipPersist) {
+                _setAdminPref('sourceBootstrapExpanded', !!expand);
+            }
+            _syncSourceSetupQuickToggleLabel();
+        }
+
+        function _sourceBootstrapScopePayload() {
+            const scopeMode = String(document.getElementById('srcBootstrapScopeMode')?.value || 'all').trim();
+            const countryCode = String(document.getElementById('srcBootstrapCountry')?.value || '').trim().toLowerCase();
+            const rawJurisdictions = String(document.getElementById('srcBootstrapJurisdictions')?.value || '');
+            const jurisdictions = Array.from(new Set(
+                rawJurisdictions
+                .split(/[\s,]+/)
+                .map(v => String(v || '').trim().toLowerCase())
+                .filter(Boolean)
+            ));
+            const dataset = String(document.getElementById('srcBootstrapDataset')?.value || 'all_queue').trim();
+            const layer = String(document.getElementById('sourcesLayer')?.value || 'system').trim() === 'author' ? 'author' : 'system';
+            return {
+                layer,
+                scope_mode: scopeMode,
+                country_code: countryCode,
+                jurisdictions,
+                dataset,
+            };
+        }
+
+        function _syncSourceBootstrapScopeUi() {
+            const mode = String(document.getElementById('srcBootstrapScopeMode')?.value || 'all').trim();
+            const countryWrap = document.getElementById('srcBootstrapCountryWrap');
+            const selectedWrap = document.getElementById('srcBootstrapSelectedWrap');
+            if (countryWrap) countryWrap.style.display = mode === 'country' ? 'block' : 'none';
+            if (selectedWrap) selectedWrap.style.display = mode === 'selected' ? 'block' : 'none';
+        }
+
+        function _renderSourceBootstrapSummary(data, isApplied = false) {
+            const wrap = document.getElementById('srcBootstrapResultWrap');
+            if (!wrap) return;
+            const stats = data && data.stats ? data.stats : {};
+            const summary = data && data.summary ? data.summary : {};
+            const jurisdictionSummaries = Array.isArray(data && data.jurisdiction_summaries ? data.jurisdiction_summaries : []) ? data.jurisdiction_summaries : [];
+            const result = data && data.result ? data.result : null;
+            let html = '';
+
+            html += '<div><strong>' + (isApplied ? 'Apply Summary' : 'Preview Summary') + '</strong></div>';
+            html += '<div style="margin-top:4px">' +
+                'Rows in research list: ' + Number(stats.dataset_rows || 0) +
+                ' | Rows considered: ' + Number(stats.considered_rows || 0) +
+                ' | Outside selected scope: ' + Number(stats.scope_filtered_out || 0) +
+                ' | Rows missing source details: ' + Number(stats.missing_source_data || 0) +
+                '</div>';
+            html += '<div>' +
+                'Jurisdictions included: ' + Number(summary.jurisdictions_considered || 0) +
+                ' | Jurisdictions not yet set up: ' + Number(summary.jurisdictions_missing_rules || 0) +
+                ' | Planned source entries: ' + Number(summary.planned_sources_total || 0) +
+                '</div>';
+            html += '<div>' +
+                'Would add new: ' + Number(summary.would_add_sources || 0) +
+                ' | Would update existing: ' + Number(summary.would_merge_sources || 0) +
+                ' | No change: ' + Number(summary.unchanged_sources || 0) +
+                '</div>';
+
+            const proposedChanges = Number(summary.would_add_sources || 0) + Number(summary.would_merge_sources || 0);
+            if (!isApplied && proposedChanges === 0) {
+                html += '<div style="margin-top:6px;color:#725b00;font-weight:600"><strong>No source updates are ready to apply.</strong> The selected research list does not contain new source citations or source web addresses for this scope.</div>';
+            }
+
+            if (result) {
+                html += '<div style="margin-top:6px;border-top:1px solid #dfe3e8;padding-top:6px">' +
+                    'Jurisdictions updated: ' + Number(result.jurisdictions_touched || 0) +
+                    ' | Added: ' + Number(result.sources_added || 0) +
+                    ' | Merged: ' + Number(result.sources_merged || 0) +
+                    ' | Unchanged: ' + Number(result.sources_unchanged || 0) +
+                    ' | Save errors: ' + Number((result.write_errors || []).length || 0) +
+                    '</div>';
+            }
+
+            if (jurisdictionSummaries.length) {
+                const top = jurisdictionSummaries.slice(0, 10);
+                html += '<div style="margin-top:8px"><strong>Most affected jurisdictions:</strong></div>';
+                html += '<div class="text-muted" style="font-size:0.82em">Showing first ' + top.length + ' of ' + jurisdictionSummaries.length + '.</div>';
+                html += '<div style="max-height:180px;overflow:auto;border:1px solid #dfe3e8;border-radius:4px;padding:6px;margin-top:4px">';
+                top.forEach(j => {
+                    html += '<div>' +
+                        '<strong>' + escapeHtml(String(j.jurisdiction || '')) + '</strong>' +
+                        ' — add ' + Number(j.add || 0) +
+                        ', merge ' + Number(j.merge || 0) +
+                        ', unchanged ' + Number(j.unchanged || 0) +
+                        (j.has_rules ? '' : ' <span class="text-warning">(missing rules)</span>') +
+                        '</div>';
+                });
+                html += '</div>';
+            }
+
+            wrap.innerHTML = html;
+            wrap.style.display = 'block';
+            wrap.className = isApplied ? 'text-success' : 'text-muted';
+        }
+
+        document.getElementById('srcBootstrapScopeMode').addEventListener('change', _syncSourceBootstrapScopeUi);
+        _syncSourceBootstrapScopeUi();
+        (function _restoreSourcesSetupVisibility() {
+            _toggleSourcesSetupSection(false, true);
+        })();
+        (function _restoreSetupAdvancedVisibility() {
+            _toggleSetupAdvanced(false, true);
+        })();
+        (function _restoreSourceBootstrapVisibility() {
+            const stored = _getAdminPref('sourceBootstrapExpanded', null);
+            if (stored === null || stored === undefined) {
+                _toggleSourceBootstrapSetup(false, true);
+                return;
+            }
+            _toggleSourceBootstrapSetup(!!stored, true);
+        })();
+        _syncSourceSetupQuickToggleLabel();
+
+        const btnShowSourceSetup = document.getElementById('btnShowSourceSetup');
+        if (btnShowSourceSetup) {
+            btnShowSourceSetup.addEventListener('click', _openSourceBootstrapSetupFromIntro);
+        }
+        const btnToggleSetupAdvanced = document.getElementById('btnToggleSetupAdvanced');
+        if (btnToggleSetupAdvanced) {
+            btnToggleSetupAdvanced.addEventListener('click', () => _toggleSetupAdvanced());
+        }
+
+        function _splitDiscoveryInput(id) {
+            return Array.from(new Set(String(document.getElementById(id)?.value || '')
+                .split(/[\s,]+/)
+                .map(value => value.trim().toLowerCase())
+                .filter(Boolean)));
+        }
+
+        function _returnToSourceDiscoveryResults() {
+            const reviewPane = document.getElementById('tab-review');
+            const sourcesPane = document.getElementById('tab-sources');
+            document.getElementById('sourceDiscoveryReviewPanel').style.display = 'none';
+            document.getElementById('sourcesWrap').style.display = '';
+            if (sourcesPane) sourcesPane.classList.remove('show', 'active');
+            if (reviewPane) reviewPane.classList.add('show', 'active');
+            document.querySelector('#lpTabs a[data-toggle="tab"][href="#tab-review"]')?.click();
+            document.getElementById('sourceDiscoveryReturnWrap').style.display = 'none';
+            _toggleSourcesSetupSection(true);
+            setTimeout(() => document.getElementById('sourceDiscoveryResultWrap')?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            }), 80);
+            return false;
+        }
+
+        let _sourceDiscoveryProposals = [];
+        let _activeSourceDiscoveryProposal = null;
+        let _sourceDiscoveryActiveRowKey = '';
+        const _sourceDiscoveryLastResultPref = 'sourceDiscoveryLastResult';
+
+        function _renderSourceDiscoveryReviewPanel(proposal) {
+            const panel = document.getElementById('sourceDiscoveryReviewPanel');
+            if (!panel) return;
+            panel.innerHTML = '<div class="border rounded p-3 mb-3" style="background:#f4fbf7;border-color:#b8dbc8">' +
+                '<div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">' +
+                '<strong><i class="fa fa-search"></i> Review Proposed Source</strong>' +
+                '<button type="button" class="btn btn-sm btn-outline-secondary" onclick="return _returnToSourceDiscoveryResults()"><i class="fa fa-arrow-left"></i> Back to source search results</button>' +
+                '</div>' +
+                '<div class="text-muted mt-2" style="font-size:0.85em">Review the citation and link below. Add it only when it is suitable for this jurisdiction and topic.</div>' +
+                '<div class="mt-2"><strong>Jurisdiction:</strong> ' + escapeHtml(proposal.jurisdiction) + ' &middot; <strong>Topic:</strong> ' + escapeHtml(proposal.topicKey) + '</div>' +
+                '<div class="form-group mt-3 mb-2"><label>Source citation <span class="text-danger">*</span></label><input type="text" class="form-control form-control-sm" id="sourceDiscoveryReviewCitation" value="' + escapeHtml(proposal.citation) + '"></div>' +
+                '<div class="form-group mb-2"><label>Source URL <small class="text-muted">(optional)</small> <button type="button" class="btn btn-sm btn-outline-primary py-0 ml-2" onclick="return _openSourceDiscoveryReviewLink()"><i class="fa fa-external-link-alt"></i> Link</button></label><input type="url" class="form-control form-control-sm" id="sourceDiscoveryReviewUrl" value="' + escapeHtml(proposal.url) + '"></div>' +
+                '<div class="form-group mb-3"><label>Notes <small class="text-muted">(optional)</small></label><input type="text" class="form-control form-control-sm" id="sourceDiscoveryReviewNotes" value="' + escapeHtml(proposal.notes) + '"></div>' +
+                '<button type="button" class="btn btn-sm btn-success" onclick="return _saveSourceDiscoveryProposal()"><i class="fa fa-plus"></i> Add Source</button>' +
+                '</div>';
+            panel.style.display = 'block';
+        }
+
+        async function _saveSourceDiscoveryProposal() {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (!proposal) return false;
+            const citation = String(document.getElementById('sourceDiscoveryReviewCitation')?.value || '').trim();
+            if (!citation) {
+                alert('A source citation is required.');
+                return false;
+            }
+            try {
+                const data = await call('getRulesJson', {
+                    jurisdiction: proposal.jurisdiction,
+                    layer: proposal.layer
+                });
+                const rules = data.rules || {};
+                const sources = Array.isArray(rules.sources) ? rules.sources.slice() : [];
+                sources.push({
+                    citation,
+                    url: String(document.getElementById('sourceDiscoveryReviewUrl')?.value || '').trim(),
+                    notes: String(document.getElementById('sourceDiscoveryReviewNotes')?.value || '').trim(),
+                    topic_keys: [proposal.topicKey],
+                    last_verified: '',
+                    last_change_check: ''
+                });
+                await call('saveRulesJson', {
+                    jurisdiction: proposal.jurisdiction,
+                    layer: proposal.layer,
+                    rules: Object.assign({}, rules, {
+                        sources
+                    })
+                });
+                alert('Source added for ' + proposal.jurisdiction + '.');
+                await loadReviewStatus();
+                _returnToSourceDiscoveryResults();
+            } catch (e) {
+                alert(_friendlyActionError('source_save', e.message));
+            }
+            return false;
+        }
+
+        function _openSourceDiscoveryReviewLink() {
+            const url = String(document.getElementById('sourceDiscoveryReviewUrl')?.value || '').trim().split(/\s*\|\s*/)[0] || '';
+            if (!url) return false;
+            window.open(url, '_blank', 'noopener');
+            return false;
+        }
+
+        function _openSourceDiscoveryReview(proposalIndex) {
+            const proposal = _sourceDiscoveryProposals[Number(proposalIndex)];
+            if (!proposal) return false;
+            _activeSourceDiscoveryProposal = proposal;
+            _sourceDiscoveryActiveRowKey = proposal.rowKey || '';
+            if (_sourceDiscoveryActiveRowKey) {
+                document.querySelectorAll('.source-discovery-row-active').forEach(row => row.classList.remove('source-discovery-row-active', 'table-warning'));
+                document.getElementById(_sourceDiscoveryActiveRowKey)?.classList.add('source-discovery-row-active', 'table-warning');
+            }
+            const layerSelect = document.getElementById('sourcesLayer');
+            if (layerSelect && ['system', 'author'].includes(String(proposal.layer))) {
+                layerSelect.value = proposal.layer;
+            }
+            document.getElementById('sourceDiscoveryReturnWrap').style.display = 'block';
+            showSourcesDetailPane();
+            document.getElementById('sourcesWrap').style.display = 'none';
+            _renderSourceDiscoveryReviewPanel(proposal);
+            return false;
+        }
+
+        function _renderSourceDiscoveryResults(data) {
+            const wrap = document.getElementById('sourceDiscoveryResultWrap');
+            if (!wrap) return;
+            _sourceDiscoveryProposals = [];
+            const summary = data && data.summary ? data.summary : {};
+            const outcomes = Array.isArray(data && data.outcomes ? data.outcomes : []) ? data.outcomes : [];
+            const minimumConfidence = Number(data && data.minimum_confidence !== undefined ? data.minimum_confidence : 0.80);
+
+            let html = '<div class="border rounded p-2" style="background:#fff">' +
+                '<strong>Source Search Results</strong>' +
+                '<div class="mt-1">Added automatically: <strong class="text-success">' + Number(summary.admitted || 0) + '</strong>' +
+                ' | Needs review: <strong style="color:#725b00">' + Number(summary.needs_review || 0) + '</strong>' +
+                ' | Cannot use: <strong class="text-danger">' + Number(summary.blocked || 0) + '</strong>' +
+                ' | Use fallback: <strong class="text-muted">' + Number(summary.no_authority_found || 0) + '</strong></div>' +
+                '<div class="text-muted" style="font-size:0.84em;margin-top:3px">Automatic admission threshold: ' + Math.round(minimumConfidence * 100) + '% confidence, valid official HTTPS source, and reachable URL.</div>';
+
+            if (outcomes.length) {
+                html += '<div class="mt-2" style="font-size:0.9em"><strong>Located sources and search results</strong></div>' +
+                    '<div style="max-height:330px;overflow:auto;margin-top:4px"><table class="table table-sm table-bordered mb-0" style="font-size:0.84em"><thead class="thead-light"><tr><th>Jurisdiction</th><th>Topic</th><th>Status</th><th>Proposed source</th><th>Reason</th><th>Review</th></tr></thead><tbody>';
+                outcomes.forEach((item, rowIndex) => {
+                    const status = String(item.status || '');
+                    const writeResult = String(item.write_result || '');
+                    const savedLabel = writeResult === 'merged' ? 'Already listed' : (writeResult === 'added' ? 'Added' : 'Saved');
+                    const label = status === 'admitted' ? savedLabel : (status === 'needs_review' ? 'Needs review' : (status === 'blocked' ? 'Cannot use' : 'Use fallback'));
+                    const color = status === 'admitted' ? '#1e7e34' : (status === 'needs_review' ? '#725b00' : (status === 'blocked' ? '#a5231a' : '#5d6870'));
+                    const citation = String(item.citation || '').trim();
+                    const url = String(item.url || '').trim();
+                    const hasProposal = citation !== '' || url !== '';
+                    const rowKey = 'source-discovery-row-' + rowIndex;
+                    const proposalIndex = hasProposal ? _sourceDiscoveryProposals.push({
+                        jurisdiction: String(item.jurisdiction || ''),
+                        layer: String(data.layer || 'system'),
+                        topicKey: String(item.topic_key || ''),
+                        rowKey,
+                        citation,
+                        url,
+                        notes: String(item.notes || '')
+                    }) - 1 : -1;
+                    const proposal = hasProposal ?
+                        '<div>' + escapeHtml(citation || 'Citation not supplied') + '</div>' +
+                        (item.confidence !== undefined ? '<div class="text-muted">AI confidence: ' + Math.round(Number(item.confidence || 0) * 100) + '%' + (status === 'admitted' && writeResult === 'merged' ? ' · matched existing source record' : '') + (status === 'admitted' && writeResult === 'added' ? ' · added new source record' : '') + (url ? ' · <a href="' + escapeHtml(url.split(/\s*\|\s*/)[0]) + '" target="_blank" rel="noopener noreferrer">Open source</a>' : '') + '</div>' : (url ? '<div><a href="' + escapeHtml(url.split(/\s*\|\s*/)[0]) + '" target="_blank" rel="noopener noreferrer">Open source</a></div>' : '')) :
+                        '<span class="text-muted">No usable proposal returned. Search again, or add a known source manually.</span>';
+                    const reviewAction = hasProposal ?
+                        (status === 'admitted' ? '<span class="text-success"><i class="fa fa-check-circle"></i> ' + escapeHtml(savedLabel) + '</span>' : '<button type="button" class="btn btn-sm btn-outline-primary" title="Review this proposed source before adding it." onclick="return _openSourceDiscoveryReview(' + proposalIndex + ')"><i class="fa fa-search"></i> Review</button>') :
+                        '<span class="text-muted">Search again</span>';
+                    html += '<tr id="' + rowKey + '" class="' + (_sourceDiscoveryActiveRowKey === rowKey ? 'table-warning source-discovery-row-active' : '') + '"><td>' + escapeHtml(String(item.jurisdiction || '')) + '</td>' +
+                        '<td>' + escapeHtml(String(item.topic_key || '')) + '</td>' +
+                        '<td style="font-weight:600;color:' + color + '">' + escapeHtml(label) + '</td>' +
+                        '<td>' + proposal + '</td>' +
+                        '<td>' + escapeHtml((item.reasons || []).join(' ')) + '</td>' +
+                        '<td>' + reviewAction + '</td></tr>';
+                });
+                html += '</tbody></table></div>';
+            }
+            html += '</div>';
+            wrap.innerHTML = html;
+            wrap.style.display = 'block';
+        }
+
+        function _saveSourceDiscoveryResult(data, jurisdictions, topicKeys) {
+            _setAdminPref(_sourceDiscoveryLastResultPref, {
+                saved_at: new Date().toISOString(),
+                data,
+                jurisdictions: Array.isArray(jurisdictions) ? jurisdictions : [],
+                topic_keys: Array.isArray(topicKeys) ? topicKeys : []
+            });
+            _syncSourceDiscoveryRestoreButton();
+        }
+
+        function _sourceDiscoveryLastResult() {
+            const stored = _getAdminPref(_sourceDiscoveryLastResultPref, null);
+            if (!stored || !stored.data || !stored.data.summary) return null;
+            return stored;
+        }
+
+        function _syncSourceDiscoveryRestoreButton() {
+            const btn = document.getElementById('btnRestoreSourceDiscoveryResult');
+            if (!btn) return;
+            const stored = _sourceDiscoveryLastResult();
+            if (!stored) {
+                btn.style.display = 'none';
+                return;
+            }
+            btn.style.display = '';
+            btn.title = 'Reopen official-source search results from ' + fmtDateText(stored.saved_at || '') + '.';
+        }
+
+        async function _restoreSourceDiscoveryResult() {
+            const stored = _sourceDiscoveryLastResult();
+            if (!stored) return false;
+            _toggleSourcesSetupSection(true);
+            document.getElementById('sourceDiscoveryJurisdictions').value = (stored.jurisdictions || []).join(', ');
+            document.getElementById('sourceDiscoveryTopics').value = (stored.topic_keys || []).join(', ');
+            _renderSourceDiscoveryResults(stored.data);
+            await _screenSourceDiscoveryDuplicates(stored.jurisdictions || [], stored.data.layer || 'system');
+            setTimeout(() => document.getElementById('sourceDiscoveryResultWrap')?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            }), 80);
+            return false;
+        }
+
+        async function _screenSourceDiscoveryDuplicates(jurisdictions, layer) {
+            const wrap = document.getElementById('sourceDiscoveryResultWrap');
+            if (!wrap) return;
+            const plans = await Promise.all((jurisdictions || []).map(async jurisdiction => {
+                try {
+                    return await call('previewSourceDuplicateConsolidation', {
+                        jurisdiction,
+                        layer
+                    });
+                } catch (_) {
+                    return null;
+                }
+            }));
+            const duplicates = plans.filter(plan => plan && Number(plan.records_to_remove || 0) > 0);
+            _sourceDiscoveryDuplicatePlans = duplicates;
+            if (!duplicates.length) {
+                wrap.insertAdjacentHTML('beforeend', '<div class="text-success mt-2" style="font-size:0.85em"><i class="fa fa-check-circle"></i> Duplicate screen complete: no mergeable source records found.</div>');
+                return;
+            }
+            let html = '<div class="alert alert-warning py-2 px-3 mt-2 mb-0" id="sourceDiscoveryDuplicates">' +
+                '<strong>Duplicate sources found</strong><div class="text-muted mt-1" style="font-size:0.85em">These records point to the same exact official source location. Merging retains the first record, all topic links, and citation/note variants.</div>';
+            duplicates.forEach((plan, index) => {
+                const groupCount = Array.isArray(plan.duplicate_groups) ? plan.duplicate_groups.length : 0;
+                html += '<div class="d-flex flex-wrap align-items-center justify-content-between mt-2" style="gap:8px">' +
+                    '<span><strong>' + escapeHtml(String(plan.jurisdiction || '')) + '</strong>: ' + groupCount + ' group' + (groupCount === 1 ? '' : 's') + ', ' + Number(plan.records_to_remove || 0) + ' record' + (Number(plan.records_to_remove || 0) === 1 ? '' : 's') + ' can merge.</span>' +
+                    '<button type="button" class="btn btn-sm btn-warning" onclick="return _mergeSourceDiscoveryDuplicates(' + index + ')"><i class="fa fa-compress"></i> Merge duplicates</button>' +
+                    '</div>';
+                (plan.duplicate_groups || []).slice(0, 10).forEach(group => {
+                    (Array.isArray(group.records) ? group.records : []).forEach(record => {
+                        const isKeep = String(record.role || '') === 'keep';
+                        html += '<div class="text-muted" style="font-size:0.82em;padding-left:12px">' +
+                            (isKeep ? 'Keep' : 'Merge') + ' #' + (Number(record.index || 0) + 1) + ': ' +
+                            escapeHtml(String(record.citation || '(no citation)')) + '</div>';
+                    });
+                });
+            });
+            html += '</div>';
+            wrap.insertAdjacentHTML('beforeend', html);
+        }
+
+        let _sourceDiscoveryDuplicatePlans = [];
+
+        async function _mergeSourceDiscoveryDuplicates(planIndex) {
+            const plan = _sourceDiscoveryDuplicatePlans[Number(planIndex)];
+            if (!plan) return false;
+            const jurisdiction = String(plan.jurisdiction || '');
+            const layer = String(plan.layer || 'system');
+            const count = Number(plan.records_to_remove || 0);
+            let detail = '';
+            (plan.duplicate_groups || []).slice(0, 10).forEach(group => {
+                (Array.isArray(group.records) ? group.records : []).forEach(record => {
+                    const isKeep = String(record.role || '') === 'keep';
+                    detail += '\n' + (isKeep ? 'KEEP  ' : 'MERGE ') + '#' + (Number(record.index || 0) + 1) + ': ' + String(record.citation || '(no citation)');
+                });
+                detail += '\n';
+            });
+            if (count === 0 || !confirm('Merge ' + count + ' duplicate source record' + (count === 1 ? '' : 's') + ' for ' + jurisdiction + '?\n' + detail + '\nThe retained record will keep all topic links and source-history details.')) return false;
+            try {
+                const result = await call('applySourceDuplicateConsolidation', {
+                    jurisdiction,
+                    layer
+                });
+                alert('Merged ' + Number(result.records_removed || 0) + ' duplicate source record' + (Number(result.records_removed || 0) === 1 ? '' : 's') + ' for ' + jurisdiction + '.');
+                _sourceDiscoveryDuplicatePlans = [];
+                document.getElementById('sourceDiscoveryDuplicates')?.remove();
+                await loadReviewStatus();
+            } catch (e) {
+                alert(_friendlyActionError('source_save', e.message));
+            }
+            return false;
+        }
+
+        const btnFindProposedSources = document.getElementById('btnFindProposedSources');
+        if (btnFindProposedSources) {
+            btnFindProposedSources.addEventListener('click', async () => {
+                const jurisdictions = _splitDiscoveryInput('sourceDiscoveryJurisdictions');
+                const topicKeys = _splitDiscoveryInput('sourceDiscoveryTopics');
+                const status = document.getElementById('sourceDiscoveryStatus');
+                const resultWrap = document.getElementById('sourceDiscoveryResultWrap');
+                const progressId = 'sd_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+                let progressTimer = null;
+                if (!jurisdictions.length) {
+                    if (status) status.textContent = 'Enter at least one jurisdiction before searching.';
+                    return;
+                }
+
+                const originalHtml = btnFindProposedSources.innerHTML;
+                btnFindProposedSources.disabled = true;
+                if (status) {
+                    status.className = 'text-info';
+                    status.innerHTML = '<img src="<?php echo $url_path_kit_images; ?>processing.gif" width="22" height="22" style="vertical-align:middle;margin-right:6px"> Searching for proposed sources…';
+                }
+                if (resultWrap) resultWrap.style.display = 'none';
+                progressTimer = setInterval(async () => {
+                    try {
+                        const progressData = await call('getSourceDiscoveryProgress', {
+                            progress_id: progressId
+                        });
+                        const progress = progressData && progressData.progress ? progressData.progress : {};
+                        if (!status || !progress.topic_key) return;
+                        status.className = 'text-info';
+                        status.innerHTML = '<img src="<?php echo $url_path_kit_images; ?>processing.gif" width="22" height="22" style="vertical-align:middle;margin-right:6px"> Searching for proposed sources: ' + escapeHtml(String(progress.jurisdiction || '')) + ' / ' + escapeHtml(String(progress.topic_key || '')) + ' (' + Number(progress.processed || 0) + ' of ' + Number(progress.total || 0) + ')';
+                    } catch (_) {}
+                }, 1200);
+
+                try {
+                    const data = await call('runAiSourceDiscovery', {
+                        layer: document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system',
+                        jurisdictions,
+                        topic_keys: topicKeys,
+                        progress_id: progressId,
+                    });
+                    _renderSourceDiscoveryResults(data);
+                    _saveSourceDiscoveryResult(data, jurisdictions, topicKeys);
+                    await _screenSourceDiscoveryDuplicates(jurisdictions, data.layer || 'system');
+                    if (status) {
+                        status.className = 'text-success';
+                        status.textContent = 'Source search complete.';
+                    }
+                    await loadReviewStatus();
+                } catch (e) {
+                    if (status) {
+                        status.className = 'text-danger';
+                        status.textContent = 'Source search failed: ' + (e.message || String(e));
+                    }
+                } finally {
+                    if (progressTimer) clearInterval(progressTimer);
+                    btnFindProposedSources.disabled = false;
+                    btnFindProposedSources.innerHTML = originalHtml;
+                }
+            });
+        }
+
+        const btnRestoreSourceDiscoveryResult = document.getElementById('btnRestoreSourceDiscoveryResult');
+        if (btnRestoreSourceDiscoveryResult) {
+            btnRestoreSourceDiscoveryResult.addEventListener('click', _restoreSourceDiscoveryResult);
+        }
+        _syncSourceDiscoveryRestoreButton();
+
+        document.getElementById('btnPreviewSourceBootstrap').addEventListener('click', async () => {
+            const btn = document.getElementById('btnPreviewSourceBootstrap');
+            const applyBtn = document.getElementById('btnApplySourceBootstrap');
+            const status = document.getElementById('srcBootstrapStatus');
+            const payload = _sourceBootstrapScopePayload();
+            const originalHtml = btn.innerHTML;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Previewing…';
+            if (status) status.textContent = 'Preparing preview…';
+            if (applyBtn) applyBtn.disabled = true;
+            _srcBootstrapLastPreview = null;
+
+            try {
+                const data = await call('previewSourceLibraryBootstrap', payload);
+                _srcBootstrapLastPreview = {
+                    payload,
+                    summary: data.summary || {},
+                    stats: data.stats || {},
+                    jurisdiction_summaries: data.jurisdiction_summaries || [],
+                };
+                _renderSourceBootstrapSummary(data, false);
+                const summary = data.summary || {};
+                const proposedChanges = Number(summary.would_add_sources || 0) + Number(summary.would_merge_sources || 0);
+                if (status) status.textContent = proposedChanges > 0 ? 'Preview ready. Review the proposed updates below.' : 'No source updates are ready to apply for this selection.';
+                if (applyBtn) applyBtn.disabled = proposedChanges === 0;
+            } catch (e) {
+                if (status) status.textContent = 'Preview failed: ' + (e.message || String(e));
+                const wrap = document.getElementById('srcBootstrapResultWrap');
+                if (wrap) {
+                    wrap.innerHTML = '<strong style="color:#dc3545">Preview failed:</strong> ' + escapeHtml(e.message || String(e));
+                    wrap.style.display = 'block';
+                    wrap.className = 'text-danger';
+                }
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        });
+
+        document.getElementById('btnApplySourceBootstrap').addEventListener('click', async () => {
+            const btn = document.getElementById('btnApplySourceBootstrap');
+            const status = document.getElementById('srcBootstrapStatus');
+            if (!_srcBootstrapLastPreview || !_srcBootstrapLastPreview.payload) {
+                alert('Run Preview Changes first.');
+                return;
+            }
+
+            const payload = Object.assign({}, _srcBootstrapLastPreview.payload, {
+                dry_run: false,
+            });
+
+            const summary = _srcBootstrapLastPreview.summary || {};
+            if (!confirm('Apply these source updates now?\n\nPlanned new sources: ' + Number(summary.would_add_sources || 0) +
+                    '\nPlanned source updates: ' + Number(summary.would_merge_sources || 0) +
+                    '\nLayer: ' + payload.layer + '\nScope: ' + payload.scope_mode)) {
+                return;
+            }
+
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Applying…';
+            if (status) status.textContent = 'Saving source updates…';
+
+            try {
+                const data = await call('applySourceLibraryBootstrap', payload);
+                _renderSourceBootstrapSummary(data, true);
+                if (status) status.textContent = 'Changes applied.';
+                await loadReviewStatus();
+            } catch (e) {
+                if (status) status.textContent = 'Apply failed: ' + (e.message || String(e));
+                const wrap = document.getElementById('srcBootstrapResultWrap');
+                if (wrap) {
+                    wrap.innerHTML = '<strong style="color:#dc3545">Apply failed:</strong> ' + escapeHtml(e.message || String(e));
+                    wrap.style.display = 'block';
+                    wrap.className = 'text-danger';
+                }
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
             }
         });
 
@@ -10046,8 +11046,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 $('#addJurisdictionModal').modal('hide');
                 coverageLoaded = false;
                 loadReviewStatus();
-
-                await _showPostChangeUpdatePrompt('Add Jurisdiction');
+                const sourcesTab = document.querySelector('#lpTabs a[href="#tab-review"]');
+                if (sourcesTab && window.jQuery) {
+                    window.jQuery(sourcesTab).tab('show');
+                }
+                await runRolloutArtifactsUpdate(document.getElementById('btnRegenerateRollout'));
             } catch (e) {
                 alert(_friendlyActionError('create_jurisdiction', e.message));
             } finally {
@@ -10073,9 +11076,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // related functions remain intentionally for soft-deprecation rollback safety.
         $('#lpTabs a[data-toggle="tab"]').on('shown.bs.tab', function(e) {
             const target = e.target.getAttribute('href');
+            if (target) {
+                _setAdminPref('lpActiveTab', target);
+            }
             if (target === '#tab-coverage') loadCoverage();
-            else if (target === '#tab-review') loadReviewStatus();
-            else if (target === '#tab-edit-content') ecInitTab();
+            else if (target === '#tab-review') {
+                loadAIPhase0Status();
+                loadReviewStatus();
+            } else if (target === '#tab-edit-content') ecInitTab();
             else if (target === '#tab-cache') {
                 if (!cacheLoaded) loadCacheStats();
                 if (!occurrenceCacheLoaded) loadOccurrenceCacheList();
@@ -12586,6 +13594,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         _loadContextKeyCatalog();
         initPreviewJurisdiction();
         loadReviewStatus();
+        let _restoredReturnContextTab = false;
 
         // -- BACK-NAVIGATION GUARD -------------------------------------------
         // Fires only when the user might lose real work (an AI check in flight,
@@ -12628,6 +13637,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const tabLink = document.querySelector('#lpTabs a[href="' + tabTarget + '"]');
                 if (tabLink) {
                     $(tabLink).tab('show');
+                    _restoredReturnContextTab = true;
                 }
 
                 // After the tab is shown and dependency data is loaded, scroll to and
@@ -12716,6 +13726,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             } catch (e) {
                 /* malformed context — ignore */
+            }
+        })();
+
+        // Persisted dashboard tab state (per admin user). Return-from-editor context
+        // intentionally wins when present, so we only restore this when no return
+        // context tab was applied.
+        (function restoreLastSelectedDashboardTab() {
+            if (_restoredReturnContextTab) return;
+            const target = String(_getAdminPref('lpActiveTab', '') || '').trim();
+            if (!target) return;
+            const tabLink = document.querySelector('#lpTabs a[data-toggle="tab"][href="' + target + '"]');
+            if (!tabLink) return;
+            if (tabLink.classList.contains('active')) return;
+            try {
+                $(tabLink).tab('show');
+            } catch (e) {
+                // If Bootstrap tab state is not ready, keep default active tab.
             }
         })();
     </script>
