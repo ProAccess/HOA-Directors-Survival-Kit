@@ -809,6 +809,258 @@ function clearSourceDiscoveryCancel(string $progressId): void
     if ($path !== '' && is_file($path)) @unlink($path);
 }
 
+/**
+ * Topic coverage for one jurisdiction, keyed strictly on each source's explicit
+ * topic_keys[]. The relevance-scoring path used by Verify Source can associate a
+ * source with extra topics, but that is not deterministic enough to tell an
+ * operator "this topic has no source", so it is deliberately not used here.
+ */
+function sourceCoveredTopicKeys(array $rules): array
+{
+    $covered = [];
+    foreach ((array)($rules['sources'] ?? []) as $source) {
+        if (!is_array($source)) continue;
+        foreach ((array)($source['topic_keys'] ?? []) as $topicKey) {
+            $normalized = normalizeSourceTopicKey((string)$topicKey);
+            if ($normalized !== '') $covered[$normalized] = true;
+        }
+    }
+    return $covered;
+}
+
+/**
+ * Resolve gap presets to concrete jurisdiction and topic selections.
+ * Each preset reports the jurisdiction and topic sides of the pairs it matched;
+ * a run covers the cross-product, which is a superset of those pairs.
+ */
+function sourceCoverageGapPresets(string $layer): array
+{
+    $policy = sourceDiscoveryPolicy();
+    $allTopics = [];
+    foreach (sourceDiscoveryTopicDefinitions([]) as $topic) {
+        $allTopics[] = (string)$topic['topic_key'];
+    }
+
+    $presets = [
+        'never_searched' => ['label' => 'No source linked yet', 'j' => [], 't' => [], 'pairs' => 0],
+        'review_overdue' => ['label' => 'Review overdue or due soon', 'j' => [], 't' => [], 'pairs' => 0],
+        'unverified_sources' => ['label' => 'Sources never verified', 'j' => [], 't' => [], 'pairs' => 0],
+        'low_confidence' => ['label' => 'Sources below the confidence floor', 'j' => [], 't' => [], 'pairs' => 0],
+    ];
+    $add = function (string $preset, string $jKey, array $topicKeys) use (&$presets) {
+        if (empty($topicKeys)) return;
+        $presets[$preset]['j'][$jKey] = true;
+        foreach ($topicKeys as $topicKey) {
+            $presets[$preset]['t'][$topicKey] = true;
+        }
+        $presets[$preset]['pairs'] += count($topicKeys);
+    };
+
+    $today = new DateTimeImmutable('today');
+    $jurisdictionCount = 0;
+
+    foreach (allJurisdictions() as $jurisdiction) {
+        $jKey = (string)($jurisdiction['key'] ?? '');
+        if ($jKey === '') continue;
+        $jurisdictionCount++;
+
+        $rules = loadRulesJson($jKey, $layer);
+        $covered = sourceCoveredTopicKeys($rules);
+
+        $missing = array_values(array_filter($allTopics, static fn(string $t): bool => !isset($covered[$t])));
+        $add('never_searched', $jKey, $missing);
+
+        if (empty($rules)) continue;
+        $coveredList = array_keys($covered);
+
+        $due = trim((string)($rules['next_review_due'] ?? ''));
+        if ($due === '') {
+            $lastVerified = effectiveRulesLastVerified($rules);
+            if ($lastVerified !== '' && !empty($covered)) {
+                try {
+                    $due = computeNextReviewDueDateFromVerification(new DateTimeImmutable($lastVerified));
+                } catch (\Exception $e) {
+                    $due = '';
+                }
+            }
+        }
+        if ($due !== '') {
+            try {
+                $daysUntilDue = (int)$today->diff(new DateTimeImmutable($due))->format('%r%a');
+                if ($daysUntilDue <= 30) $add('review_overdue', $jKey, $coveredList);
+            } catch (\Exception $e) {
+                // Unparseable due date is not treated as overdue.
+            }
+        }
+
+        $unverifiedTopics = [];
+        $lowConfidenceTopics = [];
+        foreach ((array)($rules['sources'] ?? []) as $source) {
+            if (!is_array($source)) continue;
+            $sourceTopics = [];
+            foreach ((array)($source['topic_keys'] ?? []) as $topicKey) {
+                $normalized = normalizeSourceTopicKey((string)$topicKey);
+                if ($normalized !== '') $sourceTopics[] = $normalized;
+            }
+            if (empty($sourceTopics)) continue;
+
+            if (trim((string)($source['last_verified'] ?? '')) === '') {
+                $unverifiedTopics = array_merge($unverifiedTopics, $sourceTopics);
+            }
+            if (isset($source['discovery_confidence'])) {
+                $confidence = (float)$source['discovery_confidence'];
+                if ($confidence > 0 && $confidence < (float)$policy['minimum_confidence']) {
+                    $lowConfidenceTopics = array_merge($lowConfidenceTopics, $sourceTopics);
+                }
+            }
+        }
+        $add('unverified_sources', $jKey, array_values(array_unique($unverifiedTopics)));
+        $add('low_confidence', $jKey, array_values(array_unique($lowConfidenceTopics)));
+    }
+
+    $out = [];
+    foreach ($presets as $key => $preset) {
+        $jurisdictions = array_keys($preset['j']);
+        $topics = array_keys($preset['t']);
+        sort($jurisdictions);
+        sort($topics);
+        $out[$key] = [
+            'label' => $preset['label'],
+            'jurisdictions' => $jurisdictions,
+            'topics' => $topics,
+            'pair_count' => (int)$preset['pairs'],
+        ];
+    }
+    $out['low_confidence']['threshold'] = (float)$policy['minimum_confidence'];
+
+    return [
+        'presets' => $out,
+        'jurisdictions_total' => $jurisdictionCount,
+        'topics_total' => count($allTopics),
+    ];
+}
+
+function discoveryScopeDir(): string
+{
+    $base = systemBase();
+    if ($base === '') return '';
+    $dir = $base . '/discovery_scopes';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    return is_dir($dir) ? $dir : '';
+}
+
+function listDiscoveryScopes(): array
+{
+    $dir = discoveryScopeDir();
+    if ($dir === '') return [];
+    $scopes = [];
+    foreach (glob($dir . '/*.json') ?: [] as $path) {
+        $data = json_decode((string)@file_get_contents($path), true);
+        if (!is_array($data) || empty($data['id'])) continue;
+        $scopes[] = [
+            'id' => (string)$data['id'],
+            'name' => (string)($data['name'] ?? ''),
+            'jurisdictions' => array_values((array)($data['jurisdictions'] ?? [])),
+            'topics' => array_values((array)($data['topics'] ?? [])),
+            'owner_uid' => (int)($data['owner_uid'] ?? 0),
+            'owner_label' => (string)($data['owner_label'] ?? ''),
+            'updated_at' => (string)($data['updated_at'] ?? ''),
+            'updated_by_label' => (string)($data['updated_by_label'] ?? ''),
+        ];
+    }
+    usort($scopes, static fn(array $a, array $b): int => strcmp($b['updated_at'], $a['updated_at']));
+    return $scopes;
+}
+
+function saveDiscoveryScope(string $id, string $name, array $jurisdictions, array $topics): array
+{
+    $dir = discoveryScopeDir();
+    if ($dir === '') return ['ok' => false, 'error' => 'Saved-scope storage is unavailable.'];
+
+    $name = trim(preg_replace('/\s+/', ' ', $name));
+    if ($name === '') return ['ok' => false, 'error' => 'Give the saved scope a name.'];
+
+    $cleanId = preg_replace('/[^a-z0-9_\-]/', '', strtolower($id));
+    $uid = (int)($_SESSION['uid'] ?? 0);
+    $label = trim((string)($_SESSION['user_email'] ?? '')) ?: ('uid ' . $uid);
+    $now = date('c');
+
+    $existing = [];
+    if ($cleanId !== '' && is_file($dir . '/' . $cleanId . '.json')) {
+        $decoded = json_decode((string)@file_get_contents($dir . '/' . $cleanId . '.json'), true);
+        if (is_array($decoded)) $existing = $decoded;
+    }
+    if ($cleanId === '') {
+        $cleanId = 'scope_' . date('Ymd_His') . '_' . substr(bin2hex(random_bytes(4)), 0, 8);
+    }
+
+    $record = [
+        'id' => $cleanId,
+        'name' => $name,
+        'jurisdictions' => array_values(array_unique(array_map('strval', $jurisdictions))),
+        'topics' => array_values(array_unique(array_map('strval', $topics))),
+        'owner_uid' => (int)($existing['owner_uid'] ?? $uid),
+        'owner_label' => (string)($existing['owner_label'] ?? $label),
+        'created_at' => (string)($existing['created_at'] ?? $now),
+        'updated_at' => $now,
+        'updated_by_label' => $label,
+    ];
+    if (@file_put_contents($dir . '/' . $cleanId . '.json', json_encode($record, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+        return ['ok' => false, 'error' => 'Unable to save the scope.'];
+    }
+    return ['ok' => true, 'scope' => $record];
+}
+
+function deleteDiscoveryScope(string $id): bool
+{
+    $dir = discoveryScopeDir();
+    $cleanId = preg_replace('/[^a-z0-9_\-]/', '', strtolower($id));
+    if ($dir === '' || $cleanId === '') return false;
+    $path = $dir . '/' . $cleanId . '.json';
+    return is_file($path) ? @unlink($path) : false;
+}
+
+/**
+ * Generic per-admin preference store (server-side counterpart to the browser's
+ * localStorage admin prefs). Keyed by uid + name so any admin screen can persist
+ * a small piece of draft state that should survive a device change, not just a
+ * browser cache clear.
+ */
+function adminPrefDir(int $uid): string
+{
+    if ($uid <= 0) return '';
+    $base = systemBase();
+    if ($base === '') return '';
+    $dir = $base . '/admin_prefs/' . $uid;
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    return is_dir($dir) ? $dir : '';
+}
+
+function adminPrefPath(int $uid, string $name): string
+{
+    $dir = adminPrefDir($uid);
+    $cleanName = preg_replace('/[^a-zA-Z0-9_\-]/', '', $name);
+    return ($dir === '' || $cleanName === '') ? '' : $dir . '/' . $cleanName . '.json';
+}
+
+function loadAdminPref(int $uid, string $name)
+{
+    $path = adminPrefPath($uid, $name);
+    if ($path === '' || !is_file($path)) return null;
+    $data = json_decode((string)@file_get_contents($path), true);
+    return is_array($data) && array_key_exists('value', $data) ? $data['value'] : null;
+}
+
+function saveAdminPref(int $uid, string $name, $value): bool
+{
+    $path = adminPrefPath($uid, $name);
+    if ($path === '') return false;
+    return @file_put_contents($path, json_encode([
+        'value' => $value,
+        'updated_at' => date('c'),
+    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) !== false;
+}
+
 function initialSourceRulesJson(string $jKey): array
 {
     $label = $jKey;
@@ -6958,6 +7210,59 @@ switch ($action) {
             jsonExit(['ok' => true, 'cancel_requested' => true]);
         }
 
+    case 'getSourceCoverageGaps': {
+            requireLegalMaint();
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $gaps = sourceCoverageGapPresets($layer);
+            jsonExit(array_merge(['ok' => true, 'layer' => $layer], $gaps));
+        }
+
+    case 'listDiscoveryScopes': {
+            requireLegalMaint();
+            jsonExit(['ok' => true, 'scopes' => listDiscoveryScopes()]);
+        }
+
+    case 'saveDiscoveryScope': {
+            requireLegalMaint();
+            $result = saveDiscoveryScope(
+                (string)($params['id'] ?? ''),
+                (string)($params['name'] ?? ''),
+                is_array($params['jurisdictions'] ?? null) ? $params['jurisdictions'] : [],
+                is_array($params['topics'] ?? null) ? $params['topics'] : []
+            );
+            if (empty($result['ok'])) jsonExit(['error' => (string)($result['error'] ?? 'Unable to save the scope.')], 400);
+            appendAuditLog('saveDiscoveryScope', [
+                'scope_id' => $result['scope']['id'],
+                'name' => $result['scope']['name'],
+                'jurisdiction_count' => count($result['scope']['jurisdictions']),
+                'topic_count' => count($result['scope']['topics']),
+            ]);
+            jsonExit(['ok' => true, 'scope' => $result['scope'], 'scopes' => listDiscoveryScopes()]);
+        }
+
+    case 'deleteDiscoveryScope': {
+            requireLegalMaint();
+            $id = (string)($params['id'] ?? '');
+            if (!deleteDiscoveryScope($id)) {
+                jsonExit(['error' => 'That saved scope could not be found.'], 404);
+            }
+            appendAuditLog('deleteDiscoveryScope', ['scope_id' => $id]);
+            jsonExit(['ok' => true, 'scopes' => listDiscoveryScopes()]);
+        }
+
+    case 'saveAdminPref': {
+            requireLegalMaint();
+            $name = (string)($params['name'] ?? '');
+            if ($name === '' || !in_array($name, ['sourceDiscoveryScope'], true)) {
+                jsonExit(['error' => 'Unknown preference name.'], 400);
+            }
+            $uid = (int)($_SESSION['uid'] ?? 0);
+            if (!saveAdminPref($uid, $name, $params['value'] ?? null)) {
+                jsonExit(['error' => 'Unable to save preference.'], 500);
+            }
+            jsonExit(['ok' => true]);
+        }
+
     case 'getFile': {
             requireLegalMaint();
             $jKey    = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
@@ -7793,7 +8098,15 @@ switch ($action) {
 
                 return strcasecmp((string)($a['layer'] ?? ''), (string)($b['layer'] ?? ''));
             });
-            jsonExit(['rows' => $rows, 'as_of' => $today->format('Y-m-d')]);
+            jsonExit([
+                'rows' => $rows,
+                'as_of' => $today->format('Y-m-d'),
+                // Folded into this already-frequent call so restoring the discovery draft
+                // costs no extra round trip and never lags behind a fresh page load.
+                'admin_prefs' => [
+                    'sourceDiscoveryScope' => loadAdminPref((int)($_SESSION['uid'] ?? 0), 'sourceDiscoveryScope'),
+                ],
+            ]);
         }
 
     case 'getCoverageMatrix': {
@@ -8228,16 +8541,6 @@ switch ($action) {
 
             $requestedJurisdictions = is_array($params['jurisdictions'] ?? null) ? $params['jurisdictions'] : [];
             $requestedTopics = is_array($params['topic_keys'] ?? null) ? $params['topic_keys'] : [];
-            $jurisdictionKeys = [];
-            foreach ($requestedJurisdictions as $jKey) {
-                $normalized = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim((string)$jKey)));
-                if ($normalized !== '' && substr_count($normalized, '/') === 1) {
-                    $jurisdictionKeys[$normalized] = true;
-                }
-            }
-            if (count($jurisdictionKeys) === 0) {
-                jsonExit(['error' => 'Select at least one jurisdiction before finding sources.'], 400);
-            }
 
             $knownJurisdictions = [];
             foreach (allJurisdictions() as $jurisdiction) {
@@ -8245,8 +8548,54 @@ switch ($action) {
                 if ($key !== '') $knownJurisdictions[$key] = $jurisdiction;
             }
 
+            // Unknown keys must fail before any AI call: an unrecognized key would otherwise
+            // run a full paid search against a jurisdiction that does not exist.
+            $jurisdictionKeys = [];
+            $unknownJurisdictions = [];
+            foreach ($requestedJurisdictions as $jKey) {
+                $raw = trim((string)$jKey);
+                if ($raw === '') continue;
+                $normalized = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower($raw));
+                if ($normalized !== '' && isset($knownJurisdictions[$normalized])) {
+                    $jurisdictionKeys[$normalized] = true;
+                } else {
+                    $unknownJurisdictions[$raw] = true;
+                }
+            }
+            if (count($unknownJurisdictions) > 0) {
+                $names = array_slice(array_keys($unknownJurisdictions), 0, 10);
+                jsonExit(['error' => 'These jurisdictions were not recognized: ' . implode(', ', $names)
+                    . '. Use the exact jurisdiction key shown in the Working jurisdiction list, for example "us/ca". '
+                    . 'A country prefix on its own, such as "us/", does not select every jurisdiction in that country.'], 400);
+            }
+            if (count($jurisdictionKeys) === 0) {
+                jsonExit(['error' => 'Select at least one jurisdiction before finding sources.'], 400);
+            }
+
             $policy = sourceDiscoveryPolicy();
             $availableTopics = sourceDiscoveryTopicDefinitions($requestedTopics);
+
+            // Requested topic keys that match nothing are dropped silently by the filter above,
+            // which would quietly narrow the run instead of telling the operator about a typo.
+            $matchedTopicKeys = [];
+            foreach ($availableTopics as $availableTopic) {
+                $matchedTopicKeys[(string)$availableTopic['topic_key']] = true;
+            }
+            $unknownTopics = [];
+            foreach ($requestedTopics as $topicKey) {
+                $raw = trim((string)$topicKey);
+                if ($raw === '') continue;
+                $normalized = normalizeSourceTopicKey($raw);
+                if ($normalized === '' || !isset($matchedTopicKeys[$normalized])) {
+                    $unknownTopics[$raw] = true;
+                }
+            }
+            if (count($unknownTopics) > 0) {
+                $names = array_slice(array_keys($unknownTopics), 0, 10);
+                jsonExit(['error' => 'These Topic/Subtopics were not recognized: ' . implode(', ', $names)
+                    . '. Use the exact topic key shown in the Topics tab, for example "election/quorum".'], 400);
+            }
+
             $topics = array_slice($availableTopics, 0, (int)$policy['max_topics_per_run']);
             if (count($topics) === 0) {
                 jsonExit(['error' => 'No valid Topic/Subtopics were selected.'], 400);
@@ -8283,8 +8632,10 @@ switch ($action) {
                 $jurisdiction = $knownJurisdictions[$jKey] ?? ['key' => $jKey, 'label' => $jKey];
                 foreach ($topics as $topic) {
                     // Sources admitted so far are already saved, so stopping here loses no work.
-                    if (sourceDiscoveryCancelRequested($progressId) ||
-                        (function_exists('connection_aborted') && connection_aborted())) {
+                    if (
+                        sourceDiscoveryCancelRequested($progressId) ||
+                        (function_exists('connection_aborted') && connection_aborted())
+                    ) {
                         $canceled = true;
                         break 2;
                     }

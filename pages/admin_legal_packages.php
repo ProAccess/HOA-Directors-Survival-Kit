@@ -1398,142 +1398,192 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <div class="border rounded p-2 mb-3" style="background:#ffffff;border-color:#c7d8ea">
                                 <div style="font-size:0.9em;line-height:1.45">
                                     <strong>Choose a source-research path:</strong>
-                                    <ul class="text-muted mb-0" style="margin-top:6px; padding-left:18px">
-                                        <li><strong>Search for Official Sources</strong> asks AI to locate likely statutes, regulations, court decisions, or official guidance for the jurisdiction and topic you choose. Use this when first setting up the source library, when adding a jurisdiction, or when a source is missing or needs updating. Qualified results are saved automatically; reviewable results open a prefilled source form for your decision.</li>
-                                        <li><strong>Create Manual Research List</strong> is optional. It creates blank jurisdiction/topic tasks for research done outside this page. After a researcher fills in citations and links in that worksheet, use <strong>Import Worksheet Sources</strong> to preview and save them.</li>
-                                    </ul>
+                                    <div class="mt-2" style="gap:10px" id="sourceResearchPathChooser">
+                                        <label class="d-block mb-2" style="cursor:pointer">
+                                            <input type="radio" name="sourceResearchPath" value="search" id="pathRadioSearch" checked>
+                                            <strong>Search for Official Sources</strong>
+                                            <span class="text-muted"> — what you will normally use. Asks AI to locate likely statutes, regulations, court decisions, or official guidance. Qualified results are saved automatically; reviewable results open a prefilled source form for your decision.</span>
+                                        </label>
+                                        <label class="d-block mb-0" style="cursor:pointer">
+                                            <input type="radio" name="sourceResearchPath" value="manual" id="pathRadioManual">
+                                            <strong>Create Manual Research List</strong>
+                                            <span class="text-muted"> — optional. Creates blank jurisdiction/topic tasks for research done outside this page, then imported with Import Worksheet Sources.</span>
+                                        </label>
+                                    </div>
                                 </div>
                                 <div id="rolloutResultWrap" class="text-muted" style="font-size:0.85em; display:none; margin-top:10px"></div>
                             </div>
 
-                            <div class="border rounded p-2 mb-3" style="background:#f4fbf7;border-color:#b8dbc8">
-                                <div class="d-flex align-items-center" style="gap:8px">
-                                    <i class="fa fa-search" style="color:#1f6d45"></i>
-                                    <strong id="findSourcesHeading" title="Ask AI to locate likely official legal sources for selected jurisdictions and topics. Qualified results are saved automatically; reviewable results need your decision.">Search for Official Sources</strong>
-                                </div>
-                                <small class="text-muted d-block mt-1">Use this to find jurisdiction statutes, regulations, court decisions, or official guidance for topics, enabling jurisdiction-aligned customization.</small>
-                                <div class="d-flex flex-wrap align-items-end mt-2" style="gap:12px">
-                                    <div style="min-width:320px;flex:1">
-                                        <label for="sourceDiscoveryJurisdictions" class="mb-1"><strong>Jurisdictions:</strong></label>
-                                        <textarea id="sourceDiscoveryJurisdictions" class="form-control form-control-sm" rows="2" placeholder="For example: us/ca, us/nv, us/tx"></textarea>
-                                        <small class="text-muted">Use commas, spaces, or new lines between jurisdiction keys.</small>
+                            <div id="pathSearchPanel">
+                                <div class="border rounded p-2 mb-3" style="background:#f4fbf7;border-color:#b8dbc8">
+                                    <div class="d-flex align-items-center" style="gap:8px">
+                                        <i class="fa fa-search" style="color:#1f6d45"></i>
+                                        <strong id="findSourcesHeading" title="Ask AI to locate likely official legal sources for selected jurisdictions and topics. Qualified results are saved automatically; reviewable results need your decision.">Search for Official Sources</strong>
                                     </div>
-                                    <div style="min-width:280px;flex:1">
-                                        <label for="sourceDiscoveryTopics" class="mb-1"><strong>Topic/Subtopics:</strong> <span class="text-muted">(optional)</span></label>
-                                        <textarea id="sourceDiscoveryTopics" class="form-control form-control-sm" rows="2" placeholder="For example: election/quorum. Leave blank for all topics"></textarea>
-                                        <small class="text-muted">Use topic/subtopic names, such as meetings/notice_requirement.</small>
-                                    </div>
-                                </div>
-                                <div class="d-flex flex-wrap align-items-center mt-2" style="gap:8px">
-                                    <button type="button" class="btn btn-sm btn-success" id="btnFindProposedSources" title="Ask AI to find likely official sources for the selected jurisdictions and topics.">
-                                        <i class="fa fa-search"></i> Search for Official Sources
-                                    </button>
-                                    <span id="sourceDiscoveryStatus" class="text-muted" style="font-size:0.84em"></span>
-                                </div>
-                                <div id="sourceDiscoveryResultWrap" style="display:none;margin-top:8px"></div>
-                            </div>
-
-                            <div class="border rounded p-2 mb-3" style="background:#f7fbff;border-color:#bdd2e8">
-                                <div class="d-flex flex-wrap align-items-center" style="gap:10px">
-                                    <button type="button" class="btn btn-sm btn-outline-primary" id="btnRunGuidedSetup" title="Create a blank source-research task list for all registered jurisdictions and current topics. Use this only when research will be completed outside this page.">
-                                        <i class="fa fa-list"></i> Create Manual Research List
-                                    </button>
-                                    <span id="setupQuickStatus" class="text-muted" style="font-size:0.84em"></span>
-                                </div>
-                                <div class="text-muted" style="font-size:0.82em;margin-top:6px">Optional: use this only to assign or complete research outside this page. It does not search for sources or change source records.</div>
-                            </div>
-
-                            <div id="setupAdvancedBody" style="display:none">
-                                <div class="border rounded p-2 mb-3" style="background:#f0f8ff">
-                                    <div class="d-flex flex-wrap align-items-start justify-content-between mb-2" style="gap:12px">
-                                        <div style="flex:1">
-                                            <strong id="setupRefreshHeading" title="Refresh setup lists after topic or jurisdiction changes so this page uses your latest structure."><span class="badge badge-primary mr-1">Step 1</span><i class="fa fa-cogs"></i> Refresh Setup Lists</strong>
-                                            <small class="text-muted d-block mt-1">Run this after adding or renaming topics or jurisdictions so this page uses the latest lists.</small>
-                                        </div>
-                                    </div>
-                                    <div id="rolloutStatusWrap" class="d-flex flex-wrap align-items-end" style="gap:12px; margin-bottom:12px">
-                                        <div>
-                                            <label for="rolloutBatchProfile" class="mb-1"><strong>Worksheet Group Size:</strong></label>
-                                            <select id="rolloutBatchProfile" class="form-control form-control-sm" style="width:200px">
-                                                <option value="75">Small (75 items/group) — easier review</option>
-                                                <option value="150" selected>Standard (150 items/group) — balanced</option>
-                                                <option value="250">Large (250 items/group) — faster processing</option>
-                                            </select>
-                                            <small class="text-muted d-block mt-1">Choose a size or enter a custom number:</small>
-                                            <input type="number" id="rolloutBatchCustom" class="form-control form-control-sm mt-1" placeholder="Custom size (25-5000)" min="25" max="5000" style="width:160px">
-                                        </div>
-                                        <div>
-                                            <button class="btn btn-sm btn-outline-primary" id="btnRegenerateRollout" title="Refresh setup lists using the latest topics and jurisdictions. Requires system permission.">
-                                                <i class="fa fa-refresh"></i> Refresh Setup Lists
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="border rounded p-2 mb-3" style="background:#f8fcff">
-                                    <div class="d-flex flex-wrap align-items-start justify-content-between mb-2" style="gap:12px">
-                                        <div style="flex:1">
-                                            <strong title="Optional. Create smaller worksheet groups when one or more people will research sources outside this page."><span class="badge badge-primary mr-1">Step 2 (Optional)</span><i class="fa fa-cubes"></i> Prepare Research Worksheets</strong>
-                                            <small class="text-muted d-block mt-1">Use only when assigning source research to people outside this page.</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex flex-wrap align-items-center" style="gap:10px">
-                                        <button class="btn btn-sm btn-outline-info" id="btnBuildSourceBatches" title="Optional. Create US research worksheets from the main research list when one or more people will gather sources outside this page.">
-                                            <i class="fa fa-cubes"></i> Prepare Research Worksheets
-                                        </button>
-                                    </div>
-                                    <div class="text-muted" style="font-size:0.82em;margin-top:8px">
-                                        Worksheets are smaller grouped lists for assignment. Use this only when assigning research to others.
-                                    </div>
-                                </div>
-                                <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
-                                    <div class="d-flex align-items-center" style="gap:10px;cursor:pointer" onclick="_toggleSourceBootstrapSetup()">
-                                        <i class="fa fa-caret-down" id="sourceBootstrapCaret" style="font-size:1.2em;color:#1f5d8f;background:#eef5fc;border:1px solid #c4d9ee;border-radius:4px;padding:2px 7px;line-height:1"></i>
-                                        <div style="flex:1">
-                                            <strong id="setupLoadSourcesHeading" title="Preview and import source details entered in a manual research worksheet."><i class="fa fa-wrench"></i> Import Worksheet Sources</strong>
-                                            <small class="text-muted d-block mt-1">Use only after someone has entered citations and links in a manual research worksheet. Preview the imports, then save the approved updates.</small>
-                                        </div>
-                                    </div>
-                                    <div id="sourceBootstrapBody" style="margin-top:10px">
-                                        <div class="d-flex flex-wrap align-items-end" style="gap:12px">
+                                    <small class="text-muted d-block mt-1">Use this to find jurisdiction statutes, regulations, court decisions, or official guidance for topics, enabling jurisdiction-aligned customization.</small>
+                                    <div class="d-flex flex-wrap align-items-start mt-2" style="gap:12px">
+                                        <div style="min-width:320px;flex:1">
+                                            <label class="mb-1"><strong>Jurisdictions:</strong></label>
                                             <div>
-                                                <label for="srcBootstrapScopeMode" class="mb-1"><strong>Where To Apply:</strong></label>
-                                                <select id="srcBootstrapScopeMode" class="form-control form-control-sm" style="width:220px">
-                                                    <option value="all" selected>All jurisdictions in list</option>
-                                                    <option value="country">One country</option>
-                                                    <option value="selected">Selected jurisdictions</option>
-                                                    <option value="missing_only">Only jurisdictions with no sources yet</option>
+                                                <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelectDiscoveryJurisdictions" title="Choose jurisdictions from a checklist grouped by country.">
+                                                    <i class="fa fa-globe"></i> Select Jurisdictions…
+                                                </button>
+                                            </div>
+                                            <div id="discoveryJurisdictionSummary" class="mt-1" style="font-size:0.85em"></div>
+                                        </div>
+                                        <div style="min-width:320px;flex:1">
+                                            <label class="mb-1"><strong>Topic/Subtopics:</strong></label>
+                                            <div>
+                                                <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelectDiscoveryTopics" title="Choose Topic/Subtopics from a checklist grouped by topic.">
+                                                    <i class="fa fa-list-ul"></i> Select Topic/Subtopics…
+                                                </button>
+                                            </div>
+                                            <div id="discoveryTopicSummary" class="mt-1" style="font-size:0.85em"></div>
+                                        </div>
+                                    </div>
+                                    <div id="discoveryScopeEstimate" class="mt-2" style="font-size:0.85em"></div>
+                                    <div class="d-flex flex-wrap align-items-center mt-2" style="gap:6px">
+                                        <span class="text-muted" style="font-size:0.85em">Quick picks:</span>
+                                        <span id="discoveryPresetButtons" style="font-size:0.85em"></span>
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center mt-2" style="gap:6px">
+                                        <span class="text-muted" style="font-size:0.85em">Saved scopes:</span>
+                                        <select id="discoveryScopeSelect" class="form-control form-control-sm" style="max-width:280px">
+                                            <option value="">— none —</option>
+                                        </select>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" id="btnLoadDiscoveryScope" title="Replace the current selection with this saved scope.">Load</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" id="btnSaveDiscoveryScope" title="Save the current selection on the server so other admins can use it.">Save as…</button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" id="btnDeleteDiscoveryScope" title="Delete the selected saved scope.">Delete</button>
+                                        <span id="discoveryScopeMeta" class="text-muted" style="font-size:0.8em"></span>
+                                    </div>
+                                    <details class="mt-2">
+                                        <summary style="font-size:0.85em;cursor:pointer">Advanced: type keys manually</summary>
+                                        <div class="d-flex flex-wrap align-items-end mt-2" style="gap:12px">
+                                            <div style="min-width:320px;flex:1">
+                                                <label for="sourceDiscoveryJurisdictions" class="mb-1">Jurisdiction keys</label>
+                                                <textarea id="sourceDiscoveryJurisdictions" class="form-control form-control-sm" rows="2" placeholder="For example: us/ca, us/nv, us/tx"></textarea>
+                                                <small class="text-muted">Use commas, spaces, or new lines between jurisdiction keys.</small>
+                                            </div>
+                                            <div style="min-width:280px;flex:1">
+                                                <label for="sourceDiscoveryTopics" class="mb-1">Topic/Subtopic keys <span class="text-muted">(blank = all topics)</span></label>
+                                                <textarea id="sourceDiscoveryTopics" class="form-control form-control-sm" rows="2" placeholder="For example: election/quorum. Leave blank for all topics"></textarea>
+                                                <small class="text-muted">Use topic/subtopic names, such as meetings/notice_requirement.</small>
+                                            </div>
+                                        </div>
+                                    </details>
+                                    <div class="d-flex flex-wrap align-items-center mt-2" style="gap:8px">
+                                        <button type="button" class="btn btn-sm btn-success" id="btnFindProposedSources" title="Ask AI to find likely official sources for the selected jurisdictions and topics.">
+                                            <i class="fa fa-search"></i> Search for Official Sources
+                                        </button>
+                                        <span id="sourceDiscoveryStatus" class="text-muted" style="font-size:0.84em"></span>
+                                    </div>
+                                    <div id="sourceDiscoveryResultWrap" style="display:none;margin-top:8px"></div>
+                                </div>
+                            </div>
+
+                            <div id="pathManualPanel" style="display:none">
+                                <div class="border rounded p-2 mb-3" style="background:#f7fbff;border-color:#bdd2e8">
+                                    <div class="d-flex flex-wrap align-items-center" style="gap:10px">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" id="btnRunGuidedSetup" title="Create a blank source-research task list for all registered jurisdictions and current topics. Use this only when research will be completed outside this page.">
+                                            <i class="fa fa-list"></i> Create Manual Research List
+                                        </button>
+                                        <span id="setupQuickStatus" class="text-muted" style="font-size:0.84em"></span>
+                                    </div>
+                                    <div class="text-muted" style="font-size:0.82em;margin-top:6px">Optional: use this only to assign or complete research outside this page. It does not search for sources or change source records.</div>
+                                </div>
+
+                                <div id="setupAdvancedBody" style="display:none">
+                                    <div class="border rounded p-2 mb-3" style="background:#f0f8ff">
+                                        <div class="d-flex flex-wrap align-items-start justify-content-between mb-2" style="gap:12px">
+                                            <div style="flex:1">
+                                                <strong id="setupRefreshHeading" title="Refresh setup lists after topic or jurisdiction changes so this page uses your latest structure."><span class="badge badge-primary mr-1">Step 1</span><i class="fa fa-cogs"></i> Refresh Setup Lists</strong>
+                                                <small class="text-muted d-block mt-1">Run this after adding or renaming topics or jurisdictions so this page uses the latest lists.</small>
+                                            </div>
+                                        </div>
+                                        <div id="rolloutStatusWrap" class="d-flex flex-wrap align-items-end" style="gap:12px; margin-bottom:12px">
+                                            <div>
+                                                <label for="rolloutBatchProfile" class="mb-1"><strong>Worksheet Group Size:</strong></label>
+                                                <select id="rolloutBatchProfile" class="form-control form-control-sm" style="width:200px">
+                                                    <option value="75">Small (75 items/group) — easier review</option>
+                                                    <option value="150" selected>Standard (150 items/group) — balanced</option>
+                                                    <option value="250">Large (250 items/group) — faster processing</option>
                                                 </select>
+                                                <small class="text-muted d-block mt-1">Choose a size or enter a custom number:</small>
+                                                <input type="number" id="rolloutBatchCustom" class="form-control form-control-sm mt-1" placeholder="Custom size (25-5000)" min="25" max="5000" style="width:160px">
                                             </div>
-                                            <div id="srcBootstrapCountryWrap" style="display:none">
-                                                <label for="srcBootstrapCountry" class="mb-1"><strong>Country:</strong></label>
-                                                <input id="srcBootstrapCountry" class="form-control form-control-sm" style="width:120px" placeholder="us, ca, au">
-                                            </div>
-                                            <div style="min-width:360px;max-width:100%">
-                                                <label for="srcBootstrapDataset" class="mb-1"><strong>Research List:</strong></label>
-                                                <select id="srcBootstrapDataset" class="form-control form-control-sm" style="width:100%;max-width:440px">
-                                                    <option value="all_queue" selected>All jurisdictions list (ai_research_queue.csv)</option>
-                                                    <option value="us_queue">US-only list (us_source_research_queue.csv)</option>
-                                                </select>
+                                            <div>
+                                                <button class="btn btn-sm btn-outline-primary" id="btnRegenerateRollout" title="Refresh setup lists using the latest topics and jurisdictions. Requires system permission.">
+                                                    <i class="fa fa-refresh"></i> Refresh Setup Lists
+                                                </button>
                                             </div>
                                         </div>
-                                        <small class="text-muted d-block mt-1">The selected list contains one jurisdiction/topic task per row, with fields for a source citation and source web address.</small>
-                                        <div id="srcBootstrapSelectedWrap" style="display:none;margin-top:10px">
-                                            <label for="srcBootstrapJurisdictions" class="mb-1"><strong>Jurisdictions:</strong></label>
-                                            <textarea id="srcBootstrapJurisdictions" class="form-control form-control-sm" rows="2" placeholder="us/ca, us/nv, us/fl"></textarea>
-                                            <small class="text-muted">Use commas, spaces, or new lines between jurisdiction keys.</small>
+                                    </div>
+
+                                    <div class="border rounded p-2 mb-3" style="background:#f8fcff">
+                                        <div class="d-flex flex-wrap align-items-start justify-content-between mb-2" style="gap:12px">
+                                            <div style="flex:1">
+                                                <strong title="Optional. Create smaller worksheet groups when one or more people will research sources outside this page."><span class="badge badge-primary mr-1">Step 2 (Optional)</span><i class="fa fa-cubes"></i> Prepare Research Worksheets</strong>
+                                                <small class="text-muted d-block mt-1">Use only when assigning source research to people outside this page.</small>
+                                            </div>
                                         </div>
-                                        <div class="d-flex flex-wrap align-items-center" style="gap:8px;margin-top:10px">
-                                            <button type="button" class="btn btn-sm btn-outline-primary" id="btnPreviewSourceBootstrap" title="Preview source details supplied in the selected research worksheet before saving.">
-                                                <i class="fa fa-search"></i> Preview Worksheet Imports
+                                        <div class="d-flex flex-wrap align-items-center" style="gap:10px">
+                                            <button class="btn btn-sm btn-outline-info" id="btnBuildSourceBatches" title="Optional. Create US research worksheets from the main research list when one or more people will gather sources outside this page.">
+                                                <i class="fa fa-cubes"></i> Prepare Research Worksheets
                                             </button>
-                                            <button type="button" class="btn btn-sm btn-primary" id="btnApplySourceBootstrap" title="Save the previewed source changes for the selected jurisdictions." disabled>
-                                                <i class="fa fa-download"></i> Apply Changes
-                                            </button>
-                                            <span id="srcBootstrapStatus" class="text-muted" style="font-size:0.84em"></span>
                                         </div>
-                                        <small class="text-muted d-block mt-2">This imports source details entered in research worksheets. Sources added automatically by <strong>Find Proposed Sources</strong> are already saved and do not appear here.</small>
-                                        <div id="srcBootstrapResultWrap" class="text-muted" style="font-size:0.85em;margin-top:8px;display:none"></div>
+                                        <div class="text-muted" style="font-size:0.82em;margin-top:8px">
+                                            Worksheets are smaller grouped lists for assignment. Use this only when assigning research to others.
+                                        </div>
+                                    </div>
+                                    <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
+                                        <div class="d-flex align-items-center" style="gap:10px;cursor:pointer" onclick="_toggleSourceBootstrapSetup()">
+                                            <i class="fa fa-caret-down" id="sourceBootstrapCaret" style="font-size:1.2em;color:#1f5d8f;background:#eef5fc;border:1px solid #c4d9ee;border-radius:4px;padding:2px 7px;line-height:1"></i>
+                                            <div style="flex:1">
+                                                <strong id="setupLoadSourcesHeading" title="Preview and import source details entered in a manual research worksheet."><i class="fa fa-wrench"></i> Import Worksheet Sources</strong>
+                                                <small class="text-muted d-block mt-1">Use only after someone has entered citations and links in a manual research worksheet. Preview the imports, then save the approved updates.</small>
+                                            </div>
+                                        </div>
+                                        <div id="sourceBootstrapBody" style="margin-top:10px">
+                                            <div class="d-flex flex-wrap align-items-end" style="gap:12px">
+                                                <div>
+                                                    <label for="srcBootstrapScopeMode" class="mb-1"><strong>Where To Apply:</strong></label>
+                                                    <select id="srcBootstrapScopeMode" class="form-control form-control-sm" style="width:220px">
+                                                        <option value="all" selected>All jurisdictions in list</option>
+                                                        <option value="country">One country</option>
+                                                        <option value="selected">Selected jurisdictions</option>
+                                                        <option value="missing_only">Only jurisdictions with no sources yet</option>
+                                                    </select>
+                                                </div>
+                                                <div id="srcBootstrapCountryWrap" style="display:none">
+                                                    <label for="srcBootstrapCountry" class="mb-1"><strong>Country:</strong></label>
+                                                    <input id="srcBootstrapCountry" class="form-control form-control-sm" style="width:120px" placeholder="us, ca, au">
+                                                </div>
+                                                <div style="min-width:360px;max-width:100%">
+                                                    <label for="srcBootstrapDataset" class="mb-1"><strong>Research List:</strong></label>
+                                                    <select id="srcBootstrapDataset" class="form-control form-control-sm" style="width:100%;max-width:440px">
+                                                        <option value="all_queue" selected>All jurisdictions list (ai_research_queue.csv)</option>
+                                                        <option value="us_queue">US-only list (us_source_research_queue.csv)</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <small class="text-muted d-block mt-1">The selected list contains one jurisdiction/topic task per row, with fields for a source citation and source web address.</small>
+                                            <div id="srcBootstrapSelectedWrap" style="display:none;margin-top:10px">
+                                                <label for="srcBootstrapJurisdictions" class="mb-1"><strong>Jurisdictions:</strong></label>
+                                                <textarea id="srcBootstrapJurisdictions" class="form-control form-control-sm" rows="2" placeholder="us/ca, us/nv, us/fl"></textarea>
+                                                <small class="text-muted">Use commas, spaces, or new lines between jurisdiction keys.</small>
+                                            </div>
+                                            <div class="d-flex flex-wrap align-items-center" style="gap:8px;margin-top:10px">
+                                                <button type="button" class="btn btn-sm btn-outline-primary" id="btnPreviewSourceBootstrap" title="Preview source details supplied in the selected research worksheet before saving.">
+                                                    <i class="fa fa-search"></i> Preview Worksheet Imports
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-primary" id="btnApplySourceBootstrap" title="Save the previewed source changes for the selected jurisdictions." disabled>
+                                                    <i class="fa fa-download"></i> Apply Changes
+                                                </button>
+                                                <span id="srcBootstrapStatus" class="text-muted" style="font-size:0.84em"></span>
+                                            </div>
+                                            <small class="text-muted d-block mt-2">This imports source details entered in research worksheets. Sources added automatically by <strong>Find Proposed Sources</strong> are already saved and do not appear here.</small>
+                                            <div id="srcBootstrapResultWrap" class="text-muted" style="font-size:0.85em;margin-top:8px;display:none"></div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -2241,6 +2291,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         This keeps the registry and the legal-package content folders in sync —
         no orphaned folders for jurisdictions the profile form cannot select.
     -->
+    <div class="modal fade" id="discoveryScopePickerModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="discoveryPickerTitle">Select</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex flex-wrap align-items-center mb-2" style="gap:8px">
+                        <input type="text" id="discoveryPickerFilter" class="form-control form-control-sm" style="max-width:260px" placeholder="Filter by name or key…">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="discoveryPickerSelectAll">Select all shown</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="discoveryPickerClearAll">Clear all</button>
+                        <span id="discoveryPickerCount" class="text-muted ml-auto" style="font-size:0.85em"></span>
+                    </div>
+                    <div id="discoveryPickerBody" style="max-height:60vh;overflow:auto"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="discoveryPickerApply">Use selection</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="addJurisdictionModal" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -3041,6 +3115,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             };
         }
 
+        // Server-side per-admin preferences, delivered piggybacked on getReviewStatus
+        // so restoring a draft costs no extra round trip. See saveAdminPref action.
+        let _serverAdminPrefs = {};
+
+        async function _saveServerAdminPref(name, value) {
+            try {
+                await call('saveAdminPref', {
+                    name,
+                    value
+                });
+            } catch (_) {
+                // Best-effort: a failed save just means the draft won't survive a reload.
+            }
+        }
+
         async function loadReviewStatus() {
             const refreshStatus = document.getElementById('reviewRefreshStatus');
             if (refreshStatus) {
@@ -3051,6 +3140,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             try {
                 const data = await call('getReviewStatus', _reviewStatusFilterParams());
                 _reviewRows = data.rows || [];
+                _serverAdminPrefs = data.admin_prefs || {};
                 renderReviewBanner(data.rows);
                 renderReviewTable(data.rows);
                 populateJurisdictionDropdowns(data.rows);
@@ -3657,7 +3747,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             // Sources tab: render accordion.
             renderSourcesAccordion();
+
+            if (!_discoveryScopeInitialized) {
+                _discoveryScopeInitialized = true;
+                _discoveryWireScopeControls();
+                _discoveryRestoreSelection();
+                // Needed so the "all topics" estimate can show a real count before the picker is opened.
+                _discoveryLoadTopicCatalog().then(_discoveryRenderSummary).catch(() => {});
+                _discoveryLoadPresets();
+                _discoveryLoadScopes();
+            } else {
+                _discoveryRenderSummary();
+            }
         }
+
+        let _discoveryScopeInitialized = false;
 
         let _allJurisdictions = [];
         // Per-jurisdiction state: { rules, sources, openInDOM } keyed by jurisdiction
@@ -8176,8 +8280,31 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             btn.textContent = open ? 'Hide Setup' : 'Show Setup';
         }
 
+        function _hasHiddenAncestor(el) {
+            let node = el && el.parentElement;
+            while (node) {
+                if (getComputedStyle(node).display === 'none') return true;
+                node = node.parentElement;
+            }
+            return false;
+        }
+
         function _slideSetupPanel(body, expand, duration = 250) {
             if (!body) return;
+
+            // scrollHeight reads 0 while an ancestor panel is hidden (for example the research
+            // path this panel belongs to is not the selected one), which would set an inline
+            // height of 0px with no property change to end the transition — leaving the panel
+            // stuck collapsed even after the ancestor becomes visible. Skip the animation and
+            // let it size naturally once that happens.
+            if (_hasHiddenAncestor(body)) {
+                body.style.transition = '';
+                body.style.overflow = '';
+                body.style.height = '';
+                body.style.display = expand ? 'block' : 'none';
+                return;
+            }
+
             body.style.transition = 'none';
             body.style.overflow = 'hidden';
 
@@ -8250,7 +8377,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const setupBody = document.getElementById('sourcesSetupBody');
             const isOpen = !!setupBody && setupBody.style.display !== 'none';
             _toggleSourcesSetupSection(!isOpen);
+            // Import Worksheet Sources lives under the manual research path.
+            const manualRadio = document.getElementById('pathRadioManual');
+            if (manualRadio && !manualRadio.checked) {
+                manualRadio.checked = true;
+                _applySourceResearchPath('manual', true);
+            }
             if (!isOpen) {
+                _toggleSetupAdvanced(true);
                 _toggleSourceBootstrapSetup(true);
             }
             const setupSection = document.getElementById('sourcesManagementSections');
@@ -8275,6 +8409,32 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             _syncSourceSetupQuickToggleLabel();
         }
+
+        // Only one research path's tools are shown at a time; the other animates
+        // closed so its controls do not clutter the page while unused.
+        function _applySourceResearchPath(path, skipPersist = false) {
+            const isManual = path === 'manual';
+            const searchPanel = document.getElementById('pathSearchPanel');
+            const manualPanel = document.getElementById('pathManualPanel');
+            if (searchPanel) _slideSetupPanel(searchPanel, !isManual);
+            if (manualPanel) _slideSetupPanel(manualPanel, isManual);
+            if (!skipPersist) _setAdminPref('sourceResearchPath', path);
+        }
+
+        document.querySelectorAll('input[name="sourceResearchPath"]').forEach(el => {
+            el.addEventListener('change', () => _applySourceResearchPath(el.value));
+        });
+        (function _restoreSourceResearchPath() {
+            const stored = _getAdminPref('sourceResearchPath', 'search');
+            const path = stored === 'manual' ? 'manual' : 'search';
+            const radio = document.getElementById(path === 'manual' ? 'pathRadioManual' : 'pathRadioSearch');
+            if (radio) radio.checked = true;
+            // No animation on initial load; jump straight to the persisted state.
+            const searchPanel = document.getElementById('pathSearchPanel');
+            const manualPanel = document.getElementById('pathManualPanel');
+            if (searchPanel) searchPanel.style.display = path === 'manual' ? 'none' : 'block';
+            if (manualPanel) manualPanel.style.display = path === 'manual' ? 'block' : 'none';
+        })();
 
         function _sourceBootstrapScopePayload() {
             const scopeMode = String(document.getElementById('srcBootstrapScopeMode')?.value || 'all').trim();
@@ -8600,8 +8760,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const stored = _sourceDiscoveryLastResult();
             if (!stored) return false;
             _toggleSourcesSetupSection(true);
-            document.getElementById('sourceDiscoveryJurisdictions').value = (stored.jurisdictions || []).join(', ');
-            document.getElementById('sourceDiscoveryTopics').value = (stored.topic_keys || []).join(', ');
+            _discoveryApplySelection(stored.jurisdictions || [], stored.topic_keys || []);
             _renderSourceDiscoveryResults(stored.data);
             await _screenSourceDiscoveryDuplicates(stored.jurisdictions || [], stored.data.layer || 'system');
             setTimeout(() => document.getElementById('sourceDiscoveryResultWrap')?.scrollIntoView({
@@ -8723,17 +8882,472 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ' onclick="return _stopSourceDiscovery()">' + stopLabel + '</button>';
         }
 
+        // ---- Source-discovery scope pickers -------------------------------------
+        // Selection is the single source of truth; the Advanced textareas are kept in
+        // sync both ways so a saved scope can never disagree with what the run uses.
+        let _discoverySelection = {
+            jurisdictions: [],
+            topics: []
+        };
+        let _discoveryTopicCatalog = null;
+        let _discoveryPickerMode = '';
+        let _discoveryPickerDraft = new Set();
+
+        function _discoveryJurisdictionCatalog() {
+            // Built from the review rows already loaded for the Sources/Review tabs, so the
+            // picker shows the same jurisdictions (and status) without another round trip.
+            const seen = new Set();
+            return (Array.isArray(_reviewRows) ? _reviewRows : []).reduce((acc, r) => {
+                const key = String(r.jurisdiction || '').trim();
+                if (!key || seen.has(key)) return acc;
+                seen.add(key);
+                acc.push({
+                    key,
+                    group: String(r.country_label || '').trim() || (key.split('/')[0] || 'Other').toUpperCase(),
+                    label: String(r.region_label || r.jurisdiction_label || key).trim(),
+                    status: String(r.status || '').trim(),
+                    sourceCount: Number(r.source_count || 0),
+                    lastVerified: r.last_verified || '',
+                });
+                return acc;
+            }, []);
+        }
+
+        async function _discoveryLoadTopicCatalog() {
+            if (_discoveryTopicCatalog) return _discoveryTopicCatalog;
+            const data = await call('getCoverageMatrix');
+            const seen = new Set();
+            _discoveryTopicCatalog = (data && Array.isArray(data.matrix) ? data.matrix : [])
+                .map(row => ({
+                    key: String(row.topic_key || '').trim(),
+                    category: String(row.category || '').trim(),
+                    sub: String(row.sub || '').trim(),
+                    description: String(row.description || '').trim(),
+                }))
+                .filter(t => {
+                    if (!t.key || seen.has(t.key)) return false;
+                    seen.add(t.key);
+                    return true;
+                });
+            return _discoveryTopicCatalog;
+        }
+
+        function _discoverySaveSelection() {
+            // Server-side so setup can span devices and sessions; see _serverAdminPrefs.
+            _saveServerAdminPref('sourceDiscoveryScope', {
+                jurisdictions: _discoverySelection.jurisdictions,
+                topics: _discoverySelection.topics,
+            });
+        }
+
+        function _discoverySyncAdvancedFields() {
+            const jEl = document.getElementById('sourceDiscoveryJurisdictions');
+            const tEl = document.getElementById('sourceDiscoveryTopics');
+            if (jEl) jEl.value = _discoverySelection.jurisdictions.join(', ');
+            if (tEl) tEl.value = _discoverySelection.topics.join(', ');
+        }
+
+        function _discoveryRenderSummary() {
+            const jWrap = document.getElementById('discoveryJurisdictionSummary');
+            const tWrap = document.getElementById('discoveryTopicSummary');
+            const estWrap = document.getElementById('discoveryScopeEstimate');
+            const jCount = _discoverySelection.jurisdictions.length;
+            const tCount = _discoverySelection.topics.length;
+
+            if (jWrap) {
+                jWrap.innerHTML = jCount === 0 ?
+                    '<span class="text-danger">None selected — choose at least one.</span>' :
+                    '<span class="text-dark">' + jCount + ' selected:</span> <span class="text-muted">' +
+                    escapeHtml(_discoverySelection.jurisdictions.slice(0, 6).join(', ')) +
+                    (jCount > 6 ? ', +' + (jCount - 6) + ' more' : '') + '</span>';
+            }
+            if (tWrap) {
+                tWrap.innerHTML = tCount === 0 ?
+                    '<span class="text-muted">All Topic/Subtopics.</span>' :
+                    '<span class="text-dark">' + tCount + ' selected:</span> <span class="text-muted">' +
+                    escapeHtml(_discoverySelection.topics.slice(0, 4).join(', ')) +
+                    (tCount > 4 ? ', +' + (tCount - 4) + ' more' : '') + '</span>';
+            }
+            if (estWrap) {
+                const topicsPerRun = tCount > 0 ? tCount :
+                    (_discoveryTopicCatalog ? _discoveryTopicCatalog.length : 0);
+                if (jCount === 0 || topicsPerRun === 0) {
+                    estWrap.innerHTML = '';
+                } else {
+                    const searches = jCount * topicsPerRun;
+                    // Rough planning figure only; actual pace depends on provider latency.
+                    const mins = Math.max(1, Math.round(searches * 8 / 60));
+                    const heavy = searches > 200;
+                    estWrap.innerHTML = '<span class="' + (heavy ? 'text-warning' : 'text-muted') + '">' +
+                        '<i class="fa fa-calculator"></i> ' + jCount + ' jurisdiction' + (jCount === 1 ? '' : 's') +
+                        ' × ' + topicsPerRun + ' topic' + (topicsPerRun === 1 ? '' : 's') +
+                        ' = <strong>' + searches + '</strong> searches (roughly ' + mins + ' min)' +
+                        (heavy ? '. That is a long run — you can stop it partway and keep what was found.' : '') +
+                        '</span>';
+                }
+            }
+        }
+
+        function _discoveryApplySelection(jurisdictions, topics, options = {}) {
+            _discoverySelection.jurisdictions = Array.from(new Set(jurisdictions.filter(Boolean)));
+            _discoverySelection.topics = Array.from(new Set(topics.filter(Boolean)));
+            _discoverySyncAdvancedFields();
+            _discoveryRenderSummary();
+            if (options.save !== false) _discoverySaveSelection();
+        }
+
+        async function _discoveryRestoreSelection() {
+            const stored = _serverAdminPrefs && _serverAdminPrefs.sourceDiscoveryScope;
+            if (!stored || typeof stored !== 'object') {
+                _discoveryRenderSummary();
+                return;
+            }
+            const savedJ = Array.isArray(stored.jurisdictions) ? stored.jurisdictions.map(String) : [];
+            const savedT = Array.isArray(stored.topics) ? stored.topics.map(String) : [];
+
+            const knownJ = new Set(_discoveryJurisdictionCatalog().map(j => String(j.key)));
+            let knownT = null;
+            if (savedT.length) {
+                try {
+                    knownT = new Set((await _discoveryLoadTopicCatalog()).map(t => t.key));
+                } catch (_) {
+                    knownT = null; // Leave topics untouched if the catalog cannot be read.
+                }
+            }
+
+            const keptJ = knownJ.size ? savedJ.filter(k => knownJ.has(k)) : savedJ;
+            const keptT = knownT ? savedT.filter(k => knownT.has(k)) : savedT;
+            const dropped = (savedJ.length - keptJ.length) + (savedT.length - keptT.length);
+
+            _discoveryApplySelection(keptJ, keptT, {
+                save: dropped > 0
+            });
+            if (dropped > 0) {
+                const status = document.getElementById('sourceDiscoveryStatus');
+                if (status) {
+                    status.className = 'text-warning';
+                    status.textContent = dropped + ' saved selection' + (dropped === 1 ? '' : 's') +
+                        ' no longer exist and were removed from your saved scope.';
+                }
+            }
+        }
+
+        function _discoveryPickerRows() {
+            if (_discoveryPickerMode === 'jurisdictions') {
+                return _discoveryJurisdictionCatalog().map(j => ({
+                    key: j.key,
+                    group: j.group,
+                    label: j.label,
+                    note: (j.sourceCount ? j.sourceCount + ' source' + (j.sourceCount === 1 ? '' : 's') : 'no sources yet') +
+                        (j.status ? ' · ' + j.status.replace(/_/g, ' ') : ''),
+                }));
+            }
+            return (_discoveryTopicCatalog || []).map(t => ({
+                key: t.key,
+                group: t.category || 'Other',
+                label: t.sub || t.key,
+                note: t.description || '',
+            }));
+        }
+
+        function _discoveryPickerRender() {
+            const body = document.getElementById('discoveryPickerBody');
+            const countEl = document.getElementById('discoveryPickerCount');
+            const filter = (document.getElementById('discoveryPickerFilter').value || '').trim().toLowerCase();
+            if (!body) return;
+
+            const groups = new Map();
+            _discoveryPickerRows().forEach(row => {
+                if (filter && !(row.key + ' ' + row.label + ' ' + (row.note || '')).toLowerCase().includes(filter)) return;
+                if (!groups.has(row.group)) groups.set(row.group, []);
+                groups.get(row.group).push(row);
+            });
+
+            if (groups.size === 0) {
+                body.innerHTML = '<div class="text-muted">Nothing matches that filter.</div>';
+            } else {
+                let h = '';
+                groups.forEach((rows, group) => {
+                    const groupId = 'dpg-' + group.replace(/[^a-z0-9]/gi, '-');
+                    h += '<div class="mb-3">' +
+                        '<label class="mb-1" style="font-weight:600">' +
+                        '<input type="checkbox" class="dp-group" data-group="' + escapeHtml(group) + '" id="' + groupId + '"> ' +
+                        escapeHtml(group) + ' <span class="text-muted" style="font-weight:400">(' + rows.length + ')</span>' +
+                        '</label><div style="padding-left:18px">';
+                    rows.forEach(row => {
+                        h += '<div><label class="mb-1" style="font-weight:400">' +
+                            '<input type="checkbox" class="dp-item" data-group="' + escapeHtml(group) + '" value="' + escapeHtml(row.key) + '"' +
+                            (_discoveryPickerDraft.has(row.key) ? ' checked' : '') + '> ' +
+                            escapeHtml(row.label) + ' <code class="text-muted">' + escapeHtml(row.key) + '</code>' +
+                            (row.note ? ' <span class="text-muted">— ' + escapeHtml(row.note) + '</span>' : '') +
+                            '</label></div>';
+                    });
+                    h += '</div></div>';
+                });
+                body.innerHTML = h;
+            }
+
+            body.querySelectorAll('.dp-item').forEach(el => {
+                el.addEventListener('change', () => {
+                    if (el.checked) _discoveryPickerDraft.add(el.value);
+                    else _discoveryPickerDraft.delete(el.value);
+                    _discoveryPickerRefreshGroupStates();
+                    _discoveryPickerUpdateCount();
+                });
+            });
+            body.querySelectorAll('.dp-group').forEach(el => {
+                el.addEventListener('change', () => {
+                    body.querySelectorAll('.dp-item[data-group="' + CSS.escape(el.dataset.group) + '"]').forEach(item => {
+                        item.checked = el.checked;
+                        if (el.checked) _discoveryPickerDraft.add(item.value);
+                        else _discoveryPickerDraft.delete(item.value);
+                    });
+                    _discoveryPickerRefreshGroupStates();
+                    _discoveryPickerUpdateCount();
+                });
+            });
+
+            _discoveryPickerRefreshGroupStates();
+            _discoveryPickerUpdateCount();
+            if (countEl) countEl.title = 'Selection is kept when you close and reopen this page.';
+        }
+
+        function _discoveryPickerRefreshGroupStates() {
+            const body = document.getElementById('discoveryPickerBody');
+            if (!body) return;
+            body.querySelectorAll('.dp-group').forEach(groupEl => {
+                const items = Array.from(body.querySelectorAll('.dp-item[data-group="' + CSS.escape(groupEl.dataset.group) + '"]'));
+                const checked = items.filter(i => i.checked).length;
+                groupEl.checked = items.length > 0 && checked === items.length;
+                groupEl.indeterminate = checked > 0 && checked < items.length;
+            });
+        }
+
+        function _discoveryPickerUpdateCount() {
+            const countEl = document.getElementById('discoveryPickerCount');
+            if (!countEl) return;
+            const n = _discoveryPickerDraft.size;
+            countEl.textContent = n === 0 ?
+                (_discoveryPickerMode === 'topics' ? 'None selected — the run will cover all Topic/Subtopics.' : 'None selected') :
+                n + ' selected';
+        }
+
+        async function _discoveryOpenPicker(mode) {
+            _discoveryPickerMode = mode;
+            const title = document.getElementById('discoveryPickerTitle');
+            const filterEl = document.getElementById('discoveryPickerFilter');
+            if (filterEl) filterEl.value = '';
+
+            if (mode === 'topics') {
+                if (title) title.textContent = 'Select Topic/Subtopics';
+                try {
+                    await _discoveryLoadTopicCatalog();
+                } catch (e) {
+                    alert('Unable to load the Topic/Subtopic list: ' + (e && e.message ? e.message : String(e)));
+                    return;
+                }
+                _discoveryPickerDraft = new Set(_discoverySelection.topics);
+            } else {
+                if (title) title.textContent = 'Select Jurisdictions';
+                if (_discoveryJurisdictionCatalog().length === 0) {
+                    alert('The jurisdiction list is still loading. Try again in a moment.');
+                    return;
+                }
+                _discoveryPickerDraft = new Set(_discoverySelection.jurisdictions);
+            }
+
+            _discoveryPickerRender();
+            $('#discoveryScopePickerModal').modal('show');
+        }
+
+        let _discoveryGapPresets = null;
+        let _discoveryScopes = [];
+
+        async function _discoveryLoadPresets(force = false) {
+            const wrap = document.getElementById('discoveryPresetButtons');
+            if (!wrap) return;
+            if (_discoveryGapPresets && !force) return _discoveryRenderPresets();
+            wrap.innerHTML = '<span class="text-muted">loading…</span>';
+            try {
+                const data = await call('getSourceCoverageGaps', {
+                    layer: document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system'
+                });
+                _discoveryGapPresets = data && data.presets ? data.presets : {};
+                _discoveryRenderPresets();
+            } catch (e) {
+                wrap.innerHTML = '<span class="text-danger">Quick picks unavailable: ' +
+                    escapeHtml(e && e.message ? e.message : String(e)) + '</span>';
+            }
+        }
+
+        function _discoveryRenderPresets() {
+            const wrap = document.getElementById('discoveryPresetButtons');
+            if (!wrap || !_discoveryGapPresets) return;
+            const keys = Object.keys(_discoveryGapPresets);
+            if (!keys.length) {
+                wrap.innerHTML = '<span class="text-muted">none available</span>';
+                return;
+            }
+            wrap.innerHTML = keys.map(key => {
+                const p = _discoveryGapPresets[key];
+                const pairs = Number(p.pair_count || 0);
+                const disabled = pairs === 0 ? ' disabled' : '';
+                const title = pairs === 0 ? 'Nothing currently matches this.' :
+                    'Selects ' + (p.jurisdictions || []).length + ' jurisdiction(s) and ' +
+                    (p.topics || []).length + ' topic(s), covering ' + pairs + ' gap(s).';
+                return '<button type="button" class="btn btn-sm btn-outline-info mr-1 mb-1"' + disabled +
+                    ' title="' + escapeHtml(title) + '" onclick="return _discoveryApplyPreset(\'' + key + '\')">' +
+                    escapeHtml(String(p.label || key)) + ' <span class="badge badge-light">' + pairs + '</span></button>';
+            }).join('');
+        }
+
+        function _discoveryApplyPreset(key) {
+            const preset = _discoveryGapPresets && _discoveryGapPresets[key];
+            if (!preset) return false;
+            _discoveryApplySelection(preset.jurisdictions || [], preset.topics || []);
+            const status = document.getElementById('sourceDiscoveryStatus');
+            if (status) {
+                status.className = 'text-muted';
+                status.textContent = 'Selected "' + String(preset.label || key) + '". A run covers every selected ' +
+                    'jurisdiction against every selected topic, so it may include some pairs that already have a source.';
+            }
+            return false;
+        }
+
+        function _discoveryRenderScopeList() {
+            const sel = document.getElementById('discoveryScopeSelect');
+            if (!sel) return;
+            const current = sel.value;
+            sel.innerHTML = '<option value="">— none —</option>' + _discoveryScopes.map(s =>
+                '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.name) + '</option>').join('');
+            if (current && _discoveryScopes.some(s => s.id === current)) sel.value = current;
+            _discoveryRenderScopeMeta();
+        }
+
+        function _discoveryRenderScopeMeta() {
+            const sel = document.getElementById('discoveryScopeSelect');
+            const meta = document.getElementById('discoveryScopeMeta');
+            if (!sel || !meta) return;
+            const scope = _discoveryScopes.find(s => s.id === sel.value);
+            meta.textContent = scope ?
+                (scope.jurisdictions.length + ' jurisdictions, ' + scope.topics.length + ' topics · last saved ' +
+                    (fmtDateText(scope.updated_at) || '—') + ' by ' + (scope.updated_by_label || 'unknown')) : '';
+        }
+
+        async function _discoveryLoadScopes() {
+            try {
+                const data = await call('listDiscoveryScopes');
+                _discoveryScopes = Array.isArray(data.scopes) ? data.scopes : [];
+                _discoveryRenderScopeList();
+            } catch (_) {
+                // Saved scopes are optional; the picker still works without them.
+            }
+        }
+
+        function _discoveryWireScopeControls() {
+            document.getElementById('btnSelectDiscoveryJurisdictions')
+                ?.addEventListener('click', () => _discoveryOpenPicker('jurisdictions'));
+            document.getElementById('btnSelectDiscoveryTopics')
+                ?.addEventListener('click', () => _discoveryOpenPicker('topics'));
+            document.getElementById('discoveryScopeSelect')
+                ?.addEventListener('change', _discoveryRenderScopeMeta);
+            document.getElementById('btnLoadDiscoveryScope')?.addEventListener('click', () => {
+                const sel = document.getElementById('discoveryScopeSelect');
+                const scope = _discoveryScopes.find(s => s.id === (sel && sel.value));
+                if (!scope) return;
+                _discoveryApplySelection(scope.jurisdictions || [], scope.topics || []);
+            });
+            document.getElementById('btnSaveDiscoveryScope')?.addEventListener('click', async () => {
+                if (!_discoverySelection.jurisdictions.length && !_discoverySelection.topics.length) {
+                    alert('Select something before saving a scope.');
+                    return;
+                }
+                const sel = document.getElementById('discoveryScopeSelect');
+                const existing = _discoveryScopes.find(s => s.id === (sel && sel.value));
+                const name = prompt('Name for this saved scope:', existing ? existing.name : '');
+                if (name === null || !name.trim()) return;
+                // Reuse the id only when the name is unchanged, so renaming creates a new scope
+                // instead of silently overwriting a colleague's saved selection.
+                const reuseId = existing && existing.name === name.trim() ? existing.id : '';
+                try {
+                    const data = await call('saveDiscoveryScope', {
+                        id: reuseId,
+                        name: name.trim(),
+                        jurisdictions: _discoverySelection.jurisdictions,
+                        topics: _discoverySelection.topics,
+                    });
+                    _discoveryScopes = Array.isArray(data.scopes) ? data.scopes : _discoveryScopes;
+                    _discoveryRenderScopeList();
+                    if (sel && data.scope) sel.value = data.scope.id;
+                    _discoveryRenderScopeMeta();
+                } catch (e) {
+                    alert('Unable to save the scope: ' + (e && e.message ? e.message : String(e)));
+                }
+            });
+            document.getElementById('btnDeleteDiscoveryScope')?.addEventListener('click', async () => {
+                const sel = document.getElementById('discoveryScopeSelect');
+                const scope = _discoveryScopes.find(s => s.id === (sel && sel.value));
+                if (!scope) return;
+                if (!confirm('Delete the saved scope "' + scope.name + '"?\n\nOther admins share these saved scopes.')) return;
+                try {
+                    const data = await call('deleteDiscoveryScope', {
+                        id: scope.id
+                    });
+                    _discoveryScopes = Array.isArray(data.scopes) ? data.scopes : [];
+                    _discoveryRenderScopeList();
+                } catch (e) {
+                    alert('Unable to delete the scope: ' + (e && e.message ? e.message : String(e)));
+                }
+            });
+            document.getElementById('discoveryPickerFilter')
+                ?.addEventListener('input', _discoveryPickerRender);
+            document.getElementById('discoveryPickerSelectAll')?.addEventListener('click', () => {
+                document.querySelectorAll('#discoveryPickerBody .dp-item').forEach(el => {
+                    el.checked = true;
+                    _discoveryPickerDraft.add(el.value);
+                });
+                _discoveryPickerRefreshGroupStates();
+                _discoveryPickerUpdateCount();
+            });
+            document.getElementById('discoveryPickerClearAll')?.addEventListener('click', () => {
+                _discoveryPickerDraft.clear();
+                _discoveryPickerRender();
+            });
+            document.getElementById('discoveryPickerApply')?.addEventListener('click', () => {
+                const picked = Array.from(_discoveryPickerDraft).sort();
+                if (_discoveryPickerMode === 'topics') {
+                    _discoveryApplySelection(_discoverySelection.jurisdictions, picked);
+                } else {
+                    _discoveryApplySelection(picked, _discoverySelection.topics);
+                }
+                $('#discoveryScopePickerModal').modal('hide');
+            });
+
+            // Manual edits in the Advanced fields become the selection, so the two never diverge.
+            ['sourceDiscoveryJurisdictions', 'sourceDiscoveryTopics'].forEach(id => {
+                document.getElementById(id)?.addEventListener('change', () => {
+                    _discoveryApplySelection(
+                        _splitDiscoveryInput('sourceDiscoveryJurisdictions'),
+                        _splitDiscoveryInput('sourceDiscoveryTopics')
+                    );
+                });
+            });
+        }
+
         const btnFindProposedSources = document.getElementById('btnFindProposedSources');
         if (btnFindProposedSources) {
             btnFindProposedSources.addEventListener('click', async () => {
-                const jurisdictions = _splitDiscoveryInput('sourceDiscoveryJurisdictions');
-                const topicKeys = _splitDiscoveryInput('sourceDiscoveryTopics');
+                const jurisdictions = _discoverySelection.jurisdictions.slice();
+                const topicKeys = _discoverySelection.topics.slice();
                 const status = document.getElementById('sourceDiscoveryStatus');
                 const resultWrap = document.getElementById('sourceDiscoveryResultWrap');
                 const progressId = 'sd_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
                 let progressTimer = null;
                 if (!jurisdictions.length) {
-                    if (status) status.textContent = 'Enter at least one jurisdiction before searching.';
+                    if (status) {
+                        status.className = 'text-danger';
+                        status.textContent = 'Choose at least one jurisdiction before searching.';
+                    }
                     return;
                 }
 
@@ -8793,6 +9407,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     _sourceDiscoveryStopRequested = false;
                     btnFindProposedSources.disabled = false;
                     btnFindProposedSources.innerHTML = originalHtml;
+                    _discoveryLoadPresets(true); // Coverage changed, so the gap counts are now stale.
                 }
             });
         }
