@@ -1,5 +1,9 @@
 # Docker Deployment Architecture (Draft)
 
+> **Superseded by `Deployment_Guide.md`.** That document reflects what was actually built
+> (single `web` image with the full toolchain, native MySQL, no `convert`/`scheduler`
+> split). Kept here for historical context only.
+
 This draft is a practical plan for packaging and deploying the app in a repeatable way.
 It is written for a beginner audience and is intended to guide implementation later.
 

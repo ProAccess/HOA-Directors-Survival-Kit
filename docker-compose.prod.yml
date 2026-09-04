@@ -1,0 +1,48 @@
+# Production profile for a single-VPS deployment (see docs_factory/Documentation/Deployment_Guide.md).
+#
+# Differs from the dev docker-compose.yml on purpose:
+# - No `db` service: the VPS already runs native MySQL 8.0 on 127.0.0.1:3306;
+#   containerizing a second MySQL would duplicate/orphan data.
+# - network_mode: host: lets the container reach that native MySQL at 127.0.0.1
+#   without host.docker.internal/extra_hosts plumbing, and exposes port 80 directly.
+# - Bind-mounts the live repo root (same path deploy.sh rsyncs into) instead of
+#   baking code into the image, so the existing rsync deploy workflow is unchanged;
+#   this image only replaces what runs PHP/Apache/R, not how code gets onto the box.
+#
+# Usage on the VPS (from /var/www/html):
+#   docker compose -f docker-compose.prod.yml build
+#   docker compose -f docker-compose.prod.yml up -d
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: hoa_web
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      DB_HOST: ${DB_HOST:-127.0.0.1}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      APP_URL: ${APP_URL:-}
+      AI_PROVIDER: ${AI_PROVIDER:-anthropic}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-claude-sonnet-4-6}
+      AI_PROMPT_VERSION: ${AI_PROMPT_VERSION:-1.0}
+      AI_SOFT_BUDGET_ALERT_USD: ${AI_SOFT_BUDGET_ALERT_USD:-10.0}
+      AI_API_BASE: ${AI_API_BASE:-https://api.anthropic.com/v1}
+      AI_TIMEOUT_SECS: ${AI_TIMEOUT_SECS:-45}
+    volumes:
+      - ./:/var/www/html
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/index.php"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

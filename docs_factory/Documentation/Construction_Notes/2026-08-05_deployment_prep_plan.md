@@ -2,6 +2,11 @@
 
 Date: 2026-08-05
 
+> For the current, non-chronological reference (architecture, day-to-day deploy steps,
+> backups, troubleshooting), see `../Deployment_Guide.md`. This file is the historical log
+> of how that setup was reached — update `Deployment_Guide.md` for current state, keep
+> appending here only for further historical record.
+
 ## Purpose
 
 Working plan for moving the HOA Directors' Survival Kit from local MAMP development
@@ -367,7 +372,6 @@ rsync -avzn --delete \
 ```
 
 2. Deploy (real sync):
-
 3. Optional canonical author seed sync (`authorfiles/1` only):
 
 ```bash

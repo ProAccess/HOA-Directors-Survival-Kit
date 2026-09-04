@@ -728,6 +728,28 @@ nav ul li {
         <li><a href="#interpretation"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Interpretation</a></li>
         <li><a href="#recommended-immediate-next-step"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Recommended Immediate Next Step</a></li>
         </ul></li>
+        <li><a href="#appendix-deploying-and-running-the-server-cookbook"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Appendix: Deploying and Running the Server (Cookbook)</a>
+        <ul>
+        <li><a href="#what-this-app-needs-to-run"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What This App Needs to Run</a></li>
+        <li><a href="#one-time-setup-a-brand-new-server"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>One-Time Setup (a brand-new server)</a>
+        <ul>
+        <li><a href="#step-1-confirm-the-server-has-what-it-needs"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Step 1: Confirm the server has what it needs</a></li>
+        <li><a href="#step-2-get-the-apps-files-onto-the-server"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Step 2: Get the app’s files onto the server</a></li>
+        <li><a href="#step-3-provide-the-secret-settings-file"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Step 3: Provide the secret settings file</a></li>
+        <li><a href="#step-4-build-and-start-the-app"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Step 4: Build and start the app</a></li>
+        <li><a href="#step-5-confirm-it-worked"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Step 5: Confirm it worked</a></li>
+        </ul></li>
+        <li><a href="#everyday-tasks"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Everyday Tasks</a>
+        <ul>
+        <li><a href="#publishing-a-code-update"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Publishing a code update</a></li>
+        <li><a href="#when-youre-told-to-rebuild-rare"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>When you’re told to “rebuild” (rare)</a></li>
+        <li><a href="#restarting-the-app"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Restarting the app</a></li>
+        </ul></li>
+        <li><a href="#backups-ask-your-technical-contact-to-confirm-these-are-scheduled"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Backups (Ask Your Technical Contact to Confirm These Are Scheduled)</a></li>
+        <li><a href="#if-something-goes-wrong"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>If Something Goes Wrong</a></li>
+        <li><a href="#not-yet-set-up-know-before-you-need-it"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Not Yet Set Up (Know Before You Need It)</a></li>
+        <li><a href="#glossary-1"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Glossary</a></li>
+        </ul></li>
         </ul>
   </nav>
     <div id="hoa-directors-survival-kit-administrators-guide" class="section level1">
@@ -2761,6 +2783,109 @@ nav ul li {
     <ul>
     <li>Keep current statuses in source_register_seed_ca.csv.</li>
     <li>Continue California extraction workflow by converting placeholder rows one-by-one to active/high only after substantive text capture from official pages.</li>
+    </ul>
+    </div>
+    </div>
+    <div id="appendix-deploying-and-running-the-server-cookbook" class="section level1">
+    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Appendix: Deploying and Running the Server (Cookbook)</h1>
+    <p>This appendix is written for an administrator who does <strong>not</strong> have a technical or software background. You do not need to understand <em>why</em> each step works — just follow them in order. Any command shown in a gray box is meant to be copied and pasted exactly as written, except where a word is described as something you should replace (like a website address or a password).</p>
+    <p>If a term here is unfamiliar, check the glossary at the end of this appendix before skipping ahead.</p>
+    <div id="what-this-app-needs-to-run" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What This App Needs to Run</h2>
+    <p>This app is not just a folder of web pages — it also needs a few specialized programs installed on the server to create PDF and Word documents. Installing those programs by hand, one at a time, is easy to get wrong. Instead, this app comes with a <strong>recipe</strong> that installs everything it needs automatically, in one step. That recipe is called a “Docker image,” and following this appendix is mostly a matter of running that recipe and telling it to start.</p>
+    </div>
+    <div id="one-time-setup-a-brand-new-server" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>One-Time Setup (a brand-new server)</h2>
+    <p>Do this section once, the first time the app is set up on a server. If the server is already running the app, skip to “Everyday Tasks” below.</p>
+    <div id="step-1-confirm-the-server-has-what-it-needs" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Step 1: Confirm the server has what it needs</h3>
+    <p>Connect to the server (your technical contact will give you the command for this, usually something like <code>ssh root@your-server-address</code>). Once connected, paste this and press Enter:</p>
+    <div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> <span class="at">--version</span> <span class="kw">&amp;&amp;</span> <span class="ex">docker</span> compose version</span></code></pre></div>
+    <p>You should see two lines of version information, no error messages. If you see “command not found,” stop here and contact technical support — the server needs Docker installed before continuing.</p>
+    </div>
+    <div id="step-2-get-the-apps-files-onto-the-server" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Step 2: Get the app’s files onto the server</h3>
+    <p>This is normally done from a developer’s computer, not the server itself, using a one-word command:</p>
+    <div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./deploy.sh</span> <span class="at">--live</span></span></code></pre></div>
+    <p>This copies the app’s code onto the server. It does <strong>not</strong> touch anything member associations have already saved (documents, profiles) — those are protected and never overwritten.</p>
+    </div>
+    <div id="step-3-provide-the-secret-settings-file" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Step 3: Provide the secret settings file</h3>
+    <p>The app needs a small file named <code>.env</code> on the server, containing passwords and keys that must never be stored in the app’s regular files. Your technical contact will provide this file’s contents; save it at <code>/var/www/html/.env</code> on the server, then lock it down so only the server itself can read it:</p>
+    <div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 600 /var/www/html/.env</span></code></pre></div>
+    </div>
+    <div id="step-4-build-and-start-the-app" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Step 4: Build and start the app</h3>
+    <p>From the app’s folder on the server (<code>/var/www/html</code>), run:</p>
+    <div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /var/www/html</span>
+    <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose <span class="at">-f</span> docker-compose.prod.yml build</span>
+    <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose <span class="at">-f</span> docker-compose.prod.yml up <span class="at">-d</span></span></code></pre></div>
+    <p>The first command (<code>build</code>) assembles the recipe — expect this to take several minutes the first time. The second command (<code>up -d</code>) starts the app running in the background.</p>
+    </div>
+    <div id="step-5-confirm-it-worked" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Step 5: Confirm it worked</h3>
+    <div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose <span class="at">-f</span> docker-compose.prod.yml ps</span></code></pre></div>
+    <p>Look for a line that says the app’s container <code>Status</code> is <code>Up</code> (or <code>healthy</code>). Then visit the website’s address in a browser and confirm the login page appears.</p>
+    </div>
+    </div>
+    <div id="everyday-tasks" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Everyday Tasks</h2>
+    <div id="publishing-a-code-update" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Publishing a code update</h3>
+    <p>When a developer has new changes ready, most updates only need this (run from a developer’s computer, not the server):</p>
+    <div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./deploy.sh</span> <span class="at">--dry-run</span></span></code></pre></div>
+    <p>This shows you what <em>would</em> change, without changing anything — always look this over first. If it looks right, run the real update:</p>
+    <div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./deploy.sh</span> <span class="at">--live</span></span></code></pre></div>
+    <p>That’s it for most updates — the app picks up the new files automatically within a few seconds; nothing else needs to run.</p>
+    </div>
+    <div id="when-youre-told-to-rebuild-rare" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>When you’re told to “rebuild” (rare)</h3>
+    <p>Occasionally a change adds something the recipe itself needs (not just a page or feature, but a new underlying tool). Your technical contact will tell you when this is required. When they do, run this on the server:</p>
+    <div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /var/www/html</span>
+    <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose <span class="at">-f</span> docker-compose.prod.yml up <span class="at">-d</span> <span class="at">--build</span></span></code></pre></div>
+    </div>
+    <div id="restarting-the-app" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Restarting the app</h3>
+    <p>If the app seems stuck or unresponsive and a developer asks you to restart it:</p>
+    <div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /var/www/html</span>
+    <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose <span class="at">-f</span> docker-compose.prod.yml restart</span></code></pre></div>
+    </div>
+    </div>
+    <div id="backups-ask-your-technical-contact-to-confirm-these-are-scheduled" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Backups (Ask Your Technical Contact to Confirm These Are Scheduled)</h2>
+    <p>Two things need regular backup, separately from each other:</p>
+    <ol style="list-style-type: decimal">
+    <li><strong>The database</strong> — every association’s saved records. Ask for a nightly backup (a “dump”) to be saved somewhere other than the server itself.</li>
+    <li><strong>Member files</strong> — uploaded documents and generated PDFs/Word files, found in three folders: <code>docs_factory/userfiles/</code>, <code>docs_factory/authorfiles/</code>, and <code>docs_factory/gendocs/</code>. These should also be backed up on a schedule, separate from the app’s code (they are not part of the code and are not restored by <code>deploy.sh</code>).</li>
+    </ol>
+    <p>As of this writing, these backups are a recommendation, not yet an automatic, scheduled task — confirm with your technical contact whether this has been set up.</p>
+    </div>
+    <div id="if-something-goes-wrong" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>If Something Goes Wrong</h2>
+    <p><strong>The website shows an error or won’t load at all.</strong> Connect to the server and run:</p>
+    <div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /var/www/html</span>
+    <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose <span class="at">-f</span> docker-compose.prod.yml logs web</span></code></pre></div>
+    <p>This prints the app’s recent activity log. Copy the last 30-40 lines and send them to your technical contact — this is almost always enough for them to diagnose the problem without needing to connect to the server themselves.</p>
+    <p><strong>A member reports their document (PDF or Word) won’t generate.</strong> This usually means one of the specialized document-creation programs isn’t responding. Restart the app (see “Restarting the app” above) and have the member try again. If it still fails, send the log output above to your technical contact.</p>
+    <p><strong>Login works, but saving a profile or uploading a file fails.</strong> This is usually a permissions problem with the member-file folders mentioned in “Backups” above. Send this to your technical contact rather than trying to fix it yourself:</p>
+    <div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-la</span> /var/www/html/docs_factory/userfiles /var/www/html/docs_factory/authorfiles /var/www/html/docs_factory/gendocs</span></code></pre></div>
+    </div>
+    <div id="not-yet-set-up-know-before-you-need-it" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Not Yet Set Up (Know Before You Need It)</h2>
+    <ul>
+    <li><strong>A secure padlock icon (HTTPS) is not yet configured.</strong> Until this is added, avoid advertising the site’s address publicly or handling sensitive information through it. Ask your technical contact about this before going live with real association data.</li>
+    <li><strong>The app currently runs on one server only.</strong> If usage grows to the point that one server isn’t enough, moving member files to shared storage has to happen first — this is a real project for a developer, not a quick setting change.</li>
+    </ul>
+    </div>
+    <div id="glossary-1" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Glossary</h2>
+    <ul>
+    <li><strong>Server</strong> — the remote computer that runs the website around the clock, so it’s available even when your own computer is off.</li>
+    <li><strong>Docker / container</strong> — a way of packaging a program together with everything it needs to run, so it behaves the same way on any server. Starting/stopping/restarting “the container” means starting/stopping/restarting the app itself.</li>
+    <li><strong>Database</strong> — where the app stores association records and accounts (separate from the uploaded files and generated documents).</li>
+    <li><strong><code>.env</code> file</strong> — a small file holding passwords and keys the app needs, kept separate from the rest of the code so those secrets are never accidentally shared or published.</li>
+    <li><strong>Deploy / deployment</strong> — the act of copying updated app code onto the server.</li>
+    <li><strong><code>ssh</code></strong> — the command used to connect to and control the server remotely from your own computer.</li>
     </ul>
     </div>
     </div>

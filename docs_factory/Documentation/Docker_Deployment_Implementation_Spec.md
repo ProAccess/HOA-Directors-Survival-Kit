@@ -1,5 +1,10 @@
 # Docker Deployment Implementation Spec
 
+> **Superseded by `Deployment_Guide.md`.** In particular, `Dockerfile.web` is not the
+> "PHP + extensions only" skeleton described below — it already builds and has been
+> verified to include the full R/Pandoc/TinyTeX/ImageMagick toolchain. Kept here for
+> historical context only.
+
 This spec turns the architecture draft into an implementation-ready baseline.
 
 ## Goal

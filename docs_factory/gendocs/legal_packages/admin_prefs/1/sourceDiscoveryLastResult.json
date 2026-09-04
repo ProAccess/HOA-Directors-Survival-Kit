@@ -1,0 +1,110 @@
+{
+    "value": {
+        "saved_at": "2026-09-04T20:33:26.408Z",
+        "data": {
+            "ok": true,
+            "layer": "system",
+            "minimum_confidence": 0.75,
+            "run_status": "completed",
+            "processed": 6,
+            "total_requested": 6,
+            "topics_used": 6,
+            "topics_available": 6,
+            "topics_truncated": 0,
+            "summary": {
+                "requested": 6,
+                "admitted": 3,
+                "needs_review": 2,
+                "blocked": 0,
+                "no_authority_found": 1,
+                "request_errors": 0
+            },
+            "outcomes": [
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "architectural/appeal_rights",
+                    "status": "needs_review",
+                    "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08 (see AS 34.08.320(a)(11) \u2014 association power to levy fines only after notice and an opportunity to be heard)",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.320",
+                    "notes": "Alaska's UCIOA (AS 34.08) governs common interest communities but contains no provision expressly creating member appeal rights from architectural review committee denials; the nearest statutory due-process analogue is the notice-and-hearing condition on fines in AS 34.08.320(a)(11). Appeal procedures therefore generally come from the declaration, bylaws, and adopted architectural rules.",
+                    "confidence": 0.45,
+                    "reasons": [
+                        "AI confidence is below the automatic-admission threshold.",
+                        "AI identified this source as uncertain."
+                    ],
+                    "fallback_recommendation": "use_local"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "architectural/approval_authority",
+                    "status": "needs_review",
+                    "citation": "Alaska Stat. \u00a7 34.08.320 (Powers of unit owners' association) (Alaska Uniform Common Interest Ownership Act, AS 34.08)",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.320",
+                    "notes": "Alaska has no statute expressly creating architectural review committees; authority derives from the declaration plus the association's general statutory powers to adopt and enforce rules and regulate use of common and limited common elements under the Uniform Common Interest Ownership Act. Board delegation to committees is addressed in AS 34.08.330 and the bylaws (AS 34.08.340). Note AS 34.08.020 limits application of the Act to communities created before January 1, 1986.",
+                    "confidence": 0.62,
+                    "reasons": [
+                        "AI confidence is below the automatic-admission threshold."
+                    ],
+                    "fallback_recommendation": "use_local"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "architectural/decision_timeline",
+                    "status": "no_authority_found",
+                    "fallback_recommendation": "use_local",
+                    "reasons": [
+                        "Alaska's Uniform Common Interest Ownership Act (AS 34.08) governs condominium and common interest associations but does not prescribe a deadline for architectural or design review committees to act on owner submissions; such timeframes are typically set by the declaration, bylaws, or adopted architectural rules."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "assessments/general_and_notices",
+                    "status": "admitted",
+                    "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses), Uniform Common Interest Ownership Act, AS 34.08",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
+                    "notes": "Alaska's adoption of UCIOA governs common expense assessments, budget adoption and notice to unit owners for common interest communities; related provisions include AS 34.08.510 (association powers) and AS 34.08.550 (budget ratification notice).",
+                    "confidence": 0.78,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "merged"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "assessments/regular_assessment_procedures",
+                    "status": "admitted",
+                    "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
+                    "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
+                    "confidence": 0.76,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "status": "admitted",
+                    "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7 34.08.720 (Association powers) and \u00a7 34.08.500 (Executive board; budget ratification)",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
+                    "notes": "Alaska's Uniform Common Interest Ownership Act governs common expense assessments, including special assessments, allocation, and budget/assessment ratification by members for common interest communities created after Jan. 1, 1986; older associations may be partially covered under AS 34.08.020.",
+                    "confidence": 0.78,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "merged"
+                }
+            ]
+        },
+        "jurisdictions": [
+            "us/ak"
+        ],
+        "topic_keys": [
+            "architectural/appeal_rights",
+            "architectural/approval_authority",
+            "architectural/decision_timeline",
+            "assessments/general_and_notices",
+            "assessments/regular_assessment_procedures",
+            "assessments/special_assessment_procedures"
+        ]
+    },
+    "updated_at": "2026-09-04T13:33:26-07:00"
+}

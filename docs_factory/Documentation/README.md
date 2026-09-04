@@ -12,6 +12,12 @@ The two published guides (Authors Guide, Administrators Guide) are **not** in th
 They live directly in the `HOA_Directors_Survival_Kit` author template, which is their single
 source of truth — see "The Two Published Guides" below.
 
+* **Deployment_Guide.md** — Engineering reference for deploying and administering the
+  production server (architecture decision and *why*, day-one setup, routine deploys,
+  backups, troubleshooting). Update in place; it is not a change log. The step-by-step,
+  non-technical version of the same process — what an administrator without a software
+  background actually types — lives in the published Administrators Guide appendix
+  (`HOA_Directors_Survival_Kit/appendices/Server_Deployment_Guide.md`); keep both in sync.
 * **internal/** — Never published: deployment specs, schemas, and implementation notes.
 * **AI_Jurisdiction_Context_Engine_Rollout/** — Developer workbench **data**, not documentation: research queues, batch manifests, prompt packs, source registers, verification reports. Read and written by `legal_maint.php`,   `admin_legal_packages.php`, and several CLI utilities, which hardcode this path — do not move or archive it.
 * **Template_Expression_QA/** — Regression fixtures for template expression evaluation (for example,   `ifThenElse`).
@@ -48,7 +54,8 @@ other guide — without renaming anything.
   + `AI_Phase0_Operator_Runbook.md` — Checklist for verifying AI Phase 0 configuration and connectivity.
   + `Cover_Normal_Mode.md`,  `Cover_Author_Mode.md`,  `Cover_System_Internal_Reference.md` — Cover subsystem: end-user guides for both modes, plus an internal troubleshooting reference.
   + `Context_Entries_User_Guide.md`,  `Technical_Guide_Excerpt.md` — Shared with the Administrators Guide.
-* **appendices/** — `Jurisdiction_Author_System_Layers.md`: visual map of legal authority layers and author/system workflow layers.
+  + `Jurisdiction_Author_System_Layers.md` — Visual map of legal authority layers and author/system workflow layers, for new contributors.
+* **appendices/** — `Server_Deployment_Guide.md`: cookbook-style production deployment/ops guide for administrators without a technical background, shared with the Administrators Guide.
 * **reference-rollout/** — California source-path references published alongside the Administrators Guide.
 * **diagrams/** — Editable `.drawio` sources for the images shown in `Architecture_Diagrams.md`. Re-export after editing:
 
@@ -125,7 +132,7 @@ When material from an older or duplicate document is folded into a canonical cha
 * Purpose: Converts architecture guidance into implementation-ready structure and checklists.
 * Scope: Baseline for creating Dockerfiles, compose files, and deployment runbook.
 * Notes: Keep synchronized with `docs_factory/config.php` path conventions and Phase 0 AI settings.
-* **docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/appendices/Jurisdiction_Author_System_Layers.md**
+* **docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/Jurisdiction_Author_System_Layers.md**
 * Purpose: Helps new contributors separate legal authority hierarchy from template authoring/publishing workflow.
 * Scope: Fast orientation aid and shared vocabulary for debugging and architecture discussion.
 * Notes: Keep diagrams simple and update object notes when folder or workflow responsibilities change.

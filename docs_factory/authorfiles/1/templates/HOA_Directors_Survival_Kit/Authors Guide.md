@@ -7,4 +7,4 @@
 {requireOnce("sections/author/Cover_System_Internal_Reference.md")}
 {requireOnce("sections/author/Context_Entries_User_Guide.md")}
 {requireOnce("sections/author/Technical_Guide_Excerpt.md")}
-{requireOnce("appendices/Jurisdiction_Author_System_Layers.md")}
+{requireOnce("sections/author/Jurisdiction_Author_System_Layers.md")}

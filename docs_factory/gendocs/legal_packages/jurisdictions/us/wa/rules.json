@@ -1,13 +1,13 @@
 {
     "jurisdiction": "us/wa",
-    "jurisdiction_label": "United States — Washington",
+    "jurisdiction_label": "United States \u2014 Washington",
     "version": "0.1",
     "effective_date": "2026-05-30",
     "last_verified": "",
     "next_review_due": "",
     "sources": [
         {
-            "citation": "RCW §§ 64.38.020, 64.38.050, 64.90.405, 64.90.470",
+            "citation": "RCW \u00a7\u00a7 64.38.020, 64.38.050, 64.90.405, 64.90.470",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -20,7 +20,7 @@
             ]
         },
         {
-            "citation": "RCW §§ 64.38.100, 64.90.525, 64.90.530",
+            "citation": "RCW \u00a7\u00a7 64.38.100, 64.90.525, 64.90.530",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -33,7 +33,7 @@
             ]
         },
         {
-            "citation": "RCW §§ 64.38.025, 64.90.405, 64.90.410",
+            "citation": "RCW \u00a7\u00a7 64.38.025, 64.90.405, 64.90.410",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -51,7 +51,7 @@
             ]
         },
         {
-            "citation": "RCW §§ 64.38.045, 64.90.495, 64.90.640",
+            "citation": "RCW \u00a7\u00a7 64.38.045, 64.90.495, 64.90.640",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -63,7 +63,7 @@
             ]
         },
         {
-            "citation": "RCW §§ 64.38.035, 64.38.040, 64.90.445, 64.90.455",
+            "citation": "RCW \u00a7\u00a7 64.38.035, 64.38.040, 64.90.445, 64.90.455",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -78,7 +78,7 @@
             ]
         },
         {
-            "citation": "RCW §§ 64.38.050, 64.90.470, 64.90.485",
+            "citation": "RCW \u00a7\u00a7 64.38.050, 64.90.470, 64.90.485",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -92,7 +92,7 @@
             ]
         },
         {
-            "citation": "RCW §§ 64.38.035, 64.38.040, 64.90.445",
+            "citation": "RCW \u00a7\u00a7 64.38.035, 64.38.040, 64.90.445",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -107,7 +107,7 @@
             ]
         },
         {
-            "citation": "RCW §§ 64.38.070, 64.90.525, 64.90.530",
+            "citation": "RCW \u00a7\u00a7 64.38.070, 64.90.525, 64.90.530",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -120,7 +120,7 @@
             ]
         },
         {
-            "citation": "RCW §§ 64.38.020, 64.38.050, 64.90.470",
+            "citation": "RCW \u00a7\u00a7 64.38.020, 64.38.050, 64.90.470",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -130,6 +130,99 @@
                 "rules/amendment_procedures",
                 "rules/enforcement_consistency"
             ]
+        },
+        {
+            "citation": "Wash. Rev. Code \u00a7 64.90.405 (Washington Uniform Common Interest Ownership Act \u2014 Powers of unit owners association); see also Wash. Rev. Code \u00a7 64.90.510 (Rules) and Wash. Rev. Code \u00a7 64.38.020 (Homeowners' associations \u2014 Powers)",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.405",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "RCW 64.90.405 grants associations power to adopt and enforce rules and to regulate the use, maintenance, repair, replacement, and modification of units and common elements, and to delegate powers to committees \u2014 the statutory basis for architectural review authority. RCW 64.90.510 sets rule adoption/notice procedures. Associations created before July 1, 2018 that have not opted in may instead be governed by RCW 64.38 (HOAs) or RCW 64.34 (condominiums); the governing declaration and CC&Rs remain the primary source of architectural approval authority.",
+            "topic_keys": [
+                "architectural/approval_authority",
+                "corp_structure/entity_type",
+                "corp_structure/quasi_government"
+            ]
+        },
+        {
+            "citation": "Wash. Rev. Code \u00a7 64.90.480 (Washington Uniform Common Interest Ownership Act \u2014 Assessments)",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.480",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "WUCIOA provision governing assessment budgets, ratification, notice to owners, and special assessments for common interest communities; RCW 64.34.360 applies to older condominiums.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures"
+            ]
+        },
+        {
+            "citation": "Wash. Rev. Code \u00a7 64.90.225 (Washington Uniform Common Interest Ownership Act \u2014 Declaration, bylaws, rules; conflicts); see also RCW 64.90.080 (variation by agreement) and RCW 64.90.405 (rulemaking)",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.225",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "WUCIOA expressly resolves conflicts among governing documents: the declaration prevails over bylaws and rules, and bylaws prevail over rules, with statutory provisions controlling where the act may not be varied; older associations may instead be governed by RCW 64.34 (condominiums) or RCW 64.38 (homeowners associations).",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ]
+        },
+        {
+            "citation": "Wash. Rev. Code \u00a7 64.90.495 (Washington Uniform Common Interest Ownership Act \u2014 Association records; availability, disclosure)",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.495",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "WUCIOA governs association record availability to members, response deadlines, permitted withholding, and related disclosure duties; see also RCW 64.90.525 (reserve study/disclosure) and RCW 64.38.045 for pre-2018 associations not electing WUCIOA.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ]
+        },
+        {
+            "citation": "Wash. Rev. Code \u00a7 64.90.640 (Resale of unit) and \u00a7 64.90.645 (Resale certificate \u2014 contents), Washington Uniform Common Interest Ownership Act; see also Wash. Rev. Code \u00a7 64.34.425 (Condominium Act resale certificate) for pre-WUCIOA condominiums",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.640",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "WUCIOA requires a unit owner reselling a unit to furnish the purchaser a resale certificate from the association with specified financial, governing-document, assessment, litigation, and insurance disclosures; older condominiums created under Ch. 64.34 RCW follow RCW 64.34.425. Verify which chapter governs the specific association based on creation date and any election to be governed by WUCIOA.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ]
+        },
+        {
+            "citation": "Wash. Rev. Code \u00a7 64.90.445 (Quorums), Washington Uniform Common Interest Ownership Act; see also Wash. Rev. Code \u00a7 64.38.040 for associations governed by the older Homeowners' Associations Act",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.445",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "WUCIOA \u00a7 64.90.445 sets default quorum thresholds for association membership meetings and board meetings, including quorum requirements applicable to owner votes and director elections; RCW 64.38.040 supplies the default quorum rule for pre-WUCIOA homeowners associations not electing to be governed by chapter 64.90.",
+            "topic_keys": [
+                "election/quorum",
+                "election/timeline"
+            ]
+        },
+        {
+            "citation": "Wash. Rev. Code \u00a7 64.90.510 (Washington Uniform Common Interest Ownership Act)",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.510",
+            "last_verified": "",
+            "last_change_check": "",
+            "content_hash": "",
+            "notes": "WUCIOA provision governing association enforcement: requires notice of the alleged violation and an opportunity to be heard before the board may impose fines or other sanctions; applies to common interest communities created on or after July 1, 2018, with certain provisions applied retroactively. Older associations may instead be governed by RCW 64.34 (condominiums) or RCW 64.38 (homeowners associations) plus governing documents.",
+            "topic_keys": [
+                "enforcement/due_process",
+                "enforcement/fine_schedule"
+            ]
+        },
+        {
+            "citation": "Wash. Rev. Code \u00a7 64.90.455 (Washington Uniform Common Interest Ownership Act \u2014 Voting; proxies; ballots)",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.455",
+            "notes": "WUCIOA provision governing unit owner voting, including voting by proxy, by written or electronic ballot, and absentee/ballot procedures for association elections; applies to common interest communities created after July 1, 2018 and to older communities per RCW 64.90.080. Washington law does not prescribe California-style secret double-envelope balloting, so association governing documents control those details.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "last_verified": "",
+            "last_change_check": ""
         }
     ]
 }

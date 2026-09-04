@@ -1274,6 +1274,7 @@ function assessSourceDiscoveryCandidate(array $candidate): array
     $reasons = [];
     $hardFailure = false;
     $needsReview = false;
+    $reviewableLocatedSource = $sourceFound !== 'no' && $confidence > 0.50 && ($citation !== '' || $url !== '');
 
     if ($citation === '') {
         $reasons[] = 'Citation is missing.';
@@ -1296,8 +1297,13 @@ function assessSourceDiscoveryCandidate(array $candidate): array
             $hardFailure = true;
             $reasons[] = 'Source web address must use HTTPS.';
         } elseif ($policy['require_reachable_url'] && !$check['reachable']) {
-            $hardFailure = true;
-            $reasons[] = 'Source web address could not be reached (' . $check['reason'] . ').';
+            if ($reviewableLocatedSource) {
+                $needsReview = true;
+                $reasons[] = 'Automated availability check was denied or unavailable (' . $check['reason'] . '); open and review this source manually.';
+            } else {
+                $hardFailure = true;
+                $reasons[] = 'Source web address could not be reached (' . $check['reason'] . ').';
+            }
         }
         $officialHostFound = $officialHostFound || sourceDiscoveryIsLikelyOfficialHost((string)$check['host']);
     }
@@ -1315,7 +1321,9 @@ function assessSourceDiscoveryCandidate(array $candidate): array
         $reasons[] = 'AI identified this source as uncertain.';
     }
 
-    $status = $hardFailure ? 'blocked' : ($needsReview ? 'needs_review' : 'admitted');
+    // A located, moderately credible proposal belongs in human review even when an
+    // automated check rejects one of its fields (for example, a bot-blocking 403).
+    $status = ($hardFailure && !$reviewableLocatedSource) ? 'blocked' : (($needsReview || $hardFailure) ? 'needs_review' : 'admitted');
     return [
         'status' => $status,
         'citation' => $citation,
@@ -1468,7 +1476,14 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
     }
     $rules['sources'] = $sources;
     $base = $layer === 'system' ? systemBase() : authorBase();
-    $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+    if ($base === '') {
+        return ['ok' => false, 'error' => 'Unable to resolve legal package storage path.'];
+    }
+    $dir = $base . '/jurisdictions/' . $jKey;
+    if (!is_dir($dir) && !@mkdir($dir, 0775, true)) {
+        return ['ok' => false, 'error' => 'Unable to create jurisdiction source directory.'];
+    }
+    $path = $dir . '/rules.json';
     if (@file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
         return ['ok' => false, 'error' => 'Unable to save admitted source.'];
     }
@@ -1971,7 +1986,7 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
 
     // Normalize sources to the canonical object schema.
     // Source entries are object-only: { citation, url, last_verified,
-    // last_change_check, content_hash, notes, topic_keys[] }.
+    // last_change_check, last_verified_method, content_hash, notes, topic_keys[] }.
     if (isset($data['sources']) && is_array($data['sources'])) {
         $data['sources'] = array_map(function ($s) {
             if (is_array($s)) {
@@ -1988,12 +2003,13 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'url'               => (string)($s['url'] ?? ''),
                     'last_verified'     => (string)($s['last_verified'] ?? ''),
                     'last_change_check' => (string)($s['last_change_check'] ?? ''),
+                    'last_verified_method' => in_array((string)($s['last_verified_method'] ?? ''), ['manual', 'ai'], true) ? (string)$s['last_verified_method'] : '',
                     'content_hash'      => (string)($s['content_hash'] ?? ''),
                     'notes'             => (string)($s['notes'] ?? ''),
                     'topic_keys'        => $topicKeys,
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => []];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => []];
         }, $data['sources']);
     }
 
@@ -3606,6 +3622,7 @@ function stampRulesSourceVerificationDates(string $jKey, string $layer, ?int $so
         if (!$shouldStamp) continue;
         $src['last_change_check'] = $timestamp;
         $src['last_verified'] = $timestamp;
+        $src['last_verified_method'] = 'ai';
         $updated++;
     }
     unset($src);
@@ -7253,14 +7270,37 @@ switch ($action) {
     case 'saveAdminPref': {
             requireLegalMaint();
             $name = (string)($params['name'] ?? '');
-            if ($name === '' || !in_array($name, ['sourceDiscoveryScope'], true)) {
+            if ($name === '' || !in_array($name, ['sourceDiscoveryScope', 'sourceDiscoveryLastResult', 'sourceDiscoveryRejected'], true)) {
                 jsonExit(['error' => 'Unknown preference name.'], 400);
             }
             $uid = (int)($_SESSION['uid'] ?? 0);
-            if (!saveAdminPref($uid, $name, $params['value'] ?? null)) {
+            $value = $params['value'] ?? null;
+            if (!saveAdminPref($uid, $name, $value)) {
                 jsonExit(['error' => 'Unable to save preference.'], 500);
             }
+            // getReviewStatus polls admin_prefs on every load; derive a small sidecar for the
+            // (potentially large) search-results payload so that poll never has to carry it.
+            if ($name === 'sourceDiscoveryLastResult' && is_array($value)) {
+                $resultData = is_array($value['data'] ?? null) ? $value['data'] : [];
+                saveAdminPref($uid, 'sourceDiscoveryLastResultMeta', [
+                    'saved_at' => (string)($value['saved_at'] ?? ''),
+                    'jurisdiction_count' => count((array)($value['jurisdictions'] ?? [])),
+                    'topic_count' => count((array)($value['topic_keys'] ?? [])),
+                    'summary' => is_array($resultData['summary'] ?? null) ? $resultData['summary'] : [],
+                ]);
+            }
             jsonExit(['ok' => true]);
+        }
+
+    case 'getAdminPref': {
+            requireLegalMaint();
+            $name = (string)($params['name'] ?? '');
+            // Only the large, infrequently-needed payload is fetched this way; small prefs
+            // ride along on getReviewStatus instead (see admin_prefs there).
+            if ($name === '' || !in_array($name, ['sourceDiscoveryLastResult'], true)) {
+                jsonExit(['error' => 'Unknown preference name.'], 400);
+            }
+            jsonExit(['ok' => true, 'value' => loadAdminPref((int)($_SESSION['uid'] ?? 0), $name)]);
         }
 
     case 'getFile': {
@@ -8101,10 +8141,15 @@ switch ($action) {
             jsonExit([
                 'rows' => $rows,
                 'as_of' => $today->format('Y-m-d'),
-                // Folded into this already-frequent call so restoring the discovery draft
-                // costs no extra round trip and never lags behind a fresh page load.
+                // Folded into this already-frequent call so restoring discovery state costs no
+                // extra round trip. sourceDiscoveryScope/Rejected are small (key lists), so the
+                // full value is fine here; the search-results payload can be large (one entry
+                // per jurisdiction x topic), so only a small sidecar summary rides along and the
+                // full payload is fetched on demand via getAdminPref when actually needed.
                 'admin_prefs' => [
                     'sourceDiscoveryScope' => loadAdminPref((int)($_SESSION['uid'] ?? 0), 'sourceDiscoveryScope'),
+                    'sourceDiscoveryLastResultMeta' => loadAdminPref((int)($_SESSION['uid'] ?? 0), 'sourceDiscoveryLastResultMeta'),
+                    'sourceDiscoveryRejected' => loadAdminPref((int)($_SESSION['uid'] ?? 0), 'sourceDiscoveryRejected'),
                 ],
             ]);
         }
@@ -8151,6 +8196,7 @@ switch ($action) {
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
             $idx   = (int)($params['source_index'] ?? -1);
+            $method = ((string)($params['verification_method'] ?? 'manual') === 'ai') ? 'ai' : 'manual';
             if ($layer === 'system') requireSystemLegalMaint();
             if (!$jKey || $idx < 0) jsonExit(['error' => 'Missing jurisdiction or source_index.'], 400);
 
@@ -8168,6 +8214,7 @@ switch ($action) {
             $timestamp = date('c');
             $sources[$idx]['last_verified'] = $timestamp;
             $sources[$idx]['last_change_check'] = $timestamp;
+            $sources[$idx]['last_verified_method'] = $method;
             if (shouldAutoSetNextReviewDueOnVerify()) {
                 $existing['next_review_due'] = computeNextReviewDueDateFromVerification(new DateTimeImmutable($timestamp));
             }
@@ -8179,11 +8226,13 @@ switch ($action) {
                 'layer'        => $layer,
                 'source_index' => $idx,
                 'citation'     => $sources[$idx]['citation'] ?? '',
+                'verification_method' => $method,
             ]);
             jsonExit([
                 'ok' => true,
                 'last_verified' => $sources[$idx]['last_verified'],
                 'last_change_check' => $sources[$idx]['last_change_check'] ?? '',
+                'last_verified_method' => $sources[$idx]['last_verified_method'] ?? '',
             ]);
         }
 
@@ -8607,7 +8656,7 @@ switch ($action) {
                 jsonExit(['error' => 'Unable to prepare the AI source search: ' . $e->getMessage()], 500);
             }
             if (!$client->isConfigured()) {
-                jsonExit(['error' => 'AI source search is not configured. Add the AI service settings before trying again.'], 503);
+                jsonExit(['error' => 'AI source search is not configured. Add the AI service settings to enable source search.'], 503);
             }
 
             $summary = [
