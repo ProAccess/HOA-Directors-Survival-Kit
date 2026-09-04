@@ -1,0 +1,9 @@
+A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place — or the electronic access information — and, as a matter of good practice, be accompanied by an agenda identifying the items to be considered.
+
+Two details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on our {docs_abbrev} and applicable {state} law, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is counted in days before the meeting and does not bend for scheduling pressure.
+
+Budget meetings carry an extra step for associations governed by the Alaska Uniform Common Interest Ownership Act. Under AS 34.08.330(b), the board adopts a proposed budget and then puts it before the owners for ratification, which means owners must receive the budget information and notice of the ratification meeting in time to attend. Calendar that sequence early; assessments billed on an unratified budget invite disputes under AS 34.08.470.
+
+Emergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not reasonably have been foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.
+
+Keep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements before scheduling, and follow our {docs_abbrev} where it demands more.

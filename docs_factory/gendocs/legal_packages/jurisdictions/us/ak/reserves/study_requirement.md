@@ -1,0 +1,11 @@
+A reserve study inventories the components ours is obligated to repair or replace, estimates their remaining useful life and replacement cost, and models the contributions needed to fund them. It is the analytical foundation for both our budget and our reserve disclosures.
+
+Alaska's Uniform Common Interest Ownership Act (AS 34.08.010–34.08.995) does not prescribe a reserve study format, preparer credential, or update interval. What it does require is that common expenses — including reserve contributions — be assessed against units under the Act's assessment provisions, and that the executive board adopt the annual budget and submit it to unit owners for ratification under AS 34.08.330(b). Because owners see and ratify the number we adopt, the study is how we show that number came from measured conditions and costs rather than guesswork.
+
+CAI's national standards describe reserve studies by level of service: a full study that builds the component inventory and includes an on-site inspection, an update with a site visit, and an update without one. A sound practice pattern is a full study or site inspection at longer intervals, lighter updates in between, and board review every year.
+
+The study should state the funding goal it assumes. Whether we target baseline funding (keeping the balance above zero), threshold funding (holding a set floor), or full funding (matching accumulated deterioration), that choice drives the contribution figure and belongs in our budget discussion, along with the percent-funded measure the study reports.
+
+Scope matters as much as frequency. The study should cover what our {docs_abbrev} makes us responsible for, which is not always what members assume, and it should be prepared by someone competent to assess both condition and cost. Update it after events that change the assumptions: a major repair, a casualty loss, a significant cost shift, or the discovery of an unanticipated component condition.
+
+Record in the minutes the study we received, who prepared it, and the funding decision we based on it. Review the study annually and connect it to the budget in the same cycle, so the contribution the board adopts, the figure owners ratify, and the numbers we disclose to buyers and lenders all come from the same source.

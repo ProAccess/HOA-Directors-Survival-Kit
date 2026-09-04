@@ -2201,6 +2201,19 @@ function buildContentInventory(string $jKey, bool $includeFallback = true): arra
     return $inventory;
 }
 
+function manifestTopicKeys(): array
+{
+    $manifest = loadManifest();
+    $categories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
+    $topicKeys = [];
+    foreach ($categories as $cat => $catData) {
+        foreach ((array)($catData['topic_keys'] ?? []) as $sub => $_desc) {
+            $topicKeys[] = (string)$cat . '/' . (string)$sub;
+        }
+    }
+    return $topicKeys;
+}
+
 /**
  * Build exactly one canonical Context Entry per topic key for a jurisdiction.
  */
@@ -8006,6 +8019,8 @@ switch ($action) {
                 $selectedAuthorUid = (int)($_SESSION['uid'] ?? 0);
             }
             $selectedAuthorBase = authorBaseForUid($selectedAuthorUid);
+            $topicKeys = manifestTopicKeys();
+            $topicCount = count($topicKeys);
             foreach (allJurisdictions() as $j) {
                 $jKey = $j['key'];
                 [$countryLabel, $regionLabel, $titleLabel] = jurisdictionDisplayParts($jKey);
@@ -8053,6 +8068,7 @@ switch ($action) {
                         'days_until_due'      => $daysUntilDue,
                         'status'              => $status,
                         'source_count'        => is_array($rules['sources'] ?? null) ? count($rules['sources']) : 0,
+                        'topic_count'         => $topicCount,
                         'author_uid'          => null,
                     ];
                 }
@@ -8101,6 +8117,7 @@ switch ($action) {
                             'days_until_due'      => $daysUntilDue,
                             'status'              => $status,
                             'source_count'        => is_array($auth['sources'] ?? null) ? count($auth['sources']) : 0,
+                            'topic_count'         => $topicCount,
                             'author_uid'          => $selectedAuthorUid,
                         ];
                     }

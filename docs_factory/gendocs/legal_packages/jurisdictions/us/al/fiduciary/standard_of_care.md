@@ -1,0 +1,5 @@
+Each director must act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner the director reasonably believes to be in the best interests of our association. {ifThen(incorporated, "Alabama applies that standard to nonprofit corporation directors under Ala. Code § 10A-3-2.42. ")}{ifThen(hasText(assn_type, "Condominium"), "Alabama also holds condominium executive board members to that standard under Ala. Code § 35-8A-303. ")}
+
+In practice: read the packet before the meeting, ask the question you are unsure about instead of deferring to the loudest voice, know our budget and reserve position well enough to spot an unaffordable proposal, and attend consistently.
+
+The standard is objective, so good intentions alone do not satisfy it — but it does not demand expertise. A director acting in good faith may rely on financial statements and on reports from officers, employees, committees, and professionals the director reasonably believes competent. Read this alongside our {docs_abbrev} and bylaws.

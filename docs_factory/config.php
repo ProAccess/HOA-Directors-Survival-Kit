@@ -303,6 +303,22 @@ if ($source_discovery_policy['max_topics_per_run'] < 1) {
     $source_discovery_policy['max_topics_per_run'] = 1;
 }
 
+// Jurisdiction table indicator for whether source coverage is substantial
+// enough to generate a jurisdiction-aligned document version.
+$jurisdiction_alignment_indicator = [
+    'green_min_ratio' => (float)(getenv('JURISDICTION_ALIGNMENT_GREEN_MIN_RATIO') ?: 0.40),
+    'dark_gray_below_ratio' => (float)(getenv('JURISDICTION_ALIGNMENT_DARK_GRAY_BELOW_RATIO') ?: 0.40),
+    'light_gray_below_ratio' => (float)(getenv('JURISDICTION_ALIGNMENT_LIGHT_GRAY_BELOW_RATIO') ?: 0.20),
+    'very_light_gray_below_ratio' => (float)(getenv('JURISDICTION_ALIGNMENT_VERY_LIGHT_GRAY_BELOW_RATIO') ?: 0.10),
+];
+foreach ($jurisdiction_alignment_indicator as $alignmentKey => $alignmentValue) {
+    if ($alignmentValue < 0.0) {
+        $jurisdiction_alignment_indicator[$alignmentKey] = 0.0;
+    } elseif ($alignmentValue > 1.0) {
+        $jurisdiction_alignment_indicator[$alignmentKey] = 1.0;
+    }
+}
+
 if ($legal_check_auto_apply['min_confidence_default'] < 0) {
     $legal_check_auto_apply['min_confidence_default'] = 0.0;
 } elseif ($legal_check_auto_apply['min_confidence_default'] > 1) {

@@ -3,8 +3,8 @@
         {
             "citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-17",
             "url": "https://alison.legislature.state.al.us/code-of-alabama",
-            "last_verified": "2026-09-04T13:45:17-07:00",
-            "last_change_check": "2026-09-04T13:45:17-07:00",
+            "last_verified": "2026-09-04T14:11:22-07:00",
+            "last_change_check": "2026-09-04T14:11:22-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Alabama statutorily governs assessment budgeting, allocation, and levy only for condominiums created under the Uniform Condominium Act (\u00a7 35-8A-315); the Homeowners' Association Act (\u00a7 35-20-1 et seq.) addresses formation, declarations, and assessment liens but does not impose detailed regular/special assessment notice, cap, or member-approval rules, leaving those to the declaration and bylaws.",
@@ -20,8 +20,8 @@
         {
             "citation": "Ala. Code \u00a7 35-8A-301 (Alabama Uniform Condominium Act); Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act); Ala. Code \u00a7 10A-3-1.01 et seq. (Alabama Nonprofit Corporation Act)",
             "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/",
-            "last_verified": "2026-09-04T13:45:17-07:00",
-            "last_change_check": "2026-09-04T13:45:17-07:00",
+            "last_verified": "2026-09-04T14:11:22-07:00",
+            "last_change_check": "2026-09-04T14:11:22-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Alabama condominium law requires an association organized as a profit or nonprofit corporation or unincorporated association; the Homeowners' Association Act governs HOAs formed on or after Jan. 1, 2016 and incorporated associations are subject to the Alabama Nonprofit Corporation Act for entity formation and governance.",
@@ -33,8 +33,8 @@
         {
             "citation": "Ala. Code \u00a7 10A-3-2.41 (standards of conduct for directors of nonprofit corporations); see also Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act)",
             "url": "https://alison.legislature.state.al.us/code-of-alabama",
-            "last_verified": "2026-09-04T13:45:17-07:00",
-            "last_change_check": "2026-09-04T13:45:17-07:00",
+            "last_verified": "2026-09-04T14:11:22-07:00",
+            "last_change_check": "2026-09-04T14:11:22-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Most Alabama HOAs are nonprofit corporations, so director duties follow the Alabama Nonprofit Corporation Law's good-faith, ordinary-care, best-interests standard, which is the statutory basis for business judgment protection; Alabama courts apply the business judgment rule by common law, limiting it where directors act in bad faith, with self-interest, or without informed deliberation.",
@@ -45,8 +45,8 @@
         {
             "citation": "Ala. Code \u00a7 10A-3-2.42 (nonprofit corporation director standard of care and liability) and Ala. Code \u00a7 10A-1-1.02 et seq.; see also Ala. Code \u00a7 35-8A-303 (Alabama Uniform Condominium Act, executive board standard of care)",
             "url": "https://law.justia.com/codes/alabama/title-35/chapter-8a/article-3/section-35-8a-303/",
-            "last_verified": "2026-09-04T13:45:17-07:00",
-            "last_change_check": "2026-09-04T13:45:17-07:00",
+            "last_verified": "2026-09-04T14:11:22-07:00",
+            "last_change_check": "2026-09-04T14:11:22-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Alabama HOAs are typically nonprofit corporations, so director duty of care and personal liability limits derive from Title 10A nonprofit provisions; condominium boards are additionally governed by \u00a7 35-8A-303, which imposes fiduciary/ordinary-prudent-person standards. Alabama has no comprehensive statute mandating D&O insurance for non-condominium HOAs, though \u00a7 35-8A-313 addresses condominium insurance.",
@@ -57,16 +57,17 @@
         {
             "citation": "Ala. Code \u00a7 10A-3-2.42 (standards of conduct for directors of nonprofit corporations); see also Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act)",
             "url": "https://alison.legislature.state.al.us/code-of-alabama",
+            "last_verified": "2026-09-04T14:11:22-07:00",
+            "last_change_check": "2026-09-04T14:11:22-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "",
             "notes": "Most Alabama HOAs are nonprofit corporations, so director duty of care is governed by the Alabama Nonprofit Corporation Law's good faith, ordinary prudence, and best-interests standard; the HOA Act supplies association-specific governance rules.",
             "topic_keys": [
                 "fiduciary/standard_of_care"
-            ],
-            "last_verified": "2026-09-04T13:45:17-07:00",
-            "last_change_check": "2026-09-04T13:45:17-07:00",
-            "last_verified_method": "ai"
+            ]
         }
     ],
     "next_review_due": "2027-01-01",
     "last_verified": "2026-09-04",
-    "version": "1.1"
+    "version": "1.2"
 }

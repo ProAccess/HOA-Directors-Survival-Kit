@@ -271,6 +271,40 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             color: #fff;
         }
 
+        .lp-alignment-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 22px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            color: #fff;
+            font-size: 0.82em;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .lp-alignment-green {
+            background: #27ae60;
+        }
+
+        .lp-alignment-mid {
+            background: #adb5bd;
+        }
+
+        .lp-alignment-dark {
+            background: #6c757d;
+        }
+
+        .lp-alignment-light {
+            background: #ced4da;
+        }
+
+        .lp-alignment-very-light {
+            background: #dee2e6;
+        }
+
         .lp-cell {
             width: 18px;
             height: 18px;
@@ -2811,6 +2845,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_default'] ?? 2000)); ?>;
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_limit'] ?? 5000)); ?>;
         const LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD = <?php echo json_encode((int)($legal_check_auto_apply['previous_text_short_threshold'] ?? 5)); ?>;
+        const JURISDICTION_ALIGNMENT_THRESHOLDS = <?php echo json_encode($jurisdiction_alignment_indicator ?? [], JSON_UNESCAPED_SLASHES); ?>;
         const REFERENCE_PREVIEW_TARGET_ANCHOR_PX = <?php echo json_encode((int)($reference_preview_target_anchor_px ?? 200)); ?>;
         let _activeReferencePreview = null;
         let _activeDependencyLinkKey = '';
@@ -3389,9 +3424,31 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ].join(' ');
             }
 
+            function alignmentIndicatorHtml(r) {
+                if (!['current', 'upcoming'].includes(String(r.status || ''))) return '';
+                const count = Number(r.source_count || 0);
+                const total = Number(r.topic_count || 0);
+                if (!Number.isFinite(count) || !Number.isFinite(total) || total <= 0) return '';
+                const ratio = count / total;
+                const cfg = JURISDICTION_ALIGNMENT_THRESHOLDS || {};
+                const greenMin = Number(cfg.green_min_ratio ?? 0.40);
+                const darkBelow = Number(cfg.dark_gray_below_ratio ?? 0.40);
+                const lightBelow = Number(cfg.light_gray_below_ratio ?? 0.20);
+                const veryLightBelow = Number(cfg.very_light_gray_below_ratio ?? 0.10);
+                let cls = 'lp-alignment-dark';
+                if (ratio >= greenMin) cls = 'lp-alignment-green';
+                else if (ratio < veryLightBelow) cls = 'lp-alignment-very-light';
+                else if (ratio < lightBelow) cls = 'lp-alignment-light';
+                else if (ratio < darkBelow) cls = 'lp-alignment-dark';
+                const pct = Math.round(ratio * 100);
+                return '<span class="lp-alignment-pill ' + cls + '" title="' +
+                    escapeHtml(count + ' source(s) for this jurisdiction level, out of ' + total + ' Topic/Subtopics (' + pct + '%).') +
+                    '">' + escapeHtml(String(count)) + '</span>';
+            }
+
             let h = '<table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
                 '<th>Jurisdiction</th><th>Layer</th><th>Version</th><th>Last verified</th>' +
-                '<th>Next review</th><th>Days</th><th>Status <i class="fa fa-info-circle text-muted" title="Status may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th><th>Sources</th><th></th></tr></thead><tbody>';
+                '<th>Next review</th><th>Days</th><th>Status <i class="fa fa-info-circle text-muted" title="Status may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th><th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th>Sources</th><th></th></tr></thead><tbody>';
             for (const r of filteredRows) {
                 const rowAuthorUid = Number.isFinite(parseInt(r.author_uid, 10)) ? parseInt(r.author_uid, 10) : null;
                 const nonSelfAuthorRow = r.layer === 'author' && rowAuthorUid !== null && rowAuthorUid !== CURRENT_ADMIN_UID;
@@ -3414,6 +3471,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<td>' + (r.days_until_due === null ? '—' : r.days_until_due) + '</td>' +
                     '<td><span class="lp-status-pill lp-status-' + r.status + '">' +
                     r.status.replace('_', ' ') + '</span></td>' +
+                    '<td style="text-align:center">' + alignmentIndicatorHtml(r) + '</td>' +
                     '<td>' + r.source_count + '</td>' +
                     '<td>' +
                     '<button class="btn btn-sm btn-outline-success mr-1" ' +

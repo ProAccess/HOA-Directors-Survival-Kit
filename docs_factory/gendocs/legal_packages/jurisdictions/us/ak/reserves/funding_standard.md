@@ -1,0 +1,13 @@
+The reserve funding question is straightforward to state: are we setting aside enough, on a defensible schedule, to replace the components we are obligated to maintain, without relying on a future special assessment we have not disclosed?
+
+Start with the study, not with last year's number. CAI's national reserve study guidelines build a funding recommendation from three inputs: a component inventory (what we are responsible for replacing), a condition assessment, and life-and-valuation estimates (remaining useful life and projected replacement cost). The funding plan follows from those numbers, not from what we assessed last year plus an inflation guess. Percent funded is a useful summary but a poor target on its own, since a community with one large near-term component can be in worse shape than the ratio suggests.
+
+Keep the study current. Update it on a regular cycle and whenever something changes the inventory — a completed roof or paving project, a new amenity, storm damage, or a sharp move in construction costs.
+
+Underfunding is the predictable failure. Holding assessments artificially low shifts cost onto future owners, and it usually resurfaces as a special assessment, a loan, or deferred maintenance that damages property values. Where the board funds below the study's recommendation, that decision should be deliberate, disclosed to members, and recorded in the minutes with its rationale and the projected consequence.
+
+Directors owe duties of care and loyalty in setting the budget, which means acting on an informed basis: review the current study, ask the preparer about assumptions we question, and document the deliberation. A reserve decision the board can explain is far more defensible than a low number nobody can trace to a source.
+
+In {state_abbr}, the Uniform Common Interest Ownership Act (AS 34.08.010–34.08.995) supplies the framework for how reserve contributions reach owners. Common expenses — including the reserve component of the budget — are assessed against units under AS 34.08.470 and AS 34.08.590 in the allocations fixed by our {docs_abbrev}. Under AS 34.08.330(b), the board adopts the proposed budget and then submits it to the unit owners for ratification, so our reserve contribution is not final at the moment the board votes. Build the calendar around that: confirm the notice and ratification mechanics in the statute and our {docs_abbrev}, deliver the budget summary on time, and be ready to explain the reserve line at the ratification meeting.
+
+Because AS 34.08 does not apply identically to every community depending on when and how it was created, confirm with counsel how the act applies to ours, and record the basis for each year's reserve contribution in the minutes.

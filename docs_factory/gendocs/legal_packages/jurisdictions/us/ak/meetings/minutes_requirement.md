@@ -1,0 +1,9 @@
+Minutes are our official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.
+
+Record the essentials: date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our {docs_abbrev} or bylaws require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note what the board relied on — the bid, the reserve study, the professional opinion — because that is what later demonstrates diligence.
+
+Give budget and assessment actions particular attention. Alaska's Uniform Common Interest Ownership Act (AS 34.08.010–34.08.995) ties assessments to a budget that the executive board adopts and that owners then consider for ratification (AS 34.08.330(b)), with assessments levied under AS 34.08.470 and AS 34.08.590. Our minutes should therefore show the board's adoption vote, the date the budget summary went to owners, the ratification meeting itself, and the result — plus the vote setting the assessment amount and any special assessment. If a delinquent owner or a lender later questions an assessment, this chain of minutes is our proof that the charge was properly authorized.
+
+Leave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Never place executive session content, attorney-client advice, or member personal and financial details in open-meeting minutes.
+
+Adopt a consistent format, approve minutes promptly so the record does not fall behind, and confirm with counsel or our manager what records must be made available to owners on request and what may be redacted before release.

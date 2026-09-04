@@ -41,7 +41,7 @@ services:
     volumes:
       - ./:/var/www/html
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/index.php"]
+      test: [ "CMD", "curl", "-fsS", "http://127.0.0.1/index.php" ]
       interval: 30s
       timeout: 5s
       retries: 3

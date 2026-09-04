@@ -1,0 +1,9 @@
+Members are entitled to attend open board meetings, and our standing practice should be to give them a real opportunity to be heard. Treat member comment as a feature rather than an obstacle: a board that hears objections early usually avoids litigating them later.
+
+Set the ground rules in advance and apply them evenly. A stated time limit per speaker, a total time for member comment, a sign-up procedure, and a rule that comments are addressed to the board rather than to other members will handle almost every meeting. Announce the rules at the start so that enforcing them does not look personal.
+
+Understand the limit on what follows. Speaking is not voting. A comment from the floor does not convert an item into an action item, and the board should not decide a matter that was not noticed on the agenda except in narrow circumstances such as a genuine emergency or a brief factual answer to a member's question. The right response to an unexpected proposal is to place it on the next agenda.
+
+The one meeting where member participation carries direct decision weight is budget ratification. Under Alaska's Uniform Common Interest Ownership Act, the executive board adopts a proposed budget and must then submit it to the owners for ratification (AS 34.08.330(b)); assessments to fund the adopted budget follow (AS 34.08.470). Plan that meeting for real discussion, not a formality.
+
+Members generally have no right to participate in executive session, and the attendance right does not extend to committee meetings unless our governing documents or statute say so. Check whether our {docs_abbrev} grants members broader participation rights than the statute requires; if it does, the documents control.

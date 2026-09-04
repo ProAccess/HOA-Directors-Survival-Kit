@@ -1,0 +1,11 @@
+A fine holds up only if the groundwork exists first. Our authority to impose monetary penalties comes from {docs_abbrev} and our bylaws — Alabama's Homeowners' Association Act, Ala. Code §§ 35-20-1 to 35-20-17, does not hand associations a general fining power or a statutory fining procedure. Before adopting or enforcing a schedule, confirm our documents authorize both the penalty and the process we intend to follow.
+
+Adopt the schedule by board vote recorded in the minutes, distribute it to members before enforcing under it, and keep it current. A penalty imposed under a schedule members never received is vulnerable from the outset.
+
+Build the schedule around violations we actually enforce. State the amount or range for each, and say plainly whether penalties escalate for continuing or repeated violations. Vague categories produce arguments about whether a particular fine was authorized; specific ones prevent them. Even where our documents are silent, give the owner written notice of the alleged violation and a real opportunity to respond before the fine is levied. That step costs little and is what makes an enforcement record defensible.
+
+Collection deserves separate attention. Because ours is a {assn_type}, {ifThenElse(hasText(lowerCase(assn_type), "condo"), "remember that Ala. Code § 35-8A-315 addresses assessments for common expenses — a fine is not automatically such an assessment", "remember that our lien rights generally reach assessments described in our governing documents — a fine is not automatically one of them")}. Do not assume a fine can be liened or foreclosed; verify the source of that right in our documents and applicable law, and make sure our collection policy matches what we can actually enforce.
+
+Directors are held to a standard of care — good faith, ordinary prudence, and the reasonable belief that the action serves the association's best interests (Ala. Code § 10A-3-2.42; for condominium boards, Ala. Code § 35-8A-303). Applying the schedule consistently, documenting the basis for each fine, and recusing on matters involving our own lots or units is how we satisfy it.
+
+Revise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case.

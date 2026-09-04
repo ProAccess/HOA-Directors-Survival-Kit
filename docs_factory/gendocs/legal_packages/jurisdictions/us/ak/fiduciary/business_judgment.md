@@ -1,0 +1,9 @@
+The business judgment rule protects directors who decide carefully, not directors who decide casually. A director who acts in good faith, in what they reasonably believe to be the association's best interests, and on reasonable inquiry is generally shielded from personal liability for a decision that later proves wrong.
+
+Notice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning stands on solid ground even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.
+
+The protection has boundaries. It does not cover acts outside our authority, decisions made despite an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard. Nor does it excuse a decision no informed board could have reached.
+
+Budget work shows the line clearly. Under Alaska's Uniform Common Interest Ownership Act, the executive board adopts a proposed annual budget and submits it to owners for ratification (AS 34.08.330(b)), and common expense assessments are levied and allocated as the Act and our {docs_abbrev} require (AS 34.08.470; see also AS 34.08.590). Our judgment governs the numbers; the statute governs the steps, and careful deliberation is no substitute for the required ratification process.
+
+The working rule for us: before a consequential vote, ask what a careful board would want to know, obtain it, record what we relied on, and confirm that every procedure our documents or Alaska law prescribe was actually followed.

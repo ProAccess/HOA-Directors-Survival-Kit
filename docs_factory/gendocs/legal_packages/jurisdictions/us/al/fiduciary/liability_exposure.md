@@ -1,0 +1,9 @@
+Volunteer service carries real protection, and understanding the conditions of that protection is part of the job.
+
+Alabama measures our directors against the nonprofit corporation standard of conduct: act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner reasonably believed to be in the association's best interests (Ala. Code §§ 10A-3-2.41, 10A-3-2.42). Directors may reasonably rely on financial statements, reports, and opinions prepared by officers, our manager, legal counsel, or accountants. {ifThen(hasText(assn_type, "Condo"), "Ala. Code § 35-8A-303 applies a comparable standard of care to our executive board. ")}A director who meets that standard is not liable merely because a decision later proves unpopular or turns out badly.
+
+Alabama does not trade director immunity for a statutory insurance minimum, so our D&O coverage and indemnification rights come from our own policies and governing documents rather than from a statute.
+
+Exposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, letting insurance lapse, or enforcing selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.
+
+Practical steps: confirm each year that our D&O policy is in force and understand its exclusions, since construction-defect, discrimination, and prior-acts claims are commonly excluded; review the indemnification provisions in our {ifThen(incorporated, "articles and ")}bylaws; disclose conflicts and recuse; document the basis for consequential decisions; and involve counsel before decisions involving litigation, employment, or major construction.

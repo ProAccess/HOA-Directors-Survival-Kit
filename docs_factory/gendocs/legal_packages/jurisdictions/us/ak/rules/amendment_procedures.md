@@ -1,0 +1,15 @@
+Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.
+
+*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents and the Alaska Uniform Common Interest Ownership Act (AS 34.08.010–34.08.995) specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.
+
+*Keep rules out of budget and assessment territory.* A rule is not a substitute for the budget process. Under AS 34.08.330(b), the board adopts a proposed budget and then submits it to the owners at a ratification meeting, and common expense assessments are levied on that adopted budget under AS 34.08.470. Before a proposed rule creates a new recurring charge, test it against that process rather than assuming a board vote is enough.
+
+*Respect subject-matter limits.* Rules touching signage, flags, political or religious expression, peaceful assembly, or owner-to-owner communication about association matters carry the highest legal risk, and reasonableness is always the standard we will be judged by. Route any such proposal to counsel before the board votes.
+
+*Follow a defensible adoption procedure.* As a best practice, give owners advance notice of the proposed text along with the meeting date, allow a genuine opportunity to comment, adopt the rule by vote at a board meeting open to owners, and deliver the adopted rule to owners before enforcing it. Check our bylaws for any owner petition or special-meeting right that could put a board-adopted rule back in front of the membership, and plan for that possibility rather than treating adoption as final on the night of the vote.
+
+*Handle the corporate mechanics.* {ifThenElse(incorporated, "As an incorporated association, we", "We")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.
+
+*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.
+
+Confirm current notice and adoption requirements with counsel or management before the board votes.

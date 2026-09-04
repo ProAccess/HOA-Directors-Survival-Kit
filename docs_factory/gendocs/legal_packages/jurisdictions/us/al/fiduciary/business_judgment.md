@@ -1,0 +1,9 @@
+The business judgment rule protects directors who decide carefully, not directors who decide casually. Alabama's standards of conduct for nonprofit corporation directors, Ala. Code §§ 10A-3-2.41 and 10A-3-2.42, call on directors to act in good faith, with the care an ordinarily prudent person would exercise in like circumstances, and in a manner they reasonably believe to be in the corporation's best interests. Directors who meet that standard are not liable simply because a decision later proves wrong. Because ours is {ifThenElse(incorporated, "an incorporated association, those standards govern our board directly", "an unincorporated association, we follow those standards as our own best practice")}.{ifThen(hasText(assn_type, "Condo"), " For condominiums, Ala. Code § 35-8A-303 addresses the executive board's standard of care as well.")}
+
+Notice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning stands on solid ground even if the roof still fails early. A board that settles the same question in a hallway conversation has no record to point to.
+
+Alabama law also lets directors rely in good faith on information, opinions, and reports prepared by officers, employees, counsel, accountants, and other professionals reasonably believed to be reliable — one more reason to obtain and keep that material.
+
+The protection has boundaries. It does not cover acts beyond our authority, decisions tainted by an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard.
+
+Our working rule: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on.

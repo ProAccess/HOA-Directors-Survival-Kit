@@ -1,0 +1,9 @@
+Someone impartial must run the election. Depending on our documents the role may be called an inspector of elections, an election committee, or an administrator, but the function is the same: take custody of ballots, verify eligibility, resolve routine challenges, supervise the count, and report the result.
+
+Independence is the point. The inspector should not be a candidate, a director standing for election, or a person under the direct control of one. Our manager, our accountant, a committee of non-candidate volunteers, or a professional election service can each be appropriate depending on the size and temperature of the election.
+
+Alabama law does not prescribe an inspector of elections for community associations. The Alabama Homeowners' Association Act (Ala. Code § 35-20-1 et seq.){ifThen(incorporated, " and the Alabama Nonprofit Corporation Act (Ala. Code § 10A-3-1.01 et seq.)")} leave{ifThenElse(incorporated, "", "s")} election mechanics to our {docs_abbrev} and Bylaws, so those documents — not a statute — define who may serve and what that person must do. Directors nonetheless owe duties of good faith, ordinary prudence, and loyalty to the association's best interests (see Ala. Code §§ 10A-3-2.41, 10A-3-2.42), and running an even-handed, well-documented election is part of meeting them.
+
+Define the duties in writing before appointment: who holds the ballots and where, how challenges are decided, who may observe the count, how a tie is broken, and how results are certified and reported to the membership.
+
+As best practice, preserve ballots, envelopes, proxies, tally sheets, and the certification for at least one year after the election — longer if our documents require it or a result is contested — and record the appointment and the certified outcome in the minutes.

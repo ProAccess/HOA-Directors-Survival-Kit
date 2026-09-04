@@ -1,0 +1,9 @@
+Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.
+
+Eligibility comes from our {docs_abbrev} and bylaws, which may require that a candidate be an owner of record, be current on assessments, or not be a co-owner of a {dwelling_type} already represented on the board. Read those provisions closely and do not add requirements the documents do not contain.
+
+Take special care with delinquency-based disqualification. Under the Alaska Uniform Common Interest Ownership Act, common expense assessments are levied against each {dwelling_type} in accordance with the allocations in the declaration, and the annual budget the executive board adopts becomes effective only through the unit owner ratification process in AS 34.08.330(b). Before treating an owner as ineligible, confirm from the ledger that the amounts are properly levied assessments under a ratified budget, that notice was given, and that the balance is genuinely past due, rather than a disputed fine, attorney fee, or accounting error.
+
+Handle disqualification carefully. Notify the candidate in writing, cite the specific provision relied on, and allow a real opportunity to cure where cure is possible, such as paying a delinquent balance before ballots are distributed. Record the decision and its basis in the minutes.
+
+Because the governing documents control most eligibility questions and courts scrutinize decisions that keep a willing owner off the ballot, our board should verify the documents and current Alaska law, and consider association counsel's review, before rejecting a nomination.
