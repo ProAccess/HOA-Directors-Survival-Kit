@@ -1,6 +1,6 @@
 {
-    "run_id": "run_bc618c2e26160310",
-    "checked_at": "2026-09-04T14:18:18-07:00",
+    "run_id": "run_37890bdbedbc74f7",
+    "checked_at": "2026-09-05T09:50:56-07:00",
     "jurisdiction": "us/ak",
     "level": "system",
     "category": "all",
@@ -9,7 +9,7 @@
     "context_key": "",
     "record_count": 105,
     "completed_count": 35,
-    "total_count": 35,
+    "total_count": 3,
     "status": "completed",
     "records": [
         {
@@ -7447,5 +7447,6 @@
             }
         }
     ],
-    "updated_at": "2026-09-04T14:31:36-07:00"
+    "last_source_index": 0,
+    "updated_at": "2026-09-05T09:50:56-07:00"
 }

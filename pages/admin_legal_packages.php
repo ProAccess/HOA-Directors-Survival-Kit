@@ -294,7 +294,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         .lp-alignment-dark {
-            background: #6c757d;
+            /* background: #6c757d; */
+            background: #87929b;
         }
 
         .lp-alignment-light {

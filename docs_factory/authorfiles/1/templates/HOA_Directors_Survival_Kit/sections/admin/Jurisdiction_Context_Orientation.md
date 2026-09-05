@@ -10,7 +10,7 @@ If you already know this system well, skip ahead to the [Technical Guide](Techni
 
 HOA law is not one law. It is fifty-plus different sets of state statutes in the US alone, plus different rules in other countries, and it keeps changing. A handbook or disclosure document that is legally correct for a California HOA can be wrong — or illegal — for an HOA in Texas.
 
-Rewriting every document by hand for every jurisdiction does not scale. Instead, this application stores legal guidance once per jurisdiction, in small reusable pieces, and lets each generated document automatically pull in the right piece for the HOA's actual location. That reusable-piece library, and the machinery that fills and resolves it, is what we call the **Jurisdiction Context Engine**.
+Rewriting every document by hand for every jurisdiction does not scale. Instead, this application stores legal guidance once per jurisdiction, in small reusable pieces, provides a means for updating that guidance as laws change, and lets each generated document automatically pull in the right piece for the HOA's actual location. That reusable-piece library, and the machinery that fills and resolves it, is what we call the **Jurisdiction Context Engine**.
 
 ## The Five Ideas You Need Before Anything Else Makes Sense
 

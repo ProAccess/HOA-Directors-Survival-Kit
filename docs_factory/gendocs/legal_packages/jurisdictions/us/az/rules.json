@@ -27,7 +27,6 @@
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
-                "assessments/assessment_increase_rules",
                 "assessments/regular_assessment_procedures",
                 "assessments/special_assessment_procedures"
             ]
@@ -40,8 +39,7 @@
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
-                "corp_structure/entity_type",
-                "corp_structure/mutual_benefit"
+                "corp_structure/entity_type"
             ]
         },
         {
@@ -155,8 +153,7 @@
                 "meetings/executive_session",
                 "meetings/member_participation",
                 "meetings/minutes_requirement",
-                "meetings/notice_requirement",
-                "meetings/overview"
+                "meetings/notice_requirement"
             ]
         },
         {

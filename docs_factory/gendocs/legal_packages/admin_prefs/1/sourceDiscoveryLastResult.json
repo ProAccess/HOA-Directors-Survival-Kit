@@ -1,110 +1,271 @@
 {
     "value": {
-        "saved_at": "2026-09-04T20:33:26.408Z",
+        "saved_at": "2026-09-05T17:45:35.636Z",
         "data": {
             "ok": true,
             "layer": "system",
             "minimum_confidence": 0.75,
             "run_status": "completed",
-            "processed": 6,
-            "total_requested": 6,
-            "topics_used": 6,
-            "topics_available": 6,
-            "topics_truncated": 0,
+            "processed": 20,
+            "total_requested": 20,
+            "topics_used": 20,
+            "topics_available": 35,
+            "topics_truncated": 15,
             "summary": {
-                "requested": 6,
-                "admitted": 3,
-                "needs_review": 2,
+                "requested": 20,
+                "admitted": 20,
+                "needs_review": 0,
                 "blocked": 0,
-                "no_authority_found": 1,
+                "no_authority_found": 0,
                 "request_errors": 0
             },
             "outcomes": [
                 {
-                    "jurisdiction": "us/ak",
+                    "jurisdiction": "us/ca",
                     "topic_key": "architectural/appeal_rights",
-                    "status": "needs_review",
-                    "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08 (see AS 34.08.320(a)(11) \u2014 association power to levy fines only after notice and an opportunity to be heard)",
-                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.320",
-                    "notes": "Alaska's UCIOA (AS 34.08) governs common interest communities but contains no provision expressly creating member appeal rights from architectural review committee denials; the nearest statutory due-process analogue is the notice-and-hearing condition on fines in AS 34.08.320(a)(11). Appeal procedures therefore generally come from the declaration, bylaws, and adopted architectural rules.",
-                    "confidence": 0.45,
-                    "reasons": [
-                        "AI confidence is below the automatic-admission threshold.",
-                        "AI identified this source as uncertain."
-                    ],
-                    "fallback_recommendation": "use_local"
-                },
-                {
-                    "jurisdiction": "us/ak",
-                    "topic_key": "architectural/approval_authority",
-                    "status": "needs_review",
-                    "citation": "Alaska Stat. \u00a7 34.08.320 (Powers of unit owners' association) (Alaska Uniform Common Interest Ownership Act, AS 34.08)",
-                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.320",
-                    "notes": "Alaska has no statute expressly creating architectural review committees; authority derives from the declaration plus the association's general statutory powers to adopt and enforce rules and regulate use of common and limited common elements under the Uniform Common Interest Ownership Act. Board delegation to committees is addressed in AS 34.08.330 and the bylaws (AS 34.08.340). Note AS 34.08.020 limits application of the Act to communities created before January 1, 1986.",
-                    "confidence": 0.62,
-                    "reasons": [
-                        "AI confidence is below the automatic-admission threshold."
-                    ],
-                    "fallback_recommendation": "use_local"
-                },
-                {
-                    "jurisdiction": "us/ak",
-                    "topic_key": "architectural/decision_timeline",
-                    "status": "no_authority_found",
-                    "fallback_recommendation": "use_local",
-                    "reasons": [
-                        "Alaska's Uniform Common Interest Ownership Act (AS 34.08) governs condominium and common interest associations but does not prescribe a deadline for architectural or design review committees to act on owner submissions; such timeframes are typically set by the declaration, bylaws, or adopted architectural rules."
-                    ]
-                },
-                {
-                    "jurisdiction": "us/ak",
-                    "topic_key": "assessments/general_and_notices",
                     "status": "admitted",
-                    "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses), Uniform Common Interest Ownership Act, AS 34.08",
-                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
-                    "notes": "Alaska's adoption of UCIOA governs common expense assessments, budget adoption and notice to unit owners for common interest communities; related provisions include AS 34.08.510 (association powers) and AS 34.08.550 (budget ratification notice).",
-                    "confidence": 0.78,
-                    "reasons": [],
-                    "fallback_recommendation": "use_local",
-                    "write_result": "merged"
-                },
-                {
-                    "jurisdiction": "us/ak",
-                    "topic_key": "assessments/regular_assessment_procedures",
-                    "status": "admitted",
-                    "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
-                    "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
-                    "confidence": 0.76,
+                    "citation": "Cal. Civ. Code \u00a7 4765 (Davis-Stirling Common Interest Development Act)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4765",
+                    "notes": "Requires architectural decisions to be in writing, and if a proposed change is disapproved, the notice must include a description of the procedure for reconsideration of the decision by the board; a member is entitled to reconsideration by the board at an open meeting unless the decision was made by the board itself.",
+                    "confidence": 0.92,
                     "reasons": [],
                     "fallback_recommendation": "use_local",
                     "write_result": "added"
                 },
                 {
-                    "jurisdiction": "us/ak",
-                    "topic_key": "assessments/special_assessment_procedures",
+                    "jurisdiction": "us/ca",
+                    "topic_key": "architectural/approval_authority",
                     "status": "admitted",
-                    "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7 34.08.720 (Association powers) and \u00a7 34.08.500 (Executive board; budget ratification)",
-                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
-                    "notes": "Alaska's Uniform Common Interest Ownership Act governs common expense assessments, including special assessments, allocation, and budget/assessment ratification by members for common interest communities created after Jan. 1, 1986; older associations may be partially covered under AS 34.08.020.",
-                    "confidence": 0.78,
+                    "citation": "Cal. Civ. Code \u00a7 4765 (Davis-Stirling Common Interest Development Act)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4765",
+                    "notes": "Applies where governing documents require association approval of physical changes to a member's separate interest or common area; requires a fair, reasonable, and expeditious decision procedure, written notice of decisions, reasons for denial, and a right to reconsideration by the board, plus an annual disclosure of architectural requirements.",
+                    "confidence": 0.92,
                     "reasons": [],
                     "fallback_recommendation": "use_local",
                     "write_result": "merged"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "architectural/decision_timeline",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 4765 (Davis-Stirling Common Interest Development Act)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4765",
+                    "notes": "Requires associations with architectural review authority to provide a fair, reasonable, and expeditious procedure with prompt deadlines, and to state in the governing documents the maximum time for response to an application and to a request for reconsideration; decisions must be in writing with reasons if disapproved. No fixed statewide day count, so the specific timeline comes from the CC&Rs/rules.",
+                    "confidence": 0.9,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "merged"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "assessments/general_and_notices",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7\u00a7 5600, 5605, 5615 (Davis-Stirling Common Interest Development Act)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5600",
+                    "notes": "Section 5600 limits assessments to purposes of the association's obligations; Section 5605 caps regular assessment increases (20%) and special assessments (5% of budgeted gross expenses) absent member approval; Section 5615 requires written notice of increased regular or special assessments 30 to 60 days before the due date.",
+                    "confidence": 0.92,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "assessments/regular_assessment_procedures",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5605 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 5600, 5300",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5605.",
+                    "notes": "Section 5605 sets the annual regular assessment authority and caps board-imposed increases at 20% over the prior fiscal year's regular assessment (and special assessments at 5% of budgeted gross expenses) absent member approval; \u00a7 5600 limits assessments to amounts necessary for the association's obligations, and \u00a7 5300 requires the annual budget report and pro forma operating budget that supports the regular assessment.",
+                    "confidence": 0.93,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5605 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 5600, 5610, 5615",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5605.",
+                    "notes": "Section 5605 sets the member-approval trigger: without approval of a majority of a quorum of members, a board may not impose special assessments exceeding 5% of the budgeted gross expenses for the fiscal year (or increase regular assessments more than 20%); \u00a7 5610 provides the emergency-assessment exception, \u00a7 5600 limits assessments to amounts necessary for authorized purposes, and \u00a7 5615 requires 30-60 day notice of increased or special assessments.",
+                    "confidence": 0.93,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "merged"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "corp_structure/entity_type",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 4800 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 4080, 4805 and Cal. Corp. Code \u00a7\u00a7 7110 et seq.",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4800",
+                    "notes": "Section 4800 states a common interest development shall be managed by an association that may be incorporated or unincorporated, and if incorporated may be a nonprofit mutual benefit corporation (Corp. Code Part 3, Div. 2, Title 1) or a nonprofit public benefit corporation; Civ. Code \u00a7 4080 defines 'association' and \u00a7 4805 grants powers of a nonprofit mutual benefit corporation regardless of incorporation status.",
+                    "confidence": 0.92,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "corp_structure/governing_hierarchy",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 4205 (Davis-Stirling Common Interest Development Act)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4205.",
+                    "notes": "Expressly sets the order of authority for common interest developments: law controls over the declaration (CC&Rs), the declaration over the articles of incorporation, the articles over the bylaws, and the bylaws over the operating rules; conflicting provisions in the subordinate document are void.",
+                    "confidence": 0.93,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "corp_structure/quasi_government",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7\u00a7 4080, 4800, 5975 (Davis-Stirling Common Interest Development Act); Cal. Corp. Code \u00a7 7110 et seq. (Nonprofit Mutual Benefit Corporation Law)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=4.&title=&part=5.&chapter=1.&article=2.",
+                    "notes": "Davis-Stirling defines the association as a nonprofit corporation or unincorporated association that must manage the common interest development, while Civ. Code \u00a7 5975 makes CC&Rs enforceable as equitable servitudes \u2014 the dual private-corporate and governmental-style regulatory role. Corporations Code supplies the entity governance rules.",
+                    "confidence": 0.82,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "disclosures/general_disclosures",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7\u00a7 5300, 5310 (Davis-Stirling Common Interest Development Act, annual budget report and annual policy statement)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5300",
+                    "notes": "Section 5300 requires the association to distribute an annual budget report 30 to 90 days before fiscal year end; Section 5310 requires an annual policy statement in the same period. Related provisions (\u00a7\u00a7 5200-5240 records inspection, \u00a7 5320 summary distribution, \u00a7 5615 assessment increase notice) cover member-requested and assessment disclosures.",
+                    "confidence": 0.92,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "disclosures/resale_disclosure",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 4525 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 4528, 4530",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4525",
+                    "notes": "Section 4525 lists the specific documents an owner must provide a prospective purchaser at resale (governing documents, budget/reserve disclosures, assessment and lien statements, litigation disclosures); \u00a7 4528 provides the mandatory disclosure form and \u00a7 4530 governs the association's duty to deliver the documents and permitted fees.",
+                    "confidence": 0.93,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "election/ballot_requirements",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5115 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 5100, 5105, 5110, 5120",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5115",
+                    "notes": "Section 5115 sets the balloting procedure for California HOA member elections, including delivery of ballots at least 30 days before the deadline, use of two preaddressed envelopes with voter identification on the outer envelope, and the secret ballot requirement; \u00a7\u00a7 5100 and 5110 govern election rules and the inspector of elections, and \u00a7 5120 governs ballot custody and counting.",
+                    "confidence": 0.93,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "merged"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "election/candidate_eligibility",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5105 (Davis-Stirling Common Interest Development Act)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5105",
+                    "notes": "Section 5105 governs association election operating rules and expressly sets out permitted and required grounds for disqualifying board candidates (e.g., non-membership, delinquent assessments subject to conditions, co-owner in same unit already on board, criminal conviction affecting fidelity bond), plus required nomination and notice procedures.",
+                    "confidence": 0.92,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "election/inspector",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5110 (Davis-Stirling Common Interest Development Act)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5110.",
+                    "notes": "Section 5110 governs appointment, independence qualifications (cannot be a board member, candidate, or related to a candidate), and duties of the inspector(s) of elections for HOA board elections, including ballot custody, tabulation, and certifying results; related procedures appear at Civ. Code \u00a7\u00a7 5100-5145.",
+                    "confidence": 0.93,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "election/quorum",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5115 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 5100, 5103, 5110",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5115",
+                    "notes": "Section 5115 governs secret ballot election procedures and expressly addresses failure to reach quorum, allowing adjournment to a date at least 20 days later where the quorum is reduced to 20 percent of members voting in person, by proxy, or by secret ballot, unless governing documents state otherwise. Sections 5100 and 5103 supply the general balloting and inspector of elections framework; baseline quorum for owner votes is otherwise set by the association's bylaws and Corporations Code provisions applicable to nonprofit mutual benefit corporations.",
+                    "confidence": 0.85,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "merged"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "election/timeline",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5115 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 5100, 5105, 5110",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5115",
+                    "notes": "Section 5115 sets the statutory pre-election timeline for California HOAs, including general notice of nomination procedures at least 30 days before the nomination deadline, general notice of election details at least 30 days before ballots are distributed, and delivery of ballots at least 30 days before the ballot deadline; \u00a7\u00a7 5100/5105/5110 govern secret ballot rules, election operating rules, and the independent inspector of elections.",
+                    "confidence": 0.9,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "merged"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "enforcement/adrs",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7\u00a7 5925-5965 (Davis-Stirling Common Interest Development Act), esp. \u00a7 5930 (ADR prerequisite to enforcement actions) and \u00a7 5935 (Request for Resolution)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5930",
+                    "notes": "Requires an association or member to endeavor to submit an enforcement dispute (declaratory, injunctive, or writ relief, alone or with damages up to $5,000, involving the governing documents or Davis-Stirling/nonprofit corporation law) to alternative dispute resolution before filing suit, with a certificate of compliance required in the complaint; related sections govern the Request for Resolution, tolling, costs, and exemptions (e.g., small claims, assessment collection).",
+                    "confidence": 0.94,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "enforcement/due_process",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5855 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 5850, 5865",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5855",
+                    "notes": "Section 5855 requires at least 10 days' prior written notice of the date, time, and place of the board meeting, the nature of the alleged violation, and the member's right to attend and address the board; the hearing must be in executive session if requested, and the board must notify the member in writing of any disciplinary action within 15 days. Section 5850 governs adoption and distribution of a monetary penalty schedule; Section 5865 addresses internal dispute resolution.",
+                    "confidence": 0.94,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "enforcement/fine_schedule",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5850 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7 5855",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5850",
+                    "notes": "Section 5850 requires a California HOA board that imposes monetary penalties for governing document violations to adopt and distribute a schedule of penalties to members, requires distribution of any new or revised schedule before it takes effect, and bars imposing a penalty greater than the amount in the distributed schedule; Section 5855 sets the notice and hearing procedure that must precede imposition of a fine.",
+                    "confidence": 0.92,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "enforcement/idrs",
+                    "status": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7\u00a7 5900\u20135920 (Davis-Stirling Common Interest Development Act, Internal Dispute Resolution); see esp. \u00a7\u00a7 5905, 5910, 5915",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=4.&title=6.&part=5.&chapter=10.&article=2.",
+                    "notes": "Requires California common interest development associations to provide a fair, reasonable, and expeditious internal dispute resolution ('meet and confer') procedure for member-association disputes over governing document enforcement, with a statutory default procedure if the association adopts none.",
+                    "confidence": 0.93,
+                    "reasons": [],
+                    "fallback_recommendation": "use_local",
+                    "write_result": "added"
                 }
             ]
         },
         "jurisdictions": [
-            "us/ak"
+            "us/ca"
         ],
-        "topic_keys": [
-            "architectural/appeal_rights",
-            "architectural/approval_authority",
-            "architectural/decision_timeline",
-            "assessments/general_and_notices",
-            "assessments/regular_assessment_procedures",
-            "assessments/special_assessment_procedures"
-        ]
+        "topic_keys": []
     },
-    "updated_at": "2026-09-04T13:33:26-07:00"
+    "updated_at": "2026-09-05T10:45:35-07:00"
 }

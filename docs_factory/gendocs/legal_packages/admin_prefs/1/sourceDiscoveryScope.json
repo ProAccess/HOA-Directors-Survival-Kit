@@ -1,16 +1,9 @@
 {
     "value": {
         "jurisdictions": [
-            "us/ak"
+            "us/ca"
         ],
-        "topics": [
-            "architectural/appeal_rights",
-            "architectural/approval_authority",
-            "architectural/decision_timeline",
-            "assessments/general_and_notices",
-            "assessments/regular_assessment_procedures",
-            "assessments/special_assessment_procedures"
-        ]
+        "topics": []
     },
-    "updated_at": "2026-09-04T13:17:17-07:00"
+    "updated_at": "2026-09-05T10:42:49-07:00"
 }
