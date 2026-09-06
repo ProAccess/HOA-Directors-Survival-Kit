@@ -1,0 +1,11 @@
+A charge for a rules violation is enforceable in Virginia only if the groundwork exists first. Our rulemaking power comes from statute: rules may be adopted by board resolution, but they must be *reasonably published or distributed throughout the development* before we enforce under them. Adopt a written schedule of violation charges, publish it with the rules, and keep it current. Remember too that members may repeal or amend any board-adopted rule by a majority of votes cast at a special meeting convened under our bylaws.
+
+Build the schedule around violations we actually enforce. State the amount for each and say plainly whether a charge escalates for a continuing violation. Vague categories produce arguments about whether a particular charge was authorized; specific ones prevent them.
+
+Know the statutory ceiling. Virginia caps charges for violations — currently $50 for a single offense and $10 per day for an offense of a continuing nature, with continuing charges limited to a 90-day period for any one offense. Confirm the current figures and procedures in {ifThenElse(hasText(lowerCase(assn_type), "condo"), "Va. Code § 55.1-1959", "Va. Code § 55.1-1819")} before adopting or revising the schedule. A schedule that exceeds the cap puts every charge issued under it at risk.
+
+No charge issues without process. The owner is entitled to advance written notice and an opportunity to be heard before the board or its designated committee, delivered in the manner and within the time the statute requires, followed by written notice of the decision. When the board's decision is a final adverse decision on a matter of common interest community law, we provide the owner the required notice explaining the Common Interest Community Ombudsman process under Va. Code § 54.1-2354.4 — and our written complaint procedure must already be in place and followed.
+
+On collection, note the Virginia rule that surprises boards from other states: a properly assessed violation charge is treated as an assessment against the owner's {ifThenElse(hasText(lowerCase(assn_type), "condo"), "unit", "lot")} for lien purposes. Our collection policy should track it accordingly.
+
+Revise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case, and read the statute alongside our {docs_abbrev}.

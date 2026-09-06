@@ -306,6 +306,63 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             background: #dee2e6;
         }
 
+        /* Authority = share of manifest topics with an AI-confirmed relevant source.
+           Deliberately neutral/muted - a low share is expected for jurisdictions that
+           lean on nation/global fallback text, not a defect. */
+        .lp-authority-pill {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 0.82em;
+            font-weight: 600;
+            background: #eef1f3;
+            color: #495057;
+            border: 1px solid #dee2e6;
+        }
+
+        /* Readiness = per-topic Context Entry lifecycle, stacked so proportion is
+           visible at a glance: activated+current, activated+stale, accepted-but-not-
+           written, and not-yet-generated. */
+        .lp-readiness-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .lp-readiness-bar {
+            display: inline-flex;
+            width: 60px;
+            height: 10px;
+            border-radius: 3px;
+            overflow: hidden;
+            background: #e9ecef;
+            flex: 0 0 auto;
+        }
+
+        .lp-ready-green {
+            background: #27ae60;
+        }
+
+        .lp-ready-amber {
+            background: #e2a336;
+        }
+
+        .lp-ready-blue {
+            background: #2e86de;
+        }
+
+        .lp-ready-gray {
+            background: #e9ecef;
+        }
+
+        .lp-readiness-pct {
+            font-size: 0.82em;
+            font-weight: 700;
+            color: #343a40;
+            min-width: 30px;
+        }
+
         .lp-cell {
             width: 18px;
             height: 18px;
@@ -1484,9 +1541,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <button type="button" id="btnShowSourceSetup" class="btn btn-link btn-sm p-0 ml-1 align-baseline" title="Open the Setup Source Library section at the top of this tab.">
                             Show Setup
                         </button>
-                        <button type="button" id="btnRestoreSourceDiscoveryResult" class="btn btn-link btn-sm p-0 ml-2 align-baseline" style="display:none" title="Reopen the most recent official-source search results saved in this browser.">
-                            Show last source search
-                        </button>
                     </p>
                 </div>
                 <div id="sourcesSetupSection" class="border rounded mb-3" style="background:#f8fbff;border:3px solid #2f4f71;box-shadow:inset 0 0 0 1px #7f9fbe;margin-top:20px">
@@ -1525,6 +1579,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         <strong id="findSourcesHeading" title="Ask AI to locate likely official legal sources for selected jurisdictions and topics. Qualified results are saved automatically; reviewable results need your decision.">Search for Official Sources</strong>
                                     </div>
                                     <small class="text-muted d-block mt-1">Use this to find jurisdiction statutes, regulations, court decisions, or official guidance for topics, enabling jurisdiction-aligned customization.</small>
+                                    <button type="button" id="btnRestoreSourceDiscoveryResult" class="btn btn-link btn-sm p-0 align-baseline" style="display:none" title="Reopen the most recent official-source search results saved in this browser.">
+                                        Show last source search
+                                    </button>
                                     <div class="d-flex flex-wrap align-items-start mt-2" style="gap:8px">
                                         <div style="min-width:0;flex:0 1 auto">
                                             <label class="mb-1"><strong>Jurisdictions:</strong></label>
@@ -1984,11 +2041,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <button type="button" class="btn btn-sm btn-outline-secondary mb-2" title="Return to the Sources jurisdiction list." onclick="return _returnToJurisdictionReviewList()">
                             <i class="fa fa-arrow-left"></i> Back to jurisdictions
                         </button>
-                        <div id="sourceDiscoveryReturnWrap" style="display:none;margin-bottom:10px">
-                            <button type="button" class="btn btn-sm btn-outline-secondary" title="Return to the proposed-source results." onclick="return _returnToSourceDiscoveryResults()">
-                                <i class="fa fa-arrow-left"></i> Back to source search results
-                            </button>
-                        </div>
                     </div>
                 </div>
 
@@ -3421,8 +3473,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'Version ' + (r.version || 'n/a') + '.',
                     dayText,
                     statusText,
-                    'Sources registered: ' + (r.source_count ?? 0) + '.'
+                    'Sources registered: ' + (r.source_count ?? 0) + '.',
+                    _readinessTooltipText(r)
                 ].join(' ');
+            }
+
+            // Shared by the row title attribute and the Readiness bar's own title, so the
+            // breakdown reads identically whichever way an operator finds it.
+            function _readinessTooltipText(r) {
+                const total = Number(r.topic_count || 0);
+                if (!Number.isFinite(total) || total <= 0) return '';
+                const green = Number(r.ready_green || 0);
+                const amber = Number(r.ready_amber || 0);
+                const blue = Number(r.ready_blue || 0);
+                const gray = Number(r.ready_gray || 0);
+                return 'Readiness: ' + green + ' of ' + total + ' activated and current' +
+                    (amber ? ', ' + amber + ' activated but stale - the package review is overdue and a source was reverified since generation (regenerate recommended)' : '') +
+                    (blue ? ', ' + blue + ' accepted but not yet activated' : '') +
+                    (gray ? ', ' + gray + ' not yet generated' : '') + '.';
             }
 
             function alignmentIndicatorHtml(r) {
@@ -3447,9 +3515,48 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '">' + escapeHtml(String(count)) + '</span>';
             }
 
+            // Authority: share of manifest topics with at least one AI-confirmed relevant
+            // source. Intentionally neutral styling - low authority usually means this
+            // jurisdiction relies on nation/global fallback text, not that setup is missing.
+            // Shown for every review status - it's a coverage fact, not a review-cycle one.
+            function authorityIndicatorHtml(r) {
+                const total = Number(r.topic_count || 0);
+                const authority = Number(r.authority_count || 0);
+                if (!Number.isFinite(total) || total <= 0) return '';
+                const pct = Math.round((authority / total) * 100);
+                return '<span class="lp-authority-pill" title="' +
+                    escapeHtml(authority + ' of ' + total + ' Topic/Subtopics have an AI-confirmed relevant source (' + pct + '%). A low share usually means this jurisdiction relies on nation/global fallback guidance rather than jurisdiction-specific authority.') +
+                    '">' + pct + '%</span>';
+            }
+
+            // Readiness: per-topic Context Entry lifecycle as a stacked bar, so proportion
+            // is visible at a glance. Percentage counts only activated-and-current entries.
+            // Amber (activated but stale) only appears when Status is 'overdue' - see
+            // jurisdictionReadinessSummary() in legal_maint.php - so this must render for
+            // every status, not just current/upcoming, or amber could never be seen.
+            function readinessIndicatorHtml(r) {
+                const total = Number(r.topic_count || 0);
+                if (!Number.isFinite(total) || total <= 0) return '';
+                const green = Number(r.ready_green || 0);
+                const amber = Number(r.ready_amber || 0);
+                const blue = Number(r.ready_blue || 0);
+                const gray = Math.max(0, total - green - amber - blue);
+                const segment = (count, cls) => count > 0 ? '<span class="' + cls + '" style="width:' + (count / total * 100) + '%"></span>' : '';
+                const pct = Math.round((green / total) * 100);
+                return '<span class="lp-readiness-wrap" title="' + escapeHtml(_readinessTooltipText(r)) + '">' +
+                    '<span class="lp-readiness-bar">' +
+                    segment(green, 'lp-ready-green') +
+                    segment(amber, 'lp-ready-amber') +
+                    segment(blue, 'lp-ready-blue') +
+                    segment(gray, 'lp-ready-gray') +
+                    '</span>' +
+                    '<span class="lp-readiness-pct">' + pct + '%</span>' +
+                    '</span>';
+            }
+
             let h = '<table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
                 '<th>Jurisdiction</th><th>Layer</th><th>Version</th><th>Last verified</th>' +
-                '<th>Next review</th><th>Days</th><th>Status <i class="fa fa-info-circle text-muted" title="Status may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th><th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th>Sources</th><th></th></tr></thead><tbody>';
+                '<th>Next review</th><th>Days</th><th>Status <i class="fa fa-info-circle text-muted" title="Status may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th><th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with an AI-confirmed relevant source. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Context Entry status: activated and current (green), activated but stale (amber - only flagged once Status is Overdue), accepted but not yet written to file (blue), not yet generated (gray).">Readiness</th><th></th></tr></thead><tbody>';
             for (const r of filteredRows) {
                 const rowAuthorUid = Number.isFinite(parseInt(r.author_uid, 10)) ? parseInt(r.author_uid, 10) : null;
                 const nonSelfAuthorRow = r.layer === 'author' && rowAuthorUid !== null && rowAuthorUid !== CURRENT_ADMIN_UID;
@@ -3473,17 +3580,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<td><span class="lp-status-pill lp-status-' + r.status + '">' +
                     r.status.replace('_', ' ') + '</span></td>' +
                     '<td style="text-align:center">' + alignmentIndicatorHtml(r) + '</td>' +
-                    '<td>' + r.source_count + '</td>' +
-                    '<td>' +
+                    '<td style="text-align:center">' + authorityIndicatorHtml(r) + '</td>' +
+                    '<td>' + readinessIndicatorHtml(r) + '</td>' +
+                    '<td style="white-space:nowrap">' +
                     '<button class="btn btn-sm btn-outline-success mr-1" ' +
                     'title="' + escapeHtml(actionTitle) + '" ' + disabledAttr + ' ' +
                     'onclick="markVerified(\'' + r.jurisdiction + '\',\'' + r.layer + '\')">' +
-                    '<i class="fa fa-check"></i> Stamp Author Reviewed</button>' +
+                    '<i class="fa fa-stamp"></i> Author</button>' +
                     '<button class="btn btn-sm btn-outline-primary" ' +
                     'title="' + escapeHtml(nonSelfAuthorRow ? ('Read-only while viewing author ' + rowAuthorUid + ' overrides.') : 'Record an attorney review event in the audit log without changing package files or bumping the package version.') + '" ' + disabledAttr + ' ' +
                     'onclick="openAttorneyReview(\'' + r.jurisdiction + '\',\'' + r.layer +
                     '\',\'' + escapeHtml(r.jurisdiction_label).replace(/'/g, "\\'") + '\')">' +
-                    '<i class="fa fa-gavel"></i> Stamp Attorney Reviewed</button>' +
+                    '<i class="fa fa-stamp"></i> Attorney</button>' +
                     '</td></tr>';
             }
             h += '</tbody></table>';
@@ -4319,9 +4427,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             } else if (Number.isFinite(processed) && processed > 0) {
                 pieces.push(processed + ' topics synthesized');
             }
-            if (Number(stageCounts.evidence || 0) > 0) {
-                pieces.push('evidence checks ' + Number(stageCounts.evidence || 0));
-            }
             const activityLabel = _currentActivityLabel(snapshot.current_activity);
             if (activityLabel) {
                 pieces.push(activityLabel);
@@ -4423,17 +4528,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (progress) {
                 const processed = Number(progress.processed_count || 0);
                 const total = Number(progress.total_count || 0);
-                const stageCounts = progress.stage_counts || {};
-                const stageParts = [];
-                if (Number(stageCounts.evidence || 0) > 0) {
-                    stageParts.push('Evidence checks ' + Number(stageCounts.evidence || 0));
-                }
 
                 const progressLine = _synthesisProgressLabel(processed, total, scopeMeta);
 
                 const meta = [];
                 if (progressLine) meta.push(progressLine);
-                if (stageParts.length) meta.push(stageParts.join(' · '));
                 if (meta.length) {
                     lines.push('<span class="text-muted">' + escapeHtml(meta.join(' · ')) + '</span>' +
                         (progressLine ? _renderProgressBar(_synthesisProgressFraction(processed, total, scopeMeta)) : ''));
@@ -5717,10 +5816,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const topic = String(ev?.entity?.topic_key || '(unknown topic)');
                     const citation = String(ev?.source_evidence?.citation || (sourceLabelForRecord(ev) || 'Source'));
                     const score = Number(ev?.source_evidence?.relevance_score || 0);
+                    // Backend uses 10 as a fixed sentinel for an explicit topic_keys tag match
+                    // (binary, not a scale) - show a checkmark there instead of a fake "10/10".
+                    // Any other positive score is a real keyword-overlap count (fuzzy match,
+                    // no fixed max), so that number is meaningful and stays as-is.
+                    const relevanceCell = score === 10 ?
+                        '<span class="text-success" title="Explicitly tagged as relevant to this topic on the source record.">&#10003;</span>' :
+                        '<span title="Keyword-overlap match score (no fixed maximum).">' + escapeHtml(String(score)) + '</span>';
                     h += '<tr>' +
                         '<td><code>' + escapeHtml(topic) + '</code></td>' +
                         '<td>' + escapeHtml(citation) + '</td>' +
-                        '<td>' + escapeHtml(String(score)) + '</td>' +
+                        '<td>' + relevanceCell + '</td>' +
                         '<td>' + fmtDate(ev?.checked_at || '') + '</td>' +
                         '</tr>';
                 }
@@ -6052,6 +6158,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // Find eligible records: deferred, meets confidence, change size within limit
             const eligible = [];
             for (const r of allRecords) {
+                if (String(r.record_stage || 'synthesis') === 'evidence') continue;
                 if ((r.decision || '') !== 'deferred') continue;
                 if ((r.confidence || 0) < minConf) continue;
 
@@ -7098,6 +7205,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     decision,
                     limit: 1000
                 });
+                // _renderCheckPanelContent() gates on state.checkRun (not checkPanelRecords) to
+                // decide whether there is anything to show, so it must be kept in sync here too —
+                // otherwise a jurisdiction only ever opened via this path (e.g. the Topics tab's
+                // review levels) always renders "No verification results yet." even though the
+                // heading badge (which reads checkPanelRecords) correctly shows pending counts.
+                state.checkRun = data.exists ? data : {
+                    exists: false,
+                    run_id: '',
+                    checked_at: '',
+                    records: []
+                };
                 state.checkPanelRecords = data.records || [];
                 _renderCheckPanelContent(jKey);
                 // Refresh the heading badge only; collapsing here would close a section the
@@ -8736,7 +8854,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (sourcesPane) sourcesPane.classList.remove('show', 'active');
             if (reviewPane) reviewPane.classList.add('show', 'active');
             document.querySelector('#lpTabs a[data-toggle="tab"][href="#tab-review"]')?.click();
-            document.getElementById('sourceDiscoveryReturnWrap').style.display = 'none';
             _toggleSourcesSetupSection(true);
             setTimeout(() => document.getElementById('sourceDiscoveryResultWrap')?.scrollIntoView({
                 behavior: 'smooth',
@@ -8890,7 +9007,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (layerSelect && ['system', 'author'].includes(String(proposal.layer))) {
                 layerSelect.value = proposal.layer;
             }
-            document.getElementById('sourceDiscoveryReturnWrap').style.display = 'block';
             showSourcesDetailPane();
             document.getElementById('sourcesWrap').style.display = 'none';
             _renderSourceDiscoveryReviewPanel(proposal);

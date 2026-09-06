@@ -58,6 +58,14 @@ RUN Rscript -e "install.packages(c('rmarkdown','knitr','tinytex','ggplot2'), rep
 # Apache modules commonly required by PHP apps.
 RUN a2enmod rewrite headers
 
+# Apache's default Timeout (60s) governs how long it waits for PHP to produce ANY output.
+# runAiSourceDiscovery (legal_maint.php) and the Verify/Generate legal-check actions run
+# entirely inside PHP - which itself has no execution-time cap (set_time_limit(0)) - before
+# sending a single response at the end, so a large SOURCE_DISCOVERY_MAX_TOPICS_PER_RUN batch
+# across several jurisdictions can legitimately take minutes. Raise Apache's own ceiling so
+# it isn't the thing that kills a long legitimate run.
+RUN sed -i -E 's/^Timeout[[:space:]]+[0-9]+/Timeout 3600/' /etc/apache2/apache2.conf
+
 WORKDIR /var/www/html
 
 # Install Composer from the official composer image.

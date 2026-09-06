@@ -1,0 +1,11 @@
+Minutes are our association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.
+
+Record the essentials: date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our bylaws require that detail, and the vote; and the general nature of any matter taken up outside open session. For consequential decisions, briefly note the information the board relied on — the bid, the reserve study, the professional opinion — because that is what later demonstrates diligence.
+
+Leave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Do not carry executive session content, attorney-client advice, or member personal and financial details into open-meeting minutes.
+
+Virginia's common interest community statutes require that minutes of board meetings be recorded and kept as association records — for us, {ifThenElse(hasText(assn_type, "Condo"), "under the Virginia Condominium Act (Va. Code § 55.1-1949 and related record provisions)", "under the Property Owners' Association Act (Va. Code §§ 55.1-1815 and 55.1-1816)")}. Closed-session practice matters here: the motion to convene in closed session should state the specific purpose, that statement belongs in the minutes, and any action taken should be reconvened, identified in general terms, and voted on in open session so the minutes show a valid decision.
+
+Because minutes are association records, members may request them, and the association generally must make records available for examination and copying within five business days after a written request, withholding or redacting only the categories the statute protects, such as personnel matters, contract negotiations, pending litigation, and individual owner account information.
+
+Adopt a consistent format, assign minute-taking to a specific officer or manager, and approve minutes at the next regular meeting so our record never falls behind.

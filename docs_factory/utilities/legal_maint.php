@@ -2215,6 +2215,132 @@ function manifestTopicKeys(): array
 }
 
 /**
+ * Per-jurisdiction/layer readiness summary for the Sources & Review table.
+ *
+ * 'Authority' = how many manifest topics have at least one source the AI evidence
+ * pass affirmatively matched (source_evidence.is_relevant) - low authority is
+ * expected/legitimate for jurisdictions that rely on nation/global fallback text,
+ * not a defect to fix.
+ *
+ * 'Readiness' buckets each manifest topic into exactly one state:
+ *   green  = this jurisdiction's own Context Entry file exists and is not older
+ *            than the newest source verification (or overall last_verified) -
+ *            i.e. generated, activated (written to disk), and current.
+ *   amber  = file exists but predates the newest source verification AND the
+ *            package's own annual review status is 'overdue' - a rescan ahead
+ *            of the review cycle should not itself raise an alarm.
+ *   blue   = no file yet, but a synthesis record was accepted and is only waiting
+ *            to be written to disk (accepted != applied - see applyAcceptedChanges).
+ *   gray   = nothing generated for this topic yet.
+ *
+ * Freshness never compares file text against the AI's canonical/accepted text -
+ * an author manually tweaking generated language is presumed to be an
+ * improvement, not something to flag. The "confirmed at" timestamp used to
+ * beat $sourceWatermark is the later of the file's own mtime (covers manual
+ * edits) or the most recent accepted/accepted_with_edits synthesis check for
+ * that topic (covers the AI re-checking against newer sources and, because a
+ * change-detection gate found nothing substantive to rewrite, leaving the file
+ * untouched on disk).
+ */
+function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicKeys, array $rules, string $effectiveLastVerified, string $reviewStatus): array
+{
+    $total = count($topicKeys);
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base === '' || $total === 0) {
+        return [
+            'authority_count' => 0,
+            'ready_green' => 0,
+            'ready_amber' => 0,
+            'ready_blue' => 0,
+            'ready_gray' => $total,
+        ];
+    }
+
+    // Newest known source-verification signal for this jurisdiction: the latest
+    // per-source last_verified stamp, falling back to the jurisdiction-level
+    // last_verified when no per-source dates exist.
+    $sourceWatermark = 0;
+    foreach ((array)($rules['sources'] ?? []) as $source) {
+        if (!is_array($source)) continue;
+        $stamp = trim((string)($source['last_verified'] ?? ''));
+        if ($stamp === '') continue;
+        $ts = strtotime($stamp);
+        if ($ts !== false && $ts > $sourceWatermark) $sourceWatermark = $ts;
+    }
+    if ($sourceWatermark === 0 && $effectiveLastVerified !== '') {
+        $ts = strtotime($effectiveLastVerified);
+        if ($ts !== false) $sourceWatermark = $ts;
+    }
+
+    $run = loadCheckRun($jKey, $layer);
+    $records = is_array($run['records'] ?? null) ? $run['records'] : [];
+
+    $authorityTopics = [];
+    $acceptedNotApplied = [];
+    $topicConfirmedAt = [];
+    foreach ($records as $record) {
+        if (!is_array($record)) continue;
+        $topicKey = trim((string)($record['entity']['topic_key'] ?? ''));
+        if ($topicKey === '') continue;
+        $stage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+        if ($stage === 'evidence') {
+            if (!empty($record['source_evidence']['is_relevant'])) {
+                $authorityTopics[$topicKey] = true;
+            }
+            continue;
+        }
+        $decision = (string)($record['decision'] ?? '');
+        if ($decision !== 'accepted' && $decision !== 'accepted_with_edits') continue;
+        if (empty($record['auto_applied'])) {
+            $acceptedNotApplied[$topicKey] = true;
+        }
+        // Newest of when the AI checked and when the decision was recorded -
+        // whichever is later is the last time this topic was confirmed fine.
+        $checkedTs = strtotime((string)($record['checked_at'] ?? '')) ?: 0;
+        $reviewedTs = strtotime((string)($record['reviewed_at'] ?? '')) ?: 0;
+        $confirmedTs = max($checkedTs, $reviewedTs);
+        if ($confirmedTs > ($topicConfirmedAt[$topicKey] ?? 0)) {
+            $topicConfirmedAt[$topicKey] = $confirmedTs;
+        }
+    }
+
+    $green = 0;
+    $amber = 0;
+    $blue = 0;
+    $gray = 0;
+    $canFlagStale = ($reviewStatus === 'overdue');
+    foreach ($topicKeys as $topicKey) {
+        if (!str_contains($topicKey, '/')) {
+            $gray++;
+            continue;
+        }
+        [$cat, $sub] = explode('/', $topicKey, 2);
+        $full = $base . '/jurisdictions/' . $jKey . '/' . $cat . '/' . $sub . '.md';
+        if (is_file($full)) {
+            $mtime = @filemtime($full) ?: 0;
+            $confirmedAt = max($mtime, $topicConfirmedAt[$topicKey] ?? 0);
+            if ($canFlagStale && $sourceWatermark > 0 && $confirmedAt > 0 && $confirmedAt < $sourceWatermark) {
+                $amber++;
+            } else {
+                $green++;
+            }
+        } elseif (!empty($acceptedNotApplied[$topicKey])) {
+            $blue++;
+        } else {
+            $gray++;
+        }
+    }
+
+    return [
+        'authority_count' => count($authorityTopics),
+        'ready_green' => $green,
+        'ready_amber' => $amber,
+        'ready_blue' => $blue,
+        'ready_gray' => $gray,
+    ];
+}
+
+/**
  * Build exactly one canonical Context Entry per topic key for a jurisdiction.
  */
 function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = true): array
@@ -3350,6 +3476,41 @@ function sourceTopicKeysForSource(array $source): array
     return array_values(array_unique($clean));
 }
 
+// A synthesis call for one topic previously received EVERY configured source for the
+// whole jurisdiction (e.g. all 25 for us/or), burying the 1-2 actually-relevant
+// citations in noise and multiplying excerpt-fetch cost ~25x. Narrow to sources
+// explicitly tagged for this topic_key; untagged catalogs (e.g. global/default,
+// where topic_keys is always []) fall back to the full list so nothing regresses.
+function filterSourcesConsultedForTopic(array $sourcesConsulted, string $topicKey): array
+{
+    $topicKey = strtolower(trim($topicKey));
+    if ($topicKey === '') {
+        return $sourcesConsulted;
+    }
+
+    $matched = [];
+    foreach ($sourcesConsulted as $source) {
+        if (!is_array($source)) continue;
+        if (in_array($topicKey, sourceTopicKeysForSource($source), true)) {
+            $matched[] = $source;
+        }
+    }
+
+    return !empty($matched) ? $matched : $sourcesConsulted;
+}
+
+// Pulls statute/code section identifiers (94.630, 100.405, 33-1817, 4765, ...) out of
+// a citation string so fetchSourceExcerptForRecommendation() can locate each section's
+// actual heading in a fetched chapter/index page instead of blindly excerpting from
+// the top of the page (which for large chapter pages never reaches the cited text).
+function extractCitedSectionTokens(string $citation): array
+{
+    if (!preg_match_all('/\d+(?:[.\-]\d+)+|\b\d{3,6}\b/', $citation, $m)) {
+        return [];
+    }
+    return array_values(array_unique($m[0]));
+}
+
 function normalizeSourceSignalText(array $source): string
 {
     $parts = [];
@@ -3746,8 +3907,23 @@ function effectiveRulesLastVerified(array $rules): string
     return $latestTs > 0 ? date('c', $latestTs) : '';
 }
 
-function fetchSourceExcerptForRecommendation(array $source, int $maxChars = 4000): string
+function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl = 4000, int $maxTotalChars = 8000, ?array &$unreachableUrls = null, ?array &$unanchoredTokens = null): string
 {
+    // Persists only for this PHP process's lifetime (one verify-all/synthesis batch
+    // request handles every topic in a single long-running call), so the same
+    // chapter-wide URL shared by many sources (e.g. OR's ors094.html) is fetched
+    // once instead of once per topic.
+    static $urlTextCache = [];
+    static $urlFetchOkCache = [];
+    // Tracks the last request time per host across the whole run (not just this
+    // call) so a jurisdiction with many distinct per-section URLs on the same
+    // host (e.g. CA's 32 leginfo.legislature.ca.gov pages) doesn't hammer that
+    // host back-to-back — a burst pattern that measurably tripped server-side
+    // connection limits during testing. This paces OUR OWN request rate; it does
+    // not attempt to disguise automated traffic or bypass any site's access
+    // controls (the User-Agent below still openly identifies this app).
+    static $lastRequestAtByHost = [];
+
     $rawUrl = trim((string)($source['url'] ?? ''));
     if ($rawUrl === '') {
         return '';
@@ -3778,30 +3954,150 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxChars = 4000
         ],
     ]);
 
-    $raw = '';
+    $sectionTokens = extractCitedSectionTokens((string)($source['citation'] ?? ''));
+    $maxCharsPerUrl = max(200, $maxCharsPerUrl);
+    $maxTotalChars = max($maxCharsPerUrl, $maxTotalChars);
+
+    $blocks = [];
+    $usedChars = 0;
+    // A token belongs to whichever chapter/URL actually defines it (e.g. a citation
+    // spanning two chapter URLs has some tokens only in the first, some only in
+    // the second) — track success across ALL of this source's URLs before
+    // deciding a token is genuinely unanchored, or a token found in URL #2 would
+    // be wrongly reported as missing while scanning URL #1.
+    $foundTokens = [];
+    // A citation with multiple pipe-separated URLs (one per cited chapter/section)
+    // previously stopped at the first URL that fetched successfully, silently
+    // dropping every other cited section. Fetch and use all of them.
     foreach ($urlCandidates as $url) {
-        $candidate = @file_get_contents($url, false, $context);
-        if ($candidate !== false && trim((string)$candidate) !== '') {
-            $raw = (string)$candidate;
-            break;
+        if ($usedChars >= $maxTotalChars) break;
+
+        if (!array_key_exists($url, $urlTextCache)) {
+            $host = (string)(parse_url($url, PHP_URL_HOST) ?: '');
+            if ($host !== '' && isset($lastRequestAtByHost[$host])) {
+                $minIntervalSecs = 0.4;
+                $elapsed = microtime(true) - $lastRequestAtByHost[$host];
+                if ($elapsed < $minIntervalSecs) {
+                    usleep((int)round(($minIntervalSecs - $elapsed) * 1_000_000));
+                }
+            }
+            $candidate = @file_get_contents($url, false, $context);
+            if ($host !== '') {
+                $lastRequestAtByHost[$host] = microtime(true);
+            }
+            $text = '';
+            $urlFetchOkCache[$url] = ($candidate !== false && trim((string)$candidate) !== '');
+            if ($candidate !== false && trim((string)$candidate) !== '') {
+                $html = (string)$candidate;
+                // Several state legislature sites serve legacy Windows-1252 HTML
+                // without a UTF-8-safe non-breaking space; left as-is, the raw
+                // high-bit byte is invalid UTF-8 and silently breaks every /u
+                // regex run against the resulting text (not just this one).
+                if (!mb_check_encoding($html, 'UTF-8')) {
+                    $converted = @mb_convert_encoding($html, 'UTF-8', 'Windows-1252');
+                    if ($converted !== false && $converted !== '') {
+                        $html = $converted;
+                    }
+                }
+                // strip_tags() removes tags but NOT the text content of <script>/
+                // <style> blocks, so without this every fetched page's excerpt
+                // budget was being spent on raw CSS/JS before reaching any real text.
+                $html = preg_replace('/<script\b[^>]*>.*?<\/script>/is', ' ', $html);
+                $html = preg_replace('/<style\b[^>]*>.*?<\/style>/is', ' ', $html);
+                $html = (string)preg_replace('/<!--.*?-->/s', ' ', (string)$html);
+                $text = strip_tags($html);
+                $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $text = str_replace("\xC2\xA0", ' ', $text);
+                $text = preg_replace('/[ \t]+/', ' ', $text);
+                $text = preg_replace('/\s*\n\s*/', "\n", $text);
+                $text = trim((string)$text);
+            }
+            $urlTextCache[$url] = $text;
+        }
+
+        $text = $urlTextCache[$url];
+        if ($text === '') {
+            // Distinguishes a genuinely unreachable/blocked URL (network error, bot-
+            // blocking WAF, dead link) from a source that simply has no URL at all,
+            // so the reviewer sees why a citation has no grounding text instead of
+            // the recommendation silently reading as generic with no explanation.
+            if ($unreachableUrls !== null && !($urlFetchOkCache[$url] ?? false)) {
+                $unreachableUrls[] = $url;
+            }
+            continue;
+        }
+
+        // Locate each cited section's actual heading rather than assuming it falls
+        // within the page's first N characters, which for a whole-chapter page it
+        // usually does not. Different legislature sites format headings very
+        // differently even within this one system's jurisdictions — confirmed
+        // examples: OR "\n94.630 Powers", NV "\nNRS 116.3103 Power", NC "\n§
+        // 47F-3-102. Powers" (period before the space) — so the pattern allows an
+        // optional short citation-abbreviation prefix on the same line and an
+        // optional period/colon before the required whitespace+capital-letter that
+        // marks the start of the section's title. The anchor pattern is pure
+        // ASCII, so no /u modifier is used here (needed because PREG_OFFSET_CAPTURE
+        // below returns BYTE offsets, and because a /u regex run against text
+        // containing any invalid UTF-8 byte fails to match anywhere in the whole
+        // subject, not just near that byte).
+        //
+        // IMPORTANT CAVEAT (confirmed by direct testing): some legislature sites
+        // (Nevada verified) return DIFFERENT raw HTML for the same URL across
+        // successive requests — the same section sometimes renders as a clean
+        // heading and sometimes only as a line-wrapped mid-paragraph cross-
+        // reference. No regex can guarantee a match on every run against such a
+        // site; $unanchoredTokens exists precisely so that a miss is visible to a
+        // reviewer instead of silently shipping a page-start fallback as if it
+        // were the located section.
+        $starts = [];
+        foreach ($sectionTokens as $token) {
+            $escaped = preg_quote($token, '/');
+            $pattern = '/(?:^|\n)(?:(?:NRS|RCW|HTMLPDF|F\.S\.|G\.S\.|Sec(?:tion)?\.?|§)\s*)?'
+                . $escaped . '[.:]?\s+[A-Z]/';
+            if (preg_match_all($pattern, $text, $mm, PREG_OFFSET_CAPTURE) > 0) {
+                // A table-of-contents listing matches this same pattern and always
+                // precedes the real definition, so the LAST match wins.
+                $last = end($mm[0]);
+                $start = (int)$last[1];
+                if (isset($text[$start]) && $text[$start] === "\n") {
+                    $start++;
+                }
+                $starts[] = $start;
+                $foundTokens[$token] = true;
+            }
+        }
+        sort($starts);
+
+        if (empty($starts)) {
+            // No cited section heading found in this page (short section-scoped
+            // pages, or an unrecognized citation format) — preserve the original
+            // behavior of excerpting from the start of the page.
+            $starts = [0];
+        }
+
+        foreach ($starts as $start) {
+            if ($usedChars >= $maxTotalChars) break;
+            $take = min($maxCharsPerUrl, $maxTotalChars - $usedChars);
+            // Byte-based substr, matching the byte offsets PREG_OFFSET_CAPTURE
+            // returned above — mb_substr here would misalign on any text
+            // containing multi-byte characters (§, em dash, curly quotes) before
+            // the anchor.
+            $excerpt = substr($text, $start, $take);
+            if (trim($excerpt) === '') continue;
+            $blocks[] = $excerpt;
+            $usedChars += strlen($excerpt);
         }
     }
-    if ($raw === '') {
-        return '';
+
+    if ($unanchoredTokens !== null) {
+        foreach ($sectionTokens as $token) {
+            if (!isset($foundTokens[$token])) {
+                $unanchoredTokens[] = $token;
+            }
+        }
     }
 
-    $text = strip_tags($raw);
-    $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-    $text = preg_replace('/[ \t]+/', ' ', $text);
-    $text = preg_replace('/\s*\n\s*/', "\n", $text);
-    $text = trim((string)$text);
-
-    if ($text === '') {
-        return '';
-    }
-
-    $limit = max(200, $maxChars);
-    return function_exists('mb_substr') ? mb_substr($text, 0, $limit) : substr($text, 0, $limit);
+    return trim(implode("\n\n", $blocks));
 }
 
 function loadTemplateVariableCatalogForAIContext(): array
@@ -4459,15 +4755,19 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
             $client = makeConfiguredAiClient((string)$modelForLegal, $recommendationCalibrator->timeoutSecs(1));
 
             $preparedSources = [];
+            $unreachableUrls = [];
+            $unanchoredTokens = [];
             foreach ($sourcesConsulted as $source) {
                 if (!is_array($source)) continue;
                 $candidate = $source;
-                $sourceExcerpt = fetchSourceExcerptForRecommendation($candidate);
+                $sourceExcerpt = fetchSourceExcerptForRecommendation($candidate, 4000, 8000, $unreachableUrls, $unanchoredTokens);
                 if ($sourceExcerpt !== '') {
                     $candidate['source_excerpt'] = $sourceExcerpt;
                 }
                 $preparedSources[] = $candidate;
             }
+            $unreachableUrls = array_values(array_unique($unreachableUrls));
+            $unanchoredTokens = array_values(array_unique($unanchoredTokens));
 
             if (empty($preparedSources)) {
                 $preparedSources = [['citation' => 'No source listed']];
@@ -4491,6 +4791,12 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
 
             if ($claudeResult['ok']) {
                 $notes = 'Claude-generated recommendation based on consulted source authority.';
+                if (!empty($unreachableUrls)) {
+                    $notes .= ' WARNING: could not fetch full text for ' . count($unreachableUrls) . ' consulted source URL(s) (network error or the site blocks automated access) — this recommendation may rely on the citation label alone for those authorities: ' . implode(', ', array_slice($unreachableUrls, 0, 3)) . (count($unreachableUrls) > 3 ? ', ...' : '') . '.';
+                }
+                if (!empty($unanchoredTokens)) {
+                    $notes .= ' WARNING: the fetched source page(s) could not be matched to section(s) ' . implode(', ', array_slice($unanchoredTokens, 0, 6)) . (count($unanchoredTokens) > 6 ? ', ...' : '') . ' — the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.';
+                }
                 if ($sourceTruncated) {
                     $notes .= ' Current text was detected as truncated, so completion was required.';
                 }
@@ -4501,10 +4807,24 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
                     $notes .= ' WARNING: regeneration did not complete the truncated text.';
                 }
 
+                // The AI's self-reported confidence reflects "is this well-written HOA
+                // guidance," not "is this actually grounded in the cited authority" — it
+                // has no way to know an excerpt was silently missing/unlocatable (that's
+                // exactly how a 0.75-confidence, zero-grounding record made it look fine).
+                // Mechanically discounting confidence here — rather than only noting the
+                // gap in decision_notes a reviewer could skim past — keeps it below any
+                // reasonable auto-apply threshold (default 0.75) so an ungrounded draft
+                // can never be bulk-approved by confidence alone; it still requires a
+                // human to read the warning and decide.
+                $confidence = (float)$claudeResult['confidence'];
+                if (!empty($unreachableUrls) || !empty($unanchoredTokens)) {
+                    $confidence = min($confidence, 0.5);
+                }
+
                 return [
                     'text' => $claudeResult['suggested_text'],
                     'changed' => ($claudeResult['suggested_text'] !== $previousText),
-                    'confidence' => $claudeResult['confidence'],
+                    'confidence' => $confidence,
                     'risk' => 'substantive',
                     'notes' => $notes,
                     'source' => 'claude',
@@ -4904,7 +5224,12 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $synthesizingRun['updated_at'] = date('c');
         saveCheckRun($jKey, $layer, $synthesizingRun);
 
-        $recommendation = buildRecommendationWithClaudeFallback($previousText, $item, $sourcesConsulted, $rules, $recommendationContext);
+        // Only sources explicitly tagged for THIS topic go to the AI (and are recorded
+        // as consulted) — sending all of the jurisdiction's sources for every topic
+        // buried the relevant citation in noise and made every excerpt fetch ~25x
+        // more expensive than necessary. See filterSourcesConsultedForTopic().
+        $sourcesForRecommendation = filterSourcesConsultedForTopic($sourcesConsulted, (string)($item['topic_key'] ?? ''));
+        $recommendation = buildRecommendationWithClaudeFallback($previousText, $item, $sourcesForRecommendation, $rules, $recommendationContext);
         $recommendedTextClean = stripAuthorityUpdateGuidanceNotesFromEntry((string)($recommendation['text'] ?? ''));
         $supersededRecord = $supersededByKey[(string)$item['topic_key'] . '|' . $effectiveContextKey] ?? null;
         $supersededText = is_array($supersededRecord) ? trim((string)($supersededRecord['recommended_text'] ?? '')) : '';
@@ -4925,7 +5250,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
                 'topic_key' => (string)$item['topic_key'],
                 'path' => (string)$item['full_path'],
             ],
-            'sources_consulted' => $sourcesConsulted,
+            'sources_consulted' => $sourcesForRecommendation,
             'previous_text' => $reviewPreviousText,
             'canonical_text' => $previousText,
             'superseded_record_id' => is_array($supersededRecord) ? (string)($supersededRecord['record_id'] ?? '') : '',
@@ -8055,7 +8380,8 @@ switch ($action) {
                             // leave defaults
                         }
                     }
-                    $rows[] = [
+                    $readiness = jurisdictionReadinessSummary($jKey, $layer, $topicKeys, is_array($rules) ? $rules : [], $effectiveLastVerified, $status);
+                    $rows[] = array_merge([
                         'jurisdiction'        => $jKey,
                         'jurisdiction_label'  => $rules['jurisdiction_label'] ?? $j['label'],
                         'country_label'       => $countryLabel,
@@ -8070,7 +8396,7 @@ switch ($action) {
                         'source_count'        => is_array($rules['sources'] ?? null) ? count($rules['sources']) : 0,
                         'topic_count'         => $topicCount,
                         'author_uid'          => null,
-                    ];
+                    ], $readiness);
                 }
 
                 // Optional overlay: only show author rows when explicitly
@@ -8104,7 +8430,8 @@ switch ($action) {
                                 // leave defaults
                             }
                         }
-                        $rows[] = [
+                        $readiness = jurisdictionReadinessSummary($jKey, 'author', $topicKeys, $auth, $effectiveLastVerified, $status);
+                        $rows[] = array_merge([
                             'jurisdiction'        => $jKey,
                             'jurisdiction_label'  => $auth['jurisdiction_label'] ?? $j['label'],
                             'country_label'       => $countryLabel,
@@ -8119,7 +8446,7 @@ switch ($action) {
                             'source_count'        => is_array($auth['sources'] ?? null) ? count($auth['sources']) : 0,
                             'topic_count'         => $topicCount,
                             'author_uid'          => $selectedAuthorUid,
-                        ];
+                        ], $readiness);
                     }
                 }
             }

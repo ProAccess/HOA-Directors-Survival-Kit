@@ -65,6 +65,29 @@
             "topic_keys": [
                 "fiduciary/standard_of_care"
             ]
+        },
+        {
+            "citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-16",
+            "url": "https://alison.legislature.state.al.us/code-of-alabama",
+            "last_verified": "",
+            "last_change_check": "",
+            "last_verified_method": "",
+            "content_hash": "",
+            "notes": "Section 35-8A-315 governs assessment of common expenses, budget adoption, and related notice duties for condominium associations formed under Alabama law; Alabama's general Homeowners' Association Act addresses association formation and governance but does not comprehensively regulate assessment amounts, increase caps, or member approval, which are left to the declaration and bylaws.",
+            "topic_keys": [
+                "assessments/general_and_notices"
+            ]
+        },
+        {
+            "citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7 35-20-1 et seq.",
+            "url": "https://alison.legislature.state.al.us/code-of-alabama",
+            "notes": "For condominiums created after Jan. 1, 1991, \u00a7 35-8A-315 requires the association to adopt an annual budget and assess common expenses in accordance with the declaration's allocations; the Alabama Homeowners' Association Act (Ala. Code ch. 35-20) governs non-condominium HOAs but does not impose statutory percentage caps on dues increases, leaving regular assessment amounts, increase limits, and any member-vote triggers to the declaration and bylaws.",
+            "topic_keys": [
+                "assessments/regular_assessment_procedures"
+            ],
+            "last_verified": "",
+            "last_change_check": "",
+            "last_verified_method": ""
         }
     ],
     "next_review_due": "2027-01-01",

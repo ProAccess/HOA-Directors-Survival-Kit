@@ -1,0 +1,14 @@
+Virginia spreads our recurring disclosure duties across the year rather than bundling them into one annual packet (resale disclosure packets are covered separately). The board should calendar each item below and confirm completion in the minutes.
+
+- *Annual report to the Common Interest Community Board.* We file an annual report in the form and at the time prescribed by CICB regulation, accompanied by the required fee (Va. Code § 55.1-1835).
+- *Budget and reserve information.* The board reviews reserve funding for capital components in connection with the annual budget and reports the results to owners (Va. Code §§ 55.1-1826, 55.1-1965).
+- *Meeting notice and records access.* Owners receive notice of member and board meetings and may inspect and copy association books and records on written request, subject to the statutory grounds for withholding or redacting protected material such as personnel matters, privileged communications, and other owners' personal information (Va. Code §§ 55.1-1815, 55.1-1816; § 55.1-1980 for condominiums).
+- *Rules and regulations.* Rules adopted by resolution must be reasonably published or distributed throughout the development before we enforce them (Va. Code § 55.1-1819).
+- *Complaint procedure.* We maintain written complaint procedures, provide complaint forms or the written procedures to anyone who requests them, keep a record of each complaint for at least one year after we act on it, and issue written notice of a final adverse decision explaining how the matter may be taken to the Common Interest Community Ombudsman (Va. Code § 54.1-2354.4).
+- *Owner communication method.* The board maintains a reasonable, effective, and free method, appropriate to the size and nature of {ifThen(valueExists("assn_name"), assn_name, "our association")}, for owners to communicate among themselves and with the board (Va. Code § 55.1-1817).
+- *Hearing notice.* Before imposing charges or suspending privileges for a violation, we give the owner the notice and hearing the statute requires (Va. Code § 55.1-1819; § 55.1-1959 for condominiums).
+- *Pesticide application in common areas.* We post or deliver notice as required (Va. Code § 55.1-1818).
+
+For delivery, use the method our governing documents and the statute allow, and send electronic notices only to owners who have consented in writing; keep those consents with our records.
+
+Document every disclosure — what was sent, to whom, when, and how — so we can demonstrate compliance later. When a question arises about timing or content for a specific disclosure, confirm the current requirement with association counsel.

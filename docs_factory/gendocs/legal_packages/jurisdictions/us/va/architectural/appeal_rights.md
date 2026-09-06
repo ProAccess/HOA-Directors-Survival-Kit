@@ -1,0 +1,5 @@
+Our architectural review procedure should give an applicant a real opportunity to be heard before a denial becomes final. Check our {docs_abbrev} and bylaws for the route — reconsideration by the architectural committee, appeal to the board, or both — and honor the deadlines stated there.
+
+Virginia adds a second layer: associations must establish and follow a written complaint procedure for members and citizens, keep a record of each complaint for at least one year, and issue a written final adverse decision that tells the owner how to file a notice of final adverse decision with the Common Interest Community Ombudsman (Va. Code § 54.1-2354.4).
+
+A written denial is our best safeguard. It should identify the specific standard relied on, explain how the submitted plan falls short, and state the appeal route, the deadline, and where to send the request. Record the decision, any appeal, and the final outcome in our minutes and the owner's file.

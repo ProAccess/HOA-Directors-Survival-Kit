@@ -1,0 +1,3 @@
+Our governing framework is a hierarchy: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally the board's rules. A lower provision cannot override a higher one.
+
+So we cannot cure a {docs_abbrev} problem by adopting a rule. The board may adopt rules by resolution covering the common areas and the other responsibilities our {docs_name} assigns to us, and must reasonably publish or distribute them.{ifThen(hasText(assn_type, "Homeowners"), " Owners may repeal or amend any board-adopted rule by a majority of the votes cast at a special meeting.")} Changing a recorded covenant requires the owner-approved amendment our documents specify.

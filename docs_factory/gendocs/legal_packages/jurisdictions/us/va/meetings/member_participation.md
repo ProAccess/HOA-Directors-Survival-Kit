@@ -1,0 +1,11 @@
+Members have real participation rights at our meetings, and honoring them well is far easier than defending a complaint later.
+
+*Open meetings.* Under Virginia law (Va. Code § 55.1-1816 for property owners' associations, with parallel provisions in the Condominium Act), meetings of the board — and of its subcommittees and other committees — are open to all members of record, and the board may not use work sessions or informal gatherings to sidestep that requirement. Notice of the time, date, and place must be published where it is reasonably calculated to reach a majority of owners. At least one copy of the agenda packet and materials furnished to directors must be available for member inspection at the same time directors receive it. A member may record the open portions, subject to reasonable rules the board adopts on placement of recording equipment.
+
+*Opportunity to be heard.* Subject to reasonable rules, the board must provide a designated period during the meeting for members to comment on any matter relating to the association. At a special meeting, or a meeting whose agenda is limited to specific topics, the board may confine comments to the listed topics.
+
+Set the ground rules in advance and apply them evenly: a sign-up procedure, a per-speaker time limit, a total time for comment, and comments addressed to the board rather than to other members. Announce the rules at the start so enforcing them never looks personal. When a member raises something unexpected, the sound answer is usually to take it under advisement and place it on the next agenda rather than to act on the spot.
+
+*Limits.* Members do not attend executive session. The board must vote in open meeting to convene it, state the specific purpose in the motion, stay within that purpose, and then reconvene in open meeting to take any action, with the substance reasonably identified — no decision made behind closed doors takes effect otherwise.
+
+Check whether our {docs_abbrev} grants members participation rights broader than the statutory floor; if so, the governing documents control.
