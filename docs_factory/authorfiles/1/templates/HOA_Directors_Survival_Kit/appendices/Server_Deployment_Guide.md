@@ -74,14 +74,24 @@ docker compose -f docker-compose.prod.yml up -d
 The first command (`build`) assembles the recipe — expect this to take several minutes
 the first time. The second command (`up -d`) starts the app running in the background.
 
-### Step 5: Confirm it worked
+### Step 5: Set up the database (first time only)
+
+The app stores every association's records in a database that lives separately from the
+site's files. On a brand-new server, this needs to be created once, then loaded with a
+starting copy of the data. Your technical contact normally does this step — connecting
+to the database and running a short list of commands they'll provide, then transferring
+a data file from a development computer onto the server and loading it in. Once they
+confirm this is done, move to the next step to verify everything is working.
+
+### Step 6: Confirm it worked
 
 ```bash
 docker compose -f docker-compose.prod.yml ps
 ```
 
 Look for a line that says the app's container `Status` is `Up` (or `healthy`). Then visit
-the website's address in a browser and confirm the login page appears.
+the website's address in a browser and confirm the login page appears, and that you can
+actually log in.
 
 ## Everyday Tasks
 
@@ -168,9 +178,6 @@ ls -la /var/www/html/docs_factory/userfiles /var/www/html/docs_factory/authorfil
 
 ## Not Yet Set Up (Know Before You Need It)
 
-- **A secure padlock icon (HTTPS) is not yet configured.** Until this is added, avoid
-  advertising the site's address publicly or handling sensitive information through it.
-  Ask your technical contact about this before going live with real association data.
 - **The app currently runs on one server only.** If usage grows to the point that one
   server isn't enough, moving member files to shared storage has to happen first — this
   is a real project for a developer, not a quick setting change.

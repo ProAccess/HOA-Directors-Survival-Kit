@@ -42,6 +42,72 @@ Why this shape, specifically:
   without extra networking configuration, and port 80 is exposed directly. This is a
   reasonable simplification for a single-app, single-VPS deployment; revisit if the box
   ever needs to isolate multiple services from each other.
+- **Nginx on the host (not containerized) terminates TLS.** The app container keeps
+  serving plain HTTP on port 80 (via `network_mode: host`); Nginx, installed directly on
+  the VPS, listens on 443 only and reverse-proxies to `http://127.0.0.1:80`. Certificates
+  come from Let's Encrypt via `certbot certonly --webroot` (not the `--nginx` plugin — see
+  "TLS / Reverse Proxy Setup" below for why that distinction matters).
+
+## TLS / Reverse Proxy Setup (Nginx + Let's Encrypt)
+
+Done once per domain. Nginx handles 443 only; Apache in the container keeps port 80.
+
+```bash
+apt-get update && apt-get install -y nginx certbot
+rm -f /etc/nginx/sites-enabled/default   # ships listening on :80, root /var/www/html — conflicts with Apache AND the app's own docroot
+
+certbot certonly --webroot -w /var/www/html -d <domain> \
+  --agree-tos -m "<email>" --no-eff-email --non-interactive
+```
+
+Then create `/etc/nginx/sites-available/<domain>.conf` (symlink into `sites-enabled/`):
+
+```nginx
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name <domain>;
+
+    ssl_certificate     /etc/letsencrypt/live/<domain>/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/<domain>/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+    ssl_prefer_server_ciphers on;
+
+    client_max_body_size 50m;
+
+    location / {
+        proxy_pass http://127.0.0.1:80;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_read_timeout 300s;
+    }
+}
+```
+
+**Why `certonly`, not `certbot --nginx`:** the `--nginx` plugin auto-edits the vhost and
+generates `/etc/letsencrypt/options-ssl-nginx.conf` + `ssl-dhparams.pem`. Plain `certonly`
+does neither — the server block above defines `ssl_protocols`/`ssl_ciphers` inline instead
+of including those (nonexistent) files.
+
+**Gotcha — ACME webroot validation vs. forced-HTTPS `.htaccess`:** if `.htaccess` force-
+redirects HTTP -> HTTPS for the production host, Certbot's own `/.well-known/acme-
+challenge/...` request gets redirected too, and fails with "Connection refused" (nothing
+is listening on 443 yet on a first-time cert request). The repo's `.htaccess` rule always
+exempts the ACME path first:
+
+```apache
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+RewriteCond %{HTTP_HOST} ^<domain>$ [NC]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+```
+
+Scoped to the production hostname only (`HTTP_HOST` match) so local dev is unaffected.
+Renewal is automatic via `systemctl enable --now certbot.timer` (no cron needed).
 
 ## Prerequisites (one-time, per server)
 
@@ -101,14 +167,61 @@ ssh root@<host> "cd /var/www/html && docker compose -f docker-compose.prod.yml u
 - `.env`, `certs/`, `node_modules/`, `vendor/` (server installs its own via Composer)
 
 `rsync`'s `--exclude-from` does **not** support git-style `!` negation. For an exception
-(like syncing only `authorfiles/1/`), use ordered `--include`/`--exclude` rules:
+(like syncing only `authorfiles/1/`), sync that subtree directly instead of trying to
+carve out an include/exclude rule against the whole-repo sync — an `--include=
+'docs_factory/authorfiles/1/***'` / `--exclude='docs_factory/authorfiles/***'` combo
+looks right but silently syncs nothing: the parent directory `docs_factory/authorfiles/`
+itself never matches the narrow include pattern, so the broader exclude rule blocks
+rsync from ever recursing into `1/` in the first place, with no error. Use this instead:
 
 ```bash
+ssh root@<host> "mkdir -p /var/www/html/docs_factory/authorfiles/1"   # first time only
 rsync -avz --delete \
-  --include='docs_factory/authorfiles/1/***' \
-  --exclude='docs_factory/authorfiles/***' \
-  --exclude-from="$(pwd)/deploy-exclude.txt" \
-  ./ root@<host>:/var/www/html/
+  docs_factory/authorfiles/1/ root@<host>:/var/www/html/docs_factory/authorfiles/1/
+ssh root@<host> "chmod -R a+rX /var/www/html/docs_factory/authorfiles/1"
+```
+
+On a brand-new server this directory won't exist at all yet (it's excluded from the main
+deploy specifically to protect server-side author edits from an ordinary deploy — but
+there's nothing to protect until this first push happens). Confirm with your technical
+contact whether any template edits have been made directly on the server (via the app's
+Author Mode) before ever re-running this against an established install — this sync uses
+`--delete` and treats the local repo as authoritative.
+
+## Initial Database Setup / Migration
+
+The VPS's native MySQL needs the application database and user created once before the
+first deploy (Prerequisites #2), matching whatever `DB_NAME`/`DB_USER`/`DB_PASSWORD`
+values are in that server's `.env`:
+
+```bash
+mysql -u root -p
+```
+
+Then at the `mysql>` prompt (avoids shell-quoting issues entirely — paste plain SQL, not
+a one-line `-e "..."` command):
+
+```sql
+CREATE DATABASE IF NOT EXISTS hoa_kit CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER IF NOT EXISTS 'hoa_kit_user'@'127.0.0.1' IDENTIFIED BY '<DB_PASSWORD from .env>';
+GRANT ALL PRIVILEGES ON hoa_kit.* TO 'hoa_kit_user'@'127.0.0.1';
+FLUSH PRIVILEGES;
+```
+
+Use host `'127.0.0.1'` (not `'localhost'`) for the grant — the app connects over TCP via
+`network_mode: host`, and MySQL treats `'user'@'localhost'` (Unix socket) and
+`'user'@'127.0.0.1'` (TCP) as distinct accounts.
+
+To populate it from a development copy (first-time seed, or restoring a snapshot):
+
+```bash
+# From the developer's machine (adjust mysqldump path/socket for your local MySQL):
+mysqldump -u root -proot --socket=/Applications/MAMP/tmp/mysql/mysql.sock hoa_kit > /tmp/hoa_kit_dump.sql
+scp /tmp/hoa_kit_dump.sql root@<host>:/root/hoa_kit_dump.sql
+
+# On the VPS:
+mysql -u hoa_kit_user -p hoa_kit < /root/hoa_kit_dump.sql
+mysql -u hoa_kit_user -p hoa_kit -e "SHOW TABLES;"   # verify
 ```
 
 ## Backups
@@ -144,12 +257,25 @@ rsync -avz --delete \
 - **PDF/DOCX generation fails:** exec into the container and confirm the toolchain
   directly: `docker compose -f docker-compose.prod.yml exec web bash`, then check
   `R --version`, `pandoc --version`, `which rsvg-convert qpdf gs`.
+- **Any "file/module not found" or "connection refused to a hostname like `db`" error
+  that only happens in prod, never in dev:** first ask whether the missing thing was
+  supposed to exist only inside the Docker image's build layer. `docker-compose.prod.yml`
+  bind-mounts the live repo root (`volumes: - ./:/var/www/html`), which means the ENTIRE
+  runtime filesystem is the VPS host directory, not what `Dockerfile.web`'s `COPY`/`RUN`
+  steps produced — that build output is immediately shadowed at container start. Two real
+  instances of this: (1) `vendor/autoload.php` missing at runtime, because `vendor/` is
+  correctly excluded from git/deploy.sh (meant to be a build artifact) but nothing ever
+  runs `composer install` against the actual bind-mounted directory — fix by execing into
+  the running container and installing there: `docker compose -f docker-compose.prod.yml
+  exec web composer install --no-dev --optimize-autoloader` (re-run after any
+  `composer.lock` change); (2) a stale `DB_HOST=db` value in the VPS's actual `.env`
+  (copied from the dev `docker-compose.yml` pattern, which has its own `db` container) —
+  prod has no such hostname, must be `127.0.0.1`. Changing `.env` requires
+  `docker compose -f docker-compose.prod.yml up -d --force-recreate` to take effect (a
+  plain restart does not re-read `env_file`).
 
 ## Known Limitations / Not Yet Done
 
-- **No TLS/reverse proxy configured.** The app currently serves plain HTTP on port 80.
-  Add a reverse proxy (Caddy or Nginx) with Let's Encrypt before handling real user
-  traffic or credentials.
 - **No horizontal scaling.** The app writes generated documents and per-association files
   directly to local disk. Running more than one app instance behind a load balancer would
   require first centralizing that storage (S3-compatible object storage or a shared

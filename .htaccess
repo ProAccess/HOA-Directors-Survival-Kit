@@ -25,4 +25,15 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule ^(\.git|\.github|\.vscode|vendor|node_modules|certs|database|Connections)(/|$) - [F,L]
+
+    # Force HTTPS on production only (Nginx terminates TLS on 443 and proxies
+    # to Apache on 80, setting X-Forwarded-Proto). Scoped to hoakit.org so
+    # local MAMP dev (hoadirectorssurvivalkit) is unaffected. Exempts the ACME
+    # http-01 challenge path so Certbot webroot validation over plain HTTP
+    # still works (it always requests via http://, never https://).
+    RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+    RewriteCond %{HTTP_HOST} ^hoakit\.org$ [NC]
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
