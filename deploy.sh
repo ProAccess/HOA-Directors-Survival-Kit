@@ -35,4 +35,10 @@ fi
 echo "Running LIVE deploy to ${DEPLOY_HOST}:${DEPLOY_PATH}"
 "${RSYNC_BASE[@]}" "${SRC_DIR}" "${DEPLOY_HOST}:${DEPLOY_PATH}"
 
+# rsync preserves the local dev machine's file modes (often 700/600 from a
+# restrictive umask); the container bind-mounts this tree directly, so fix
+# perms on every deploy or Apache gets AH00529 "ensure it is executable".
+echo "Fixing permissions on ${DEPLOY_HOST}:${DEPLOY_PATH}"
+ssh "${DEPLOY_HOST}" "chmod -R a+rX '${DEPLOY_PATH}'"
+
 echo "Deploy complete."

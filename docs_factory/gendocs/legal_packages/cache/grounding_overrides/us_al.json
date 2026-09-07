@@ -1,0 +1,12 @@
+{
+    "architectural/appeal_rights": {
+        "sources_signature": "ba309f603e87086431685ed7e5157c56bd42c0f584b1350598c7d765f5ba8b34",
+        "approved_at": "2026-09-06T15:01:24-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    }
+}

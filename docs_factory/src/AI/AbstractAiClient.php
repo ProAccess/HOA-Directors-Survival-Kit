@@ -95,7 +95,33 @@ abstract class AbstractAiClient implements AiClientInterface
         }
 
         $last = mb_substr($trimmed, -1);
+        // Ending a passage with a template conditional/expression call (e.g.
+        // "...{ifThen(...)}") is a normal, complete way for generated content to end, not a
+        // sign the response was cut off mid-stream. Only treat it as complete when braces are
+        // balanced overall — an actually-truncated response ending mid-expression would not be.
+        if ($last === '}' && substr_count($trimmed, '{') === substr_count($trimmed, '}')) {
+            return false;
+        }
+
         return !in_array($last, ['.', '!', '?', ')', ']', '"', '”', '’', ':', ';'], true);
+    }
+
+    /**
+     * Strips an optional trailing self-assessment marker the model is asked to append
+     * ("---CONFIDENCE: <0-1> | <reason>") and returns the clean text plus the parsed
+     * confidence/reason. A missing or malformed marker is treated as "no self-assessment"
+     * rather than an error — this signal is advisory and must never block generation.
+     *
+     * @return array{0: string, 1: ?float, 2: string} [clean_text, confidence_or_null, reason]
+     */
+    protected static function extractSelfAssessedConfidence(string $text): array
+    {
+        if (preg_match('/\R?-{2,3}\s*CONFIDENCE:\s*([01](?:\.\d+)?)\s*\|\s*(.*)\z/is', $text, $m)) {
+            $clean = trim(substr($text, 0, -mb_strlen($m[0])));
+            $confidence = max(0.0, min(1.0, (float)$m[1]));
+            return [$clean, $confidence, trim((string)$m[2])];
+        }
+        return [$text, null, ''];
     }
 
     public function generateRecommendation(string $previousText, array $sourcesConsulted = [], string $topicType = 'content', int $maxTokens = 800, array $recommendationContext = []): array
@@ -190,6 +216,8 @@ abstract class AbstractAiClient implements AiClientInterface
             '',
             'OUTPUT CONTRACT',
             'Return only the revised text body with no added headings, labels, analysis commentary, or markdown code fences.',
+            'After the text body, on its own final line, append your self-assessed confidence in exactly this format: ---CONFIDENCE: <number from 0 to 1> | <one short sentence reason>',
+            'This confidence must reflect ONLY how well the text is grounded in the supplied authority excerpts and customization context — never writing quality, tone, or style. Score below 0.5 if you had to rely on general legal knowledge rather than the supplied excerpts, if the excerpts did not clearly cover the cited section, or if you are not fully certain the citation/section number is current. Score above 0.8 only when the supplied authority excerpts directly and clearly support every legal claim made.',
         ]);
 
         $userPrompt = $isNewEntry
@@ -251,6 +279,7 @@ abstract class AbstractAiClient implements AiClientInterface
         $result = $this->createMessage($messages, $systemPrompt, $budget, null);
         $calibrator->record($baseChars, $result, $startedAt, 1);
         $rawResponseText = !empty($result['ok']) ? self::extractTextFromResponse($result['response'] ?? null) : '';
+        [$rawResponseText, $selfConfidence, $selfConfidenceReason] = self::extractSelfAssessedConfidence($rawResponseText);
 
         // A reasoning model can spend the entire budget thinking and emit no text block.
         if ($rawResponseText === '' && AiCallCalibrator::wasTruncated($result['response'] ?? null)) {
@@ -259,6 +288,7 @@ abstract class AbstractAiClient implements AiClientInterface
             $result = $this->createMessage($messages, $systemPrompt, $budget, null);
             $calibrator->record($baseChars, $result, $retryStartedAt, 2);
             $rawResponseText = !empty($result['ok']) ? self::extractTextFromResponse($result['response'] ?? null) : '';
+            [$rawResponseText, $selfConfidence, $selfConfidenceReason] = self::extractSelfAssessedConfidence($rawResponseText);
         }
 
         if (!$result['ok']) {
@@ -309,7 +339,7 @@ abstract class AbstractAiClient implements AiClientInterface
                 ['role' => 'user', 'content' => $lengthInstruction
                     . ' Preserve every authority-grounded statement and board-action instruction. When condensing, cut repetition,'
                     . ' preamble, tutorial detail, and hedging. When expanding, add only useful board-action guidance grounded in the supplied context.'
-                    . ' Keep all template expressions valid and every conditional branch grammatical. Return only the revised ' . $topicType . ' text, with no commentary and no word count.'],
+                    . ' Keep all template expressions valid and every conditional branch grammatical. Return only the revised ' . $topicType . ' text, with no commentary and no word count, followed by the same required trailing ---CONFIDENCE: line.'],
             ]);
 
             $condenseStartedAt = microtime(true);
@@ -318,6 +348,7 @@ abstract class AbstractAiClient implements AiClientInterface
 
             if (!empty($condenseResult['ok'])) {
                 $condenseRaw = self::extractTextFromResponse($condenseResult['response'] ?? null);
+                [$condenseRaw, $condenseSelfConfidence, $condenseSelfConfidenceReason] = self::extractSelfAssessedConfidence($condenseRaw);
                 if (trim((string)$condenseRaw) !== '') {
                     $condensed = $this->extractRevisedText($condenseRaw, $previousText);
                     $condensedWords = self::countWords($condensed);
@@ -327,6 +358,8 @@ abstract class AbstractAiClient implements AiClientInterface
                         $suggestedText = $condensed;
                         $wordCount = $condensedWords;
                         $result = $condenseResult;
+                        $selfConfidence = $condenseSelfConfidence;
+                        $selfConfidenceReason = $condenseSelfConfidenceReason;
                     }
                 }
             }
@@ -342,12 +375,20 @@ abstract class AbstractAiClient implements AiClientInterface
         if ($lengthBelowMinimum) {
             $confidence = min($confidence, 0.6);
         }
+        // The AI's own grounding self-assessment can only ever LOWER the mechanical score,
+        // never raise it above what truncation/length checks already established — it is an
+        // additional signal, not a replacement for the safety floor.
+        if ($selfConfidence !== null) {
+            $confidence = min($confidence, $selfConfidence);
+        }
 
         return [
             'ok' => true,
             'error' => '',
             'suggested_text' => $suggestedText,
             'confidence' => $confidence,
+            'ai_self_confidence' => $selfConfidence,
+            'ai_self_confidence_reason' => $selfConfidenceReason,
             'source_text_truncated' => $sourceTruncated,
             'still_truncated' => $stillTruncated,
             'word_count' => $wordCount,

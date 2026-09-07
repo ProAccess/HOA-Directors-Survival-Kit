@@ -18,6 +18,7 @@ Debug log.txt
 # Secrets and machine-local config
 .env
 .env.*
+.env.remote
 certs/
 
 # Local dev/build dependencies (install on VPS as needed)
@@ -26,7 +27,6 @@ vendor/
 
 # Local/container tooling not needed in web root deploy
 docker-compose.yml
-Dockerfile.web
 .dockerignore
 
 # Runtime data on VPS (must be preserved)

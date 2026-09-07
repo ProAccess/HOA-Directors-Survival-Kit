@@ -745,12 +745,121 @@ function sourceCanonicalLocationKey(string $url): string
 function sourceDuplicateGroupKey(array $source): string
 {
     $location = sourceCanonicalLocationKey((string)($source['url'] ?? ''));
-    if ($location !== '') return 'location:' . $location;
+    if ($location !== '') {
+        // A shared URL is not proof of duplication by itself: many official sites (e.g. a
+        // state legislature's "Code of Alabama" landing page) return the SAME generic URL
+        // for many genuinely different statutory sections, since they don't support
+        // section-specific deep links. Requiring the primary citation to also agree avoids
+        // treating unrelated citations that merely share a broad reference URL as duplicates,
+        // while still catching the real case: the same citation added twice with a different
+        // URL/notes variant.
+        return 'location:' . $location . '|' . sourceCitationSignature((string)($source['citation'] ?? ''));
+    }
 
     return 'exact:' . normalizeSourceIdentityKey(
         (string)($source['citation'] ?? ''),
         (string)($source['url'] ?? '')
     );
+}
+
+/** The primary statutory reference a citation is about, for duplicate-detection purposes only. */
+function sourceCitationSignature(string $citation): string
+{
+    $token = sourceExtractPrimarySectionToken($citation);
+    if ($token !== '') return strtolower($token);
+
+    $normalized = normalizeSourceCitation($citation);
+    if ($normalized === '') return '';
+    $primary = preg_split('/;\s*see also/i', $normalized)[0] ?? $normalized;
+    return strtolower(trim($primary));
+}
+
+/**
+ * The first section-like token (e.g. "35-20-12", "10A-3-2.41") a citation is primarily
+ * about, in its original case. Shared by duplicate detection and URL specialization so both
+ * agree on what a citation's "primary section" is. Secondary/"see also" references are
+ * skipped since they do not identify what the citation is primarily about.
+ */
+function sourceExtractPrimarySectionToken(string $citation): string
+{
+    $normalized = normalizeSourceCitation($citation);
+    if ($normalized === '') return '';
+    $primary = preg_split('/;\s*see also/i', $normalized)[0] ?? $normalized;
+    if (preg_match('/§\s*([0-9][0-9A-Za-z.\-]*)/u', $primary, $m)) {
+        return trim($m[1]);
+    }
+    return '';
+}
+
+// ============================================================================
+// SOURCE URL SPECIALIZERS (jurisdiction-specific link quirks — keep ALL of them here)
+// ============================================================================
+// An AI-recalled or previously-saved source URL is sometimes only a site's generic
+// landing page, even though that site accepts a deep-link query/path this system can
+// build deterministically from the citation. Add one entry per site here whenever
+// that's discovered — do NOT scatter one-off host checks elsewhere in this file, so
+// the full list of jurisdiction link quirks stays in one place as the jurisdiction
+// library grows.
+//
+// Each entry matches by exact host + path (case-sensitive path, no existing query
+// string), and `build($citation)` must return either the URL suffix to append or ''
+// if it cannot build one (falls back to the original URL unchanged).
+//
+// NOTE: a match here is NOT proof the resulting URL is correct — only that the
+// site's URL PATTERN is known. Some sites return HTTP 200 for any deep-link value,
+// real or not, so the reachability check cannot validate section correctness; a
+// human still must confirm the final content is right.
+//
+// CAVEAT: official sites redesign over time — a host/path/query pattern recorded here
+// can go stale (moved, renamed, or replaced) without warning. If "Open source" starts
+// landing on a broken or generic page for a jurisdiction listed below, check whether
+// the site has changed before assuming the citation itself is wrong, and revise or
+// remove that entry.
+function sourceDiscoveryUrlSpecializers(): array
+{
+    return [
+        // Alabama — Code of Alabama viewer (alison.legislature.state.al.us). Added
+        // 2026-09-06: sources for us/al only ever carried the generic landing page,
+        // even though the site accepts a "?section=<citation number>" deep link.
+        [
+            'jurisdiction' => 'us/al',
+            'host' => 'alison.legislature.state.al.us',
+            'path' => '/code-of-alabama',
+            'build' => static function (string $citation): string {
+                $section = sourceExtractPrimarySectionToken($citation);
+                return $section !== '' ? ('?section=' . rawurlencode($section)) : '';
+            },
+        ],
+    ];
+}
+
+/**
+ * Applies the first matching entry from sourceDiscoveryUrlSpecializers() to $url, or
+ * returns $url unchanged if no specializer matches (the common case for every
+ * jurisdiction that has no known link quirk).
+ */
+function sourceDiscoverySpecializeUrl(string $url, string $citation): string
+{
+    $url = trim($url);
+    if ($url === '') return $url;
+
+    $parsed = parse_url($url);
+    if (!is_array($parsed)) return $url;
+    if (!empty($parsed['query'])) return $url;
+
+    $host = strtolower((string)($parsed['host'] ?? ''));
+    $path = rtrim((string)($parsed['path'] ?? ''), '/');
+
+    foreach (sourceDiscoveryUrlSpecializers() as $specializer) {
+        if ($host !== strtolower((string)($specializer['host'] ?? ''))) continue;
+        if ($path !== rtrim((string)($specializer['path'] ?? ''), '/')) continue;
+        $build = $specializer['build'] ?? null;
+        if (!is_callable($build)) continue;
+        $suffix = (string)$build($citation);
+        if ($suffix !== '') return $url . $suffix;
+    }
+
+    return $url;
 }
 
 function sourceDiscoveryProgressPath(string $progressId): string
@@ -1264,11 +1373,20 @@ function sourceDiscoveryCheckUrl(string $url, int $timeoutSecs): array
     ];
 }
 
-function assessSourceDiscoveryCandidate(array $candidate): array
+function assessSourceDiscoveryCandidate(array $candidate, ?array $topic = null, $verifyClient = null): array
 {
     $policy = sourceDiscoveryPolicy();
     $citation = normalizeSourceCitation((string)($candidate['citation'] ?? ''));
     $url = normalizeSourceUrlList((string)($candidate['url'] ?? ''));
+    // Upgrade a recognized generic landing-page URL to a section-specific deep link before
+    // checking/saving it, so "Open source" lands on the right provision.
+    if ($url !== '' && $citation !== '') {
+        $specialized = array_map(
+            static fn(string $part): string => sourceDiscoverySpecializeUrl(trim($part), $citation),
+            preg_split('/\s*\|\s*/', $url) ?: []
+        );
+        $url = normalizeSourceUrlList(implode(' | ', $specialized));
+    }
     $sourceFound = strtolower(trim((string)($candidate['source_found'] ?? 'yes')));
     $confidence = max(0.0, min(1.0, (float)($candidate['confidence'] ?? 0)));
     $reasons = [];
@@ -1287,6 +1405,12 @@ function assessSourceDiscoveryCandidate(array $candidate): array
 
     $urlChecks = [];
     $officialHostFound = false;
+    // Distinct from $hardFailure/$needsReview: this flags specifically that a URL failed
+    // the reachability check, regardless of which overall status it produced, so the
+    // discovery loop knows exactly when a stale-URL follow-up correction is worth trying
+    // (as opposed to other needs_review causes like a non-official domain, where asking
+    // the AI for "a current URL" would not address the actual concern).
+    $urlUnreachable = false;
     foreach (preg_split('/\s*\|\s*/', $url) ?: [] as $part) {
         $check = sourceDiscoveryCheckUrl((string)$part, $policy['request_timeout_secs']);
         $urlChecks[] = $check;
@@ -1297,6 +1421,7 @@ function assessSourceDiscoveryCandidate(array $candidate): array
             $hardFailure = true;
             $reasons[] = 'Source web address must use HTTPS.';
         } elseif ($policy['require_reachable_url'] && !$check['reachable']) {
+            $urlUnreachable = true;
             if ($reviewableLocatedSource) {
                 $needsReview = true;
                 $reasons[] = 'Automated availability check was denied or unavailable (' . $check['reason'] . '); open and review this source manually.';
@@ -1321,6 +1446,27 @@ function assessSourceDiscoveryCandidate(array $candidate): array
         $reasons[] = 'AI identified this source as uncertain.';
     }
 
+    // A pure reachability check can never catch a citation the AI recalled wrong (e.g. a
+    // section number that doesn't actually cover the claimed topic) when the site returns
+    // HTTP 200 for any query, as alison.legislature.state.al.us does. Where a content
+    // fetcher is registered (sourceContentFetchers()) we can fetch the REAL section text
+    // and have the AI verify it actually addresses this topic, instead of trusting
+    // reachability + self-reported confidence alone. Skipped entirely (zero extra cost)
+    // for every URL with no matching content fetcher.
+    if ($topic !== null && $verifyClient !== null && $url !== '') {
+        foreach (preg_split('/\s*\|\s*/', $url) ?: [] as $part) {
+            $specializedText = fetchSpecializedSourceContent(trim((string)$part), $citation);
+            if ($specializedText === '') continue;
+            $verify = verifyFetchedContentMatchesTopic($verifyClient, $topic, $citation, $specializedText);
+            if ($verify['matches'] === 'no') {
+                $needsReview = true;
+                $reasons[] = 'The fetched official section text does not appear to address this topic'
+                    . ($verify['reason'] !== '' ? (': ' . $verify['reason']) : '.');
+            }
+            break;
+        }
+    }
+
     // A located, moderately credible proposal belongs in human review even when an
     // automated check rejects one of its fields (for example, a bot-blocking 403).
     $status = ($hardFailure && !$reviewableLocatedSource) ? 'blocked' : (($needsReview || $hardFailure) ? 'needs_review' : 'admitted');
@@ -1331,7 +1477,66 @@ function assessSourceDiscoveryCandidate(array $candidate): array
         'confidence' => $confidence,
         'reasons' => array_values(array_unique($reasons)),
         'url_checks' => $urlChecks,
+        'url_unreachable' => $urlUnreachable,
     ];
+}
+
+/**
+ * Asks the AI whether text fetched from a known structured-content API (see
+ * sourceContentFetchers()) genuinely addresses the claimed topic. Advisory only:
+ * any failure/malformed response is treated as "uncertain" rather than blocking
+ * admission, since this check exists to catch clear mismatches, not to add a new
+ * hard requirement.
+ */
+function verifyFetchedContentMatchesTopic($client, array $topic, string $citation, string $fetchedText): array
+{
+    $system = implode("\n", [
+        'You verify whether a fetched official legal section genuinely addresses a specific homeowners association governance topic.',
+        'Return one compact JSON object only. Do not include markdown fences, analysis, or any other text.',
+        'Use exactly these keys: matches, reason.',
+        'matches must be exactly "yes", "no", or "uncertain".',
+        'Example: {"matches":"no","reason":"The fetched section is about shares and dividends, not director duties."}',
+    ]);
+    $user = json_encode([
+        'topic_key' => (string)($topic['topic_key'] ?? ''),
+        'topic_description' => (string)($topic['description'] ?? ''),
+        'claimed_citation' => $citation,
+        'fetched_section_text' => mb_substr($fetchedText, 0, 1200),
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+    // Shares the 'source_discovery' calibration bucket with the other discovery calls
+    // (initial search, parse retry, URL correction) rather than a fixed literal — output
+    // here is the same small fixed-shape JSON, so a static number would go stale the same
+    // way the original 900/1400 literals did (see ai-call-calibrator.md).
+    $calibrator = \HOAKit\AI\AiCallCalibrator::forFlow('source_discovery', $client->resolveEffectiveModel());
+    $baseChars = mb_strlen((string)$user);
+    $budget = $calibrator->maxTokens($baseChars, 1.0, 300, 800);
+
+    $startedAt = microtime(true);
+    try {
+        $result = $client->createMessage([
+            ['role' => 'user', 'content' => (string)$user],
+        ], $system, $budget);
+    } catch (Throwable $e) {
+        return ['matches' => 'uncertain', 'reason' => ''];
+    }
+    $calibrator->record($baseChars, $result, $startedAt, 1);
+
+    if (empty($result['ok'])) {
+        return ['matches' => 'uncertain', 'reason' => ''];
+    }
+
+    $text = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null);
+    $text = trim((string)preg_replace('/^```(?:json)?\s*|\s*```$/i', '', trim($text)));
+    $decoded = json_decode($text, true);
+    if (!is_array($decoded)) {
+        return ['matches' => 'uncertain', 'reason' => ''];
+    }
+
+    $matches = strtolower(trim((string)($decoded['matches'] ?? 'uncertain')));
+    if (!in_array($matches, ['yes', 'no', 'uncertain'], true)) $matches = 'uncertain';
+
+    return ['matches' => $matches, 'reason' => trim((string)($decoded['reason'] ?? ''))];
 }
 
 function sourceDiscoveryTopicDefinitions(array $requestedTopicKeys = []): array
@@ -1429,6 +1634,43 @@ function sourceDiscoveryRetryPrompt(string $userPrompt): string
 {
     return $userPrompt . "\n\nYour prior response could not be read. Return only this one-line JSON object, using every key exactly as shown: " .
         '{"source_found":"yes|no|uncertain","source_citation":"","source_url":"","source_notes":"","confidence":0.0,"fallback_recommendation":"manual_review_required"}';
+}
+
+// Training-knowledge citations can go stale (statute renumbering, site redesigns, moved
+// pages) well before confidence reflects it, so a URL that fails the automated
+// reachability check deserves one explicit follow-up asking for a CURRENT source before
+// the candidate is kept (in perpetual needs_review limbo) or discarded.
+function sourceDiscoveryUrlCorrectionPrompt(array $jurisdiction, array $topic, string $citation, string $badUrl): array
+{
+    $system = implode("\n", [
+        'You identify official legal authority for a homeowners association governance topic.',
+        'A previously proposed source for this exact topic had a web address that could not be reached — it may be outdated, moved, or the statute may have been renumbered.',
+        'Return one compact JSON object only. Do not include markdown fences, analysis, citations outside JSON, or any other text.',
+        'Never invent citations, section numbers, URLs, or legal requirements.',
+        'Try to identify the CURRENT official citation and web address for this same legal topic. Correct the citation itself if it appears to have been renumbered or superseded, not just the web address.',
+        'If you cannot confirm a current, reachable official source, set source_found to "no" and leave citation and URL empty — do not repeat a URL you are not confident is currently live.',
+        'confidence must be a number from 0 to 1. Use exactly these keys: source_found, source_citation, source_url, source_notes, confidence, fallback_recommendation.',
+        'Example: {"source_found":"yes","source_citation":"Nev. Rev. Stat. § 116.31031","source_url":"https://example.gov/statute","source_notes":"Short applicability note.","confidence":0.85,"fallback_recommendation":"use_local"}',
+    ]);
+    $request = [
+        'jurisdiction_key' => (string)($jurisdiction['key'] ?? ''),
+        'jurisdiction_name' => (string)($jurisdiction['label'] ?? ''),
+        'topic_key' => (string)($topic['topic_key'] ?? ''),
+        'topic_description' => (string)($topic['description'] ?? ''),
+        'category_description' => (string)($topic['category_description'] ?? ''),
+        'previously_proposed_citation' => $citation,
+        'unreachable_url' => $badUrl,
+        'output_shape' => [
+            'source_found' => 'yes, no, or uncertain',
+            'source_citation' => 'current citation text or empty',
+            'source_url' => 'official HTTPS web address you are confident is currently live, or empty',
+            'source_notes' => 'short reason this authority applies, noting any renumbering',
+            'confidence' => 'number from 0 to 1',
+            'fallback_recommendation' => 'use_local, use_us_default, use_country_default, use_global_default, or manual_review_required',
+        ],
+    ];
+
+    return [$system, json_encode($request, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)];
 }
 
 function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposal, array $assessment, string $topicKey): array
@@ -2274,6 +2516,7 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
 
     $run = loadCheckRun($jKey, $layer);
     $records = is_array($run['records'] ?? null) ? $run['records'] : [];
+    $sourceCount = is_array($rules['sources'] ?? null) ? count($rules['sources']) : 0;
 
     $authorityTopics = [];
     $acceptedNotApplied = [];
@@ -2284,7 +2527,11 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
         if ($topicKey === '') continue;
         $stage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
         if ($stage === 'evidence') {
-            if (!empty($record['source_evidence']['is_relevant'])) {
+            // Evidence tied to a source_index that no longer exists (source deleted since
+            // the check ran) must not keep counting toward authority.
+            $sourceIndex = isset($record['source_index']) && is_numeric($record['source_index']) ? (int)$record['source_index'] : null;
+            $sourceStillExists = $sourceIndex !== null && $sourceIndex >= 0 && $sourceIndex < $sourceCount;
+            if ($sourceStillExists && !empty($record['source_evidence']['is_relevant'])) {
                 $authorityTopics[$topicKey] = true;
             }
             continue;
@@ -3907,6 +4154,108 @@ function effectiveRulesLastVerified(array $rules): string
     return $latestTs > 0 ? date('c', $latestTs) : '';
 }
 
+// ============================================================================
+// SOURCE CONTENT FETCHERS (jurisdiction-specific structured-content APIs — keep
+// ALL of them here; see also SOURCE URL SPECIALIZERS near sourceDuplicateGroupKey()
+// for the related but distinct concern of building a section-specific link)
+// ============================================================================
+// Some official sites render their actual statute text client-side via a JSON/GraphQL
+// API rather than serving it in the page HTML a plain HTTP fetch receives — for those
+// sites, the generic scrape-and-anchor logic in fetchSourceExcerptForRecommendation()
+// can never anchor a citation to real content (every citation "succeeds" at fetching
+// the same generic page shell, never the actual section). When a site's underlying
+// data API is known, call it directly instead for a genuine, fully-anchored excerpt.
+// Add one entry per site here whenever this is discovered — do NOT scatter one-off
+// host checks elsewhere in this file.
+//
+// Each entry matches by exact host + path (case-sensitive path, no existing query
+// string on the source's URL), and `fetch($citation): string` must return the
+// section's plain-text content, or '' if it cannot (falls back to the generic
+// HTML-scrape-and-anchor path unchanged).
+//
+// CAVEAT: like URL specializers, these are tied to a specific site's current API
+// shape (endpoint, query, field names) and can go stale if the site redeploys with a
+// different schema. If excerpts for a listed jurisdiction stop appearing, check
+// whether the site changed before assuming the citations themselves are wrong.
+function sourceContentFetchers(): array
+{
+    return [
+        // Alabama — Code of Alabama GraphQL API. Added 2026-09-06: the rendered page
+        // is a client-side SPA (see sourceDiscoveryUrlSpecializers()); the real section
+        // text comes from https://alison.legislature.state.al.us/graphql's
+        // codeOfAlabamaSection query, found by inspecting the site's own JS bundle.
+        // Confirmed working without authentication via a plain server-to-server POST.
+        [
+            'jurisdiction' => 'us/al',
+            'host' => 'alison.legislature.state.al.us',
+            'path' => '/code-of-alabama',
+            'fetch' => static function (string $citation): string {
+                $section = sourceExtractPrimarySectionToken($citation);
+                return $section !== '' ? fetchAlabamaCodeOfAlabamaSectionText($section) : '';
+            },
+        ],
+    ];
+}
+
+/** Applies the first matching content fetcher for $url, or '' if none matches/succeeds. */
+function fetchSpecializedSourceContent(string $url, string $citation): string
+{
+    $parsed = parse_url(trim($url));
+    if (!is_array($parsed)) return '';
+
+    $host = strtolower((string)($parsed['host'] ?? ''));
+    $path = rtrim((string)($parsed['path'] ?? ''), '/');
+
+    foreach (sourceContentFetchers() as $fetcher) {
+        if ($host !== strtolower((string)($fetcher['host'] ?? ''))) continue;
+        if ($path !== rtrim((string)($fetcher['path'] ?? ''), '/')) continue;
+        $fn = $fetcher['fetch'] ?? null;
+        if (!is_callable($fn)) continue;
+        $text = trim((string)$fn($citation));
+        if ($text !== '') return $text;
+    }
+
+    return '';
+}
+
+function fetchAlabamaCodeOfAlabamaSectionText(string $displayId): string
+{
+    $query = 'query codeOfAlabamaSection($displayId: String!) { '
+        . 'codesOfAlabama(where: { type: { eq: Section }, displayId: { eq: $displayId } }, versions: true) { '
+        . 'data { codeId displayId title content history effectiveDate } } '
+        . 'codeOfAlabamaNeighbors(displayId: $displayId) { previous next } }';
+    $payload = json_encode(['query' => $query, 'variables' => ['displayId' => $displayId]], JSON_UNESCAPED_SLASHES);
+    if (!is_string($payload)) return '';
+
+    $context = stream_context_create([
+        'http' => [
+            'method' => 'POST',
+            'header' => "Content-Type: application/json\r\nUser-Agent: HOA-Directors-Survival-Kit/1.0\r\n",
+            'content' => $payload,
+            'timeout' => 8,
+            'ignore_errors' => true,
+        ],
+    ]);
+
+    $raw = @file_get_contents('https://alison.legislature.state.al.us/graphql', false, $context);
+    if ($raw === false || trim((string)$raw) === '') return '';
+
+    $decoded = json_decode((string)$raw, true);
+    $entries = $decoded['data']['codesOfAlabama']['data'] ?? null;
+    if (!is_array($entries) || empty($entries[0]) || !is_array($entries[0])) return '';
+
+    $title = trim((string)($entries[0]['title'] ?? ''));
+    $contentHtml = (string)($entries[0]['content'] ?? '');
+    if ($contentHtml === '') return '';
+
+    $text = strip_tags($contentHtml);
+    $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = preg_replace('/[ \t]+/', ' ', $text);
+    $text = trim((string)preg_replace('/\s*\n\s*/', "\n", (string)$text));
+
+    return $title !== '' ? ($title . "\n" . $text) : $text;
+}
+
 function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl = 4000, int $maxTotalChars = 8000, ?array &$unreachableUrls = null, ?array &$unanchoredTokens = null): string
 {
     // Persists only for this PHP process's lifetime (one verify-all/synthesis batch
@@ -3915,6 +4264,12 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
     // once instead of once per topic.
     static $urlTextCache = [];
     static $urlFetchOkCache = [];
+    // Keyed by url|citation (not just url) because a specialized content fetcher can
+    // return DIFFERENT content per citation even for the same shared generic URL
+    // (e.g. Alabama: every citation shares one landing-page URL, but each fetches a
+    // different section via the GraphQL API). The generic $urlTextCache above is
+    // keyed by url alone and is unsuitable for that case.
+    static $specializedTextCache = [];
     // Tracks the last request time per host across the whole run (not just this
     // call) so a jurisdiction with many distinct per-section URLs on the same
     // host (e.g. CA's 32 leginfo.legislature.ca.gov pages) doesn't hammer that
@@ -3971,6 +4326,30 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
     // dropping every other cited section. Fetch and use all of them.
     foreach ($urlCandidates as $url) {
         if ($usedChars >= $maxTotalChars) break;
+
+        // Prefer a known structured-content API over the generic scrape below: it is
+        // already exactly and reliably anchored to the cited section, so the heading-
+        // search heuristic that follows is unnecessary (and, for a client-rendered SPA
+        // like Alabama's, would never find anything anyway).
+        $specializedCacheKey = $url . '|' . (string)($source['citation'] ?? '');
+        if (!array_key_exists($specializedCacheKey, $specializedTextCache)) {
+            $specializedTextCache[$specializedCacheKey] = fetchSpecializedSourceContent($url, (string)($source['citation'] ?? ''));
+        }
+        $specializedText = $specializedTextCache[$specializedCacheKey];
+        if ($specializedText !== '') {
+            $take = min($maxCharsPerUrl, $maxTotalChars - $usedChars);
+            $excerpt = mb_substr($specializedText, 0, $take);
+            if (trim($excerpt) !== '') {
+                $blocks[] = $excerpt;
+                $usedChars += strlen($excerpt);
+                foreach ($sectionTokens as $token) {
+                    if (stripos($specializedText, $token) !== false) {
+                        $foundTokens[$token] = true;
+                    }
+                }
+            }
+            continue;
+        }
 
         if (!array_key_exists($url, $urlTextCache)) {
             $host = (string)(parse_url($url, PHP_URL_HOST) ?: '');
@@ -4738,7 +5117,83 @@ function buildDeterministicRecommendation(string $previousText, array $item, arr
     ];
 }
 
-function buildRecommendationWithClaudeFallback(string $previousText, array $item, array $sourcesConsulted, array $rules, array $recommendationContext = []): array
+// ============================================================================
+// GROUNDING OVERRIDES (human-confirmed despite an unreachable/unanchored source)
+// ============================================================================
+// When a source can't be automatically verified (dead link, or a page that loaded
+// but couldn't be matched to the cited section — e.g. a JS-rendered site), synthesis
+// confidence is mechanically capped so it can never be bulk-approved by Auto-apply.
+// If a human then reviews and accepts that exact recommendation anyway, that
+// judgment should count for something on the NEXT regeneration of the same topic —
+// otherwise every regeneration re-fails the same automated check and resets to the
+// same capped confidence forever, even though a person already vetted it.
+//
+// An override is scoped to (jurisdiction, layer, topic_key) and stamped with a
+// signature over the exact source citations consulted at approval time, so it
+// automatically stops applying the moment that topic's source set actually changes
+// — it never silently carries forward stale trust onto a different, unreviewed set
+// of sources.
+function groundingOverridesPath(string $jKey, string $layer): string
+{
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base === '') return '';
+    $dir = $base . '/cache/grounding_overrides';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    $safe = preg_replace('/[^a-z0-9_\-]/', '_', strtolower($jKey));
+    return is_dir($dir) ? ($dir . '/' . $safe . '.json') : '';
+}
+
+function loadGroundingOverrides(string $jKey, string $layer): array
+{
+    $path = groundingOverridesPath($jKey, $layer);
+    if ($path === '' || !is_file($path)) return [];
+    $data = json_decode((string)@file_get_contents($path), true);
+    return is_array($data) ? $data : [];
+}
+
+function saveGroundingOverrides(string $jKey, string $layer, array $overrides): bool
+{
+    $path = groundingOverridesPath($jKey, $layer);
+    if ($path === '') return false;
+    return @file_put_contents($path, json_encode($overrides, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) !== false;
+}
+
+/** Stable signature over a topic's currently-consulted source citations. */
+function sourcesSignatureForOverride(array $sourcesConsulted): string
+{
+    $citations = [];
+    foreach ($sourcesConsulted as $source) {
+        if (!is_array($source)) continue;
+        $citation = trim((string)($source['citation'] ?? ''));
+        if ($citation !== '') $citations[] = strtolower($citation);
+    }
+    sort($citations);
+    return $citations === [] ? '' : hash('sha256', implode('|', $citations));
+}
+
+/** Records that a human accepted this topic's recommendation despite a source-grounding gap. */
+function recordGroundingOverride(string $jKey, string $layer, string $topicKey, string $sourcesSignature, array $reviewer, string $note = ''): void
+{
+    if ($jKey === '' || $topicKey === '' || $sourcesSignature === '') return;
+    $overrides = loadGroundingOverrides($jKey, $layer);
+    $overrides[$topicKey] = [
+        'sources_signature' => $sourcesSignature,
+        'approved_at' => date('c'),
+        'approved_by' => $reviewer,
+        'note' => $note,
+    ];
+    saveGroundingOverrides($jKey, $layer, $overrides);
+}
+
+/** True only if a human previously approved this exact topic against this exact source set. */
+function hasActiveGroundingOverride(string $jKey, string $layer, string $topicKey, string $sourcesSignature): bool
+{
+    if ($sourcesSignature === '') return false;
+    $entry = loadGroundingOverrides($jKey, $layer)[$topicKey] ?? null;
+    return is_array($entry) && (string)($entry['sources_signature'] ?? '') === $sourcesSignature;
+}
+
+function buildRecommendationWithClaudeFallback(string $previousText, array $item, array $sourcesConsulted, array $rules, array $recommendationContext = [], string $jKey = '', string $layer = 'system'): array
 {
     global $ai_provider, $ai_api_key, $ai_model, $ai_legal_model, $ai_model_strategy, $ai_api_base, $ai_timeout_secs;
 
@@ -4816,15 +5271,36 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
                 // reasonable auto-apply threshold (default 0.75) so an ungrounded draft
                 // can never be bulk-approved by confidence alone; it still requires a
                 // human to read the warning and decide.
+                //
+                // The two gap types are NOT equally severe: a dead link means zero
+                // evidence exists at all, while "loaded but couldn't be matched to the
+                // cited section" (e.g. a JS-rendered site — see AL) is a limitation of
+                // OUR anchor-matching heuristic, not proof the citation is wrong. Only the
+                // harder cap applies when a URL is truly unreachable.
+                $topicKeyForOverride = (string)($item['topic_key'] ?? '');
+                $sourcesSignature = sourcesSignatureForOverride($sourcesConsulted);
+                $groundingOverridden = hasActiveGroundingOverride($jKey, $layer, $topicKeyForOverride, $sourcesSignature);
+
                 $confidence = (float)$claudeResult['confidence'];
-                if (!empty($unreachableUrls) || !empty($unanchoredTokens)) {
-                    $confidence = min($confidence, 0.5);
+                if (!$groundingOverridden) {
+                    if (!empty($unreachableUrls)) {
+                        $confidence = min($confidence, 0.3);
+                    }
+                    if (!empty($unanchoredTokens)) {
+                        $confidence = min($confidence, 0.6);
+                    }
+                } elseif (!empty($unreachableUrls) || !empty($unanchoredTokens)) {
+                    $notes .= ' A reviewer previously accepted this topic against this exact set of sources despite the gap(s) above, so the automatic confidence penalty is not reapplied here.';
                 }
 
                 return [
                     'text' => $claudeResult['suggested_text'],
                     'changed' => ($claudeResult['suggested_text'] !== $previousText),
                     'confidence' => $confidence,
+                    'ai_self_confidence' => $claudeResult['ai_self_confidence'] ?? null,
+                    'ai_self_confidence_reason' => (string)($claudeResult['ai_self_confidence_reason'] ?? ''),
+                    'sources_signature' => $sourcesSignature,
+                    'grounding_overridden' => $groundingOverridden,
                     'risk' => 'substantive',
                     'notes' => $notes,
                     'source' => 'claude',
@@ -5229,7 +5705,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         // buried the relevant citation in noise and made every excerpt fetch ~25x
         // more expensive than necessary. See filterSourcesConsultedForTopic().
         $sourcesForRecommendation = filterSourcesConsultedForTopic($sourcesConsulted, (string)($item['topic_key'] ?? ''));
-        $recommendation = buildRecommendationWithClaudeFallback($previousText, $item, $sourcesForRecommendation, $rules, $recommendationContext);
+        $recommendation = buildRecommendationWithClaudeFallback($previousText, $item, $sourcesForRecommendation, $rules, $recommendationContext, $jKey, $layer);
         $recommendedTextClean = stripAuthorityUpdateGuidanceNotesFromEntry((string)($recommendation['text'] ?? ''));
         $supersededRecord = $supersededByKey[(string)$item['topic_key'] . '|' . $effectiveContextKey] ?? null;
         $supersededText = is_array($supersededRecord) ? trim((string)($supersededRecord['recommended_text'] ?? '')) : '';
@@ -5259,6 +5735,9 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             'context_entry_parameters' => (array)($recommendationContext['context_entry_parameters'] ?? []),
             'risk_classification' => $recommendation['risk'],
             'confidence' => $recommendation['confidence'],
+            'ai_self_confidence' => $recommendation['ai_self_confidence'] ?? null,
+            'ai_self_confidence_reason' => (string)($recommendation['ai_self_confidence_reason'] ?? ''),
+            'grounding_overridden' => !empty($recommendation['grounding_overridden']),
             'decision' => 'deferred',
             'decision_notes' => $recommendation['notes'],
             'reviewed_by' => [
@@ -6891,6 +7370,23 @@ switch ($action) {
                 // whatever was recorded there before.
                 if ($decision === 'accepted' || $decision === 'accepted_with_edits') {
                     recordLastSaved($jKey, $layer, (string)($record['entity']['topic_key'] ?? ''), $contextKey);
+
+                    // A human accepting this recommendation despite a known source-grounding
+                    // gap (unreachable/unanchored) is a real trust signal that should count on
+                    // future regenerations of the same topic against this same source set —
+                    // otherwise every regeneration re-fails the same automated check and
+                    // resets to the same capped confidence forever, even though a person
+                    // already vetted it. Harmless to record when there was no gap: the
+                    // override is only ever consulted when a future run actually hits one.
+                    $groundingTopicKey = (string)($record['entity']['topic_key'] ?? '');
+                    $groundingSourcesSignature = sourcesSignatureForOverride((array)($record['sources_consulted'] ?? []));
+                    if ($groundingTopicKey !== '' && $groundingSourcesSignature !== '') {
+                        recordGroundingOverride($jKey, $layer, $groundingTopicKey, $groundingSourcesSignature, [
+                            'uid' => (int)($_SESSION['uid'] ?? 0),
+                            'email' => (string)($_SESSION['user_email'] ?? ''),
+                            'role' => 'author',
+                        ], 'Accepted via review despite any source-grounding warning(s) present.');
+                    }
                 }
                 $found = true;
                 break;
@@ -9003,6 +9499,10 @@ switch ($action) {
                 jsonExit(['error' => 'AI source search is not configured. Add the AI service settings to enable source search.'], 503);
             }
 
+            // Output is always a small, fixed-shape JSON object, so budgets self-tune from
+            // observed tokens-per-char instead of the fixed 900/1400 guesses this flow used before.
+            $discoveryCalibrator = \HOAKit\AI\AiCallCalibrator::forFlow('source_discovery', $client->resolveEffectiveModel());
+
             $summary = [
                 'requested' => count($jurisdictionKeys) * count($topics),
                 'admitted' => 0,
@@ -9016,10 +9516,42 @@ switch ($action) {
             $unreadableResponses = 0;
             $processed = 0;
             $canceled = false;
+            $urlRetries = 0;
+            $lastActivity = '';
             $totalRequested = count($jurisdictionKeys) * count($topics);
             if ($progressId !== '' && session_status() === PHP_SESSION_ACTIVE) {
                 session_write_close();
             }
+
+            // $jKey/$topic are captured by reference so the reported jurisdiction/topic always
+            // matches whichever iteration is currently running. $activity, when given, becomes
+            // the new persistent "last significant event" line - callers that just want to
+            // refresh processed/jurisdiction/topic (e.g. at the top of each iteration) pass none,
+            // so the previous topic's outcome stays visible until something new happens.
+            $reportDiscoveryProgress = function (?string $activity = null) use (
+                $progressId,
+                &$processed,
+                $totalRequested,
+                &$jKey,
+                &$topic,
+                &$parseRetries,
+                &$urlRetries,
+                &$lastActivity
+            ): void {
+                if ($activity !== null) {
+                    $lastActivity = $activity;
+                }
+                saveSourceDiscoveryProgress($progressId, [
+                    'status' => 'running',
+                    'processed' => $processed,
+                    'total' => $totalRequested,
+                    'jurisdiction' => $jKey,
+                    'topic_key' => (string)$topic['topic_key'],
+                    'activity' => $lastActivity,
+                    'parse_retries' => $parseRetries,
+                    'url_retries' => $urlRetries,
+                ]);
+            };
 
             foreach (array_keys($jurisdictionKeys) as $jKey) {
                 $jurisdiction = $knownJurisdictions[$jKey] ?? ['key' => $jKey, 'label' => $jKey];
@@ -9032,21 +9564,19 @@ switch ($action) {
                         $canceled = true;
                         break 2;
                     }
-                    saveSourceDiscoveryProgress($progressId, [
-                        'status' => 'running',
-                        'processed' => $processed,
-                        'total' => $totalRequested,
-                        'jurisdiction' => $jKey,
-                        'topic_key' => (string)$topic['topic_key'],
-                    ]);
+                    $topicLabel = (string)$topic['topic_key'];
+                    $reportDiscoveryProgress();
                     [$systemPrompt, $userPrompt] = sourceDiscoveryPrompt($jurisdiction, $topic);
+                    $searchBudget = $discoveryCalibrator->maxTokens(mb_strlen($userPrompt), 1.0, 900, 2000);
+                    $searchStartedAt = microtime(true);
                     $request = $client->createMessage([
                         ['role' => 'user', 'content' => $userPrompt],
-                    ], $systemPrompt, 900);
+                    ], $systemPrompt, $searchBudget);
+                    $discoveryCalibrator->record(mb_strlen($userPrompt), $request, $searchStartedAt, 1);
 
                     $baseOutcome = [
                         'jurisdiction' => $jKey,
-                        'topic_key' => (string)$topic['topic_key'],
+                        'topic_key' => $topicLabel,
                     ];
                     if (empty($request['ok'])) {
                         $summary['request_errors']++;
@@ -9054,6 +9584,7 @@ switch ($action) {
                             'status' => 'blocked',
                             'reasons' => ['AI source search did not complete: ' . (string)($request['error'] ?? 'Unknown error.')],
                         ]);
+                        $reportDiscoveryProgress('Search request failed for ' . $topicLabel . ' — skipping.');
                         $processed++;
                         continue;
                     }
@@ -9062,9 +9593,13 @@ switch ($action) {
                     $proposal = sourceDiscoveryParseProposal($text);
                     if (!empty($proposal['error'])) {
                         $parseRetries++;
+                        $reportDiscoveryProgress('Unclear AI response for ' . $topicLabel . ' — asking again…');
+                        $retryBudget = $discoveryCalibrator->maxTokens(mb_strlen($userPrompt), 1.5, 1400, 3000);
+                        $retryStartedAt = microtime(true);
                         $retry = $client->createMessage([
                             ['role' => 'user', 'content' => sourceDiscoveryRetryPrompt($userPrompt)],
-                        ], $systemPrompt, 1400);
+                        ], $systemPrompt, $retryBudget);
+                        $discoveryCalibrator->record(mb_strlen($userPrompt), $retry, $retryStartedAt, 2);
                         if (!empty($retry['ok'])) {
                             $text = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($retry['response'] ?? null);
                             $proposal = sourceDiscoveryParseProposal($text);
@@ -9078,6 +9613,7 @@ switch ($action) {
                             'retry_attempted' => true,
                             'reasons' => [(string)$proposal['error']],
                         ]);
+                        $reportDiscoveryProgress('Could not read the AI response for ' . $topicLabel . ' after a retry — skipping.');
                         $processed++;
                         continue;
                     }
@@ -9089,6 +9625,7 @@ switch ($action) {
                             'fallback_recommendation' => (string)($proposal['fallback_recommendation'] ?? ''),
                             'reasons' => [(string)($proposal['notes'] ?? 'No suitable local authority identified.')],
                         ]);
+                        $reportDiscoveryProgress('No official source found for ' . $topicLabel . ' — using fallback guidance.');
                         $processed++;
                         continue;
                     }
@@ -9098,8 +9635,70 @@ switch ($action) {
                         'url' => $proposal['url'] ?? '',
                         'source_found' => $proposal['source_found'] ?? '',
                         'confidence' => $proposal['confidence'] ?? 0,
-                    ]);
+                    ], $topic, $client);
                     $status = (string)($assessment['status'] ?? 'blocked');
+
+                    // A URL recalled from AI training knowledge can go stale (renumbered
+                    // statutes, site redesigns, moved pages) well before confidence reflects
+                    // it. Rather than admitting a source we already know fails an automated
+                    // reachability check, or leaving it sitting in needs_review indefinitely,
+                    // ask once, explicitly, whether a CURRENT official source exists.
+                    if (!empty($assessment['url_unreachable']) && $status !== 'admitted') {
+                        $urlRetries++;
+                        $reportDiscoveryProgress('Proposed URL for ' . $topicLabel . ' looks unreachable — asking the AI for a current source…');
+                        [$fixSystemPrompt, $fixUserPrompt] = sourceDiscoveryUrlCorrectionPrompt(
+                            $jurisdiction,
+                            $topic,
+                            (string)($assessment['citation'] ?? ''),
+                            (string)($assessment['url'] ?? '')
+                        );
+                        $fixBudget = $discoveryCalibrator->maxTokens(mb_strlen($fixUserPrompt), 1.0, 900, 2000);
+                        $fixStartedAt = microtime(true);
+                        $fixRequest = $client->createMessage([
+                            ['role' => 'user', 'content' => $fixUserPrompt],
+                        ], $fixSystemPrompt, $fixBudget);
+                        $discoveryCalibrator->record(mb_strlen($fixUserPrompt), $fixRequest, $fixStartedAt, 1);
+                        $fixProposal = !empty($fixRequest['ok'])
+                            ? sourceDiscoveryParseProposal(\HOAKit\AI\AbstractAiClient::extractTextFromResponse($fixRequest['response'] ?? null))
+                            : ['error' => 'AI follow-up request failed.'];
+
+                        if (
+                            empty($fixProposal['error'])
+                            && ($fixProposal['source_found'] ?? '') !== 'no'
+                            && trim((string)($fixProposal['url'] ?? '')) !== ''
+                        ) {
+                            $fixAssessment = assessSourceDiscoveryCandidate([
+                                'citation' => $fixProposal['citation'] ?? $assessment['citation'],
+                                'url' => $fixProposal['url'] ?? '',
+                                'source_found' => $fixProposal['source_found'] ?? '',
+                                'confidence' => $fixProposal['confidence'] ?? $assessment['confidence'],
+                            ], $topic, $client);
+                            if (empty($fixAssessment['url_unreachable'])) {
+                                $assessment = $fixAssessment;
+                                $assessment['reasons'][] = 'Original proposed URL was unreachable; replaced with a current URL located via AI follow-up.';
+                                $status = (string)($assessment['status'] ?? 'blocked');
+                                $proposal['citation'] = $assessment['citation'];
+                                $proposal['url'] = $assessment['url'];
+                            }
+                        }
+
+                        // Still no reachable current source after the one follow-up attempt —
+                        // a known-stale reference sitting in needs_review indefinitely is worse
+                        // than treating this topic as having no confirmed local authority right
+                        // now, so fall back instead of keeping it queued.
+                        if (!empty($assessment['url_unreachable']) && $status !== 'admitted') {
+                            $summary['no_authority_found']++;
+                            $outcomes[] = array_merge($baseOutcome, [
+                                'status' => 'no_authority_found',
+                                'fallback_recommendation' => (string)($proposal['fallback_recommendation'] ?? ''),
+                                'reasons' => ['No current, reachable official source could be confirmed for this citation after a follow-up AI check; using applicable fallback guidance instead of a stale reference.'],
+                            ]);
+                            $reportDiscoveryProgress('No current, reachable source confirmed for ' . $topicLabel . ' after follow-up — using fallback guidance.');
+                            $processed++;
+                            continue;
+                        }
+                    }
+
                     $outcome = array_merge($baseOutcome, [
                         'status' => $status,
                         'citation' => (string)($assessment['citation'] ?? ''),
@@ -9126,6 +9725,17 @@ switch ($action) {
                         $summary['blocked']++;
                     }
                     $outcomes[] = $outcome;
+
+                    $finalStatus = (string)($outcome['status'] ?? $status);
+                    $confidenceText = number_format((float)($outcome['confidence'] ?? 0), 2);
+                    if ($finalStatus === 'admitted') {
+                        $reportDiscoveryProgress('Added source for ' . $topicLabel . ' (confidence ' . $confidenceText . ').');
+                    } elseif ($finalStatus === 'needs_review') {
+                        $reportDiscoveryProgress('Needs review: ' . $topicLabel . ' (confidence ' . $confidenceText . ').');
+                    } else {
+                        $firstReason = (string)($outcome['reasons'][0] ?? 'Not admitted.');
+                        $reportDiscoveryProgress('Blocked: ' . $topicLabel . ' — ' . $firstReason);
+                    }
                     $processed++;
                 }
             }
@@ -9137,6 +9747,9 @@ switch ($action) {
                 'total' => $totalRequested,
                 'jurisdiction' => '',
                 'topic_key' => '',
+                'activity' => '',
+                'parse_retries' => $parseRetries,
+                'url_retries' => $urlRetries,
             ]);
 
             appendAuditLog('aiSourceDiscovery', [
@@ -9149,6 +9762,7 @@ switch ($action) {
                 'summary' => $summary,
                 'parse_retries' => $parseRetries,
                 'unreadable_responses' => $unreadableResponses,
+                'url_retries' => $urlRetries,
                 'provider' => $client->getProviderName(),
                 'model' => $client->resolveEffectiveModel(),
             ]);

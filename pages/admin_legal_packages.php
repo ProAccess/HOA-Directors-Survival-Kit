@@ -802,6 +802,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             font-weight: 600;
         }
 
+        .source-discovery-progress-activity {
+            display: block;
+            margin-top: 2px;
+            color: #2d638d;
+            font-size: 0.78rem;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        .source-discovery-progress-retries {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.76rem;
+            font-weight: 500;
+        }
+
         .source-discovery-progress-bar {
             width: 170px;
             height: 5px;
@@ -5059,14 +5075,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
                 '<button class="btn btn-sm btn-outline-success" title="Add a new citation source entry for this jurisdiction so it can be reviewed and verified later." onclick="_srcAddNew(\'' + jKey + '\')">' +
                 '<i class="fa fa-plus"></i> Add Source</button>' +
-                '<button class="btn btn-sm btn-outline-secondary" title="Find records that point to the same exact official source location. This does not change any records." onclick="_srcPreviewDuplicateConsolidation(\'' + jKey + '\')">' +
+                '<button class="btn btn-sm btn-outline-secondary" title="Find records that share the same exact official source location and the same primary citation. This does not change any records." onclick="_srcPreviewDuplicateConsolidation(\'' + jKey + '\')">' +
                 '<i class="fa fa-clone"></i> Find duplicate sources</button>' +
                 '</div>';
 
             if (duplicatePlan) {
                 const groups = Array.isArray(duplicatePlan.duplicate_groups) ? duplicatePlan.duplicate_groups : [];
                 if (groups.length === 0) {
-                    h += '<div class="alert alert-success py-2 px-3 mb-2">No duplicate sources found using the exact official source-location rule.</div>';
+                    h += '<div class="alert alert-success py-2 px-3 mb-2">No duplicate sources found using the exact official source-location and primary-citation rule.</div>';
                 } else {
                     h += '<div class="alert alert-warning py-2 px-3 mb-2">' +
                         '<strong>Duplicate-source preview:</strong> ' + groups.length + ' group' + (groups.length === 1 ? '' : 's') +
@@ -5543,6 +5559,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
                 await _loadJurisdictionSources(jKey);
                 window.scrollTo(0, yBefore);
+                // last_verified/version changes affect the Review tab's status columns.
+                await loadReviewStatus();
             } catch (e) {
                 alert(_friendlyActionError('source_stamp', e.message));
             }
@@ -5562,6 +5580,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 state.rules = updated.rules;
                 state.sources = Array.isArray(updated.rules.sources) ? updated.rules.sources : state.sources;
                 _renderJurisdictionBody(jKey);
+                // Source count/readiness/status in the Review tab are stale until refreshed.
+                await loadReviewStatus();
             } catch (e) {
                 alert(_friendlyActionError('source_save', e.message));
             }
@@ -8855,10 +8875,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (reviewPane) reviewPane.classList.add('show', 'active');
             document.querySelector('#lpTabs a[data-toggle="tab"][href="#tab-review"]')?.click();
             _toggleSourcesSetupSection(true);
-            setTimeout(() => document.getElementById('sourceDiscoveryResultWrap')?.scrollIntoView({
-                behavior: 'smooth',
-                block: 'center'
-            }), 80);
+            setTimeout(() => {
+                // Prefer the row just reviewed (still highlighted) over the top of the whole
+                // results wrap, so returning from Review doesn't lose your place in the table.
+                const activeRow = _sourceDiscoveryActiveRowKey ? document.getElementById(_sourceDiscoveryActiveRowKey) : null;
+                (activeRow || document.getElementById('sourceDiscoveryResultWrap'))?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 80);
             return false;
         }
 
@@ -8964,7 +8989,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         sources
                     })
                 });
-                alert('Source added for ' + proposal.jurisdiction + '.');
+                // No confirmation dialog needed — the "Added" status is visible in the
+                // results table as soon as we return to it.
                 // Clear a prior rejection so it does not stay marked Rejected after being added.
                 const proposalKey = _sourceDiscoveryOutcomeKey(proposal.jurisdiction, proposal.topicKey, proposal.citation);
                 _sourceDiscoveryRejectedKeys.delete(proposalKey);
@@ -8978,7 +9004,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     matchedOutcome.status = 'admitted';
                     matchedOutcome.write_result = 'added';
                 }
-                if (_sourceDiscoveryCurrentData) _renderSourceDiscoveryResults(_sourceDiscoveryCurrentData);
+                if (_sourceDiscoveryCurrentData) {
+                    _renderSourceDiscoveryResults(_sourceDiscoveryCurrentData);
+                    // Without this, the "Added" mark only lives in memory — a reload restores
+                    // the original search outcome and the indicator silently disappears.
+                    await _saveSourceDiscoveryResult(_sourceDiscoveryCurrentData, _discoverySelection.jurisdictions, _discoverySelection.topics);
+                }
                 await loadReviewStatus();
                 _returnToSourceDiscoveryResults();
             } catch (e) {
@@ -9217,11 +9248,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             let html = '<div class="alert alert-warning py-2 px-3 mt-2 mb-0" id="sourceDiscoveryDuplicates">' +
-                '<strong>Duplicate sources found</strong><div class="text-muted mt-1" style="font-size:0.85em">These records point to the same exact official source location. Merging retains the first record, all topic links, and citation/note variants.</div>';
+                '<strong>Duplicate sources found</strong><div class="text-muted mt-1" style="font-size:0.85em">These records share the same official source location AND the same primary citation. Merging retains the first record, all topic links, and citation/note variants.</div>';
             duplicates.forEach((plan, index) => {
                 const groupCount = Array.isArray(plan.duplicate_groups) ? plan.duplicate_groups.length : 0;
+                const recordCount = Array.isArray(plan.duplicate_groups) ? plan.duplicate_groups.reduce((sum, group) => sum + (Array.isArray(group.records) ? group.records.length : 0), 0) : 0;
                 html += '<div class="d-flex flex-wrap align-items-center justify-content-between mt-2" style="gap:8px">' +
-                    '<span><strong>' + escapeHtml(String(plan.jurisdiction || '')) + '</strong>: ' + groupCount + ' group' + (groupCount === 1 ? '' : 's') + ', ' + Number(plan.records_to_remove || 0) + ' record' + (Number(plan.records_to_remove || 0) === 1 ? '' : 's') + ' can merge.</span>' +
+                    '<span><strong>' + escapeHtml(String(plan.jurisdiction || '')) + '</strong>: ' + groupCount + ' group' + (groupCount === 1 ? '' : 's') + ' (' + recordCount + ' record' + (recordCount === 1 ? '' : 's') + ' total), ' + Number(plan.records_to_remove || 0) + ' will merge into the kept record' + (Number(plan.records_to_remove || 0) === 1 ? '' : 's') + '.</span>' +
                     '<button type="button" class="btn btn-sm btn-warning" onclick="return _mergeSourceDiscoveryDuplicates(' + index + ')"><i class="fa fa-compress"></i> Merge duplicates</button>' +
                     '</div>';
                 (plan.duplicate_groups || []).slice(0, 10).forEach(group => {
@@ -9305,11 +9337,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const detail = hasProgress ?
                 escapeHtml(String(progress.jurisdiction || '')) + ' / ' + escapeHtml(String(progress.topic_key || '')) +
                 ' (' + processed + ' of ' + total + ')' : 'Preparing search…';
+            const activity = String((progress && progress.activity) || '').trim();
+            const parseRetries = Number(progress && progress.parse_retries || 0);
+            const urlRetries = Number(progress && progress.url_retries || 0);
+            const retryBits = [];
+            if (parseRetries > 0) retryBits.push(parseRetries + ' unclear response' + (parseRetries === 1 ? '' : 's') + ' retried');
+            if (urlRetries > 0) retryBits.push(urlRetries + ' stale URL' + (urlRetries === 1 ? '' : 's') + ' re-checked');
+            const activityLine = activity ?
+                '<span class="source-discovery-progress-activity">' + escapeHtml(activity) + '</span>' : '';
+            const retryLine = retryBits.length ?
+                '<span class="source-discovery-progress-retries text-muted">' + escapeHtml(retryBits.join(' · ')) + '</span>' : '';
             const stopLabel = _sourceDiscoveryStopRequested ? 'Stopping…' : 'Stop';
             return '<span class="source-discovery-progress" role="status" aria-live="polite">' +
                 '<img src="<?php echo $url_path_kit_images; ?>processing.gif" alt="">' +
                 '<span><span>Searching for proposed sources</span>' +
                 '<span class="source-discovery-progress-detail">' + detail + '</span>' +
+                activityLine + retryLine +
                 '<span class="source-discovery-progress-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span></span>' +
                 '<button type="button" class="btn btn-sm btn-outline-danger ml-2" id="btnStopSourceDiscovery"' +
                 (_sourceDiscoveryStopRequested ? ' disabled' : '') +

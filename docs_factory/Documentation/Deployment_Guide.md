@@ -127,6 +127,11 @@ rsync -avz --delete \
 4. Publish flow renders at least one PDF and one DOCX.
 5. `docs_factory/publications/` is unchanged after the deploy (confirms the exclude rule
    held).
+6. AI connectivity: as a system legal maintainer, open Legal Packages admin
+   (`pages/admin_legal_packages.php`) and run the AI status/test-connection check (calls
+   `legal_maint.php` actions `getAIPhase0Status` / `testAIPhase0Connection`). Confirms
+   `.env`'s `AI_API_KEY`/`AI_PROVIDER`/`AI_MODEL` are valid and the app can reach the
+   provider — this is separate from, and not exercised by, the publish-flow check above.
 
 ## Troubleshooting
 
@@ -159,6 +164,3 @@ rsync -avz --delete \
   cleanup, and hardening work that led to this setup (hardcoded paths removed, `.htaccess`
   deny rules, dev-artifact cleanup, `.gitignore`/`deploy-exclude.txt` decisions). Read for
   *why* a given safeguard exists; this guide is the *current state* reference.
-- `Docker_Deployment_Architecture_Draft.md`, `Docker_Deployment_Implementation_Spec.md` —
-  earlier planning drafts, superseded by this guide and by the actual `Dockerfile.web` /
-  `docker-compose.prod.yml` in the repo root.
