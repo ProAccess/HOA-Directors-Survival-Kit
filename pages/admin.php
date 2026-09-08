@@ -424,85 +424,11 @@ class AdminDashboard
 }
 
 // ============================================================================
-// USER PERMISSIONS: Handle POST updates for role + legal_maint flags
+// USER PERMISSIONS / SUSPEND / DELETE: all handled via AJAX now
+// (docs_factory/utilities/admin_user_actions.php) so the admin doesn't lose
+// their scroll position in the table after every action. This page only
+// renders the initial table state below.
 // ============================================================================
-$perm_message = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_user_perms'])) {
-    $uid = (int)($_POST['uid'] ?? 0);
-    if ($uid > 0) {
-        $user_type = isset($_POST['user_type']) ? (int)$_POST['user_type'] : USER_TYPE_USER;
-        if ($user_type < 0) $user_type = 0;
-        if ($user_type > 9) $user_type = 9; // Single-digit role code for future expansion.
-
-        $current_uid = (int)($_SESSION['uid'] ?? 0);
-        $self_role_locked = ($uid === $current_uid);
-        $self_role_notice = '';
-        if ($self_role_locked && $user_type !== USER_TYPE_ADMIN) {
-            // Safety guard: prevent admins from demoting their own account.
-            $user_type = USER_TYPE_ADMIN;
-            $self_role_notice = ' Your own role is locked to admin.';
-        }
-
-        $enable_author   = isset($_POST['enable_author_mode'])        ? 1 : 0;
-        $enable_legal    = isset($_POST['enable_legal_maint'])         ? 1 : 0;
-        $enable_sys_legal = isset($_POST['enable_system_legal_maint']) ? 1 : 0;
-
-        try {
-            Db::transaction(function () use ($enable_author, $enable_legal, $enable_sys_legal, $uid, $user_type) {
-                Db::execute(
-                    'UPDATE user_info SET enable_author_mode=?, enable_legal_maint=?, enable_system_legal_maint=? WHERE uid=?',
-                    [$enable_author, $enable_legal, $enable_sys_legal, $uid]
-                );
-                Db::execute('UPDATE users SET user_type=? WHERE uid=?', [$user_type, $uid]);
-            });
-            $perm_message = 'Permissions and role updated for user #' . $uid . ' (user_type=' . $user_type . ').' . $self_role_notice;
-        } catch (Throwable $e) {
-            $perm_message = 'Unable to update user #' . $uid . ': ' . $e->getMessage();
-        }
-    }
-}
-
-// ============================================================================
-// SUSPEND / REACTIVATE: block or restore a user's ability to log in
-// ============================================================================
-$suspend_message = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_suspend_user'])) {
-    $uid = (int)($_POST['uid'] ?? 0);
-    $current_uid = (int)($_SESSION['uid'] ?? 0);
-    if ($uid === $current_uid) {
-        $suspend_message = 'You cannot suspend your own account.';
-    } elseif ($uid > 0) {
-        $newSuspended = !empty($_POST['new_suspended']) ? 1 : 0;
-        Db::execute('UPDATE users SET is_suspended=? WHERE uid=?', [$newSuspended, $uid]);
-        $suspend_message = $newSuspended
-            ? 'User #' . $uid . ' has been suspended and can no longer log in.'
-            : 'User #' . $uid . ' has been reactivated.';
-    }
-}
-
-// ============================================================================
-// DELETE: permanently remove a user account
-// ============================================================================
-$delete_message = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_user'])) {
-    $uid = (int)($_POST['uid'] ?? 0);
-    $current_uid = (int)($_SESSION['uid'] ?? 0);
-    if ($uid === $current_uid) {
-        $delete_message = 'You cannot delete your own account.';
-    } elseif ($uid > 0) {
-        try {
-            Db::transaction(function () use ($uid) {
-                foreach (['password_resets', 'user_info'] as $relatedTable) {
-                    Db::execute("DELETE FROM {$relatedTable} WHERE uid=?", [$uid]);
-                }
-                Db::execute('DELETE FROM users WHERE uid=?', [$uid]);
-            });
-            $delete_message = 'User #' . $uid . ' has been permanently deleted.';
-        } catch (Throwable $e) {
-            $delete_message = 'Unable to delete user #' . $uid . ': ' . $e->getMessage();
-        }
-    }
-}
 
 // ============================================================================
 // DATABASE MIGRATIONS: read-only status (applying is a deliberate CLI action -
@@ -872,24 +798,7 @@ $stats = $dashboard->getStatistics();
             <div class="col-12">
                 <div class="chart-section">
                     <h2><i class="fas fa-user-shield"></i> User Permissions</h2>
-                    <?php if ($perm_message): ?>
-                        <div class="alert alert-success alert-dismissible">
-                            <?php echo htmlspecialchars($perm_message); ?>
-                            <button type="button" class="close" data-dismiss="alert">&times;</button>
-                        </div>
-                    <?php endif; ?>
-                    <?php if ($suspend_message): ?>
-                        <div class="alert alert-warning alert-dismissible">
-                            <?php echo htmlspecialchars($suspend_message); ?>
-                            <button type="button" class="close" data-dismiss="alert">&times;</button>
-                        </div>
-                    <?php endif; ?>
-                    <?php if ($delete_message): ?>
-                        <div class="alert alert-danger alert-dismissible">
-                            <?php echo htmlspecialchars($delete_message); ?>
-                            <button type="button" class="close" data-dismiss="alert">&times;</button>
-                        </div>
-                    <?php endif; ?>
+                    <div id="userActionAlerts"></div>
                     <p class="text-muted" style="font-size:0.88em">
                         <strong>Role (user_type)</strong> &mdash; Account-level access code stored in <code>users.user_type</code>.<br>
                         <strong>Author Mode</strong> &mdash; User can create and test templates.<br>
@@ -916,41 +825,20 @@ $stats = $dashboard->getStatistics();
                             <tbody>
                                 <?php $roleOptions = $user_type_role_options ?? []; ?>
                                 <?php foreach ($users_for_perms as $u): ?>
-                                    <tr>
-                                        <?php $permFormId = 'permForm_' . (int)$u['uid']; ?>
-                                        <?php $suspendFormId = 'suspendForm_' . (int)$u['uid']; ?>
-                                        <?php $deleteFormId = 'deleteForm_' . (int)$u['uid']; ?>
-                                        <?php $isSelfRow = ((int)$u['uid'] === (int)($_SESSION['uid'] ?? 0)); ?>
-                                        <?php $isSuspended = !empty($u['is_suspended']); ?>
-                                        <form id="<?php echo $permFormId; ?>" method="POST" action="" style="display:none;">
-                                            <input type="hidden" name="update_user_perms" value="1">
-                                            <input type="hidden" name="uid" value="<?php echo (int)$u['uid']; ?>">
-                                            <?php if ($isSelfRow): ?>
-                                                <input type="hidden" name="user_type" value="<?php echo USER_TYPE_ADMIN; ?>">
-                                            <?php endif; ?>
-                                        </form>
-                                        <form id="<?php echo $suspendFormId; ?>" method="POST" action="" style="display:none;">
-                                            <input type="hidden" name="toggle_suspend_user" value="1">
-                                            <input type="hidden" name="uid" value="<?php echo (int)$u['uid']; ?>">
-                                            <input type="hidden" name="new_suspended" value="<?php echo $isSuspended ? 0 : 1; ?>">
-                                        </form>
-                                        <form id="<?php echo $deleteFormId; ?>" method="POST" action="" style="display:none;">
-                                            <input type="hidden" name="delete_user" value="1">
-                                            <input type="hidden" name="uid" value="<?php echo (int)$u['uid']; ?>">
-                                        </form>
+                                    <?php $isSelfRow = ((int)$u['uid'] === (int)($_SESSION['uid'] ?? 0)); ?>
+                                    <?php $isSuspended = !empty($u['is_suspended']); ?>
+                                    <tr id="user-row-<?php echo (int)$u['uid']; ?>" data-uid="<?php echo (int)$u['uid']; ?>">
                                         <td><?php echo (int)$u['uid']; ?></td>
                                         <td><?php echo htmlspecialchars(trim($u['name_first'] . ' ' . $u['name_last'])); ?></td>
                                         <td><?php echo htmlspecialchars($u['login_email']); ?></td>
                                         <td><?php echo htmlspecialchars($u['organization'] ?? '&mdash;'); ?></td>
-                                        <td class="text-center">
-                                            <?php if ($isSuspended): ?>
-                                                <span class="badge badge-warning">Suspended</span>
-                                            <?php else: ?>
-                                                <span class="badge badge-success">Active</span>
-                                            <?php endif; ?>
+                                        <td class="text-center user-status-cell">
+                                            <span class="badge <?php echo $isSuspended ? 'badge-warning' : 'badge-success'; ?>">
+                                                <?php echo $isSuspended ? 'Suspended' : 'Active'; ?>
+                                            </span>
                                         </td>
                                         <td class="text-center">
-                                            <select name="user_type" form="<?php echo $permFormId; ?>" class="form-control form-control-sm" style="min-width: 180px; display: inline-block;" <?php echo $isSelfRow ? 'disabled' : ''; ?>>
+                                            <select class="user-type-select form-control form-control-sm" style="min-width: 180px; display: inline-block;" <?php echo $isSelfRow ? 'disabled' : ''; ?>>
                                                 <?php foreach ($roleOptions as $roleValue => $roleInfo): ?>
                                                     <option value="<?php echo (int)$roleValue; ?>" <?php echo ((int)$u['user_type'] === (int)$roleValue) ? 'selected' : ''; ?> title="<?php echo htmlspecialchars($roleInfo['description']); ?>">
                                                         <?php echo htmlspecialchars($roleInfo['label']); ?>
@@ -962,31 +850,26 @@ $stats = $dashboard->getStatistics();
                                             <?php endif; ?>
                                         </td>
                                         <td class="text-center">
-                                            <input type="checkbox" name="enable_author_mode" form="<?php echo $permFormId; ?>"
-                                                <?php echo $u['enable_author_mode'] ? 'checked' : ''; ?>>
+                                            <input type="checkbox" class="user-enable-author-mode" <?php echo $u['enable_author_mode'] ? 'checked' : ''; ?>>
                                         </td>
                                         <td class="text-center">
-                                            <input type="checkbox" name="enable_legal_maint" form="<?php echo $permFormId; ?>"
-                                                <?php echo $u['enable_legal_maint'] ? 'checked' : ''; ?>>
+                                            <input type="checkbox" class="user-enable-legal-maint" <?php echo $u['enable_legal_maint'] ? 'checked' : ''; ?>>
                                         </td>
                                         <td class="text-center">
-                                            <input type="checkbox" name="enable_system_legal_maint" form="<?php echo $permFormId; ?>"
-                                                <?php echo $u['enable_system_legal_maint'] ? 'checked' : ''; ?>>
+                                            <input type="checkbox" class="user-enable-system-legal-maint" <?php echo $u['enable_system_legal_maint'] ? 'checked' : ''; ?>>
                                         </td>
                                         <td>
-                                            <button type="submit" form="<?php echo $permFormId; ?>" class="btn btn-sm btn-outline-primary">Save</button>
+                                            <button type="button" class="btn btn-sm btn-outline-primary user-action-save">Save</button>
                                         </td>
                                         <td>
                                             <?php if ($isSelfRow): ?>
                                                 <span class="text-muted" style="font-size:0.8em;">&mdash;</span>
                                             <?php else: ?>
-                                                <button type="submit" form="<?php echo $suspendFormId; ?>"
-                                                    class="btn btn-sm <?php echo $isSuspended ? 'btn-outline-success' : 'btn-outline-warning'; ?>"
-                                                    onclick="return confirm('<?php echo $isSuspended ? 'Reactivate this user\u2019s account so they can log in again?' : 'Suspend this user\u2019s account? They will not be able to log in until reactivated.'; ?>');">
+                                                <button type="button" class="btn btn-sm user-action-suspend <?php echo $isSuspended ? 'btn-outline-success' : 'btn-outline-warning'; ?>"
+                                                    data-suspended="<?php echo $isSuspended ? '1' : '0'; ?>">
                                                     <?php echo $isSuspended ? 'Reactivate' : 'Suspend'; ?>
                                                 </button>
-                                                <button type="submit" form="<?php echo $deleteFormId; ?>" class="btn btn-sm btn-outline-danger"
-                                                    onclick="return confirm('Permanently delete this user account? This cannot be undone.');">
+                                                <button type="button" class="btn btn-sm btn-outline-danger user-action-delete">
                                                     Delete
                                                 </button>
                                             <?php endif; ?>
@@ -1026,6 +909,123 @@ $stats = $dashboard->getStatistics();
     <script src="../js/jquery-3.5.1.min.js"></script>
     <script src="../js/popper.min.js"></script>
     <script src="../js/bootstrap-4.4.1.js"></script>
+
+    <!-- User Permissions table actions (AJAX - keeps scroll position after Save/Suspend/Delete) -->
+    <script>
+        (function() {
+            const ENDPOINT = '/docs_factory/utilities/admin_user_actions.php';
+            const ADMIN_ROLE_VALUE = <?php echo (int)USER_TYPE_ADMIN; ?>;
+
+            function showAlert(message, type) {
+                const container = document.getElementById('userActionAlerts');
+                if (!container) return;
+                const div = document.createElement('div');
+                div.className = 'alert alert-' + type + ' alert-dismissible';
+                const text = document.createTextNode(message);
+                div.appendChild(text);
+                const closeBtn = document.createElement('button');
+                closeBtn.type = 'button';
+                closeBtn.className = 'close';
+                closeBtn.setAttribute('data-dismiss', 'alert');
+                closeBtn.innerHTML = '&times;';
+                div.appendChild(closeBtn);
+                container.prepend(div);
+            }
+
+            function postAction(payload) {
+                return fetch(ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: new URLSearchParams(payload).toString()
+                }).then((r) => r.json());
+            }
+
+            document.addEventListener('click', function(e) {
+                const saveBtn = e.target.closest('.user-action-save');
+                const suspendBtn = e.target.closest('.user-action-suspend');
+                const deleteBtn = e.target.closest('.user-action-delete');
+
+                if (saveBtn) {
+                    const row = saveBtn.closest('tr');
+                    const uid = row.dataset.uid;
+                    const select = row.querySelector('.user-type-select');
+                    const payload = {
+                        action: 'update_user_perms',
+                        uid: uid,
+                        user_type: select.disabled ? ADMIN_ROLE_VALUE : select.value
+                    };
+                    if (row.querySelector('.user-enable-author-mode').checked) payload.enable_author_mode = '1';
+                    if (row.querySelector('.user-enable-legal-maint').checked) payload.enable_legal_maint = '1';
+                    if (row.querySelector('.user-enable-system-legal-maint').checked) payload.enable_system_legal_maint = '1';
+
+                    saveBtn.disabled = true;
+                    postAction(payload).then((res) => {
+                        saveBtn.disabled = false;
+                        showAlert(res.message, res.success ? 'success' : 'danger');
+                    }).catch(() => {
+                        saveBtn.disabled = false;
+                        showAlert('Network error saving permissions.', 'danger');
+                    });
+                } else if (suspendBtn) {
+                    const row = suspendBtn.closest('tr');
+                    const uid = row.dataset.uid;
+                    const currentlySuspended = suspendBtn.dataset.suspended === '1';
+                    const confirmMsg = currentlySuspended ?
+                        'Reactivate this user\u2019s account so they can log in again?' :
+                        'Suspend this user\u2019s account? They will not be able to log in until reactivated.';
+                    if (!confirm(confirmMsg)) return;
+
+                    suspendBtn.disabled = true;
+                    postAction({
+                        action: 'toggle_suspend_user',
+                        uid: uid,
+                        new_suspended: currentlySuspended ? '0' : '1'
+                    }).then((res) => {
+                        suspendBtn.disabled = false;
+                        showAlert(res.message, res.success ? 'warning' : 'danger');
+                        if (res.success) {
+                            const isSuspendedNow = String(res.is_suspended) === '1';
+                            const badge = row.querySelector('.user-status-cell .badge');
+                            badge.textContent = isSuspendedNow ? 'Suspended' : 'Active';
+                            badge.classList.toggle('badge-warning', isSuspendedNow);
+                            badge.classList.toggle('badge-success', !isSuspendedNow);
+                            suspendBtn.textContent = isSuspendedNow ? 'Reactivate' : 'Suspend';
+                            suspendBtn.classList.toggle('btn-outline-warning', !isSuspendedNow);
+                            suspendBtn.classList.toggle('btn-outline-success', isSuspendedNow);
+                            suspendBtn.dataset.suspended = isSuspendedNow ? '1' : '0';
+                        }
+                    }).catch(() => {
+                        suspendBtn.disabled = false;
+                        showAlert('Network error updating suspension status.', 'danger');
+                    });
+                } else if (deleteBtn) {
+                    const row = deleteBtn.closest('tr');
+                    const uid = row.dataset.uid;
+                    if (!confirm('Permanently delete this user account? This cannot be undone.')) return;
+
+                    deleteBtn.disabled = true;
+                    postAction({
+                        action: 'delete_user',
+                        uid: uid
+                    }).then((res) => {
+                        showAlert(res.message, res.success ? 'success' : 'danger');
+                        if (res.success) {
+                            row.style.transition = 'opacity 0.3s';
+                            row.style.opacity = '0';
+                            setTimeout(() => row.remove(), 300);
+                        } else {
+                            deleteBtn.disabled = false;
+                        }
+                    }).catch(() => {
+                        deleteBtn.disabled = false;
+                        showAlert('Network error deleting user.', 'danger');
+                    });
+                }
+            });
+        })();
+    </script>
 
     <!-- Chart.js Configuration -->
     <script>
