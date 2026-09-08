@@ -224,6 +224,31 @@ mysql -u hoa_kit_user -p hoa_kit < /root/hoa_kit_dump.sql
 mysql -u hoa_kit_user -p hoa_kit -e "SHOW TABLES;"   # verify
 ```
 
+## Ongoing Schema Changes (Migrations)
+
+The one-time setup above seeds a whole database snapshot. For every schema change made
+*after* that (a new column, table, index, etc. - discovered on local MAMP dev, where
+`ALTER TABLE` was historically run by hand with nothing tracking what had been applied
+where), use `migrate.php` at the repo root instead of hand-editing each environment:
+
+1. Make the change locally (e.g. `ALTER TABLE ...`) and confirm the app works.
+2. Add it as a new file in `/migrations/`, one SQL statement per file, named with an
+   incrementing zero-padded prefix so filename order = apply order (e.g.
+   `0002_add_something.sql`). MySQL/InnoDB DDL auto-commits and can't be rolled back, so
+   keep each migration to one focused change.
+3. Run `php migrate.php apply` locally - this both verifies the file's SQL is correct and
+   records it in a `schema_migrations` table so it won't be re-applied.
+4. Commit the migration file, deploy the code as usual (`deploy.sh`), then run the same
+   command against the VPS so its schema catches up:
+   ```bash
+   docker compose -f docker-compose.prod.yml exec web php migrate.php apply
+   ```
+5. `php migrate.php status` (either environment) lists applied vs. pending migrations
+   without changing anything - the Site Administration dashboard (`pages/admin.php`) also
+   shows this same read-only status under "Database Migrations". Applying is intentionally
+   NOT a button on that page - it stays a deliberate CLI step run by a developer on each
+   environment, so a production schema change is never one accidental web click away.
+
 ## Backups
 
 - **Database:** nightly `mysqldump` to storage separate from the app server.

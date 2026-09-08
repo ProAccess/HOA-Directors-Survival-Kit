@@ -476,11 +476,86 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_user_perms']))
     }
 }
 
+// ============================================================================
+// SUSPEND / REACTIVATE: block or restore a user's ability to log in
+// ============================================================================
+$suspend_message = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_suspend_user'])) {
+    $uid = (int)($_POST['uid'] ?? 0);
+    $current_uid = (int)($_SESSION['uid'] ?? 0);
+    if ($uid === $current_uid) {
+        $suspend_message = 'You cannot suspend your own account.';
+    } elseif ($uid > 0) {
+        $newSuspended = !empty($_POST['new_suspended']) ? 1 : 0;
+        $stmt = $conn->prepare('UPDATE users SET is_suspended=? WHERE uid=?');
+        $stmt->bind_param('ii', $newSuspended, $uid);
+        $stmt->execute();
+        $stmt->close();
+        $suspend_message = $newSuspended
+            ? 'User #' . $uid . ' has been suspended and can no longer log in.'
+            : 'User #' . $uid . ' has been reactivated.';
+    }
+}
+
+// ============================================================================
+// DELETE: permanently remove a user account
+// ============================================================================
+$delete_message = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_user'])) {
+    $uid = (int)($_POST['uid'] ?? 0);
+    $current_uid = (int)($_SESSION['uid'] ?? 0);
+    if ($uid === $current_uid) {
+        $delete_message = 'You cannot delete your own account.';
+    } elseif ($uid > 0) {
+        $conn->begin_transaction();
+        try {
+            foreach (['password_resets', 'user_info'] as $relatedTable) {
+                $stmtRelated = $conn->prepare("DELETE FROM {$relatedTable} WHERE uid=?");
+                $stmtRelated->bind_param('i', $uid);
+                $stmtRelated->execute();
+                $stmtRelated->close();
+            }
+            $stmtUser = $conn->prepare('DELETE FROM users WHERE uid=?');
+            $stmtUser->bind_param('i', $uid);
+            $stmtUser->execute();
+            $stmtUser->close();
+            $conn->commit();
+            $delete_message = 'User #' . $uid . ' has been permanently deleted.';
+        } catch (Throwable $e) {
+            $conn->rollback();
+            $delete_message = 'Unable to delete user #' . $uid . ': ' . $e->getMessage();
+        }
+    }
+}
+
+// ============================================================================
+// DATABASE MIGRATIONS: read-only status (applying is a deliberate CLI action -
+// see /migrate.php - never triggered from this web dashboard).
+// ============================================================================
+$migration_files = glob(__DIR__ . '/../migrations/*.sql') ?: [];
+sort($migration_files);
+$migration_applied = [];
+$migrationsTableCheck = $conn->query("SHOW TABLES LIKE 'schema_migrations'");
+if ($migrationsTableCheck && $migrationsTableCheck->num_rows > 0) {
+    $migrationsResult = $conn->query('SELECT filename, applied_at FROM schema_migrations');
+    while ($migrationsResult && ($row = $migrationsResult->fetch_assoc())) {
+        $migration_applied[$row['filename']] = $row['applied_at'];
+    }
+}
+$migration_pending = [];
+foreach ($migration_files as $migrationFile) {
+    $migrationName = basename($migrationFile);
+    if (!isset($migration_applied[$migrationName])) {
+        $migration_pending[] = $migrationName;
+    }
+}
+
 // Load all users for permissions table
 $users_for_perms = [];
 $result = $conn->query(
     'SELECT u.uid, u.login_email, ui.name_first, ui.name_last, ui.organization,
             IFNULL(u.user_type, 0) AS user_type,
+            IFNULL(u.is_suspended, 0) AS is_suspended,
             IFNULL(ui.enable_author_mode, 0) AS enable_author_mode,
             IFNULL(ui.enable_legal_maint, 0) AS enable_legal_maint,
             IFNULL(ui.enable_system_legal_maint, 0) AS enable_system_legal_maint
@@ -790,6 +865,38 @@ $stats = $dashboard->getStatistics();
         </div>
 
         <!-- ================================================================
+             DATABASE MIGRATIONS SECTION (read-only status)
+             ================================================================ -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="chart-section">
+                    <h2><i class="fas fa-database"></i> Database Migrations</h2>
+                    <p class="text-muted" style="font-size:0.88em">
+                        Status only - applying a migration is a deliberate command-line step
+                        (<code>php migrate.php apply</code>) run by a developer on each environment,
+                        never triggered from this page. See <code>Deployment_Guide.md</code>
+                        "Ongoing Schema Changes" for the full workflow.
+                    </p>
+                    <?php if (empty($migration_pending)): ?>
+                        <div class="alert alert-success" style="margin-bottom:0;">
+                            This environment's database is up to date -
+                            <?php echo count($migration_applied); ?> migration(s) applied, none pending.
+                        </div>
+                    <?php else: ?>
+                        <div class="alert alert-warning" style="margin-bottom:0;">
+                            <?php echo count($migration_pending); ?> migration(s) pending on this environment:
+                            <ul style="margin:6px 0 0 0;">
+                                <?php foreach ($migration_pending as $pendingFile): ?>
+                                    <li><code><?php echo htmlspecialchars($pendingFile); ?></code></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================================================================
              USER PERMISSIONS SECTION
              ================================================================ -->
         <div class="row mt-4">
@@ -799,6 +906,18 @@ $stats = $dashboard->getStatistics();
                     <?php if ($perm_message): ?>
                         <div class="alert alert-success alert-dismissible">
                             <?php echo htmlspecialchars($perm_message); ?>
+                            <button type="button" class="close" data-dismiss="alert">&times;</button>
+                        </div>
+                    <?php endif; ?>
+                    <?php if ($suspend_message): ?>
+                        <div class="alert alert-warning alert-dismissible">
+                            <?php echo htmlspecialchars($suspend_message); ?>
+                            <button type="button" class="close" data-dismiss="alert">&times;</button>
+                        </div>
+                    <?php endif; ?>
+                    <?php if ($delete_message): ?>
+                        <div class="alert alert-danger alert-dismissible">
+                            <?php echo htmlspecialchars($delete_message); ?>
                             <button type="button" class="close" data-dismiss="alert">&times;</button>
                         </div>
                     <?php endif; ?>
@@ -816,10 +935,12 @@ $stats = $dashboard->getStatistics();
                                     <th>Name</th>
                                     <th>Email</th>
                                     <th>Organization</th>
+                                    <th class="text-center">Status</th>
                                     <th class="text-center">Role<br>(0-9)</th>
                                     <th class="text-center">Author<br>Mode</th>
                                     <th class="text-center">Legal<br>Maint</th>
                                     <th class="text-center">System Legal<br>Maint</th>
+                                    <th></th>
                                     <th></th>
                                 </tr>
                             </thead>
@@ -828,7 +949,10 @@ $stats = $dashboard->getStatistics();
                                 <?php foreach ($users_for_perms as $u): ?>
                                     <tr>
                                         <?php $permFormId = 'permForm_' . (int)$u['uid']; ?>
+                                        <?php $suspendFormId = 'suspendForm_' . (int)$u['uid']; ?>
+                                        <?php $deleteFormId = 'deleteForm_' . (int)$u['uid']; ?>
                                         <?php $isSelfRow = ((int)$u['uid'] === (int)($_SESSION['uid'] ?? 0)); ?>
+                                        <?php $isSuspended = !empty($u['is_suspended']); ?>
                                         <form id="<?php echo $permFormId; ?>" method="POST" action="" style="display:none;">
                                             <input type="hidden" name="update_user_perms" value="1">
                                             <input type="hidden" name="uid" value="<?php echo (int)$u['uid']; ?>">
@@ -836,10 +960,26 @@ $stats = $dashboard->getStatistics();
                                                 <input type="hidden" name="user_type" value="<?php echo USER_TYPE_ADMIN; ?>">
                                             <?php endif; ?>
                                         </form>
+                                        <form id="<?php echo $suspendFormId; ?>" method="POST" action="" style="display:none;">
+                                            <input type="hidden" name="toggle_suspend_user" value="1">
+                                            <input type="hidden" name="uid" value="<?php echo (int)$u['uid']; ?>">
+                                            <input type="hidden" name="new_suspended" value="<?php echo $isSuspended ? 0 : 1; ?>">
+                                        </form>
+                                        <form id="<?php echo $deleteFormId; ?>" method="POST" action="" style="display:none;">
+                                            <input type="hidden" name="delete_user" value="1">
+                                            <input type="hidden" name="uid" value="<?php echo (int)$u['uid']; ?>">
+                                        </form>
                                         <td><?php echo (int)$u['uid']; ?></td>
                                         <td><?php echo htmlspecialchars(trim($u['name_first'] . ' ' . $u['name_last'])); ?></td>
                                         <td><?php echo htmlspecialchars($u['login_email']); ?></td>
                                         <td><?php echo htmlspecialchars($u['organization'] ?? '&mdash;'); ?></td>
+                                        <td class="text-center">
+                                            <?php if ($isSuspended): ?>
+                                                <span class="badge badge-warning">Suspended</span>
+                                            <?php else: ?>
+                                                <span class="badge badge-success">Active</span>
+                                            <?php endif; ?>
+                                        </td>
                                         <td class="text-center">
                                             <select name="user_type" form="<?php echo $permFormId; ?>" class="form-control form-control-sm" style="min-width: 180px; display: inline-block;" <?php echo $isSelfRow ? 'disabled' : ''; ?>>
                                                 <?php foreach ($roleOptions as $roleValue => $roleInfo): ?>
@@ -866,6 +1006,21 @@ $stats = $dashboard->getStatistics();
                                         </td>
                                         <td>
                                             <button type="submit" form="<?php echo $permFormId; ?>" class="btn btn-sm btn-outline-primary">Save</button>
+                                        </td>
+                                        <td>
+                                            <?php if ($isSelfRow): ?>
+                                                <span class="text-muted" style="font-size:0.8em;">&mdash;</span>
+                                            <?php else: ?>
+                                                <button type="submit" form="<?php echo $suspendFormId; ?>"
+                                                    class="btn btn-sm <?php echo $isSuspended ? 'btn-outline-success' : 'btn-outline-warning'; ?>"
+                                                    onclick="return confirm('<?php echo $isSuspended ? 'Reactivate this user\u2019s account so they can log in again?' : 'Suspend this user\u2019s account? They will not be able to log in until reactivated.'; ?>');">
+                                                    <?php echo $isSuspended ? 'Reactivate' : 'Suspend'; ?>
+                                                </button>
+                                                <button type="submit" form="<?php echo $deleteFormId; ?>" class="btn btn-sm btn-outline-danger"
+                                                    onclick="return confirm('Permanently delete this user account? This cannot be undone.');">
+                                                    Delete
+                                                </button>
+                                            <?php endif; ?>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

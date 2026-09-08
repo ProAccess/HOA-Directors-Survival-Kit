@@ -100,6 +100,9 @@ function resolveAppProtocol(?string $host): string
 }
 
 // Cloudflare Turnstile (bot protection)
+if (!defined('APP_ENV')) {
+    define('APP_ENV', trim((string)(getenv('APP_ENV') ?: 'development')));
+}
 if (!defined('TURNSTILE_SITE_KEY')) {
     define('TURNSTILE_SITE_KEY', trim((string)(getenv('TURNSTILE_SITE_KEY') ?: '')));
 }
@@ -107,7 +110,8 @@ if (!defined('TURNSTILE_SECRET_KEY')) {
     define('TURNSTILE_SECRET_KEY', trim((string)(getenv('TURNSTILE_SECRET_KEY') ?: '')));
 }
 if (!defined('TURNSTILE_ENABLED')) {
-    define('TURNSTILE_ENABLED', TURNSTILE_SITE_KEY !== '' && TURNSTILE_SECRET_KEY !== '');
+    // Skipped entirely in development so local/test logins and registration never need a Turnstile token.
+    define('TURNSTILE_ENABLED', APP_ENV !== 'development' && TURNSTILE_SITE_KEY !== '' && TURNSTILE_SECRET_KEY !== '');
 }
 if (!defined('TURNSTILE_DEBUG')) {
     $turnstile_debug_raw = strtolower(trim((string)(getenv('TURNSTILE_DEBUG') ?: '0')));
@@ -1013,8 +1017,7 @@ $publish_config = [
 
 // APP_ENV=production always forces safe error handling regardless of $debug, since $debug
 // is a hardcoded source flag rather than an environment/deployment switch.
-$app_env = getenv('APP_ENV') ?: 'development';
-if ($app_env === 'production' || $debug) {
+if (APP_ENV === 'production' || $debug) {
     error_reporting(E_ALL);
     ini_set('display_errors', 0);  // Don't display errors in output (breaks JavaScript)
     ini_set('log_errors', 1);      // Log errors to PHP error log instead

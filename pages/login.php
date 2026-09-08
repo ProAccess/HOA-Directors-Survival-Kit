@@ -72,7 +72,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	if ($formError === "") { // If no errors process form
 		if (strlen($email . $login_pw) > 0) { // If an entry already has been made
 			error_log("LOGIN DEBUG: Attempting login for email: " . $email);
-			$sql = "SELECT users.uid, users.pw_hash, users.login_email, users.user_type,
+			$sql = "SELECT users.uid, users.pw_hash, users.login_email, users.user_type, users.is_suspended,
 					user_info.name_first, user_info.name_last,
 					user_info.state_abr,
 					user_info.enable_author_mode,
@@ -93,7 +93,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 				error_log("LOGIN DEBUG: Password hash retrieved");
 				if (genHash($login_pw, $email) === $pw_hash) {	// If password is correct
 					error_log("LOGIN DEBUG: Password correct!");
-					if ($row_count == 1) { // If found user logon record
+					if (!empty($row['is_suspended'])) {
+						error_log("LOGIN DEBUG: Account is suspended, blocking login");
+						$loginErr = "<span style='color:red'>This account has been suspended. Please contact an administrator.</span>";
+					} elseif ($row_count == 1) { // If found user logon record
 						error_log("LOGIN DEBUG: Setting session variables...");
 						$_SESSION['uid'] = $row['uid']; // Store the user ID
 						$_SESSION['user_email'] = $row['login_email']; // Get user e-mail

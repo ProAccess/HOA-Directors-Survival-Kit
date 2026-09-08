@@ -24,9 +24,11 @@ if (isset($_POST['return_url']) && !empty($_POST['return_url'])) {
 } elseif (isset($_GET['return_url'])) {
     $return_url = $_GET['return_url'];
 } else {
-    // If no return URL provided, use the referring page or default to homepage
+    // If no return URL provided, use the referring page or default to homepage.
+    // Exclude this form itself - otherwise a successful registration redirects
+    // right back to the (now blank) registration form instead of the homepage.
     $referer = $_SERVER['HTTP_REFERER'] ?? '';
-    if (!empty($referer) && strpos($referer, $_SERVER['SERVER_NAME']) !== false) {
+    if (!empty($referer) && strpos($referer, $_SERVER['SERVER_NAME']) !== false && strpos($referer, 'edit_account_form.php') === false) {
         $return_url = $referer;
     }
 }
@@ -243,8 +245,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
 
                 // NOTE: author_ID column doesn't exist in user_info table - removed from INSERT
                 // Only using columns that actually exist in the database
-                $sql_direct = "INSERT INTO user_info (uid, name_first, name_last, position, organization, zip, enable_author_mode, prefix, suffix, address1, address2, city, state, state_abr, email_author, website_author) 
-                               VALUES ($uid, '$escaped_first', '$escaped_last', '$escaped_position', '$escaped_org', '$escaped_zip', $enable_author_mode, '$escaped_prefix', '$escaped_suffix', '$escaped_address1', '$escaped_address2', '$escaped_city', '$escaped_state', '$escaped_state_abr', '$escaped_email_author', '$escaped_website_author')";
+                // enable_legal_maint/enable_system_legal_maint are NOT NULL with no default - must be set explicitly (default 0/off for new registrations)
+                $sql_direct = "INSERT INTO user_info (uid, name_first, name_last, position, organization, zip, enable_author_mode, enable_legal_maint, enable_system_legal_maint, prefix, suffix, address1, address2, city, state, state_abr, email_author, website_author) 
+                               VALUES ($uid, '$escaped_first', '$escaped_last', '$escaped_position', '$escaped_org', '$escaped_zip', $enable_author_mode, 0, 0, '$escaped_prefix', '$escaped_suffix', '$escaped_address1', '$escaped_address2', '$escaped_city', '$escaped_state', '$escaped_state_abr', '$escaped_email_author', '$escaped_website_author')";
 
                 error_log("Registration: Executing insert query...");
                 $result = mysqli_query($conn, $sql_direct);
@@ -252,18 +255,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
                 if ($result) {
                     error_log("Registration: Successfully created user_info record for uid=$uid, email=$login_email");
 
-                    // Log the user in
+                    // Log the user in (mirrors login.php session setup)
                     $_SESSION['login'] = true;
                     $_SESSION['uid'] = $uid;
                     $_SESSION['email'] = $login_email;
+                    $_SESSION['user_email'] = $login_email;
+                    $_SESSION['user_type'] = USER_TYPE_USER;
+                    $_SESSION['is_admin'] = 0;
+                    $_SESSION['author_id'] = $uid;
+                    $_SESSION['is_author'] = (bool)$enable_author_mode;
+                    $_SESSION['enable_legal_maint'] = false;
+                    $_SESSION['enable_system_legal_maint'] = false;
+                    $_SESSION['user_name_first'] = $name_first;
+                    $_SESSION['user_name_last'] = $name_last;
+                    $_SESSION['user_name'] = trim($name_first . ' ' . $name_last);
+                    $_SESSION['last_activity'] = time();
 
-                    // Redirect to return URL or homepage
-                    if (!empty($return_url)) {
-                        $redirect_url = $return_url;
-                    } else {
-                        $redirect_url = $_SESSION['homepage'];
-                    }
-                    header("Location: " . $redirect_url);
+                    // Send the newly-registered (now logged-in) user straight to their editable
+                    // profile, not back to the registration form or the main app homepage.
+                    header("Location: /pages/edit_account_form.php");
                     exit;
                 } else {
                     $error_msg = mysqli_error($conn);
