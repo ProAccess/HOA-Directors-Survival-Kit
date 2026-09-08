@@ -30,6 +30,9 @@ if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
 
 require_once(__DIR__ . '/../config.php');
 require_once(__DIR__ . '/../../hoa_kit_db.php');
+require_once(__DIR__ . '/../../vendor/autoload.php');
+
+use HOAKit\Db;
 
 ob_end_clean();
 
@@ -48,17 +51,7 @@ try {
         exit;
     }
 
-    $stmt = $conn->prepare('SELECT email_author, enable_publishing FROM user_info WHERE uid = ?');
-    if (!$stmt) {
-        echo json_encode(['success' => false, 'message' => 'Database prepare failed']);
-        exit;
-    }
-
-    $stmt->bind_param('i', $authorId);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $user = $result ? $result->fetch_assoc() : null;
-    $stmt->close();
+    $user = Db::fetchOne('SELECT email_author, enable_publishing FROM user_info WHERE uid = ?', [$authorId]);
 
     if (!is_array($user)) {
         echo json_encode(['success' => false, 'message' => 'User not found']);

@@ -26,7 +26,10 @@ ini_set('display_errors', 1);
 if (session_status() === PHP_SESSION_NONE) session_start();
 
 include_once("../docs_factory/config.php");
-include_once("../Connections/hoa_kit_db.php");
+include_once("../hoa_kit_db.php");
+require_once("../vendor/autoload.php");
+
+use HOAKit\Db;
 
 // ---- Auth: admin role, OR any user with legal-maint or system-legal-maint ----
 // NOTE: admin.php (user management, site stats) remains admin-role-only.
@@ -52,22 +55,14 @@ if ($_is_admin_role) {
 $has_system_legal_maint = !empty($_SESSION['enable_system_legal_maint']);
 
 $current_user_state_abbr = strtolower(trim((string)($_SESSION['state_abbr'] ?? $_SESSION['state_abr'] ?? '')));
-if ($current_user_state_abbr === '' && !empty($_SESSION['uid']) && isset($conn) && $conn instanceof mysqli) {
-    $stateStmt = $conn->prepare("SELECT state_abr FROM user_info WHERE uid = ? LIMIT 1");
-    if ($stateStmt) {
-        $uid = (int)$_SESSION['uid'];
-        $stateStmt->bind_param('i', $uid);
-        if ($stateStmt->execute()) {
-            $stateResult = $stateStmt->get_result();
-            if ($stateResult && ($stateRow = $stateResult->fetch_assoc())) {
-                $current_user_state_abbr = strtolower(trim((string)($stateRow['state_abr'] ?? '')));
-                if ($current_user_state_abbr !== '') {
-                    $_SESSION['state_abbr'] = $current_user_state_abbr;
-                    $_SESSION['state_abr'] = $current_user_state_abbr;
-                }
-            }
+if ($current_user_state_abbr === '' && !empty($_SESSION['uid'])) {
+    $stateRow = Db::fetchOne('SELECT state_abr FROM user_info WHERE uid = ? LIMIT 1', [(int)$_SESSION['uid']]);
+    if ($stateRow !== null) {
+        $current_user_state_abbr = strtolower(trim((string)($stateRow['state_abr'] ?? '')));
+        if ($current_user_state_abbr !== '') {
+            $_SESSION['state_abbr'] = $current_user_state_abbr;
+            $_SESSION['state_abr'] = $current_user_state_abbr;
         }
-        $stateStmt->close();
     }
 }
 

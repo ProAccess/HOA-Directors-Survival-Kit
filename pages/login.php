@@ -4,6 +4,9 @@ include_once("../docs_factory/config.php"); // Inlude globals;
 include_once("../docs_factory/utilities/secure.php"); // Inlude security functions;
 include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
 include_once("../hoa_kit_db.php");
+require_once("../vendor/autoload.php");
+
+use HOAKit\Db;
 
 // Capture the return URL if provided
 $return_url = '';
@@ -72,22 +75,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	if ($formError === "") { // If no errors process form
 		if (strlen($email . $login_pw) > 0) { // If an entry already has been made
 			error_log("LOGIN DEBUG: Attempting login for email: " . $email);
-			$sql = "SELECT users.uid, users.pw_hash, users.login_email, users.user_type, users.is_suspended,
-					user_info.name_first, user_info.name_last,
-					user_info.state_abr,
-					user_info.enable_author_mode,
-					user_info.enable_legal_maint,
-					user_info.enable_system_legal_maint
-					FROM users
-			LEFT JOIN user_info ON users.uid=user_info.uid 
-			WHERE login_email='" . $email . "'"; // Is user found in login table?			
-			$result = mysqli_query($conn, $sql);
-			if ($result === false) {
-				error_log("LOGIN ERROR: Query failed: " . mysqli_error($conn));
+			try {
+				$rows = Db::fetchAll(
+					"SELECT users.uid, users.pw_hash, users.login_email, users.user_type, users.is_suspended,
+							user_info.name_first, user_info.name_last,
+							user_info.state_abr,
+							user_info.enable_author_mode,
+							user_info.enable_legal_maint,
+							user_info.enable_system_legal_maint
+							FROM users
+					LEFT JOIN user_info ON users.uid=user_info.uid
+					WHERE login_email = ?",
+					[$email]
+				);
+			} catch (\Throwable $e) {
+				error_log("LOGIN ERROR: Query failed: " . $e->getMessage());
+				$rows = false;
+			}
+			if ($rows === false) {
 				$loginErr = "<span style='color:red'>Temporary login issue. Please try again.</span>";
-			} elseif (mysqli_num_rows($result) > 0) { // If found user logon record
-				$row = mysqli_fetch_array($result, MYSQLI_ASSOC);
-				$row_count = mysqli_num_rows($result);
+			} elseif (count($rows) > 0) { // If found user logon record
+				$row = $rows[0];
+				$row_count = count($rows);
 				error_log("LOGIN DEBUG: Query executed, rows found: " . $row_count);
 				$pw_hash = $row['pw_hash']; // Get password hash
 				error_log("LOGIN DEBUG: Password hash retrieved");

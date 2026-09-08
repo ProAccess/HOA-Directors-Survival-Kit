@@ -229,16 +229,62 @@ mysql -u hoa_kit_user -p hoa_kit -e "SHOW TABLES;"   # verify
 The one-time setup above seeds a whole database snapshot. For every schema change made
 *after* that (a new column, table, index, etc. - discovered on local MAMP dev, where
 `ALTER TABLE` was historically run by hand with nothing tracking what had been applied
-where), use `migrate.php` at the repo root instead of hand-editing each environment:
+where), use `migrate.php` at the repo root instead of hand-editing each environment.
+
+**Recommended: compare local's live schema directly against the VPS's live schema.**
+
+Comparing against the *other environment's actual current schema* is more reliable than
+comparing against a point-in-time snapshot, because it doesn't depend on remembering to
+take that snapshot before every change - it always tells you the true, current gap.
 
 1. Make the change locally (e.g. `ALTER TABLE ...`) and confirm the app works.
-2. Add it as a new file in `/migrations/`, one SQL statement per file, named with an
-   incrementing zero-padded prefix so filename order = apply order (e.g.
-   `0002_add_something.sql`). MySQL/InnoDB DDL auto-commits and can't be rolled back, so
-   keep each migration to one focused change.
+2. On the VPS, dump its current schema to a file:
+   ```bash
+   docker compose -f docker-compose.prod.yml exec web php migrate.php dump-schema /tmp/vps_schema.json
+   ```
+3. Copy that file to your local machine:
+   ```bash
+   scp root@<host>:/tmp/vps_schema.json /tmp/vps_schema.json
+   ```
+4. On local, diff your live schema (which already has the change) against it:
+   ```bash
+   php migrate.php diff /tmp/vps_schema.json
+   ```
+   This prints ready-to-paste SQL for anything local has that the VPS doesn't yet - new
+   tables print their full `CREATE TABLE`, new/changed columns print a reconstructed
+   `ALTER TABLE ... ADD/MODIFY COLUMN ...`. Nothing is written to disk or run against
+   either database by this command - review the suggested SQL before using it, especially
+   for `MODIFY COLUMN` (flagged for extra review) or a dropped column/table (only a
+   warning is printed, no SQL is suggested, since removing something needs a deliberate,
+   hand-written statement).
+5. For each suggested statement, run `php migrate.php make <short_description>` - this
+   finds the next correct number automatically and creates
+   `migrations/000N_<short_description>.sql` for you (no more manually checking `ls
+   migrations/` for the last number). Paste the one suggested statement into that file.
+
+**Manual alternative** (skip `dump-schema`/`diff` and write the file yourself):
+
+1. Make the change locally (e.g. `ALTER TABLE ...`) and confirm the app works.
+2. Write that same change into a new file in `/migrations/`:
+   - **Find the next number.** List the folder (`ls migrations/`) and look at the highest
+     existing prefix. If the last file is `0001_add_users_is_suspended.sql`, your new file
+     starts with `0002_`.
+   - **Name it `000N_short_description.sql`** (lowercase, underscores, no spaces) - the
+     number controls the order files are applied in, so it must sort after every existing
+     file.
+   - **Put exactly one SQL statement in the file** - the same statement you already ran by
+     hand locally, ending in a semicolon. Example, `migrations/0002_add_users_is_suspended.sql`:
+     ```sql
+     ALTER TABLE users ADD COLUMN is_suspended TINYINT(1) NOT NULL DEFAULT 0;
+     ```
+   - **Never put more than one statement in a file.** If a change needs two `ALTER TABLE`
+     statements, that's two migration files (`0002_...sql`, `0003_...sql`), not one file
+     with a semicolon in the middle. MySQL/InnoDB DDL (`ALTER`/`CREATE`/`DROP TABLE`)
+     auto-commits and can't be rolled back, so keeping each file to one focused,
+     independently-safe change limits the damage if one step ever fails partway.
 3. Run `php migrate.php apply` locally - this both verifies the file's SQL is correct and
    records it in a `schema_migrations` table so it won't be re-applied.
-4. Commit the migration file, deploy the code as usual (`deploy.sh`), then run the same
+4. Commit the migration file(s), deploy the code as usual (`deploy.sh`), then run the same
    command against the VPS so its schema catches up:
    ```bash
    docker compose -f docker-compose.prod.yml exec web php migrate.php apply

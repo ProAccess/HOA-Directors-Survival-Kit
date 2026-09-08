@@ -32,25 +32,11 @@ function getPublicationAuthorFallbackFromUserRecord(string $fallback = ''): stri
     try {
         include_once(APP_ROOT . '/hoa_kit_db.php');
 
-        if (!isset($conn) || !($conn instanceof mysqli)) {
+        if (!class_exists(\HOAKit\Db::class)) {
             return $fallback;
         }
 
-        $stmt = $conn->prepare("SELECT name_first, name_last, prefix, suffix FROM user_info WHERE email_author = ?");
-        if (!$stmt) {
-            return $fallback;
-        }
-
-        $stmt->bind_param('s', $userEmail);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        if (!$result || $result->num_rows === 0) {
-            $stmt->close();
-            return $fallback;
-        }
-
-        $userInfo = $result->fetch_assoc() ?: [];
-        $stmt->close();
+        $userInfo = \HOAKit\Db::fetchOne('SELECT name_first, name_last, prefix, suffix FROM user_info WHERE email_author = ?', [$userEmail]) ?? [];
 
         $parts = [];
         foreach (['prefix', 'name_first', 'name_last', 'suffix'] as $key) {
@@ -3400,55 +3386,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $file_size_val = $file_size ? (float)$file_size : null;
 
             // Insert into published table
-            $stmt = $conn->prepare("
-                INSERT INTO published (
+            $download_id = \HOAKit\Db::insertGetId(
+                "INSERT INTO published (
                     user_id, pub_id, pub_title, pub_category, assn_id, 
                     author_id, origin, output_format, download_date, 
                     file_size, ip_address
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), ?, ?)
-            ");
-
-            $stmt->bind_param(
-                "iisssissds",
-                $user_id,
-                $pub_id_val,
-                $pub_title,
-                $pub_category,
-                $assn_id,
-                $author_id_val,
-                $origin,
-                $output_format,
-                $file_size_val,
-                $ip_address
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), ?, ?)",
+                [$user_id, $pub_id_val, $pub_title, $pub_category, $assn_id, $author_id_val, $origin, $output_format, $file_size_val, $ip_address]
             );
 
-            if ($stmt->execute()) {
-                $download_id = $stmt->insert_id;
-
-                // Update associations table last_activity and total_downloads if assn_id exists
-                if (!empty($assn_id)) {
-                    $updateStmt = $conn->prepare("
-                        INSERT INTO associations (assn_id, assn_name, last_activity, total_downloads)
-                        VALUES (?, 'Unknown', NOW(), 1)
-                        ON DUPLICATE KEY UPDATE 
-                            last_activity = NOW(),
-                            total_downloads = total_downloads + 1
-                    ");
-                    $updateStmt->bind_param("s", $assn_id);
-                    $updateStmt->execute();
-                    $updateStmt->close();
-                }
-
-                echo json_encode([
-                    'success' => true,
-                    'download_id' => $download_id,
-                    'message' => 'Download recorded successfully'
-                ]);
-            } else {
-                throw new Exception('Failed to insert download record: ' . $stmt->error);
+            // Update associations table last_activity and total_downloads if assn_id exists
+            if (!empty($assn_id)) {
+                \HOAKit\Db::execute(
+                    "INSERT INTO associations (assn_id, assn_name, last_activity, total_downloads)
+                     VALUES (?, 'Unknown', NOW(), 1)
+                     ON DUPLICATE KEY UPDATE 
+                         last_activity = NOW(),
+                         total_downloads = total_downloads + 1",
+                    [$assn_id]
+                );
             }
 
-            $stmt->close();
+            echo json_encode([
+                'success' => true,
+                'download_id' => $download_id,
+                'message' => 'Download recorded successfully'
+            ]);
         } catch (Exception $e) {
             error_log("recordDownload error: " . $e->getMessage());
             http_response_code(500);
@@ -4606,13 +4569,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             // Query user_info table for user details
-            $stmt = $conn->prepare("SELECT name_first, name_last, prefix, suffix, position, organization, email_author, phone, address1, address2, city, state, zip FROM user_info WHERE email_author = ?");
-            $stmt->bind_param("s", $userEmail);
-            $stmt->execute();
-            $result = $stmt->get_result();
+            $userInfo = \HOAKit\Db::fetchOne(
+                "SELECT name_first, name_last, prefix, suffix, position, organization, email_author, phone, address1, address2, city, state, zip FROM user_info WHERE email_author = ?",
+                [$userEmail]
+            );
 
-            if ($result->num_rows > 0) {
-                $userInfo = $result->fetch_assoc();
+            if ($userInfo !== null) {
                 echo json_encode([
                     'success' => true,
                     'message' => 'User info retrieved successfully',
@@ -4625,8 +4587,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'data' => null
                 ]);
             }
-
-            $stmt->close();
         } catch (Exception $e) {
             error_log("Error getting user info: " . $e->getMessage());
             echo json_encode([

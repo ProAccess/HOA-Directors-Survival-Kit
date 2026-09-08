@@ -3,16 +3,21 @@ session_start();
 include_once("../docs_factory/config.php"); // Inlude globals;
 include_once("../docs_factory/utilities/secure.php"); // Inlude security functions;
 include_once("../hoa_kit_db.php");
+require_once("../vendor/autoload.php");
+
+use HOAKit\Db;
+
 // Get submitted e-mail address
-$email = $_GET['em'];
+$email = isset($_GET['em']) ? (string)$_GET['em'] : '';
 // Was this password reset authorized?
-if ($_SESSION["resetpassword"] = true) {
-	$sql = "SELECT users.pw_hash FROM users
+if (!empty($_SESSION["resetpassword"])) {
+	$row = Db::fetchOne(
+		"SELECT users.pw_hash FROM users
 			INNER JOIN user_info ON users.uid=user_info.uid 
-			WHERE login_email='$email'"; // Is user found in login table?
-	$result = mysqli_query($conn, $sql);
-	$row = mysqli_fetch_array($result, MYSQLI_ASSOC);
-	if (mysqli_num_rows($result) == 1) { // If found user logon record
+			WHERE login_email = ?",
+		[$email]
+	);
+	if ($row !== null) { // If found user logon record
 		$resetkey = genhash("", $email);	// Create the unique user password reset key
 		$tm = time(); // Get seconds timestamp
 		// Create a url which we will direct them to reset their password

@@ -7,6 +7,10 @@
  * Updates $_SESSION['author_id'] from uid if missing/stale.
  */
 
+require_once(__DIR__ . '/../../vendor/autoload.php');
+
+use HOAKit\Db;
+
 session_start();
 header('Content-Type: application/json');
 
@@ -34,13 +38,10 @@ try {
         exit;
     }
 
-    // Query database to get uid
-    $stmt = $conn->prepare("SELECT uid FROM user_info WHERE login_email = ?");
-    $stmt->bind_param("s", $user_email);
-    $stmt->execute();
-    $result = $stmt->get_result();
+    // Query database to get uid (login_email lives on the users table, not user_info)
+    $row = Db::fetchOne('SELECT uid FROM users WHERE login_email = ?', [$user_email]);
 
-    if ($row = $result->fetch_assoc()) {
+    if ($row !== null) {
         // Update session with author_id from uid
         $_SESSION['author_id'] = $row['uid'];
 
@@ -55,9 +56,6 @@ try {
             'error' => 'User not found in database'
         ]);
     }
-
-    $stmt->close();
-    mysqli_close($conn);
 } catch (Exception $e) {
     echo json_encode([
         'success' => false,

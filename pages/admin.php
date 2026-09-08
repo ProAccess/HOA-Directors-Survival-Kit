@@ -25,9 +25,10 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Load Composer autoloader (required for Symfony components if used)
-// Note: Admin dashboard doesn't use Symfony, but keeping for consistency
-// require_once(__DIR__ . '/../vendor/autoload.php');
+// Load Composer autoloader (needed for the HOAKit\Db centralized data-access wrapper)
+require_once(__DIR__ . '/../vendor/autoload.php');
+
+use HOAKit\Db;
 
 include_once("../docs_factory/config.php");
 include_once("../hoa_kit_db.php");
@@ -46,17 +47,10 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
 // Refresh role from database to avoid stale-session admin access.
 $currentUid = (int)($_SESSION['uid'] ?? 0);
 if ($currentUid > 0) {
-    $roleStmt = $conn->prepare('SELECT user_type FROM users WHERE uid = ? LIMIT 1');
-    if ($roleStmt) {
-        $roleStmt->bind_param('i', $currentUid);
-        if ($roleStmt->execute()) {
-            $roleResult = $roleStmt->get_result();
-            if ($roleResult && ($roleRow = $roleResult->fetch_assoc())) {
-                $_SESSION['user_type'] = (int)($roleRow['user_type'] ?? USER_TYPE_USER);
-                $_SESSION['is_admin'] = ($_SESSION['user_type'] === USER_TYPE_ADMIN) ? 1 : 0;
-            }
-        }
-        $roleStmt->close();
+    $roleRow = Db::fetchOne('SELECT user_type FROM users WHERE uid = ? LIMIT 1', [$currentUid]);
+    if ($roleRow !== null) {
+        $_SESSION['user_type'] = (int)($roleRow['user_type'] ?? USER_TYPE_USER);
+        $_SESSION['is_admin'] = ($_SESSION['user_type'] === USER_TYPE_ADMIN) ? 1 : 0;
     }
 }
 
@@ -453,24 +447,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_user_perms']))
         $enable_legal    = isset($_POST['enable_legal_maint'])         ? 1 : 0;
         $enable_sys_legal = isset($_POST['enable_system_legal_maint']) ? 1 : 0;
 
-        $conn->begin_transaction();
         try {
-            $stmtInfo = $conn->prepare(
-                'UPDATE user_info SET enable_author_mode=?, enable_legal_maint=?, enable_system_legal_maint=? WHERE uid=?'
-            );
-            $stmtInfo->bind_param('iiii', $enable_author, $enable_legal, $enable_sys_legal, $uid);
-            $stmtInfo->execute();
-            $stmtInfo->close();
-
-            $stmtUser = $conn->prepare('UPDATE users SET user_type=? WHERE uid=?');
-            $stmtUser->bind_param('ii', $user_type, $uid);
-            $stmtUser->execute();
-            $stmtUser->close();
-
-            $conn->commit();
+            Db::transaction(function () use ($enable_author, $enable_legal, $enable_sys_legal, $uid, $user_type) {
+                Db::execute(
+                    'UPDATE user_info SET enable_author_mode=?, enable_legal_maint=?, enable_system_legal_maint=? WHERE uid=?',
+                    [$enable_author, $enable_legal, $enable_sys_legal, $uid]
+                );
+                Db::execute('UPDATE users SET user_type=? WHERE uid=?', [$user_type, $uid]);
+            });
             $perm_message = 'Permissions and role updated for user #' . $uid . ' (user_type=' . $user_type . ').' . $self_role_notice;
         } catch (Throwable $e) {
-            $conn->rollback();
             $perm_message = 'Unable to update user #' . $uid . ': ' . $e->getMessage();
         }
     }
@@ -487,10 +473,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_suspend_user']
         $suspend_message = 'You cannot suspend your own account.';
     } elseif ($uid > 0) {
         $newSuspended = !empty($_POST['new_suspended']) ? 1 : 0;
-        $stmt = $conn->prepare('UPDATE users SET is_suspended=? WHERE uid=?');
-        $stmt->bind_param('ii', $newSuspended, $uid);
-        $stmt->execute();
-        $stmt->close();
+        Db::execute('UPDATE users SET is_suspended=? WHERE uid=?', [$newSuspended, $uid]);
         $suspend_message = $newSuspended
             ? 'User #' . $uid . ' has been suspended and can no longer log in.'
             : 'User #' . $uid . ' has been reactivated.';
@@ -507,22 +490,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_user'])) {
     if ($uid === $current_uid) {
         $delete_message = 'You cannot delete your own account.';
     } elseif ($uid > 0) {
-        $conn->begin_transaction();
         try {
-            foreach (['password_resets', 'user_info'] as $relatedTable) {
-                $stmtRelated = $conn->prepare("DELETE FROM {$relatedTable} WHERE uid=?");
-                $stmtRelated->bind_param('i', $uid);
-                $stmtRelated->execute();
-                $stmtRelated->close();
-            }
-            $stmtUser = $conn->prepare('DELETE FROM users WHERE uid=?');
-            $stmtUser->bind_param('i', $uid);
-            $stmtUser->execute();
-            $stmtUser->close();
-            $conn->commit();
+            Db::transaction(function () use ($uid) {
+                foreach (['password_resets', 'user_info'] as $relatedTable) {
+                    Db::execute("DELETE FROM {$relatedTable} WHERE uid=?", [$uid]);
+                }
+                Db::execute('DELETE FROM users WHERE uid=?', [$uid]);
+            });
             $delete_message = 'User #' . $uid . ' has been permanently deleted.';
         } catch (Throwable $e) {
-            $conn->rollback();
             $delete_message = 'Unable to delete user #' . $uid . ': ' . $e->getMessage();
         }
     }
@@ -535,10 +511,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_user'])) {
 $migration_files = glob(__DIR__ . '/../migrations/*.sql') ?: [];
 sort($migration_files);
 $migration_applied = [];
-$migrationsTableCheck = $conn->query("SHOW TABLES LIKE 'schema_migrations'");
-if ($migrationsTableCheck && $migrationsTableCheck->num_rows > 0) {
-    $migrationsResult = $conn->query('SELECT filename, applied_at FROM schema_migrations');
-    while ($migrationsResult && ($row = $migrationsResult->fetch_assoc())) {
+$migrationsTableCheck = Db::fetchAll("SHOW TABLES LIKE 'schema_migrations'");
+if (!empty($migrationsTableCheck)) {
+    foreach (Db::fetchAll('SELECT filename, applied_at FROM schema_migrations') as $row) {
         $migration_applied[$row['filename']] = $row['applied_at'];
     }
 }
@@ -551,8 +526,7 @@ foreach ($migration_files as $migrationFile) {
 }
 
 // Load all users for permissions table
-$users_for_perms = [];
-$result = $conn->query(
+$users_for_perms = Db::fetchAll(
     'SELECT u.uid, u.login_email, ui.name_first, ui.name_last, ui.organization,
             IFNULL(u.user_type, 0) AS user_type,
             IFNULL(u.is_suspended, 0) AS is_suspended,
@@ -562,11 +536,6 @@ $result = $conn->query(
      FROM users u LEFT JOIN user_info ui ON u.uid=ui.uid
     ORDER BY u.uid ASC'
 );
-if ($result) {
-    while ($row = $result->fetch_assoc()) {
-        $users_for_perms[] = $row;
-    }
-}
 
 // Initialize dashboard
 $dashboard = new AdminDashboard($conn);

@@ -13,6 +13,9 @@
 session_start();
 require_once(__DIR__ . '/../config.php');
 require_once(__DIR__ . '/../../hoa_kit_db.php');
+require_once(__DIR__ . '/../../vendor/autoload.php');
+
+use HOAKit\Db;
 
 // Verify this is a POST request
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -47,17 +50,14 @@ if ($action === 'checkExistingPublication') {
                                  FROM publications 
                                  WHERE pub_author_ID = ? 
                                      AND (pub_filename = ? OR pub_filename = ? OR pub_filename = ? OR pub_filename = ? )";
-    $checkStmt = $conn->prepare($checkSql);
-    $checkStmt->bind_param('issss', $authorId, $pubFilenameSpace, $pubFilenameRaw, $pubFilenameSpaceMd, $pubFilenameRawMd);
-    $checkStmt->execute();
-    $checkResult = $checkStmt->get_result();
-    $rowsFound = $checkResult->num_rows;
+    $checkRows = Db::fetchAll($checkSql, [$authorId, $pubFilenameSpace, $pubFilenameRaw, $pubFilenameSpaceMd, $pubFilenameRawMd]);
+    $rowsFound = count($checkRows);
     $destPath = $path_publications . 'authors/' . $authorId . '/templates/' . $templateName;
     $publicationFolderExists = is_dir($destPath);
     error_log("📚 checkExistingPublication rows=" . $rowsFound . " (authorId={$authorId}, names=['{$pubFilenameSpace}','{$pubFilenameRaw}','{$pubFilenameSpaceMd}','{$pubFilenameRawMd}'])");
 
     if ($rowsFound > 0) {
-        $row = $checkResult->fetch_assoc();
+        $row = $checkRows[0];
         echo json_encode([
             'success' => true,
             'exists' => true,
@@ -72,15 +72,7 @@ if ($action === 'checkExistingPublication') {
     } else {
         // Also return what filenames were attempted so frontend can see the variants
         // Additionally, provide a sample of existing filenames for this author for debugging
-        $sampleSql = "SELECT pub_id, pub_filename FROM publications WHERE pub_author_ID = ? LIMIT 5";
-        $sampleStmt = $conn->prepare($sampleSql);
-        $sampleStmt->bind_param('i', $authorId);
-        $sampleStmt->execute();
-        $sampleResult = $sampleStmt->get_result();
-        $sampleFilenames = [];
-        while ($r = $sampleResult->fetch_assoc()) {
-            $sampleFilenames[] = $r;
-        }
+        $sampleFilenames = Db::fetchAll('SELECT pub_id, pub_filename FROM publications WHERE pub_author_ID = ? LIMIT 5', [$authorId]);
 
         echo json_encode([
             'success' => true,
@@ -224,14 +216,8 @@ if ($action === 'checkExistingPublication') {
 
         if ($pubId) {
             $checkSqlById = "SELECT pub_id, pub_enable, pub_rating, pub_filename FROM publications WHERE pub_id = ? AND pub_author_ID = ?";
-            $checkStmtById = $conn->prepare($checkSqlById);
-            $checkStmtById->bind_param('ii', $pubId, $authorId);
-            $checkStmtById->execute();
-            $resultById = $checkStmtById->get_result();
-            error_log("📚 Lookup by pub_id: rows=" . $resultById->num_rows . " (pub_id={$pubId}, authorId={$authorId})");
-            if ($resultById->num_rows > 0) {
-                $existingRow = $resultById->fetch_assoc();
-            }
+            $existingRow = Db::fetchOne($checkSqlById, [$pubId, $authorId]);
+            error_log("📚 Lookup by pub_id: rows=" . ($existingRow !== null ? 1 : 0) . " (pub_id={$pubId}, authorId={$authorId})");
         }
 
         // Fallback to filename match if pubId not provided or not found
@@ -241,14 +227,8 @@ if ($action === 'checkExistingPublication') {
             $pubFilenameSpaceMd = $pubFilenameSpace . '.md';
             $pubFilenameRawMd = $pubFilenameRaw . '.md';
             $checkSql = "SELECT pub_id, pub_enable, pub_rating, pub_filename FROM publications WHERE pub_author_ID = ? AND (pub_filename = ? OR pub_filename = ? OR pub_filename = ? OR pub_filename = ?)";
-            $checkStmt = $conn->prepare($checkSql);
-            $checkStmt->bind_param('issss', $authorId, $pubFilenameSpace, $pubFilenameRaw, $pubFilenameSpaceMd, $pubFilenameRawMd);
-            $checkStmt->execute();
-            $checkResult = $checkStmt->get_result();
-            error_log("📚 Lookup by filename variants: rows=" . $checkResult->num_rows . " (pub_filename_space={$pubFilenameSpace}, pub_filename_raw={$pubFilenameRaw}, pub_filename_space_md={$pubFilenameSpaceMd}, pub_filename_raw_md={$pubFilenameRawMd}, authorId={$authorId})");
-            if ($checkResult->num_rows > 0) {
-                $existingRow = $checkResult->fetch_assoc();
-            }
+            $existingRow = Db::fetchOne($checkSql, [$authorId, $pubFilenameSpace, $pubFilenameRaw, $pubFilenameSpaceMd, $pubFilenameRawMd]);
+            error_log("📚 Lookup by filename variants: rows=" . ($existingRow !== null ? 1 : 0) . " (pub_filename_space={$pubFilenameSpace}, pub_filename_raw={$pubFilenameRaw}, pub_filename_space_md={$pubFilenameSpaceMd}, pub_filename_raw_md={$pubFilenameRawMd}, authorId={$authorId})");
         }
 
         if ($existingRow) {
@@ -269,22 +249,12 @@ if ($action === 'checkExistingPublication') {
                                  pub_author_ID = ?
                              WHERE pub_id = ? AND pub_author_ID = ?";
 
-                $updateStmt = $conn->prepare($updateSql);
-                $updateStmt->bind_param(
-                    'sssiii',
-                    $metadata['title'],
-                    $metadata['subtitle'],
-                    $metadata['description'],
-                    $authorId,
-                    $targetPubId,
-                    $authorId
-                );
-
-                if ($updateStmt->execute()) {
+                try {
+                    Db::execute($updateSql, [$metadata['title'], $metadata['subtitle'], $metadata['description'], $authorId, $targetPubId, $authorId]);
                     // Even if affected_rows is 0 (data unchanged), treat as success because the record exists
                     $updated = true;
-                } else {
-                    error_log("⚠️ Update by pub_id failed to execute. pub_id={$targetPubId}, authorId={$authorId}, error=" . $updateStmt->error);
+                } catch (\Throwable $e) {
+                    error_log("⚠️ Update by pub_id failed to execute. pub_id={$targetPubId}, authorId={$authorId}, error=" . $e->getMessage());
                     echo json_encode([
                         'success' => false,
                         'error' => 'Failed to update existing publication by pub_id.'
@@ -302,22 +272,12 @@ if ($action === 'checkExistingPublication') {
                                  pub_author_ID = ?
                              WHERE pub_filename = ? AND pub_author_ID = ?";
 
-                $updateStmt = $conn->prepare($updateSql);
-                $updateStmt->bind_param(
-                    'sssisi',
-                    $metadata['title'],
-                    $metadata['subtitle'],
-                    $metadata['description'],
-                    $authorId,
-                    $pubFilename,
-                    $authorId
-                );
-
-                if ($updateStmt->execute()) {
+                try {
+                    Db::execute($updateSql, [$metadata['title'], $metadata['subtitle'], $metadata['description'], $authorId, $pubFilename, $authorId]);
                     // Even if affected_rows is 0 (data unchanged), treat as success because the record exists
                     $updated = true;
-                } else {
-                    error_log("⚠️ Update by filename failed to execute. filename={$pubFilename}, authorId={$authorId}, error=" . $updateStmt->error);
+                } catch (\Throwable $e) {
+                    error_log("⚠️ Update by filename failed to execute. filename={$pubFilename}, authorId={$authorId}, error=" . $e->getMessage());
                     echo json_encode([
                         'success' => false,
                         'error' => 'Failed to update existing publication by filename.'
@@ -335,23 +295,14 @@ if ($action === 'checkExistingPublication') {
                          (pub_title, pub_subtitle, pub_description, pub_author_ID, pub_filename, pub_enable, pub_rating) 
                          VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-            $insertStmt = $conn->prepare($insertSql);
             $rating = 5; // Default rating
             // NOTE: pub_filename stores the primary markdown filename (template name with spaces, not underscores)
             $pubFilename = str_replace('_', ' ', $templateName);
-            $insertStmt->bind_param(
-                'sssissi',
-                $metadata['title'],
-                $metadata['subtitle'],
-                $metadata['description'],
-                $authorId,
-                $pubFilename,
-                $pubEnable,
-                $rating
-            );
 
-            if (!$insertStmt->execute()) {
-                error_log("❌ Database insert failed: " . $insertStmt->error);
+            try {
+                Db::execute($insertSql, [$metadata['title'], $metadata['subtitle'], $metadata['description'], $authorId, $pubFilename, $pubEnable, $rating]);
+            } catch (\Throwable $e) {
+                error_log("❌ Database insert failed: " . $e->getMessage());
                 echo json_encode([
                     'success' => false,
                     'error' => 'Failed to insert publication database record.'

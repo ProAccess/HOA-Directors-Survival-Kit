@@ -5,13 +5,17 @@ session_start();
 include_once("../docs_factory/config.php"); // Include globals;
 include_once("../docs_factory/utilities/secure.php"); // Inlude security functions;
 include_once("../hoa_kit_db.php");
+require_once("../vendor/autoload.php");
+
+use HOAKit\Db;
+
 // define form variables and set to empty values
 $success = false; // Init success flag
 $fatal_error = false;	// Init fatal error message
 $pwchange_error = "";	// Init error message
 $login_email = $login_pw = $login_pw1 = $login_pw2 = "";
 $login_emailErr = $login_pw1Err = $login_pw2Err = $pwchange_error = "";
-$login_email = $_GET['em'];
+$login_email = isset($_GET['em']) ? (string)$_GET['em'] : '';
 $hash = $_REQUEST['hs']; // Get sent hash
 $t_original = $_REQUEST['tm']; // Get timestamp seconds
 $t_now = $t = time(); // Get seconds timestamp
@@ -56,16 +60,13 @@ if ($t_elapsed > $session_timeout) {
 			$fatal_error = true;
 		} else {
 			$pw_hash = genhash($login_pw1, $login_email);
-			$sql = "SELECT login_email FROM users WHERE login_email='$login_email'";
-			$result = mysqli_query($conn, $sql);
-			$row = mysqli_fetch_array($result, MYSQLI_ASSOC);
-			if (mysqli_num_rows($result) > 0) { // Found record
-				$user_type == 'user';
-				$sql = "UPDATE users SET pw_hash='$pw_hash', login_email='$login_email' WHERE login_email='$login_email'"; // Change password
-				$result = mysqli_query($conn, $sql);
-				if ($conn->query($sql) === TRUE) {
+			$row = Db::fetchOne("SELECT login_email FROM users WHERE login_email=?", [$login_email]);
+			if ($row !== null) { // Found record
+				try {
+					Db::execute("UPDATE users SET pw_hash=? WHERE login_email=?", [$pw_hash, $login_email]);
 					$success = true; // Set success flag
-				} else {
+				} catch (\Throwable $e) {
+					error_log("Password reset: UPDATE failed - " . $e->getMessage());
 					$success = false; // Set msg
 					$pwchange_error = "Change was not successful";
 				}

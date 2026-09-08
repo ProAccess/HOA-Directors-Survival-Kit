@@ -107,19 +107,12 @@
                     if (!isset($conn) || !($conn instanceof mysqli)) {
                         @include_once(__DIR__ . '/../hoa_kit_db.php');
                     }
-                    if (isset($conn) && ($conn instanceof mysqli)) {
-                        $uidForRole = (int)$_SESSION['uid'];
-                        $roleStmt = $conn->prepare('SELECT user_type FROM users WHERE uid = ? LIMIT 1');
-                        if ($roleStmt) {
-                            $roleStmt->bind_param('i', $uidForRole);
-                            if ($roleStmt->execute()) {
-                                $roleResult = $roleStmt->get_result();
-                                if ($roleResult && ($roleRow = $roleResult->fetch_assoc())) {
-                                    $_SESSION['user_type'] = (int)($roleRow['user_type'] ?? USER_TYPE_USER);
-                                    $_SESSION['is_admin'] = ($_SESSION['user_type'] === USER_TYPE_ADMIN) ? 1 : 0;
-                                }
-                            }
-                            $roleStmt->close();
+                    @require_once(__DIR__ . '/../vendor/autoload.php');
+                    if (isset($conn) && ($conn instanceof mysqli) && class_exists(\HOAKit\Db::class)) {
+                        $roleRow = \HOAKit\Db::fetchOne('SELECT user_type FROM users WHERE uid = ? LIMIT 1', [(int)$_SESSION['uid']]);
+                        if ($roleRow !== null) {
+                            $_SESSION['user_type'] = (int)($roleRow['user_type'] ?? USER_TYPE_USER);
+                            $_SESSION['is_admin'] = ($_SESSION['user_type'] === USER_TYPE_ADMIN) ? 1 : 0;
                         }
                     }
                 }

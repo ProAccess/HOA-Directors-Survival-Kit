@@ -7,6 +7,8 @@ include_once("../hoa_kit_db.php");  // Include database connection
 require_once(__DIR__ . '/../vendor/autoload.php');
 require_once(__DIR__ . '/../docs_factory/src/TemplateExpressionHandler.php');
 
+use HOAKit\Db;
+
 // Get theme information from URL parameters (passed from JavaScript body class check)
 $primaryColor = isset($_GET['primaryColor']) ? urldecode($_GET['primaryColor']) : '#1e3a5f';
 $isAuthorMode = isset($_GET['isAuthorMode']) ? ($_GET['isAuthorMode'] === 'true') : false;
@@ -49,18 +51,19 @@ if (empty($profileData)) {
 
 // Query to fetch all publications with author information
 // Only include enabled publications (pub_enable = 1) from authors with publishing enabled (enable_publishing = 1)
-$sql = "SELECT p.*, u.*, p.pub_filename
-        FROM publications p
-        JOIN user_info u ON p.pub_author_ID = u.uid
-        WHERE p.pub_enable = 1
-        AND u.enable_publishing = 1
-        ORDER BY p.pub_id, p.pub_title, p.pub_rating";
-$result = mysqli_query($conn, $sql);
+$publications = Db::fetchAll(
+    "SELECT p.*, u.*, p.pub_filename
+     FROM publications p
+     JOIN user_info u ON p.pub_author_ID = u.uid
+     WHERE p.pub_enable = 1
+     AND u.enable_publishing = 1
+     ORDER BY p.pub_id, p.pub_title, p.pub_rating"
+);
 
-if (mysqli_num_rows($result) > 0) {
+if (count($publications) > 0) {
     echo "<div>";
 
-    while ($row = mysqli_fetch_assoc($result)) {
+    foreach ($publications as $row) {
         $pub_id = clean_input($row['pub_id']);
         $pub_title = clean_input($row['pub_title']);
         $pub_subtitle = clean_input($row['pub_subtitle']);

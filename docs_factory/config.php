@@ -808,13 +808,20 @@ function getAuthorfilesTemplateBaseUrl($author_id, $template_name)
 // Publication path resolution with Author Mode support  
 function resolvePublicationPathFromDB($conn, $pub_id)
 {
-    $query = "SELECT pub_filename, pub_author_ID FROM publications WHERE pub_id = ?";
-    $stmt = mysqli_prepare($conn, $query);
-    mysqli_stmt_bind_param($stmt, "s", $pub_id);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
+    // Defensive: config.php loads in some minimal CLI contexts where Composer's
+    // autoloader may not be required yet, so fall back to raw mysqli if unavailable.
+    if (class_exists(\HOAKit\Db::class)) {
+        $row = \HOAKit\Db::fetchOne('SELECT pub_filename, pub_author_ID FROM publications WHERE pub_id = ?', [$pub_id]);
+    } else {
+        $query = "SELECT pub_filename, pub_author_ID FROM publications WHERE pub_id = ?";
+        $stmt = mysqli_prepare($conn, $query);
+        mysqli_stmt_bind_param($stmt, "s", $pub_id);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
+        $row = mysqli_fetch_assoc($result) ?: null;
+    }
 
-    if ($row = mysqli_fetch_assoc($result)) {
+    if ($row) {
         // Extract folder name from pub_filename: remove .md extension, then replace spaces with underscores
         $folder_name = !empty($row['pub_filename'])
             ? str_replace(' ', '_', pathinfo($row['pub_filename'], PATHINFO_FILENAME))

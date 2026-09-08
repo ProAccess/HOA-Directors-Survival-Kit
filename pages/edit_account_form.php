@@ -13,6 +13,37 @@ include_once("../docs_factory/config.php"); // Include globals
 include_once("../hoa_kit_db.php");
 include_once("../docs_factory/utilities/secure.php"); // Include security functions
 include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
+require_once("../vendor/autoload.php");
+
+use HOAKit\Db;
+
+/**
+ * Insert or update the user_info row for $uid with the given profile fields.
+ * Single source of truth for this table's column list, so the NOT NULL
+ * columns with no schema default (enable_legal_maint, enable_system_legal_maint)
+ * can never again be silently omitted from just one of several call sites.
+ *
+ * @param array<string,mixed> $fields Column => value, uid excluded
+ */
+function upsertUserProfile(int $uid, array $fields): void
+{
+    $insertDefaults = ['enable_legal_maint' => 0, 'enable_system_legal_maint' => 0];
+
+    $existing = Db::fetchOne('SELECT uid FROM user_info WHERE uid = ?', [$uid]);
+    if ($existing !== null) {
+        $columns = array_keys($fields);
+        $set = implode(', ', array_map(fn($col) => "$col = ?", $columns));
+        Db::execute("UPDATE user_info SET $set WHERE uid = ?", [...array_values($fields), $uid]);
+    } else {
+        $fields = array_merge($insertDefaults, $fields); // caller's values win if provided
+        $columns = array_keys($fields);
+        $placeholders = implode(', ', array_fill(0, count($columns) + 1, '?'));
+        Db::execute(
+            'INSERT INTO user_info (uid, ' . implode(', ', $columns) . ") VALUES ($placeholders)",
+            [$uid, ...array_values($fields)]
+        );
+    }
+}
 
 // Determine mode: registration or edit
 $mode = isset($_GET['mode']) && $_GET['mode'] === 'registration' ? 'registration' : 'edit';
@@ -67,49 +98,41 @@ if ($mode === 'edit') {
 
     if ($uid) {
         // NOTE: author_ID column doesn't exist in user_info - removed from SELECT
+        $row = Db::fetchOne(
+            "SELECT u.login_email, ui.name_first, ui.name_last, ui.position, ui.organization, ui.zip, ui.enable_author_mode,
+                    ui.prefix, ui.suffix, ui.address1, ui.address2, ui.city, ui.state, ui.state_abr, ui.email_author, ui.website_author
+             FROM users u
+             LEFT JOIN user_info ui ON u.uid = ui.uid
+             WHERE u.uid = ?",
+            [$uid]
+        );
 
-        $sql = "SELECT u.login_email, ui.name_first, ui.name_last, ui.position, ui.organization, ui.zip, ui.enable_author_mode,
-                       ui.prefix, ui.suffix, ui.address1, ui.address2, ui.city, ui.state, ui.state_abr, ui.email_author, ui.website_author
-                FROM users u 
-                LEFT JOIN user_info ui ON u.uid = ui.uid 
-                WHERE u.uid = ?";
-        $stmt = mysqli_prepare($conn, $sql);
-        if (!$stmt) {
-            $_SESSION['sMsg'] = "Debug: SQL prepare failed: " . mysqli_error($conn);
+        if ($row !== null) {
+            $original_login_email = $row['login_email']; // Store original email for comparison
+            $login_email = $row['login_email'];
+            $name_first = $row['name_first'];
+            $name_last = $row['name_last'];
+            $position = $row['position'];
+            $organization = $row['organization'];
+            $zip = $row['zip'];
+            $enable_author_mode = $row['enable_author_mode'];
+            // SIMPLIFIED: author_id is now just the uid (no separate database field)
+            $existing_author_id = $uid; // Use uid as the author identifier
+            $display_author_id = $uid; // Use uid directly as author identifier
+
+            $prefix = $row['prefix'] === '0' ? '' : $row['prefix']; // Convert '0' to empty string
+            $suffix = $row['suffix'] === '0' ? '' : $row['suffix']; // Convert '0' to empty string
+            $address1 = $row['address1'];
+            $address2 = $row['address2'];
+            $city = $row['city'];
+            $state = $row['state'];
+            $state_abr = $row['state_abr'];
+            $email_author = $row['email_author'];
+            $website_author = $row['website_author'];
+            $_SESSION['sMsg'] = ""; // Clear debug message on success
         } else {
-            mysqli_stmt_bind_param($stmt, "i", $uid);
-            mysqli_stmt_execute($stmt);
-            $result = mysqli_stmt_get_result($stmt);
-
-            if ($result && mysqli_num_rows($result) > 0) {
-                $row = mysqli_fetch_assoc($result);
-                $original_login_email = $row['login_email']; // Store original email for comparison
-                $login_email = $row['login_email'];
-                $name_first = $row['name_first'];
-                $name_last = $row['name_last'];
-                $position = $row['position'];
-                $organization = $row['organization'];
-                $zip = $row['zip'];
-                $enable_author_mode = $row['enable_author_mode'];
-                // SIMPLIFIED: author_id is now just the uid (no separate database field)
-                $existing_author_id = $uid; // Use uid as the author identifier
-                $display_author_id = $uid; // Use uid directly as author identifier
-
-                $prefix = $row['prefix'] === '0' ? '' : $row['prefix']; // Convert '0' to empty string
-                $suffix = $row['suffix'] === '0' ? '' : $row['suffix']; // Convert '0' to empty string
-                $address1 = $row['address1'];
-                $address2 = $row['address2'];
-                $city = $row['city'];
-                $state = $row['state'];
-                $state_abr = $row['state_abr'];
-                $email_author = $row['email_author'];
-                $website_author = $row['website_author'];
-                $_SESSION['sMsg'] = ""; // Clear debug message on success
-            } else {
-                // Debug: No data found
-                $_SESSION['sMsg'] = "Debug: No user data found for UID: " . $uid;
-            }
-            mysqli_stmt_close($stmt);
+            // Debug: No data found
+            $_SESSION['sMsg'] = "Debug: No user data found for UID: " . $uid;
         }
     }
     // UID debug info already set above in $session_debug
@@ -184,13 +207,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
         }
 
         // Check if email already exists
-        $sql_check = "SELECT uid FROM users WHERE login_email = ?";
-        $stmt_check = mysqli_prepare($conn, $sql_check);
-        mysqli_stmt_bind_param($stmt_check, "s", $login_email);
-        mysqli_stmt_execute($stmt_check);
-        $result_check = mysqli_stmt_get_result($stmt_check);
-        $existing_user = mysqli_fetch_assoc($result_check);
-        mysqli_stmt_close($stmt_check);
+        $existing_user = Db::fetchOne('SELECT uid FROM users WHERE login_email = ?', [$login_email]);
 
         // Log the check result for debugging
         error_log("Registration: Email check for '$login_email' - " . ($existing_user ? "FOUND uid=" . $existing_user['uid'] : "NOT FOUND"));
@@ -208,93 +225,65 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
         } else if (empty($password1_err) && empty($password2_err) && empty($captcha_err)) {
             // Create new user account
             $hash = genHash($password1, $login_email);
+            $uid = null;
 
-            // Insert into users table
-            $sql_users = "INSERT INTO users (login_email, pw_hash, user_type) VALUES (?, ?, ?)";
-            $stmt_users = mysqli_prepare($conn, $sql_users);
-            $user_type = USER_TYPE_USER;
-            mysqli_stmt_bind_param($stmt_users, "ssi", $login_email, $hash, $user_type);
-
-            if (mysqli_stmt_execute($stmt_users)) {
-                $uid = mysqli_insert_id($conn);
-                mysqli_stmt_close($stmt_users);
-
+            try {
+                $uid = Db::insertGetId(
+                    'INSERT INTO users (login_email, pw_hash, user_type) VALUES (?, ?, ?)',
+                    [$login_email, $hash, USER_TYPE_USER]
+                );
                 error_log("Registration: Created users record - uid=$uid, email=$login_email");
 
                 // SIMPLIFIED: author_id is just the uid (no calculation needed)
                 $final_author_id = $uid;
 
-                error_log("Registration: Preparing user_info insert for uid=$uid");
-                error_log("Registration: Data - name_first='$name_first', name_last='$name_last', position='$position', organization='$organization', zip='$zip', enable_author_mode='$enable_author_mode'");
+                upsertUserProfile($uid, [
+                    'name_first' => $name_first,
+                    'name_last' => $name_last,
+                    'position' => $position,
+                    'organization' => $organization,
+                    'zip' => $zip,
+                    'enable_author_mode' => (int)$enable_author_mode,
+                    'prefix' => $prefix,
+                    'suffix' => $suffix,
+                    'address1' => $address1,
+                    'address2' => $address2,
+                    'city' => $city,
+                    'state' => $state,
+                    'state_abr' => $state_abr,
+                    'email_author' => $email_author,
+                    'website_author' => $website_author,
+                ]);
+                error_log("Registration: Successfully created user_info record for uid=$uid, email=$login_email");
 
-                // DEBUGGING: Try direct query instead of prepared statement to isolate the issue
-                $escaped_first = mysqli_real_escape_string($conn, $name_first);
-                $escaped_last = mysqli_real_escape_string($conn, $name_last);
-                $escaped_position = mysqli_real_escape_string($conn, $position);
-                $escaped_org = mysqli_real_escape_string($conn, $organization);
-                $escaped_zip = mysqli_real_escape_string($conn, $zip);
-                $escaped_prefix = mysqli_real_escape_string($conn, $prefix);
-                $escaped_suffix = mysqli_real_escape_string($conn, $suffix);
-                $escaped_address1 = mysqli_real_escape_string($conn, $address1);
-                $escaped_address2 = mysqli_real_escape_string($conn, $address2);
-                $escaped_city = mysqli_real_escape_string($conn, $city);
-                $escaped_state = mysqli_real_escape_string($conn, $state);
-                $escaped_state_abr = mysqli_real_escape_string($conn, $state_abr);
-                $escaped_email_author = mysqli_real_escape_string($conn, $email_author);
-                $escaped_website_author = mysqli_real_escape_string($conn, $website_author);
+                // Log the user in (mirrors login.php session setup)
+                $_SESSION['login'] = true;
+                $_SESSION['uid'] = $uid;
+                $_SESSION['email'] = $login_email;
+                $_SESSION['user_email'] = $login_email;
+                $_SESSION['user_type'] = USER_TYPE_USER;
+                $_SESSION['is_admin'] = 0;
+                $_SESSION['author_id'] = $uid;
+                $_SESSION['is_author'] = (bool)$enable_author_mode;
+                $_SESSION['enable_legal_maint'] = false;
+                $_SESSION['enable_system_legal_maint'] = false;
+                $_SESSION['user_name_first'] = $name_first;
+                $_SESSION['user_name_last'] = $name_last;
+                $_SESSION['user_name'] = trim($name_first . ' ' . $name_last);
+                $_SESSION['last_activity'] = time();
 
-                // NOTE: author_ID column doesn't exist in user_info table - removed from INSERT
-                // Only using columns that actually exist in the database
-                // enable_legal_maint/enable_system_legal_maint are NOT NULL with no default - must be set explicitly (default 0/off for new registrations)
-                $sql_direct = "INSERT INTO user_info (uid, name_first, name_last, position, organization, zip, enable_author_mode, enable_legal_maint, enable_system_legal_maint, prefix, suffix, address1, address2, city, state, state_abr, email_author, website_author) 
-                               VALUES ($uid, '$escaped_first', '$escaped_last', '$escaped_position', '$escaped_org', '$escaped_zip', $enable_author_mode, 0, 0, '$escaped_prefix', '$escaped_suffix', '$escaped_address1', '$escaped_address2', '$escaped_city', '$escaped_state', '$escaped_state_abr', '$escaped_email_author', '$escaped_website_author')";
-
-                error_log("Registration: Executing insert query...");
-                $result = mysqli_query($conn, $sql_direct);
-
-                if ($result) {
-                    error_log("Registration: Successfully created user_info record for uid=$uid, email=$login_email");
-
-                    // Log the user in (mirrors login.php session setup)
-                    $_SESSION['login'] = true;
-                    $_SESSION['uid'] = $uid;
-                    $_SESSION['email'] = $login_email;
-                    $_SESSION['user_email'] = $login_email;
-                    $_SESSION['user_type'] = USER_TYPE_USER;
-                    $_SESSION['is_admin'] = 0;
-                    $_SESSION['author_id'] = $uid;
-                    $_SESSION['is_author'] = (bool)$enable_author_mode;
-                    $_SESSION['enable_legal_maint'] = false;
-                    $_SESSION['enable_system_legal_maint'] = false;
-                    $_SESSION['user_name_first'] = $name_first;
-                    $_SESSION['user_name_last'] = $name_last;
-                    $_SESSION['user_name'] = trim($name_first . ' ' . $name_last);
-                    $_SESSION['last_activity'] = time();
-
-                    // Send the newly-registered (now logged-in) user straight to their editable
-                    // profile, not back to the registration form or the main app homepage.
-                    header("Location: /pages/edit_account_form.php");
-                    exit;
-                } else {
-                    $error_msg = mysqli_error($conn);
-                    error_log("Registration: FAILED to create user_info record for uid=$uid, email=$login_email - Error: $error_msg");
-
-                    // Delete the users record since we couldn't create user_info
-                    $sql_delete = "DELETE FROM users WHERE uid = ?";
-                    $stmt_delete = mysqli_prepare($conn, $sql_delete);
-                    mysqli_stmt_bind_param($stmt_delete, "i", $uid);
-                    mysqli_stmt_execute($stmt_delete);
-                    mysqli_stmt_close($stmt_delete);
+                // Send the newly-registered (now logged-in) user straight to their editable
+                // profile, not back to the registration form or the main app homepage.
+                header("Location: /pages/edit_account_form.php");
+                exit;
+            } catch (\Throwable $e) {
+                error_log("Registration: FAILED creating account for email=$login_email - Error: " . $e->getMessage());
+                if ($uid !== null) {
+                    // user_info failed after users succeeded - roll back the orphaned users row
+                    Db::execute('DELETE FROM users WHERE uid = ?', [$uid]);
                     error_log("Registration: Rolled back users record for uid=$uid due to user_info failure");
-
-                    $_SESSION['sMsg'] = "Error creating user profile: " . $error_msg . " - Please try again.";
-                    // Don't redirect, stay on page to show error
                 }
-            } else {
-                $error_msg = mysqli_error($conn);
-                error_log("Registration: FAILED to create users record for email=$login_email - Error: $error_msg");
-                $_SESSION['sMsg'] = "Error creating user account: " . $error_msg . " - Please try again.";
-                mysqli_stmt_close($stmt_users);
+                $_SESSION['sMsg'] = "Error creating user account: " . $e->getMessage() . " - Please try again.";
                 // Don't redirect, stay on page to show error
             }
         }
@@ -305,11 +294,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
         // Only update users table if login_email has changed
         if ($login_email !== $original_login_email) {
             error_log("Edit Account Form Debug - Email changed from '$original_login_email' to '$login_email', updating users table");
-            $sql_users = "UPDATE users SET login_email = ? WHERE uid = ?";
-            $stmt_users = mysqli_prepare($conn, $sql_users);
-            mysqli_stmt_bind_param($stmt_users, "si", $login_email, $uid);
-            $result_users = mysqli_stmt_execute($stmt_users);
-            mysqli_stmt_close($stmt_users);
+            $result_users = true;
+            try {
+                Db::execute('UPDATE users SET login_email = ? WHERE uid = ?', [$login_email, $uid]);
+            } catch (\Throwable $e) {
+                error_log("Edit Account Form Debug - users email UPDATE failed: " . $e->getMessage());
+                $result_users = false;
+            }
         } else {
             error_log("Edit Account Form Debug - Email unchanged, skipping users table update");
             $result_users = true; // Set to true since no update was needed
@@ -319,140 +310,33 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
         // We keep the author_id database field for now (will be removed in future migration)
         // but always populate it with uid value
         $final_author_id = $uid;
-        $final_author_id_for_binding = $final_author_id;
 
-        // Debug logging
-        error_log("Edit Account Form Debug - enable_author_mode: " . var_export($enable_author_mode, true));
-        error_log("Edit Account Form Debug - final_author_id: " . var_export($final_author_id, true));
-        error_log("Edit Account Form Debug - final_author_id_for_binding: " . var_export($final_author_id_for_binding, true));
-
+        $result_user_info = true;
         try {
-            // First, let's check what columns actually exist in the user_info table
-            error_log("Edit Account Form Debug - Checking actual table structure");
-            $describe_query = "DESCRIBE user_info";
-            $describe_result = mysqli_query($conn, $describe_query);
-            if ($describe_result) {
-                $columns = [];
-                while ($row = mysqli_fetch_assoc($describe_result)) {
-                    $columns[] = $row['Field'];
-                }
-                error_log("Edit Account Form Debug - Actual columns in user_info table: " . implode(', ', $columns));
-            }
-
-            // Check if user_info record exists, if not create it
-            $check_user_info = "SELECT COUNT(*) as count FROM user_info WHERE uid = ?";
-            $stmt_check = mysqli_prepare($conn, $check_user_info);
-            mysqli_stmt_bind_param($stmt_check, "i", $uid);
-            mysqli_stmt_execute($stmt_check);
-            $result_check = mysqli_stmt_get_result($stmt_check);
-            $row_check = mysqli_fetch_assoc($result_check);
-            $record_exists = $row_check['count'] > 0;
-            mysqli_stmt_close($stmt_check);
-
-            if ($record_exists) {
-                // Update existing user_info record - using direct query to avoid mysqli_stmt_bind_param crash
-                error_log("Edit Account Form Debug - Preparing UPDATE with direct query");
-
-                // Escape all string values
-                $escaped_first = mysqli_real_escape_string($conn, $name_first);
-                $escaped_last = mysqli_real_escape_string($conn, $name_last);
-                $escaped_position = mysqli_real_escape_string($conn, $position);
-                $escaped_org = mysqli_real_escape_string($conn, $organization);
-                $escaped_zip = mysqli_real_escape_string($conn, $zip);
-                $escaped_prefix = mysqli_real_escape_string($conn, $prefix);
-                $escaped_suffix = mysqli_real_escape_string($conn, $suffix);
-                $escaped_address1 = mysqli_real_escape_string($conn, $address1);
-                $escaped_address2 = mysqli_real_escape_string($conn, $address2);
-                $escaped_city = mysqli_real_escape_string($conn, $city);
-                $escaped_state = mysqli_real_escape_string($conn, $state);
-                $escaped_state_abr = mysqli_real_escape_string($conn, $state_abr);
-                $escaped_email_author = mysqli_real_escape_string($conn, $email_author);
-                $escaped_website_author = mysqli_real_escape_string($conn, $website_author);
-
-                $enable_author_mode_int = (int)$enable_author_mode;
-
-                $sql_user_info = "UPDATE user_info SET 
-                                  name_first = '$escaped_first', 
-                                  name_last = '$escaped_last', 
-                                  position = '$escaped_position', 
-                                  organization = '$escaped_org', 
-                                  zip = '$escaped_zip', 
-                                  enable_author_mode = $enable_author_mode_int,
-                                  prefix = '$escaped_prefix',
-                                  suffix = '$escaped_suffix',
-                                  address1 = '$escaped_address1',
-                                  address2 = '$escaped_address2',
-                                  city = '$escaped_city',
-                                  state = '$escaped_state',
-                                  state_abr = '$escaped_state_abr',
-                                  email_author = '$escaped_email_author',
-                                  website_author = '$escaped_website_author'
-                                  WHERE uid = $uid";
-
-                error_log("Edit Account Form Debug - Executing UPDATE query");
-                $result_user_info = mysqli_query($conn, $sql_user_info);
-
-                if ($result_user_info) {
-                    $affected_rows = mysqli_affected_rows($conn);
-                    error_log("Edit Account Form Debug - UPDATE successful, affected rows: " . $affected_rows);
-                } else {
-                    error_log("Edit Account Form Debug - UPDATE failed: " . mysqli_error($conn));
-                    throw new Exception("Update failed: " . mysqli_error($conn));
-                }
-            } else {
-                // Insert new user_info record - using direct query
-                error_log("Edit Account Form Debug - Preparing INSERT with direct query");
-
-                // Escape all string values
-                $escaped_first = mysqli_real_escape_string($conn, $name_first);
-                $escaped_last = mysqli_real_escape_string($conn, $name_last);
-                $escaped_position = mysqli_real_escape_string($conn, $position);
-                $escaped_org = mysqli_real_escape_string($conn, $organization);
-                $escaped_zip = mysqli_real_escape_string($conn, $zip);
-                $escaped_prefix = mysqli_real_escape_string($conn, $prefix);
-                $escaped_suffix = mysqli_real_escape_string($conn, $suffix);
-                $escaped_address1 = mysqli_real_escape_string($conn, $address1);
-                $escaped_address2 = mysqli_real_escape_string($conn, $address2);
-                $escaped_city = mysqli_real_escape_string($conn, $city);
-                $escaped_state = mysqli_real_escape_string($conn, $state);
-                $escaped_state_abr = mysqli_real_escape_string($conn, $state_abr);
-                $escaped_email_author = mysqli_real_escape_string($conn, $email_author);
-                $escaped_website_author = mysqli_real_escape_string($conn, $website_author);
-
-                $enable_author_mode_int = (int)$enable_author_mode;
-
-                $sql_user_info = "INSERT INTO user_info (uid, name_first, name_last, position, organization, zip, enable_author_mode, prefix, suffix, address1, address2, city, state, state_abr, email_author, website_author) 
-                                  VALUES ($uid, '$escaped_first', '$escaped_last', '$escaped_position', '$escaped_org', '$escaped_zip', $enable_author_mode_int, '$escaped_prefix', '$escaped_suffix', '$escaped_address1', '$escaped_address2', '$escaped_city', '$escaped_state', '$escaped_state_abr', '$escaped_email_author', '$escaped_website_author')";
-
-                error_log("Edit Account Form Debug - Executing INSERT query");
-                $result_user_info = mysqli_query($conn, $sql_user_info);
-
-                if (!$result_user_info) {
-                    error_log("Edit Account Form Debug - INSERT failed: " . mysqli_error($conn));
-                    throw new Exception("Insert failed: " . mysqli_error($conn));
-                }
-            }
-
-            error_log("Edit Account Form Debug - Query executed successfully");
-        } catch (Exception $e) {
-            error_log("Edit Account Form Debug - Exception caught: " . $e->getMessage());
-            error_log("Edit Account Form Debug - Exception trace: " . $e->getTraceAsString());
+            upsertUserProfile((int)$uid, [
+                'name_first' => $name_first,
+                'name_last' => $name_last,
+                'position' => $position,
+                'organization' => $organization,
+                'zip' => $zip,
+                'enable_author_mode' => (int)$enable_author_mode,
+                'prefix' => $prefix,
+                'suffix' => $suffix,
+                'address1' => $address1,
+                'address2' => $address2,
+                'city' => $city,
+                'state' => $state,
+                'state_abr' => $state_abr,
+                'email_author' => $email_author,
+                'website_author' => $website_author,
+            ]);
+            error_log("Edit Account Form Debug - user_info upsert successful");
+        } catch (\Throwable $e) {
+            error_log("Edit Account Form Debug - user_info upsert failed: " . $e->getMessage());
             $_SESSION['sMsg'] = "Database error: " . $e->getMessage();
             $result_user_info = false; // Set to false to trigger error handling
         }
 
-        // Add error logging
-        if (!$result_user_info) {
-            error_log("Database error in edit_account_form.php");
-            error_log("Final author ID value: " . var_export($final_author_id, true));
-            error_log("Enable author mode value: " . var_export($enable_author_mode, true));
-        } else {
-            error_log("Database operation successful");
-        }
-
-        // NOTE: No stmt to close since we're using direct queries now
-
-        error_log("Edit Account Form Debug - About to check results");
         error_log("About to check results: result_users=" . var_export($result_users, true) . ", result_user_info=" . var_export($result_user_info, true));
 
         if ($result_users && $result_user_info) {
@@ -497,7 +381,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
             exit();
         } else {
             error_log("Error path: Database operation failed");
-            $_SESSION['sMsg'] = "Error updating account information: " . mysqli_error($conn);
+            if (empty($_SESSION['sMsg'])) {
+                $_SESSION['sMsg'] = "Error updating account information. Please try again.";
+            }
         }
     }
 }
