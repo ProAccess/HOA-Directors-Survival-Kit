@@ -9,6 +9,7 @@ session_start();
 
 // Include configuration and security
 require_once('../config.php');
+require_once(__DIR__ . '/email.php'); // send_app_email() helper
 
 // Debug logging
 error_log("📧 Submit Template - Session data: " . json_encode([
@@ -96,7 +97,7 @@ $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
 // Send email
-$success = mail($to, $subject, $message, $headers);
+$success = send_app_email($to, $subject, $message, $headers);
 
 if ($success) {
     // Log submission

@@ -2,6 +2,7 @@
 session_start();
 include_once("../docs_factory/config.php"); // Inlude globals;
 include_once("../docs_factory/utilities/secure.php"); // Inlude security functions;
+include_once("../docs_factory/utilities/email.php"); // send_app_email() helper
 include_once("../hoa_kit_db.php");
 require_once("../vendor/autoload.php");
 
@@ -26,7 +27,7 @@ if (!empty($_SESSION["resetpassword"])) {
 		$headers = '[From: ' . $noreply_email . ']'; // [Not working with this ISP]
 		// Mail them their key
 		$mailbody = "(Replies to this e-mail address are not serviced.)\n\nSomeone has asked to reset the password for '" . $site_name . ".' If this was you, please click the link below. (If it does not work, please paste it into your web browser address bar.)\n\n" . $pwrurl . "\n\nThanks,\nWeb administrator";
-		mail($email, "Password Reset - HOA Directors' Survival Kit", $mailbody, $headers);
+		send_app_email($email, "Password Reset - HOA Directors' Survival Kit", $mailbody, $headers);
 		//		echo "Your password recovery key has been sent to your e-mail address.";
 		//echo "<script type='text/javascript'>alert('tm: " . $tm . "');</script>";
 	}

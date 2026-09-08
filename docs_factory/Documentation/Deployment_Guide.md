@@ -93,8 +93,7 @@ does neither — the server block above defines `ssl_protocols`/`ssl_ciphers` in
 of including those (nonexistent) files.
 
 **Gotcha — ACME webroot validation vs. forced-HTTPS `.htaccess`:** if `.htaccess` force-
-redirects HTTP -> HTTPS for the production host, Certbot's own `/.well-known/acme-
-challenge/...` request gets redirected too, and fails with "Connection refused" (nothing
+redirects HTTP -> HTTPS for the production host, Certbot's own `/.well-known/acme- challenge/...` request gets redirected too, and fails with "Connection refused" (nothing
 is listening on 443 yet on a first-time cert request). The repo's `.htaccess` rule always
 exempts the ACME path first:
 
@@ -168,8 +167,7 @@ ssh root@<host> "cd /var/www/html && docker compose -f docker-compose.prod.yml u
 
 `rsync`'s `--exclude-from` does **not** support git-style `!` negation. For an exception
 (like syncing only `authorfiles/1/`), sync that subtree directly instead of trying to
-carve out an include/exclude rule against the whole-repo sync — an `--include=
-'docs_factory/authorfiles/1/***'` / `--exclude='docs_factory/authorfiles/***'` combo
+carve out an include/exclude rule against the whole-repo sync — an `--include= 'docs_factory/authorfiles/1/***'` / `--exclude='docs_factory/authorfiles/***'` combo
 looks right but silently syncs nothing: the parent directory `docs_factory/authorfiles/`
 itself never matches the narrow include pattern, so the broader exclude rule blocks
 rsync from ever recursing into `1/` in the first place, with no error. Use this instead:
@@ -250,6 +248,7 @@ take that snapshot before every change - it always tells you the true, current g
    ```bash
    php migrate.php diff /tmp/vps_schema.json
    ```
+
    This prints ready-to-paste SQL for anything local has that the VPS doesn't yet - new
    tables print their full `CREATE TABLE`, new/changed columns print a reconstructed
    `ALTER TABLE ... ADD/MODIFY COLUMN ...`. Nothing is written to disk or run against
@@ -259,8 +258,7 @@ take that snapshot before every change - it always tells you the true, current g
    hand-written statement).
 5. For each suggested statement, run `php migrate.php make <short_description>` - this
    finds the next correct number automatically and creates
-   `migrations/000N_<short_description>.sql` for you (no more manually checking `ls
-   migrations/` for the last number). Paste the one suggested statement into that file.
+   `migrations/000N_<short_description>.sql` for you (no more manually checking `ls migrations/` for the last number). Paste the one suggested statement into that file.
 
 **Manual alternative** (skip `dump-schema`/`diff` and write the file yourself):
 
@@ -337,8 +335,7 @@ take that snapshot before every change - it always tells you the true, current g
   instances of this: (1) `vendor/autoload.php` missing at runtime, because `vendor/` is
   correctly excluded from git/deploy.sh (meant to be a build artifact) but nothing ever
   runs `composer install` against the actual bind-mounted directory — fix by execing into
-  the running container and installing there: `docker compose -f docker-compose.prod.yml
-  exec web composer install --no-dev --optimize-autoloader` (re-run after any
+  the running container and installing there: `docker compose -f docker-compose.prod.yml exec web composer install --no-dev --optimize-autoloader` (re-run after any
   `composer.lock` change); (2) a stale `DB_HOST=db` value in the VPS's actual `.env`
   (copied from the dev `docker-compose.yml` pattern, which has its own `db` container) —
   prod has no such hostname, must be `127.0.0.1`. Changing `.env` requires

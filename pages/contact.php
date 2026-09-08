@@ -4,6 +4,7 @@ session_start();
 include_once("../docs_factory/config.php"); // Inlude globals;
 include_once("../hoa_kit_db.php");
 include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
+include_once("../docs_factory/utilities/email.php"); // send_app_email() helper
 $file_num_max = 4; // Max num of files to be attached
 $file_size_max_mb = 8; // Size limit
 $file_size_limit = $file_size_max_mb * 1000000;
@@ -112,7 +113,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $body .= "--$boundary--\n";
         $formError = $user_email_emsg . $user_name_emsg . $subject_emsg . $message_emsg . $attach_emsg;
         if (strlen($formError) == "") {
-            $sentMailResult = mail($service_email, $subject, $body, $headers);
+            $sentMailResult = send_app_email($service_email, $subject, $body, $headers);
             $attach_error = $f['error']; // get the error (if any)
             if ($sentMailResult == 1) {   // If message sent
                 if (strlen($filename) > 0) {

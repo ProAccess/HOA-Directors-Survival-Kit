@@ -31,6 +31,7 @@ if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
 require_once(__DIR__ . '/../config.php');
 require_once(__DIR__ . '/../../hoa_kit_db.php');
 require_once(__DIR__ . '/../../vendor/autoload.php');
+require_once(__DIR__ . '/email.php'); // send_app_email() helper
 
 use HOAKit\Db;
 
@@ -78,7 +79,7 @@ try {
     $headers .= 'X-Mailer: PHP/' . phpversion() . "\r\n";
     $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
-    $success = mail($admin_email, $subject, $message, $headers);
+    $success = send_app_email($admin_email, $subject, $message, $headers);
 
     if ($success) {
         error_log('✅ Self-publish notice sent to admin: ' . $publicationName . ' author=' . $authorEmail);

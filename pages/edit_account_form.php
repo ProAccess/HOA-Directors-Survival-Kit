@@ -13,6 +13,7 @@ include_once("../docs_factory/config.php"); // Include globals
 include_once("../hoa_kit_db.php");
 include_once("../docs_factory/utilities/secure.php"); // Include security functions
 include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
+include_once("../docs_factory/utilities/email.php"); // send_app_email() helper
 require_once("../vendor/autoload.php");
 
 use HOAKit\Db;
@@ -221,7 +222,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
             $subject = "Account Confirmation";
             $message = "Someone has requested either to open an account or to reset a password related to an account using this e-mail address: " . $login_email . " If this was you, please click here to confirm your account and reset your password: " . $reset_link . " Otherwise, you need not take any action.";
             $headers = "From: no-reply@" . $_SERVER['SERVER_NAME'];
-            mail($login_email, $subject, $message, $headers);
+            send_app_email($login_email, $subject, $message, $headers);
         } else if (empty($password1_err) && empty($password2_err) && empty($captcha_err)) {
             // Create new user account
             $hash = genHash($password1, $login_email);
@@ -272,9 +273,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
                 $_SESSION['user_name'] = trim($name_first . ' ' . $name_last);
                 $_SESSION['last_activity'] = time();
 
-                // Send the newly-registered (now logged-in) user straight to their editable
-                // profile, not back to the registration form or the main app homepage.
-                header("Location: /pages/edit_account_form.php");
+                // Send the newly-registered (now logged-in) user to the main app.
+                header("Location: /pages/profiler_form.php");
                 exit;
             } catch (\Throwable $e) {
                 error_log("Registration: FAILED creating account for email=$login_email - Error: " . $e->getMessage());

@@ -163,3 +163,18 @@
         </div>
     </nav>
 </header>
+<?php if (!empty($_SESSION['dev_simulated_emails'])): ?>
+    <div class="container-fluid" style="padding-top: 10px;">
+        <?php foreach ($_SESSION['dev_simulated_emails'] as $simulatedEmail): ?>
+            <div class="alert alert-info alert-dismissible" style="font-family: monospace; font-size: 0.85em; white-space: pre-wrap;">
+                <button type="button" class="close" data-dismiss="alert">&times;</button>
+                <strong>&#128231; Dev mode - email simulated, not actually sent:</strong><br>
+                <strong>To:</strong> <?php echo htmlspecialchars($simulatedEmail['to']); ?><br>
+                <strong>Subject:</strong> <?php echo htmlspecialchars($simulatedEmail['subject']); ?><br>
+                <strong>Body:</strong><br><?php echo htmlspecialchars($simulatedEmail['body']); ?>
+            </div>
+        <?php endforeach; ?>
+    </div>
+    <?php unset($_SESSION['dev_simulated_emails']); // Show once, then clear 
+    ?>
+<?php endif; ?>

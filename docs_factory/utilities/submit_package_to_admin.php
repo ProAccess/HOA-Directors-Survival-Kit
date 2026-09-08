@@ -28,6 +28,7 @@ if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
 }
 
 require_once(__DIR__ . '/../config.php');
+require_once(__DIR__ . '/email.php'); // send_app_email() helper
 
 ob_end_clean();
 
@@ -90,7 +91,7 @@ try {
     $message .= chunk_split(base64_encode($fileContents)) . "\r\n";
     $message .= "--{$boundary}--\r\n";
 
-    $success = mail($destination, $subject, $message, implode("\r\n", $headers));
+    $success = send_app_email($destination, $subject, $message, implode("\r\n", $headers));
 
     if ($success) {
         error_log('✅ Package submission email sent to admin: ' . $destination . ' template=' . $templateName . ' author=' . $authorEmail);
