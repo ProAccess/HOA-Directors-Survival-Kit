@@ -12,12 +12,6 @@ The two published guides (Authors Guide, Administrators Guide) are **not** in th
 They live directly in the `HOA_Directors_Survival_Kit` author template, which is their single
 source of truth — see "The Two Published Guides" below.
 
-* **Deployment_Guide.md** — Engineering reference for deploying and administering the
-  production server (architecture decision and *why*, day-one setup, routine deploys,
-  backups, troubleshooting). Update in place; it is not a change log. The step-by-step,
-  non-technical version of the same process — what an administrator without a software
-  background actually types — lives in the published Administrators Guide appendix
-  (`HOA_Directors_Survival_Kit/appendices/Server_Deployment_Guide.md`); keep both in sync.
 * **internal/** — Never published: deployment specs, schemas, and implementation notes.
 * **AI_Jurisdiction_Context_Engine_Rollout/** — Developer workbench **data**, not documentation: research queues, batch manifests, prompt packs, source registers, verification reports. Read and written by `legal_maint.php`,   `admin_legal_packages.php`, and several CLI utilities, which hardcode this path — do not move or archive it.
 * **Template_Expression_QA/** — Regression fixtures for template expression evaluation (for example,   `ifThenElse`).
@@ -49,13 +43,16 @@ other guide — without renaming anything.
   + `Rollout_Workflow.md`,  `Utility_Inventory.md`,  `Cross_Jurisdiction_Access_Strategy.md` — How to populate and expand jurisdiction coverage, and the CLI utilities that support it.
   + `Topic_Subtopic_Taxonomy_Guide.md`,  `Verify_Source_Process_Guide.md`,  `Composition_Tier_Implementation_Guide.md` — Deep-dive companions to the Technical Guide and Context Entries User Guide.
   + `Architecture_Diagrams.md` — Rendered illustrations for the Technical Guide and Composition Tier Implementation Guide.
+  + `Server_Deployment_Guide.md` — Cookbook-style production deployment/ops guide for administrators without a technical background.
+  + `Server_Deployment_Technical_Reference.md` — Engineering companion to the above: architecture decisions, TLS setup, database migrations, troubleshooting. Update both together when the deployment process changes.
 * **sections/author/** — Authors Guide chapters:
   + `App_User_Guide.md` — The main manual for operating the app.
   + `AI_Phase0_Operator_Runbook.md` — Checklist for verifying AI Phase 0 configuration and connectivity.
   + `Cover_Normal_Mode.md`,  `Cover_Author_Mode.md`,  `Cover_System_Internal_Reference.md` — Cover subsystem: end-user guides for both modes, plus an internal troubleshooting reference.
   + `Context_Entries_User_Guide.md`,  `Technical_Guide_Excerpt.md` — Shared with the Administrators Guide.
   + `Jurisdiction_Author_System_Layers.md` — Visual map of legal authority layers and author/system workflow layers, for new contributors.
-* **appendices/** — `Server_Deployment_Guide.md`: cookbook-style production deployment/ops guide for administrators without a technical background, shared with the Administrators Guide.
+* **appendices/** — Currently empty of active chapters (the deployment cookbook moved to
+  `sections/admin/` — see above).
 * **reference-rollout/** — California source-path references published alongside the Administrators Guide.
 * **diagrams/** — Editable `.drawio` sources for the images shown in `Architecture_Diagrams.md`. Re-export after editing:
 

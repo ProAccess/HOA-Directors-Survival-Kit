@@ -1,17 +1,14 @@
-# Deployment Guide
+# Server Deployment Technical Reference
 
-Current, authoritative **engineering** reference for deploying and administering the HOA
-Directors' Survival Kit on a production server. This is a plain reference, not a change
-log — update it in place as the setup evolves rather than appending dated notes.
+This chapter is the engineering reference for deploying and administering the HOA
+Directors' Survival Kit on a production server: the architecture decisions behind the
+setup, and the commands/gotchas a developer needs for anything beyond the basic
+copy-paste steps. It is a living reference, not a change log — update it in place as the
+setup evolves rather than appending dated notes.
 
-For the non-technical, step-by-step version an administrator without a software
-background can follow directly, see the published Administrators Guide appendix:
-`docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/appendices/Server_Deployment_Guide.md`.
-Keep both in sync when the deployment process changes — this file explains *why*, that
-appendix explains *what to type*.
-
-For the history of how this decision was reached, see
-`Construction_Notes/2026-08-05_deployment_prep_plan.md`.
+> Looking for plain-language, copy-paste steps instead? See the companion
+> [Server Deployment Guide](Server_Deployment_Guide.md) — that chapter explains *what to
+> type*, this one explains *why*. Keep both in sync when the deployment process changes.
 
 ## Architecture Decision
 
@@ -93,7 +90,8 @@ does neither — the server block above defines `ssl_protocols`/`ssl_ciphers` in
 of including those (nonexistent) files.
 
 **Gotcha — ACME webroot validation vs. forced-HTTPS `.htaccess`:** if `.htaccess` force-
-redirects HTTP -> HTTPS for the production host, Certbot's own `/.well-known/acme- challenge/...` request gets redirected too, and fails with "Connection refused" (nothing
+redirects HTTP -> HTTPS for the production host, Certbot's own `/.well-known/acme-
+challenge/...` request gets redirected too, and fails with "Connection refused" (nothing
 is listening on 443 yet on a first-time cert request). The repo's `.htaccess` rule always
 exempts the ACME path first:
 
@@ -162,12 +160,21 @@ ssh root@<host> "cd /var/www/html && docker compose -f docker-compose.prod.yml u
 
 - `docs_factory/userfiles/` — per-association user data
 - `docs_factory/publications/` — server-side author-published templates
-- `docs_factory/authorfiles/` — author template working copies (run a second, targeted`rsync` for `authorfiles/1/`, the canonical template library, when that content changes)
+- `docs_factory/authorfiles/` — author template working copies (run a second, targeted
+  `rsync` for `authorfiles/1/`, the canonical template library, when that content changes)
 - `.env`, `certs/`, `node_modules/`, `vendor/` (server installs its own via Composer)
+
+Also note: `deploy.sh` runs `rsync` with `--delete` but not `--delete-excluded`. Anything
+deleted from the local repo (and not covered by an exclude rule) gets deleted on the
+server too on the next deploy — including anything hand-created directly on the server
+outside the excluded paths (a stray file dropped straight into `/var/www/html` for a
+quick test will vanish on the next deploy). Always run `--dry-run` first if unsure what a
+deploy will remove.
 
 `rsync`'s `--exclude-from` does **not** support git-style `!` negation. For an exception
 (like syncing only `authorfiles/1/`), sync that subtree directly instead of trying to
-carve out an include/exclude rule against the whole-repo sync — an `--include= 'docs_factory/authorfiles/1/***'` / `--exclude='docs_factory/authorfiles/***'` combo
+carve out an include/exclude rule against the whole-repo sync — an `--include=
+'docs_factory/authorfiles/1/***'` / `--exclude='docs_factory/authorfiles/***'` combo
 looks right but silently syncs nothing: the parent directory `docs_factory/authorfiles/`
 itself never matches the narrow include pattern, so the broader exclude rule blocks
 rsync from ever recursing into `1/` in the first place, with no error. Use this instead:
@@ -225,72 +232,26 @@ mysql -u hoa_kit_user -p hoa_kit -e "SHOW TABLES;"   # verify
 ## Ongoing Schema Changes (Migrations)
 
 The one-time setup above seeds a whole database snapshot. For every schema change made
-*after* that (a new column, table, index, etc. - discovered on local MAMP dev, where
+*after* that (a new column, table, index, etc. — discovered on local MAMP dev, where
 `ALTER TABLE` was historically run by hand with nothing tracking what had been applied
-where), use `migrate.php` at the repo root instead of hand-editing each environment.
-
-**Recommended: compare local's live schema directly against the VPS's live schema.**
-
-Comparing against the *other environment's actual current schema* is more reliable than
-comparing against a point-in-time snapshot, because it doesn't depend on remembering to
-take that snapshot before every change - it always tells you the true, current gap.
+where), use `migrate.php` at the repo root instead of hand-editing each environment:
 
 1. Make the change locally (e.g. `ALTER TABLE ...`) and confirm the app works.
-2. On the VPS, dump its current schema to a file:
-   ```bash
-   docker compose -f docker-compose.prod.yml exec web php migrate.php dump-schema /tmp/vps_schema.json
-   ```
-3. Copy that file to your local machine:
-   ```bash
-   scp root@<host>:/tmp/vps_schema.json /tmp/vps_schema.json
-   ```
-4. On local, diff your live schema (which already has the change) against it:
-   ```bash
-   php migrate.php diff /tmp/vps_schema.json
-   ```
-
-   This prints ready-to-paste SQL for anything local has that the VPS doesn't yet - new
-   tables print their full `CREATE TABLE`, new/changed columns print a reconstructed
-   `ALTER TABLE ... ADD/MODIFY COLUMN ...`. Nothing is written to disk or run against
-   either database by this command - review the suggested SQL before using it, especially
-   for `MODIFY COLUMN` (flagged for extra review) or a dropped column/table (only a
-   warning is printed, no SQL is suggested, since removing something needs a deliberate,
-   hand-written statement).
-5. For each suggested statement, run `php migrate.php make <short_description>` - this
-   finds the next correct number automatically and creates
-   `migrations/000N_<short_description>.sql` for you (no more manually checking `ls migrations/` for the last number). Paste the one suggested statement into that file.
-
-**Manual alternative** (skip `dump-schema`/`diff` and write the file yourself):
-
-1. Make the change locally (e.g. `ALTER TABLE ...`) and confirm the app works.
-2. Write that same change into a new file in `/migrations/`:
-   - **Find the next number.** List the folder (`ls migrations/`) and look at the highest
-     existing prefix. If the last file is `0001_add_users_is_suspended.sql`, your new file
-     starts with `0002_`.
-   - **Name it `000N_short_description.sql`** (lowercase, underscores, no spaces) - the
-     number controls the order files are applied in, so it must sort after every existing
-     file.
-   - **Put exactly one SQL statement in the file** - the same statement you already ran by
-     hand locally, ending in a semicolon. Example, `migrations/0002_add_users_is_suspended.sql`:
-     ```sql
-     ALTER TABLE users ADD COLUMN is_suspended TINYINT(1) NOT NULL DEFAULT 0;
-     ```
-   - **Never put more than one statement in a file.** If a change needs two `ALTER TABLE`
-     statements, that's two migration files (`0002_...sql`, `0003_...sql`), not one file
-     with a semicolon in the middle. MySQL/InnoDB DDL (`ALTER`/`CREATE`/`DROP TABLE`)
-     auto-commits and can't be rolled back, so keeping each file to one focused,
-     independently-safe change limits the damage if one step ever fails partway.
-3. Run `php migrate.php apply` locally - this both verifies the file's SQL is correct and
+2. Add it as a new file in `/migrations/`, one SQL statement per file, named with an
+   incrementing zero-padded prefix so filename order = apply order (e.g.
+   `0002_add_something.sql`). MySQL/InnoDB DDL auto-commits and can't be rolled back, so
+   keep each migration to one focused change.
+3. Run `php migrate.php apply` locally — this both verifies the file's SQL is correct and
    records it in a `schema_migrations` table so it won't be re-applied.
-4. Commit the migration file(s), deploy the code as usual (`deploy.sh`), then run the same
+4. Commit the migration file, deploy the code as usual (`deploy.sh`), then run the same
    command against the VPS so its schema catches up:
    ```bash
    docker compose -f docker-compose.prod.yml exec web php migrate.php apply
    ```
 5. `php migrate.php status` (either environment) lists applied vs. pending migrations
-   without changing anything - the Site Administration dashboard (`pages/admin.php`) also
+   without changing anything — the Site Administration dashboard (`pages/admin.php`) also
    shows this same read-only status under "Database Migrations". Applying is intentionally
-   NOT a button on that page - it stays a deliberate CLI step run by a developer on each
+   NOT a button on that page — it stays a deliberate CLI step run by a developer on each
    environment, so a production schema change is never one accidental web click away.
 
 ## Backups
@@ -335,7 +296,8 @@ take that snapshot before every change - it always tells you the true, current g
   instances of this: (1) `vendor/autoload.php` missing at runtime, because `vendor/` is
   correctly excluded from git/deploy.sh (meant to be a build artifact) but nothing ever
   runs `composer install` against the actual bind-mounted directory — fix by execing into
-  the running container and installing there: `docker compose -f docker-compose.prod.yml exec web composer install --no-dev --optimize-autoloader` (re-run after any
+  the running container and installing there: `docker compose -f docker-compose.prod.yml
+  exec web composer install --no-dev --optimize-autoloader` (re-run after any
   `composer.lock` change); (2) a stale `DB_HOST=db` value in the VPS's actual `.env`
   (copied from the dev `docker-compose.yml` pattern, which has its own `db` container) —
   prod has no such hostname, must be `127.0.0.1`. Changing `.env` requires
@@ -351,10 +313,3 @@ take that snapshot before every change - it always tells you the true, current g
   config change.
 - **Backups are not yet automated.** The schedule above is a recommendation, not an
   implemented cron job.
-
-## Related Documents
-
-- `Construction_Notes/2026-08-05_deployment_prep_plan.md` — historical log of the audit,
-  cleanup, and hardening work that led to this setup (hardcoded paths removed, `.htaccess`
-  deny rules, dev-artifact cleanup, `.gitignore`/`deploy-exclude.txt` decisions). Read for
-  *why* a given safeguard exists; this guide is the *current state* reference.

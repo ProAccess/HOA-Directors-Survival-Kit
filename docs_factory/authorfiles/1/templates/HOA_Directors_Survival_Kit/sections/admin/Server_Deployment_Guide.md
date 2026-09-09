@@ -1,12 +1,16 @@
-# Appendix: Deploying and Running the Server (Cookbook)
+# Server Deployment Guide (Cookbook)
 
-This appendix is written for an administrator who does **not** have a technical or
+This chapter is written for an administrator who does **not** have a technical or
 software background. You do not need to understand *why* each step works — just follow
 them in order. Any command shown in a gray box is meant to be copied and pasted exactly
 as written, except where a word is described as something you should replace (like a
 website address or a password).
 
-If a term here is unfamiliar, check the glossary at the end of this appendix before
+> Looking for the engineering rationale instead — architecture decisions, TLS internals,
+> the migration tool, deep troubleshooting? See the companion
+> [Server Deployment Technical Reference](Server_Deployment_Technical_Reference.md).
+
+If a term here is unfamiliar, check the glossary at the end of this chapter before
 skipping ahead.
 
 ## What This App Needs to Run
@@ -15,7 +19,7 @@ This app is not just a folder of web pages — it also needs a few specialized p
 installed on the server to create PDF and Word documents. Installing those programs by
 hand, one at a time, is easy to get wrong. Instead, this app comes with a **recipe** that
 installs everything it needs automatically, in one step. That recipe is called a "Docker
-image," and following this appendix is mostly a matter of running that recipe and telling
+image," and following this chapter is mostly a matter of running that recipe and telling
 it to start.
 
 ## One-Time Setup (a brand-new server)
@@ -180,7 +184,9 @@ ls -la /var/www/html/docs_factory/userfiles /var/www/html/docs_factory/authorfil
 
 - **The app currently runs on one server only.** If usage grows to the point that one
   server isn't enough, moving member files to shared storage has to happen first — this
-  is a real project for a developer, not a quick setting change.
+  is a real project for a developer, not a quick setting change. See "Known Limitations"
+  in the [Server Deployment Technical Reference](Server_Deployment_Technical_Reference.md)
+  for the full picture.
 
 ## Glossary
 

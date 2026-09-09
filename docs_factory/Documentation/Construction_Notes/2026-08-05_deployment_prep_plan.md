@@ -3,9 +3,10 @@
 Date: 2026-08-05
 
 > For the current, non-chronological reference (architecture, day-to-day deploy steps,
-> backups, troubleshooting), see `../Deployment_Guide.md`. This file is the historical log
-> of how that setup was reached — update `Deployment_Guide.md` for current state, keep
-> appending here only for further historical record.
+> backups, troubleshooting), see the published Administrators Guide chapter
+> `docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Technical_Reference.md`.
+> This file is the historical log of how that setup was reached — update that chapter for
+> current state, keep appending here only for further historical record.
 
 ## Purpose
 

@@ -82,7 +82,7 @@ if ($command === 'make') {
         fwrite(STDERR, "$newFile already exists.\n");
         exit(1);
     }
-    file_put_contents($newFile, "-- One SQL statement only. See Deployment_Guide.md \"Ongoing Schema Changes\".\n");
+    file_put_contents($newFile, "-- One SQL statement only. See Server_Deployment_Technical_Reference.md \"Ongoing Schema Changes\".\n");
     echo "Created " . basename($newFile) . " - edit it, then run: php migrate.php apply\n";
     exit(0);
 }

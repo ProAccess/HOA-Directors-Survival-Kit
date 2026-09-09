@@ -1,4 +1,4 @@
-# Production profile for a single-VPS deployment (see docs_factory/Documentation/Deployment_Guide.md).
+# Production profile for a single-VPS deployment (see docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Technical_Reference.md).
 #
 # Differs from the dev docker-compose.yml on purpose:
 # - No `db` service: the VPS already runs native MySQL 8.0 on 127.0.0.1:3306;

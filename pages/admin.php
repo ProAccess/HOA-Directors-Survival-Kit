@@ -769,7 +769,7 @@ $stats = $dashboard->getStatistics();
                     <p class="text-muted" style="font-size:0.88em">
                         Status only - applying a migration is a deliberate command-line step
                         (<code>php migrate.php apply</code>) run by a developer on each environment,
-                        never triggered from this page. See <code>Deployment_Guide.md</code>
+                        never triggered from this page. See <code>Server_Deployment_Technical_Reference.md</code>
                         "Ongoing Schema Changes" for the full workflow.
                     </p>
                     <?php if (empty($migration_pending)): ?>
