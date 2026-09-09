@@ -1,43 +1,73 @@
 {
     "value": {
-        "saved_at": "2026-09-06T23:06:43.911Z",
+        "saved_at": "2026-09-09T02:42:14.086Z",
         "data": {
             "ok": true,
             "layer": "system",
             "minimum_confidence": 0.75,
             "run_status": "completed",
-            "processed": 3,
-            "total_requested": 3,
-            "topics_used": 3,
-            "topics_available": 3,
+            "processed": 5,
+            "total_requested": 5,
+            "topics_used": 5,
+            "topics_available": 5,
             "topics_truncated": 0,
             "summary": {
-                "requested": 3,
+                "requested": 5,
                 "admitted": 0,
-                "needs_review": 1,
-                "blocked": 0,
-                "no_authority_found": 2,
+                "needs_review": 4,
+                "blocked": 1,
+                "no_authority_found": 0,
                 "request_errors": 0
             },
             "outcomes": [
                 {
                     "jurisdiction": "us/al",
-                    "topic_key": "architectural/appeal_rights",
-                    "status": "no_authority_found",
-                    "fallback_recommendation": "use_local",
+                    "topic_key": "assessments/general_and_notices",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
+                    "status": "needs_review",
+                    "citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, Assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7 35-20-1 et seq.",
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
+                    "notes": "Section 35-8A-315 governs adoption of a budget and levy of periodic and special common expense assessments for condominium associations created after Jan. 1, 1991; Alabama has no comprehensive assessment statute for non-condominium HOAs, whose assessment purposes, notice, and increase procedures are set by the recorded declaration and bylaws under Ala. Code \u00a7 35-20-1 et seq.",
+                    "confidence": 0.6,
                     "reasons": [
-                        "Alabama's Homeowners' Association Act (Ala. Code tit. 35, ch. 20) and the Alabama Uniform Condominium Act (Ala. Code tit. 35, ch. 8A) do not establish member appeal procedures for architectural review denials; such rights arise from the declaration, bylaws, and architectural guidelines, subject to common-law reasonableness and good-faith review by Alabama courts. No specific statutory or regulatory authority on point was identified."
-                    ]
+                        "AI confidence is below the automatic-admission threshold."
+                    ],
+                    "fallback_recommendation": "use_local"
                 },
                 {
                     "jurisdiction": "us/al",
-                    "topic_key": "architectural/approval_authority",
+                    "topic_key": "assessments/regular_assessment_procedures",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
                     "status": "needs_review",
-                    "citation": "Ala. Code \u00a7 35-8A-302 (Alabama Uniform Condominium Act, powers of unit owners' association); Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302",
-                    "notes": "Alabama has no statute expressly creating architectural review committee authority for HOAs; for condominiums, association powers (including adopting and enforcing rules) come from \u00a7 35-8A-302, and for non-condominium HOAs the Homeowners' Association Act governs formation and general operation while architectural approval authority derives from the recorded declaration and covenants.",
+                    "citation": "Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-13; Alabama Uniform Condominium Act, Ala. Code \u00a7 35-8A-315 (assessments for common expenses, condominiums)",
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-1",
+                    "notes": "Alabama's HOA Act governs non-condominium homeowners associations but does not prescribe a general annual assessment procedure, percentage cap on dues increases, or member-vote trigger; assessment authority and budget/increase approval come from the recorded declaration and bylaws. For condominiums, Ala. Code \u00a7 35-8A-315 sets the statutory framework for common expense assessments. Verify exact section numbers and current text on the official Code of Alabama site before relying on them.",
+                    "confidence": 0.55,
+                    "reasons": [
+                        "AI confidence is below the automatic-admission threshold.",
+                        "The fetched official section text does not appear to address this topic: The fetched text is only Ala. Code \u00a7 35-20-1, the short-title provision naming the Alabama Homeowners' Association Act; it contains no content on regular assessment authority, procedures, increase limits, or member-vote triggers (which would appear in provisions such as \u00a7 35-8A-315)."
+                    ],
+                    "fallback_recommendation": "use_local"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-12 (Alabama Homeowners' Association Act, assessments and liens); see also Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act, assessments for common expenses)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
+                    "status": "blocked",
+                    "citation": "Ala. Code \u00a7\u00a7 35-20-1 to 35-20-13 (Alabama Homeowners' Association Act); see also Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act, assessments for common expenses)",
+                    "url": "",
+                    "notes": "Alabama's Homeowners' Association Act governs HOAs formed or electing coverage under it and addresses assessment liens, but it does not prescribe special assessment procedures, dollar limits, or member-vote triggers; those come from the declaration and bylaws. Condominium associations follow the Uniform Condominium Act's common expense assessment rules. Exact section text should be verified in the official code.",
                     "confidence": 0.45,
                     "reasons": [
+                        "Source web address is missing.",
+                        "Invalid web address.",
+                        "Source does not appear to use an official government or legislative website.",
                         "AI confidence is below the automatic-admission threshold.",
                         "AI identified this source as uncertain."
                     ],
@@ -45,12 +75,34 @@
                 },
                 {
                     "jurisdiction": "us/al",
-                    "topic_key": "architectural/decision_timeline",
-                    "status": "no_authority_found",
-                    "fallback_recommendation": "use_local",
+                    "topic_key": "rules/amendment_procedures",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-11 (Alabama Homeowners' Association Act, declaration amendment); see also Ala. Code \u00a7 10A-3-2.09 (nonprofit corporation bylaw amendment)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
+                    "status": "needs_review",
+                    "citation": "Ala. Code \u00a7 35-8A-302(a)(1) (Alabama Uniform Condominium Act of 1991); see also Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act)",
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302",
+                    "notes": "For condominiums, \u00a7 35-8A-302(a)(1) empowers the association to adopt and amend bylaws, rules, and regulations, subject to the declaration; \u00a7 35-8A-303 governs board action and meeting/notice requirements. Alabama's Homeowners' Association Act (\u00a7 35-20-1 et seq.) addresses declarations and amendments but prescribes no detailed operating-rule adoption procedure, so the recorded declaration and bylaws control for non-condominium HOAs.",
+                    "confidence": 0.62,
                     "reasons": [
-                        "Alabama's Homeowners' Association Act (Ala. Code tit. 35, ch. 20) and the Alabama Uniform Condominium Act do not prescribe a deadline for architectural review committees to act on owner submissions; such timeframes are typically set by the declaration, bylaws, or architectural guidelines."
-                    ]
+                        "AI confidence is below the automatic-admission threshold."
+                    ],
+                    "fallback_recommendation": "use_local"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "rules/enforcement_consistency",
+                    "registered": false,
+                    "status": "needs_review",
+                    "citation": "Ala. Code \u00a7 35-8A-303 (Alabama Uniform Condominium Act of 1991, board duty of good faith and ordinary care); see also Ala. Code \u00a7\u00a7 35-20-1 to 35-20-17 (Alabama Homeowners' Association Act)",
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-303",
+                    "notes": "Alabama has no statute expressly requiring uniform, non-arbitrary rule enforcement by HOAs; the Homeowners' Association Act (Ala. Code ch. 35-20) governs declarations and association authority, while \u00a7 35-8A-303 imposes good-faith/ordinary-care duties on condominium boards. Consistency obligations otherwise arise from the governing documents and Alabama case law applying reasonableness and good-faith standards to covenant enforcement.",
+                    "confidence": 0.42,
+                    "reasons": [
+                        "AI confidence is below the automatic-admission threshold.",
+                        "AI identified this source as uncertain."
+                    ],
+                    "fallback_recommendation": "manual_review_required"
                 }
             ]
         },
@@ -58,10 +110,12 @@
             "us/al"
         ],
         "topic_keys": [
-            "architectural/appeal_rights",
-            "architectural/approval_authority",
-            "architectural/decision_timeline"
+            "assessments/general_and_notices",
+            "assessments/regular_assessment_procedures",
+            "assessments/special_assessment_procedures",
+            "rules/amendment_procedures",
+            "rules/enforcement_consistency"
         ]
     },
-    "updated_at": "2026-09-06T16:06:43-07:00"
+    "updated_at": "2026-09-08T19:42:14-07:00"
 }

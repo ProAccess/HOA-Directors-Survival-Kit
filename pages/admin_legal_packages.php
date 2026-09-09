@@ -1590,9 +1590,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         <strong id="findSourcesHeading" title="Ask AI to locate likely official legal sources for selected jurisdictions and topics. Qualified results are saved automatically; reviewable results need your decision.">Search for Official Sources</strong>
                                     </div>
                                     <small class="text-muted d-block mt-1">Use this to find jurisdiction statutes, regulations, court decisions, or official guidance for topics, enabling jurisdiction-aligned customization.</small>
-                                    <button type="button" id="btnRestoreSourceDiscoveryResult" class="btn btn-link btn-sm p-0 align-baseline" style="display:none" title="Reopen the most recent official-source search results saved in this browser.">
-                                        Show last source search
-                                    </button>
                                     <div class="d-flex flex-wrap align-items-start mt-2" style="gap:8px">
                                         <div style="min-width:0;flex:0 1 auto">
                                             <label class="mb-1"><strong>Jurisdictions:</strong></label>
@@ -1645,7 +1642,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     </details>
                                     <div class="d-flex flex-wrap align-items-center mt-2" style="gap:8px">
                                         <button type="button" class="btn btn-sm btn-success" id="btnFindProposedSources" title="Ask AI to find likely official sources for the selected jurisdictions and topics.">
-                                            <i class="fa fa-search"></i> Search for Official Sources
+                                            <i class="fa fa-search"></i> New Search for Official Sources
+                                        </button>
+                                        <button type="button" id="btnRestoreSourceDiscoveryResult" class="btn btn-sm btn-primary" style="display:none" title="Reopen the most recent official-source search results saved in this browser.">
+                                            Show Last Source Search
                                         </button>
                                         <span id="sourceDiscoveryStatus" class="text-muted" style="font-size:0.84em"></span>
                                     </div>
@@ -2911,6 +2911,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD = <?php echo json_encode((int)($legal_check_auto_apply['previous_text_short_threshold'] ?? 5)); ?>;
         const JURISDICTION_ALIGNMENT_THRESHOLDS = <?php echo json_encode($jurisdiction_alignment_indicator ?? [], JSON_UNESCAPED_SLASHES); ?>;
         const REFERENCE_PREVIEW_TARGET_ANCHOR_PX = <?php echo json_encode((int)($reference_preview_target_anchor_px ?? 200)); ?>;
+        const SOURCE_DISCOVERY_RECENT_SEARCH_REUSE_WINDOW_HOURS = <?php echo json_encode((int)($source_discovery_policy['recent_search_reuse_window_hours'] ?? 24)); ?>;
         let _activeReferencePreview = null;
         let _activeDependencyLinkKey = '';
         let _previewJurisdiction = '';
@@ -5175,6 +5176,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<div class="d-flex align-items-center lp-source-toggle" style="gap:8px;flex:1;cursor:pointer" title="Show or hide this source\'s verification results." onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">' +
                     '<i class="fa source-caret fa-caret-right"></i>' +
                     '<strong>' + escapeHtml(s.citation) + '</strong>' +
+                    (String(s.admission_status || '') === 'rejected' ? ' <span class="badge badge-danger">Rejected</span>' : '') +
                     '</div>' +
                     '</div>' +
                     '<div id="' + formId + '-view">' +
@@ -5207,39 +5209,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : (verifiedToday ? '<i class="fa fa-check-circle"></i> Verified today' : '<i class="fa fa-robot"></i> Verify source relevance')) + '</button>' +
                     '<button type="button" class="btn btn-sm btn-outline-success" ' + (disableMarkReviewedButton ? 'disabled ' : '') + 'title="' + verifySourceTitle + '" ' +
                     'onclick="_srcMarkVerified(\'' + jKey + '\',' + i + ')"><i class="fa fa-check"></i> ' + verifySourceLabel + '</button>' +
-                    '<button type="button" class="btn btn-sm btn-outline-primary" title="Edit this source citation, URL, or notes. Saving changes will re-enable manual verification for this source in the current session." ' +
-                    'onclick="_srcStartEdit(\'' + jKey + '\',' + i + ')"><i class="fa fa-edit"></i> Edit</button>' +
+                    '<button type="button" class="btn btn-sm btn-outline-primary" title="Review this source\'s citation, URL, notes, and discovery details; reject part or all of it if no longer suitable." ' +
+                    'onclick="_openAcceptedSourceReview(\'' + jKey + '\',' + i + ')"><i class="fa fa-search"></i> Review</button>' +
                     '<button type="button" class="btn btn-sm btn-outline-danger" title="Delete this source from this jurisdiction\'s rules file. This cannot be undone from the current screen." ' +
                     'onclick="_srcDelete(\'' + jKey + '\',' + i + ')"><i class="fa fa-trash"></i></button>' +
                     '</div></div></div>' +
-                    '<div id="' + formId + '-edit" style="display:none;margin-top:8px">' +
-                    '<div class="d-flex justify-content-end mb-2" style="gap:6px">' +
-                    '<button type="button" class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">Cancel</button>' +
-                    '<button type="button" class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
-                    '<i class="fa fa-save"></i> Save</button>' +
-                    '</div>' +
-                    '<div class="form-group mb-2">' +
-                    '<label style="font-size:0.82em;font-weight:600">Citation <span class="text-danger">*</span></label>' +
-                    '<input type="text" class="form-control form-control-sm" id="' + formId + '-citation" value="' +
-                    escapeHtml(s.citation) + '" placeholder="Full citation text">' +
-                    '</div>' +
-                    '<div class="form-group mb-2">' +
-                    '<label style="font-size:0.82em;font-weight:600">URL <small class="text-muted">(optional)</small></label>' +
-                    '<input type="url" class="form-control form-control-sm" id="' + formId + '-url" value="' +
-                    escapeHtml(s.url || '') + '" placeholder="https://…">' +
-                    '</div>' +
-                    '<div class="form-group mb-2">' +
-                    '<label style="font-size:0.82em;font-weight:600">Notes <small class="text-muted">(optional)</small></label>' +
-                    '<input type="text" class="form-control form-control-sm" id="' + formId + '-notes" value="' +
-                    escapeHtml(s.notes || '') + '" placeholder="Scope, conditions…">' +
-                    '</div>' +
-                    '<div class="d-flex" style="gap:6px">' +
-                    '<button type="button" class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">' +
-                    'Cancel</button>' +
-                    '<button type="button" class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
-                    '<i class="fa fa-save"></i> Save</button>' +
-                    '</div></div>' +
-                    '</div>' +
                     '<div id="' + formId + '-results" style="display:none;margin-top:8px;margin-left:10pt;padding-left:10pt;padding-bottom:8px;border-bottom:1px solid #000"></div>' +
                     '</div>';
             });
@@ -5484,45 +5458,125 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             await _srcPersist(jKey);
         }
 
-        function _srcStartEdit(jKey, i) {
-            const formId = 'src-' + _safeId(jKey) + '-' + i;
-            document.getElementById(formId + '-view').style.display = 'none';
-            document.getElementById(formId + '-edit').style.display = 'block';
-            document.getElementById(formId + '-citation').focus();
-        }
-
-        function _srcCancelEdit(jKey, i) {
-            const formId = 'src-' + _safeId(jKey) + '-' + i;
-            document.getElementById(formId + '-edit').style.display = 'none';
-            document.getElementById(formId + '-view').style.display = 'block';
-        }
-
-        async function _srcSaveEdit(jKey, i) {
-            const formId = 'src-' + _safeId(jKey) + '-' + i;
-            const citation = (document.getElementById(formId + '-citation').value || '').trim();
-            if (!citation) {
-                alert('Citation is required.');
-                return;
-            }
+        function _openAcceptedSourceReview(jKey, index) {
             const state = _srcAccordionState[jKey];
-            const prior = Object.assign({}, state.sources[i] || {});
-            const updatedUrl = (document.getElementById(formId + '-url').value || '').trim();
-            const updatedNotes = (document.getElementById(formId + '-notes').value || '').trim();
+            const s = state && Array.isArray(state.sources) ? state.sources[index] : null;
+            if (!s) return false;
+            const topicKeys = Array.isArray(s.topic_keys) ? s.topic_keys.filter(Boolean) : [];
+            _activeSourceDiscoveryProposal = {
+                mode: 'accepted',
+                jurisdiction: jKey,
+                layer: document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system',
+                sourceIndex: index,
+                topicKeys,
+                topicDiscovery: (s.topic_discovery && typeof s.topic_discovery === 'object') ? s.topic_discovery : {},
+                citation: String(s.citation || ''),
+                url: String(s.url || ''),
+                notes: String(s.notes || ''),
+                // Record-level fallback only — used when a topic has no entry in
+                // topicDiscovery (sources saved before that per-topic tracking existed).
+                confidence: s.discovery_confidence !== undefined && s.discovery_confidence !== '' ? Number(s.discovery_confidence) : null,
+                admissionStatus: String(s.admission_status || ''),
+                discoveredAt: String(s.discovered_at || ''),
+            };
+            _sourceDiscoveryActiveRowKey = '';
+            document.getElementById('sourcesWrap').style.display = 'none';
+            _renderSourceDiscoveryReviewPanel(_activeSourceDiscoveryProposal);
+            return false;
+        }
+
+        // Closes the shared review panel. Proposal-mode review is opened from the discovery
+        // results table (a different tab pane), so closing it switches back there; accepted-
+        // mode review is opened from right here in the Sources tab, so closing it should NOT
+        // change tabs — it should just re-show the accordion underneath.
+        function _returnFromSourceReview() {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (proposal && proposal.mode === 'accepted') {
+                document.getElementById('sourceDiscoveryReviewPanel').style.display = 'none';
+                document.getElementById('sourcesWrap').style.display = '';
+                return false;
+            }
+            return _returnToSourceDiscoveryResults();
+        }
+
+        async function _rejectAcceptedSourceTopic() {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (!proposal || proposal.mode !== 'accepted') return false;
+            const select = document.getElementById('sourceDiscoveryReviewTopicSelect');
+            const targetTopic = select ? select.value : (proposal.topicKeys || [])[0];
+            if (!targetTopic) return false;
+            if (!confirm('Unlink topic "' + targetTopic + '" from this source?\nThe source stays registered for any other topics it covers.')) return false;
+            const state = _srcAccordionState[proposal.jurisdiction];
+            const source = state && Array.isArray(state.sources) ? state.sources[proposal.sourceIndex] : null;
+            if (!source) return false;
+            const remaining = (Array.isArray(source.topic_keys) ? source.topic_keys : []).filter(t => t !== targetTopic);
+            if (remaining.length === 0) {
+                // No topics left on this record — remove it entirely rather than leave an orphan.
+                state.sources.splice(proposal.sourceIndex, 1);
+            } else {
+                source.topic_keys = remaining;
+                if (source.topic_discovery && typeof source.topic_discovery === 'object') {
+                    delete source.topic_discovery[targetTopic];
+                }
+            }
+            await _srcPersist(proposal.jurisdiction);
+            _returnFromSourceReview();
+            return false;
+        }
+
+        async function _rejectAcceptedSourceWhole() {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (!proposal || proposal.mode !== 'accepted') return false;
+            if (!confirm('Reject this entire source?\nIt stays on file but is treated as not in effect; you can restore it later.')) return false;
+            const state = _srcAccordionState[proposal.jurisdiction];
+            const source = state && Array.isArray(state.sources) ? state.sources[proposal.sourceIndex] : null;
+            if (!source) return false;
+            source.admission_status = 'rejected';
+            await _srcPersist(proposal.jurisdiction);
+            _returnFromSourceReview();
+            return false;
+        }
+
+        async function _restoreAcceptedSource() {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (!proposal || proposal.mode !== 'accepted') return false;
+            const state = _srcAccordionState[proposal.jurisdiction];
+            const source = state && Array.isArray(state.sources) ? state.sources[proposal.sourceIndex] : null;
+            if (!source) return false;
+            source.admission_status = 'admitted';
+            await _srcPersist(proposal.jurisdiction);
+            _returnFromSourceReview();
+            return false;
+        }
+
+        async function _saveAcceptedSourceReview() {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (!proposal || proposal.mode !== 'accepted') return false;
+            const citation = String(document.getElementById('sourceDiscoveryReviewCitation')?.value || '').trim();
+            if (!citation) {
+                alert('A source citation is required.');
+                return false;
+            }
+            const state = _srcAccordionState[proposal.jurisdiction];
+            const prior = state && Array.isArray(state.sources) ? state.sources[proposal.sourceIndex] : null;
+            if (!prior) return false;
+            const updatedUrl = String(document.getElementById('sourceDiscoveryReviewUrl')?.value || '').trim();
+            const updatedNotes = String(document.getElementById('sourceDiscoveryReviewNotes')?.value || '').trim();
             const sourceChanged =
                 String(prior.citation || '').trim() !== citation ||
                 String(prior.url || '').trim() !== updatedUrl ||
                 String(prior.notes || '').trim() !== updatedNotes;
-            state.sources[i] = Object.assign({}, state.sources[i], {
+            state.sources[proposal.sourceIndex] = Object.assign({}, prior, {
                 citation,
                 url: updatedUrl,
                 notes: updatedNotes,
-                // Source edits invalidate prior verification stamps and should
-                // re-enable verify/review actions immediately.
-                last_verified: sourceChanged ? '' : (state.sources[i].last_verified || ''),
-                last_change_check: sourceChanged ? '' : (state.sources[i].last_change_check || ''),
+                last_verified: sourceChanged ? '' : (prior.last_verified || ''),
+                last_change_check: sourceChanged ? '' : (prior.last_change_check || ''),
             });
-            _clearSessionVerifiedSource(jKey, i);
-            await _srcPersist(jKey);
+            _clearSessionVerifiedSource(proposal.jurisdiction, proposal.sourceIndex);
+            await _srcPersist(proposal.jurisdiction);
+            _returnFromSourceReview();
+            return false;
         }
 
         async function _srcDelete(jKey, i) {
@@ -8906,33 +8960,140 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (Array.isArray(stored)) _sourceDiscoveryRejectedKeys = new Set(stored);
         }
 
-        function _sourceDiscoveryOutcomeKey(jurisdiction, topicKey, citation) {
-            return [jurisdiction, topicKey, citation].map(v => String(v || '').trim().toLowerCase()).join('||');
+        function _sourceDiscoveryOutcomeKey(jurisdiction, topicKey) {
+            // Keyed on jurisdiction+topic only (not citation text): each search proposes
+            // exactly one candidate per topic, and the AI can phrase/re-word the same
+            // underlying citation slightly differently between runs, which silently broke
+            // this match (and with it, the Rejected/Added status) on an identical re-search.
+            return [jurisdiction, topicKey].map(v => String(v || '').trim().toLowerCase()).join('||');
+        }
+
+        // How recent a prior identical search has to be before we offer to reuse it instead
+        // of re-running (paid, per-topic) AI calls for the exact same selection. Configured
+        // via SOURCE_DISCOVERY_RECENT_SEARCH_REUSE_WINDOW_HOURS in docs_factory/config.php
+        // (0 disables the reuse offer entirely).
+        const SOURCE_DISCOVERY_RECENT_SEARCH_MS = SOURCE_DISCOVERY_RECENT_SEARCH_REUSE_WINDOW_HOURS * 60 * 60 * 1000;
+
+        function _sourceDiscoverySelectionFingerprint(jurisdictions, topicKeys) {
+            const norm = list => (Array.isArray(list) ? list : []).map(v => String(v || '').trim().toLowerCase()).sort().join(',');
+            return norm(jurisdictions) + '||' + norm(topicKeys);
+        }
+
+        // Returns the previous stored result if it matches this exact selection and is recent
+        // enough to be worth offering as a reuse option, otherwise null.
+        async function _sourceDiscoveryRecentDuplicateSearch(jurisdictions, topicKeys) {
+            if (SOURCE_DISCOVERY_RECENT_SEARCH_MS <= 0) return null;
+            const meta = _sourceDiscoveryLastResultMeta();
+            if (!meta || !meta.saved_at) return null;
+            const savedAt = new Date(meta.saved_at).getTime();
+            if (!savedAt || (Date.now() - savedAt) > SOURCE_DISCOVERY_RECENT_SEARCH_MS) return null;
+            let stored;
+            try {
+                stored = await _sourceDiscoveryLastResult();
+            } catch (_) {
+                return null;
+            }
+            if (!stored) return null;
+            const sameSelection = _sourceDiscoverySelectionFingerprint(jurisdictions, topicKeys) ===
+                _sourceDiscoverySelectionFingerprint(stored.jurisdictions, stored.topic_keys);
+            return sameSelection ? stored : null;
         }
 
         function _saveSourceDiscoveryRejectedKeys() {
             _saveServerAdminPref(_sourceDiscoveryRejectedPref, Array.from(_sourceDiscoveryRejectedKeys));
         }
 
+        // Builds the confidence/reasons/status/discovered-at block for ONE specific topic.
+        // Proposal mode always has exactly one topic in play. Accepted mode looks up
+        // proposal.topicDiscovery[topicKey] (present for sources saved after this feature
+        // shipped); sources saved before it existed fall back to the record's flat fields,
+        // clearly labeled as not tracked per subtopic since that fallback is really "whichever
+        // topic most recently touched this record," not necessarily the one being viewed.
+        function _sourceDiscoveryReviewMetaHtml(proposal, topicKey) {
+            const isAccepted = proposal.mode === 'accepted';
+            let confidence = proposal.confidence;
+            let reasons = Array.isArray(proposal.reasons) ? proposal.reasons : [];
+            let admissionStatus = proposal.admissionStatus || '';
+            let discoveredAt = proposal.discoveredAt || '';
+            let perTopicTracked = !isAccepted;
+            if (isAccepted) {
+                const entry = (proposal.topicDiscovery || {})[topicKey];
+                if (entry) {
+                    confidence = entry.confidence;
+                    reasons = Array.isArray(entry.reasons) ? entry.reasons : [];
+                    admissionStatus = entry.admission_status || '';
+                    discoveredAt = entry.discovered_at || '';
+                    perTopicTracked = true;
+                }
+            }
+            const hasConfidence = confidence !== null && confidence !== undefined && !isNaN(confidence);
+            const confidencePct = hasConfidence ? Math.round(Number(confidence) * 100) : 0;
+            const confidenceColor = confidencePct >= 80 ? '#1e7e34' : (confidencePct >= 50 ? '#725b00' : '#a5231a');
+            let html = '';
+            if (hasConfidence || admissionStatus || discoveredAt) {
+                html += '<div class="mt-1" style="font-size:0.85em">' +
+                    (hasConfidence ? '<strong>AI confidence' + (isAccepted ? ' for this topic' : '') + ':</strong> <span style="color:' + confidenceColor + ';font-weight:600">' + confidencePct + '%</span> ' : '') +
+                    (admissionStatus ? '&middot; Status: ' + escapeHtml(admissionStatus) + ' ' : '') +
+                    (discoveredAt ? '&middot; Discovered: ' + escapeHtml(fmtDateText(discoveredAt)) : '') +
+                    (isAccepted && !perTopicTracked ? ' <span class="text-muted">(not tracked per subtopic for this source)</span>' : '') +
+                    '</div>';
+            }
+            if (reasons.length) {
+                html += '<div class="text-muted mt-1" style="font-size:0.82em"><strong>Why:</strong> ' + escapeHtml(reasons.join(' ')) + '</div>';
+            }
+            return html;
+        }
+
+        // Re-renders just the meta block when the topic dropdown changes, leaving any
+        // in-progress citation/URL/notes edits untouched.
+        function _updateSourceDiscoveryReviewMeta() {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (!proposal) return false;
+            const select = document.getElementById('sourceDiscoveryReviewTopicSelect');
+            const topicKey = select ? select.value : (Array.isArray(proposal.topicKeys) ? proposal.topicKeys[0] : proposal.topicKey);
+            const metaDiv = document.getElementById('sourceDiscoveryReviewMeta');
+            if (metaDiv) metaDiv.innerHTML = _sourceDiscoveryReviewMetaHtml(proposal, topicKey);
+            return false;
+        }
+
         function _renderSourceDiscoveryReviewPanel(proposal) {
             const panel = document.getElementById('sourceDiscoveryReviewPanel');
             if (!panel) return;
-            const hasConfidence = proposal.confidence !== null && proposal.confidence !== undefined && !isNaN(proposal.confidence);
-            const confidencePct = hasConfidence ? Math.round(Number(proposal.confidence) * 100) : 0;
-            const confidenceColor = confidencePct >= 80 ? '#1e7e34' : (confidencePct >= 50 ? '#725b00' : '#a5231a');
+            const isAccepted = proposal.mode === 'accepted';
+            const topicKeys = Array.isArray(proposal.topicKeys) ? proposal.topicKeys : [];
+            const defaultTopicKey = isAccepted ? (topicKeys[0] || '') : proposal.topicKey;
+            const topicsLine = isAccepted ?
+                (topicKeys.length ? topicKeys.map(t => '<code>' + escapeHtml(t) + '</code>').join(', ') : '<span class="text-muted">none</span>') :
+                escapeHtml(proposal.topicKey);
+            const isRejectedWhole = isAccepted && proposal.admissionStatus === 'rejected';
+            // Doubles as both "which topic's details am I viewing" and "which topic would
+            // 'this subtopic only' reject" — one selector, no need to make the reviewer
+            // reconcile two separate topic pickers that could disagree.
+            const topicPicker = (isAccepted && topicKeys.length > 1) ?
+                '<div class="form-group mb-2"><label><strong>Topic:</strong> <small class="text-muted">(shows that topic\'s details below; also targets "this subtopic only" reject)</small></label>' +
+                '<select class="form-control form-control-sm" id="sourceDiscoveryReviewTopicSelect" style="max-width:280px" onchange="return _updateSourceDiscoveryReviewMeta()">' +
+                topicKeys.map(t => '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + '</option>').join('') +
+                '</select></div>' : '';
             panel.innerHTML = '<div class="border rounded p-3 mb-3" style="background:#f4fbf7;border-color:#b8dbc8">' +
                 '<div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">' +
-                '<strong><i class="fa fa-search"></i> Review Proposed Source</strong>' +
+                '<strong><i class="fa fa-search"></i> ' + (isAccepted ? 'Review Source' : 'Review Proposed Source') + '</strong>' +
+                (isRejectedWhole ? '<span class="badge badge-danger">Rejected</span>' : '') +
                 '</div>' +
-                '<div class="text-muted mt-2" style="font-size:0.85em">Review the citation and link below. Add it only when it is suitable for this jurisdiction and topic.</div>' +
-                '<div class="mt-2"><strong>Jurisdiction:</strong> ' + escapeHtml(proposal.jurisdiction) + ' &middot; <strong>Topic:</strong> ' + escapeHtml(proposal.topicKey) +
-                (hasConfidence ? ' &middot; <strong>AI confidence:</strong> <span style="color:' + confidenceColor + ';font-weight:600">' + confidencePct + '%</span>' : '') + '</div>' +
+                '<div class="text-muted mt-2" style="font-size:0.85em">' + (isAccepted ? 'Changes save directly to this jurisdiction\'s source register.' : 'Review the citation and link below. Add it only when it is suitable for this jurisdiction and topic.') + '</div>' +
+                '<div class="mt-2"><strong>Jurisdiction:</strong> ' + escapeHtml(proposal.jurisdiction) + ' &middot; <strong>Topic' + (isAccepted && topicKeys.length !== 1 ? 's' : '') + ':</strong> ' + topicsLine + '</div>' +
+                topicPicker +
+                '<div id="sourceDiscoveryReviewMeta">' + _sourceDiscoveryReviewMetaHtml(proposal, defaultTopicKey) + '</div>' +
                 '<div class="form-group mt-3 mb-2"><label>Source citation <span class="text-danger">*</span></label><input type="text" class="form-control form-control-sm" id="sourceDiscoveryReviewCitation" value="' + escapeHtml(proposal.citation) + '"></div>' +
                 '<div class="form-group mb-2"><label>Source URL <small class="text-muted">(optional)</small> <button type="button" class="btn btn-sm btn-outline-primary py-0 ml-2" onclick="return _openSourceDiscoveryReviewLink()"><i class="fa fa-external-link-alt"></i> Link</button></label><input type="url" class="form-control form-control-sm" id="sourceDiscoveryReviewUrl" value="' + escapeHtml(proposal.url) + '"></div>' +
                 '<div class="form-group mb-3"><label>Notes <small class="text-muted">(optional)</small></label><textarea class="form-control form-control-sm" id="sourceDiscoveryReviewNotes" rows="4">' + escapeHtml(proposal.notes) + '</textarea></div>' +
-                '<button type="button" class="btn btn-sm btn-outline-secondary mr-2" title="Return to the results list without accepting or rejecting this source." onclick="return _returnToSourceDiscoveryResults()"><i class="fa fa-arrow-left"></i> Done</button>' +
-                '<button type="button" class="btn btn-sm btn-outline-danger mr-2" title="Do not add this source. This is remembered so it stays marked Rejected in the results list." onclick="return _rejectSourceDiscoveryProposal()"><i class="fa fa-ban"></i> Reject Source</button>' +
-                '<button type="button" class="btn btn-sm btn-success" onclick="return _saveSourceDiscoveryProposal()"><i class="fa fa-plus"></i> Add Source</button>' +
+                '<button type="button" class="btn btn-sm btn-outline-secondary mr-2" title="Return without further changes." onclick="return _returnFromSourceReview()"><i class="fa fa-arrow-left"></i> Done</button>' +
+                (isAccepted && topicKeys.length > 0 ? '<button type="button" class="btn btn-sm btn-outline-warning mr-2" title="Unlink only the selected topic from this source; the source stays registered for any other topics it covers. If this is the only topic, the source is removed entirely." onclick="return _rejectAcceptedSourceTopic()"><i class="fa fa-unlink"></i> Reject Source for This Subtopic Only</button>' : '') +
+                (isRejectedWhole ?
+                    '<button type="button" class="btn btn-sm btn-outline-success mr-2" title="Restore this source to active status." onclick="return _restoreAcceptedSource()"><i class="fa fa-undo"></i> Restore</button>' :
+                    '<button type="button" class="btn btn-sm btn-outline-danger mr-2" title="' + (isAccepted ? 'Mark this entire source as rejected. It stays on file but is treated as not in effect; you can restore it later.' : 'Do not add this source. This is remembered so it stays marked Rejected in the results list.') + '" onclick="return ' + (isAccepted ? '_rejectAcceptedSourceWhole()' : '_rejectSourceDiscoveryProposal()') + '"><i class="fa fa-ban"></i> Reject Source</button>') +
+                (isAccepted ?
+                    '<button type="button" class="btn btn-sm btn-success" onclick="return _saveAcceptedSourceReview()"><i class="fa fa-save"></i> Save Changes</button>' :
+                    '<button type="button" class="btn btn-sm btn-success" onclick="return _saveSourceDiscoveryProposal()"><i class="fa fa-plus"></i> Add Source</button>') +
                 '</div>';
             panel.style.display = 'block';
         }
@@ -8940,7 +9101,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _rejectSourceDiscoveryProposal() {
             const proposal = _activeSourceDiscoveryProposal;
             if (!proposal) return false;
-            const key = _sourceDiscoveryOutcomeKey(proposal.jurisdiction, proposal.topicKey, proposal.citation);
+            const key = _sourceDiscoveryOutcomeKey(proposal.jurisdiction, proposal.topicKey);
             _sourceDiscoveryRejectedKeys.add(key);
             _saveSourceDiscoveryRejectedKeys();
             // Re-render so the results table reflects the rejection immediately; otherwise
@@ -8968,6 +9129,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
                 const rules = data.rules || {};
                 const sources = Array.isArray(rules.sources) ? rules.sources.slice() : [];
+                const nowIso = new Date().toISOString();
                 sources.push({
                     citation,
                     url: String(document.getElementById('sourceDiscoveryReviewUrl')?.value || '').trim(),
@@ -8975,7 +9137,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     topic_keys: [proposal.topicKey],
                     last_verified: '',
                     last_change_check: '',
-                    last_verified_method: ''
+                    last_verified_method: '',
+                    admission_status: 'admitted',
+                    discovery_confidence: proposal.confidence !== null && proposal.confidence !== undefined ? proposal.confidence : null,
+                    discovered_at: nowIso,
+                    topic_discovery: {
+                        [proposal.topicKey]: {
+                            confidence: proposal.confidence !== null && proposal.confidence !== undefined ? proposal.confidence : null,
+                            reasons: Array.isArray(proposal.reasons) ? proposal.reasons : [],
+                            admission_status: 'admitted',
+                            discovered_at: nowIso
+                        }
+                    }
                 });
                 await call('saveRulesJson', {
                     jurisdiction: proposal.jurisdiction,
@@ -8987,14 +9160,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 // No confirmation dialog needed — the "Added" status is visible in the
                 // results table as soon as we return to it.
                 // Clear a prior rejection so it does not stay marked Rejected after being added.
-                const proposalKey = _sourceDiscoveryOutcomeKey(proposal.jurisdiction, proposal.topicKey, proposal.citation);
+                const proposalKey = _sourceDiscoveryOutcomeKey(proposal.jurisdiction, proposal.topicKey);
                 _sourceDiscoveryRejectedKeys.delete(proposalKey);
                 _saveSourceDiscoveryRejectedKeys();
                 // Reflect the save in the results table immediately; the outcome came from the
                 // AI search response and is otherwise never told a manual add happened.
                 const outcomes = _sourceDiscoveryCurrentData && Array.isArray(_sourceDiscoveryCurrentData.outcomes) ?
                     _sourceDiscoveryCurrentData.outcomes : [];
-                const matchedOutcome = outcomes.find(item => _sourceDiscoveryOutcomeKey(item.jurisdiction, item.topic_key, item.citation) === proposalKey);
+                const matchedOutcome = outcomes.find(item => _sourceDiscoveryOutcomeKey(item.jurisdiction, item.topic_key) === proposalKey);
                 if (matchedOutcome) {
                     matchedOutcome.status = 'admitted';
                     matchedOutcome.write_result = 'added';
@@ -9062,20 +9235,31 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 outcomes.forEach((item, rowIndex) => {
                     const status = String(item.status || '');
                     const writeResult = String(item.write_result || '');
-                    const savedLabel = writeResult === 'merged' ? 'Already listed' : (writeResult === 'added' ? 'Added' : 'Saved');
+                    // True whenever this topic already has an official source on record, even if
+                    // THIS run's own AI confidence landed on needs_review/blocked/etc. — e.g. a
+                    // source added manually in an earlier search, whose confidence never reaches
+                    // the auto-admit threshold on any given run. Independent of write_result,
+                    // which only reflects this run's own auto-admit path.
+                    const alreadyRegistered = status === 'admitted' || !!item.registered;
+                    const savedLabel = (writeResult === 'merged' || (status !== 'admitted' && item.registered)) ? 'Already listed' : (writeResult === 'added' ? 'Added' : 'Saved');
                     const isAddedSource = status === 'admitted' && writeResult === 'added';
-                    const isSavedOrListedSource = status === 'admitted' && (writeResult === 'added' || writeResult === 'merged');
+                    const isSavedOrListedSource = alreadyRegistered;
                     const citation = String(item.citation || '').trim();
                     const url = String(item.url || '').trim();
                     const hasProposal = citation !== '' || url !== '';
                     const fallbackRecommendation = String(item.fallback_recommendation || '').trim();
-                    const outcomeKey = _sourceDiscoveryOutcomeKey(item.jurisdiction, item.topic_key, citation);
+                    const outcomeKey = _sourceDiscoveryOutcomeKey(item.jurisdiction, item.topic_key);
+                    // NOT gated on !item.registered: a topic can already have some other
+                    // source on file AND have this particular newly-proposed candidate
+                    // separately rejected by the reviewer — those are independent facts, and
+                    // hiding "Rejected" whenever any source was already registered wrongly
+                    // suppressed the reviewer's own decision on this specific proposal.
                     const isRejected = status !== 'admitted' && _sourceDiscoveryRejectedKeys.has(outcomeKey);
-                    const label = isRejected ? 'Rejected' : (status === 'admitted' ? savedLabel : (status === 'needs_review' ? 'Needs review' : (status === 'blocked' ? 'Cannot use' : 'Use fallback')));
-                    const color = isRejected ? '#a5231a' : (status === 'admitted' ? '#1e7e34' : (status === 'needs_review' ? '#725b00' : (status === 'blocked' ? '#a5231a' : '#5d6870')));
+                    const label = isRejected ? 'Rejected' : (alreadyRegistered ? savedLabel : (status === 'needs_review' ? 'Needs review' : (status === 'blocked' ? 'Cannot use' : 'Use fallback')));
+                    const color = isRejected ? '#a5231a' : (alreadyRegistered ? '#1e7e34' : (status === 'needs_review' ? '#725b00' : (status === 'blocked' ? '#a5231a' : '#5d6870')));
                     const statusTitle = isRejected ?
                         'Reviewer rejected this proposed source. Use applicable fallback language unless a better official source is added manually.' :
-                        (status === 'admitted' ? 'Official source met the automatic admission rules and was saved or matched to an existing source.' :
+                        (alreadyRegistered ? 'This topic already has an official source on record (added automatically or by a reviewer), matched independent of this search\'s own result.' :
                             (status === 'needs_review' ? 'A possible source was found, but a person should inspect it before adding it.' :
                                 (status === 'blocked' ? 'The result failed source requirements, such as a missing citation, invalid link, or unusable response.' :
                                     'No suitable local authority was identified, so the applicable fallback text remains the working source.')));
@@ -9088,6 +9272,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     }
                     const rowKey = 'source-discovery-row-' + rowIndex;
                     const proposalIndex = hasProposal ? _sourceDiscoveryProposals.push({
+                        mode: 'proposal',
                         jurisdiction: String(item.jurisdiction || ''),
                         layer: String(data.layer || 'system'),
                         topicKey: String(item.topic_key || ''),
@@ -9095,12 +9280,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         citation,
                         url,
                         notes: String(item.notes || ''),
-                        confidence: item.confidence !== undefined ? Number(item.confidence) : null
+                        confidence: item.confidence !== undefined ? Number(item.confidence) : null,
+                        reasons: Array.isArray(item.reasons) ? item.reasons.slice() : []
                     }) - 1 : -1;
                     const proposal = hasProposal ?
                         '<div>' + escapeHtml(citation || 'Citation not supplied') + '</div>' +
                         (item.confidence !== undefined ? '<div class="text-muted">AI confidence: ' + Math.round(Number(item.confidence || 0) * 100) + '%' + (status === 'admitted' && writeResult === 'merged' ? ' · matched existing source record' : '') + (status === 'admitted' && writeResult === 'added' ? ' · added new source record' : '') + (url ? ' · <a href="' + escapeHtml(url.split(/\s*\|\s*/)[0]) + '" target="_blank" rel="noopener noreferrer">Open source</a>' : '') + '</div>' : (url ? '<div><a href="' + escapeHtml(url.split(/\s*\|\s*/)[0]) + '" target="_blank" rel="noopener noreferrer">Open source</a></div>' : '')) :
                         '<span class="text-muted">' + escapeHtml(noProposalMessage) + '</span>';
+                    const registeredNote = (status !== 'admitted' && item.registered) ?
+                        '<div class="text-muted mt-1" style="font-size:0.85em">Already on record: ' + escapeHtml(String(item.registered_citation || '(no citation)')) + '</div>' : '';
                     // "blocked" is always a hard failure here (missing/invalid/unreachable source,
                     // or the AI request itself failed) — never a legitimate candidate to review,
                     // so no Review button is offered for it or for no_authority_found.
@@ -9115,7 +9303,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     html += '<tr id="' + rowKey + '" class="' + (_sourceDiscoveryActiveRowKey === rowKey ? 'table-warning source-discovery-row-active' : '') + '"><td>' + escapeHtml(String(item.jurisdiction || '')) + '</td>' +
                         '<td>' + escapeHtml(String(item.topic_key || '')) + '</td>' +
                         '<td style="font-weight:600;color:' + color + '" title="' + escapeHtml(statusTitle) + '">' + escapeHtml(label) + (isRejected ? '<div class="text-muted" style="font-size:0.85em;font-weight:400" title="This rejected proposal will not be added; continue using fallback guidance for this topic.">Fallback</div>' : '') + '</td>' +
-                        '<td>' + proposal + '</td>' +
+                        '<td>' + proposal + registeredNote + '</td>' +
                         '<td>' + escapeHtml(reasons.join(' ')) + '</td>' +
                         '<td>' + reviewAction + '</td></tr>';
                 });
@@ -9824,6 +10012,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         status.textContent = 'Choose at least one jurisdiction before searching.';
                     }
                     return;
+                }
+
+                const recentDuplicate = await _sourceDiscoveryRecentDuplicateSearch(jurisdictions, topicKeys);
+                if (recentDuplicate) {
+                    const ago = fmtDateText(recentDuplicate.saved_at || '');
+                    const reuse = confirm(
+                        'These exact jurisdictions and topics were already searched ' + ago + '.\n\n' +
+                        'Click OK to view those results instead (no new search).\n' +
+                        'Click Cancel to search again anyway (this makes new AI requests).'
+                    );
+                    if (reuse) {
+                        _toggleSourcesSetupSection(true);
+                        _discoveryApplySelection(recentDuplicate.jurisdictions || [], recentDuplicate.topic_keys || []);
+                        _renderSourceDiscoveryResults(recentDuplicate.data);
+                        await _screenSourceDiscoveryDuplicates(recentDuplicate.jurisdictions || [], recentDuplicate.data.layer || 'system');
+                        setTimeout(() => document.getElementById('sourceDiscoveryResultWrap')?.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                        }), 80);
+                        return;
+                    }
                 }
 
                 _sourceDiscoveryActiveProgressId = progressId;

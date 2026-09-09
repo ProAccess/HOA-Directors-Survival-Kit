@@ -294,6 +294,10 @@ $source_discovery_policy = [
     'require_official_domain' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_OFFICIAL_DOMAIN') ?: '1'))) !== '0',
     'request_timeout_secs' => (int)(getenv('SOURCE_DISCOVERY_REQUEST_TIMEOUT_SECS') ?: 20),
     'max_topics_per_run' => (int)(getenv('SOURCE_DISCOVERY_MAX_TOPICS_PER_RUN') ?: 60),
+    // Before re-running a search, offer to reuse a prior search's results if it covered
+    // the exact same jurisdictions/topics within this many hours (avoids redundant, paid
+    // AI calls). 0 disables the reuse offer entirely.
+    'recent_search_reuse_window_hours' => (int)(getenv('SOURCE_DISCOVERY_RECENT_SEARCH_REUSE_WINDOW_HOURS') ?: 24),
 ];
 if ($source_discovery_policy['minimum_confidence'] < 0.0) {
     $source_discovery_policy['minimum_confidence'] = 0.0;
@@ -305,6 +309,9 @@ if ($source_discovery_policy['request_timeout_secs'] < 5) {
 }
 if ($source_discovery_policy['max_topics_per_run'] < 1) {
     $source_discovery_policy['max_topics_per_run'] = 1;
+}
+if ($source_discovery_policy['recent_search_reuse_window_hours'] < 0) {
+    $source_discovery_policy['recent_search_reuse_window_hours'] = 0;
 }
 
 // Jurisdiction table indicator for whether source coverage is substantial

@@ -1687,6 +1687,18 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
     ]);
     $now = date('c');
     $merged = false;
+    // Per-topic confidence/reasons/status/date — a source can gain more topics over
+    // time via later merges, and each topic's own AI assessment is genuinely different
+    // (the same citation can fit one topic strongly and another only loosely). Flat
+    // discovery_confidence/admission_status/discovered_at are kept too, updated to
+    // whichever topic touched the record most recently, purely as a quick-glance
+    // fallback for sources saved before topic_discovery existed.
+    $topicEntry = [
+        'confidence' => (float)$assessment['confidence'],
+        'reasons' => array_values(array_filter(array_map('strval', (array)($assessment['reasons'] ?? [])))),
+        'admission_status' => 'admitted',
+        'discovered_at' => $now,
+    ];
     foreach ($sources as $index => $source) {
         if (!is_array($source)) continue;
         $existingIdentity = sourceDuplicateGroupKey($source);
@@ -1698,6 +1710,9 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
         $sources[$index]['admission_status'] = 'admitted';
         $sources[$index]['discovery_confidence'] = (float)$assessment['confidence'];
         $sources[$index]['discovered_at'] = $now;
+        $topicDiscovery = is_array($sources[$index]['topic_discovery'] ?? null) ? $sources[$index]['topic_discovery'] : [];
+        $topicDiscovery[$topicKey] = $topicEntry;
+        $sources[$index]['topic_discovery'] = $topicDiscovery;
         $merged = true;
         break;
     }
@@ -1714,6 +1729,7 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
             'admission_status' => 'admitted',
             'discovery_confidence' => (float)$assessment['confidence'],
             'discovered_at' => $now,
+            'topic_discovery' => [$topicKey => $topicEntry],
         ];
     }
     $rules['sources'] = $sources;
@@ -1731,6 +1747,35 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
     }
 
     return ['ok' => true, 'created' => !$merged, 'merged' => $merged];
+}
+
+/**
+ * Independent of whatever this discovery run's AI outcome is (needs_review, blocked,
+ * etc.), tells the caller whether the topic ALREADY has an official source on record —
+ * e.g. from a prior manual "Add Source" review action. The auto-admit path already
+ * self-detects duplicates via addAdmittedDiscoveredSource(), but that check only ever
+ * runs for outcomes that reach 'admitted' status; a manually-added source whose AI
+ * confidence stays below the auto-admit threshold on every later search was otherwise
+ * never cross-checked, so it kept reappearing as "Needs review" with no indication it
+ * was already in the register.
+ */
+function sourceDiscoveryExistingRegistration(string $jKey, string $layer, string $topicKey): array
+{
+    $rules = loadRulesJson($jKey, $layer);
+    foreach ((array)($rules['sources'] ?? []) as $source) {
+        if (!is_array($source) || !in_array($topicKey, (array)($source['topic_keys'] ?? []), true)) continue;
+        // A source the reviewer soft-rejected (admission_status set via the accepted-source
+        // Review panel) stays on file for its audit trail but must not be reported back as
+        // "already registered" — that would keep masking the topic as covered when the
+        // reviewer explicitly decided it wasn't suitable.
+        if ((string)($source['admission_status'] ?? '') === 'rejected') continue;
+        return [
+            'registered' => true,
+            'registered_citation' => (string)($source['citation'] ?? ''),
+            'registered_url' => (string)($source['url'] ?? ''),
+        ];
+    }
+    return ['registered' => false];
 }
 
 function loadSourceBootstrapRows(string $dataset, ?string &$error = null): array
@@ -2228,7 +2273,14 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
 
     // Normalize sources to the canonical object schema.
     // Source entries are object-only: { citation, url, last_verified,
-    // last_change_check, last_verified_method, content_hash, notes, topic_keys[] }.
+    // last_change_check, last_verified_method, content_hash, notes, topic_keys[],
+    // admission_status, discovery_confidence, discovered_at, topic_discovery{} }.
+    // The last four are written by AI source discovery (addAdmittedDiscoveredSource())
+    // and the accepted-source Review panel. They MUST be preserved here — this function
+    // silently dropped them for a while (an easy mistake: it looks like a places-to-add-
+    // a-field list, not a whitelist), which meant admission_status/discovery data was
+    // readable immediately after a save (client still had the save response in memory)
+    // but vanished on the next reload, since every read passes through here.
     if (isset($data['sources']) && is_array($data['sources'])) {
         $data['sources'] = array_map(function ($s) {
             if (is_array($s)) {
@@ -2240,6 +2292,18 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                         return $key !== '';
                     }));
                 }
+                $topicDiscovery = [];
+                if (isset($s['topic_discovery']) && is_array($s['topic_discovery'])) {
+                    foreach ($s['topic_discovery'] as $tk => $entry) {
+                        if (!is_array($entry)) continue;
+                        $topicDiscovery[(string)$tk] = [
+                            'confidence' => isset($entry['confidence']) ? (float)$entry['confidence'] : null,
+                            'reasons' => array_values(array_filter(array_map('strval', (array)($entry['reasons'] ?? [])))),
+                            'admission_status' => (string)($entry['admission_status'] ?? ''),
+                            'discovered_at' => (string)($entry['discovered_at'] ?? ''),
+                        ];
+                    }
+                }
                 return [
                     'citation'          => (string)($s['citation'] ?? ''),
                     'url'               => (string)($s['url'] ?? ''),
@@ -2249,9 +2313,13 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'content_hash'      => (string)($s['content_hash'] ?? ''),
                     'notes'             => (string)($s['notes'] ?? ''),
                     'topic_keys'        => $topicKeys,
+                    'admission_status'  => (string)($s['admission_status'] ?? ''),
+                    'discovery_confidence' => isset($s['discovery_confidence']) ? (float)$s['discovery_confidence'] : null,
+                    'discovered_at'     => (string)($s['discovered_at'] ?? ''),
+                    'topic_discovery'   => $topicDiscovery,
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => []];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => []];
         }, $data['sources']);
     }
 
@@ -9577,7 +9645,7 @@ switch ($action) {
                     $baseOutcome = [
                         'jurisdiction' => $jKey,
                         'topic_key' => $topicLabel,
-                    ];
+                    ] + sourceDiscoveryExistingRegistration($jKey, $layer, $topicLabel);
                     if (empty($request['ok'])) {
                         $summary['request_errors']++;
                         $outcomes[] = array_merge($baseOutcome, [
