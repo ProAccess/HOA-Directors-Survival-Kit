@@ -55,12 +55,16 @@
  *   applySourceLibraryBootstrap – apply source library import plan to selected jurisdictions
  */
 
-session_start();
+// Guarded so CLI workers and tests can include this file purely for its functions.
+if (PHP_SAPI !== 'cli') {
+    session_start();
+}
 error_reporting(0);
 ini_set('display_errors', 0);
 @set_time_limit(0);
 
-include_once('../config.php');
+// Absolute, so a CLI include does not depend on the caller's working directory.
+include_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../../vendor/autoload.php';
 
 require_once __DIR__ . '/../src/LegalPackageResolver.php';
@@ -71,7 +75,9 @@ use HOAKit\JurisdictionSync;
 use HOAKit\OccurrenceCache;
 use HOAKit\TemplateExpressionHandler;
 
-header('Content-Type: application/json; charset=utf-8');
+if (PHP_SAPI !== 'cli') {
+    header('Content-Type: application/json; charset=utf-8');
+}
 
 // ============================================================================
 // AUTH GUARDS
@@ -3820,7 +3826,11 @@ function filterSourcesConsultedForTopic(array $sourcesConsulted, string $topicKe
 // the top of the page (which for large chapter pages never reaches the cited text).
 function extractCitedSectionTokens(string $citation): array
 {
-    if (!preg_match_all('/\d+(?:[.\-]\d+)+|\b\d{3,6}\b/', $citation, $m)) {
+    // Section numbers routinely embed a letter inside the number itself (NC "47F-3-102",
+    // AL "10A-3-2.41"), so each dot/hyphen-delimited segment allows one trailing letter.
+    // Without it the leading segment is skipped and only the tail ("3-102") is captured,
+    // which then anchors to the wrong section — or to nothing at all — on the source page.
+    if (!preg_match_all('/\b\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+\b|\b\d{3,6}[A-Za-z]?\b/', $citation, $m)) {
         return [];
     }
     return array_values(array_unique($m[0]));
@@ -4324,6 +4334,242 @@ function fetchAlabamaCodeOfAlabamaSectionText(string $displayId): string
     return $title !== '' ? ($title . "\n" . $text) : $text;
 }
 
+// ============================================================================
+// CITED-SECTION EXTRACTION (platform-family, not per-site)
+// ============================================================================
+// The excerpt sent to the AI must be the CITED SECTION, not whatever happens to
+// sit at the top of a whole-chapter page. Rather than registering one scraper per
+// website, extraction works off structural signals shared by whole families of
+// legal-publishing platforms (state legislature chapter pages, Justia, eCode360,
+// Municode, American Legal, and most CMS-rendered code viewers all mark a section
+// as a heading node followed by body nodes). Two strategies are tried in order:
+//
+//   1. DOM: locate the element whose text begins with the cited section heading and
+//      take that element's own body, or the siblings that follow it, up to the next
+//      section heading. Works across platforms because it keys on document
+//      structure rather than site-specific classes or URL shapes.
+//   2. Flat text: the original line-anchored heading scan, kept as the fallback for
+//      pages whose markup will not parse or that carry no usable element structure.
+//
+// If neither locates the section, NO excerpt is produced for that URL and the token
+// is reported as unanchored. Excerpting from the start of the page instead (the
+// previous behavior) silently fed chapter preambles to the AI as though they were
+// the cited provision — the single largest source of weak, "the topic is only
+// mentioned in passing" entries.
+
+/**
+ * Matches a line/element that opens the cited section.
+ *
+ * Three shapes of section opening occur across publishers, and all three must be
+ * recognized or whole jurisdictions silently fail to anchor:
+ *   "94.630 Powers"   number then a title           (OR, NV, NC, most states)
+ *   "4040.  (a) (1) " number then a subdivision       (CA — its sections have no titles)
+ *   "4040."           number alone in a heading node  (CA's <h6> before the body <p>)
+ */
+function citedSectionHeadingRegex(string $token, bool $lineAnchored): string
+{
+    $escaped = preg_quote($token, '/');
+    $prefix = $lineAnchored ? '(?:^|\n)' : '^';
+    // Pure ASCII, no /u modifier: callers rely on byte offsets, and a /u pattern fails
+    // to match anywhere in a subject containing any invalid UTF-8 byte.
+    return '/' . $prefix . '(?:(?:NRS|RCW|ORS|HTMLPDF|F\.S\.|G\.S\.|Sec(?:tion)?\.?|§)\s*)?'
+        . $escaped . '[.:]?(?:\s+[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/';
+}
+
+/** True when text opens a section heading for some section OTHER than $token. */
+function looksLikeDifferentSectionHeading(string $text, string $token): bool
+{
+    $probe = ltrim($text);
+    if ($probe === '') return false;
+    if (!preg_match('/^(?:(?:NRS|RCW|ORS|HTMLPDF|F\.S\.|G\.S\.|Sec(?:tion)?\.?|§)\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)[.:]?(?:\s+[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/', $probe, $m)) {
+        return false;
+    }
+    return (string)$m[1] !== $token;
+}
+
+/**
+ * Folds the typographic whitespace and dash variants legal publishers use into their
+ * ASCII equivalents. Statute pages are full of these — Nevada separates the citation
+ * from the section number with an EN SPACE (U+2002), North Carolina pads titles with
+ * &nbsp;, and several publishers use non-breaking or figure dashes inside section
+ * numbers. PHP's non-Unicode \s and a literal ASCII "-" match none of them, so heading
+ * detection silently fails on those sites unless the text is folded first.
+ */
+function normalizeLegalTextWhitespace(string $text): string
+{
+    static $map = [
+        "\xC2\xA0" => ' ',      // no-break space
+        "\xE2\x80\x80" => ' ',  // en quad
+        "\xE2\x80\x81" => ' ',  // em quad
+        "\xE2\x80\x82" => ' ',  // en space
+        "\xE2\x80\x83" => ' ',  // em space
+        "\xE2\x80\x84" => ' ',  // three-per-em space
+        "\xE2\x80\x85" => ' ',  // four-per-em space
+        "\xE2\x80\x86" => ' ',  // six-per-em space
+        "\xE2\x80\x87" => ' ',  // figure space
+        "\xE2\x80\x88" => ' ',  // punctuation space
+        "\xE2\x80\x89" => ' ',  // thin space
+        "\xE2\x80\x8A" => ' ',  // hair space
+        "\xE2\x80\xAF" => ' ',  // narrow no-break space
+        "\xE3\x80\x80" => ' ',  // ideographic space
+        "\xE2\x80\x90" => '-',  // hyphen
+        "\xE2\x80\x91" => '-',  // non-breaking hyphen
+        "\xE2\x80\x92" => '-',  // figure dash
+        "\xE2\x80\x93" => '-',  // en dash
+        "\xE2\x80\x94" => '-',  // em dash
+        "\xE2\x88\x92" => '-',  // minus sign
+    ];
+    return strtr($text, $map);
+}
+
+/** Collapses an element's text to single-spaced plain text. */
+function domNodePlainText(DOMNode $node): string
+{
+    $text = html_entity_decode((string)$node->textContent, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = normalizeLegalTextWhitespace($text);
+    return trim((string)preg_replace('/\s+/', ' ', $text));
+}
+
+/**
+ * Structural extraction. Returns one excerpt per located section token; tokens that
+ * cannot be located are simply absent (the caller reports them as unanchored).
+ */
+function extractSectionExcerptsByDom(string $html, array $sectionTokens, int $maxCharsPerSection, array &$foundTokens): array
+{
+    if (trim($html) === '' || empty($sectionTokens)) return [];
+    if (!class_exists('DOMDocument')) return [];
+
+    $previousErrorState = libxml_use_internal_errors(true);
+    $doc = new DOMDocument();
+    $loaded = $doc->loadHTML(
+        '<meta http-equiv="Content-Type" content="text/html; charset=utf-8">' . $html,
+        LIBXML_NOWARNING | LIBXML_NOERROR
+    );
+    libxml_clear_errors();
+    libxml_use_internal_errors($previousErrorState);
+    if (!$loaded) return [];
+
+    $xpath = new DOMXPath($doc);
+    $nodes = $xpath->query('//h1|//h2|//h3|//h4|//h5|//h6|//p|//div|//section|//article|//li|//td|//dt|//dd|//span|//b|//strong');
+    if ($nodes === false) return [];
+
+    $excerpts = [];
+    foreach ($sectionTokens as $token) {
+        $pattern = citedSectionHeadingRegex((string)$token, false);
+        $best = null;
+        $bestLength = -1;
+
+        foreach ($nodes as $node) {
+            if (!($node instanceof DOMElement)) continue;
+
+            // A table-of-contents entry is a link to the section, not the section
+            // itself, and always precedes the real text on chapter-wide pages.
+            $inAnchor = false;
+            for ($ancestor = $node->parentNode; $ancestor instanceof DOMElement; $ancestor = $ancestor->parentNode) {
+                if (strtolower($ancestor->nodeName) === 'a') {
+                    $inAnchor = true;
+                    break;
+                }
+            }
+            if ($inAnchor || strtolower($node->nodeName) === 'a') continue;
+
+            $text = domNodePlainText($node);
+            if ($text === '' || !preg_match($pattern, $text)) continue;
+
+            // Longest match wins so a platform that wraps the whole section in one
+            // container yields the entire section; >= keeps the LAST equally-sized
+            // match, which on chapter pages is the real text rather than an index row.
+            $length = strlen($text);
+            if ($length >= $bestLength) {
+                $bestLength = $length;
+                $best = $node;
+            }
+        }
+
+        if ($best === null) continue;
+
+        $collected = domNodePlainText($best);
+        $headingOnlyLimit = 400;
+
+        // A bare heading element means the body lives in the nodes that follow it.
+        if (strlen($collected) < $headingOnlyLimit) {
+            $cursor = $best;
+            while (strlen($collected) < $maxCharsPerSection) {
+                while ($cursor !== null && $cursor->nextSibling === null) {
+                    $cursor = $cursor->parentNode;
+                    if (!($cursor instanceof DOMElement)) {
+                        $cursor = null;
+                        break;
+                    }
+                }
+                if ($cursor === null) break;
+                $cursor = $cursor->nextSibling;
+                if (!($cursor instanceof DOMNode)) break;
+
+                $siblingText = domNodePlainText($cursor);
+                if ($siblingText === '') continue;
+                if (looksLikeDifferentSectionHeading($siblingText, (string)$token)) break;
+                $collected .= "\n" . $siblingText;
+            }
+        }
+
+        $collected = trim($collected);
+        if ($collected === '') continue;
+
+        $foundTokens[(string)$token] = true;
+        $excerpts[] = substr($collected, 0, $maxCharsPerSection);
+    }
+
+    return $excerpts;
+}
+
+/**
+ * Flat-text fallback: the original line-anchored heading scan, used when the markup
+ * will not parse or carries no element structure to work with.
+ */
+function extractSectionExcerptsByTextScan(string $text, array $sectionTokens, int $maxCharsPerSection, array &$foundTokens): array
+{
+    if (trim($text) === '' || empty($sectionTokens)) return [];
+
+    $starts = [];
+    foreach ($sectionTokens as $token) {
+        $pattern = citedSectionHeadingRegex((string)$token, true);
+        if (preg_match_all($pattern, $text, $mm, PREG_OFFSET_CAPTURE) > 0) {
+            // A table-of-contents listing matches this same pattern and always
+            // precedes the real definition, so the LAST match wins.
+            $last = end($mm[0]);
+            $start = (int)$last[1];
+            if (isset($text[$start]) && $text[$start] === "\n") {
+                $start++;
+            }
+            $starts[] = $start;
+            $foundTokens[(string)$token] = true;
+        }
+    }
+    sort($starts);
+
+    $excerpts = [];
+    foreach ($starts as $start) {
+        // Byte-based substr, matching the byte offsets PREG_OFFSET_CAPTURE returned
+        // above — mb_substr would misalign on any multi-byte character (§, em dash,
+        // curly quotes) appearing before the anchor.
+        $excerpt = substr($text, $start, $maxCharsPerSection);
+        if (trim($excerpt) === '') continue;
+        $excerpts[] = $excerpt;
+    }
+
+    return $excerpts;
+}
+
+/** Runs the extraction strategies in order and returns whichever first locates the section. */
+function extractCitedSectionExcerpts(string $html, string $plainText, array $sectionTokens, int $maxCharsPerSection, array &$foundTokens): array
+{
+    $excerpts = extractSectionExcerptsByDom($html, $sectionTokens, $maxCharsPerSection, $foundTokens);
+    if (!empty($excerpts)) return $excerpts;
+
+    return extractSectionExcerptsByTextScan($plainText, $sectionTokens, $maxCharsPerSection, $foundTokens);
+}
+
 function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl = 4000, int $maxTotalChars = 8000, ?array &$unreachableUrls = null, ?array &$unanchoredTokens = null): string
 {
     // Persists only for this PHP process's lifetime (one verify-all/synthesis batch
@@ -4331,6 +4577,9 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
     // chapter-wide URL shared by many sources (e.g. OR's ors094.html) is fetched
     // once instead of once per topic.
     static $urlTextCache = [];
+    // Cleaned markup for the same URLs, kept because the DOM extraction strategy needs
+    // element structure that the flattened text has already thrown away.
+    static $urlHtmlCache = [];
     static $urlFetchOkCache = [];
     // Keyed by url|citation (not just url) because a specialized content fetcher can
     // return DIFFERENT content per citation even for the same shared generic URL
@@ -4433,6 +4682,7 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
                 $lastRequestAtByHost[$host] = microtime(true);
             }
             $text = '';
+            $cleanedHtml = '';
             $urlFetchOkCache[$url] = ($candidate !== false && trim((string)$candidate) !== '');
             if ($candidate !== false && trim((string)$candidate) !== '') {
                 $html = (string)$candidate;
@@ -4452,14 +4702,16 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
                 $html = preg_replace('/<script\b[^>]*>.*?<\/script>/is', ' ', $html);
                 $html = preg_replace('/<style\b[^>]*>.*?<\/style>/is', ' ', $html);
                 $html = (string)preg_replace('/<!--.*?-->/s', ' ', (string)$html);
+                $cleanedHtml = (string)$html;
                 $text = strip_tags($html);
                 $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-                $text = str_replace("\xC2\xA0", ' ', $text);
+                $text = normalizeLegalTextWhitespace($text);
                 $text = preg_replace('/[ \t]+/', ' ', $text);
                 $text = preg_replace('/\s*\n\s*/', "\n", $text);
                 $text = trim((string)$text);
             }
             $urlTextCache[$url] = $text;
+            $urlHtmlCache[$url] = $cleanedHtml;
         }
 
         $text = $urlTextCache[$url];
@@ -4474,62 +4726,39 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
             continue;
         }
 
-        // Locate each cited section's actual heading rather than assuming it falls
-        // within the page's first N characters, which for a whole-chapter page it
-        // usually does not. Different legislature sites format headings very
-        // differently even within this one system's jurisdictions — confirmed
-        // examples: OR "\n94.630 Powers", NV "\nNRS 116.3103 Power", NC "\n§
-        // 47F-3-102. Powers" (period before the space) — so the pattern allows an
-        // optional short citation-abbreviation prefix on the same line and an
-        // optional period/colon before the required whitespace+capital-letter that
-        // marks the start of the section's title. The anchor pattern is pure
-        // ASCII, so no /u modifier is used here (needed because PREG_OFFSET_CAPTURE
-        // below returns BYTE offsets, and because a /u regex run against text
-        // containing any invalid UTF-8 byte fails to match anywhere in the whole
-        // subject, not just near that byte).
+        // Locate each cited section's actual text rather than assuming it falls within
+        // the page's first N characters, which for a whole-chapter page it usually does
+        // not. Strategy order and rationale live on extractCitedSectionExcerpts().
         //
         // IMPORTANT CAVEAT (confirmed by direct testing): some legislature sites
         // (Nevada verified) return DIFFERENT raw HTML for the same URL across
         // successive requests — the same section sometimes renders as a clean
         // heading and sometimes only as a line-wrapped mid-paragraph cross-
-        // reference. No regex can guarantee a match on every run against such a
-        // site; $unanchoredTokens exists precisely so that a miss is visible to a
-        // reviewer instead of silently shipping a page-start fallback as if it
-        // were the located section.
-        $starts = [];
-        foreach ($sectionTokens as $token) {
-            $escaped = preg_quote($token, '/');
-            $pattern = '/(?:^|\n)(?:(?:NRS|RCW|HTMLPDF|F\.S\.|G\.S\.|Sec(?:tion)?\.?|§)\s*)?'
-                . $escaped . '[.:]?\s+[A-Z]/';
-            if (preg_match_all($pattern, $text, $mm, PREG_OFFSET_CAPTURE) > 0) {
-                // A table-of-contents listing matches this same pattern and always
-                // precedes the real definition, so the LAST match wins.
-                $last = end($mm[0]);
-                $start = (int)$last[1];
-                if (isset($text[$start]) && $text[$start] === "\n") {
-                    $start++;
-                }
-                $starts[] = $start;
-                $foundTokens[$token] = true;
-            }
-        }
-        sort($starts);
+        // reference. No extraction strategy can guarantee a match on every run
+        // against such a site; $unanchoredTokens exists precisely so that a miss is
+        // visible to a reviewer instead of silently shipping unrelated page content
+        // as if it were the located section.
+        $sectionExcerpts = extractCitedSectionExcerpts(
+            (string)($urlHtmlCache[$url] ?? ''),
+            $text,
+            $sectionTokens,
+            $maxCharsPerUrl,
+            $foundTokens
+        );
 
-        if (empty($starts)) {
-            // No cited section heading found in this page (short section-scoped
-            // pages, or an unrecognized citation format) — preserve the original
-            // behavior of excerpting from the start of the page.
-            $starts = [0];
+        if (empty($sectionExcerpts) && empty($sectionTokens)) {
+            // A citation carrying no section number at all (e.g. a named regulation or
+            // guidance document) has nothing to anchor to, so the page itself IS the
+            // cited material. This is the only remaining case where page-start content
+            // is legitimate; a citation WITH section numbers that could not be located
+            // now yields no excerpt instead of chapter preamble masquerading as the
+            // cited provision.
+            $sectionExcerpts = [substr($text, 0, $maxCharsPerUrl)];
         }
 
-        foreach ($starts as $start) {
+        foreach ($sectionExcerpts as $excerpt) {
             if ($usedChars >= $maxTotalChars) break;
-            $take = min($maxCharsPerUrl, $maxTotalChars - $usedChars);
-            // Byte-based substr, matching the byte offsets PREG_OFFSET_CAPTURE
-            // returned above — mb_substr here would misalign on any text
-            // containing multi-byte characters (§, em dash, curly quotes) before
-            // the anchor.
-            $excerpt = substr($text, $start, $take);
+            $excerpt = substr($excerpt, 0, max(0, $maxTotalChars - $usedChars));
             if (trim($excerpt) === '') continue;
             $blocks[] = $excerpt;
             $usedChars += strlen($excerpt);
@@ -6675,6 +6904,14 @@ function tkmApplyMutation(array $params, string $operation): array
 // ============================================================================
 // REQUEST ROUTING
 // ============================================================================
+
+// Included as a function library by CLI workers and diagnostics, which have no HTTP
+// request to route. PHP binds unconditional top-level function declarations at compile
+// time, so returning here still leaves every function in this file available to the
+// including script.
+if (PHP_SAPI === 'cli') {
+    return;
+}
 
 $raw    = file_get_contents('php://input');
 $params = json_decode($raw, true);
