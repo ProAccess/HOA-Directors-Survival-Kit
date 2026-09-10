@@ -121,6 +121,14 @@ abstract class AbstractAiClient implements AiClientInterface
             $confidence = max(0.0, min(1.0, (float)$m[1]));
             return [$clean, $confidence, trim((string)$m[2])];
         }
+        // The token budget can run out mid-marker, leaving only a bare "---" or a partial
+        // "---CONFIDENCE..." fragment with no number/reason attached. That fragment is marker
+        // debris, not entry content — left in place, its trailing "-" makes looksTruncated()
+        // flag an otherwise-complete entry as cut off. Strip it here too.
+        if (preg_match('/\R-{2,3}\s*[A-Z]{0,10}:?\s*[01]?(?:\.\d*)?\s*\|?\s*\z/is', $text, $m)) {
+            $clean = trim(substr($text, 0, -mb_strlen($m[0])));
+            return [$clean, null, ''];
+        }
         return [$text, null, ''];
     }
 

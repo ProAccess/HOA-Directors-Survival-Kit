@@ -1,7 +1,27 @@
 {
     "architectural/appeal_rights": {
-        "sources_signature": "ba309f603e87086431685ed7e5157c56bd42c0f584b1350598c7d765f5ba8b34",
-        "approved_at": "2026-09-06T15:01:24-07:00",
+        "sources_signature": "2db0040516e927f81a43ff28b97e8b6b4ac43d74306d193b5947fa5e7e59c99e",
+        "approved_at": "2026-09-09T13:43:18-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "architectural/approval_authority": {
+        "sources_signature": "2db0040516e927f81a43ff28b97e8b6b4ac43d74306d193b5947fa5e7e59c99e",
+        "approved_at": "2026-09-09T13:55:25-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "architectural/decision_timeline": {
+        "sources_signature": "2db0040516e927f81a43ff28b97e8b6b4ac43d74306d193b5947fa5e7e59c99e",
+        "approved_at": "2026-09-09T13:58:02-07:00",
         "approved_by": {
             "uid": 1,
             "email": "georgemarkle@icloud.com",

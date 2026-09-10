@@ -372,11 +372,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             padding: 0;
             background: transparent;
             cursor: pointer;
+            position: relative;
         }
 
         .lp-cell-button:focus {
             outline: 2px solid #5dade2;
             outline-offset: 2px;
+        }
+
+        /* Flags an existing Context Entry whose topic has no AI/manually confirmed source. */
+        .lp-cell-button.no-source-confirmed::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #dc3545;
+            border: 1px solid #fff;
         }
 
         .lp-cell.level-local {
@@ -2669,17 +2683,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <div class="text-muted" id="crAcceptedCounts" aria-live="polite" style="font-size:0.85em"></div>
                         </div>
                     </div>
-                    <div class="mb-2">
+                    <div class="mb-2 d-flex flex-wrap align-items-center" style="gap:8px">
                         <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCRGuidance"
                             aria-expanded="false" aria-controls="crGuidanceCollapse"
                             title="Show the Language Synthesis Guidance for this topic/subtopic so you can compare the synthesized text against it.">
                             <i class="fa fa-info-circle"></i> <span id="btnCRGuidanceLabel">See Guidance</span>
                         </button>
-                        <button type="button" class="btn btn-sm btn-outline-primary ml-2" id="btnCREditGuidance" style="display:none"
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="btnCREditGuidance" style="display:none"
                             title="Open the Language Synthesis Guidance editor for this topic/subtopic. Saved changes refresh the panel below.">
                             <i class="fa fa-edit"></i> Edit Guidance
                         </button>
-                        <div class="cr-guidance-collapse" id="crGuidanceCollapse" style="display:none">
+                        <span id="crAuthorityBadge" class="ml-auto"></span>
+                        <div class="cr-guidance-collapse w-100" id="crGuidanceCollapse" style="display:none">
                             <div class="cr-guidance-body" id="crGuidanceBody"></div>
                         </div>
                     </div>
@@ -4381,20 +4396,38 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
         }
 
+        // Counts existing evidence-stage records in scope for a verify run, so the
+        // confirmation dialog can warn how many will be recomputed (source=null means "any").
+        function _existingEvidenceCountForScope(jKey, sourceIndex = null) {
+            const state = _srcAccordionState[jKey] || {};
+            const records = Array.isArray(state.checkRun && state.checkRun.records) ? state.checkRun.records : [];
+            return records.filter(r => {
+                if (String(r?.record_stage || 'synthesis') !== 'evidence') return false;
+                if (sourceIndex === null) return true;
+                return Number.isInteger(r?.source_index) && r.source_index === sourceIndex;
+            }).length;
+        }
+
         async function _confirmVerifyRun(jKey, mode, sourceIndex = null) {
             if (mode === 'source') {
+                const existingCount = _existingEvidenceCountForScope(jKey, sourceIndex);
+                const refreshNote = existingCount > 0 ?
+                    (' ' + existingCount + ' existing evidence record' + (existingCount === 1 ? '' : 's') + ' for this source will be recomputed with current data.') : '';
                 return _showVerificationWarningDialog({
                     title: 'Verify Source',
-                    message: 'This checks how this source relates to each topic (fast, no AI, no generated text). Use "Generate Jurisdiction-aligned Language" afterward to synthesize Context Entry text with AI.',
+                    message: 'This checks how this source relates to each topic (fast, no AI, no generated text).' + refreshNote + ' Use "Generate Jurisdiction-aligned Language" afterward to synthesize Context Entry text with AI.',
                     showCheckbox: true,
                     checkboxLabel: "Don't show in the future.",
                     suppressKey: 'lp_verify_source_warning_suppress',
                 });
             }
 
+            const existingCount = _existingEvidenceCountForScope(jKey, null);
+            const refreshNote = existingCount > 0 ?
+                (' ' + existingCount + ' existing evidence record' + (existingCount === 1 ? '' : 's') + ' will be recomputed with current data.') : '';
             return _showVerificationWarningDialog({
                 title: 'Verify All Sources',
-                message: 'This checks how each source relates to every topic (fast, no AI, no generated text). Use "Generate Jurisdiction-aligned Language" afterward to synthesize Context Entry text with AI.',
+                message: 'This checks how each source relates to every topic (fast, no AI, no generated text).' + refreshNote + ' Use "Generate Jurisdiction-aligned Language" afterward to synthesize Context Entry text with AI.',
                 showCheckbox: false,
             });
         }
@@ -5880,7 +5913,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 h += '<div class="text-muted" style="font-size:0.85em">No relevant evidence records in this view.</div>';
             } else {
                 h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.84em">' +
-                    '<thead class="thead-light"><tr><th>Topic</th><th>Source</th><th>Relevance</th><th>Checked</th></tr></thead><tbody>';
+                    '<thead class="thead-light"><tr><th>Topic</th><th>Source</th><th style="text-align:center">Relevance</th><th>Checked</th></tr></thead><tbody>';
                 for (const ev of relevantEvidenceRecords.slice(0, 200)) {
                     const topic = String(ev?.entity?.topic_key || '(unknown topic)');
                     const citation = String(ev?.source_evidence?.citation || (sourceLabelForRecord(ev) || 'Source'));
@@ -5895,7 +5928,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     h += '<tr>' +
                         '<td><code>' + escapeHtml(topic) + '</code></td>' +
                         '<td>' + escapeHtml(citation) + '</td>' +
-                        '<td>' + relevanceCell + '</td>' +
+                        '<td style="text-align:center">' + relevanceCell + '</td>' +
                         '<td>' + fmtDate(ev?.checked_at || '') + '</td>' +
                         '</tr>';
                 }
@@ -5976,6 +6009,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const topic = group.topic;
                 const contextSuffix = group.contextKey ? (' · context: ' + group.contextKey) : '';
                 const sourceCount = group.records.reduce((sum, r) => sum + Number(r?._canonical_source_count || 1), 0);
+                const topicAuthorityHtml = _authorityBadgeHtml(_topicSourceConfirmed(jKey, topic), true);
                 const headerDetail = (displayMode === 'canonical') ?
                     ('1 canonical row from ' + sourceCount + ' source record' + (sourceCount === 1 ? '' : 's')) :
                     (group.records.length + ' review record' + (group.records.length === 1 ? '' : 's'));
@@ -6013,7 +6047,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const stageLabel = isEvidence ? ' · stage: evidence' : ' · stage: synthesis';
                     const canonicalSourceCount = Number(r._canonical_source_count || 0);
                     const sourceMeta = (displayMode === 'canonical' && canonicalSourceCount > 1) ? (' · representing ' + canonicalSourceCount + ' sources') : '';
-                    const topicLabel = '<strong>' + escapeHtml(topic) + '</strong>';
+                    const topicLabel = '<strong>' + escapeHtml(topic) + '</strong>' + (topicAuthorityHtml ? ' ' + topicAuthorityHtml : '');
                     h += '<tr data-record-id="' + escapeHtml(recordId) + '">' +
                         '<td>' + (isSourcesHost ? '' : '<input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" />') + '</td>' +
                         '<td><div>' + topicLabel + '</div>' +
@@ -6857,6 +6891,98 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return lastSavedAt ? ('Saved: ' + fmtDateText(lastSavedAt)) : '';
         }
 
+        // "Authoritative source" status for one topic/subtopic at one jurisdiction: true if at
+        // least one linked source has an evidence-stage check record confirming relevance
+        // (mirrors the per-jurisdiction authority_count computation in legal_maint.php). Returns
+        // null when the data needed to answer isn't loaded yet — callers should await
+        // _ensureAuthorityDataLoaded() first.
+        function _topicSourceConfirmed(jKey, topicKey) {
+            const state = _srcAccordionState[jKey] || {};
+            const records = Array.isArray(state.checkRun && state.checkRun.records) ? state.checkRun.records : null;
+            if (!records) return null;
+            const sources = Array.isArray(state.sources) ? state.sources : null;
+            const topic = String(topicKey || '').trim();
+            if (!topic) return null;
+            return records.some(r => {
+                if (String(r?.record_stage || 'synthesis') !== 'evidence') return false;
+                if (String(r?.entity?.topic_key || '').trim() !== topic) return false;
+                if (!r?.source_evidence?.is_relevant) return false;
+                const idx = Number.isInteger(r?.source_index) ? r.source_index : null;
+                if (idx === null) return false;
+                if (sources && (idx < 0 || idx >= sources.length)) return false;
+                return true;
+            });
+        }
+
+        // Lightweight, side-effect-free loader for the two datasets _topicSourceConfirmed()
+        // needs, safe to call from any dialog regardless of whether that jurisdiction's
+        // accordion row is expanded. No-ops once already cached in _srcAccordionState.
+        async function _ensureAuthorityDataLoaded(jKey) {
+            if (!jKey) return;
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const layer = document.getElementById('sourcesLayer')?.value || 'system';
+            const tasks = [];
+            if (!Array.isArray(state.sources)) {
+                tasks.push(call('getRulesJson', {
+                    jurisdiction: jKey,
+                    layer
+                }).then(data => {
+                    state.rules = (data && data.rules) || {};
+                    state.sources = Array.isArray(state.rules.sources) ? state.rules.sources : [];
+                }).catch(() => {
+                    state.sources = state.sources || [];
+                }));
+            }
+            if (!Array.isArray(state.checkRun && state.checkRun.records)) {
+                tasks.push(call('getCheckResults', {
+                    jurisdiction: jKey,
+                    layer,
+                    limit: 1000
+                }).then(data => {
+                    state.checkRun = (data && data.exists) ? data : {
+                        exists: false,
+                        records: []
+                    };
+                }).catch(() => {
+                    state.checkRun = state.checkRun || {
+                        exists: false,
+                        records: []
+                    };
+                }));
+            }
+            if (tasks.length) await Promise.all(tasks);
+        }
+
+        function _authorityStatusText(status) {
+            if (status === true) return 'Authoritative source verified';
+            if (status === false) return 'No authoritative source found and confirmed';
+            return '';
+        }
+
+        function _authorityBadgeHtml(status, compact = false) {
+            if (status === true) {
+                return '<span class="badge badge-success" style="font-weight:600' + (compact ? ';font-size:0.72em' : '') + '" title="At least one linked source has been confirmed relevant to this topic/subtopic.">' +
+                    (compact ? 'Source verified' : 'Authoritative source verified') + '</span>';
+            }
+            if (status === false) {
+                return '<span class="badge badge-danger" style="font-weight:600' + (compact ? ';font-size:0.72em' : '') + '" title="No linked source has been confirmed relevant to this topic/subtopic yet. Verify or add a source before relying on this text.">' +
+                    (compact ? 'No source confirmed' : 'No authoritative source found and confirmed') + '</span>';
+            }
+            return '';
+        }
+
+        // Fills in a badge placeholder element once source-confirmation data is loaded.
+        // Safe to call without awaiting - shows a transient "Checking..." state first.
+        async function _renderAuthorityBadge(elId, jKey, topicKey) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.innerHTML = '<span class="text-muted" style="font-size:0.82em">Checking source status&hellip;</span>';
+            await _ensureAuthorityDataLoaded(jKey);
+            const currentEl = document.getElementById(elId);
+            if (!currentEl) return;
+            currentEl.innerHTML = _authorityBadgeHtml(_topicSourceConfirmed(jKey, topicKey));
+        }
+
         function _crUpdateReviewCounts(record = null) {
             [
                 ['crPreviousText', 'crPreviousCounts', null],
@@ -7061,6 +7187,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _crUpdateReviewCounts(record);
             _crGuidanceLoadedFor = null;
             _crCloseGuidancePanel();
+            _renderAuthorityBadge('crAuthorityBadge', jKey, (record.entity && record.entity.topic_key) || '');
             $('#checkReviewModal').modal('show');
         }
 
@@ -9298,7 +9425,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '';
                     const reviewerOutcome = isAddedSource ?
                         '<div class="text-dark mt-1" style="font-size:0.85em" title="Reviewer added this source."><i class="fa fa-check-circle"></i> Added</div>' :
-                        (isRejected ? '<div class="text-danger mt-1" style="font-size:0.85em" title="Reviewer rejected this proposed source."><i class="fa fa-ban"></i> Rejected</div>' : '');
+                        (isRejected ? '<div class="text-danger mt-1" style="font-size:0.85em" title="Reviewer rejected this proposed source."><i class="fa fa-ban"></i> Rejected</div>' :
+                            // Local caption matching the button's black/blue color, so it reads
+                            // clearly without cross-referencing the Status column two cells over.
+                            (isSavedOrListedSource ?
+                                '<div class="text-dark mt-1" style="font-size:0.85em" title="This topic already has an official source on record.">On file</div>' :
+                                '<div class="text-primary mt-1" style="font-size:0.85em" title="Not yet on record for this topic — review before adding.">New</div>'));
                     const reviewAction = reviewButton ? '<div style="white-space:nowrap;text-align:center">' + reviewButton + reviewerOutcome + '</div>' : '';
                     html += '<tr id="' + rowKey + '" class="' + (_sourceDiscoveryActiveRowKey === rowKey ? 'table-warning source-discovery-row-active' : '') + '"><td>' + escapeHtml(String(item.jurisdiction || '')) + '</td>' +
                         '<td>' + escapeHtml(String(item.topic_key || '')) + '</td>' +
@@ -14076,7 +14208,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const trimmed = loaded.content.trim();
                     const words = trimmed ? trimmed.split(/\s+/).length : 0;
                     const savedLine = _lastSavedText(loaded.lastSavedAt);
-                    counts.textContent = words + ' words · ' + loaded.content.length + ' characters' + (savedLine ? ' · ' + savedLine : '');
+                    await _ensureAuthorityDataLoaded(level.key);
+                    const authorityLine = _authorityStatusText(_topicSourceConfirmed(level.key, topicKey));
+                    counts.textContent = words + ' words · ' + loaded.content.length + ' characters' +
+                        (authorityLine ? ' · ' + authorityLine : '') +
+                        (savedLine ? ' · ' + savedLine : '');
                 } catch (e) {
                     textArea.value = '';
                     counts.textContent = 'Failed to load: ' + (e.message || String(e));
@@ -14650,14 +14786,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     };
                     const isExisting = !!entry.found;
                     const levelClass = isExisting ? _ecJurisdictionLevelClass(level.key) : 'empty';
-                    const title = _ecCellTitle(entry, level);
+                    const authorityStatus = _topicSourceConfirmed(level.key, row.topic_key);
+                    const authorityStatusText = _authorityStatusText(authorityStatus);
+                    const noSourceClass = (isExisting && authorityStatus === false) ? ' no-source-confirmed' : '';
                     const label = isExisting ? 'Edit Context Entry' : 'Create Context Entry';
                     const isNotApplicableLevel = level.key === 'none/none';
                     const handler = '_ecOpenCell(' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(level.key) + ')';
+                    const cellTitle = label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key) + (authorityStatusText ? ' · ' + authorityStatusText : '');
                     h += '<td class="sub-col ec-box-cell' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">' +
                         (isNotApplicableLevel ?
                             '<button type="button" class="lp-cell lp-cell-button empty" disabled title="' + escapeHtml(level.label + ' does not apply when the working jurisdiction is Global/default.') + '"></button>' :
-                            '<button type="button" class="lp-cell lp-cell-button ' + levelClass + '" title="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" aria-label="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" onclick=\'' + handler + '\'></button>') +
+                            '<button type="button" class="lp-cell lp-cell-button ' + levelClass + noSourceClass + '" title="' + escapeHtml(cellTitle) + '" aria-label="' + escapeHtml(cellTitle) + '" onclick=\'' + handler + '\'></button>') +
                         '</td>';
                 });
 
@@ -14669,6 +14808,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             wrap.innerHTML = h;
             _ecRefreshSynthesisScopeControls();
+            _ecPrefetchGridAuthority(selectedLevels);
+        }
+
+        // Loads source-confirmation data for any selected level not already cached, then
+        // re-renders once so cell tooltips/badges pick it up (no-op if already loaded).
+        async function _ecPrefetchGridAuthority(selectedLevels) {
+            const needsLoad = (selectedLevels || []).filter(level => {
+                if (!level || level.key === 'none/none') return false;
+                const state = _srcAccordionState[level.key] || {};
+                return !(Array.isArray(state.sources) && Array.isArray(state.checkRun && state.checkRun.records));
+            });
+            if (!needsLoad.length) return;
+            await Promise.all(needsLoad.map(level => _ensureAuthorityDataLoaded(level.key)));
+            if (_ecState.jurisdiction) _renderEcGrid();
         }
 
         async function _ecOpenCell(topicKey, targetJKey) {
@@ -14850,7 +15003,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 footerLeftHtml: '<div>' +
                     '<span id="ecEditorCounts" class="text-muted" aria-live="polite"></span>' +
                     '<span id="ecSaveStatus" class="text-success ml-2" style="font-weight:600" aria-live="polite"></span>' +
-                    '<div class="text-muted" style="font-size:0.9em">Quality reminder: board-facing guidance; authority-grounded; no fabricated legal detail.</div>' +
+                    '<div id="ecAuthorityBadge" style="font-size:0.85em;margin-top:2px"></div>' +
                     '</div>',
                 buttons: [{
                         text: 'Done',
@@ -14880,6 +15033,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     _ecWireInsertToolbar(ctx);
                     const updateMeta = (exists) => {
                         if (lbl) lbl.textContent = String(ctx.jurisdiction || _ecState.jurisdiction || '');
+                        _renderAuthorityBadge('ecAuthorityBadge', String(ctx.jurisdiction || _ecState.jurisdiction || ''), ctx.topicKey);
                         if (status) {
                             status.textContent = exists ? '' : 'No existing Context Entry at this level; saving will create one.';
                         }

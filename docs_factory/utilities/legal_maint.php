@@ -3844,7 +3844,7 @@ function tokenizeSourceContext(string $text): array
 {
     $tokens = preg_split('/[^a-z0-9]+/', strtolower($text), -1, PREG_SPLIT_NO_EMPTY);
     if (!is_array($tokens)) return [];
-    $stop = array_flip(['and', 'or', 'the', 'of', 'for', 'with', 'common', 'interest', 'development', 'act', 'code', 'civil', 'section', 'se', 'seq', 'law', 'california']);
+    $stop = array_flip(['and', 'or', 'the', 'of', 'for', 'with', 'common', 'interest', 'development', 'act', 'code', 'civil', 'section', 'se', 'seq', 'law']);
     $filtered = [];
     foreach ($tokens as $token) {
         if (strlen($token) < 3) continue;
@@ -5510,7 +5510,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
     // progress would reset toward 0 every time processing moves to the next category even
     // though earlier categories' completed topics are still done.
     $progressCategory = $progressCategoryFilter ?? $category;
-    global $ai_provider, $ai_model, $ai_legal_model, $ai_prompt_version;
+    global $ai_provider, $ai_model, $ai_legal_model, $ai_prompt_version, $legal_check_cache_policy;
 
     $modelForLegal = trim((string)($ai_legal_model ?? ''));
     if ($modelForLegal === '') {
@@ -5572,6 +5572,22 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             $existingStage = strtolower(trim((string)($existingRecord['record_stage'] ?? 'synthesis')));
             if ($existingStage !== 'evidence') {
                 $existingStage = 'synthesis';
+            }
+            // Evidence checks are cheap/no-AI, so an explicit (re-)verification pass covering
+            // this exact scope (mode, source, context, category) must recompute evidence fresh
+            // instead of silently keeping a stale record with a stale checked_at and a
+            // relevance score computed under old scoring rules - that's why re-running "Verify
+            // Source Relevance" for an already-checked source never changed its Evidence
+            // Review "Checked" date. Only skip pre-seeding (letting the loop below recreate
+            // it) when THIS call is guaranteed to reprocess that topic; evidence outside this
+            // scope is still carried forward untouched below.
+            $inThisEvidenceScope = $existingStage === 'evidence'
+                && in_array($runMode, ['full', 'evidence_only'], true)
+                && ($sourceIndex === null || $existingSourceIndex === $sourceIndex)
+                && $existingContextKey === normalizeContextKey($contextKey)
+                && str_starts_with($existingTopic, $category . '/');
+            if ($inThisEvidenceScope) {
+                continue;
             }
             $existingKey = buildCheckRecordKey(['topic_key' => $existingTopic], $existingType, $existingSourceIndex, $existingContextKey, $existingStage);
             if ($existingKey !== '|') {
@@ -5660,7 +5676,10 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
                 } elseif (!empty($signalTokens)) {
                     $matchScore = scoreInventoryItemAgainstSource($item, $signalTokens, $signalContext);
                 }
-                $isRelevant = $matchScore > 0;
+                // A single incidental word overlap (score 1) was passing far too many unrelated
+                // sources; a cited section number matching the topic (worth +4 alone) or several
+                // distinct content-word overlaps is a meaningfully stronger signal.
+                $isRelevant = $matchScore >= (int)($legal_check_cache_policy['evidence_fuzzy_relevance_min_score'] ?? 3);
 
                 $evidenceCheckedAt = date('c');
                 $evidenceRecordId = 'chk_' . substr(hash('sha256', $jKey . '|' . $layer . '|evidence|' . $item['topic_key'] . '|' . $consultedSourceIndex . '|' . microtime(true)), 0, 20);

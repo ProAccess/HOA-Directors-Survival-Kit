@@ -353,6 +353,10 @@ if ($legal_check_auto_apply['previous_text_short_threshold'] < 0) {
 $legal_check_cache_policy = [
     'minor_edit_similarity_threshold' => (float)(getenv('LEGAL_CHECK_MINOR_EDIT_SIMILARITY_THRESHOLD') ?: 0.95),
     'word_count_tolerance' => (float)(getenv('LEGAL_CHECK_WORD_COUNT_TOLERANCE') ?: 0.10),
+    // Minimum scoreInventoryItemAgainstSource() score (see legal_maint.php) for a source with
+    // no explicit topic_keys tag to be marked relevant to a topic during evidence checks. A
+    // matching cited section number alone is worth 4; each other shared content word is worth 1.
+    'evidence_fuzzy_relevance_min_score' => (int)(getenv('LEGAL_CHECK_EVIDENCE_FUZZY_RELEVANCE_MIN_SCORE') ?: 3),
 ];
 if ($legal_check_cache_policy['minor_edit_similarity_threshold'] < 0.80) {
     $legal_check_cache_policy['minor_edit_similarity_threshold'] = 0.80;
@@ -363,6 +367,13 @@ if ($legal_check_cache_policy['word_count_tolerance'] < 0.0) {
     $legal_check_cache_policy['word_count_tolerance'] = 0.0;
 } elseif ($legal_check_cache_policy['word_count_tolerance'] > 0.50) {
     $legal_check_cache_policy['word_count_tolerance'] = 0.50;
+}
+if ($legal_check_cache_policy['evidence_fuzzy_relevance_min_score'] < 1) {
+    $legal_check_cache_policy['evidence_fuzzy_relevance_min_score'] = 1;
+} elseif ($legal_check_cache_policy['evidence_fuzzy_relevance_min_score'] > 9) {
+    // Must stay below the explicit topic_keys-tag match sentinel (10) or that path would
+    // stop counting as relevant too.
+    $legal_check_cache_policy['evidence_fuzzy_relevance_min_score'] = 9;
 }
 
 // Legal content alias enforcement (pre-release default is strict fail-fast).
