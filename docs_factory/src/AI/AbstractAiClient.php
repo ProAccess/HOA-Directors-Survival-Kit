@@ -81,6 +81,107 @@ abstract class AbstractAiClient implements AiClientInterface
     }
 
     /**
+     * Search results and citations can arrive as top-level blocks or nested inside a
+     * code-execution result when dynamic filtering is active, so both helpers below
+     * walk the whole structure rather than only the outer content array.
+     */
+    private static function collectBlocksOfType(?array $node, string $type, array &$found): void
+    {
+        if (!is_array($node)) {
+            return;
+        }
+        if ((string)($node['type'] ?? '') === $type) {
+            $found[] = $node;
+        }
+        foreach ($node as $child) {
+            if (is_array($child)) {
+                self::collectBlocksOfType($child, $type, $found);
+            }
+        }
+    }
+
+    /** Pages the provider actually retrieved, in result order: url, title, page_age. */
+    public static function extractWebSearchResults(?array $response): array
+    {
+        $blocks = [];
+        self::collectBlocksOfType($response, 'web_search_result', $blocks);
+
+        $results = [];
+        $seen = [];
+        foreach ($blocks as $block) {
+            $url = trim((string)($block['url'] ?? ''));
+            if ($url === '' || isset($seen[$url])) {
+                continue;
+            }
+            $seen[$url] = true;
+            $results[] = [
+                'url' => $url,
+                'title' => trim((string)($block['title'] ?? '')),
+                'page_age' => trim((string)($block['page_age'] ?? '')),
+            ];
+        }
+
+        return $results;
+    }
+
+    /** Search queries the model actually issued, in order. */
+    public static function extractWebSearchQueries(?array $response): array
+    {
+        $blocks = [];
+        self::collectBlocksOfType($response, 'server_tool_use', $blocks);
+
+        $queries = [];
+        foreach ($blocks as $block) {
+            if (trim((string)($block['name'] ?? '')) !== 'web_search') {
+                continue;
+            }
+            $queries[] = trim((string)($block['input']['query'] ?? ''));
+        }
+
+        return $queries;
+    }
+
+    /** Passages the model actually cited: url, title, cited_text (<=150 chars). */
+    public static function extractWebSearchCitations(?array $response): array
+    {
+        $blocks = [];
+        self::collectBlocksOfType($response, 'web_search_result_location', $blocks);
+
+        $citations = [];
+        foreach ($blocks as $block) {
+            $url = trim((string)($block['url'] ?? ''));
+            if ($url === '') {
+                continue;
+            }
+            $citations[] = [
+                'url' => $url,
+                'title' => trim((string)($block['title'] ?? '')),
+                'cited_text' => trim((string)($block['cited_text'] ?? '')),
+            ];
+        }
+
+        return $citations;
+    }
+
+    /**
+     * Web search failures arrive inside a 200 response body, not as an HTTP error,
+     * so they are invisible unless the content blocks are inspected for them.
+     */
+    public static function extractWebSearchError(?array $response): string
+    {
+        $blocks = [];
+        self::collectBlocksOfType($response, 'web_search_tool_result_error', $blocks);
+        foreach ($blocks as $block) {
+            $code = trim((string)($block['error_code'] ?? ''));
+            if ($code !== '') {
+                return $code;
+            }
+        }
+
+        return '';
+    }
+
+    /**
      * Flags entry text that stops mid-sentence, which happens when generation hits
      * a length limit. Such text must be regenerated even if nothing else changed.
      */

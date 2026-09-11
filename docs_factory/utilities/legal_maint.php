@@ -470,6 +470,9 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
         $varFocus = implode('; ', array_values(array_filter(array_map('strval', is_array($params['variable_focus'] ?? null) ? $params['variable_focus'] : []), static function ($v) {
             return trim((string)$v) !== '';
         })));
+        $searchTerms = implode('; ', array_values(array_filter(array_map('strval', is_array($params['search_terms'] ?? null) ? $params['search_terms'] : []), static function ($v) {
+            return trim((string)$v) !== '';
+        })));
 
         return [
             'entry_purpose' => (string)($params['entry_purpose'] ?? ''),
@@ -483,6 +486,7 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
             'conditional_max_per_entry' => (string)((int)($params['conditional_max_per_entry'] ?? 0)),
             'require_branch_self_check' => isset($params['require_branch_self_check']) ? (!empty($params['require_branch_self_check']) ? 'yes' : 'no') : '',
             'variable_focus' => $varFocus,
+            'search_terms' => $searchTerms,
         ];
     };
 
@@ -1319,7 +1323,10 @@ function sourceDiscoveryPolicy(): array
         'require_reachable_url' => (bool)$source_discovery_policy['require_reachable_url'],
         'require_official_domain' => (bool)$source_discovery_policy['require_official_domain'],
         'request_timeout_secs' => (int)$source_discovery_policy['request_timeout_secs'],
-        'max_topics_per_run' => (int)$source_discovery_policy['max_topics_per_run'],
+        'web_search_tool_version' => (string)$source_discovery_policy['web_search_tool_version'],
+        'max_searches_per_topic' => (int)$source_discovery_policy['max_searches_per_topic'],
+        'max_candidates_per_topic' => (int)$source_discovery_policy['max_candidates_per_topic'],
+        'web_search_timeout_secs' => (int)$source_discovery_policy['web_search_timeout_secs'],
     ];
 }
 
@@ -1545,6 +1552,703 @@ function verifyFetchedContentMatchesTopic($client, array $topic, string $citatio
     return ['matches' => $matches, 'reason' => trim((string)($decoded['reason'] ?? ''))];
 }
 
+// ============================================================================
+// RETRIEVAL-GROUNDED SOURCE DISCOVERY
+// ============================================================================
+// Recall-based discovery (ask the model for a citation + URL it remembers) produced
+// landing pages, chapter indexes, and wrong-chapter URLs, because a remembered URL
+// cannot be falsified by the model that remembered it. Here the model instead runs a
+// real web search restricted to the jurisdiction's own official domains, and every
+// page it proposes must survive a deterministic test — fetch it, and locate the cited
+// section as a heading with body text beneath it — before it can be admitted.
+//
+// The search narrows; the section test decides.
+
+/**
+ * Curated official hosts to restrict a search to, or an empty list meaning
+ * "search unrestricted".
+ *
+ * Deliberately NOT derived from the URLs already on record: those are exactly the
+ * landing pages and chapter indexes this pipeline exists to replace, so seeding the
+ * allowlist from them would restrict the search to known-bad hosts and guarantee it
+ * rediscovers the same defect (confirmed with us/co, whose only stored host was the
+ * statute landing page). Candidate ranking and the section containment test do the
+ * filtering instead; an explicit `official_domains` list in rules.json is an opt-in
+ * override for jurisdictions where an unrestricted search proves noisy.
+ */
+/**
+ * Hosts the search is restricted to for a jurisdiction, or [] for an open search.
+ *
+ * `source_discovery.search_domains` wins over `official_domains` because the most
+ * reliable host is not always an official one: Colorado's official pages cannot be
+ * verified and the commercial reproductions that could stand in for them (Justia,
+ * FindLaw) refuse automated requests, leaving a free mirror as the only host that
+ * both serves the statute and answers a fetch.
+ */
+function jurisdictionSearchDomains(string $jKey, array $rules): array
+{
+    $domains = [];
+
+    $configured = $rules['source_discovery']['search_domains'] ?? null;
+    if (!is_array($configured) || empty($configured)) {
+        $configured = $rules['official_domains'] ?? [];
+    }
+
+    foreach ($configured as $domain) {
+        $domain = strtolower(trim((string)$domain));
+        $domain = (string)preg_replace('~^https?://~', '', $domain);
+        $domain = trim($domain, '/');
+        if ($domain !== '') $domains[$domain] = true;
+    }
+
+    return array_values(array_keys($domains));
+}
+
+/**
+ * Search terms for a topic. Authors tune these per subtopic in the Context Entry
+ * guidance catalog (`search_terms`); the fallback derives readable terms from the
+ * topic key and its manifest description so an untuned topic still searches sensibly.
+ */
+/**
+ * Search terms for a topic, in priority order:
+ *   1. `search_terms`           — operator override from the guidance UI
+ *   2. `search_terms_reference` — curated baseline, not editable through the UI
+ *   3. category + subtopic labels + description words
+ *
+ * Effective legal search wording is specialised (statutes say "ordinarily prudent
+ * person", never "fiduciary"), so the curated baseline is kept as a permanent
+ * fallback: clearing an override in the UI restores it rather than dropping to the
+ * generic label-derived terms.
+ *
+ * An override REPLACES rather than extends, because the point of curating terms is
+ * to suppress auto-derived wording that misleads the search. The jurisdiction and
+ * statutory framing are added separately by buildSourceSearchQuery(), so a curated
+ * list never loses its anchor.
+ */
+function sourceDiscoverySearchTerms(string $topicKey, string $description = ''): array
+{
+    $catalog = loadContextEntryCatalog();
+    $overrides = $catalog['topic_overrides'][$topicKey] ?? null;
+    $terms = [];
+
+    foreach (['search_terms', 'search_terms_reference'] as $sourceKey) {
+        if (!is_array($overrides) || !is_array($overrides[$sourceKey] ?? null)) continue;
+        foreach ($overrides[$sourceKey] as $term) {
+            $term = trim((string)$term);
+            if ($term !== '') $terms[] = $term;
+        }
+        if (!empty($terms)) break;
+    }
+
+    if (empty($terms)) {
+        [$category, $subKey] = array_pad(explode('/', $topicKey, 2), 2, '');
+        $categoryLabel = trim(str_replace('_', ' ', (string)$category));
+        if ($categoryLabel !== '') $terms[] = $categoryLabel;
+        $subLabel = trim(str_replace('_', ' ', (string)$subKey));
+        if ($subLabel !== '') $terms[] = $subLabel;
+        foreach (preg_split('/[^a-z0-9]+/i', $description) ?: [] as $word) {
+            if (mb_strlen($word) >= 4) $terms[] = strtolower($word);
+        }
+    }
+
+    return array_values(array_unique(array_filter($terms)));
+}
+
+/** Fallback when no statutory_framing is configured at any catalog level. */
+const DEFAULT_STATUTORY_FRAMING = 'homeowners association common interest community statute';
+
+/**
+ * Name the body of law a topic should be searched in, most specific scope first:
+ * jurisdiction+category, jurisdiction, country+category, country, then the
+ * category/global catalog defaults.
+ *
+ * Which statute governs a topic is a property of the jurisdiction, not just the
+ * topic: director duties sit in the nonprofit corporation code in some US states
+ * but in the common-interest act itself in others (California's Davis-Stirling),
+ * and outside the US the whole vocabulary changes (strata, condominium, sectional
+ * title). A single global phrase would send those searches to the wrong statute.
+ */
+function resolveStatutoryFraming(string $jurisdictionKey, string $topicKey, string $category): string
+{
+    $catalog = loadContextEntryCatalog();
+    $map = is_array($catalog['jurisdiction_framing'] ?? null) ? $catalog['jurisdiction_framing'] : [];
+
+    $jKey = strtolower(trim($jurisdictionKey));
+    $country = (string)(explode('/', $jKey)[0] ?? '');
+
+    foreach ([$jKey, $country] as $scope) {
+        if ($scope === '' || !is_array($map[$scope] ?? null)) continue;
+        $byCategory = is_array($map[$scope]['categories'] ?? null) ? $map[$scope]['categories'] : [];
+        if ($category !== '' && trim((string)($byCategory[$category] ?? '')) !== '') {
+            return trim((string)$byCategory[$category]);
+        }
+        if (trim((string)($map[$scope]['default'] ?? '')) !== '') {
+            return trim((string)$map[$scope]['default']);
+        }
+    }
+
+    $resolved = resolveContextEntryParameters($topicKey, $category);
+    $framing = trim((string)($resolved['statutory_framing'] ?? ''));
+
+    return $framing !== '' ? $framing : DEFAULT_STATUTORY_FRAMING;
+}
+
+/** Search phrase: jurisdiction + statutory framing + topic-specific terms. */
+function buildSourceSearchQuery(array $jurisdiction, array $topic): string
+{
+    $label = trim((string)($jurisdiction['label'] ?? $jurisdiction['key'] ?? ''));
+    // Strip the "Country — Region" decoration so the query carries the place name only.
+    $parts = preg_split('/\s+[—-]\s+/u', $label) ?: [$label];
+    $place = trim((string)(count($parts) > 1 ? $parts[1] : $parts[0]));
+    if ($place === '' || strcasecmp($place, 'default') === 0 || strcasecmp($place, 'General') === 0) {
+        $place = trim((string)($parts[0] ?? $label));
+    }
+
+    $topicKey = (string)($topic['topic_key'] ?? '');
+    $terms = sourceDiscoverySearchTerms($topicKey, (string)($topic['description'] ?? ''));
+
+    $category = (string)($topic['category'] ?? (explode('/', $topicKey)[0] ?? ''));
+    $framing = resolveStatutoryFraming((string)($jurisdiction['key'] ?? ''), $topicKey, $category);
+
+    return trim($place . ' ' . $framing . ' ' . implode(' ', array_slice($terms, 0, 8)));
+}
+
+/** Prompt pair for a retrieval-grounded search. */
+function retrievalSourceSearchPrompt(array $jurisdiction, array $topic, string $query, array $domains): array
+{
+    $system = implode("\n", [
+        'You locate the governing statute or regulation for a specific homeowners association governance topic in a specific jurisdiction.',
+        'Use the web search tool. Search official government, legislative, and code-publisher sources only.',
+        'Report only what the pages you actually retrieved say. Never supply a citation or URL from memory.',
+        'Prefer a URL that displays the specific cited section rather than a chapter index, table of contents, or landing page.',
+        'Report the codified statute or regulation as it currently stands. Do not report a bill, enrolled bill, or session law as the source, even when it amends the section — those are changes to the law, not the law of record.',
+        'If several sections apply, report the single most directly applicable one.',
+        'Return one compact JSON object only, with no markdown fences and no commentary.',
+        'Use exactly these keys: source_found, citation, url, section_number, confidence, notes.',
+        'source_found must be exactly "yes", "no", or "uncertain".',
+        'section_number must be the bare section number as printed on the page, for example "4040" or "47F-3-102".',
+        'confidence is a number from 0 to 1 reflecting how certain you are that this section governs the topic in this jurisdiction.',
+        'If no official authority governs this topic in this jurisdiction, set source_found to "no" and leave citation, url, and section_number empty.',
+    ]);
+
+    $user = json_encode([
+        'jurisdiction' => (string)($jurisdiction['label'] ?? $jurisdiction['key'] ?? ''),
+        'topic_key' => (string)($topic['topic_key'] ?? ''),
+        'topic_description' => (string)($topic['description'] ?? ''),
+        'suggested_search_query' => $query,
+        'official_domains' => $domains,
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+    return [$system, (string)$user];
+}
+
+/**
+ * How a jurisdiction's candidate pages should be prioritised.
+ *
+ * Returns 'official_first' (the default) or 'secondary_only'.
+ *
+ * Some jurisdictions build statute links dynamically — the address that a search
+ * returns does not render the cited section on arrival, so verification fails no
+ * matter which model or search terms produced it. Because candidates are tried
+ * official-host-first under a fixed attempt budget, those failures consume every
+ * attempt and the reliable commercial reproductions (Justia, Cornell LII) further
+ * down the list are never reached. Marking such a jurisdiction 'secondary_only'
+ * skips the official hosts that cannot work and spends the budget where a page
+ * will actually verify.
+ *
+ * This is a per-jurisdiction escape hatch, not a general relaxation: every other
+ * jurisdiction still tries official sources first and accepts a commercial one
+ * only when no official page proves out.
+ */
+function jurisdictionAuthorityPreference(string $jurisdictionKey, array $rules): string
+{
+    $preference = strtolower(trim((string)($rules['source_discovery']['authority_preference'] ?? '')));
+
+    return $preference === 'secondary_only' ? 'secondary_only' : 'official_first';
+}
+
+/**
+ * Runs one retrieval-grounded search. Returns the model's proposal plus every page
+ * the search actually retrieved, so the caller can fall back through the other
+ * results when the model's own pick fails the section test.
+ */
+function runRetrievalSourceSearch($client, array $jurisdiction, array $topic, array $domains): array
+{
+    $policy = sourceDiscoveryPolicy();
+    $query = buildSourceSearchQuery($jurisdiction, $topic);
+    [$system, $user] = retrievalSourceSearchPrompt($jurisdiction, $topic, $query, $domains);
+
+    $tool = [
+        'type' => (string)$policy['web_search_tool_version'],
+        'name' => 'web_search',
+        'max_uses' => (int)$policy['max_searches_per_topic'],
+        // Smaller models reject the tool outright unless direct invocation is stated.
+        'allowed_callers' => ['direct'],
+    ];
+    if (!empty($domains)) {
+        $tool['allowed_domains'] = array_values($domains);
+    }
+
+    $calibrator = \HOAKit\AI\AiCallCalibrator::forFlow('source_search', $client->resolveEffectiveModel());
+    $baseChars = mb_strlen($user);
+    $budget = $calibrator->maxTokens($baseChars, 2.0, 1500, 4000);
+
+    $startedAt = microtime(true);
+    $result = $client->createMessageWithTools(
+        [['role' => 'user', 'content' => $user]],
+        $system,
+        $budget,
+        [$tool]
+    );
+    $calibrator->record($baseChars, $result, $startedAt, 1);
+
+    if (empty($result['ok'])) {
+        return ['error' => (string)($result['error'] ?? 'Search request failed.'), 'query' => $query];
+    }
+
+    $searchError = \HOAKit\AI\AbstractAiClient::extractWebSearchError($result['response'] ?? null);
+    $retrieved = \HOAKit\AI\AbstractAiClient::extractWebSearchResults($result['response'] ?? null);
+    $cited = \HOAKit\AI\AbstractAiClient::extractWebSearchCitations($result['response'] ?? null);
+
+    $text = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null);
+    $proposal = sourceDiscoveryParseProposal($text);
+
+    // Model's own pick first, then pages it cited, then anything else the search
+    // returned — so a failed pick falls through to the next best real page instead
+    // of abandoning the topic.
+    $candidates = [];
+    $add = static function (string $url, string $why) use (&$candidates): void {
+        $url = trim($url);
+        if ($url === '' || isset($candidates[$url])) return;
+        $candidates[$url] = ['url' => $url, 'origin' => $why];
+    };
+    if (empty($proposal['error'])) {
+        $add((string)($proposal['url'] ?? ''), 'model_choice');
+    }
+    foreach ($cited as $citation) {
+        $add((string)$citation['url'], 'cited');
+    }
+    foreach ($retrieved as $page) {
+        $add((string)$page['url'], 'search_result');
+    }
+
+    $pageAges = [];
+    foreach ($retrieved as $page) {
+        if ($page['page_age'] !== '') $pageAges[$page['url']] = $page['page_age'];
+    }
+
+    // With no allowlist in play, official hosts still go first so a law-firm summary
+    // is never fetched ahead of the statute itself.
+    $ordered = array_values($candidates);
+    usort($ordered, static function (array $a, array $b): int {
+        $aOfficial = sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($a['url'], PHP_URL_HOST) ?: '')) ? 0 : 1;
+        $bOfficial = sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($b['url'], PHP_URL_HOST) ?: '')) ? 0 : 1;
+        return $aOfficial <=> $bOfficial;
+    });
+
+    return [
+        'error' => $searchError !== '' ? ('Web search error: ' . $searchError) : '',
+        'query' => $query,
+        'proposal' => empty($proposal['error']) ? $proposal : [],
+        'parse_error' => (string)($proposal['error'] ?? ''),
+        'candidates' => $ordered,
+        'page_ages' => $pageAges,
+        'search_requests' => (int)($result['web_search_requests'] ?? 0),
+        'search_queries' => \HOAKit\AI\AbstractAiClient::extractWebSearchQueries($result['response'] ?? null),
+        'legs' => (int)($result['legs'] ?? 0),
+        // The provider can answer with a different model than the one requested.
+        'model' => (string)($result['model'] ?? ''),
+        'input_tokens' => (int)($result['input_tokens'] ?? 0),
+        'output_tokens' => (int)($result['output_tokens'] ?? 0),
+        'retrieved_count' => count($retrieved),
+    ];
+}
+
+/**
+ * True when a page is a bill or session law rather than codified law.
+ *
+ * A bill reproduces the section heading and body of every section it amends, so it
+ * passes the cited-section containment test while being the wrong authority: it is
+ * a proposed or enacted CHANGE, may not be in effect, and is superseded the moment
+ * it is codified. (Confirmed with us/co, where a search for the reserve-study
+ * statute accepted an enrolled bill PDF that amends § 38-33.3-209.5.)
+ *
+ * Only the head of the document is examined, because codified sections routinely
+ * carry bill references in their trailing history notes ("Added by Laws 2022, HB
+ * 1387") and those must not be mistaken for the document being a bill.
+ */
+function looksLikeBillOrSessionLaw(string $url, string $text): bool
+{
+    $path = strtolower((string)(parse_url($url, PHP_URL_PATH) ?: ''));
+    foreach (['/bills/', '/bill/', '/sessionlaws/', '/session-laws/', '_enr.', '_signed.', '_act.'] as $marker) {
+        if (str_contains($path, $marker)) return true;
+    }
+
+    $head = strtoupper(mb_substr(ltrim($text), 0, 2000));
+    foreach (
+        [
+            'HOUSE BILL',
+            'SENATE BILL',
+            'ASSEMBLY BILL',
+            'A BILL FOR AN ACT',
+            'BE IT ENACTED',
+            'AN ACT CONCERNING',
+            'AN ACT RELATING TO',
+            'APPROVED BY THE GOVERNOR',
+            'THIS BILL HAS BEEN PREPARED FOR THE SIGNATURES',
+        ] as $marker
+    ) {
+        if (str_contains($head, $marker)) return true;
+    }
+
+    return false;
+}
+
+/**
+ * The deterministic gate. Fetches a candidate page and requires the cited section to
+ * be present as a locatable heading with body text — the test that landing pages,
+ * chapter indexes, and wrong-chapter URLs all fail.
+ */
+function verifyCandidateContainsSection(string $url, string $citation): array
+{
+    $tokens = extractCitedSectionTokens($citation);
+    $source = ['citation' => $citation, 'url' => $url];
+
+    $unreachable = [];
+    $unanchored = [];
+    $excerpt = fetchSourceExcerptForRecommendation($source, 4000, 8000, $unreachable, $unanchored);
+
+    if (!empty($unreachable)) {
+        return ['contains' => false, 'reason' => 'Page could not be retrieved.', 'excerpt' => '', 'found_sections' => [], 'missing_sections' => $tokens];
+    }
+    if (empty($tokens)) {
+        return ['contains' => false, 'reason' => 'Citation carries no section number to verify.', 'excerpt' => '', 'found_sections' => [], 'missing_sections' => []];
+    }
+
+    $missing = array_values(array_intersect($tokens, $unanchored));
+    $found = array_values(array_diff($tokens, $missing));
+
+    if (empty($found) || trim($excerpt) === '') {
+        return ['contains' => false, 'reason' => 'The cited section does not appear on this page as a locatable section heading.', 'excerpt' => '', 'found_sections' => [], 'missing_sections' => $tokens];
+    }
+
+    if (looksLikeBillOrSessionLaw($url, $excerpt)) {
+        return [
+            'contains' => false,
+            'reason' => 'Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.',
+            'excerpt' => '',
+            'found_sections' => [],
+            'missing_sections' => $tokens,
+        ];
+    }
+
+    return [
+        'contains' => true,
+        'reason' => '',
+        'excerpt' => $excerpt,
+        'found_sections' => $found,
+        'missing_sections' => $missing,
+        'content_hash' => hash('sha256', $excerpt),
+    ];
+}
+
+/**
+ * Paces requests to one host across EVERY process, not just this one.
+ *
+ * The previous pacing lived in a `static` inside the excerpt fetcher, so it was
+ * per-process: running several discovery workers in parallel would have hit a single
+ * legislature site simultaneously with no spacing at all. The wait happens while
+ * holding an exclusive lock on the host's stamp file, which serializes all workers
+ * against that host — the lock IS the queue.
+ *
+ * @return float Seconds actually waited, for progress reporting.
+ */
+function throttleHostRequest(string $host, float $minIntervalSecs = 0.4): float
+{
+    $host = strtolower(trim($host));
+    if ($host === '' || $minIntervalSecs <= 0) return 0.0;
+
+    $dir = sys_get_temp_dir() . '/hoakit_host_pacing';
+    if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) return 0.0;
+
+    $path = $dir . '/' . sha1($host) . '.stamp';
+    $handle = @fopen($path, 'c+');
+    if ($handle === false) return 0.0;
+
+    $waited = 0.0;
+    try {
+        if (!flock($handle, LOCK_EX)) return 0.0;
+
+        $last = (float)trim((string)stream_get_contents($handle));
+        $now = microtime(true);
+        $elapsed = $now - $last;
+        if ($last > 0 && $elapsed < $minIntervalSecs) {
+            $waited = $minIntervalSecs - $elapsed;
+            usleep((int)round($waited * 1_000_000));
+        }
+
+        rewind($handle);
+        ftruncate($handle, 0);
+        fwrite($handle, (string)microtime(true));
+        fflush($handle);
+        flock($handle, LOCK_UN);
+    } finally {
+        fclose($handle);
+    }
+
+    return $waited;
+}
+
+/**
+ * Records what happened for a jurisdiction/topic pair even when NO source resulted.
+ *
+ * A timed-out search, an unreadable reply, or a citation no page could prove leaves
+ * nothing in `sources[]`, so without this the fact is lost the moment the run ends and
+ * the next run pays to rediscover it. `recheck_after` keeps a settled negative
+ * ("no authority governs this topic here") from being re-searched every cycle, while
+ * transient failures come back up for retry quickly.
+ */
+function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKey, array $outcome): bool
+{
+    $rules = loadRulesJson($jKey, $layer);
+    if (empty($rules) || !is_array($rules)) {
+        $rules = initialSourceRulesJson($jKey);
+    }
+
+    $reasonCode = (string)($outcome['reason_code'] ?? '');
+    $now = time();
+    // Transient infrastructure failures are worth retrying soon; a settled finding that
+    // no authority exists is worth leaving alone until the next annual cycle.
+    $retryDays = match ($reasonCode) {
+        'search_failed', 'unreadable_response', 'write_failed' => 1,
+        'no_verifiable_page' => 30,
+        'no_authority_found' => 365,
+        default => 30,
+    };
+
+    $statuses = is_array($rules['topic_status'] ?? null) ? $rules['topic_status'] : [];
+    $previous = is_array($statuses[$topicKey] ?? null) ? $statuses[$topicKey] : [];
+
+    $statuses[$topicKey] = [
+        'status' => (string)($outcome['status'] ?? ''),
+        'reason_code' => $reasonCode,
+        'detail' => trim(implode(' ', array_map('strval', (array)($outcome['reasons'] ?? [])))),
+        'citation_proposed' => (string)($outcome['citation'] ?? ''),
+        'authority_tier' => (string)($outcome['authority_tier'] ?? ''),
+        'fallback_recommendation' => (string)($outcome['fallback_recommendation'] ?? ''),
+        'candidates_tried' => count((array)($outcome['candidates_tried'] ?? [])),
+        'checked_at' => date('c', $now),
+        'recheck_after' => date('c', $now + ($retryDays * 86400)),
+        'attempts' => (int)($previous['attempts'] ?? 0) + 1,
+    ];
+    ksort($statuses);
+    $rules['topic_status'] = $statuses;
+
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base === '') return false;
+    $dir = $base . '/jurisdictions/' . $jKey;
+    if (!is_dir($dir) && !@mkdir($dir, 0775, true)) return false;
+
+    return @file_put_contents(
+        $dir . '/rules.json',
+        json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+    ) !== false;
+}
+
+/**
+ * Rough running-cost estimate for a long operation.
+ *
+ * Approximate by design: rates are operator-maintained in config and drift as provider
+ * pricing changes, so this is a spend signal for deciding whether to keep going, never
+ * a billing figure. Always presented to the user as approximate.
+ *
+ * Pass the model that produced the usage — tiers differ by an order of magnitude, and
+ * an unrecognised model falls back to the most expensive tier rather than the cheapest.
+ */
+function estimateAiSpendUsd(int $inputTokens, int $outputTokens, int $webSearches, string $model = ''): float
+{
+    global $ai_cost_estimates;
+
+    $config = is_array($ai_cost_estimates ?? null) ? $ai_cost_estimates : [];
+    $rates = is_array($config['default'] ?? null) ? $config['default'] : [];
+
+    $modelKey = strtolower(trim($model));
+    foreach ((array)($config['tiers'] ?? []) as $tier => $tierRates) {
+        if ($modelKey !== '' && is_array($tierRates) && str_contains($modelKey, strtolower((string)$tier))) {
+            $rates = $tierRates;
+            break;
+        }
+    }
+
+    return ($inputTokens / 1_000_000) * (float)($rates['per_million_input_usd'] ?? 0)
+        + ($outputTokens / 1_000_000) * (float)($rates['per_million_output_usd'] ?? 0)
+        + $webSearches * (float)($config['per_web_search_usd'] ?? 0);
+}
+
+function formatApproxSpend(float $usd): string
+{
+    return $usd < 0.01 ? 'under $0.01' : ('about $' . number_format($usd, 2));
+}
+
+function formatDuration(int $secs): string
+{
+    if ($secs < 60) return $secs . 's';
+    if ($secs < 3600) return intdiv($secs, 60) . 'm ' . ($secs % 60) . 's';
+    return intdiv($secs, 3600) . 'h ' . intdiv($secs % 3600, 60) . 'm';
+}
+
+/**
+ * One topic, end to end: search, then fetch and section-test each returned page until
+ * one proves out. Returns a structured outcome (never throws) so a batch run can
+ * aggregate results across jurisdictions without special-casing failures.
+ *
+ * `reason_code` is the machine-readable outcome used for run reporting:
+ *   admitted             a page proved to contain the cited section
+ *   search_failed        the search call itself failed
+ *   unreadable_response  the model's reply could not be parsed
+ *   no_authority_found   the model reports no governing authority exists
+ *   no_verifiable_page   a citation was proposed but no candidate page proved it
+ */
+function discoverSourceForTopic($client, array $jurisdiction, array $topic, string $jKey, string $layer, array $rules): array
+{
+    $policy = sourceDiscoveryPolicy();
+    $topicKey = (string)($topic['topic_key'] ?? '');
+    $domains = jurisdictionSearchDomains($jKey, $rules);
+
+    $base = [
+        'jurisdiction' => $jKey,
+        'topic_key' => $topicKey,
+        'candidates_tried' => [],
+        'search_requests' => 0,
+        'input_tokens' => 0,
+        'output_tokens' => 0,
+    ];
+
+    $search = runRetrievalSourceSearch($client, $jurisdiction, $topic, $domains);
+    $base['query'] = (string)($search['query'] ?? '');
+    $base['search_requests'] = (int)($search['search_requests'] ?? 0);
+    $base['search_queries'] = (array)($search['search_queries'] ?? []);
+    $base['legs'] = (int)($search['legs'] ?? 0);
+    $base['model'] = (string)($search['model'] ?? '');
+    $base['input_tokens'] = (int)($search['input_tokens'] ?? 0);
+    $base['output_tokens'] = (int)($search['output_tokens'] ?? 0);
+
+    if (!empty($search['error'])) {
+        return $base + ['status' => 'blocked', 'reason_code' => 'search_failed', 'reasons' => [(string)$search['error']]];
+    }
+    if (!empty($search['parse_error']) && empty($search['proposal'])) {
+        return $base + ['status' => 'blocked', 'reason_code' => 'unreadable_response', 'reasons' => [(string)$search['parse_error']]];
+    }
+
+    $proposal = (array)($search['proposal'] ?? []);
+    $claimedCitation = trim((string)($proposal['citation'] ?? ''));
+
+    if (($proposal['source_found'] ?? '') === 'no' || $claimedCitation === '') {
+        return $base + [
+            'status' => 'no_authority_found',
+            'reason_code' => 'no_authority_found',
+            'fallback_recommendation' => (string)($proposal['fallback_recommendation'] ?? ''),
+            'reasons' => [(string)($proposal['notes'] ?? 'No governing authority identified for this topic.')],
+        ];
+    }
+
+    $tried = 0;
+    $candidates = (array)($search['candidates'] ?? []);
+    $authorityPreference = jurisdictionAuthorityPreference($jKey, $rules);
+    $base['authority_preference'] = $authorityPreference;
+
+    if ($authorityPreference === 'secondary_only') {
+        $candidates = array_values(array_filter($candidates, static function (array $candidate): bool {
+            $host = (string)(parse_url((string)$candidate['url'], PHP_URL_HOST) ?: '');
+            return !sourceDiscoveryIsLikelyOfficialHost($host);
+        }));
+
+        if (empty($candidates)) {
+            return $base + [
+                'status' => 'no_authority_found',
+                'reason_code' => 'no_secondary_candidate',
+                'citation' => $claimedCitation,
+                'reasons' => ['This jurisdiction is set to use non-official sources, but the search returned no non-official page for the cited section.'],
+            ];
+        }
+    }
+
+    foreach ($candidates as $candidate) {
+        if ($tried >= (int)$policy['max_candidates_per_topic']) break;
+        $url = (string)$candidate['url'];
+
+        // Candidates are already ordered official-host-first, so an official source
+        // always gets tried before a commercial one. A commercial publisher (Justia,
+        // Cornell LII and the like) is accepted only when no official page proves out,
+        // and is recorded as 'secondary' so the tier is visible downstream rather than
+        // silently equivalent to the statute site.
+        $host = (string)(parse_url($url, PHP_URL_HOST) ?: '');
+        $authorityTier = sourceDiscoveryIsLikelyOfficialHost($host) ? 'official' : 'secondary';
+
+        if (!empty($policy['require_https_url']) && stripos($url, 'https://') !== 0) {
+            $base['candidates_tried'][] = [
+                'url' => $url,
+                'origin' => (string)$candidate['origin'],
+                'passed' => false,
+                'reason' => 'Source address is not secure (HTTPS required).',
+            ];
+            continue;
+        }
+
+        $tried++;
+        $check = verifyCandidateContainsSection($url, $claimedCitation);
+        $base['candidates_tried'][] = [
+            'url' => $url,
+            'origin' => (string)$candidate['origin'],
+            'authority_tier' => $authorityTier,
+            'passed' => !empty($check['contains']),
+            'reason' => (string)($check['reason'] ?? ''),
+        ];
+
+        if (empty($check['contains'])) continue;
+
+        $assessment = [
+            'citation' => $claimedCitation,
+            'url' => $url,
+            'confidence' => (float)($proposal['confidence'] ?? 0),
+            'reasons' => ['Cited section located on the retrieved official page.'],
+        ];
+        $verification = $check + [
+            'url' => $url,
+            'citation_claimed' => $claimedCitation,
+            'authority_tier' => $authorityTier,
+            'page_age' => (string)($search['page_ages'][$url] ?? ''),
+        ];
+
+        $write = addAdmittedDiscoveredSource($jKey, $layer, $proposal, $assessment, $topicKey, $verification);
+        if (empty($write['ok'])) {
+            return $base + ['status' => 'blocked', 'reason_code' => 'write_failed', 'reasons' => [(string)($write['error'] ?? 'Unable to save source.')]];
+        }
+
+        return $base + [
+            'status' => 'admitted',
+            'reason_code' => 'admitted',
+            'citation' => $claimedCitation,
+            'url' => $url,
+            'authority_tier' => $authorityTier,
+            'confidence' => (float)($proposal['confidence'] ?? 0),
+            'sections_observed' => (array)$check['found_sections'],
+            'content_hash' => (string)($check['content_hash'] ?? ''),
+            'notes' => (string)($proposal['notes'] ?? ''),
+            'reasons' => [],
+        ];
+    }
+
+    // A citation with no page to prove it is exactly the class that used to reach a
+    // reviewer as "needs review"; it is rejected here instead.
+    return $base + [
+        'status' => 'no_authority_found',
+        'reason_code' => 'no_verifiable_page',
+        'citation' => $claimedCitation,
+        'fallback_recommendation' => (string)($proposal['fallback_recommendation'] ?? ''),
+        'reasons' => ['A citation was proposed but no retrieved page displayed that section, so it could not be verified.'],
+    ];
+}
 function sourceDiscoveryTopicDefinitions(array $requestedTopicKeys = []): array
 {
     $requested = [];
@@ -1603,6 +2307,8 @@ function sourceDiscoveryParseProposal(string $text): array
         'notes' => trim((string)($decoded['source_notes'] ?? $decoded['notes'] ?? '')),
         'confidence' => max(0.0, min(1.0, (float)($decoded['confidence'] ?? 0))),
         'fallback_recommendation' => trim((string)($decoded['fallback_recommendation'] ?? '')),
+        // Retrieval-grounded search only: the section number as printed on the page.
+        'section_number' => trim((string)($decoded['section_number'] ?? '')),
     ];
 }
 
@@ -1679,7 +2385,39 @@ function sourceDiscoveryUrlCorrectionPrompt(array $jurisdiction, array $topic, s
     return [$system, json_encode($request, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)];
 }
 
-function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposal, array $assessment, string $topicKey): array
+/**
+ * Verified section text lives outside rules.json: a full excerpt runs to several KB
+ * per source, which would bloat a file that is read constantly and reviewed by hand.
+ * rules.json keeps the hash and a short opening snippet; the full text is retrievable
+ * here by hash for synthesis grounding and for the annual change-detection diff.
+ */
+function sourceEvidencePath(string $jKey, string $layer, string $contentHash): string
+{
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    $hash = preg_replace('/[^a-f0-9]/i', '', $contentHash);
+    if ($base === '' || $hash === '') return '';
+
+    $dir = $base . '/cache/source_evidence/' . preg_replace('/[^a-z0-9_\-]/', '_', strtolower($jKey));
+    if (!is_dir($dir) && !@mkdir($dir, 0775, true)) return '';
+
+    return $dir . '/' . $hash . '.txt';
+}
+
+function storeSourceEvidence(string $jKey, string $layer, string $contentHash, string $excerpt): bool
+{
+    $path = sourceEvidencePath($jKey, $layer, $contentHash);
+    if ($path === '' || $excerpt === '') return false;
+
+    return @file_put_contents($path, $excerpt) !== false;
+}
+
+function loadSourceEvidence(string $jKey, string $layer, string $contentHash): string
+{
+    $path = sourceEvidencePath($jKey, $layer, $contentHash);
+    return ($path !== '' && is_file($path)) ? (string)@file_get_contents($path) : '';
+}
+
+function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposal, array $assessment, string $topicKey, array $verification = []): array
 {
     $rules = loadRulesJson($jKey, $layer);
     if (empty($rules) || !is_array($rules)) {
@@ -1705,6 +2443,34 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
         'admission_status' => 'admitted',
         'discovered_at' => $now,
     ];
+
+    // Proof of grounding, recorded at admission: what was actually found on the page,
+    // a hash for annual change detection, and the model's claimed citation alongside
+    // the sections the page itself declares (their disagreement is a quality signal).
+    $contentHash = trim((string)($verification['content_hash'] ?? ''));
+    $provenance = [];
+    if (!empty($verification)) {
+        $excerpt = (string)($verification['excerpt'] ?? '');
+        if ($contentHash !== '' && $excerpt !== '') {
+            storeSourceEvidence($jKey, $layer, $contentHash, $excerpt);
+        }
+        $provenance = [
+            'verified_at' => $now,
+            'verified_url' => (string)($verification['url'] ?? $assessment['url']),
+            'method' => (string)($verification['method'] ?? 'section_containment'),
+            // 'official' = government/legislative site; 'secondary' = commercial or
+            // academic publisher accepted only because no official page proved out.
+            'authority_tier' => (string)($verification['authority_tier'] ?? 'official'),
+            'citation_claimed' => (string)($verification['citation_claimed'] ?? $assessment['citation']),
+            'sections_observed' => array_values((array)($verification['found_sections'] ?? [])),
+            'sections_not_on_page' => array_values((array)($verification['missing_sections'] ?? [])),
+            'page_age' => (string)($verification['page_age'] ?? ''),
+            'excerpt_chars' => mb_strlen($excerpt),
+            'excerpt_opening' => mb_substr(trim((string)preg_replace('/\s+/', ' ', $excerpt)), 0, 400),
+        ];
+        $topicEntry['verification'] = $provenance;
+    }
+
     foreach ($sources as $index => $source) {
         if (!is_array($source)) continue;
         $existingIdentity = sourceDuplicateGroupKey($source);
@@ -1716,6 +2482,10 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
         $sources[$index]['admission_status'] = 'admitted';
         $sources[$index]['discovery_confidence'] = (float)$assessment['confidence'];
         $sources[$index]['discovered_at'] = $now;
+        if ($contentHash !== '') {
+            $sources[$index]['content_hash'] = $contentHash;
+            $sources[$index]['last_change_check'] = $now;
+        }
         $topicDiscovery = is_array($sources[$index]['topic_discovery'] ?? null) ? $sources[$index]['topic_discovery'] : [];
         $topicDiscovery[$topicKey] = $topicEntry;
         $sources[$index]['topic_discovery'] = $topicDiscovery;
@@ -1727,9 +2497,9 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
         $sources[] = [
             'citation' => (string)$assessment['citation'],
             'url' => (string)$assessment['url'],
-            'last_verified' => '',
-            'last_change_check' => '',
-            'content_hash' => '',
+            'last_verified' => $contentHash !== '' ? $now : '',
+            'last_change_check' => $contentHash !== '' ? $now : '',
+            'content_hash' => $contentHash,
             'notes' => (string)($proposal['notes'] ?? ''),
             'topic_keys' => [$topicKey],
             'admission_status' => 'admitted',
@@ -2323,9 +3093,16 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'discovery_confidence' => isset($s['discovery_confidence']) ? (float)$s['discovery_confidence'] : null,
                     'discovered_at'     => (string)($s['discovered_at'] ?? ''),
                     'topic_discovery'   => $topicDiscovery,
+                    // Written by checkSourceLinks() (page-integrity screening). Same
+                    // preservation risk as the four fields above: dropping these here
+                    // makes screening results vanish on the very next read.
+                    'link_status'         => (string)($s['link_status'] ?? ''),
+                    'link_status_detail'  => (string)($s['link_status_detail'] ?? ''),
+                    'link_checked_at'     => (string)($s['link_checked_at'] ?? ''),
+                    'link_content_hash'   => (string)($s['link_content_hash'] ?? ''),
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => []];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => ''];
         }, $data['sources']);
     }
 
@@ -4358,6 +5135,128 @@ function fetchAlabamaCodeOfAlabamaSectionText(string $displayId): string
 // mentioned in passing" entries.
 
 /**
+ * Extracts text from a PDF using Ghostscript's txtwrite device.
+ *
+ * Official statute text is published as PDF in several jurisdictions (Colorado
+ * among them), so an HTML-only fetcher silently treats those authorities as
+ * unreachable. Ghostscript is already required by the document pipeline, so this
+ * adds no new dependency. Returns '' when extraction is unavailable or yields
+ * nothing usable.
+ */
+function extractPdfTextFromBytes(string $pdfBytes): string
+{
+    if ($pdfBytes === '' || !defined('GS_BIN')) return '';
+
+    $tmpPdf = tempnam(sys_get_temp_dir(), 'lm_pdf_');
+    if ($tmpPdf === false) return '';
+
+    $text = '';
+    try {
+        if (@file_put_contents($tmpPdf, $pdfBytes) === false) return '';
+
+        $command = escapeshellarg((string)GS_BIN)
+            . ' -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=txtwrite -sOutputFile=- '
+            . escapeshellarg($tmpPdf)
+            . ' 2>/dev/null';
+        $output = @shell_exec($command);
+        $text = is_string($output) ? $output : '';
+    } finally {
+        @unlink($tmpPdf);
+    }
+
+    if (trim($text) === '') return '';
+
+    if (!mb_check_encoding($text, 'UTF-8')) {
+        $converted = @mb_convert_encoding($text, 'UTF-8', 'Windows-1252');
+        $text = ($converted !== false && $converted !== '') ? $converted : '';
+    }
+
+    return trim((string)$text);
+}
+
+/**
+ * Retrieves one URL and returns its markup and plain text.
+ *
+ * Uses cURL rather than file_get_contents so redirects, timeouts, the HTTP status,
+ * and the content type are all visible — the status in particular distinguishes a
+ * site that refuses automated access (403) from a dead link, which are different
+ * facts about a source. The request identifies this application honestly and does
+ * not attempt to work around any site's access controls: a refusal is recorded and
+ * the candidate is skipped.
+ *
+ * @return array{ok:bool,status:int,content_type:string,html:string,text:string}
+ */
+function fetchUrlDocument(string $url, int $timeoutSecs = 12): array
+{
+    $failure = ['ok' => false, 'status' => 0, 'content_type' => '', 'html' => '', 'text' => ''];
+
+    $ch = curl_init($url);
+    if ($ch === false) return $failure;
+
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_MAXREDIRS => 5,
+        CURLOPT_TIMEOUT => max(5, $timeoutSecs),
+        CURLOPT_USERAGENT => 'HOA-Directors-Survival-Kit/1.0',
+        CURLOPT_ENCODING => '',
+        CURLOPT_HTTPHEADER => ['Accept: text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8'],
+    ]);
+    $body = curl_exec($ch);
+    $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $contentType = strtolower((string)curl_getinfo($ch, CURLINFO_CONTENT_TYPE));
+    curl_close($ch);
+
+    if ($body === false || $status < 200 || $status >= 400 || trim((string)$body) === '') {
+        $failure['status'] = $status;
+        $failure['content_type'] = $contentType;
+        return $failure;
+    }
+
+    $body = (string)$body;
+
+    if (str_contains($contentType, 'pdf') || str_starts_with($body, '%PDF-')) {
+        $text = extractPdfTextFromBytes($body);
+        $text = normalizeLegalTextWhitespace($text);
+        $text = trim((string)preg_replace('/[ \t]+/', ' ', $text));
+        $text = trim((string)preg_replace('/\s*\n\s*/', "\n", $text));
+        // No markup, so the DOM strategy is skipped and the flat-text scan applies.
+        return ['ok' => $text !== '', 'status' => $status, 'content_type' => $contentType, 'html' => '', 'text' => $text];
+    }
+
+    if ($contentType !== '' && !str_contains($contentType, 'html') && !str_contains($contentType, 'xml') && !str_contains($contentType, 'text/plain')) {
+        $failure['status'] = $status;
+        $failure['content_type'] = $contentType;
+        return $failure;
+    }
+
+    $html = $body;
+    // Several state legislature sites serve legacy Windows-1252 HTML without a
+    // UTF-8-safe non-breaking space; left as-is, the raw high-bit byte is invalid
+    // UTF-8 and silently breaks every /u regex run against the resulting text.
+    if (!mb_check_encoding($html, 'UTF-8')) {
+        $converted = @mb_convert_encoding($html, 'UTF-8', 'Windows-1252');
+        if ($converted !== false && $converted !== '') {
+            $html = $converted;
+        }
+    }
+    // strip_tags() removes tags but NOT the text content of <script>/<style> blocks,
+    // so without this the excerpt budget is spent on raw CSS/JS before any real text.
+    $html = (string)preg_replace('/<script\b[^>]*>.*?<\/script>/is', ' ', $html);
+    $html = (string)preg_replace('/<style\b[^>]*>.*?<\/style>/is', ' ', $html);
+    $html = (string)preg_replace('/<!--.*?-->/s', ' ', $html);
+
+    $text = strip_tags($html);
+    $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = normalizeLegalTextWhitespace($text);
+    $text = (string)preg_replace('/[ \t]+/', ' ', $text);
+    $text = (string)preg_replace('/\s*\n\s*/', "\n", $text);
+    $text = trim($text);
+
+    return ['ok' => $text !== '', 'status' => $status, 'content_type' => $contentType, 'html' => $html, 'text' => $text];
+}
+
+/**
  * Matches a line/element that opens the cited section.
  *
  * Three shapes of section opening occur across publishers, and all three must be
@@ -4587,14 +5486,11 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
     // different section via the GraphQL API). The generic $urlTextCache above is
     // keyed by url alone and is unsuitable for that case.
     static $specializedTextCache = [];
-    // Tracks the last request time per host across the whole run (not just this
-    // call) so a jurisdiction with many distinct per-section URLs on the same
-    // host (e.g. CA's 32 leginfo.legislature.ca.gov pages) doesn't hammer that
-    // host back-to-back — a burst pattern that measurably tripped server-side
-    // connection limits during testing. This paces OUR OWN request rate; it does
-    // not attempt to disguise automated traffic or bypass any site's access
-    // controls (the User-Agent below still openly identifies this app).
-    static $lastRequestAtByHost = [];
+    // Request pacing per host now lives in throttleHostRequest(), which coordinates
+    // across processes so parallel workers cannot bypass it the way a per-process
+    // static could. It paces OUR OWN request rate; it does not disguise automated
+    // traffic or bypass any site's access controls (the User-Agent openly identifies
+    // this app).
 
     $rawUrl = trim((string)($source['url'] ?? ''));
     if ($rawUrl === '') {
@@ -4614,17 +5510,6 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
     if (empty($urlCandidates)) {
         return '';
     }
-
-    $context = stream_context_create([
-        'http' => [
-            'timeout' => 8,
-            'user_agent' => 'HOA-Directors-Survival-Kit/1.0',
-        ],
-        'https' => [
-            'timeout' => 8,
-            'user_agent' => 'HOA-Directors-Survival-Kit/1.0',
-        ],
-    ]);
 
     $sectionTokens = extractCitedSectionTokens((string)($source['citation'] ?? ''));
     $maxCharsPerUrl = max(200, $maxCharsPerUrl);
@@ -4670,48 +5555,11 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
 
         if (!array_key_exists($url, $urlTextCache)) {
             $host = (string)(parse_url($url, PHP_URL_HOST) ?: '');
-            if ($host !== '' && isset($lastRequestAtByHost[$host])) {
-                $minIntervalSecs = 0.4;
-                $elapsed = microtime(true) - $lastRequestAtByHost[$host];
-                if ($elapsed < $minIntervalSecs) {
-                    usleep((int)round(($minIntervalSecs - $elapsed) * 1_000_000));
-                }
-            }
-            $candidate = @file_get_contents($url, false, $context);
-            if ($host !== '') {
-                $lastRequestAtByHost[$host] = microtime(true);
-            }
-            $text = '';
-            $cleanedHtml = '';
-            $urlFetchOkCache[$url] = ($candidate !== false && trim((string)$candidate) !== '');
-            if ($candidate !== false && trim((string)$candidate) !== '') {
-                $html = (string)$candidate;
-                // Several state legislature sites serve legacy Windows-1252 HTML
-                // without a UTF-8-safe non-breaking space; left as-is, the raw
-                // high-bit byte is invalid UTF-8 and silently breaks every /u
-                // regex run against the resulting text (not just this one).
-                if (!mb_check_encoding($html, 'UTF-8')) {
-                    $converted = @mb_convert_encoding($html, 'UTF-8', 'Windows-1252');
-                    if ($converted !== false && $converted !== '') {
-                        $html = $converted;
-                    }
-                }
-                // strip_tags() removes tags but NOT the text content of <script>/
-                // <style> blocks, so without this every fetched page's excerpt
-                // budget was being spent on raw CSS/JS before reaching any real text.
-                $html = preg_replace('/<script\b[^>]*>.*?<\/script>/is', ' ', $html);
-                $html = preg_replace('/<style\b[^>]*>.*?<\/style>/is', ' ', $html);
-                $html = (string)preg_replace('/<!--.*?-->/s', ' ', (string)$html);
-                $cleanedHtml = (string)$html;
-                $text = strip_tags($html);
-                $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-                $text = normalizeLegalTextWhitespace($text);
-                $text = preg_replace('/[ \t]+/', ' ', $text);
-                $text = preg_replace('/\s*\n\s*/', "\n", $text);
-                $text = trim((string)$text);
-            }
-            $urlTextCache[$url] = $text;
-            $urlHtmlCache[$url] = $cleanedHtml;
+            throttleHostRequest($host);
+            $document = fetchUrlDocument($url);
+            $urlFetchOkCache[$url] = !empty($document['ok']);
+            $urlTextCache[$url] = (string)$document['text'];
+            $urlHtmlCache[$url] = (string)$document['html'];
         }
 
         $text = $urlTextCache[$url];
@@ -4962,6 +5810,45 @@ function resolveContextEntryParameters(string $topicKey, string $category): arra
     $resolved['variable_focus'] = array_values(array_filter(array_map('strval', is_array($resolved['variable_focus'] ?? null) ? $resolved['variable_focus'] : []), static function ($v) {
         return trim((string)$v) !== '';
     }));
+    $resolved['search_terms'] = array_values(array_filter(array_map('strval', is_array($resolved['search_terms'] ?? null) ? $resolved['search_terms'] : []), static function ($v) {
+        return trim((string)$v) !== '';
+    }));
+    $resolved['search_terms_reference'] = array_values(array_filter(array_map('strval', is_array($resolved['search_terms_reference'] ?? null) ? $resolved['search_terms_reference'] : []), static function ($v) {
+        return trim((string)$v) !== '';
+    }));
+    $resolved['statutory_framing'] = trim((string)($resolved['statutory_framing'] ?? ''));
+
+    return $resolved;
+}
+
+/**
+ * Catalog fields the review UI may display but must never write.
+ *
+ * search_terms_reference is a curated legal-search baseline; an operator editing
+ * the ordinary search_terms field should not be able to destroy it, so saves
+ * carry it through untouched.
+ *
+ * statutory_framing names the body of law to search. It resolves per jurisdiction
+ * (see resolveStatutoryFraming), so editing it here would silently retune every
+ * jurisdiction at once — display it for diagnosis, but do not invite edits.
+ */
+function protectedContextEntryParamKeys(): array
+{
+    return ['search_terms_reference', 'statutory_framing'];
+}
+
+/**
+ * Resolved parameters for display alongside a specific jurisdiction.
+ *
+ * resolveContextEntryParameters() has no jurisdiction scope, so on its own it
+ * would show a category-level framing while discovery actually searched a
+ * jurisdiction-specific one — wrong precisely when an operator is checking why a
+ * topic found nothing.
+ */
+function resolveContextEntryParametersForJurisdiction(string $topicKey, string $category, string $jurisdictionKey): array
+{
+    $resolved = resolveContextEntryParameters($topicKey, $category);
+    $resolved['statutory_framing'] = resolveStatutoryFraming($jurisdictionKey, $topicKey, $category);
 
     return $resolved;
 }
@@ -4983,6 +5870,7 @@ function userEditableContextEntryParamKeys(): array
         'must_include',
         'must_avoid',
         'variable_focus',
+        'search_terms',
     ];
 }
 
@@ -4999,7 +5887,7 @@ function filterUserEditableContextEntryParams(array $params): array
     if (isset($out['target_length_words_max'])) {
         $out['target_length_words_max'] = (int)$out['target_length_words_max'];
     }
-    foreach (['must_include', 'must_avoid', 'variable_focus'] as $listKey) {
+    foreach (['must_include', 'must_avoid', 'variable_focus', 'search_terms'] as $listKey) {
         if (!isset($out[$listKey])) continue;
         $out[$listKey] = array_values(array_filter(array_map(static function ($v) {
             return trim((string)$v);
@@ -5043,7 +5931,7 @@ function sparseUserEditableContextEntryParams(array $params): array
         }
     }
 
-    foreach (['must_include', 'must_avoid', 'variable_focus'] as $listKey) {
+    foreach (['must_include', 'must_avoid', 'variable_focus', 'search_terms'] as $listKey) {
         if (isset($out[$listKey]) && (!is_array($out[$listKey]) || count($out[$listKey]) === 0)) {
             unset($out[$listKey]);
         }
@@ -5088,7 +5976,7 @@ function validateAndNormalizeCatalogGuidanceParams(array $params, ?string &$erro
         }
     }
 
-    foreach (['must_include', 'must_avoid', 'variable_focus'] as $listKey) {
+    foreach (['must_include', 'must_avoid', 'variable_focus', 'search_terms'] as $listKey) {
         if (!isset($editable[$listKey])) continue;
         $items = is_array($editable[$listKey]) ? $editable[$listKey] : [];
         if (count($items) > 100) {
@@ -5132,6 +6020,12 @@ function normalizeContextEntryParametersForStorage(array $params): array
         }, is_array($params['variable_focus'] ?? null) ? $params['variable_focus'] : []), static function ($v) {
             return $v !== '';
         })),
+        'search_terms' => array_values(array_filter(array_map(static function ($v) {
+            return trim((string)$v);
+        }, is_array($params['search_terms'] ?? null) ? $params['search_terms'] : []), static function ($v) {
+            return $v !== '';
+        })),
+        'statutory_framing' => trim((string)($params['statutory_framing'] ?? '')),
     ];
 }
 
@@ -5165,6 +6059,16 @@ function saveContextEntryCatalogTopicOverride(string $topicKey, array $editableP
     // blank/unset means "no override for this field" and must actually be
     // removed here, not silently preserved from a prior save.
     $editable = sparseUserEditableContextEntryParams($editableParams);
+
+    // Protected keys are exempt from that replace: they are never presented as
+    // editable, so a submit that omits them means "unchanged", not "cleared".
+    $existing = is_array($catalog['topic_overrides'][$topicKey] ?? null) ? $catalog['topic_overrides'][$topicKey] : [];
+    foreach (protectedContextEntryParamKeys() as $protectedKey) {
+        if (array_key_exists($protectedKey, $existing)) {
+            $editable[$protectedKey] = $existing[$protectedKey];
+        }
+    }
+
     $catalog['topic_overrides'][$topicKey] = $editable;
 
     $encoded = json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
@@ -6957,12 +7861,23 @@ switch ($action) {
 
             $topicOverridesRaw = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
             $topicOverrides = [];
+            $topicReferences = [];
             foreach ($topicOverridesRaw as $topicKey => $params) {
                 if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', (string)$topicKey)) continue;
                 if (!is_array($params)) continue;
                 $topicOverrides[(string)$topicKey] = filterUserEditableContextEntryParams($params);
+                $reference = [];
+                foreach (protectedContextEntryParamKeys() as $protectedKey) {
+                    if (array_key_exists($protectedKey, $params)) {
+                        $reference[$protectedKey] = $params[$protectedKey];
+                    }
+                }
+                if (!empty($reference)) {
+                    $topicReferences[(string)$topicKey] = $reference;
+                }
             }
             ksort($topicOverrides);
+            ksort($topicReferences);
 
             $manifest = loadManifest();
             $manifestCategories = array_values(array_filter(array_map('strval', array_keys((array)($manifest['topic_categories'] ?? []))), static function ($k) {
@@ -6975,8 +7890,10 @@ switch ($action) {
                 'defaults' => $defaults,
                 'category_defaults' => $categoryDefaults,
                 'topic_overrides' => $topicOverrides,
+                'topic_references' => $topicReferences,
                 'manifest_categories' => $manifestCategories,
                 'user_editable_keys' => userEditableContextEntryParamKeys(),
+                'protected_keys' => protectedContextEntryParamKeys(),
             ]);
         }
 
@@ -7439,7 +8356,7 @@ switch ($action) {
                 $topicKey = (string)($record['entity']['topic_key'] ?? '');
                 if ($topicKey === '' || !str_contains($topicKey, '/')) continue;
                 $categoryFromTopic = explode('/', $topicKey, 2)[0];
-                $record['context_entry_parameters'] = resolveContextEntryParameters($topicKey, $categoryFromTopic);
+                $record['context_entry_parameters'] = resolveContextEntryParametersForJurisdiction($topicKey, $categoryFromTopic, $jKey);
             }
             unset($record);
 
@@ -7761,7 +8678,7 @@ switch ($action) {
             }
 
             [$category] = explode('/', $topicKey, 2);
-            $resolved = resolveContextEntryParameters($topicKey, $category);
+            $resolved = resolveContextEntryParametersForJurisdiction($topicKey, $category, $jKey);
 
             appendAuditLog('saveContextEntryParameters', [
                 'jurisdiction' => $jKey,
@@ -7901,7 +8818,7 @@ switch ($action) {
 
             [$category] = explode('/', $topicKey, 2);
             [, $subKey] = explode('/', $topicKey, 2);
-            $resolved = resolveContextEntryParameters($topicKey, $category);
+            $resolved = resolveContextEntryParametersForJurisdiction($topicKey, $category, $jKey);
             $catalog = loadContextEntryCatalog();
             $topicOverrides = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
             $explicitOverride = is_array($topicOverrides[$topicKey] ?? null) ? $topicOverrides[$topicKey] : [];
@@ -9400,6 +10317,115 @@ switch ($action) {
             ]);
         }
 
+    case 'checkSourceLinks': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            $base = $layer === 'system' ? systemBase() : authorBase();
+            $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+            if (!file_exists($path)) jsonExit(['error' => 'rules.json not found.'], 404);
+
+            $existing = json_decode(file_get_contents($path), true) ?? [];
+            $sources  = is_array($existing['sources'] ?? null) ? $existing['sources'] : [];
+            $timeout  = max(5, (int)(sourceDiscoveryPolicy()['request_timeout_secs'] ?? 15));
+            $checkedAt = date('c');
+
+            // Screening a slice at a time lets the caller report progress; screening every
+            // page in one request would leave the operator staring at a spinner for minutes
+            // with no indication of how far along it is.
+            $onlyIndexes = $params['source_indexes'] ?? null;
+            $onlyIndexes = is_array($onlyIndexes) ? array_map('intval', $onlyIndexes) : null;
+
+            // Screens an existing source the same way discovery screens a new candidate:
+            // the page must still display the cited section. A plain status check would
+            // pass a page that returns 200 and no longer shows the section — which is
+            // exactly how dead weight accumulated in these registers.
+            $rank = ['ok' => 0, 'section_missing' => 1, 'bill_not_statute' => 2, 'blocked' => 3, 'not_found' => 4, 'unreachable' => 5, 'no_section_token' => 6, 'no_url' => 7];
+            $summary = [];
+            $results = [];
+
+            foreach ($sources as $idx => $source) {
+                if (!is_array($source)) continue;
+                if ($onlyIndexes !== null && !in_array((int)$idx, $onlyIndexes, true)) continue;
+
+                $citation = (string)($source['citation'] ?? '');
+                $urls = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))));
+
+                if (empty($urls)) {
+                    $best = ['status' => 'no_url', 'detail' => 'No web address recorded, so nothing can be screened.', 'url' => '', 'hash' => ''];
+                } else {
+                    $best = null;
+                    foreach ($urls as $url) {
+                        $check = verifyCandidateContainsSection($url, $citation);
+
+                        if (!empty($check['contains'])) {
+                            $verdict = 'ok';
+                            $detail = 'Cited section is still displayed on this page.';
+                        } elseif (str_contains((string)$check['reason'], 'could not be retrieved')) {
+                            // Containment gives one verdict for every fetch failure; a cheap
+                            // status probe distinguishes "deleted" from "refuses robots", which
+                            // call for different operator action.
+                            $probe = sourceDiscoveryCheckUrl($url, $timeout);
+                            $status = (int)($probe['http_status'] ?? 0);
+                            if (in_array($status, [404, 410], true)) {
+                                $verdict = 'not_found';
+                                $detail = 'HTTP ' . $status . ' — the page is gone.';
+                            } elseif (in_array($status, [401, 403, 405, 429], true)) {
+                                $verdict = 'blocked';
+                                $detail = 'HTTP ' . $status . ' — the site refuses automated requests, so this source cannot be screened automatically.';
+                            } else {
+                                $verdict = 'unreachable';
+                                $detail = $status > 0 ? ('HTTP ' . $status . ' — the page could not be read.') : 'The page could not be reached.';
+                            }
+                        } elseif (str_contains((string)$check['reason'], 'bill or session law')) {
+                            $verdict = 'bill_not_statute';
+                            $detail = (string)$check['reason'];
+                        } elseif (str_contains((string)$check['reason'], 'no section number')) {
+                            $verdict = 'no_section_token';
+                            $detail = 'This citation carries no section number, so the page cannot be screened automatically.';
+                        } else {
+                            $verdict = 'section_missing';
+                            $detail = 'The page loads but no longer displays the cited section.';
+                        }
+
+                        if ($best === null || $rank[$verdict] < $rank[$best['status']]) {
+                            $best = ['status' => $verdict, 'detail' => $detail, 'url' => $url, 'hash' => (string)($check['content_hash'] ?? '')];
+                        }
+                        if ($verdict === 'ok') break;
+                    }
+                }
+
+                $sources[$idx]['link_status'] = $best['status'];
+                $sources[$idx]['link_status_detail'] = $best['detail'];
+                $sources[$idx]['link_checked_at'] = $checkedAt;
+                if ($best['hash'] !== '') $sources[$idx]['link_content_hash'] = $best['hash'];
+
+                // Screening that fails invalidates any previous relevance claim, since relevance
+                // was computed from page text this screening now proves was unavailable or stale.
+                if ($best['status'] !== 'ok') {
+                    unset($sources[$idx]['last_verified']);
+                    unset($sources[$idx]['last_verified_method']);
+                }
+
+                $summary[$best['status']] = (int)($summary[$best['status']] ?? 0) + 1;
+                $results[] = ['index' => $idx, 'status' => $best['status'], 'detail' => $best['detail'], 'url' => $best['url']];
+            }
+
+            $existing['sources'] = $sources;
+            file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+            appendAuditLog('checkSourceLinks', [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'summary' => $summary,
+            ]);
+
+            jsonExit(['ok' => true, 'checked_at' => $checkedAt, 'summary' => $summary, 'results' => $results, 'rules' => $existing]);
+        }
+
     case 'markJurisdictionVerified': {
             requireLegalMaint();
             $jKey       = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
@@ -9809,13 +10835,14 @@ switch ($action) {
                     . '. Use the exact topic key shown in the Topics tab, for example "election/quorum".'], 400);
             }
 
-            $topics = array_slice($availableTopics, 0, (int)$policy['max_topics_per_run']);
+            $topics = $availableTopics;
             if (count($topics) === 0) {
                 jsonExit(['error' => 'No valid Topic/Subtopics were selected.'], 400);
             }
 
             try {
-                $client = makeConfiguredAiClient($ai_legal_model ?? null, $policy['request_timeout_secs']);
+                global $ai_discovery_model;
+                $client = makeConfiguredAiClient($ai_discovery_model ?? null, (int)$policy['web_search_timeout_secs']);
             } catch (Throwable $e) {
                 jsonExit(['error' => 'Unable to prepare the AI source search: ' . $e->getMessage()], 500);
             }
@@ -9842,7 +10869,13 @@ switch ($action) {
             $canceled = false;
             $urlRetries = 0;
             $lastActivity = '';
+            $spentInputTokens = 0;
+            $spentOutputTokens = 0;
+            $spentSearches = 0;
             $totalRequested = count($jurisdictionKeys) * count($topics);
+            $jurisdictionTotal = count($jurisdictionKeys);
+            $jurisdictionPosition = 0;
+            $topicIndex = 0;
             if ($progressId !== '' && session_status() === PHP_SESSION_ACTIVE) {
                 session_write_close();
             }
@@ -9860,7 +10893,10 @@ switch ($action) {
                 &$topic,
                 &$parseRetries,
                 &$urlRetries,
-                &$lastActivity
+                &$lastActivity,
+                &$spentInputTokens,
+                &$spentOutputTokens,
+                &$spentSearches
             ): void {
                 if ($activity !== null) {
                     $lastActivity = $activity;
@@ -9872,6 +10908,11 @@ switch ($action) {
                     'jurisdiction' => $jKey,
                     'topic_key' => (string)$topic['topic_key'],
                     'activity' => $lastActivity,
+                    // Shown continuously so a slow run reads as deliberate courtesy rather
+                    // than as the system having stalled.
+                    'pacing_note' => 'Requests to each government website are deliberately spaced out so this search does not slow the site down for anyone else. This makes the run take longer on purpose.',
+                    'approx_cost' => formatApproxSpend(estimateAiSpendUsd($spentInputTokens, $spentOutputTokens, $spentSearches, (string)($GLOBALS['ai_discovery_model'] ?? ''))),
+                    'approx_cost_note' => 'Approximate running cost, estimated from current usage. Not a bill.',
                     'parse_retries' => $parseRetries,
                     'url_retries' => $urlRetries,
                 ]);
@@ -9879,7 +10920,8 @@ switch ($action) {
 
             foreach (array_keys($jurisdictionKeys) as $jKey) {
                 $jurisdiction = $knownJurisdictions[$jKey] ?? ['key' => $jKey, 'label' => $jKey];
-                foreach ($topics as $topic) {
+                $jurisdictionPosition++;
+                foreach ($topics as $topicIndex => $topic) {
                     // Sources admitted so far are already saved, so stopping here loses no work.
                     if (
                         sourceDiscoveryCancelRequested($progressId) ||
@@ -9890,177 +10932,60 @@ switch ($action) {
                     }
                     $topicLabel = (string)$topic['topic_key'];
                     $reportDiscoveryProgress();
-                    [$systemPrompt, $userPrompt] = sourceDiscoveryPrompt($jurisdiction, $topic);
-                    $searchBudget = $discoveryCalibrator->maxTokens(mb_strlen($userPrompt), 1.0, 900, 2000);
-                    $searchStartedAt = microtime(true);
-                    $request = $client->createMessage([
-                        ['role' => 'user', 'content' => $userPrompt],
-                    ], $systemPrompt, $searchBudget);
-                    $discoveryCalibrator->record(mb_strlen($userPrompt), $request, $searchStartedAt, 1);
 
-                    $baseOutcome = [
-                        'jurisdiction' => $jKey,
-                        'topic_key' => $topicLabel,
-                    ] + sourceDiscoveryExistingRegistration($jKey, $layer, $topicLabel);
-                    if (empty($request['ok'])) {
-                        $summary['request_errors']++;
-                        $outcomes[] = array_merge($baseOutcome, [
-                            'status' => 'blocked',
-                            'reasons' => ['AI source search did not complete: ' . (string)($request['error'] ?? 'Unknown error.')],
-                        ]);
-                        $reportDiscoveryProgress('Search request failed for ' . $topicLabel . ' — skipping.');
-                        $processed++;
-                        continue;
-                    }
+                    // Retrieval-grounded discovery: search official sources, then admit only
+                    // a page that demonstrably contains the cited section.
+                    {
+                        $baseOutcome = [
+                            'jurisdiction' => $jKey,
+                            'topic_key' => $topicLabel,
+                        ] + sourceDiscoveryExistingRegistration($jKey, $layer, $topicLabel);
 
-                    $text = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($request['response'] ?? null);
-                    $proposal = sourceDiscoveryParseProposal($text);
-                    if (!empty($proposal['error'])) {
-                        $parseRetries++;
-                        $reportDiscoveryProgress('Unclear AI response for ' . $topicLabel . ' — asking again…');
-                        $retryBudget = $discoveryCalibrator->maxTokens(mb_strlen($userPrompt), 1.5, 1400, 3000);
-                        $retryStartedAt = microtime(true);
-                        $retry = $client->createMessage([
-                            ['role' => 'user', 'content' => sourceDiscoveryRetryPrompt($userPrompt)],
-                        ], $systemPrompt, $retryBudget);
-                        $discoveryCalibrator->record(mb_strlen($userPrompt), $retry, $retryStartedAt, 2);
-                        if (!empty($retry['ok'])) {
-                            $text = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($retry['response'] ?? null);
-                            $proposal = sourceDiscoveryParseProposal($text);
-                        }
-                    }
-                    if (!empty($proposal['error'])) {
-                        $summary['blocked']++;
-                        $unreadableResponses++;
-                        $outcomes[] = array_merge($baseOutcome, [
-                            'status' => 'blocked',
-                            'retry_attempted' => true,
-                            'reasons' => [(string)$proposal['error']],
-                        ]);
-                        $reportDiscoveryProgress('Could not read the AI response for ' . $topicLabel . ' after a retry — skipping.');
-                        $processed++;
-                        continue;
-                    }
+                        $position = 'Jurisdiction ' . $jurisdictionPosition . ' of ' . $jurisdictionTotal
+                            . ' (' . (string)($jurisdiction['label'] ?? $jKey) . '), topic '
+                            . ($topicIndex + 1) . ' of ' . count($topics) . ' — ' . $topicLabel;
 
-                    if (($proposal['source_found'] ?? '') === 'no') {
-                        $summary['no_authority_found']++;
-                        $outcomes[] = array_merge($baseOutcome, [
-                            'status' => 'no_authority_found',
-                            'fallback_recommendation' => (string)($proposal['fallback_recommendation'] ?? ''),
-                            'reasons' => [(string)($proposal['notes'] ?? 'No suitable local authority identified.')],
-                        ]);
-                        $reportDiscoveryProgress('No official source found for ' . $topicLabel . ' — using fallback guidance.');
-                        $processed++;
-                        continue;
-                    }
-
-                    $assessment = assessSourceDiscoveryCandidate([
-                        'citation' => $proposal['citation'] ?? '',
-                        'url' => $proposal['url'] ?? '',
-                        'source_found' => $proposal['source_found'] ?? '',
-                        'confidence' => $proposal['confidence'] ?? 0,
-                    ], $topic, $client);
-                    $status = (string)($assessment['status'] ?? 'blocked');
-
-                    // A URL recalled from AI training knowledge can go stale (renumbered
-                    // statutes, site redesigns, moved pages) well before confidence reflects
-                    // it. Rather than admitting a source we already know fails an automated
-                    // reachability check, or leaving it sitting in needs_review indefinitely,
-                    // ask once, explicitly, whether a CURRENT official source exists.
-                    if (!empty($assessment['url_unreachable']) && $status !== 'admitted') {
-                        $urlRetries++;
-                        $reportDiscoveryProgress('Proposed URL for ' . $topicLabel . ' looks unreachable — asking the AI for a current source…');
-                        [$fixSystemPrompt, $fixUserPrompt] = sourceDiscoveryUrlCorrectionPrompt(
+                        $reportDiscoveryProgress('Searching official sources. ' . $position . '.');
+                        $found = discoverSourceForTopic(
+                            $client,
                             $jurisdiction,
                             $topic,
-                            (string)($assessment['citation'] ?? ''),
-                            (string)($assessment['url'] ?? '')
+                            $jKey,
+                            $layer,
+                            loadRulesJson($jKey, $layer)
                         );
-                        $fixBudget = $discoveryCalibrator->maxTokens(mb_strlen($fixUserPrompt), 1.0, 900, 2000);
-                        $fixStartedAt = microtime(true);
-                        $fixRequest = $client->createMessage([
-                            ['role' => 'user', 'content' => $fixUserPrompt],
-                        ], $fixSystemPrompt, $fixBudget);
-                        $discoveryCalibrator->record(mb_strlen($fixUserPrompt), $fixRequest, $fixStartedAt, 1);
-                        $fixProposal = !empty($fixRequest['ok'])
-                            ? sourceDiscoveryParseProposal(\HOAKit\AI\AbstractAiClient::extractTextFromResponse($fixRequest['response'] ?? null))
-                            : ['error' => 'AI follow-up request failed.'];
 
-                        if (
-                            empty($fixProposal['error'])
-                            && ($fixProposal['source_found'] ?? '') !== 'no'
-                            && trim((string)($fixProposal['url'] ?? '')) !== ''
-                        ) {
-                            $fixAssessment = assessSourceDiscoveryCandidate([
-                                'citation' => $fixProposal['citation'] ?? $assessment['citation'],
-                                'url' => $fixProposal['url'] ?? '',
-                                'source_found' => $fixProposal['source_found'] ?? '',
-                                'confidence' => $fixProposal['confidence'] ?? $assessment['confidence'],
-                            ], $topic, $client);
-                            if (empty($fixAssessment['url_unreachable'])) {
-                                $assessment = $fixAssessment;
-                                $assessment['reasons'][] = 'Original proposed URL was unreachable; replaced with a current URL located via AI follow-up.';
-                                $status = (string)($assessment['status'] ?? 'blocked');
-                                $proposal['citation'] = $assessment['citation'];
-                                $proposal['url'] = $assessment['url'];
-                            }
-                        }
-
-                        // Still no reachable current source after the one follow-up attempt —
-                        // a known-stale reference sitting in needs_review indefinitely is worse
-                        // than treating this topic as having no confirmed local authority right
-                        // now, so fall back instead of keeping it queued.
-                        if (!empty($assessment['url_unreachable']) && $status !== 'admitted') {
-                            $summary['no_authority_found']++;
-                            $outcomes[] = array_merge($baseOutcome, [
-                                'status' => 'no_authority_found',
-                                'fallback_recommendation' => (string)($proposal['fallback_recommendation'] ?? ''),
-                                'reasons' => ['No current, reachable official source could be confirmed for this citation after a follow-up AI check; using applicable fallback guidance instead of a stale reference.'],
-                            ]);
-                            $reportDiscoveryProgress('No current, reachable source confirmed for ' . $topicLabel . ' after follow-up — using fallback guidance.');
-                            $processed++;
-                            continue;
-                        }
-                    }
-
-                    $outcome = array_merge($baseOutcome, [
-                        'status' => $status,
-                        'citation' => (string)($assessment['citation'] ?? ''),
-                        'url' => (string)($assessment['url'] ?? ''),
-                        'notes' => (string)($proposal['notes'] ?? ''),
-                        'confidence' => (float)($assessment['confidence'] ?? 0),
-                        'reasons' => (array)($assessment['reasons'] ?? []),
-                        'fallback_recommendation' => (string)($proposal['fallback_recommendation'] ?? ''),
-                    ]);
-
-                    if ($status === 'admitted') {
-                        $write = addAdmittedDiscoveredSource($jKey, $layer, $proposal, $assessment, (string)$topic['topic_key']);
-                        if (!empty($write['ok'])) {
+                        $status = (string)$found['status'];
+                        $spentInputTokens += (int)($found['input_tokens'] ?? 0);
+                        $spentOutputTokens += (int)($found['output_tokens'] ?? 0);
+                        $spentSearches += (int)($found['search_requests'] ?? 0);
+                        $spendText = ' Cost so far: ' . formatApproxSpend(estimateAiSpendUsd($spentInputTokens, $spentOutputTokens, $spentSearches, (string)($GLOBALS['ai_discovery_model'] ?? ''))) . '.';
+                        if ($status === 'admitted') {
                             $summary['admitted']++;
-                            $outcome['write_result'] = !empty($write['merged']) ? 'merged' : 'added';
+                            $reportDiscoveryProgress('Verified ' . (string)$found['citation'] . '. ' . $position . '.' . $spendText);
+                        } elseif ($status === 'no_authority_found') {
+                            $summary['no_authority_found']++;
+                            $reportDiscoveryProgress(
+                                ((string)$found['reason_code'] === 'no_verifiable_page'
+                                    ? 'Proposed citation could not be verified on any retrieved page — recorded and using fallback guidance. '
+                                    : 'No official source governs this topic here — recorded and using fallback guidance. ')
+                                    . $position . '.' . $spendText
+                            );
                         } else {
                             $summary['blocked']++;
-                            $outcome['status'] = 'blocked';
-                            $outcome['reasons'][] = (string)($write['error'] ?? 'Unable to save admitted source.');
+                            if ((string)$found['reason_code'] === 'search_failed') $summary['request_errors']++;
+                            if ((string)$found['reason_code'] === 'unreadable_response') $unreadableResponses++;
+                            $reportDiscoveryProgress('Search could not complete — recorded for retry. ' . $position . '.' . $spendText);
                         }
-                    } elseif ($status === 'needs_review') {
-                        $summary['needs_review']++;
-                    } else {
-                        $summary['blocked']++;
-                    }
-                    $outcomes[] = $outcome;
 
-                    $finalStatus = (string)($outcome['status'] ?? $status);
-                    $confidenceText = number_format((float)($outcome['confidence'] ?? 0), 2);
-                    if ($finalStatus === 'admitted') {
-                        $reportDiscoveryProgress('Added source for ' . $topicLabel . ' (confidence ' . $confidenceText . ').');
-                    } elseif ($finalStatus === 'needs_review') {
-                        $reportDiscoveryProgress('Needs review: ' . $topicLabel . ' (confidence ' . $confidenceText . ').');
-                    } else {
-                        $firstReason = (string)($outcome['reasons'][0] ?? 'Not admitted.');
-                        $reportDiscoveryProgress('Blocked: ' . $topicLabel . ' — ' . $firstReason);
+                        // Recorded for EVERY outcome, so a timeout or an unverifiable
+                        // citation survives the run instead of vanishing with the response.
+                        recordTopicDiscoveryStatus($jKey, $layer, $topicLabel, $found);
+
+                        $outcomes[] = array_merge($baseOutcome, $found);
+                        $processed++;
+                        continue;
                     }
-                    $processed++;
                 }
             }
 

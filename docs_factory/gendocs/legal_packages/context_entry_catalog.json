@@ -4,6 +4,7 @@
     "defaults": {
         "entry_purpose": "Provide jurisdiction-grounded HOA governance guidance that is publication-ready for volunteer directors.",
         "placement_mode": "flexible",
+        "statutory_framing": "homeowners association common interest community statute",
         "must_include": [
             "jurisdiction-appropriate authority framing without undue repetition",
             "plain-language governance guidance",
@@ -81,6 +82,7 @@
         },
         "fiduciary": {
             "entry_purpose": "Explain board fiduciary duties, standard of care, and conflict safeguards.",
+            "statutory_framing": "nonprofit corporation act",
             "variable_focus": [
                 "assn_type",
                 "incorporated",
@@ -126,15 +128,68 @@
             ]
         }
     },
+    "jurisdiction_framing": {
+        "_comment": "Names the body of law to search, most specific scope wins: '{country}/{region}' then '{country}'. 'categories' overrides 'default' for one topic category. Falls back to category_defaults.statutory_framing, then defaults.statutory_framing. RULE: name the body of law ONLY — never add topic narrowing words here. A framing applies to every topic in its scope, so a term that fits one subtopic (e.g. 'volunteer officer liability') misdirects the others; topic narrowing belongs in search_terms. NOT operator-editable: these are legal-research judgments, and a wrong value silently sends searches to the wrong statute. Non-US entries are conservative starting points and should be confirmed against real search results before a full sweep.",
+        "us/ca": {
+            "default": "Davis-Stirling Common Interest Development Act California Civil Code",
+            "categories": {
+                "fiduciary": "Davis-Stirling Common Interest Development Act California Civil Code nonprofit mutual benefit corporation law"
+            }
+        },
+        "au": {
+            "default": "strata schemes management owners corporation legislation"
+        },
+        "ca": {
+            "default": "condominium act strata property act"
+        },
+        "za": {
+            "default": "sectional titles schemes management act community schemes"
+        },
+        "ae": {
+            "default": "jointly owned property law owners association"
+        },
+        "sa": {
+            "default": "owners union jointly owned property regulation"
+        },
+        "qa": {
+            "default": "jointly owned property owners association law"
+        }
+    },
     "topic_overrides": {
         "architectural/appeal_rights": {
-            "target_length_words_max": 150
+            "target_length_words_max": 150,
+            "search_terms_reference": [
+                "architectural review",
+                "design review committee",
+                "denial of application",
+                "appeal",
+                "hearing before the board",
+                "written decision",
+                "reconsideration"
+            ]
         },
         "architectural/approval_authority": {
-            "target_length_words_max": 150
+            "target_length_words_max": 150,
+            "search_terms_reference": [
+                "architectural control",
+                "architectural review committee",
+                "design guidelines",
+                "prior written approval",
+                "exterior modification",
+                "improvement to a unit",
+                "alteration"
+            ]
         },
         "architectural/decision_timeline": {
             "target_length_words_max": 150,
+            "search_terms_reference": [
+                "architectural review",
+                "days after receipt of application",
+                "deemed approved",
+                "failure to act",
+                "written notice of decision",
+                "time for approval"
+            ],
             "must_include": [
                 "legal requirements",
                 "process",
@@ -150,6 +205,16 @@
             ],
             "must_avoid": [
                 "material unrelated to regular assessments"
+            ],
+            "search_terms_reference": [
+                "adopt annual budget",
+                "summary of the budget",
+                "budget ratification meeting",
+                "annual assessment increase limit",
+                "percentage increase over previous fiscal year",
+                "fiscal year assessment levied",
+                "budget rejected by owners",
+                "reserve study budget"
             ]
         },
         "assessments/special_assessment_procedures": {
@@ -158,6 +223,15 @@
             ],
             "must_avoid": [
                 "material unrelated to special assessments"
+            ],
+            "search_terms_reference": [
+                "capital improvement assessment",
+                "assessment in excess of",
+                "emergency special assessment",
+                "vote of owners required for assessment",
+                "one-time assessment",
+                "extraordinary expense assessment",
+                "special assessment notice and meeting"
             ]
         },
         "assessments/general_and_notices": {
@@ -166,6 +240,15 @@
             ],
             "must_avoid": [
                 "Discussion of limits, which are covered elsewhere."
+            ],
+            "search_terms_reference": [
+                "assessment liability begins",
+                "common expense liability allocated",
+                "statement of assessments due",
+                "assessments payable in installments",
+                "surplus funds common expenses",
+                "delivery of notice to unit owners",
+                "assessment for common expenses shall be"
             ]
         },
         "corp_structure/entity_type": {
@@ -175,16 +258,87 @@
                 "jurisdiction-appropriate authority framing without undue repetition",
                 "plain-language general governance guidance",
                 "publication-ready prose suitable for direct insertion"
+            ],
+            "search_terms_reference": [
+                "articles of incorporation shall",
+                "nonstock corporation",
+                "membership corporation",
+                "corporate existence of the association",
+                "profit or nonprofit corporation",
+                "trust or limited liability company",
+                "status as a corporation does not affect"
             ]
         },
         "corp_structure/governing_hierarchy": {
-            "target_length_words_max": 100
+            "target_length_words_max": 100,
+            "search_terms_reference": [
+                "void to the extent inconsistent with this chapter",
+                "provisions of this chapter prevail",
+                "declaration, bylaws, and rules",
+                "articles of incorporation control over the bylaws",
+                "amendment inconsistent with this chapter",
+                "rule that conflicts with the declaration is void",
+                "bylaws may not conflict"
+            ]
         },
-        "corp_structure/quasi_government": [],
-        "disclosures/resale_disclosure": [],
-        "election/ballot_requirements": [],
-        "election/candidate_eligibility": [],
-        "election/inspector": [],
+        "corp_structure/quasi_government": {
+            "search_terms_reference": [
+                "notice and opportunity to be heard",
+                "levy reasonable fines",
+                "uniformly enforced against all members",
+                "adopt and amend rules regulating use",
+                "meetings open to all members",
+                "records available for examination",
+                "reasonable restrictions on display of signs",
+                "procedures for imposing sanctions"
+            ]
+        },
+        "disclosures/resale_disclosure": {
+            "search_terms_reference": [
+                "resale certificate furnished by association",
+                "documents delivered before closing of sale",
+                "certificate of unpaid assessments for the unit",
+                "purchaser right to cancel contract after receipt",
+                "fee for preparation of resale documents",
+                "association shall furnish within ten days of written request",
+                "statement of pending litigation and violations",
+                "transfer of title to prospective purchaser"
+            ]
+        },
+        "election/ballot_requirements": {
+            "search_terms_reference": [
+                "written ballot",
+                "voting by absentee ballot",
+                "ballot shall be mailed to each member",
+                "identity of the voter",
+                "ballots shall not be identifiable to the voter",
+                "sealed ballot deposited",
+                "ballot without a meeting",
+                "voting by electronic ballot"
+            ]
+        },
+        "election/candidate_eligibility": {
+            "search_terms_reference": [
+                "eligible to serve as a director",
+                "nominee for the board",
+                "self-nomination",
+                "convicted of a felony",
+                "co-owner of the same separate interest",
+                "term limits for directors",
+                "not eligible for election to the board"
+            ]
+        },
+        "election/inspector": {
+            "search_terms_reference": [
+                "duties of the inspector",
+                "sign the certification of results",
+                "custody of the ballots",
+                "verify eligibility to vote",
+                "impartial third party",
+                "retention of election materials",
+                "count and tabulate"
+            ]
+        },
         "election/quorum": {
             "entry_purpose": "To inform directors about members' quorum thresholds for elections and owner votes",
             "must_include": [
@@ -199,9 +353,28 @@
                 "analysis narration or drafting-process commentary",
                 "tutorial-style HOA type explainers unless legally necessary for the topic",
                 "branchy narrative prose where expression-safe conditional wording is more accurate"
+            ],
+            "search_terms_reference": [
+                "present in person or by proxy",
+                "members entitled to vote",
+                "percentage of the voting power",
+                "quorum shall consist of",
+                "no quorum is required to elect directors",
+                "one-third of the voting interests",
+                "adjourned meeting quorum"
             ]
         },
-        "election/timeline": [],
+        "election/timeline": {
+            "search_terms_reference": [
+                "first notice of election",
+                "second notice of election",
+                "not less than thirty days prior",
+                "candidate nomination period",
+                "date time and place of the election",
+                "deadline for receipt of ballots",
+                "list of candidates delivered to members"
+            ]
+        },
         "enforcement/adrs": {
             "must_include": [
                 "jurisdiction-appropriate authority framing",
@@ -214,10 +387,38 @@
                 "fabricated citations",
                 "dangling conditional clauses",
                 "detailed discussion of internal dispute resolution"
+            ],
+            "search_terms_reference": [
+                "certificate of compliance with prefiling requirements",
+                "acceptance of the request for resolution",
+                "tolling of the applicable statute of limitations",
+                "costs and fees of the dispute resolution proceeding",
+                "service of the request on the other party",
+                "refusal to participate considered by the court"
             ]
         },
-        "enforcement/due_process": [],
-        "enforcement/fine_schedule": [],
+        "enforcement/due_process": {
+            "search_terms_reference": [
+                "at least ten days prior to the hearing",
+                "date time and place of the hearing",
+                "nature of the alleged violation and the provision violated",
+                "decision in writing provided to the member",
+                "disciplinary action against a member",
+                "suspension of rights or privileges of membership",
+                "right to attend and present a defense"
+            ]
+        },
+        "enforcement/fine_schedule": {
+            "search_terms_reference": [
+                "may not exceed per violation",
+                "levy reasonable fines for violations",
+                "fine for each day the violation continues",
+                "aggregate amount of the fines",
+                "adopted and distributed schedule of fines",
+                "fine may not constitute a lien",
+                "increase in the amount of the fine"
+            ]
+        },
         "enforcement/idrs": {
             "must_include": [
                 "jurisdiction-appropriate authority framing",
@@ -230,19 +431,48 @@
                 "fabricated citations",
                 "dangling conditional clauses",
                 "detailed discussion of alternative dispute resolution"
+            ],
+            "search_terms_reference": [
+                "informal procedure to resolve a dispute",
+                "written agreement reached by the parties is binding",
+                "no fee charged for participation in the procedure",
+                "director or committee designated to meet with the member",
+                "either party may refuse to participate",
+                "deemed to have satisfied the procedure",
+                "explanation of the internal procedure in the annual disclosure"
             ]
         },
         "fiduciary/business_judgment": {
-            "target_length_words_max": 250
+            "target_length_words_max": 250,
+            "search_terms_reference": [
+                "business judgment rule",
+                "director liability",
+                "good faith",
+                "ordinarily prudent person",
+                "board of directors"
+            ]
         },
         "fiduciary/due_diligence": {
             "target_length_words_max": 150,
+            "search_terms_reference": [
+                "reasonable inquiry",
+                "informed decision",
+                "reliance on reports",
+                "reliance on experts",
+                "officers and directors"
+            ],
             "must_avoid": [
                 "material common to other fiduciary duties because those are covered elsewhere"
             ]
         },
         "fiduciary/duty_of_loyalty": {
             "target_length_words_max": 200,
+            "search_terms_reference": [
+                "conflict of interest",
+                "self-dealing",
+                "interested director transaction",
+                "disclosure of interest"
+            ],
             "must_include": [
                 "material relative to duty of loyalty"
             ],
@@ -251,35 +481,165 @@
             ]
         },
         "fiduciary/liability_exposure": {
-            "target_length_words_max": 250
+            "target_length_words_max": 250,
+            "search_terms_reference": [
+                "personal liability of directors",
+                "indemnification",
+                "volunteer immunity",
+                "limitation of liability",
+                "directors and officers insurance"
+            ]
         },
         "fiduciary/standard_of_care": {
             "target_length_words_max": 150,
+            "search_terms_reference": [
+                "standard of care",
+                "duty of care",
+                "ordinarily prudent person in a like position",
+                "good faith",
+                "best interests of the corporation"
+            ],
             "must_avoid": [
                 "material common to other fiduciary duties because those are covered elsewhere"
             ]
         },
-        "meetings/executive_session": [],
+        "meetings/executive_session": {
+            "search_terms_reference": [
+                "may be closed to discuss",
+                "employment and personnel matters",
+                "alleged violations of the declaration",
+                "collection of unpaid assessments",
+                "attorney-client privileged communications",
+                "reconvene in open session",
+                "general subject matter noted in the minutes",
+                "disciplinary hearing of a member"
+            ]
+        },
         "meetings/member_participation": {
             "must_include": [
                 "Succinct description of members rights and opportunity to be heard, limits on participation."
             ],
             "must_avoid": [
                 "Meeting topics covered elsewhere."
+            ],
+            "search_terms_reference": [
+                "meetings shall be open to all members",
+                "reasonable opportunity to be heard",
+                "designated period for owner comment",
+                "prior to a vote on an agenda item",
+                "rules governing member comments",
+                "subject to reasonable rules of order",
+                "before board action is taken"
             ]
         },
-        "meetings/minutes_requirement": [],
-        "meetings/notice_requirement": [],
+        "meetings/minutes_requirement": {
+            "search_terms_reference": [
+                "minutes shall be maintained",
+                "record of the votes cast",
+                "action taken by the board",
+                "made available within a reasonable time",
+                "written record of the proceedings",
+                "minute book",
+                "retained for a period of",
+                "request for a copy of the minutes"
+            ]
+        },
+        "meetings/notice_requirement": {
+            "search_terms_reference": [
+                "at least ten days before the meeting",
+                "hand delivery or first-class mail",
+                "notice by electronic mail",
+                "posted on the association website",
+                "time date and location of the meeting",
+                "emergency meeting without notice",
+                "notice shall state",
+                "affidavit of mailing or posting"
+            ]
+        },
         "reserves/disclosure": [],
-        "reserves/funding_standard": [],
-        "reserves/study_requirement": [],
-        "rules/amendment_procedures": [],
-        "rules/enforcement_consistency": [],
+        "reserves/funding_standard": {
+            "search_terms_reference": [
+                "minimum annual reserve contribution",
+                "waiver of reserve funding by vote of the members",
+                "baseline funding",
+                "threshold funding",
+                "special assessment in lieu of reserve contributions",
+                "reserves for major repair and replacement",
+                "establish a reserve account for capital expenditures",
+                "reduce or waive reserve contributions"
+            ]
+        },
+        "reserves/study_requirement": {
+            "search_terms_reference": [
+                "structural integrity reserve study",
+                "conducted at least once every three years",
+                "qualifications of the person preparing the study",
+                "identification of common element components",
+                "estimated cost of repair or replacement of components",
+                "date of the last reserve study",
+                "on-site inspection of components",
+                "scope of the study"
+            ]
+        },
+        "rules/amendment_procedures": {
+            "search_terms_reference": [
+                "adopt amend or repeal rules",
+                "notice of proposed rule change",
+                "thirty days before adoption",
+                "rule becomes effective",
+                "members may petition for reversal",
+                "rule adopted at open meeting",
+                "notice of rule change to members",
+                "board authority to adopt rules"
+            ]
+        },
+        "rules/enforcement_consistency": {
+            "search_terms_reference": [
+                "enforced uniformly against all members",
+                "reasonable and not arbitrary",
+                "applied in good faith",
+                "waiver of enforcement",
+                "discriminatory application of rules",
+                "similarly situated members",
+                "failure to enforce does not waive"
+            ]
+        },
         "meetings/virtual_meetings": {
-            "entry_purpose": "Explain whether virtual and hybrid meetings are permitted and, if so, authority, requirements and considerations for them."
+            "entry_purpose": "Explain whether virtual and hybrid meetings are permitted and, if so, authority, requirements and considerations for them.",
+            "search_terms_reference": [
+                "without a physical location",
+                "deemed present in person",
+                "concurrently hear one another",
+                "hybrid meeting",
+                "designated electronic platform",
+                "reasonable measures to verify identification",
+                "opportunity to participate and to vote"
+            ]
         },
         "disclosures/general_disclosures": {
-            "entry_purpose": "Explain recurring disclosure obligations and delivery expectations, except resale disclosures as they are covered separately. Use unnumbered list(s) for itemizations."
+            "entry_purpose": "Explain recurring disclosure obligations and delivery expectations, except resale disclosures as they are covered separately. Use unnumbered list(s) for itemizations.",
+            "search_terms_reference": [
+                "annual budget delivered to members",
+                "financial statement made available to members",
+                "notice of increase in periodic assessment",
+                "reserve study summary provided annually",
+                "insurance coverage summary furnished to members",
+                "inspection of books and records upon written request",
+                "annual report of receipts and expenditures",
+                "written notice within thirty days of adoption"
+            ]
+        },
+        "reserves/disclosures": {
+            "search_terms_reference": [
+                "public offering statement reserve information",
+                "resale package statement of reserves",
+                "statement of the balance of reserve accounts",
+                "estimated current replacement cost of components",
+                "budget summary delivered to unit owners",
+                "disclosure of deferred maintenance",
+                "notice that reserves are not funded",
+                "certificate of assessments and reserve balances"
+            ]
         }
     }
 }

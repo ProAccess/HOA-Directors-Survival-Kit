@@ -15,7 +15,14 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Core HOA statute. Review CAI-CLAC legislative updates each December for changes effective January 1.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00"
         },
         {
             "citation": "California Civil Code \u00a74040 (Individual notice elections)",
@@ -25,7 +32,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Member election to receive general notices by individual delivery.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "0cb453ac79eff067990877ffac31b2bdbf2f7de256d9b68230584c7dc810a911"
         },
         {
             "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
@@ -35,7 +50,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Fair, reasonable, and expeditious requirements for architectural review.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "4a5d9c47302af46be3f8ffefd113dc07b1b8ebee7934cad1d48390caab3b8947"
         },
         {
             "citation": "California Civil Code \u00a74935 (Executive Sessions)",
@@ -45,7 +68,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Permitted topics for closed board sessions.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "92a3371a8b442af168ee0ea61793a9715cdd2b76829b9372d636f3fa491a0374"
         },
         {
             "citation": "California Civil Code \u00a75100 et seq. (Elections)",
@@ -55,7 +86,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Election procedures, ballots, inspector of elections.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "ef68307c2a7185ad3806719e626891553991fe0856da034310ab574eeeaf76f7"
         },
         {
             "citation": "California Civil Code \u00a75200 et seq. (Member Record Inspection)",
@@ -65,7 +104,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Member rights to inspect association records; redaction rules.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "9ef7cacb2c2f793b2324081a18e7e8fb7d3a102b4ad5ca5d7a01486d2ded45fc"
         },
         {
             "citation": "California Civil Code \u00a75300 (Annual Budget Report)",
@@ -75,7 +122,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Required contents and 30-90 day distribution window.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "d3b349188bf195b5250c0cfa2fe6ca931c8ed2729da5b4f25499c287dbe15c1b"
         },
         {
             "citation": "California Civil Code \u00a75310 (Annual Policy Statement)",
@@ -85,7 +140,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Required contents include IDR procedures, ADR notice, record-inspection rights.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "70fb19517020f62de758f9090761a30bb93094609d2af48e846b27c7ad3c16da"
         },
         {
             "citation": "California Civil Code \u00a75855 (Discipline procedures and notice)",
@@ -95,7 +158,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Required hearing procedure before imposing fines or other discipline.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "7977ed9541e13730db96c1937c25634a9e2f294d20aedd348886d46f51467aef"
         },
         {
             "citation": "California Civil Code \u00a75900 et seq. (Internal Dispute Resolution)",
@@ -105,7 +176,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Meet-and-confer requirements; default procedure in \u00a75915.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "365460fe794e2e61bf1639fd9bb5485f59d70853ce2d416dc4fbc68394f260ae"
         },
         {
             "citation": "California Civil Code \u00a75925 et seq. (Pre-litigation ADR; Request for Resolution)",
@@ -115,7 +194,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Pre-suit ADR requirement, Request for Resolution form, certificate of compliance.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "517049ffeda552ff6a16332bcf8bc9033312e65129a3b603177566e4c2b4f907"
         },
         {
             "citation": "California Civil Code \u00a75965 (ADR notice in annual policy statement)",
@@ -125,7 +212,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Annual disclosure requirement for ADR provisions.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "8f196c3a01fb9c13b9289b8ee1686970f2e605e4e02695d2754a038dc54c6a25"
         },
         {
             "citation": "California Corporations Code \u00a77210 et seq. (Nonprofit Mutual Benefit Corporations)",
@@ -135,7 +230,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Governance, director duties, indemnification.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "7a21181784ed6ba590bf502b048d630a506c0b2d90256a7a65c38820ac65206a"
         },
         {
             "citation": "California Corporations Code \u00a77231 (Director duty of care and business judgment protection)",
@@ -145,7 +248,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Codifies the business judgment rule for nonprofit mutual benefit corp directors.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "998d3a2157ef4ad94177b9f6c91f9d9938f4a21907aed219248545cd6c297014"
         },
         {
             "citation": "California Evidence Code \u00a7\u00a71115-1128 (Mediation confidentiality)",
@@ -155,7 +266,14 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Confidentiality of statements and writings made during mediation.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00"
         },
         {
             "citation": "California Code of Civil Procedure \u00a7\u00a71285 et seq. (Confirmation of arbitration awards)",
@@ -165,7 +283,15 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "Court confirmation of binding arbitration awards.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "59b6f66c1567520a50fde3e0af7b6c228e5acf635b6beaa6c1e166d9af87cc91"
         },
         {
             "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
@@ -175,7 +301,14 @@
             "last_verified_method": "",
             "content_hash": "",
             "notes": "California Supreme Court \u2014 judicial deference to HOA board decisions on ordinary maintenance matters.",
-            "topic_keys": []
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "not_found",
+            "link_status_detail": "HTTP 404 \u2014 the page is gone.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00"
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5115 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 5100, 5103, 5105 and Cal. Corp. Code \u00a7 7512",
@@ -189,7 +322,15 @@
                 "election/ballot_requirements",
                 "election/quorum",
                 "election/timeline"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "2d6591bcc2f1da2163fe05d286125cf446b771555e4f451b9ed99525f2ab76bf"
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4765 (Davis-Stirling Common Interest Development Act)",
@@ -203,7 +344,15 @@
                 "architectural/appeal_rights",
                 "architectural/approval_authority",
                 "architectural/decision_timeline"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "4a5d9c47302af46be3f8ffefd113dc07b1b8ebee7934cad1d48390caab3b8947"
         },
         {
             "citation": "Cal. Civ. Code \u00a7\u00a7 5600, 5605, 5615 (Davis-Stirling Common Interest Development Act)",
@@ -215,7 +364,15 @@
             "notes": "Section 5600 limits assessments to purposes of the association's obligations; Section 5605 caps regular assessment increases (20%) and special assessments (5% of budgeted gross expenses) absent member approval; Section 5615 requires written notice of increased regular or special assessments 30 to 60 days before the due date.",
             "topic_keys": [
                 "assessments/general_and_notices"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "cfd3ab4b06a64aae21410fedd15493eb9f1eb708e2fa49d78633f1a17926c324"
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5605 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 5600, 5300",
@@ -228,7 +385,15 @@
             "topic_keys": [
                 "assessments/regular_assessment_procedures",
                 "assessments/special_assessment_procedures"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "1eaf4b98fa9e0a88840ff9659fe1c1949e5e4f133e6ee5acbefee5dc6bc8da34"
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4800 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 4080, 4805 and Cal. Corp. Code \u00a7\u00a7 7110 et seq.",
@@ -240,7 +405,15 @@
             "notes": "Section 4800 states a common interest development shall be managed by an association that may be incorporated or unincorporated, and if incorporated may be a nonprofit mutual benefit corporation (Corp. Code Part 3, Div. 2, Title 1) or a nonprofit public benefit corporation; Civ. Code \u00a7 4080 defines 'association' and \u00a7 4805 grants powers of a nonprofit mutual benefit corporation regardless of incorporation status.",
             "topic_keys": [
                 "corp_structure/entity_type"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "59abebb4c4fc19607dd463c7f01424d6ea539b72a31b80bcb28d921841edac81"
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4205 (Davis-Stirling Common Interest Development Act)",
@@ -252,7 +425,15 @@
             "notes": "Expressly sets the order of authority for common interest developments: law controls over the declaration (CC&Rs), the declaration over the articles of incorporation, the articles over the bylaws, and the bylaws over the operating rules; conflicting provisions in the subordinate document are void.",
             "topic_keys": [
                 "corp_structure/governing_hierarchy"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "d62bd3b6fbd7fb25ebcb2c4dc36d3f63ea6c891000ddebd7ebce328882feee5e"
         },
         {
             "citation": "Cal. Civ. Code \u00a7\u00a7 4080, 4800, 5975 (Davis-Stirling Common Interest Development Act); Cal. Corp. Code \u00a7 7110 et seq. (Nonprofit Mutual Benefit Corporation Law)",
@@ -264,7 +445,15 @@
             "notes": "Davis-Stirling defines the association as a nonprofit corporation or unincorporated association that must manage the common interest development, while Civ. Code \u00a7 5975 makes CC&Rs enforceable as equitable servitudes \u2014 the dual private-corporate and governmental-style regulatory role. Corporations Code supplies the entity governance rules.",
             "topic_keys": [
                 "corp_structure/quasi_government"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "8135e4d162a4615b646ca8f49448485796b5ffa0ecc50beffaa37ae63de76af5"
         },
         {
             "citation": "Cal. Civ. Code \u00a7\u00a7 5300, 5310 (Davis-Stirling Common Interest Development Act, annual budget report and annual policy statement)",
@@ -276,7 +465,15 @@
             "notes": "Section 5300 requires the association to distribute an annual budget report 30 to 90 days before fiscal year end; Section 5310 requires an annual policy statement in the same period. Related provisions (\u00a7\u00a7 5200-5240 records inspection, \u00a7 5320 summary distribution, \u00a7 5615 assessment increase notice) cover member-requested and assessment disclosures.",
             "topic_keys": [
                 "disclosures/general_disclosures"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "d3b349188bf195b5250c0cfa2fe6ca931c8ed2729da5b4f25499c287dbe15c1b"
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4525 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 4528, 4530",
@@ -288,7 +485,15 @@
             "notes": "Section 4525 lists the specific documents an owner must provide a prospective purchaser at resale (governing documents, budget/reserve disclosures, assessment and lien statements, litigation disclosures); \u00a7 4528 provides the mandatory disclosure form and \u00a7 4530 governs the association's duty to deliver the documents and permitted fees.",
             "topic_keys": [
                 "disclosures/resale_disclosure"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "c39e53fa4334a49d5c2ecc9c7350bea747ac264f1a3c1b6f13ae5e924cffe635"
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5105 (Davis-Stirling Common Interest Development Act)",
@@ -300,7 +505,15 @@
             "notes": "Section 5105 governs association election operating rules and expressly sets out permitted and required grounds for disqualifying board candidates (e.g., non-membership, delinquent assessments subject to conditions, co-owner in same unit already on board, criminal conviction affecting fidelity bond), plus required nomination and notice procedures.",
             "topic_keys": [
                 "election/candidate_eligibility"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "5ba775fc02caa181b022022e2876b3a4c440311551792b15e89b5e54a3506d8c"
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5110 (Davis-Stirling Common Interest Development Act)",
@@ -312,7 +525,15 @@
             "notes": "Section 5110 governs appointment, independence qualifications (cannot be a board member, candidate, or related to a candidate), and duties of the inspector(s) of elections for HOA board elections, including ballot custody, tabulation, and certifying results; related procedures appear at Civ. Code \u00a7\u00a7 5100-5145.",
             "topic_keys": [
                 "election/inspector"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "55fe819b22ca43090a0f23606fab0eb80094854b582d7572fe4cb2f1e8d0955d"
         },
         {
             "citation": "Cal. Civ. Code \u00a7\u00a7 5925-5965 (Davis-Stirling Common Interest Development Act), esp. \u00a7 5930 (ADR prerequisite to enforcement actions) and \u00a7 5935 (Request for Resolution)",
@@ -324,7 +545,15 @@
             "notes": "Requires an association or member to endeavor to submit an enforcement dispute (declaratory, injunctive, or writ relief, alone or with damages up to $5,000, involving the governing documents or Davis-Stirling/nonprofit corporation law) to alternative dispute resolution before filing suit, with a certificate of compliance required in the complaint; related sections govern the Request for Resolution, tolling, costs, and exemptions (e.g., small claims, assessment collection).",
             "topic_keys": [
                 "enforcement/adrs"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "48bd852bdb64b629dbb7a1df3e80db175875466cd834a54e970675c4145eb672"
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5855 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 5850, 5865",
@@ -336,7 +565,15 @@
             "notes": "Section 5855 requires at least 10 days' prior written notice of the date, time, and place of the board meeting, the nature of the alleged violation, and the member's right to attend and address the board; the hearing must be in executive session if requested, and the board must notify the member in writing of any disciplinary action within 15 days. Section 5850 governs adoption and distribution of a monetary penalty schedule; Section 5865 addresses internal dispute resolution.",
             "topic_keys": [
                 "enforcement/due_process"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "7977ed9541e13730db96c1937c25634a9e2f294d20aedd348886d46f51467aef"
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5850 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7 5855",
@@ -348,13 +585,22 @@
             "notes": "Section 5850 requires a California HOA board that imposes monetary penalties for governing document violations to adopt and distribute a schedule of penalties to members, requires distribution of any new or revised schedule before it takes effect, and bars imposing a penalty greater than the amount in the distributed schedule; Section 5855 sets the notice and hearing procedure that must precede imposition of a fine.",
             "topic_keys": [
                 "enforcement/fine_schedule"
-            ]
+            ],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "033aabca0f6c11ae0ce05b443f11b7e15c83764734bd527a7b7a7289d4a9cb25"
         },
         {
             "citation": "Cal. Civ. Code \u00a7\u00a7 5900\u20135920 (Davis-Stirling Common Interest Development Act, Internal Dispute Resolution); see esp. \u00a7\u00a7 5905, 5910, 5915",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=4.&title=6.&part=5.&chapter=10.&article=2.",
             "last_verified": "",
             "last_change_check": "",
+            "last_verified_method": "",
             "content_hash": "",
             "notes": "Requires California common interest development associations to provide a fair, reasonable, and expeditious internal dispute resolution ('meet and confer') procedure for member-association disputes over governing document enforcement, with a statutory default procedure if the association adopts none.",
             "topic_keys": [
@@ -362,8 +608,431 @@
             ],
             "admission_status": "admitted",
             "discovery_confidence": 0.93,
-            "discovered_at": "2026-09-05T10:45:35-07:00"
+            "discovered_at": "2026-09-05T10:45:35-07:00",
+            "topic_discovery": [],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00"
+        },
+        {
+            "citation": "Cal. Corp. Code \u00a7 7231",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231.&lawCode=CORP",
+            "last_verified": "2026-09-10T19:31:47-07:00",
+            "last_change_check": "2026-09-10T20:03:44-07:00",
+            "last_verified_method": "",
+            "content_hash": "998d3a2157ef4ad94177b9f6c91f9d9938f4a21907aed219248545cd6c297014",
+            "notes": "California HOAs are typically organized as nonprofit mutual benefit corporations under the Davis-Stirling Act; Corp. Code \u00a7 7231 sets the director standard of care: good faith, in a manner the director believes to be in the best interests of the corporation, and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances. Section 7231.5 provides additional volunteer-director liability protections but \u00a7 7231 is the direct standard-of-care provision.",
+            "topic_keys": [
+                "fiduciary/due_diligence",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.97,
+            "discovered_at": "2026-09-10T20:03:44-07:00",
+            "topic_discovery": {
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.97,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-10T20:02:38-07:00"
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.97,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-10T20:03:44-07:00"
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "998d3a2157ef4ad94177b9f6c91f9d9938f4a21907aed219248545cd6c297014"
+        },
+        {
+            "citation": "Cal. Civ. Code \u00a7 5550",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5550.",
+            "last_verified": "2026-09-10T19:32:44-07:00",
+            "last_change_check": "2026-09-10T23:32:46-07:00",
+            "last_verified_method": "",
+            "content_hash": "910ed3607e5bda41ee7d3635a39f44d4759c901d4ead63a0de2a96d0f8bb0e0f",
+            "notes": "California Civil Code \u00a7 5550 (Davis-Stirling Common Interest Development Act) requires the board to cause a reasonably competent and diligent visual inspection of accessible areas of major components at least once every three years, and sets forth the required scope of the reserve study.",
+            "topic_keys": [
+                "reserves/study_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.98,
+            "discovered_at": "2026-09-10T23:32:46-07:00",
+            "topic_discovery": {
+                "reserves/study_requirement": {
+                    "confidence": 0.98,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-10T23:32:46-07:00"
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "910ed3607e5bda41ee7d3635a39f44d4759c901d4ead63a0de2a96d0f8bb0e0f"
+        },
+        {
+            "citation": "Cal. Civ. Code \u00a7 4920",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4920.",
+            "last_verified": "2026-09-10T19:33:06-07:00",
+            "last_change_check": "2026-09-10T23:32:55-07:00",
+            "last_verified_method": "",
+            "content_hash": "0bba7699f22badd78d7d253235d9a7c0fd65d686e79a2f6725abfd78f035dddd",
+            "notes": "Davis-Stirling Common Interest Development Open Meeting Act. Section 4920(a) requires the association to give notice of the time and place of a board meeting at least four days before the meeting; subdivision (b) provides shorter notice for executive session (2 days) and emergency meetings under Section 4923. Delivery is by general notice pursuant to Civil Code \u00a7 4045.",
+            "topic_keys": [
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.98,
+            "discovered_at": "2026-09-10T23:32:55-07:00",
+            "topic_discovery": {
+                "meetings/notice_requirement": {
+                    "confidence": 0.98,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-10T23:32:55-07:00"
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "0bba7699f22badd78d7d253235d9a7c0fd65d686e79a2f6725abfd78f035dddd"
+        },
+        {
+            "citation": "Cal. Civ. Code \u00a7 4765",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4765.",
+            "last_verified": "2026-09-10T19:33:45-07:00",
+            "last_change_check": "2026-09-10T20:25:19-07:00",
+            "last_verified_method": "",
+            "content_hash": "4a5d9c47302af46be3f8ffefd113dc07b1b8ebee7934cad1d48390caab3b8947",
+            "notes": "California Civil Code \u00a7 4765, within the Davis-Stirling Common Interest Development Act, governs architectural review procedures, including requirements for a fair, reasonable, and expeditious approval process, written decisions, and notice of any proposed changes to architectural guidelines.",
+            "topic_keys": [
+                "architectural/approval_authority"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.97,
+            "discovered_at": "2026-09-10T20:25:19-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.97,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-10T20:25:19-07:00"
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "4a5d9c47302af46be3f8ffefd113dc07b1b8ebee7934cad1d48390caab3b8947"
+        },
+        {
+            "citation": "California Civil Code \u00a7 5550 (Davis-Stirling Common Interest Development Act)",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5550&lawCode=CIV",
+            "last_verified": "2026-09-10T20:04:26-07:00",
+            "last_change_check": "2026-09-10T23:29:56-07:00",
+            "last_verified_method": "",
+            "content_hash": "910ed3607e5bda41ee7d3635a39f44d4759c901d4ead63a0de2a96d0f8bb0e0f",
+            "notes": "Cal. Civ. Code \u00a7 5550 is the primary operative provision governing mandatory reserve study frequency and scope for California HOA common interest developments under the Davis-Stirling Act. It requires the board to conduct a full reserve study \u2014 including a diligent visual inspection of accessible major components the association is obligated to repair, replace, restore, or maintain \u2014 at least once every three years. The study must cover remaining useful life estimates, replacement costs, and a current reserve funding plan. Annual reviews (without a new site inspection) are also required in intervening years. Cal. Civ. Code \u00a7\u00a7 5560 and 5570 are companion provisions addressing reserve funding standards and the mandatory Reserve Funding Disclosure Summary, respectively, but \u00a7 5550 is the most directly applicable section for the study requirement itself.",
+            "topic_keys": [
+                "reserves/study_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.95,
+            "discovered_at": "2026-09-10T23:29:56-07:00",
+            "topic_discovery": {
+                "reserves/study_requirement": {
+                    "confidence": 0.95,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-10T23:29:56-07:00"
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "910ed3607e5bda41ee7d3635a39f44d4759c901d4ead63a0de2a96d0f8bb0e0f"
+        },
+        {
+            "citation": "California Civil Code Section 4775 (incorporating California Corporations Code Section 7231)",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4775",
+            "last_verified": "2026-09-10T20:43:31-07:00",
+            "last_change_check": "2026-09-10T20:43:31-07:00",
+            "last_verified_method": "",
+            "content_hash": "ac44171000fd76f18cd080975bcb04e3d42b7a1ad127a0dad9c227cb2681ad22",
+            "notes": "Section 4775 establishes fiduciary duties for HOA board members under the Davis-Stirling Act. It incorporates the standard from Corporations Code Section 7231 requiring directors to act in good faith, in the association's best interests, and with the care of an ordinarily prudent person, including reasonable inquiry. Directors may rely on reports from qualified professionals. The full statutory text was not fully displayed in search results, but multiple official sources confirm this section governs the topic.",
+            "topic_keys": [
+                "fiduciary/due_diligence"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.85,
+            "discovered_at": "2026-09-10T20:43:31-07:00",
+            "topic_discovery": {
+                "fiduciary/due_diligence": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-10T20:43:31-07:00"
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "ac44171000fd76f18cd080975bcb04e3d42b7a1ad127a0dad9c227cb2681ad22"
+        },
+        {
+            "citation": "California Civil Code \u00a7 5550 requires a full reserve study with visual inspection at least once every three years, with annual reviews and funding plan updates.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5550",
+            "last_verified": "2026-09-10T20:43:39-07:00",
+            "last_change_check": "2026-09-10T20:43:39-07:00",
+            "last_verified_method": "",
+            "content_hash": "910ed3607e5bda41ee7d3635a39f44d4759c901d4ead63a0de2a96d0f8bb0e0f",
+            "notes": "Multiple authoritative sources confirm that Cal. Civ. Code \u00a7 5550 mandates reserve study frequency (at least every 3 years) and scope (visual inspection of major components with remaining useful life of less than 30 years, replacement cost estimates, and funding plan). The statute is part of the Davis-Stirling Common Interest Development Act (Civil Code \u00a7\u00a7 4000-6150). Annual funding plan reviews and reserve funding disclosures (\u00a7 5570) are also required between full studies.",
+            "topic_keys": [
+                "reserves/study_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.95,
+            "discovered_at": "2026-09-10T20:43:39-07:00",
+            "topic_discovery": {
+                "reserves/study_requirement": {
+                    "confidence": 0.95,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-10T20:43:39-07:00"
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "910ed3607e5bda41ee7d3635a39f44d4759c901d4ead63a0de2a96d0f8bb0e0f"
+        },
+        {
+            "citation": "California Civil Code Section 4920",
+            "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+            "last_verified": "2026-09-10T20:43:56-07:00",
+            "last_change_check": "2026-09-10T23:35:03-07:00",
+            "last_verified_method": "",
+            "content_hash": "1eb7314bd12d6b352c8e35fc6cfe3a18d3f42aed56dad9b672c8d00e3de8d5c1",
+            "notes": "Section 4920(a) requires at least 4 days' notice before a regular board meeting. Section 4920(c) specifies delivery method as 'general delivery pursuant to Section 4045.' Exceptions: (b)(1) emergency meetings require no advance notice; (b)(2) executive-session-only meetings require 2 days' notice. Notice must include agenda per 4920(d).",
+            "topic_keys": [
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.95,
+            "discovered_at": "2026-09-10T23:35:03-07:00",
+            "topic_discovery": {
+                "meetings/notice_requirement": {
+                    "confidence": 0.95,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-10T23:35:03-07:00"
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "1eb7314bd12d6b352c8e35fc6cfe3a18d3f42aed56dad9b672c8d00e3de8d5c1"
+        },
+        {
+            "citation": "California Civil Code Section 4765 - Architectural Review Procedures",
+            "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+            "last_verified": "2026-09-10T20:44:03-07:00",
+            "last_change_check": "2026-09-10T20:44:03-07:00",
+            "last_verified_method": "",
+            "content_hash": "98021bd9ce2fe089b8fdfa0d11431e45cdd77c0df225433b5720bca2a6c99a92",
+            "notes": "Section 4765 applies when governing documents require approval for physical changes. It establishes fair, reasonable, and expeditious procedures and requires good faith decisions that are not unreasonable, arbitrary, or capricious. Related section 4760 addresses the right to make improvements to separate interests subject to governing documents and applicable law.",
+            "topic_keys": [
+                "architectural/approval_authority"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.95,
+            "discovered_at": "2026-09-10T20:44:03-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.95,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-10T20:44:03-07:00"
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "98021bd9ce2fe089b8fdfa0d11431e45cdd77c0df225433b5720bca2a6c99a92"
+        },
+        {
+            "citation": "California Civil Code Section 5550. Reserve Study Requirements.",
+            "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+            "last_verified": "2026-09-10T23:34:56-07:00",
+            "last_change_check": "2026-09-10T23:34:56-07:00",
+            "last_verified_method": "",
+            "content_hash": "2dbefc86e7ea40eb0e8b428305cceb89530baf5a9cbae1ecc2822e39ae26abd8",
+            "notes": "Requires boards to conduct a reasonably competent and diligent visual inspection of major components at least once every three years. Study must identify major components, estimate remaining useful life, estimate repair/replacement costs, calculate annual contributions needed, and include a reserve funding plan. Annual review and adjustment of the funding plan required in intervening years.",
+            "topic_keys": [
+                "reserves/study_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.95,
+            "discovered_at": "2026-09-10T23:34:56-07:00",
+            "topic_discovery": {
+                "reserves/study_requirement": {
+                    "confidence": 0.95,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-10T23:34:56-07:00"
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "2dbefc86e7ea40eb0e8b428305cceb89530baf5a9cbae1ecc2822e39ae26abd8"
+        },
+        {
+            "citation": "California Civil Code Section 5550(a) requires the board to cause to be conducted at least once every three years a reasonably competent and diligent visual inspection of the accessible areas of the major components that the association is obligated to repair, replace, restore, or maintain as part of a study of the reserve account requirements. Section 5550(b) specifies the minimum scope, including identification of major components with remaining useful life of less than 30 years, estimated remaining useful life, estimated repair/replacement cost, total annual contribution estimates, and a reserve funding plan.",
+            "url": "https://california.public.law/codes/civil_code_section_5550",
+            "last_verified": "2026-09-10T23:35:53-07:00",
+            "last_change_check": "2026-09-10T23:35:53-07:00",
+            "last_verified_method": "",
+            "content_hash": "43f4f7ad66bb81e9efc133ddfb642d6f974db4395ceabd63f1a8b7613aec27c7",
+            "notes": "Section 5550(a) directly establishes the three-year requirement with visual inspection. Section 5550(b) details mandatory scope elements including component identification, cost estimates, and useful life assessment. The statute does not specify particular qualifications for the person preparing the study beyond the visual inspection requirement being 'reasonably competent and diligent.' This is the primary controlling statute for reserve study requirements in California common interest developments.",
+            "topic_keys": [
+                "reserves/study_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.95,
+            "discovered_at": "2026-09-10T23:35:53-07:00",
+            "topic_discovery": {
+                "reserves/study_requirement": {
+                    "confidence": 0.95,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-10T23:35:53-07:00"
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "43f4f7ad66bb81e9efc133ddfb642d6f974db4395ceabd63f1a8b7613aec27c7"
+        },
+        {
+            "citation": "California Civil Code \u00a7 4920",
+            "url": "https://www.dir.ca.gov/title8/4920.html",
+            "last_verified": "2026-09-10T23:36:01-07:00",
+            "last_change_check": "2026-09-10T23:36:01-07:00",
+            "last_verified_method": "",
+            "content_hash": "f1c16c25183ca5e04dc3c962ef7541875d5ab7848f28208dc4eb58387277238c",
+            "notes": "Section 4920(a) requires notice of the time and place of board meetings at least four days before the meeting. Section 4920(c) specifies that notice shall be given by general delivery pursuant to Section 4045. Section 4920(d) requires the notice to contain the agenda. Emergency meetings under Section 4923 are exempt from notice requirements. Executive session-only meetings require at least two days' notice under Section 4920(b)(2). Delivery methods are defined by reference to Section 4045 (general delivery), which encompasses hand delivery, first-class mail, electronic delivery, and posting on the association website.",
+            "topic_keys": [
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.95,
+            "discovered_at": "2026-09-10T23:36:01-07:00",
+            "topic_discovery": {
+                "meetings/notice_requirement": {
+                    "confidence": 0.95,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-10T23:36:01-07:00"
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-11T11:34:26-07:00",
+            "link_content_hash": "f1c16c25183ca5e04dc3c962ef7541875d5ab7848f28208dc4eb58387277238c"
         }
     ],
-    "notes": "California HOAs are governed primarily by the Davis-Stirling Act and Corporations Code. Content here should cite specific code sections. Review CAI-CLAC legislative updates each December for changes effective January 1."
+    "notes": "California HOAs are governed primarily by the Davis-Stirling Act and Corporations Code. Content here should cite specific code sections. Review CAI-CLAC legislative updates each December for changes effective January 1.",
+    "topic_status": {
+        "architectural/approval_authority": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "California Civil Code Section 4765 - Architectural Review Procedures",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "checked_at": "2026-09-10T20:44:03-07:00",
+            "recheck_after": "2026-10-10T20:44:03-07:00",
+            "attempts": 5
+        },
+        "fiduciary/due_diligence": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "California Civil Code Section 4775 (incorporating California Corporations Code Section 7231)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "checked_at": "2026-09-10T20:43:31-07:00",
+            "recheck_after": "2026-10-10T20:43:31-07:00",
+            "attempts": 4
+        },
+        "fiduciary/standard_of_care": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "A director shall perform the duties of a director, including duties as a member of any committee of the board upon which the director may serve, in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 5,
+            "checked_at": "2026-09-10T20:43:19-07:00",
+            "recheck_after": "2026-10-10T20:43:19-07:00",
+            "attempts": 4
+        },
+        "meetings/notice_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "California Civil Code \u00a7 4920",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "checked_at": "2026-09-10T23:36:01-07:00",
+            "recheck_after": "2026-10-10T23:36:01-07:00",
+            "attempts": 8
+        },
+        "reserves/study_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "California Civil Code Section 5550(a) requires the board to cause to be conducted at least once every three years a reasonably competent and diligent visual inspection of the accessible areas of the major components that the association is obligated to repair, replace, restore, or maintain as part of a study of the reserve account requirements. Section 5550(b) specifies the minimum scope, including identification of major components with remaining useful life of less than 30 years, estimated remaining useful life, estimated repair/replacement cost, total annual contribution estimates, and a reserve funding plan.",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "checked_at": "2026-09-10T23:35:53-07:00",
+            "recheck_after": "2026-10-10T23:35:53-07:00",
+            "attempts": 8
+        }
+    }
 }

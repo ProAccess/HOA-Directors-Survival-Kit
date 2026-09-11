@@ -1,0 +1,133 @@
+{
+    "run_id": "20260911_105604_5f5d366f",
+    "created_at": "2026-09-11T10:56:04-07:00",
+    "updated_at": "2026-09-11T10:56:44-07:00",
+    "status": "completed",
+    "layer": "system",
+    "label": "",
+    "jurisdiction_count": 1,
+    "topic_count": 5,
+    "items": [
+        {
+            "jurisdiction": "us/co",
+            "topic_key": "reserves/study_requirement",
+            "status": "done",
+            "attempts": 1,
+            "lease_until": 0,
+            "worker": "",
+            "reason_code": "no_authority_found",
+            "detail": "Search results show C.R.S. 38-33.3-317 references reserve studies as association records and C.R.S. 38-33.3-209.4 relates to public disclosures. However, no statute mandating specific reserve study frequency or scope requirements was located in the retrieved pages. A mandatory three-year reserve study requirement as described in the suggested query was not found in the search results. Further research or consultation of additional sections within Article 38-33.3 may be needed.",
+            "started_at": "2026-09-11T10:56:04-07:00",
+            "finished_at": "2026-09-11T10:56:12-07:00",
+            "duration_secs": 8,
+            "authority_tier": "",
+            "citation": "",
+            "input_tokens": 25659,
+            "output_tokens": 476,
+            "model": "claude-haiku-4-5-20251001",
+            "search_requests": 2,
+            "search_queries": [
+                "Colorado homeowners association reserve study frequency scope statute",
+                "Colorado C.R.S. 38-33.3 reserve study three years structural integrity"
+            ],
+            "legs": 1
+        },
+        {
+            "jurisdiction": "us/co",
+            "topic_key": "meetings/notice_requirement",
+            "status": "done",
+            "attempts": 1,
+            "lease_until": 0,
+            "worker": "",
+            "reason_code": "admitted",
+            "detail": "",
+            "started_at": "2026-09-11T10:56:12-07:00",
+            "finished_at": "2026-09-11T10:56:17-07:00",
+            "duration_secs": 5,
+            "authority_tier": "secondary",
+            "citation": "C.R.S. 38-33.3-308",
+            "input_tokens": 14030,
+            "output_tokens": 323,
+            "model": "claude-haiku-4-5-20251001",
+            "search_requests": 1,
+            "search_queries": [
+                "Colorado homeowners association board meeting notice requirement statute"
+            ],
+            "legs": 1
+        },
+        {
+            "jurisdiction": "us/co",
+            "topic_key": "fiduciary/standard_of_care",
+            "status": "done",
+            "attempts": 1,
+            "lease_until": 0,
+            "worker": "",
+            "reason_code": "admitted",
+            "detail": "",
+            "started_at": "2026-09-11T10:56:17-07:00",
+            "finished_at": "2026-09-11T10:56:28-07:00",
+            "duration_secs": 11,
+            "authority_tier": "secondary",
+            "citation": "C.R.S. 7-128-401 — General standards of conduct for directors and officers",
+            "input_tokens": 55320,
+            "output_tokens": 617,
+            "model": "claude-haiku-4-5-20251001",
+            "search_requests": 3,
+            "search_queries": [
+                "Colorado nonprofit corporation act director duty of care standard",
+                "Colorado 7-128-401 general standards of conduct directors",
+                "\"7-128-401\" Colorado nonprofit standard care prudent person"
+            ],
+            "legs": 1
+        },
+        {
+            "jurisdiction": "us/co",
+            "topic_key": "fiduciary/due_diligence",
+            "status": "done",
+            "attempts": 1,
+            "lease_until": 0,
+            "worker": "",
+            "reason_code": "admitted",
+            "detail": "",
+            "started_at": "2026-09-11T10:56:28-07:00",
+            "finished_at": "2026-09-11T10:56:36-07:00",
+            "duration_secs": 8,
+            "authority_tier": "secondary",
+            "citation": "C.R.S. 7-128-401",
+            "input_tokens": 45065,
+            "output_tokens": 429,
+            "model": "claude-haiku-4-5-20251001",
+            "search_requests": 3,
+            "search_queries": [
+                "Colorado nonprofit corporation act reasonable inquiry informed decision reliance on reports experts",
+                "Colorado Revised Statutes nonprofit corporation officers directors fiduciary duty",
+                "site:colorado.public.law 7-128-401 general standards conduct directors officers"
+            ],
+            "legs": 1
+        },
+        {
+            "jurisdiction": "us/co",
+            "topic_key": "architectural/approval_authority",
+            "status": "done",
+            "attempts": 1,
+            "lease_until": 0,
+            "worker": "",
+            "reason_code": "admitted",
+            "detail": "",
+            "started_at": "2026-09-11T10:56:36-07:00",
+            "finished_at": "2026-09-11T10:56:44-07:00",
+            "duration_secs": 8,
+            "authority_tier": "secondary",
+            "citation": "C.R.S. 38-33.3-302 — Powers of unit owners' association",
+            "input_tokens": 33611,
+            "output_tokens": 432,
+            "model": "claude-haiku-4-5-20251001",
+            "search_requests": 2,
+            "search_queries": [
+                "Colorado homeowners association architectural approval authority statute",
+                "C.R.S. 38-33.3-302 full text architectural landscaping approval"
+            ],
+            "legs": 1
+        }
+    ]
+}

@@ -208,8 +208,15 @@ $user_type_role_options = getUserTypeRoleOptions();
 // AI verification (Phase 0 foundation)
 // -----------------------------------------------------------------------------
 $ai_provider = getenv('AI_PROVIDER') ?: "anthropic";
-$ai_model = getenv('AI_MODEL') ?: "claude-sonnet-4-6";
-$ai_legal_model = getenv('AI_LEGAL_MODEL') ?: "claude-opus-4-7";
+$ai_model = getenv('AI_MODEL') ?: "claude-sonnet-5";
+$ai_legal_model = getenv('AI_LEGAL_MODEL') ?: "claude-opus-5";
+// Retrieval-grounded source discovery is a search-and-verify task (formulate a
+// query, read a page, report the citation it declares), not the kind of deep
+// legal drafting $ai_legal_model is reserved for — and the deterministic
+// section-containment test, not the model, is what actually verifies the result.
+// Defaults to the standard model rather than the legal specialist so a 50-state
+// sweep isn't paying Opus rates for what Sonnet/Haiku-tier reasoning already covers.
+$ai_discovery_model = getenv('AI_DISCOVERY_MODEL') ?: $ai_model;
 $ai_model_strategy = strtolower(trim((string)(getenv('AI_MODEL_STRATEGY') ?: 'latest_family')));
 if ($ai_model_strategy !== 'latest_family' && $ai_model_strategy !== 'configured') {
     $ai_model_strategy = 'configured';
@@ -293,12 +300,42 @@ $source_discovery_policy = [
     'require_reachable_url' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_REACHABLE_URL') ?: '1'))) !== '0',
     'require_official_domain' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_OFFICIAL_DOMAIN') ?: '1'))) !== '0',
     'request_timeout_secs' => (int)(getenv('SOURCE_DISCOVERY_REQUEST_TIMEOUT_SECS') ?: 20),
-    'max_topics_per_run' => (int)(getenv('SOURCE_DISCOVERY_MAX_TOPICS_PER_RUN') ?: 60),
     // Before re-running a search, offer to reuse a prior search's results if it covered
     // the exact same jurisdictions/topics within this many hours (avoids redundant, paid
     // AI calls). 0 disables the reuse offer entirely.
     'recent_search_reuse_window_hours' => (int)(getenv('SOURCE_DISCOVERY_RECENT_SEARCH_REUSE_WINDOW_HOURS') ?: 24),
+
+    // Retrieval-grounded discovery: the model runs a real web search and each proposed
+    // page must pass the deterministic cited-section containment test before it can be
+    // admitted. web_search_20250305 = basic; web_search_20260209+ filters results before
+    // they reach the context window, which is where most of the cost of this flow lives.
+    'web_search_tool_version' => trim((string)(getenv('SOURCE_DISCOVERY_WEB_SEARCH_TOOL_VERSION') ?: 'web_search_20260209')),
+    // Anthropic's own guidance: simple factual lookups typically need 1-3 searches.
+    // A hard jurisdiction (no clean official section-level page) doesn't succeed with
+    // more attempts either — it just spends more reading unhelpful pages into context,
+    // which is the dominant cost driver, not the per-search fee. Confirmed empirically:
+    // us/nv succeeded in 3; us/co exhausted 5 and still only found a bill, not the
+    // codified statute — extra budget bought no better outcome there.
+    'max_searches_per_topic' => (int)(getenv('SOURCE_DISCOVERY_MAX_SEARCHES_PER_TOPIC') ?: 3),
+    // How many returned pages to fetch and section-test before giving up on a topic.
+    'max_candidates_per_topic' => (int)(getenv('SOURCE_DISCOVERY_MAX_CANDIDATES_PER_TOPIC') ?: 5),
+    // A search turn runs several provider-side searches and reads the results, so it
+    // takes minutes, not the seconds the recall-based path needed.
+    'web_search_timeout_secs' => (int)(getenv('SOURCE_DISCOVERY_WEB_SEARCH_TIMEOUT_SECS') ?: 300),
 ];
+if ($source_discovery_policy['web_search_timeout_secs'] < 60) {
+    $source_discovery_policy['web_search_timeout_secs'] = 60;
+}
+if ($source_discovery_policy['max_searches_per_topic'] < 1) {
+    $source_discovery_policy['max_searches_per_topic'] = 1;
+} elseif ($source_discovery_policy['max_searches_per_topic'] > 10) {
+    $source_discovery_policy['max_searches_per_topic'] = 10;
+}
+if ($source_discovery_policy['max_candidates_per_topic'] < 1) {
+    $source_discovery_policy['max_candidates_per_topic'] = 1;
+} elseif ($source_discovery_policy['max_candidates_per_topic'] > 20) {
+    $source_discovery_policy['max_candidates_per_topic'] = 20;
+}
 if ($source_discovery_policy['minimum_confidence'] < 0.0) {
     $source_discovery_policy['minimum_confidence'] = 0.0;
 } elseif ($source_discovery_policy['minimum_confidence'] > 1.0) {
@@ -307,12 +344,34 @@ if ($source_discovery_policy['minimum_confidence'] < 0.0) {
 if ($source_discovery_policy['request_timeout_secs'] < 5) {
     $source_discovery_policy['request_timeout_secs'] = 5;
 }
-if ($source_discovery_policy['max_topics_per_run'] < 1) {
-    $source_discovery_policy['max_topics_per_run'] = 1;
-}
 if ($source_discovery_policy['recent_search_reuse_window_hours'] < 0) {
     $source_discovery_policy['recent_search_reuse_window_hours'] = 0;
 }
+
+// Rates used to show an approximate running cost during long operations.
+// THESE ARE ESTIMATES ONLY and must be checked against current published provider
+// pricing — they are not billing figures and will drift as rates change. Displayed
+// costs are always labelled as approximate for this reason.
+//
+// Rates are per model tier because a single flat rate misreports badly once one
+// operation runs on a different model than another: discovery defaults to the
+// standard model while synthesis uses the legal specialist, and they differ by an
+// order of magnitude. Tiers are matched by substring against the model id, so dated
+// variants ("claude-haiku-5-0-20260115") resolve to the same row as the family.
+$ai_cost_estimates = [
+    'tiers' => [
+        'opus' => ['per_million_input_usd' => 15.0, 'per_million_output_usd' => 75.0],
+        'sonnet' => ['per_million_input_usd' => 3.0, 'per_million_output_usd' => 15.0],
+        'haiku' => ['per_million_input_usd' => 1.0, 'per_million_output_usd' => 5.0],
+    ],
+    // Used when the model is unknown or unrecognised. Deliberately the most expensive
+    // tier: an over-estimate prompts a check, an under-estimate invites a surprise bill.
+    'default' => [
+        'per_million_input_usd' => (float)(getenv('AI_COST_PER_MILLION_INPUT_USD') ?: 15.0),
+        'per_million_output_usd' => (float)(getenv('AI_COST_PER_MILLION_OUTPUT_USD') ?: 75.0),
+    ],
+    'per_web_search_usd' => (float)(getenv('AI_COST_PER_WEB_SEARCH_USD') ?: 0.01),
+];
 
 // Jurisdiction table indicator for whether source coverage is substantial
 // enough to generate a jurisdiction-aligned document version.

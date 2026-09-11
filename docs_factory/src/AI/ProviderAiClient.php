@@ -62,6 +62,108 @@ class ProviderAiClient extends AbstractAiClient
         return (string)($candidates[0] ?? $this->model);
     }
 
+    /**
+     * A server tool run can exceed one turn: the provider returns stop_reason
+     * "pause_turn" with a partial assistant message that must be echoed back
+     * unchanged to resume. Content blocks are accumulated across every leg so the
+     * caller sees the whole run (search queries, results, citations, final text)
+     * regardless of how many legs it took.
+     */
+    public function createMessageWithTools(array $messages, string $system, int $maxTokens, array $tools, int $maxContinuations = 4): array
+    {
+        if (!$this->isConfigured()) {
+            return [
+                'ok' => false,
+                'error' => 'AI provider client is not configured (missing API key or model).',
+                'http_status' => 0,
+                'request_id' => '',
+                'response' => null,
+                'content_blocks' => [],
+                'web_search_requests' => 0,
+                'input_tokens' => 0,
+                'output_tokens' => 0,
+            ];
+        }
+
+        $conversation = $messages;
+        $allBlocks = [];
+        $searchRequests = 0;
+        $inputTokens = 0;
+        $outputTokens = 0;
+        $legs = 0;
+        $result = null;
+
+        for ($leg = 0; $leg <= max(0, $maxContinuations); $leg++) {
+            $legs++;
+            $payload = [
+                'model' => $this->model,
+                'max_tokens' => max(1, $maxTokens),
+                'messages' => $conversation,
+                'tools' => $tools,
+            ];
+            if ($system !== '') {
+                $payload['system'] = $system;
+            }
+
+            $result = $this->postJsonWithModelFallback('/messages', $payload);
+            $ok = $result['http_status'] >= 200 && $result['http_status'] < 300;
+            if (!$ok) {
+                return [
+                    'ok' => false,
+                    'http_status' => $result['http_status'],
+                    'request_id' => $result['request_id'] ?? '',
+                    'model' => (string)($result['model'] ?? $this->model),
+                    'error' => $result['error'] ?? 'AI provider call failed.',
+                    'response' => $result['json'] ?? null,
+                    'content_blocks' => $allBlocks,
+                    'web_search_requests' => $searchRequests,
+                    'input_tokens' => $inputTokens,
+                    'output_tokens' => $outputTokens,
+                ];
+            }
+
+            $json = $result['json'] ?? null;
+            $blocks = is_array($json['content'] ?? null) ? $json['content'] : [];
+            foreach ($blocks as $block) {
+                $allBlocks[] = $block;
+            }
+            $searchRequests += (int)($json['usage']['server_tool_use']['web_search_requests'] ?? 0);
+            // Each continuation reports only its own usage, so totals must accumulate here
+            // or a paused turn undercounts everything before the final leg.
+            $inputTokens += (int)($json['usage']['input_tokens'] ?? 0);
+            $outputTokens += (int)($json['usage']['output_tokens'] ?? 0);
+
+            if ((string)($json['stop_reason'] ?? '') !== 'pause_turn') {
+                break;
+            }
+
+            // Echoed verbatim: encrypted_content/encrypted_index in the blocks are
+            // validated provider-side and a modified copy is rejected with a 400.
+            $conversation[] = [
+                'role' => 'assistant',
+                'content' => $blocks,
+            ];
+        }
+
+        $json = $result['json'] ?? null;
+        $merged = is_array($json) ? $json : [];
+        $merged['content'] = $allBlocks;
+
+        return [
+            'ok' => true,
+            'http_status' => $result['http_status'],
+            'request_id' => $result['request_id'] ?? '',
+            'model' => (string)($result['model'] ?? $this->model),
+            'error' => '',
+            'response' => $merged,
+            'content_blocks' => $allBlocks,
+            'web_search_requests' => $searchRequests,
+            'legs' => $legs,
+            'input_tokens' => $inputTokens,
+            'output_tokens' => $outputTokens,
+        ];
+    }
+
     private function postJsonWithModelFallback(string $path, array $payload): array
     {
         $family = $this->inferModelFamily($this->model);
@@ -135,9 +237,9 @@ class ProviderAiClient extends AbstractAiClient
     private function knownFamilyFallbacks(string $family): array
     {
         return match ($family) {
-            'opus' => ['claude-opus-4-7', 'claude-opus-4-6', 'claude-opus-4-1'],
-            'haiku' => ['claude-haiku-4-0', 'claude-3-5-haiku-20241022'],
-            default => ['claude-sonnet-4-6', 'claude-sonnet-4-5', 'claude-sonnet-4-0'],
+            'opus' => ['claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6'],
+            'haiku' => ['claude-haiku-4-5-20251001'],
+            default => ['claude-sonnet-4-6', 'claude-sonnet-4-5-20250929'],
         };
     }
 
