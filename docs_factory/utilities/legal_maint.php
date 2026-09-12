@@ -2267,7 +2267,7 @@ function sourceDiscoveryTopicDefinitions(array $requestedTopicKeys = []): array
             if ($topicKey === '' || (!empty($requested) && !isset($requested[$topicKey]))) continue;
             $topics[] = [
                 'topic_key' => $topicKey,
-                'description' => trim((string)$description),
+                'description' => topicDescriptionWithFallback($topicKey, (string)$description),
                 'category_description' => trim((string)($categoryData['description'] ?? '')),
             ];
         }
@@ -3283,7 +3283,7 @@ function buildContentInventory(string $jKey, bool $includeFallback = true): arra
                 'topic_key'   => $topicKey,
                 'category'    => $cat,
                 'sub_key'     => $sub,
-                'description' => $catData['topic_keys'][$sub] ?? '',
+                'description' => topicDescriptionWithFallback($topicKey, (string)($catData['topic_keys'][$sub] ?? '')),
                 'found'       => $found !== null,
                 'tier'        => $tier,          // e.g. "author:us/ca" or "system:global/default"
                 'full_path'   => $found,         // absolute path on server (not sent to client)
@@ -3487,7 +3487,7 @@ function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = tr
                 'topic_key'   => $topicKey,
                 'category'    => $cat,
                 'sub_key'     => $sub,
-                'description' => $catData['topic_keys'][$sub] ?? '',
+                'description' => topicDescriptionWithFallback($topicKey, (string)($catData['topic_keys'][$sub] ?? '')),
                 'found'       => $found !== null,
                 'tier'        => $tier,
                 'full_path'   => $found,
@@ -5834,7 +5834,31 @@ function resolveContextEntryParameters(string $topicKey, string $category): arra
  */
 function protectedContextEntryParamKeys(): array
 {
-    return ['search_terms_reference', 'statutory_framing'];
+    return ['search_terms_reference', 'statutory_framing', 'topic_description_reference'];
+}
+
+/**
+ * A topic's description, falling back to the protected curated original when the
+ * live manifest text is missing.
+ *
+ * manifest.json's topic_description is normally required and edited in place, but a
+ * topic added or edited outside the admin form (direct manifest edit, merge conflict,
+ * partial write) can leave it blank. topic_description_reference is a protected
+ * snapshot in context_entry_catalog.json's topic_overrides — never touched by the
+ * manifest-editing save action — so it survives exactly the kind of accidental loss
+ * this guards against.
+ */
+function topicDescriptionWithFallback(string $topicKey, string $manifestDescription): string
+{
+    $manifestDescription = trim($manifestDescription);
+    if ($manifestDescription !== '') {
+        return $manifestDescription;
+    }
+
+    $catalog = loadContextEntryCatalog();
+    $override = is_array($catalog['topic_overrides'][$topicKey] ?? null) ? $catalog['topic_overrides'][$topicKey] : [];
+
+    return trim((string)($override['topic_description_reference'] ?? ''));
 }
 
 /**
@@ -8830,6 +8854,13 @@ switch ($action) {
             $topicDescription = trim((string)($topicKeys[$subKey] ?? ''));
             $categoryDescription = trim((string)($categoryData['description'] ?? ''));
 
+            $curatedSearchTerms = [];
+            if (!empty($explicitOverride['search_terms_reference']) && is_array($explicitOverride['search_terms_reference'])) {
+                $curatedSearchTerms = array_values(array_filter(array_map('strval', $explicitOverride['search_terms_reference']), static function ($v) {
+                    return trim($v) !== '';
+                }));
+            }
+
             jsonExit([
                 'ok' => true,
                 'topic_key' => $topicKey,
@@ -8839,6 +8870,7 @@ switch ($action) {
                 'context_entry_parameters' => $resolved,
                 'topic_override' => $explicitOverride,
                 'has_topic_override_values' => !empty($explicitOverride),
+                'curated_search_terms' => $curatedSearchTerms,
             ]);
         }
 
@@ -9815,8 +9847,14 @@ switch ($action) {
             if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', $topicKey)) {
                 jsonExit(['error' => 'Invalid topic_key format. Expected category/subtopic.'], 400);
             }
-            if ($topicDescription === '') {
-                jsonExit(['error' => 'topic_description is required.'], 400);
+            // A blank submission is allowed here, not treated as an error, when a protected
+            // topic_description_reference exists to fall back to (see
+            // topicDescriptionWithFallback()) — clearing the field is then a supported way
+            // to revert to the curated original, same as clearing search_terms reverts to
+            // search_terms_reference. Only reject blank when there is nothing to fall back
+            // to, which would otherwise leave the topic with no description anywhere.
+            if ($topicDescription === '' && topicDescriptionWithFallback($topicKey, '') === '') {
+                jsonExit(['error' => 'topic_description is required (no curated reference exists to fall back to for this topic).'], 400);
             }
             if ($categoryDescription === '') {
                 jsonExit(['error' => 'category_description is required.'], 400);
@@ -10243,7 +10281,8 @@ switch ($action) {
             $topicKeys  = [];
             foreach ($categories as $cat => $catData) {
                 foreach (($catData['topic_keys'] ?? []) as $sub => $desc) {
-                    $topicKeys[] = ['key' => $cat . '/' . $sub, 'category' => $cat, 'sub' => $sub, 'description' => $desc];
+                    $topicKey = $cat . '/' . $sub;
+                    $topicKeys[] = ['key' => $topicKey, 'category' => $cat, 'sub' => $sub, 'description' => topicDescriptionWithFallback($topicKey, (string)$desc)];
                 }
             }
 

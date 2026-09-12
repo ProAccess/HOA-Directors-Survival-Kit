@@ -26,7 +26,10 @@ ini_set('display_errors', 1);
 if (session_status() === PHP_SESSION_NONE) session_start();
 
 include_once("../docs_factory/config.php");
-include_once("../Connections/hoa_kit_db.php");
+include_once("../hoa_kit_db.php");
+require_once("../vendor/autoload.php");
+
+use HOAKit\Db;
 
 // ---- Auth: admin role, OR any user with legal-maint or system-legal-maint ----
 // NOTE: admin.php (user management, site stats) remains admin-role-only.
@@ -52,22 +55,14 @@ if ($_is_admin_role) {
 $has_system_legal_maint = !empty($_SESSION['enable_system_legal_maint']);
 
 $current_user_state_abbr = strtolower(trim((string)($_SESSION['state_abbr'] ?? $_SESSION['state_abr'] ?? '')));
-if ($current_user_state_abbr === '' && !empty($_SESSION['uid']) && isset($conn) && $conn instanceof mysqli) {
-    $stateStmt = $conn->prepare("SELECT state_abr FROM user_info WHERE uid = ? LIMIT 1");
-    if ($stateStmt) {
-        $uid = (int)$_SESSION['uid'];
-        $stateStmt->bind_param('i', $uid);
-        if ($stateStmt->execute()) {
-            $stateResult = $stateStmt->get_result();
-            if ($stateResult && ($stateRow = $stateResult->fetch_assoc())) {
-                $current_user_state_abbr = strtolower(trim((string)($stateRow['state_abr'] ?? '')));
-                if ($current_user_state_abbr !== '') {
-                    $_SESSION['state_abbr'] = $current_user_state_abbr;
-                    $_SESSION['state_abr'] = $current_user_state_abbr;
-                }
-            }
+if ($current_user_state_abbr === '' && !empty($_SESSION['uid'])) {
+    $stateRow = Db::fetchOne('SELECT state_abr FROM user_info WHERE uid = ? LIMIT 1', [(int)$_SESSION['uid']]);
+    if ($stateRow !== null) {
+        $current_user_state_abbr = strtolower(trim((string)($stateRow['state_abr'] ?? '')));
+        if ($current_user_state_abbr !== '') {
+            $_SESSION['state_abbr'] = $current_user_state_abbr;
+            $_SESSION['state_abr'] = $current_user_state_abbr;
         }
-        $stateStmt->close();
     }
 }
 
@@ -271,6 +266,98 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             color: #fff;
         }
 
+        .lp-alignment-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 22px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            color: #fff;
+            font-size: 0.82em;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .lp-alignment-green {
+            background: #27ae60;
+        }
+
+        .lp-alignment-mid {
+            background: #adb5bd;
+        }
+
+        .lp-alignment-dark {
+            /* background: #6c757d; */
+            background: #87929b;
+        }
+
+        .lp-alignment-light {
+            background: #ced4da;
+        }
+
+        .lp-alignment-very-light {
+            background: #dee2e6;
+        }
+
+        /* Authority = share of manifest topics with an AI-confirmed relevant source.
+           Deliberately neutral/muted - a low share is expected for jurisdictions that
+           lean on nation/global fallback text, not a defect. */
+        .lp-authority-pill {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 0.82em;
+            font-weight: 600;
+            background: #eef1f3;
+            color: #495057;
+            border: 1px solid #dee2e6;
+        }
+
+        /* Readiness = per-topic Context Entry lifecycle, stacked so proportion is
+           visible at a glance: activated+current, activated+stale, accepted-but-not-
+           written, and not-yet-generated. */
+        .lp-readiness-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .lp-readiness-bar {
+            display: inline-flex;
+            width: 60px;
+            height: 10px;
+            border-radius: 3px;
+            overflow: hidden;
+            background: #e9ecef;
+            flex: 0 0 auto;
+        }
+
+        .lp-ready-green {
+            background: #27ae60;
+        }
+
+        .lp-ready-amber {
+            background: #e2a336;
+        }
+
+        .lp-ready-blue {
+            background: #2e86de;
+        }
+
+        .lp-ready-gray {
+            background: #e9ecef;
+        }
+
+        .lp-readiness-pct {
+            font-size: 0.82em;
+            font-weight: 700;
+            color: #343a40;
+            min-width: 30px;
+        }
+
         .lp-cell {
             width: 18px;
             height: 18px;
@@ -285,11 +372,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             padding: 0;
             background: transparent;
             cursor: pointer;
+            position: relative;
         }
 
         .lp-cell-button:focus {
             outline: 2px solid #5dade2;
             outline-offset: 2px;
+        }
+
+        /* Flags an existing Context Entry whose topic has no AI/manually confirmed source. */
+        .lp-cell-button.no-source-confirmed::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #dc3545;
+            border: 1px solid #fff;
         }
 
         .lp-cell.level-local {
@@ -710,6 +811,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             font-weight: 600;
         }
 
+        .source-discovery-progress-activity {
+            display: block;
+            margin-top: 2px;
+            color: #2d638d;
+            font-size: 0.78rem;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        .source-discovery-progress-retries {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.76rem;
+            font-weight: 500;
+        }
+
         .source-discovery-progress-bar {
             width: 170px;
             height: 5px;
@@ -883,62 +1000,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         .lp-source-card.verified {
             border-left-color: #27ae60;
-        }
-
-        /* Link health is independent of review status: a source can be reviewed and
-           approved while its page has since stopped showing the cited section. */
-        .lp-source-link-badge {
-            display: inline-block;
-            margin-left: 8px;
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-size: 0.78em;
-            font-weight: 700;
-        }
-
-        .lp-source-link-badge.not_found,
-        .lp-source-link-badge.unreachable,
-        .lp-source-link-badge.section_missing {
-            background: #c0392b;
-            color: #fff;
-        }
-
-        .lp-source-link-badge.blocked,
-        .lp-source-link-badge.bill_not_statute {
-            background: #e67e22;
-            color: #fff;
-        }
-
-        .lp-source-link-badge.no_url,
-        .lp-source-link-badge.no_section_token {
-            background: #7f8c8d;
-            color: #fff;
-        }
-
-        .lp-source-link-badge.ok {
-            background: #d5f5e3;
-            color: #1d6f42;
-        }
-
-        .lp-source-card.link-bad {
-            background: #fdf3f2;
-        }
-
-        .lp-bulk-bar {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding: 8px 10px;
-            margin-bottom: 10px;
-            border: 1px solid #e0d6c8;
-            border-radius: 6px;
-            background: #faf7f2;
-        }
-
-        .lp-src-select {
-            transform: scale(1.2);
-            cursor: pointer;
         }
 
         .lp-audit-row {
@@ -1505,9 +1566,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <button type="button" id="btnShowSourceSetup" class="btn btn-link btn-sm p-0 ml-1 align-baseline" title="Open the Setup Source Library section at the top of this tab.">
                             Show Setup
                         </button>
-                        <button type="button" id="btnRestoreSourceDiscoveryResult" class="btn btn-link btn-sm p-0 ml-2 align-baseline" style="display:none" title="Reopen the most recent official-source search results saved in this browser.">
-                            Show last source search
-                        </button>
                     </p>
                 </div>
                 <div id="sourcesSetupSection" class="border rounded mb-3" style="background:#f8fbff;border:3px solid #2f4f71;box-shadow:inset 0 0 0 1px #7f9fbe;margin-top:20px">
@@ -1598,7 +1656,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     </details>
                                     <div class="d-flex flex-wrap align-items-center mt-2" style="gap:8px">
                                         <button type="button" class="btn btn-sm btn-success" id="btnFindProposedSources" title="Ask AI to find likely official sources for the selected jurisdictions and topics.">
-                                            <i class="fa fa-search"></i> Search for Official Sources
+                                            <i class="fa fa-search"></i> New Search for Official Sources
+                                        </button>
+                                        <button type="button" id="btnRestoreSourceDiscoveryResult" class="btn btn-sm btn-primary" style="display:none" title="Reopen the most recent official-source search results saved in this browser.">
+                                            Show Last Source Search
                                         </button>
                                         <span id="sourceDiscoveryStatus" class="text-muted" style="font-size:0.84em"></span>
                                     </div>
@@ -2005,11 +2066,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <button type="button" class="btn btn-sm btn-outline-secondary mb-2" title="Return to the Sources jurisdiction list." onclick="return _returnToJurisdictionReviewList()">
                             <i class="fa fa-arrow-left"></i> Back to jurisdictions
                         </button>
-                        <div id="sourceDiscoveryReturnWrap" style="display:none;margin-bottom:10px">
-                            <button type="button" class="btn btn-sm btn-outline-secondary" title="Return to the proposed-source results." onclick="return _returnToSourceDiscoveryResults()">
-                                <i class="fa fa-arrow-left"></i> Back to source search results
-                            </button>
-                        </div>
                     </div>
                 </div>
 
@@ -2214,13 +2270,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
 
                     <div class="form-group">
+                        <label>Topic description <small class="text-muted">(required for a new topic)</small></label>
+                        <textarea id="newTopicCategoryDescription" class="form-control" rows="2" placeholder="e.g., Board meeting transparency, notice, executive session rules"></textarea>
+                    </div>
+
+                    <div class="form-group">
                         <label>Subtopic description <span class="text-danger">*</span></label>
                         <textarea id="newTopicDescription" class="form-control" rows="2" placeholder="e.g., Required advance notice period and delivery method for board meetings"></textarea>
                     </div>
 
                     <div class="form-group">
-                        <label>Topic description <small class="text-muted">(required for a new topic)</small></label>
-                        <textarea id="newTopicCategoryDescription" class="form-control" rows="2" placeholder="e.g., Board meeting transparency, notice, executive session rules"></textarea>
+                        <label>Curated Source Search Terms <small class="text-muted" title="Search terms used by the AI during source discovery to find relevant statutes for this topic."><i class="fa fa-info-circle"></i> (optional)</small></label>
+                        <textarea id="newTopicSearchTerms" class="form-control" rows="2" placeholder="e.g., notice&#10;board meeting&#10;agenda&#10;advance notice"></textarea>
+                        <small class="text-muted">One term per line. Leave empty to use default derived from topic name and description.</small>
                     </div>
 
                     <div class="form-group">
@@ -2627,17 +2689,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <div class="text-muted" id="crAcceptedCounts" aria-live="polite" style="font-size:0.85em"></div>
                         </div>
                     </div>
-                    <div class="mb-2">
+                    <div class="mb-2 d-flex flex-wrap align-items-center" style="gap:8px">
                         <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCRGuidance"
                             aria-expanded="false" aria-controls="crGuidanceCollapse"
                             title="Show the Language Synthesis Guidance for this topic/subtopic so you can compare the synthesized text against it.">
                             <i class="fa fa-info-circle"></i> <span id="btnCRGuidanceLabel">See Guidance</span>
                         </button>
-                        <button type="button" class="btn btn-sm btn-outline-primary ml-2" id="btnCREditGuidance" style="display:none"
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="btnCREditGuidance" style="display:none"
                             title="Open the Language Synthesis Guidance editor for this topic/subtopic. Saved changes refresh the panel below.">
                             <i class="fa fa-edit"></i> Edit Guidance
                         </button>
-                        <div class="cr-guidance-collapse" id="crGuidanceCollapse" style="display:none">
+                        <span id="crAuthorityBadge" class="ml-auto"></span>
+                        <div class="cr-guidance-collapse w-100" id="crGuidanceCollapse" style="display:none">
                             <div class="cr-guidance-body" id="crGuidanceBody"></div>
                         </div>
                     </div>
@@ -2687,10 +2750,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                     <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
                         <div class="mb-2"><strong>Topic Baseline Context</strong></div>
-                        <div class="text-muted mb-2" style="font-size:0.85em">These values come from manifest taxonomy and always apply to this topic/subtopic.</div>
+                        <div class="text-muted mb-2" style="font-size:0.85em">These values come from manifest taxonomy and always apply to this topic/subtopic. Left column is reference-only and protected from editing.</div>
                         <div class="row" style="font-size:0.82em;color:#6c757d;margin-bottom:4px">
-                            <div class="col-md-6"><strong>Current</strong></div>
-                            <div class="col-md-6"><strong>Edit</strong></div>
+                            <div class="col-md-6"><strong>Reference (protected)</strong></div>
+                            <div class="col-md-6"><strong>Override (Optional)</strong></div>
                         </div>
                         <div class="form-row">
                             <div class="form-group col-md-6 mb-2">
@@ -2698,19 +2761,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 <textarea id="cepEffectiveCategoryDescription" class="form-control" rows="2" readonly></textarea>
                             </div>
                             <div class="form-group col-md-6 mb-2">
-                                <label><strong>Topic Description</strong></label>
+                                <label><strong>Topic Description</strong> <button type="button" class="btn btn-link btn-sm p-0 ml-1 cepResetBtn" data-reset="cepEditCategoryDescription" title="Reset to reference"><i class="fa fa-undo"></i> Reset</button></label>
                                 <textarea id="cepEditCategoryDescription" class="form-control" rows="2"></textarea>
                                 <div id="cepTopicImpactWarning" class="text-danger mt-1" style="display:none;font-weight:600;">WARNING: All subtopics under this topic will be affected</div>
                             </div>
                         </div>
-                        <div class="form-row mb-0">
-                            <div class="form-group col-md-6 mb-0">
+                        <div class="form-row">
+                            <div class="form-group col-md-6 mb-2">
                                 <label><strong>Subtopic Description</strong></label>
                                 <textarea id="cepEffectiveTopicDescription" class="form-control" rows="2" readonly></textarea>
                             </div>
-                            <div class="form-group col-md-6 mb-0">
-                                <label><strong>Subtopic Description</strong></label>
+                            <div class="form-group col-md-6 mb-2">
+                                <label><strong>Subtopic Description</strong> <button type="button" class="btn btn-link btn-sm p-0 ml-1 cepResetBtn" data-reset="cepEditTopicDescription" title="Reset to reference"><i class="fa fa-undo"></i> Reset</button></label>
                                 <textarea id="cepEditTopicDescription" class="form-control" rows="2"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row mb-0">
+                            <div class="form-group col-md-6 mb-0">
+                                <label><strong>Curated Source Search Terms</strong> <small class="text-muted" title="These search terms are used by the AI during source discovery. Use extreme care when  editing. If issues are encountered in locating jurisdiction sources, reset to revert to the curated reference in first column."><i class="fa fa-info-circle"></i></small></label>
+                                <textarea id="cepEffectiveSearchTerms" class="form-control" rows="4" readonly></textarea>
+                            </div>
+                            <div class="form-group col-md-6 mb-0">
+                                <label><strong>Curated Source Search Terms</strong> <button type="button" class="btn btn-link btn-sm p-0 ml-1 cepResetBtn" data-reset="cepEditSearchTerms" title="Reset to curated reference"><i class="fa fa-undo"></i> Reset</button></label>
+                                <textarea id="cepEditSearchTerms" class="form-control" rows="4"></textarea>
+                                <small class="text-muted d-block mt-1">Leave blank to use the curated reference (one term per line)</small>
                             </div>
                         </div>
                         <div class="d-flex justify-content-end mt-2">
@@ -2867,7 +2941,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_default'] ?? 2000)); ?>;
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_limit'] ?? 5000)); ?>;
         const LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD = <?php echo json_encode((int)($legal_check_auto_apply['previous_text_short_threshold'] ?? 5)); ?>;
+        const JURISDICTION_ALIGNMENT_THRESHOLDS = <?php echo json_encode($jurisdiction_alignment_indicator ?? [], JSON_UNESCAPED_SLASHES); ?>;
         const REFERENCE_PREVIEW_TARGET_ANCHOR_PX = <?php echo json_encode((int)($reference_preview_target_anchor_px ?? 200)); ?>;
+        const SOURCE_DISCOVERY_RECENT_SEARCH_REUSE_WINDOW_HOURS = <?php echo json_encode((int)($source_discovery_policy['recent_search_reuse_window_hours'] ?? 24)); ?>;
         let _activeReferencePreview = null;
         let _activeDependencyLinkKey = '';
         let _previewJurisdiction = '';
@@ -3441,13 +3517,90 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'Version ' + (r.version || 'n/a') + '.',
                     dayText,
                     statusText,
-                    'Sources registered: ' + (r.source_count ?? 0) + '.'
+                    'Sources registered: ' + (r.source_count ?? 0) + '.',
+                    _readinessTooltipText(r)
                 ].join(' ');
+            }
+
+            // Shared by the row title attribute and the Readiness bar's own title, so the
+            // breakdown reads identically whichever way an operator finds it.
+            function _readinessTooltipText(r) {
+                const total = Number(r.topic_count || 0);
+                if (!Number.isFinite(total) || total <= 0) return '';
+                const green = Number(r.ready_green || 0);
+                const amber = Number(r.ready_amber || 0);
+                const blue = Number(r.ready_blue || 0);
+                const gray = Number(r.ready_gray || 0);
+                return 'Readiness: ' + green + ' of ' + total + ' activated and current' +
+                    (amber ? ', ' + amber + ' activated but stale - the package review is overdue and a source was reverified since generation (regenerate recommended)' : '') +
+                    (blue ? ', ' + blue + ' accepted but not yet activated' : '') +
+                    (gray ? ', ' + gray + ' not yet generated' : '') + '.';
+            }
+
+            function alignmentIndicatorHtml(r) {
+                if (!['current', 'upcoming'].includes(String(r.status || ''))) return '';
+                const count = Number(r.source_count || 0);
+                const total = Number(r.topic_count || 0);
+                if (!Number.isFinite(count) || !Number.isFinite(total) || total <= 0) return '';
+                const ratio = count / total;
+                const cfg = JURISDICTION_ALIGNMENT_THRESHOLDS || {};
+                const greenMin = Number(cfg.green_min_ratio ?? 0.40);
+                const darkBelow = Number(cfg.dark_gray_below_ratio ?? 0.40);
+                const lightBelow = Number(cfg.light_gray_below_ratio ?? 0.20);
+                const veryLightBelow = Number(cfg.very_light_gray_below_ratio ?? 0.10);
+                let cls = 'lp-alignment-dark';
+                if (ratio >= greenMin) cls = 'lp-alignment-green';
+                else if (ratio < veryLightBelow) cls = 'lp-alignment-very-light';
+                else if (ratio < lightBelow) cls = 'lp-alignment-light';
+                else if (ratio < darkBelow) cls = 'lp-alignment-dark';
+                const pct = Math.round(ratio * 100);
+                return '<span class="lp-alignment-pill ' + cls + '" title="' +
+                    escapeHtml(count + ' source(s) for this jurisdiction level, out of ' + total + ' Topic/Subtopics (' + pct + '%).') +
+                    '">' + escapeHtml(String(count)) + '</span>';
+            }
+
+            // Authority: share of manifest topics with at least one AI-confirmed relevant
+            // source. Intentionally neutral styling - low authority usually means this
+            // jurisdiction relies on nation/global fallback text, not that setup is missing.
+            // Shown for every review status - it's a coverage fact, not a review-cycle one.
+            function authorityIndicatorHtml(r) {
+                const total = Number(r.topic_count || 0);
+                const authority = Number(r.authority_count || 0);
+                if (!Number.isFinite(total) || total <= 0) return '';
+                const pct = Math.round((authority / total) * 100);
+                return '<span class="lp-authority-pill" title="' +
+                    escapeHtml(authority + ' of ' + total + ' Topic/Subtopics have an AI-confirmed relevant source (' + pct + '%). A low share usually means this jurisdiction relies on nation/global fallback guidance rather than jurisdiction-specific authority.') +
+                    '">' + pct + '%</span>';
+            }
+
+            // Readiness: per-topic Context Entry lifecycle as a stacked bar, so proportion
+            // is visible at a glance. Percentage counts only activated-and-current entries.
+            // Amber (activated but stale) only appears when Status is 'overdue' - see
+            // jurisdictionReadinessSummary() in legal_maint.php - so this must render for
+            // every status, not just current/upcoming, or amber could never be seen.
+            function readinessIndicatorHtml(r) {
+                const total = Number(r.topic_count || 0);
+                if (!Number.isFinite(total) || total <= 0) return '';
+                const green = Number(r.ready_green || 0);
+                const amber = Number(r.ready_amber || 0);
+                const blue = Number(r.ready_blue || 0);
+                const gray = Math.max(0, total - green - amber - blue);
+                const segment = (count, cls) => count > 0 ? '<span class="' + cls + '" style="width:' + (count / total * 100) + '%"></span>' : '';
+                const pct = Math.round((green / total) * 100);
+                return '<span class="lp-readiness-wrap" title="' + escapeHtml(_readinessTooltipText(r)) + '">' +
+                    '<span class="lp-readiness-bar">' +
+                    segment(green, 'lp-ready-green') +
+                    segment(amber, 'lp-ready-amber') +
+                    segment(blue, 'lp-ready-blue') +
+                    segment(gray, 'lp-ready-gray') +
+                    '</span>' +
+                    '<span class="lp-readiness-pct">' + pct + '%</span>' +
+                    '</span>';
             }
 
             let h = '<table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
                 '<th>Jurisdiction</th><th>Layer</th><th>Version</th><th>Last verified</th>' +
-                '<th>Next review</th><th>Days</th><th>Status <i class="fa fa-info-circle text-muted" title="Status may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th><th>Sources</th><th></th></tr></thead><tbody>';
+                '<th>Next review</th><th>Days</th><th>Status <i class="fa fa-info-circle text-muted" title="Status may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th><th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with an AI-confirmed relevant source. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Context Entry status: activated and current (green), activated but stale (amber - only flagged once Status is Overdue), accepted but not yet written to file (blue), not yet generated (gray).">Readiness</th><th></th></tr></thead><tbody>';
             for (const r of filteredRows) {
                 const rowAuthorUid = Number.isFinite(parseInt(r.author_uid, 10)) ? parseInt(r.author_uid, 10) : null;
                 const nonSelfAuthorRow = r.layer === 'author' && rowAuthorUid !== null && rowAuthorUid !== CURRENT_ADMIN_UID;
@@ -3470,17 +3623,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<td>' + (r.days_until_due === null ? '—' : r.days_until_due) + '</td>' +
                     '<td><span class="lp-status-pill lp-status-' + r.status + '">' +
                     r.status.replace('_', ' ') + '</span></td>' +
-                    '<td>' + r.source_count + '</td>' +
-                    '<td>' +
+                    '<td style="text-align:center">' + alignmentIndicatorHtml(r) + '</td>' +
+                    '<td style="text-align:center">' + authorityIndicatorHtml(r) + '</td>' +
+                    '<td>' + readinessIndicatorHtml(r) + '</td>' +
+                    '<td style="white-space:nowrap">' +
                     '<button class="btn btn-sm btn-outline-success mr-1" ' +
                     'title="' + escapeHtml(actionTitle) + '" ' + disabledAttr + ' ' +
                     'onclick="markVerified(\'' + r.jurisdiction + '\',\'' + r.layer + '\')">' +
-                    '<i class="fa fa-check"></i> Stamp Author Reviewed</button>' +
+                    '<i class="fa fa-stamp"></i> Author</button>' +
                     '<button class="btn btn-sm btn-outline-primary" ' +
                     'title="' + escapeHtml(nonSelfAuthorRow ? ('Read-only while viewing author ' + rowAuthorUid + ' overrides.') : 'Record an attorney review event in the audit log without changing package files or bumping the package version.') + '" ' + disabledAttr + ' ' +
                     'onclick="openAttorneyReview(\'' + r.jurisdiction + '\',\'' + r.layer +
                     '\',\'' + escapeHtml(r.jurisdiction_label).replace(/'/g, "\\'") + '\')">' +
-                    '<i class="fa fa-gavel"></i> Stamp Attorney Reviewed</button>' +
+                    '<i class="fa fa-stamp"></i> Attorney</button>' +
                     '</td></tr>';
             }
             h += '</tbody></table>';
@@ -4258,20 +4413,38 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
         }
 
+        // Counts existing evidence-stage records in scope for a verify run, so the
+        // confirmation dialog can warn how many will be recomputed (source=null means "any").
+        function _existingEvidenceCountForScope(jKey, sourceIndex = null) {
+            const state = _srcAccordionState[jKey] || {};
+            const records = Array.isArray(state.checkRun && state.checkRun.records) ? state.checkRun.records : [];
+            return records.filter(r => {
+                if (String(r?.record_stage || 'synthesis') !== 'evidence') return false;
+                if (sourceIndex === null) return true;
+                return Number.isInteger(r?.source_index) && r.source_index === sourceIndex;
+            }).length;
+        }
+
         async function _confirmVerifyRun(jKey, mode, sourceIndex = null) {
             if (mode === 'source') {
+                const existingCount = _existingEvidenceCountForScope(jKey, sourceIndex);
+                const refreshNote = existingCount > 0 ?
+                    (' ' + existingCount + ' existing evidence record' + (existingCount === 1 ? '' : 's') + ' for this source will be recomputed with current data.') : '';
                 return _showVerificationWarningDialog({
                     title: 'Verify Source',
-                    message: 'This checks how this source relates to each topic (fast, no AI, no generated text). Use "Generate Jurisdiction-aligned Language" afterward to synthesize Context Entry text with AI.',
+                    message: 'This checks how this source relates to each topic (fast, no AI, no generated text).' + refreshNote + ' Use "Generate Jurisdiction-aligned Language" afterward to synthesize Context Entry text with AI.',
                     showCheckbox: true,
                     checkboxLabel: "Don't show in the future.",
                     suppressKey: 'lp_verify_source_warning_suppress',
                 });
             }
 
+            const existingCount = _existingEvidenceCountForScope(jKey, null);
+            const refreshNote = existingCount > 0 ?
+                (' ' + existingCount + ' existing evidence record' + (existingCount === 1 ? '' : 's') + ' will be recomputed with current data.') : '';
             return _showVerificationWarningDialog({
                 title: 'Verify All Sources',
-                message: 'This checks how each source relates to every topic (fast, no AI, no generated text). After verification, use "Generate Jurisdiction-aligned Language" to synthesize Context Entry text with AI.',
+                message: 'This checks how each source relates to every topic (fast, no AI, no generated text).' + refreshNote + ' Use "Generate Jurisdiction-aligned Language" afterward to synthesize Context Entry text with AI.',
                 showCheckbox: false,
             });
         }
@@ -4315,9 +4488,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 pieces.push(processed + ' of ' + total + ' topics synthesized');
             } else if (Number.isFinite(processed) && processed > 0) {
                 pieces.push(processed + ' topics synthesized');
-            }
-            if (Number(stageCounts.evidence || 0) > 0) {
-                pieces.push('evidence checks ' + Number(stageCounts.evidence || 0));
             }
             const activityLabel = _currentActivityLabel(snapshot.current_activity);
             if (activityLabel) {
@@ -4420,17 +4590,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (progress) {
                 const processed = Number(progress.processed_count || 0);
                 const total = Number(progress.total_count || 0);
-                const stageCounts = progress.stage_counts || {};
-                const stageParts = [];
-                if (Number(stageCounts.evidence || 0) > 0) {
-                    stageParts.push('Evidence checks ' + Number(stageCounts.evidence || 0));
-                }
 
                 const progressLine = _synthesisProgressLabel(processed, total, scopeMeta);
 
                 const meta = [];
                 if (progressLine) meta.push(progressLine);
-                if (stageParts.length) meta.push(stageParts.join(' · '));
                 if (meta.length) {
                     lines.push('<span class="text-muted">' + escapeHtml(meta.join(' · ')) + '</span>' +
                         (progressLine ? _renderProgressBar(_synthesisProgressFraction(processed, total, scopeMeta)) : ''));
@@ -4632,7 +4796,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const runAll = !!running && mode === 'all';
                 const runSource = !!running && mode === 'source';
 
-                const allLabel = runAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-project-diagram"></i> Verify All Source Relevance';
+                const allLabel = runAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Source Relevance';
                 if (headBtn) {
                     headBtn.disabled = runAll;
                     headBtn.innerHTML = allLabel;
@@ -4646,7 +4810,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const thisSourceRunning = runSource && btnIndex === sourceIndex;
                     const disable = runAll || thisSourceRunning;
                     btn.disabled = disable;
-                    btn.innerHTML = thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-project-diagram"></i> Verify source relevance';
+                    btn.innerHTML = thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify source relevance';
                 });
             }
 
@@ -4929,53 +5093,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const hasResumableRun = !!(checkRun && ['running', 'canceled', 'failed'].includes(runStatus) && _isSameDayIso(checkedAt) && totalCount > 0 && matchedCategory === 'all');
             const canVerifyAll = sources.length > 0;
             const resumableHint = hasResumableRun ? '<span class="badge badge-info ml-2">Resume available</span>' : '';
-            const flaggedCount = sources.filter(s => {
-                const st = String((s && s.link_status) || '');
-                return st && st !== 'ok';
-            }).length;
-            const lastScreened = sources.map(s => String((s && s.link_checked_at) || '')).filter(Boolean).sort().pop() || '';
             const verifyAllTitle = canVerifyAll ?
                 'Run a fast, no-AI relevance check for every source under this level, matching each source to the topics it likely applies to. This does not generate any Context Entry text or approval decision. Review and approval begins under the Topics tab, where you can generate jurisdiction-aligned language and then accept or reject the recommendations.' :
                 'No sources are configured for this jurisdiction in the selected level. Add a source first.';
 
             h += '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
-                '<div class="text-muted mb-2" style="font-size:0.82em">Screening comes first: relevance is judged from each source page\'s text, so a source whose page no longer shows its cited section produces unreliable topic matches.</div>' +
-
-                // Step 1 — integrity.
-                '<div class="d-flex align-items-center flex-wrap" style="gap:8px">' +
-                '<span class="badge badge-secondary">1</span>' +
-                '<button class="btn btn-sm btn-outline-info" id="screen-links-' + safeId + '" ' + (sources.length ? '' : 'disabled ') +
-                'title="Fetch every source page and confirm it still displays its cited section. This is the same screening a newly discovered source must pass, so a page that loads but no longer shows the section is caught." ' +
-                'onclick="_srcScreenLinks(\'' + jKey + '\')"><i class="fa fa-link"></i> Screen source pages</button>' +
-                '<span id="screen-links-status-' + safeId + '" style="font-size:0.82em"></span>' +
-                '<span class="text-muted" style="font-size:0.82em">' +
-                (lastScreened ?
-                    (flaggedCount ?
-                        '<span class="text-danger"><strong>✕</strong> ' + flaggedCount + ' failed screening</span> &middot; last screened ' + escapeHtml(fmtDateText(lastScreened) || '') :
-                        '<span class="text-success"><strong>✓</strong> all sources confirmed</span> &middot; last screened ' + escapeHtml(fmtDateText(lastScreened) || '')) :
-                    'not screened yet') +
-                '</span>' +
-                '</div>' +
-
-                // Step 2 — relevance, which depends on step 1 having produced usable pages.
-                '<div class="d-flex align-items-center flex-wrap" style="gap:8px;margin-top:10px">' +
-                '<span class="badge badge-secondary">2</span>' +
-                '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(verifyAllTitle) + '" id="verify-all-' + safeId + '" ' + ((isRunningAll || !canVerifyAll) ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
-                (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-project-diagram"></i> Verify All Source Relevance') + '</button>' +
-                '<span id="verify-all-status-pane-' + safeId + '" style="font-size:0.82em;text-align:left">' +
-                (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
-                '</span>' +
-                '<span class="text-muted" style="font-size:0.82em">' +
-                (runStatus === 'completed' ? '<span class="text-success"><strong>✓</strong> completed</span> &middot; ' : (runStatus ? ('status: ' + escapeHtml(runStatus) + ' &middot; ') : '')) +
+                '<div style="font-size:0.9em">' +
+                '<strong>Relevance check:</strong> ' +
                 (checkedAt ? ('last run ' + fmtDate(checkedAt)) : 'no run yet') +
+                (runStatus ? (' &middot; status: ' + escapeHtml(runStatus)) : '') +
                 (matchedCategory ? (' &middot; matched category: ' + escapeHtml(matchedCategory)) : '') +
                 (totalCount ? (' &middot; ' + pendingCount + ' pending of ' + totalCount) : '') +
                 resumableHint +
+                '</div>' +
+                '<div class="d-flex align-items-center" style="gap:6px;margin-top:8px">' +
+                '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(verifyAllTitle) + '" id="verify-all-' + safeId + '" ' + ((isRunningAll || !canVerifyAll) ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
+                (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Source Relevance') + '</button>' +
+                '<span id="verify-all-status-pane-' + safeId + '" style="font-size:0.82em;margin-left:12px;text-align:left">' +
+                (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
                 '</span>' +
                 '</div>' +
-
-                (flaggedCount ? '<div class="text-danger mt-2" style="font-size:0.82em;font-weight:600">' + flaggedCount + ' source' + (flaggedCount === 1 ? '' : 's') + ' failed screening. Resolve or remove them below before relying on a relevance run.</div>' : '') +
-                '<div class="text-muted" style="font-size:0.82em;margin-top:6px">Reviewing and approving AI-generated language now happens in the <strong>Topics</strong> tab. Use "Generate Jurisdiction-aligned Language" there once relevant sources are identified here.</div>' +
+                '<div class="text-muted" style="font-size:0.82em;margin-top:4px">Reviewing and approving AI-generated language now happens in the <strong>Topics</strong> tab. Use "Generate Jurisdiction-aligned Language" there once relevant sources are identified here.</div>' +
                 '</div>' +
                 '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Verification in progress…</span>' : '') + '</div>';
 
@@ -4983,27 +5121,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
                 '<button class="btn btn-sm btn-outline-success" title="Add a new citation source entry for this jurisdiction so it can be reviewed and verified later." onclick="_srcAddNew(\'' + jKey + '\')">' +
                 '<i class="fa fa-plus"></i> Add Source</button>' +
-                '<button class="btn btn-sm btn-outline-secondary" title="Find records that point to the same exact official source location. This does not change any records." onclick="_srcPreviewDuplicateConsolidation(\'' + jKey + '\')">' +
+                '<button class="btn btn-sm btn-outline-secondary" title="Find records that share the same exact official source location and the same primary citation. This does not change any records." onclick="_srcPreviewDuplicateConsolidation(\'' + jKey + '\')">' +
                 '<i class="fa fa-clone"></i> Find duplicate sources</button>' +
                 '</div>';
-
-            if (sources.length > 0) {
-                h += '<div class="lp-bulk-bar">' +
-                    '<label class="mb-0" style="font-size:0.82em;cursor:pointer">' +
-                    '<input type="checkbox" class="lp-src-select" id="src-select-all-' + safeId + '" onchange="_srcToggleSelectAll(\'' + jKey + '\', this.checked)"> Select all</label>' +
-                    (flaggedCount ?
-                        '<button class="btn btn-sm btn-outline-warning" title="Tick every source that failed screening, so they can be removed together." ' +
-                        'onclick="_srcSelectFlagged(\'' + jKey + '\')"><i class="fa fa-exclamation-triangle"></i> Select failed (' + flaggedCount + ')</button>' : '') +
-                    '<button class="btn btn-sm btn-danger" id="src-delete-selected-' + safeId + '" disabled ' +
-                    'title="Permanently remove every ticked source from this jurisdiction\'s rules file." ' +
-                    'onclick="_srcDeleteSelected(\'' + jKey + '\')"><i class="fa fa-trash"></i> Delete selected</button>' +
-                    '</div>';
-            }
 
             if (duplicatePlan) {
                 const groups = Array.isArray(duplicatePlan.duplicate_groups) ? duplicatePlan.duplicate_groups : [];
                 if (groups.length === 0) {
-                    h += '<div class="alert alert-success py-2 px-3 mb-2">No duplicate sources found using the exact official source-location rule.</div>';
+                    h += '<div class="alert alert-success py-2 px-3 mb-2">No duplicate sources found using the exact official source-location and primary-citation rule.</div>';
                 } else {
                     h += '<div class="alert alert-warning py-2 px-3 mb-2">' +
                         '<strong>Duplicate-source preview:</strong> ' + groups.length + ' group' + (groups.length === 1 ? '' : 's') +
@@ -5071,8 +5196,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
                 const formId = 'src-' + safeId + '-' + i;
                 const thisSourceRunning = isRunning && runMode === 'source' && runSourceIndex === i;
-                // 'ai' is the stored code for "automated", not "a model ran": this pass is deterministic.
-                const verifyModeLabel = sessionVerifyMode === 'ai' ? 'Relevance checked automatically' : 'Reviewed manually';
+                const verifyModeLabel = sessionVerifyMode === 'ai' ? 'Relevance checked by AI' : 'Reviewed manually';
                 const verifiedToday = _isSameDayIso(s.last_verified);
                 const verificationStateLabel = stateKey === 'overdue' ? 'Overdue' :
                     (stateKey === 'stale' ? 'Due soon' :
@@ -5081,31 +5205,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const verificationStateBadge = '<span class="lp-source-status-badge ' + stateKey + '">' +
                     escapeHtml(verificationStateLabel) +
                     '</span>';
-                const linkStatus = String(s.link_status || '');
-                const linkBad = !!linkStatus && linkStatus !== 'ok';
-                const linkLabels = {
-                    ok: 'Section confirmed',
-                    section_missing: 'Section not shown',
-                    not_found: 'Page not found',
-                    unreachable: 'Unreachable',
-                    blocked: 'Blocked by site',
-                    bill_not_statute: 'Bill, not statute',
-                    no_section_token: 'No section number',
-                    no_url: 'No web address'
-                };
-                const linkBadge = linkStatus ?
-                    ('<span class="lp-source-link-badge ' + escapeHtml(linkStatus) + '" title="' + escapeHtml(String(s.link_status_detail || '')) + '">' +
-                        escapeHtml(linkLabels[linkStatus] || linkStatus) + '</span>') :
-                    '';
                 const provenanceBadge = sessionVerified ?
                     '<span class="lp-source-provenance ' + (sessionVerifyMode === 'ai' ? 'ai' : 'manual') + '">' +
                     escapeHtml(verifyModeLabel) +
                     '</span>' :
                     (storedVerifyMethod === 'manual' && stateKey === 'verified' ?
                         '<span class="lp-source-provenance manual">Reviewed manually</span>' :
-                        (storedVerifyMethod === 'ai' && stateKey === 'verified' ?
-                            '<span class="lp-source-provenance ai">' + (linkStatus === 'ok' ? '✓ ' : '') + 'Relevance checked automatically</span>' :
-                            ''));
+                        (storedVerifyMethod === 'ai' && stateKey === 'verified' ? '<span class="lp-source-provenance ai">Relevance checked by AI</span>' : ''));
                 const disableVerifySourceButton = isRunningAll || thisSourceRunning || verifiedToday;
                 const verifySourceButtonTitle = verifiedToday ?
                     'This source was already verified today. Edit the source to clear verification stamps before running another relevance check.' :
@@ -5115,14 +5221,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const verifySourceTitle = disableMarkReviewedButton ?
                     'This source is already marked reviewed for today. Edit the source to re-enable manual marking.' :
                     'Mark this source as manually reviewed without running AI relevance checking. Use this only after you personally verify the source.';
-                h += '<div id="source-card-' + safeId + '-' + i + '" class="lp-source-card ' + stateKey + (linkBad ? ' link-bad' : '') + (sourcePanelOpen ? ' source-open' : '') + '">' +
+                h += '<div id="source-card-' + safeId + '-' + i + '" class="lp-source-card ' + stateKey + (sourcePanelOpen ? ' source-open' : '') + '">' +
                     '<div class="d-flex align-items-center justify-content-between mb-1" style="gap:8px">' +
-                    '<input type="checkbox" class="lp-src-select src-select-' + safeId + '" value="' + i + '" ' +
-                    'title="Tick this source for bulk deletion." onchange="_srcUpdateBulkState(\'' + jKey + '\')">' +
                     '<div class="d-flex align-items-center lp-source-toggle" style="gap:8px;flex:1;cursor:pointer" title="Show or hide this source\'s verification results." onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">' +
                     '<i class="fa source-caret fa-caret-right"></i>' +
                     '<strong>' + escapeHtml(s.citation) + '</strong>' +
-                    linkBadge +
+                    (String(s.admission_status || '') === 'rejected' ? ' <span class="badge badge-danger">Rejected</span>' : '') +
                     '</div>' +
                     '</div>' +
                     '<div id="' + formId + '-view">' +
@@ -5144,7 +5248,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 h += '<div class="meta">verified: ' + fmtDate(s.last_verified) +
                     ' &middot; last change-check: ' + fmtDate(s.last_change_check);
                 if (s.notes) h += ' &middot; ' + escapeHtml(s.notes);
-                if (linkBad && s.link_status_detail) h += '<div class="text-danger" style="font-weight:600;margin-top:2px">' + escapeHtml(String(s.link_status_detail)) + '</div>';
                 if (sourceTopicKeys.length) h += ' &middot; Expected topics: ' + sourceTopicKeys.map(t => '<code>' + escapeHtml(t) + '</code>').join(', ');
                 h += verificationStateBadge + provenanceBadge + '</div></div>' +
                     '<div class="d-flex align-items-center flex-wrap" style="gap:6px;width:100%;justify-content:flex-end">' +
@@ -5153,42 +5256,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</span>' +
                     '<button type="button" class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableVerifySourceButton ? 'disabled ' : '') + 'title="' + escapeHtml(verifySourceButtonTitle) + '" ' +
                     'onclick="_runSourceCheck(\'' + jKey + '\',' + i + ')">' +
-                    (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : (verifiedToday ? '<i class="fa fa-check-circle"></i> Verified today' : '<i class="fa fa-project-diagram"></i> Verify source relevance')) + '</button>' +
+                    (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : (verifiedToday ? '<i class="fa fa-check-circle"></i> Verified today' : '<i class="fa fa-robot"></i> Verify source relevance')) + '</button>' +
                     '<button type="button" class="btn btn-sm btn-outline-success" ' + (disableMarkReviewedButton ? 'disabled ' : '') + 'title="' + verifySourceTitle + '" ' +
                     'onclick="_srcMarkVerified(\'' + jKey + '\',' + i + ')"><i class="fa fa-check"></i> ' + verifySourceLabel + '</button>' +
-                    '<button type="button" class="btn btn-sm btn-outline-primary" title="Edit this source citation, URL, or notes. Saving changes will re-enable manual verification for this source in the current session." ' +
-                    'onclick="_srcStartEdit(\'' + jKey + '\',' + i + ')"><i class="fa fa-edit"></i> Edit</button>' +
+                    '<button type="button" class="btn btn-sm btn-outline-primary" title="Review this source\'s citation, URL, notes, and discovery details; reject part or all of it if no longer suitable." ' +
+                    'onclick="_openAcceptedSourceReview(\'' + jKey + '\',' + i + ')"><i class="fa fa-search"></i> Review</button>' +
                     '<button type="button" class="btn btn-sm btn-outline-danger" title="Delete this source from this jurisdiction\'s rules file. This cannot be undone from the current screen." ' +
                     'onclick="_srcDelete(\'' + jKey + '\',' + i + ')"><i class="fa fa-trash"></i></button>' +
                     '</div></div></div>' +
-                    '<div id="' + formId + '-edit" style="display:none;margin-top:8px">' +
-                    '<div class="d-flex justify-content-end mb-2" style="gap:6px">' +
-                    '<button type="button" class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">Cancel</button>' +
-                    '<button type="button" class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
-                    '<i class="fa fa-save"></i> Save</button>' +
-                    '</div>' +
-                    '<div class="form-group mb-2">' +
-                    '<label style="font-size:0.82em;font-weight:600">Citation <span class="text-danger">*</span></label>' +
-                    '<input type="text" class="form-control form-control-sm" id="' + formId + '-citation" value="' +
-                    escapeHtml(s.citation) + '" placeholder="Full citation text">' +
-                    '</div>' +
-                    '<div class="form-group mb-2">' +
-                    '<label style="font-size:0.82em;font-weight:600">URL <small class="text-muted">(optional)</small></label>' +
-                    '<input type="url" class="form-control form-control-sm" id="' + formId + '-url" value="' +
-                    escapeHtml(s.url || '') + '" placeholder="https://…">' +
-                    '</div>' +
-                    '<div class="form-group mb-2">' +
-                    '<label style="font-size:0.82em;font-weight:600">Notes <small class="text-muted">(optional)</small></label>' +
-                    '<input type="text" class="form-control form-control-sm" id="' + formId + '-notes" value="' +
-                    escapeHtml(s.notes || '') + '" placeholder="Scope, conditions…">' +
-                    '</div>' +
-                    '<div class="d-flex" style="gap:6px">' +
-                    '<button type="button" class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">' +
-                    'Cancel</button>' +
-                    '<button type="button" class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
-                    '<i class="fa fa-save"></i> Save</button>' +
-                    '</div></div>' +
-                    '</div>' +
                     '<div id="' + formId + '-results" style="display:none;margin-top:8px;margin-left:10pt;padding-left:10pt;padding-bottom:8px;border-bottom:1px solid #000"></div>' +
                     '</div>';
             });
@@ -5433,45 +5508,125 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             await _srcPersist(jKey);
         }
 
-        function _srcStartEdit(jKey, i) {
-            const formId = 'src-' + _safeId(jKey) + '-' + i;
-            document.getElementById(formId + '-view').style.display = 'none';
-            document.getElementById(formId + '-edit').style.display = 'block';
-            document.getElementById(formId + '-citation').focus();
-        }
-
-        function _srcCancelEdit(jKey, i) {
-            const formId = 'src-' + _safeId(jKey) + '-' + i;
-            document.getElementById(formId + '-edit').style.display = 'none';
-            document.getElementById(formId + '-view').style.display = 'block';
-        }
-
-        async function _srcSaveEdit(jKey, i) {
-            const formId = 'src-' + _safeId(jKey) + '-' + i;
-            const citation = (document.getElementById(formId + '-citation').value || '').trim();
-            if (!citation) {
-                alert('Citation is required.');
-                return;
-            }
+        function _openAcceptedSourceReview(jKey, index) {
             const state = _srcAccordionState[jKey];
-            const prior = Object.assign({}, state.sources[i] || {});
-            const updatedUrl = (document.getElementById(formId + '-url').value || '').trim();
-            const updatedNotes = (document.getElementById(formId + '-notes').value || '').trim();
+            const s = state && Array.isArray(state.sources) ? state.sources[index] : null;
+            if (!s) return false;
+            const topicKeys = Array.isArray(s.topic_keys) ? s.topic_keys.filter(Boolean) : [];
+            _activeSourceDiscoveryProposal = {
+                mode: 'accepted',
+                jurisdiction: jKey,
+                layer: document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system',
+                sourceIndex: index,
+                topicKeys,
+                topicDiscovery: (s.topic_discovery && typeof s.topic_discovery === 'object') ? s.topic_discovery : {},
+                citation: String(s.citation || ''),
+                url: String(s.url || ''),
+                notes: String(s.notes || ''),
+                // Record-level fallback only — used when a topic has no entry in
+                // topicDiscovery (sources saved before that per-topic tracking existed).
+                confidence: s.discovery_confidence !== undefined && s.discovery_confidence !== '' ? Number(s.discovery_confidence) : null,
+                admissionStatus: String(s.admission_status || ''),
+                discoveredAt: String(s.discovered_at || ''),
+            };
+            _sourceDiscoveryActiveRowKey = '';
+            document.getElementById('sourcesWrap').style.display = 'none';
+            _renderSourceDiscoveryReviewPanel(_activeSourceDiscoveryProposal);
+            return false;
+        }
+
+        // Closes the shared review panel. Proposal-mode review is opened from the discovery
+        // results table (a different tab pane), so closing it switches back there; accepted-
+        // mode review is opened from right here in the Sources tab, so closing it should NOT
+        // change tabs — it should just re-show the accordion underneath.
+        function _returnFromSourceReview() {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (proposal && proposal.mode === 'accepted') {
+                document.getElementById('sourceDiscoveryReviewPanel').style.display = 'none';
+                document.getElementById('sourcesWrap').style.display = '';
+                return false;
+            }
+            return _returnToSourceDiscoveryResults();
+        }
+
+        async function _rejectAcceptedSourceTopic() {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (!proposal || proposal.mode !== 'accepted') return false;
+            const select = document.getElementById('sourceDiscoveryReviewTopicSelect');
+            const targetTopic = select ? select.value : (proposal.topicKeys || [])[0];
+            if (!targetTopic) return false;
+            if (!confirm('Unlink topic "' + targetTopic + '" from this source?\nThe source stays registered for any other topics it covers.')) return false;
+            const state = _srcAccordionState[proposal.jurisdiction];
+            const source = state && Array.isArray(state.sources) ? state.sources[proposal.sourceIndex] : null;
+            if (!source) return false;
+            const remaining = (Array.isArray(source.topic_keys) ? source.topic_keys : []).filter(t => t !== targetTopic);
+            if (remaining.length === 0) {
+                // No topics left on this record — remove it entirely rather than leave an orphan.
+                state.sources.splice(proposal.sourceIndex, 1);
+            } else {
+                source.topic_keys = remaining;
+                if (source.topic_discovery && typeof source.topic_discovery === 'object') {
+                    delete source.topic_discovery[targetTopic];
+                }
+            }
+            await _srcPersist(proposal.jurisdiction);
+            _returnFromSourceReview();
+            return false;
+        }
+
+        async function _rejectAcceptedSourceWhole() {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (!proposal || proposal.mode !== 'accepted') return false;
+            if (!confirm('Reject this entire source?\nIt stays on file but is treated as not in effect; you can restore it later.')) return false;
+            const state = _srcAccordionState[proposal.jurisdiction];
+            const source = state && Array.isArray(state.sources) ? state.sources[proposal.sourceIndex] : null;
+            if (!source) return false;
+            source.admission_status = 'rejected';
+            await _srcPersist(proposal.jurisdiction);
+            _returnFromSourceReview();
+            return false;
+        }
+
+        async function _restoreAcceptedSource() {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (!proposal || proposal.mode !== 'accepted') return false;
+            const state = _srcAccordionState[proposal.jurisdiction];
+            const source = state && Array.isArray(state.sources) ? state.sources[proposal.sourceIndex] : null;
+            if (!source) return false;
+            source.admission_status = 'admitted';
+            await _srcPersist(proposal.jurisdiction);
+            _returnFromSourceReview();
+            return false;
+        }
+
+        async function _saveAcceptedSourceReview() {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (!proposal || proposal.mode !== 'accepted') return false;
+            const citation = String(document.getElementById('sourceDiscoveryReviewCitation')?.value || '').trim();
+            if (!citation) {
+                alert('A source citation is required.');
+                return false;
+            }
+            const state = _srcAccordionState[proposal.jurisdiction];
+            const prior = state && Array.isArray(state.sources) ? state.sources[proposal.sourceIndex] : null;
+            if (!prior) return false;
+            const updatedUrl = String(document.getElementById('sourceDiscoveryReviewUrl')?.value || '').trim();
+            const updatedNotes = String(document.getElementById('sourceDiscoveryReviewNotes')?.value || '').trim();
             const sourceChanged =
                 String(prior.citation || '').trim() !== citation ||
                 String(prior.url || '').trim() !== updatedUrl ||
                 String(prior.notes || '').trim() !== updatedNotes;
-            state.sources[i] = Object.assign({}, state.sources[i], {
+            state.sources[proposal.sourceIndex] = Object.assign({}, prior, {
                 citation,
                 url: updatedUrl,
                 notes: updatedNotes,
-                // Source edits invalidate prior verification stamps and should
-                // re-enable verify/review actions immediately.
-                last_verified: sourceChanged ? '' : (state.sources[i].last_verified || ''),
-                last_change_check: sourceChanged ? '' : (state.sources[i].last_change_check || ''),
+                last_verified: sourceChanged ? '' : (prior.last_verified || ''),
+                last_change_check: sourceChanged ? '' : (prior.last_change_check || ''),
             });
-            _clearSessionVerifiedSource(jKey, i);
-            await _srcPersist(jKey);
+            _clearSessionVerifiedSource(proposal.jurisdiction, proposal.sourceIndex);
+            await _srcPersist(proposal.jurisdiction);
+            _returnFromSourceReview();
+            return false;
         }
 
         async function _srcDelete(jKey, i) {
@@ -5482,134 +5637,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             state.sessionVerifiedSources = {};
             state.sessionVerifiedSourceModes = {};
             await _srcPersist(jKey);
-        }
-
-        // -- bulk source selection --------------------------------------------------
-        function _srcSelectedIndexes(jKey) {
-            const safeId = _safeId(jKey);
-            return Array.from(document.querySelectorAll('.src-select-' + safeId))
-                .filter(cb => cb.checked)
-                .map(cb => parseInt(cb.value, 10))
-                .filter(n => Number.isInteger(n));
-        }
-
-        function _srcUpdateBulkState(jKey) {
-            const safeId = _safeId(jKey);
-            const count = _srcSelectedIndexes(jKey).length;
-            const btn = document.getElementById('src-delete-selected-' + safeId);
-            if (btn) {
-                btn.disabled = count === 0;
-                btn.innerHTML = '<i class="fa fa-trash"></i> Delete selected' + (count ? ' (' + count + ')' : '');
-            }
-        }
-
-        function _srcToggleSelectAll(jKey, checked) {
-            const safeId = _safeId(jKey);
-            document.querySelectorAll('.src-select-' + safeId).forEach(cb => {
-                cb.checked = !!checked;
-            });
-            _srcUpdateBulkState(jKey);
-        }
-
-        function _srcSelectFlagged(jKey) {
-            const safeId = _safeId(jKey);
-            const sources = (_srcAccordionState[jKey] || {}).sources || [];
-            document.querySelectorAll('.src-select-' + safeId).forEach(cb => {
-                const s = sources[parseInt(cb.value, 10)] || {};
-                const st = String(s.link_status || '');
-                cb.checked = !!st && st !== 'ok';
-            });
-            _srcUpdateBulkState(jKey);
-        }
-
-        async function _srcDeleteSelected(jKey) {
-            const state = _srcAccordionState[jKey] || {};
-            const indexes = _srcSelectedIndexes(jKey);
-            if (!indexes.length) return;
-
-            const names = indexes.map(i => '  • ' + ((state.sources[i] || {}).citation || '(unnamed)')).join('\n');
-            if (!confirm('Delete ' + indexes.length + ' source' + (indexes.length === 1 ? '' : 's') + '?\n\n' + names + '\n\nThis cannot be undone.')) return;
-
-            // Descending so each splice cannot shift an index still to be removed.
-            indexes.sort((a, b) => b - a).forEach(i => state.sources.splice(i, 1));
-            state.sessionVerifiedSources = {};
-            state.sessionVerifiedSourceModes = {};
-            await _srcPersist(jKey);
-        }
-
-        async function _srcScreenLinks(jKey) {
-            const safeId = _safeId(jKey);
-            const layer = document.getElementById('sourcesLayer').value;
-            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
-            const total = Array.isArray(state.sources) ? state.sources.length : 0;
-            const btn = document.getElementById('screen-links-' + safeId);
-            const yBefore = window.scrollY || 0;
-            if (!total) return;
-
-            const setStatus = (html) => {
-                const el = document.getElementById('screen-links-status-' + safeId);
-                if (el) el.innerHTML = html;
-            };
-
-            if (btn) {
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Screening…';
-            }
-
-            // Small batches keep the progress readable without paying a round trip per source.
-            const BATCH = 3;
-            const summary = {};
-            let processed = 0;
-            let lastRules = null;
-            const started = Date.now();
-
-            setStatus('<span class="text-info">Starting…</span>' + _renderProgressBar(0));
-
-            try {
-                for (let start = 0; start < total; start += BATCH) {
-                    const indexes = [];
-                    for (let i = start; i < Math.min(start + BATCH, total); i++) indexes.push(i);
-
-                    const res = await call('checkSourceLinks', {
-                        jurisdiction: jKey,
-                        layer,
-                        source_indexes: indexes
-                    });
-
-                    (res && Array.isArray(res.results) ? res.results : []).forEach(r => {
-                        const k = String(r.status || '');
-                        summary[k] = (summary[k] || 0) + 1;
-                    });
-                    if (res && res.rules) lastRules = res.rules;
-
-                    processed += indexes.length;
-                    const failed = Object.keys(summary).reduce((n, k) => n + (k === 'ok' ? 0 : summary[k]), 0);
-                    const elapsed = _formatElapsed(Date.now() - started);
-                    setStatus('<span class="text-info">Screening ' + Math.min(processed, total) + ' of ' + total + '…</span>' +
-                        (failed ? ' <span class="text-danger">' + failed + ' failed so far</span>' : '') +
-                        ' <span class="text-muted">' + escapeHtml(elapsed) + '</span>' +
-                        _renderProgressBar(processed / total));
-                }
-
-                if (lastRules) {
-                    state.rules = lastRules;
-                    state.sources = Array.isArray(lastRules.sources) ? lastRules.sources : state.sources;
-                }
-                _renderJurisdictionBody(jKey);
-
-                const failed = Object.keys(summary).reduce((n, k) => n + (k === 'ok' ? 0 : summary[k]), 0);
-                setStatus(failed ?
-                    '<span class="text-danger"><strong>✕ ' + failed + '</strong> of ' + total + ' failed screening.</span>' :
-                    '<span class="text-success"><strong>✓</strong> All ' + total + ' sources confirmed.</span>');
-                window.scrollTo(0, yBefore);
-            } catch (e) {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fa fa-link"></i> Screen source pages';
-                }
-                setStatus('<span class="text-danger">Screening stopped after ' + processed + ' of ' + total + '.</span>');
-                alert(_friendlyActionError('sources_load', e.message));
-            }
         }
 
         async function _srcMarkVerified(jKey, i) {
@@ -5631,6 +5658,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
                 await _loadJurisdictionSources(jKey);
                 window.scrollTo(0, yBefore);
+                // last_verified/version changes affect the Review tab's status columns.
+                await loadReviewStatus();
             } catch (e) {
                 alert(_friendlyActionError('source_stamp', e.message));
             }
@@ -5650,6 +5679,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 state.rules = updated.rules;
                 state.sources = Array.isArray(updated.rules.sources) ? updated.rules.sources : state.sources;
                 _renderJurisdictionBody(jKey);
+                // Source count/readiness/status in the Review tab are stale until refreshed.
+                await loadReviewStatus();
             } catch (e) {
                 alert(_friendlyActionError('source_save', e.message));
             }
@@ -5899,15 +5930,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 h += '<div class="text-muted" style="font-size:0.85em">No relevant evidence records in this view.</div>';
             } else {
                 h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.84em">' +
-                    '<thead class="thead-light"><tr><th>Topic</th><th>Source</th><th>Relevance</th><th>Checked</th></tr></thead><tbody>';
+                    '<thead class="thead-light"><tr><th>Topic</th><th>Source</th><th style="text-align:center">Relevance</th><th>Checked</th></tr></thead><tbody>';
                 for (const ev of relevantEvidenceRecords.slice(0, 200)) {
                     const topic = String(ev?.entity?.topic_key || '(unknown topic)');
                     const citation = String(ev?.source_evidence?.citation || (sourceLabelForRecord(ev) || 'Source'));
                     const score = Number(ev?.source_evidence?.relevance_score || 0);
+                    // Backend uses 10 as a fixed sentinel for an explicit topic_keys tag match
+                    // (binary, not a scale) - show a checkmark there instead of a fake "10/10".
+                    // Any other positive score is a real keyword-overlap count (fuzzy match,
+                    // no fixed max), so that number is meaningful and stays as-is.
+                    const relevanceCell = score === 10 ?
+                        '<span class="text-success" title="Explicitly tagged as relevant to this topic on the source record.">&#10003;</span>' :
+                        '<span title="Keyword-overlap match score (no fixed maximum).">' + escapeHtml(String(score)) + '</span>';
                     h += '<tr>' +
                         '<td><code>' + escapeHtml(topic) + '</code></td>' +
                         '<td>' + escapeHtml(citation) + '</td>' +
-                        '<td>' + escapeHtml(String(score)) + '</td>' +
+                        '<td style="text-align:center">' + relevanceCell + '</td>' +
                         '<td>' + fmtDate(ev?.checked_at || '') + '</td>' +
                         '</tr>';
                 }
@@ -5988,6 +6026,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const topic = group.topic;
                 const contextSuffix = group.contextKey ? (' · context: ' + group.contextKey) : '';
                 const sourceCount = group.records.reduce((sum, r) => sum + Number(r?._canonical_source_count || 1), 0);
+                const topicAuthorityHtml = _authorityBadgeHtml(_topicSourceConfirmed(jKey, topic), true);
                 const headerDetail = (displayMode === 'canonical') ?
                     ('1 canonical row from ' + sourceCount + ' source record' + (sourceCount === 1 ? '' : 's')) :
                     (group.records.length + ' review record' + (group.records.length === 1 ? '' : 's'));
@@ -6025,7 +6064,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const stageLabel = isEvidence ? ' · stage: evidence' : ' · stage: synthesis';
                     const canonicalSourceCount = Number(r._canonical_source_count || 0);
                     const sourceMeta = (displayMode === 'canonical' && canonicalSourceCount > 1) ? (' · representing ' + canonicalSourceCount + ' sources') : '';
-                    const topicLabel = '<strong>' + escapeHtml(topic) + '</strong>';
+                    const topicLabel = '<strong>' + escapeHtml(topic) + '</strong>' + (topicAuthorityHtml ? ' ' + topicAuthorityHtml : '');
                     h += '<tr data-record-id="' + escapeHtml(recordId) + '">' +
                         '<td>' + (isSourcesHost ? '' : '<input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" />') + '</td>' +
                         '<td><div>' + topicLabel + '</div>' +
@@ -6239,6 +6278,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // Find eligible records: deferred, meets confidence, change size within limit
             const eligible = [];
             for (const r of allRecords) {
+                if (String(r.record_stage || 'synthesis') === 'evidence') continue;
                 if ((r.decision || '') !== 'deferred') continue;
                 if ((r.confidence || 0) < minConf) continue;
 
@@ -6678,6 +6718,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const effectiveParams = (data.effectiveParams && typeof data.effectiveParams === 'object') ? data.effectiveParams : {};
             const topicDescription = String(data.topicDescription || '');
             const categoryDescription = String(data.categoryDescription || '');
+            const curatedSearchTerms = Array.isArray(data.curatedSearchTerms) ? data.curatedSearchTerms : [];
 
             document.getElementById('cepJurisdiction').value = jKey;
             document.getElementById('cepLayer').value = layer;
@@ -6695,8 +6736,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const categoryEditEl = document.getElementById('cepEditCategoryDescription');
             if (categoryEditEl) categoryEditEl.value = categoryDescription;
 
+            const searchTermsRefEl = document.getElementById('cepEffectiveSearchTerms');
+            const searchTermsEditEl = document.getElementById('cepEditSearchTerms');
+            const searchTermsStr = curatedSearchTerms.join('\n');
+            if (searchTermsRefEl) searchTermsRefEl.value = searchTermsStr;
+            if (searchTermsEditEl) searchTermsEditEl.value = searchTermsStr;
+
             _activeContextEntryParamsEditor.topicDescriptionBaseline = topicDescription;
             _activeContextEntryParamsEditor.categoryDescriptionBaseline = categoryDescription;
+            _activeContextEntryParamsEditor.searchTermsBaseline = searchTermsStr;
 
             _setContextEntryEffectiveInForm(effectiveParams);
             _setContextEntryParamsInForm(overrideParams);
@@ -6715,8 +6763,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
 
-            const topicDescription = String(document.getElementById('cepEditTopicDescription')?.value || '').trim();
-            const categoryDescription = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
+            let topicDescription = String(document.getElementById('cepEditTopicDescription')?.value || '').trim();
+            let categoryDescription = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
+
+            // Use reference values as fallback if edit fields are empty
+            if (!topicDescription) {
+                topicDescription = String(document.getElementById('cepEffectiveTopicDescription')?.value || '').trim();
+            }
+            if (!categoryDescription) {
+                categoryDescription = String(document.getElementById('cepEffectiveCategoryDescription')?.value || '').trim();
+            }
+
             if (!topicDescription) {
                 alert('Topic description is required.');
                 return;
@@ -6787,8 +6844,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const contextEntryParams = _getContextEntryParamsFromForm();
             try {
                 if (descriptionsChanged) {
-                    const topicDescription = String(document.getElementById('cepEditTopicDescription')?.value || '').trim();
-                    const categoryDescription = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
+                    let topicDescription = String(document.getElementById('cepEditTopicDescription')?.value || '').trim();
+                    let categoryDescription = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
+
+                    // Use reference values as fallback if edit fields are empty
+                    if (!topicDescription) {
+                        topicDescription = String(document.getElementById('cepEffectiveTopicDescription')?.value || '').trim();
+                    }
+                    if (!categoryDescription) {
+                        categoryDescription = String(document.getElementById('cepEffectiveCategoryDescription')?.value || '').trim();
+                    }
+
                     if (!topicDescription || !categoryDescription) {
                         alert('Both Subtopic Description and Topic Description are required.');
                         return;
@@ -6866,6 +6932,123 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // getFile() already returns it directly, so no separate lookup/fetch is needed here.
         function _lastSavedText(lastSavedAt) {
             return lastSavedAt ? ('Saved: ' + fmtDateText(lastSavedAt)) : '';
+        }
+
+        // "Authoritative source" status for one topic/subtopic at one jurisdiction: true if at
+        // least one linked source has an evidence-stage check record confirming relevance
+        // (mirrors the per-jurisdiction authority_count computation in legal_maint.php). Returns
+        // null when the data needed to answer isn't loaded yet — callers should await
+        // _ensureAuthorityDataLoaded() first.
+        function _topicSourceConfirmed(jKey, topicKey) {
+            const state = _srcAccordionState[jKey] || {};
+            const records = Array.isArray(state.checkRun && state.checkRun.records) ? state.checkRun.records : null;
+            if (!records) return null;
+            const sources = Array.isArray(state.sources) ? state.sources : null;
+            const topic = String(topicKey || '').trim();
+            if (!topic) return null;
+            return records.some(r => {
+                if (String(r?.record_stage || 'synthesis') !== 'evidence') return false;
+                if (String(r?.entity?.topic_key || '').trim() !== topic) return false;
+                if (!r?.source_evidence?.is_relevant) return false;
+                const idx = Number.isInteger(r?.source_index) ? r.source_index : null;
+                if (idx === null) return false;
+                if (sources && (idx < 0 || idx >= sources.length)) return false;
+                return true;
+            });
+        }
+
+        // Lightweight, side-effect-free loader for the two datasets _topicSourceConfirmed()
+        // needs, safe to call from any dialog regardless of whether that jurisdiction's
+        // accordion row is expanded. No-ops once already cached in _srcAccordionState.
+        async function _ensureAuthorityDataLoaded(jKey) {
+            if (!jKey) return;
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const layer = document.getElementById('sourcesLayer')?.value || 'system';
+            const tasks = [];
+            if (!Array.isArray(state.sources)) {
+                tasks.push(call('getRulesJson', {
+                    jurisdiction: jKey,
+                    layer
+                }).then(data => {
+                    state.rules = (data && data.rules) || {};
+                    state.sources = Array.isArray(state.rules.sources) ? state.rules.sources : [];
+                }).catch(() => {
+                    state.sources = state.sources || [];
+                }));
+            }
+            if (!Array.isArray(state.checkRun && state.checkRun.records)) {
+                tasks.push(call('getCheckResults', {
+                    jurisdiction: jKey,
+                    layer,
+                    limit: 1000
+                }).then(data => {
+                    state.checkRun = (data && data.exists) ? data : {
+                        exists: false,
+                        records: []
+                    };
+                }).catch(() => {
+                    state.checkRun = state.checkRun || {
+                        exists: false,
+                        records: []
+                    };
+                }));
+            }
+            if (tasks.length) await Promise.all(tasks);
+        }
+
+        function _authorityStatusText(status) {
+            if (status === true) return 'Authoritative source verified';
+            if (status === false) return 'No authoritative source found and confirmed';
+            return '';
+        }
+
+        function _authorityBadgeHtml(status, compact = false) {
+            if (status === true) {
+                return '<span class="badge badge-success" style="font-weight:600' + (compact ? ';font-size:0.72em' : '') + '" title="At least one linked source has been confirmed relevant to this topic/subtopic.">' +
+                    (compact ? 'Source verified' : 'Authoritative source verified') + '</span>';
+            }
+            if (status === false) {
+                return '<span class="badge badge-danger" style="font-weight:600' + (compact ? ';font-size:0.72em' : '') + '" title="No linked source has been confirmed relevant to this topic/subtopic yet. Verify or add a source before relying on this text.">' +
+                    (compact ? 'No source confirmed' : 'No authoritative source found and confirmed') + '</span>';
+            }
+            return '';
+        }
+
+        // Fills in a badge placeholder element once source-confirmation data is loaded.
+        // Safe to call without awaiting - shows a transient "Checking..." state first.
+        async function _renderAuthorityBadge(elId, jKey, topicKey) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.innerHTML = '<span class="text-muted" style="font-size:0.82em">Checking source status&hellip;</span>';
+            await _ensureAuthorityDataLoaded(jKey);
+            const currentEl = document.getElementById(elId);
+            if (!currentEl) return;
+            currentEl.innerHTML = _authorityBadgeHtml(_topicSourceConfirmed(jKey, topicKey));
+        }
+
+        // Statutory Framing is resolved per jurisdiction+topic (see resolveStatutoryFraming()
+        // in legal_maint.php) — the body of law AI source discovery searches for this topic in
+        // this jurisdiction, e.g. Davis-Stirling for CA vs. the nonprofit corporation code
+        // elsewhere. Shown read-only in the Context Entry editor so an operator can see why a
+        // topic's sources landed where they did without leaving this dialog.
+        async function _ecRenderEditorFraming(jKey, topicKey, layer) {
+            const el = document.getElementById('ecEditorFramingLabel');
+            if (!el) return;
+            el.textContent = '…';
+            try {
+                const result = await call('getContextEntryParameters', {
+                    jurisdiction: jKey,
+                    layer: layer || 'system',
+                    topic_key: topicKey,
+                });
+                const framing = String(result?.context_entry_parameters?.statutory_framing || '').trim();
+                const currentEl = document.getElementById('ecEditorFramingLabel');
+                if (!currentEl) return;
+                currentEl.textContent = framing || '(none)';
+            } catch (e) {
+                const currentEl = document.getElementById('ecEditorFramingLabel');
+                if (currentEl) currentEl.textContent = '(unavailable)';
+            }
         }
 
         function _crUpdateReviewCounts(record = null) {
@@ -7072,6 +7255,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _crUpdateReviewCounts(record);
             _crGuidanceLoadedFor = null;
             _crCloseGuidancePanel();
+            _renderAuthorityBadge('crAuthorityBadge', jKey, (record.entity && record.entity.topic_key) || '');
             $('#checkReviewModal').modal('show');
         }
 
@@ -7095,11 +7279,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     result.topic_override : {};
                 const effectiveParams = (result && typeof result === 'object' && result.context_entry_parameters && typeof result.context_entry_parameters === 'object') ?
                     result.context_entry_parameters : {};
+                const curatedSearchTerms = Array.isArray(result && result.curated_search_terms) ? result.curated_search_terms : [];
                 _openContextEntryParamsDialog(jKey, topic, contextKey, {
                     topicOverride: explicitOverride,
                     effectiveParams,
                     topicDescription: String(result && result.topic_description ? result.topic_description : ''),
                     categoryDescription: String(result && result.category_description ? result.category_description : ''),
+                    curatedSearchTerms,
                 });
                 const display = document.getElementById('cepTopicDisplay');
                 if (display) {
@@ -7285,6 +7471,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     decision,
                     limit: 1000
                 });
+                // _renderCheckPanelContent() gates on state.checkRun (not checkPanelRecords) to
+                // decide whether there is anything to show, so it must be kept in sync here too —
+                // otherwise a jurisdiction only ever opened via this path (e.g. the Topics tab's
+                // review levels) always renders "No verification results yet." even though the
+                // heading badge (which reads checkPanelRecords) correctly shows pending counts.
+                state.checkRun = data.exists ? data : {
+                    exists: false,
+                    run_id: '',
+                    checked_at: '',
+                    records: []
+                };
                 state.checkPanelRecords = data.records || [];
                 _renderCheckPanelContent(jKey);
                 // Refresh the heading badge only; collapsing here would close a section the
@@ -7368,7 +7565,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        async function _runJurisdictionCheck(jKey) {
+        async function _runJurisdictionCheck(jKey, options = {}) {
+            const skipConfirm = !!(options && options.skipConfirm);
+            const suppressAlert = !!(options && options.suppressAlert);
             if (_isCheckRunning(jKey)) return;
             if (!_srcAccordionState[jKey] || !Array.isArray(_srcAccordionState[jKey].sources)) {
                 await _loadJurisdictionSources(jKey);
@@ -7379,8 +7578,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 alert('No sources are configured for ' + jKey + ' in this level. Add at least one source before running verification.');
                 return;
             }
-            const proceed = await _confirmVerifyRun(jKey, 'all');
-            if (!proceed) return;
+            if (!skipConfirm) {
+                const proceed = await _confirmVerifyRun(jKey, 'all');
+                if (!proceed) return;
+            }
             const layer = document.getElementById('sourcesLayer').value;
             const currentContextKey = _getCheckContextKey(jKey);
 
@@ -7525,7 +7726,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 clearInterval(progressWatchdogId);
                 delete _checkAbortControllers[jKey];
                 _setCheckRunning(jKey, false);
-                if (postRunMessage) {
+                if (postRunMessage && !suppressAlert) {
                     alert(postRunMessage);
                 }
             }
@@ -8028,6 +8229,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('cepEditCategoryDescription').addEventListener('input', () => {
             _updateTopicCategorySaveButtonState();
             _updateContextEntryParamsSaveButtonState();
+        });
+        // Wire reset buttons in Topic Baseline Context section (copy reference to edit fields)
+        document.querySelectorAll('.cepResetBtn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetFieldId = this.dataset.reset;
+                if (!targetFieldId) return;
+                const refFieldId = targetFieldId.replace('cepEdit', 'cepEffective');
+                const refField = document.getElementById(refFieldId);
+                const editField = document.getElementById(targetFieldId);
+                if (refField && editField) {
+                    editField.value = refField.value;
+                    editField.dispatchEvent(new Event('input', {
+                        bubbles: true
+                    }));
+                }
+            });
         });
         [
             'cepParamPurpose',
@@ -8919,12 +9137,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (sourcesPane) sourcesPane.classList.remove('show', 'active');
             if (reviewPane) reviewPane.classList.add('show', 'active');
             document.querySelector('#lpTabs a[data-toggle="tab"][href="#tab-review"]')?.click();
-            document.getElementById('sourceDiscoveryReturnWrap').style.display = 'none';
             _toggleSourcesSetupSection(true);
-            setTimeout(() => document.getElementById('sourceDiscoveryResultWrap')?.scrollIntoView({
-                behavior: 'smooth',
-                block: 'center'
-            }), 80);
+            setTimeout(() => {
+                // Prefer the row just reviewed (still highlighted) over the top of the whole
+                // results wrap, so returning from Review doesn't lose your place in the table.
+                const activeRow = _sourceDiscoveryActiveRowKey ? document.getElementById(_sourceDiscoveryActiveRowKey) : null;
+                (activeRow || document.getElementById('sourceDiscoveryResultWrap'))?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 80);
             return false;
         }
 
@@ -8952,33 +9174,140 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (Array.isArray(stored)) _sourceDiscoveryRejectedKeys = new Set(stored);
         }
 
-        function _sourceDiscoveryOutcomeKey(jurisdiction, topicKey, citation) {
-            return [jurisdiction, topicKey, citation].map(v => String(v || '').trim().toLowerCase()).join('||');
+        function _sourceDiscoveryOutcomeKey(jurisdiction, topicKey) {
+            // Keyed on jurisdiction+topic only (not citation text): each search proposes
+            // exactly one candidate per topic, and the AI can phrase/re-word the same
+            // underlying citation slightly differently between runs, which silently broke
+            // this match (and with it, the Rejected/Added status) on an identical re-search.
+            return [jurisdiction, topicKey].map(v => String(v || '').trim().toLowerCase()).join('||');
+        }
+
+        // How recent a prior identical search has to be before we offer to reuse it instead
+        // of re-running (paid, per-topic) AI calls for the exact same selection. Configured
+        // via SOURCE_DISCOVERY_RECENT_SEARCH_REUSE_WINDOW_HOURS in docs_factory/config.php
+        // (0 disables the reuse offer entirely).
+        const SOURCE_DISCOVERY_RECENT_SEARCH_MS = SOURCE_DISCOVERY_RECENT_SEARCH_REUSE_WINDOW_HOURS * 60 * 60 * 1000;
+
+        function _sourceDiscoverySelectionFingerprint(jurisdictions, topicKeys) {
+            const norm = list => (Array.isArray(list) ? list : []).map(v => String(v || '').trim().toLowerCase()).sort().join(',');
+            return norm(jurisdictions) + '||' + norm(topicKeys);
+        }
+
+        // Returns the previous stored result if it matches this exact selection and is recent
+        // enough to be worth offering as a reuse option, otherwise null.
+        async function _sourceDiscoveryRecentDuplicateSearch(jurisdictions, topicKeys) {
+            if (SOURCE_DISCOVERY_RECENT_SEARCH_MS <= 0) return null;
+            const meta = _sourceDiscoveryLastResultMeta();
+            if (!meta || !meta.saved_at) return null;
+            const savedAt = new Date(meta.saved_at).getTime();
+            if (!savedAt || (Date.now() - savedAt) > SOURCE_DISCOVERY_RECENT_SEARCH_MS) return null;
+            let stored;
+            try {
+                stored = await _sourceDiscoveryLastResult();
+            } catch (_) {
+                return null;
+            }
+            if (!stored) return null;
+            const sameSelection = _sourceDiscoverySelectionFingerprint(jurisdictions, topicKeys) ===
+                _sourceDiscoverySelectionFingerprint(stored.jurisdictions, stored.topic_keys);
+            return sameSelection ? stored : null;
         }
 
         function _saveSourceDiscoveryRejectedKeys() {
             _saveServerAdminPref(_sourceDiscoveryRejectedPref, Array.from(_sourceDiscoveryRejectedKeys));
         }
 
+        // Builds the confidence/reasons/status/discovered-at block for ONE specific topic.
+        // Proposal mode always has exactly one topic in play. Accepted mode looks up
+        // proposal.topicDiscovery[topicKey] (present for sources saved after this feature
+        // shipped); sources saved before it existed fall back to the record's flat fields,
+        // clearly labeled as not tracked per subtopic since that fallback is really "whichever
+        // topic most recently touched this record," not necessarily the one being viewed.
+        function _sourceDiscoveryReviewMetaHtml(proposal, topicKey) {
+            const isAccepted = proposal.mode === 'accepted';
+            let confidence = proposal.confidence;
+            let reasons = Array.isArray(proposal.reasons) ? proposal.reasons : [];
+            let admissionStatus = proposal.admissionStatus || '';
+            let discoveredAt = proposal.discoveredAt || '';
+            let perTopicTracked = !isAccepted;
+            if (isAccepted) {
+                const entry = (proposal.topicDiscovery || {})[topicKey];
+                if (entry) {
+                    confidence = entry.confidence;
+                    reasons = Array.isArray(entry.reasons) ? entry.reasons : [];
+                    admissionStatus = entry.admission_status || '';
+                    discoveredAt = entry.discovered_at || '';
+                    perTopicTracked = true;
+                }
+            }
+            const hasConfidence = confidence !== null && confidence !== undefined && !isNaN(confidence);
+            const confidencePct = hasConfidence ? Math.round(Number(confidence) * 100) : 0;
+            const confidenceColor = confidencePct >= 80 ? '#1e7e34' : (confidencePct >= 50 ? '#725b00' : '#a5231a');
+            let html = '';
+            if (hasConfidence || admissionStatus || discoveredAt) {
+                html += '<div class="mt-1" style="font-size:0.85em">' +
+                    (hasConfidence ? '<strong>AI confidence' + (isAccepted ? ' for this topic' : '') + ':</strong> <span style="color:' + confidenceColor + ';font-weight:600">' + confidencePct + '%</span> ' : '') +
+                    (admissionStatus ? '&middot; Status: ' + escapeHtml(admissionStatus) + ' ' : '') +
+                    (discoveredAt ? '&middot; Discovered: ' + escapeHtml(fmtDateText(discoveredAt)) : '') +
+                    (isAccepted && !perTopicTracked ? ' <span class="text-muted">(not tracked per subtopic for this source)</span>' : '') +
+                    '</div>';
+            }
+            if (reasons.length) {
+                html += '<div class="text-muted mt-1" style="font-size:0.82em"><strong>Why:</strong> ' + escapeHtml(reasons.join(' ')) + '</div>';
+            }
+            return html;
+        }
+
+        // Re-renders just the meta block when the topic dropdown changes, leaving any
+        // in-progress citation/URL/notes edits untouched.
+        function _updateSourceDiscoveryReviewMeta() {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (!proposal) return false;
+            const select = document.getElementById('sourceDiscoveryReviewTopicSelect');
+            const topicKey = select ? select.value : (Array.isArray(proposal.topicKeys) ? proposal.topicKeys[0] : proposal.topicKey);
+            const metaDiv = document.getElementById('sourceDiscoveryReviewMeta');
+            if (metaDiv) metaDiv.innerHTML = _sourceDiscoveryReviewMetaHtml(proposal, topicKey);
+            return false;
+        }
+
         function _renderSourceDiscoveryReviewPanel(proposal) {
             const panel = document.getElementById('sourceDiscoveryReviewPanel');
             if (!panel) return;
-            const hasConfidence = proposal.confidence !== null && proposal.confidence !== undefined && !isNaN(proposal.confidence);
-            const confidencePct = hasConfidence ? Math.round(Number(proposal.confidence) * 100) : 0;
-            const confidenceColor = confidencePct >= 80 ? '#1e7e34' : (confidencePct >= 50 ? '#725b00' : '#a5231a');
+            const isAccepted = proposal.mode === 'accepted';
+            const topicKeys = Array.isArray(proposal.topicKeys) ? proposal.topicKeys : [];
+            const defaultTopicKey = isAccepted ? (topicKeys[0] || '') : proposal.topicKey;
+            const topicsLine = isAccepted ?
+                (topicKeys.length ? topicKeys.map(t => '<code>' + escapeHtml(t) + '</code>').join(', ') : '<span class="text-muted">none</span>') :
+                escapeHtml(proposal.topicKey);
+            const isRejectedWhole = isAccepted && proposal.admissionStatus === 'rejected';
+            // Doubles as both "which topic's details am I viewing" and "which topic would
+            // 'this subtopic only' reject" — one selector, no need to make the reviewer
+            // reconcile two separate topic pickers that could disagree.
+            const topicPicker = (isAccepted && topicKeys.length > 1) ?
+                '<div class="form-group mb-2"><label><strong>Topic:</strong> <small class="text-muted">(shows that topic\'s details below; also targets "this subtopic only" reject)</small></label>' +
+                '<select class="form-control form-control-sm" id="sourceDiscoveryReviewTopicSelect" style="max-width:280px" onchange="return _updateSourceDiscoveryReviewMeta()">' +
+                topicKeys.map(t => '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + '</option>').join('') +
+                '</select></div>' : '';
             panel.innerHTML = '<div class="border rounded p-3 mb-3" style="background:#f4fbf7;border-color:#b8dbc8">' +
                 '<div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">' +
-                '<strong><i class="fa fa-search"></i> Review Proposed Source</strong>' +
+                '<strong><i class="fa fa-search"></i> ' + (isAccepted ? 'Review Source' : 'Review Proposed Source') + '</strong>' +
+                (isRejectedWhole ? '<span class="badge badge-danger">Rejected</span>' : '') +
                 '</div>' +
-                '<div class="text-muted mt-2" style="font-size:0.85em">Review the citation and link below. Add it only when it is suitable for this jurisdiction and topic.</div>' +
-                '<div class="mt-2"><strong>Jurisdiction:</strong> ' + escapeHtml(proposal.jurisdiction) + ' &middot; <strong>Topic:</strong> ' + escapeHtml(proposal.topicKey) +
-                (hasConfidence ? ' &middot; <strong>AI confidence:</strong> <span style="color:' + confidenceColor + ';font-weight:600">' + confidencePct + '%</span>' : '') + '</div>' +
+                '<div class="text-muted mt-2" style="font-size:0.85em">' + (isAccepted ? 'Changes save directly to this jurisdiction\'s source register.' : 'Review the citation and link below. Add it only when it is suitable for this jurisdiction and topic.') + '</div>' +
+                '<div class="mt-2"><strong>Jurisdiction:</strong> ' + escapeHtml(proposal.jurisdiction) + ' &middot; <strong>Topic' + (isAccepted && topicKeys.length !== 1 ? 's' : '') + ':</strong> ' + topicsLine + '</div>' +
+                topicPicker +
+                '<div id="sourceDiscoveryReviewMeta">' + _sourceDiscoveryReviewMetaHtml(proposal, defaultTopicKey) + '</div>' +
                 '<div class="form-group mt-3 mb-2"><label>Source citation <span class="text-danger">*</span></label><input type="text" class="form-control form-control-sm" id="sourceDiscoveryReviewCitation" value="' + escapeHtml(proposal.citation) + '"></div>' +
                 '<div class="form-group mb-2"><label>Source URL <small class="text-muted">(optional)</small> <button type="button" class="btn btn-sm btn-outline-primary py-0 ml-2" onclick="return _openSourceDiscoveryReviewLink()"><i class="fa fa-external-link-alt"></i> Link</button></label><input type="url" class="form-control form-control-sm" id="sourceDiscoveryReviewUrl" value="' + escapeHtml(proposal.url) + '"></div>' +
                 '<div class="form-group mb-3"><label>Notes <small class="text-muted">(optional)</small></label><textarea class="form-control form-control-sm" id="sourceDiscoveryReviewNotes" rows="4">' + escapeHtml(proposal.notes) + '</textarea></div>' +
-                '<button type="button" class="btn btn-sm btn-outline-secondary mr-2" title="Return to the results list without accepting or rejecting this source." onclick="return _returnToSourceDiscoveryResults()"><i class="fa fa-arrow-left"></i> Done</button>' +
-                '<button type="button" class="btn btn-sm btn-outline-danger mr-2" title="Do not add this source. This is remembered so it stays marked Rejected in the results list." onclick="return _rejectSourceDiscoveryProposal()"><i class="fa fa-ban"></i> Reject Source</button>' +
-                '<button type="button" class="btn btn-sm btn-success" onclick="return _saveSourceDiscoveryProposal()"><i class="fa fa-plus"></i> Add Source</button>' +
+                '<button type="button" class="btn btn-sm btn-outline-secondary mr-2" title="Return without further changes." onclick="return _returnFromSourceReview()"><i class="fa fa-arrow-left"></i> Done</button>' +
+                (isAccepted && topicKeys.length > 0 ? '<button type="button" class="btn btn-sm btn-outline-warning mr-2" title="Unlink only the selected topic from this source; the source stays registered for any other topics it covers. If this is the only topic, the source is removed entirely." onclick="return _rejectAcceptedSourceTopic()"><i class="fa fa-unlink"></i> Reject Source for This Subtopic Only</button>' : '') +
+                (isRejectedWhole ?
+                    '<button type="button" class="btn btn-sm btn-outline-success mr-2" title="Restore this source to active status." onclick="return _restoreAcceptedSource()"><i class="fa fa-undo"></i> Restore</button>' :
+                    '<button type="button" class="btn btn-sm btn-outline-danger mr-2" title="' + (isAccepted ? 'Mark this entire source as rejected. It stays on file but is treated as not in effect; you can restore it later.' : 'Do not add this source. This is remembered so it stays marked Rejected in the results list.') + '" onclick="return ' + (isAccepted ? '_rejectAcceptedSourceWhole()' : '_rejectSourceDiscoveryProposal()') + '"><i class="fa fa-ban"></i> Reject Source</button>') +
+                (isAccepted ?
+                    '<button type="button" class="btn btn-sm btn-success" onclick="return _saveAcceptedSourceReview()"><i class="fa fa-save"></i> Save Changes</button>' :
+                    '<button type="button" class="btn btn-sm btn-success" onclick="return _saveSourceDiscoveryProposal()"><i class="fa fa-plus"></i> Add Source</button>') +
                 '</div>';
             panel.style.display = 'block';
         }
@@ -8986,7 +9315,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _rejectSourceDiscoveryProposal() {
             const proposal = _activeSourceDiscoveryProposal;
             if (!proposal) return false;
-            const key = _sourceDiscoveryOutcomeKey(proposal.jurisdiction, proposal.topicKey, proposal.citation);
+            const key = _sourceDiscoveryOutcomeKey(proposal.jurisdiction, proposal.topicKey);
             _sourceDiscoveryRejectedKeys.add(key);
             _saveSourceDiscoveryRejectedKeys();
             // Re-render so the results table reflects the rejection immediately; otherwise
@@ -9014,6 +9343,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
                 const rules = data.rules || {};
                 const sources = Array.isArray(rules.sources) ? rules.sources.slice() : [];
+                const nowIso = new Date().toISOString();
                 sources.push({
                     citation,
                     url: String(document.getElementById('sourceDiscoveryReviewUrl')?.value || '').trim(),
@@ -9021,7 +9351,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     topic_keys: [proposal.topicKey],
                     last_verified: '',
                     last_change_check: '',
-                    last_verified_method: ''
+                    last_verified_method: '',
+                    admission_status: 'admitted',
+                    discovery_confidence: proposal.confidence !== null && proposal.confidence !== undefined ? proposal.confidence : null,
+                    discovered_at: nowIso,
+                    topic_discovery: {
+                        [proposal.topicKey]: {
+                            confidence: proposal.confidence !== null && proposal.confidence !== undefined ? proposal.confidence : null,
+                            reasons: Array.isArray(proposal.reasons) ? proposal.reasons : [],
+                            admission_status: 'admitted',
+                            discovered_at: nowIso
+                        }
+                    }
                 });
                 await call('saveRulesJson', {
                     jurisdiction: proposal.jurisdiction,
@@ -9030,21 +9371,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         sources
                     })
                 });
-                alert('Source added for ' + proposal.jurisdiction + '.');
+                // No confirmation dialog needed — the "Added" status is visible in the
+                // results table as soon as we return to it.
                 // Clear a prior rejection so it does not stay marked Rejected after being added.
-                const proposalKey = _sourceDiscoveryOutcomeKey(proposal.jurisdiction, proposal.topicKey, proposal.citation);
+                const proposalKey = _sourceDiscoveryOutcomeKey(proposal.jurisdiction, proposal.topicKey);
                 _sourceDiscoveryRejectedKeys.delete(proposalKey);
                 _saveSourceDiscoveryRejectedKeys();
                 // Reflect the save in the results table immediately; the outcome came from the
                 // AI search response and is otherwise never told a manual add happened.
                 const outcomes = _sourceDiscoveryCurrentData && Array.isArray(_sourceDiscoveryCurrentData.outcomes) ?
                     _sourceDiscoveryCurrentData.outcomes : [];
-                const matchedOutcome = outcomes.find(item => _sourceDiscoveryOutcomeKey(item.jurisdiction, item.topic_key, item.citation) === proposalKey);
+                const matchedOutcome = outcomes.find(item => _sourceDiscoveryOutcomeKey(item.jurisdiction, item.topic_key) === proposalKey);
                 if (matchedOutcome) {
                     matchedOutcome.status = 'admitted';
                     matchedOutcome.write_result = 'added';
                 }
-                if (_sourceDiscoveryCurrentData) _renderSourceDiscoveryResults(_sourceDiscoveryCurrentData);
+                if (_sourceDiscoveryCurrentData) {
+                    _renderSourceDiscoveryResults(_sourceDiscoveryCurrentData);
+                    // Without this, the "Added" mark only lives in memory — a reload restores
+                    // the original search outcome and the indicator silently disappears.
+                    await _saveSourceDiscoveryResult(_sourceDiscoveryCurrentData, _discoverySelection.jurisdictions, _discoverySelection.topics);
+                }
                 await loadReviewStatus();
                 _returnToSourceDiscoveryResults();
             } catch (e) {
@@ -9073,7 +9420,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (layerSelect && ['system', 'author'].includes(String(proposal.layer))) {
                 layerSelect.value = proposal.layer;
             }
-            document.getElementById('sourceDiscoveryReturnWrap').style.display = 'block';
             showSourcesDetailPane();
             document.getElementById('sourcesWrap').style.display = 'none';
             _renderSourceDiscoveryReviewPanel(proposal);
@@ -9103,19 +9449,31 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 outcomes.forEach((item, rowIndex) => {
                     const status = String(item.status || '');
                     const writeResult = String(item.write_result || '');
-                    const savedLabel = writeResult === 'merged' ? 'Already listed' : (writeResult === 'added' ? 'Added' : 'Saved');
+                    // True whenever this topic already has an official source on record, even if
+                    // THIS run's own AI confidence landed on needs_review/blocked/etc. — e.g. a
+                    // source added manually in an earlier search, whose confidence never reaches
+                    // the auto-admit threshold on any given run. Independent of write_result,
+                    // which only reflects this run's own auto-admit path.
+                    const alreadyRegistered = status === 'admitted' || !!item.registered;
+                    const savedLabel = (writeResult === 'merged' || (status !== 'admitted' && item.registered)) ? 'Already listed' : (writeResult === 'added' ? 'Added' : 'Saved');
                     const isAddedSource = status === 'admitted' && writeResult === 'added';
+                    const isSavedOrListedSource = alreadyRegistered;
                     const citation = String(item.citation || '').trim();
                     const url = String(item.url || '').trim();
                     const hasProposal = citation !== '' || url !== '';
                     const fallbackRecommendation = String(item.fallback_recommendation || '').trim();
-                    const outcomeKey = _sourceDiscoveryOutcomeKey(item.jurisdiction, item.topic_key, citation);
+                    const outcomeKey = _sourceDiscoveryOutcomeKey(item.jurisdiction, item.topic_key);
+                    // NOT gated on !item.registered: a topic can already have some other
+                    // source on file AND have this particular newly-proposed candidate
+                    // separately rejected by the reviewer — those are independent facts, and
+                    // hiding "Rejected" whenever any source was already registered wrongly
+                    // suppressed the reviewer's own decision on this specific proposal.
                     const isRejected = status !== 'admitted' && _sourceDiscoveryRejectedKeys.has(outcomeKey);
-                    const label = isRejected ? 'Rejected' : (status === 'admitted' ? savedLabel : (status === 'needs_review' ? 'Needs review' : (status === 'blocked' ? 'Cannot use' : 'Use fallback')));
-                    const color = isRejected ? '#a5231a' : (status === 'admitted' ? '#1e7e34' : (status === 'needs_review' ? '#725b00' : (status === 'blocked' ? '#a5231a' : '#5d6870')));
+                    const label = isRejected ? 'Rejected' : (alreadyRegistered ? savedLabel : (status === 'needs_review' ? 'Needs review' : (status === 'blocked' ? 'Cannot use' : 'Use fallback')));
+                    const color = isRejected ? '#a5231a' : (alreadyRegistered ? '#1e7e34' : (status === 'needs_review' ? '#725b00' : (status === 'blocked' ? '#a5231a' : '#5d6870')));
                     const statusTitle = isRejected ?
                         'Reviewer rejected this proposed source. Use applicable fallback language unless a better official source is added manually.' :
-                        (status === 'admitted' ? 'Official source met the automatic admission rules and was saved or matched to an existing source.' :
+                        (alreadyRegistered ? 'This topic already has an official source on record (added automatically or by a reviewer), matched independent of this search\'s own result.' :
                             (status === 'needs_review' ? 'A possible source was found, but a person should inspect it before adding it.' :
                                 (status === 'blocked' ? 'The result failed source requirements, such as a missing citation, invalid link, or unusable response.' :
                                     'No suitable local authority was identified, so the applicable fallback text remains the working source.')));
@@ -9128,6 +9486,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     }
                     const rowKey = 'source-discovery-row-' + rowIndex;
                     const proposalIndex = hasProposal ? _sourceDiscoveryProposals.push({
+                        mode: 'proposal',
                         jurisdiction: String(item.jurisdiction || ''),
                         layer: String(data.layer || 'system'),
                         topicKey: String(item.topic_key || ''),
@@ -9135,27 +9494,35 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         citation,
                         url,
                         notes: String(item.notes || ''),
-                        confidence: item.confidence !== undefined ? Number(item.confidence) : null
+                        confidence: item.confidence !== undefined ? Number(item.confidence) : null,
+                        reasons: Array.isArray(item.reasons) ? item.reasons.slice() : []
                     }) - 1 : -1;
                     const proposal = hasProposal ?
                         '<div>' + escapeHtml(citation || 'Citation not supplied') + '</div>' +
                         (item.confidence !== undefined ? '<div class="text-muted">AI confidence: ' + Math.round(Number(item.confidence || 0) * 100) + '%' + (status === 'admitted' && writeResult === 'merged' ? ' · matched existing source record' : '') + (status === 'admitted' && writeResult === 'added' ? ' · added new source record' : '') + (url ? ' · <a href="' + escapeHtml(url.split(/\s*\|\s*/)[0]) + '" target="_blank" rel="noopener noreferrer">Open source</a>' : '') + '</div>' : (url ? '<div><a href="' + escapeHtml(url.split(/\s*\|\s*/)[0]) + '" target="_blank" rel="noopener noreferrer">Open source</a></div>' : '')) :
                         '<span class="text-muted">' + escapeHtml(noProposalMessage) + '</span>';
+                    const registeredNote = (status !== 'admitted' && item.registered) ?
+                        '<div class="text-muted mt-1" style="font-size:0.85em">Already on record: ' + escapeHtml(String(item.registered_citation || '(no citation)')) + '</div>' : '';
                     // "blocked" is always a hard failure here (missing/invalid/unreachable source,
                     // or the AI request itself failed) — never a legitimate candidate to review,
                     // so no Review button is offered for it or for no_authority_found.
                     const isHardFailure = status === 'blocked' || status === 'no_authority_found';
                     const reviewButton = (!isHardFailure && hasProposal) ?
-                        '<button type="button" class="btn btn-sm ' + (isAddedSource ? 'btn-outline-dark' : 'btn-outline-primary') + ' py-0 px-2" style="white-space:nowrap" title="' + (status === 'admitted' ? 'Reopen this source review in case the reviewer changes their mind.' : 'Review this proposed source before adding it.') + '" onclick="return _openSourceDiscoveryReview(' + proposalIndex + ')"><i class="fa fa-search"></i> Review</button>' :
+                        '<button type="button" class="btn btn-sm ' + (isSavedOrListedSource ? 'btn-outline-dark' : 'btn-outline-primary') + ' py-0 px-2" style="white-space:nowrap" title="' + (status === 'admitted' ? 'Reopen this source review in case the reviewer changes their mind.' : 'Review this proposed source before adding it.') + '" onclick="return _openSourceDiscoveryReview(' + proposalIndex + ')"><i class="fa fa-search"></i> Review</button>' :
                         '';
                     const reviewerOutcome = isAddedSource ?
                         '<div class="text-dark mt-1" style="font-size:0.85em" title="Reviewer added this source."><i class="fa fa-check-circle"></i> Added</div>' :
-                        (isRejected ? '<div class="text-danger mt-1" style="font-size:0.85em" title="Reviewer rejected this proposed source."><i class="fa fa-ban"></i> Rejected</div>' : '');
+                        (isRejected ? '<div class="text-danger mt-1" style="font-size:0.85em" title="Reviewer rejected this proposed source."><i class="fa fa-ban"></i> Rejected</div>' :
+                            // Local caption matching the button's black/blue color, so it reads
+                            // clearly without cross-referencing the Status column two cells over.
+                            (isSavedOrListedSource ?
+                                '<div class="text-dark mt-1" style="font-size:0.85em" title="This topic already has an official source on record.">On file</div>' :
+                                '<div class="text-primary mt-1" style="font-size:0.85em" title="Not yet on record for this topic — review before adding.">New</div>'));
                     const reviewAction = reviewButton ? '<div style="white-space:nowrap;text-align:center">' + reviewButton + reviewerOutcome + '</div>' : '';
                     html += '<tr id="' + rowKey + '" class="' + (_sourceDiscoveryActiveRowKey === rowKey ? 'table-warning source-discovery-row-active' : '') + '"><td>' + escapeHtml(String(item.jurisdiction || '')) + '</td>' +
                         '<td>' + escapeHtml(String(item.topic_key || '')) + '</td>' +
                         '<td style="font-weight:600;color:' + color + '" title="' + escapeHtml(statusTitle) + '">' + escapeHtml(label) + (isRejected ? '<div class="text-muted" style="font-size:0.85em;font-weight:400" title="This rejected proposal will not be added; continue using fallback guidance for this topic.">Fallback</div>' : '') + '</td>' +
-                        '<td>' + proposal + '</td>' +
+                        '<td>' + proposal + registeredNote + '</td>' +
                         '<td>' + escapeHtml(reasons.join(' ')) + '</td>' +
                         '<td>' + reviewAction + '</td></tr>';
                 });
@@ -9283,11 +9650,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             let html = '<div class="alert alert-warning py-2 px-3 mt-2 mb-0" id="sourceDiscoveryDuplicates">' +
-                '<strong>Duplicate sources found</strong><div class="text-muted mt-1" style="font-size:0.85em">These records point to the same exact official source location. Merging retains the first record, all topic links, and citation/note variants.</div>';
+                '<strong>Duplicate sources found</strong><div class="text-muted mt-1" style="font-size:0.85em">These records share the same official source location AND the same primary citation. Merging retains the first record, all topic links, and citation/note variants.</div>';
             duplicates.forEach((plan, index) => {
                 const groupCount = Array.isArray(plan.duplicate_groups) ? plan.duplicate_groups.length : 0;
+                const recordCount = Array.isArray(plan.duplicate_groups) ? plan.duplicate_groups.reduce((sum, group) => sum + (Array.isArray(group.records) ? group.records.length : 0), 0) : 0;
                 html += '<div class="d-flex flex-wrap align-items-center justify-content-between mt-2" style="gap:8px">' +
-                    '<span><strong>' + escapeHtml(String(plan.jurisdiction || '')) + '</strong>: ' + groupCount + ' group' + (groupCount === 1 ? '' : 's') + ', ' + Number(plan.records_to_remove || 0) + ' record' + (Number(plan.records_to_remove || 0) === 1 ? '' : 's') + ' can merge.</span>' +
+                    '<span><strong>' + escapeHtml(String(plan.jurisdiction || '')) + '</strong>: ' + groupCount + ' group' + (groupCount === 1 ? '' : 's') + ' (' + recordCount + ' record' + (recordCount === 1 ? '' : 's') + ' total), ' + Number(plan.records_to_remove || 0) + ' will merge into the kept record' + (Number(plan.records_to_remove || 0) === 1 ? '' : 's') + '.</span>' +
                     '<button type="button" class="btn btn-sm btn-warning" onclick="return _mergeSourceDiscoveryDuplicates(' + index + ')"><i class="fa fa-compress"></i> Merge duplicates</button>' +
                     '</div>';
                 (plan.duplicate_groups || []).slice(0, 10).forEach(group => {
@@ -9371,11 +9739,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const detail = hasProgress ?
                 escapeHtml(String(progress.jurisdiction || '')) + ' / ' + escapeHtml(String(progress.topic_key || '')) +
                 ' (' + processed + ' of ' + total + ')' : 'Preparing search…';
+            const activity = String((progress && progress.activity) || '').trim();
+            const parseRetries = Number(progress && progress.parse_retries || 0);
+            const urlRetries = Number(progress && progress.url_retries || 0);
+            const retryBits = [];
+            if (parseRetries > 0) retryBits.push(parseRetries + ' unclear response' + (parseRetries === 1 ? '' : 's') + ' retried');
+            if (urlRetries > 0) retryBits.push(urlRetries + ' stale URL' + (urlRetries === 1 ? '' : 's') + ' re-checked');
+            const activityLine = activity ?
+                '<span class="source-discovery-progress-activity">' + escapeHtml(activity) + '</span>' : '';
+            const retryLine = retryBits.length ?
+                '<span class="source-discovery-progress-retries text-muted">' + escapeHtml(retryBits.join(' · ')) + '</span>' : '';
             const stopLabel = _sourceDiscoveryStopRequested ? 'Stopping…' : 'Stop';
             return '<span class="source-discovery-progress" role="status" aria-live="polite">' +
                 '<img src="<?php echo $url_path_kit_images; ?>processing.gif" alt="">' +
                 '<span><span>Searching for proposed sources</span>' +
                 '<span class="source-discovery-progress-detail">' + detail + '</span>' +
+                activityLine + retryLine +
                 '<span class="source-discovery-progress-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span></span>' +
                 '<button type="button" class="btn btn-sm btn-outline-danger ml-2" id="btnStopSourceDiscovery"' +
                 (_sourceDiscoveryStopRequested ? ' disabled' : '') +
@@ -9852,6 +10231,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         status.textContent = 'Choose at least one jurisdiction before searching.';
                     }
                     return;
+                }
+
+                const recentDuplicate = await _sourceDiscoveryRecentDuplicateSearch(jurisdictions, topicKeys);
+                if (recentDuplicate) {
+                    const ago = fmtDateText(recentDuplicate.saved_at || '');
+                    const reuse = confirm(
+                        'These exact jurisdictions and topics were already searched ' + ago + '.\n\n' +
+                        'Click OK to view those results instead (no new search).\n' +
+                        'Click Cancel to search again anyway (this makes new AI requests).'
+                    );
+                    if (reuse) {
+                        _toggleSourcesSetupSection(true);
+                        _discoveryApplySelection(recentDuplicate.jurisdictions || [], recentDuplicate.topic_keys || []);
+                        _renderSourceDiscoveryResults(recentDuplicate.data);
+                        await _screenSourceDiscoveryDuplicates(recentDuplicate.jurisdictions || [], recentDuplicate.data.layer || 'system');
+                        setTimeout(() => document.getElementById('sourceDiscoveryResultWrap')?.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                        }), 80);
+                        return;
+                    }
                 }
 
                 _sourceDiscoveryActiveProgressId = progressId;
@@ -12054,6 +12454,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const topicDescription = document.getElementById('newTopicDescription').value.trim();
             const categoryDescription = document.getElementById('newTopicCategoryDescription').value.trim();
             const seedCategoryKey = document.getElementById('newTopicSeedCategory').value.trim().toLowerCase();
+            const searchTermsText = document.getElementById('newTopicSearchTerms')?.value || '';
             const topicGuidance = _getTopicGuidanceParamsFromForm(_topicGuidanceFieldIds.addTopic);
 
             if (!/^[a-z0-9_-]+$/.test(categoryKey)) {
@@ -12094,6 +12495,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     category_description: categoryDescription,
                     seed_category_key: seedCategoryKey,
                 };
+                // Add curated search terms if provided
+                if (searchTermsText.trim()) {
+                    const searchTerms = _splitLinesToList(searchTermsText);
+                    if (searchTerms.length) payload.search_terms = searchTerms;
+                }
                 Object.assign(payload, topicGuidance);
 
                 await call('createTopicSubtopic', payload);
@@ -12855,6 +13261,88 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        async function _sourceVerificationGapsForSynthesis(levelKeys) {
+            const layer = document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system';
+            const gaps = [];
+
+            for (const levelKey of levelKeys) {
+                let sources = [];
+                try {
+                    const rulesData = await call('getRulesJson', {
+                        jurisdiction: levelKey,
+                        layer
+                    });
+                    const rules = rulesData && rulesData.rules ? rulesData.rules : {};
+                    sources = Array.isArray(rules.sources) ? rules.sources : [];
+                } catch (_) {
+                    continue;
+                }
+
+                if (sources.length === 0) continue;
+
+                const evidenceSourceIndexes = new Set();
+                try {
+                    const checkData = await call('getCheckResults', {
+                        jurisdiction: levelKey,
+                        layer,
+                        context_key: _getCheckContextKey(levelKey),
+                        limit: 1000
+                    });
+                    const records = checkData && Array.isArray(checkData.records) ? checkData.records : [];
+                    records.forEach(record => {
+                        if (String(record && record.record_stage || '') !== 'evidence') return;
+                        if (Number.isInteger(record.source_index)) evidenceSourceIndexes.add(record.source_index);
+                    });
+                } catch (_) {}
+
+                const missingIndexes = [];
+                sources.forEach((source, index) => {
+                    const method = String(source && source.last_verified_method || '').trim();
+                    if (method === 'ai' || evidenceSourceIndexes.has(index)) return;
+                    missingIndexes.push(index);
+                });
+
+                if (missingIndexes.length > 0) {
+                    gaps.push({
+                        jurisdiction: levelKey,
+                        missing: missingIndexes.length,
+                        total: sources.length
+                    });
+                }
+            }
+
+            return gaps;
+        }
+
+        async function _offerSourceVerificationBeforeSynthesis(levelKeys) {
+            const gaps = await _sourceVerificationGapsForSynthesis(levelKeys);
+            const missingTotal = gaps.reduce((sum, gap) => sum + Number(gap.missing || 0), 0);
+            if (missingTotal === 0) return true;
+
+            const detail = gaps.slice(0, 8).map(gap =>
+                gap.jurisdiction + ': ' + gap.missing + ' of ' + gap.total + ' source(s) need relevance verification'
+            ).join('\n');
+            const more = gaps.length > 8 ? '\n…and ' + (gaps.length - 8) + ' more level(s)' : '';
+            const runVerification = confirm(
+                'Some selected jurisdiction levels have sources that have not run Verify Source Relevance.\n\n' +
+                detail + more +
+                '\n\nRun Verify All Source Relevance now instead of generating language?\n\n' +
+                'OK: run source relevance verification now.\nCancel: continue to the normal Generate confirmation.'
+            );
+
+            if (!runVerification) return true;
+
+            for (const gap of gaps) {
+                await _ecEnsureLanguageSynthesisScaffolding(gap.jurisdiction);
+                await _runJurisdictionCheck(gap.jurisdiction, {
+                    skipConfirm: true,
+                    suppressAlert: true
+                });
+            }
+            alert('Source relevance verification has finished. Review any results, then run Generate Jurisdiction-aligned Language again.');
+            return false;
+        }
+
         async function _ecRunSynthesisForCurrentJurisdiction() {
             const jKey = _ecCurrentSynthesisJurisdiction();
             if (!jKey) {
@@ -12875,6 +13363,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 alert('Select at least one jurisdiction level to generate for.');
                 return;
             }
+
+            const sourceVerificationReady = await _offerSourceVerificationBeforeSynthesis(levelKeys);
+            if (!sourceVerificationReady) return;
 
             const forceRegenerate = !!document.getElementById('ecForceSynthesis')?.checked;
             const scopeSummary = _ecSynthesisScopeLabel(scope, targets);
@@ -13810,7 +14301,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const trimmed = loaded.content.trim();
                     const words = trimmed ? trimmed.split(/\s+/).length : 0;
                     const savedLine = _lastSavedText(loaded.lastSavedAt);
-                    counts.textContent = words + ' words · ' + loaded.content.length + ' characters' + (savedLine ? ' · ' + savedLine : '');
+                    await _ensureAuthorityDataLoaded(level.key);
+                    const authorityLine = _authorityStatusText(_topicSourceConfirmed(level.key, topicKey));
+                    counts.textContent = words + ' words · ' + loaded.content.length + ' characters' +
+                        (authorityLine ? ' · ' + authorityLine : '') +
+                        (savedLine ? ' · ' + savedLine : '');
                 } catch (e) {
                     textArea.value = '';
                     counts.textContent = 'Failed to load: ' + (e.message || String(e));
@@ -14384,14 +14879,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     };
                     const isExisting = !!entry.found;
                     const levelClass = isExisting ? _ecJurisdictionLevelClass(level.key) : 'empty';
-                    const title = _ecCellTitle(entry, level);
+                    const authorityStatus = _topicSourceConfirmed(level.key, row.topic_key);
+                    const authorityStatusText = _authorityStatusText(authorityStatus);
+                    const noSourceClass = (isExisting && authorityStatus === false) ? ' no-source-confirmed' : '';
                     const label = isExisting ? 'Edit Context Entry' : 'Create Context Entry';
                     const isNotApplicableLevel = level.key === 'none/none';
                     const handler = '_ecOpenCell(' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(level.key) + ')';
+                    const cellTitle = label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key) + (authorityStatusText ? ' · ' + authorityStatusText : '');
                     h += '<td class="sub-col ec-box-cell' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">' +
                         (isNotApplicableLevel ?
                             '<button type="button" class="lp-cell lp-cell-button empty" disabled title="' + escapeHtml(level.label + ' does not apply when the working jurisdiction is Global/default.') + '"></button>' :
-                            '<button type="button" class="lp-cell lp-cell-button ' + levelClass + '" title="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" aria-label="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" onclick=\'' + handler + '\'></button>') +
+                            '<button type="button" class="lp-cell lp-cell-button ' + levelClass + noSourceClass + '" title="' + escapeHtml(cellTitle) + '" aria-label="' + escapeHtml(cellTitle) + '" onclick=\'' + handler + '\'></button>') +
                         '</td>';
                 });
 
@@ -14403,6 +14901,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             wrap.innerHTML = h;
             _ecRefreshSynthesisScopeControls();
+            _ecPrefetchGridAuthority(selectedLevels);
+        }
+
+        // Loads source-confirmation data for any selected level not already cached, then
+        // re-renders once so cell tooltips/badges pick it up (no-op if already loaded).
+        async function _ecPrefetchGridAuthority(selectedLevels) {
+            const needsLoad = (selectedLevels || []).filter(level => {
+                if (!level || level.key === 'none/none') return false;
+                const state = _srcAccordionState[level.key] || {};
+                return !(Array.isArray(state.sources) && Array.isArray(state.checkRun && state.checkRun.records));
+            });
+            if (!needsLoad.length) return;
+            await Promise.all(needsLoad.map(level => _ensureAuthorityDataLoaded(level.key)));
+            if (_ecState.jurisdiction) _renderEcGrid();
         }
 
         async function _ecOpenCell(topicKey, targetJKey) {
@@ -14554,7 +15066,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div class="mb-2 text-muted">' +
                 '<strong>Jurisdiction:</strong> <span id="ecEditorJurisdictionLabel">' + escapeHtml(ctx.jurisdiction || _ecState.jurisdiction) + '</span> &middot; ' +
                 '<strong>Layer:</strong> ' + escapeHtml(ctx.layer) + ' &middot; ' +
-                '<strong>Topic:</strong> ' + escapeHtml(ctx.topicKey) +
+                '<strong>Topic:</strong> ' + escapeHtml(ctx.topicKey) + ' &middot; ' +
+                '<strong>Statutory Framing:</strong> <span id="ecEditorFramingLabel" class="text-muted">&hellip;</span>' +
                 '</div>' +
                 '<div class="mb-2 d-flex flex-wrap" style="gap:8px;align-items:center">' +
                 '<div style="width:360px;max-width:100%">' +
@@ -14584,7 +15097,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 footerLeftHtml: '<div>' +
                     '<span id="ecEditorCounts" class="text-muted" aria-live="polite"></span>' +
                     '<span id="ecSaveStatus" class="text-success ml-2" style="font-weight:600" aria-live="polite"></span>' +
-                    '<div class="text-muted" style="font-size:0.9em">Quality reminder: board-facing guidance; authority-grounded; no fabricated legal detail.</div>' +
+                    '<div id="ecAuthorityBadge" style="font-size:0.85em;margin-top:2px"></div>' +
                     '</div>',
                 buttons: [{
                         text: 'Done',
@@ -14614,6 +15127,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     _ecWireInsertToolbar(ctx);
                     const updateMeta = (exists) => {
                         if (lbl) lbl.textContent = String(ctx.jurisdiction || _ecState.jurisdiction || '');
+                        _renderAuthorityBadge('ecAuthorityBadge', String(ctx.jurisdiction || _ecState.jurisdiction || ''), ctx.topicKey);
+                        _ecRenderEditorFraming(String(ctx.jurisdiction || _ecState.jurisdiction || ''), ctx.topicKey, ctx.layer);
                         if (status) {
                             status.textContent = exists ? '' : 'No existing Context Entry at this level; saving will create one.';
                         }

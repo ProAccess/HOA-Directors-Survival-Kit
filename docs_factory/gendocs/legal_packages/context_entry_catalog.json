@@ -133,7 +133,7 @@
         "us/ca": {
             "default": "Davis-Stirling Common Interest Development Act California Civil Code",
             "categories": {
-                "fiduciary": "Davis-Stirling Common Interest Development Act California Civil Code nonprofit mutual benefit corporation law"
+                "fiduciary": "California Corporations Code director duties and standard of care"
             }
         },
         "au": {
@@ -166,7 +166,8 @@
                 "hearing before the board",
                 "written decision",
                 "reconsideration"
-            ]
+            ],
+            "topic_description_reference": "Member appeal rights for denied applications"
         },
         "architectural/approval_authority": {
             "target_length_words_max": 150,
@@ -178,7 +179,8 @@
                 "exterior modification",
                 "improvement to a unit",
                 "alteration"
-            ]
+            ],
+            "topic_description_reference": "Statutory basis for architectural approval authority"
         },
         "architectural/decision_timeline": {
             "target_length_words_max": 150,
@@ -197,7 +199,8 @@
             ],
             "must_avoid": [
                 "source of authority, which is discussed elsewhere"
-            ]
+            ],
+            "topic_description_reference": "Required decision timeframe after submission"
         },
         "assessments/regular_assessment_procedures": {
             "must_include": [
@@ -215,7 +218,8 @@
                 "fiscal year assessment levied",
                 "budget rejected by owners",
                 "reserve study budget"
-            ]
+            ],
+            "topic_description_reference": "Annual regular assessment authority, process, any dues increase percentage limits and member-vote triggers"
         },
         "assessments/special_assessment_procedures": {
             "must_include": [
@@ -232,7 +236,8 @@
                 "one-time assessment",
                 "extraordinary expense assessment",
                 "special assessment notice and meeting"
-            ]
+            ],
+            "topic_description_reference": "Special assessment authority, process, limits and member-vote triggers"
         },
         "assessments/general_and_notices": {
             "must_include": [
@@ -249,7 +254,8 @@
                 "surplus funds common expenses",
                 "delivery of notice to unit owners",
                 "assessment for common expenses shall be"
-            ]
+            ],
+            "topic_description_reference": "Assessments purpose and notice requirements"
         },
         "corp_structure/entity_type": {
             "entry_purpose": "Clarify corporate form and general governance consequences for directors and members.",
@@ -267,7 +273,8 @@
                 "profit or nonprofit corporation",
                 "trust or limited liability company",
                 "status as a corporation does not affect"
-            ]
+            ],
+            "topic_description_reference": "Legal entity classification (mutual benefit corp, nonprofit, etc.)"
         },
         "corp_structure/governing_hierarchy": {
             "target_length_words_max": 100,
@@ -279,7 +286,8 @@
                 "amendment inconsistent with this chapter",
                 "rule that conflicts with the declaration is void",
                 "bylaws may not conflict"
-            ]
+            ],
+            "topic_description_reference": "Priority order: Statutes, CC&Rs, Bylaws, Rules"
         },
         "corp_structure/quasi_government": {
             "search_terms_reference": [
@@ -291,7 +299,8 @@
                 "records available for examination",
                 "reasonable restrictions on display of signs",
                 "procedures for imposing sanctions"
-            ]
+            ],
+            "topic_description_reference": "Consequences of being both a business but also with requirements to operate as a mini-government"
         },
         "disclosures/resale_disclosure": {
             "search_terms_reference": [
@@ -303,7 +312,8 @@
                 "association shall furnish within ten days of written request",
                 "statement of pending litigation and violations",
                 "transfer of title to prospective purchaser"
-            ]
+            ],
+            "topic_description_reference": "Documents required at time of unit resale"
         },
         "election/ballot_requirements": {
             "search_terms_reference": [
@@ -315,7 +325,8 @@
                 "sealed ballot deposited",
                 "ballot without a meeting",
                 "voting by electronic ballot"
-            ]
+            ],
+            "topic_description_reference": "Secret ballot, double-envelope, and mail ballot rules"
         },
         "election/candidate_eligibility": {
             "search_terms_reference": [
@@ -326,7 +337,8 @@
                 "co-owner of the same separate interest",
                 "term limits for directors",
                 "not eligible for election to the board"
-            ]
+            ],
+            "topic_description_reference": "Candidate qualification and disqualification rules"
         },
         "election/inspector": {
             "search_terms_reference": [
@@ -337,7 +349,8 @@
                 "impartial third party",
                 "retention of election materials",
                 "count and tabulate"
-            ]
+            ],
+            "topic_description_reference": "Inspector of elections role, qualifications, duties"
         },
         "election/quorum": {
             "entry_purpose": "To inform directors about members' quorum thresholds for elections and owner votes",
@@ -362,7 +375,8 @@
                 "no quorum is required to elect directors",
                 "one-third of the voting interests",
                 "adjourned meeting quorum"
-            ]
+            ],
+            "topic_description_reference": "Quorum thresholds for director elections and owner votes"
         },
         "election/timeline": {
             "search_terms_reference": [
@@ -373,7 +387,8 @@
                 "date time and place of the election",
                 "deadline for receipt of ballots",
                 "list of candidates delivered to members"
-            ]
+            ],
+            "topic_description_reference": "Required election notice and preparation timeline"
         },
         "enforcement/adrs": {
             "must_include": [
@@ -395,7 +410,8 @@
                 "costs and fees of the dispute resolution proceeding",
                 "service of the request on the other party",
                 "refusal to participate considered by the court"
-            ]
+            ],
+            "topic_description_reference": "Alternative dispute resolution requirements before litigation"
         },
         "enforcement/due_process": {
             "search_terms_reference": [
@@ -406,7 +422,8 @@
                 "disciplinary action against a member",
                 "suspension of rights or privileges of membership",
                 "right to attend and present a defense"
-            ]
+            ],
+            "topic_description_reference": "Required notice and hearing procedures before imposing fines"
         },
         "enforcement/fine_schedule": {
             "search_terms_reference": [
@@ -417,7 +434,8 @@
                 "adopted and distributed schedule of fines",
                 "fine may not constitute a lien",
                 "increase in the amount of the fine"
-            ]
+            ],
+            "topic_description_reference": "Statutory limits or guidance on setting fine amounts for infractions"
         },
         "enforcement/idrs": {
             "must_include": [
@@ -440,7 +458,8 @@
                 "either party may refuse to participate",
                 "deemed to have satisfied the procedure",
                 "explanation of the internal procedure in the annual disclosure"
-            ]
+            ],
+            "topic_description_reference": "Internal dispute resolution requirements"
         },
         "fiduciary/business_judgment": {
             "target_length_words_max": 250,
@@ -450,7 +469,8 @@
                 "good faith",
                 "ordinarily prudent person",
                 "board of directors"
-            ]
+            ],
+            "topic_description_reference": "Business judgment rule protection and its limits"
         },
         "fiduciary/due_diligence": {
             "target_length_words_max": 150,
@@ -463,7 +483,8 @@
             ],
             "must_avoid": [
                 "material common to other fiduciary duties because those are covered elsewhere"
-            ]
+            ],
+            "topic_description_reference": "Requirement of investigation and informed-decisions"
         },
         "fiduciary/duty_of_loyalty": {
             "target_length_words_max": 200,
@@ -478,7 +499,8 @@
             ],
             "must_avoid": [
                 "material common to other fiduciary duties because those are covered elsewhere"
-            ]
+            ],
+            "topic_description_reference": "Conflict-of-interest avoidance and self-dealing prohibitions"
         },
         "fiduciary/liability_exposure": {
             "target_length_words_max": 250,
@@ -488,7 +510,8 @@
                 "volunteer immunity",
                 "limitation of liability",
                 "directors and officers insurance"
-            ]
+            ],
+            "topic_description_reference": "Personal liability risks and D&O insurance context"
         },
         "fiduciary/standard_of_care": {
             "target_length_words_max": 150,
@@ -501,7 +524,8 @@
             ],
             "must_avoid": [
                 "material common to other fiduciary duties because those are covered elsewhere"
-            ]
+            ],
+            "topic_description_reference": "Applicable legal standard for director duty of care"
         },
         "meetings/executive_session": {
             "search_terms_reference": [
@@ -513,7 +537,8 @@
                 "reconvene in open session",
                 "general subject matter noted in the minutes",
                 "disciplinary hearing of a member"
-            ]
+            ],
+            "topic_description_reference": "Permitted topics and procedures for closed executive sessions"
         },
         "meetings/member_participation": {
             "must_include": [
@@ -530,7 +555,8 @@
                 "rules governing member comments",
                 "subject to reasonable rules of order",
                 "before board action is taken"
-            ]
+            ],
+            "topic_description_reference": "Member rights to attend and speak at open meetings"
         },
         "meetings/minutes_requirement": {
             "search_terms_reference": [
@@ -542,7 +568,8 @@
                 "minute book",
                 "retained for a period of",
                 "request for a copy of the minutes"
-            ]
+            ],
+            "topic_description_reference": "Minutes recording and availability obligations"
         },
         "meetings/notice_requirement": {
             "search_terms_reference": [
@@ -554,7 +581,8 @@
                 "emergency meeting without notice",
                 "notice shall state",
                 "affidavit of mailing or posting"
-            ]
+            ],
+            "topic_description_reference": "Required advance notice period and delivery method for board meetings"
         },
         "reserves/disclosure": [],
         "reserves/funding_standard": {
@@ -567,7 +595,8 @@
                 "reserves for major repair and replacement",
                 "establish a reserve account for capital expenditures",
                 "reduce or waive reserve contributions"
-            ]
+            ],
+            "topic_description_reference": "Required funding level or percentage"
         },
         "reserves/study_requirement": {
             "search_terms_reference": [
@@ -579,7 +608,8 @@
                 "date of the last reserve study",
                 "on-site inspection of components",
                 "scope of the study"
-            ]
+            ],
+            "topic_description_reference": "Mandatory reserve study frequency and scope"
         },
         "rules/amendment_procedures": {
             "search_terms_reference": [
@@ -591,7 +621,8 @@
                 "rule adopted at open meeting",
                 "notice of rule change to members",
                 "board authority to adopt rules"
-            ]
+            ],
+            "topic_description_reference": "Procedural requirements for adopting or amending operating rules"
         },
         "rules/enforcement_consistency": {
             "search_terms_reference": [
@@ -602,7 +633,8 @@
                 "discriminatory application of rules",
                 "similarly situated members",
                 "failure to enforce does not waive"
-            ]
+            ],
+            "topic_description_reference": "Requirement for uniform, non-arbitrary, non-capricious enforcement"
         },
         "meetings/virtual_meetings": {
             "entry_purpose": "Explain whether virtual and hybrid meetings are permitted and, if so, authority, requirements and considerations for them.",
@@ -614,7 +646,8 @@
                 "designated electronic platform",
                 "reasonable measures to verify identification",
                 "opportunity to participate and to vote"
-            ]
+            ],
+            "topic_description_reference": "Authority and considerations for virtual and hybrid meetings"
         },
         "disclosures/general_disclosures": {
             "entry_purpose": "Explain recurring disclosure obligations and delivery expectations, except resale disclosures as they are covered separately. Use unnumbered list(s) for itemizations.",
@@ -627,7 +660,8 @@
                 "inspection of books and records upon written request",
                 "annual report of receipts and expenditures",
                 "written notice within thirty days of adoption"
-            ]
+            ],
+            "topic_description_reference": "Required disclosures and deadlines, including any required annual, assessment, those requested by members, or other. Don't include resale disclosures as they are covered separately."
         },
         "reserves/disclosures": {
             "search_terms_reference": [
@@ -639,7 +673,8 @@
                 "disclosure of deferred maintenance",
                 "notice that reserves are not funded",
                 "certificate of assessments and reserve balances"
-            ]
+            ],
+            "topic_description_reference": "Reserve disclosure to members and prospective buyers"
         }
     }
 }

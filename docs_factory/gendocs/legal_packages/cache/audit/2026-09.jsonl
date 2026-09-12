@@ -401,3 +401,5 @@
 {"ts":"2026-09-11T12:23:28-07:00","uid":1,"email":"georgemarkle@icloud.com","event":"checkSourceLinks","details":{"jurisdiction":"us/co","layer":"system","summary":{"ok":3}}}
 {"ts":"2026-09-11T12:23:29-07:00","uid":1,"email":"georgemarkle@icloud.com","event":"checkSourceLinks","details":{"jurisdiction":"us/co","layer":"system","summary":{"ok":3}}}
 {"ts":"2026-09-11T12:23:30-07:00","uid":1,"email":"georgemarkle@icloud.com","event":"checkSourceLinks","details":{"jurisdiction":"us/co","layer":"system","summary":{"ok":3}}}
+{"ts":"2026-09-12T10:36:44-07:00","uid":1,"email":"georgemarkle@icloud.com","event":"updateTopicSubtopicDescriptions","details":{"topic_key":"architectural/appeal_rights","category_key":"architectural","sub_key":"appeal_rights"}}
+{"ts":"2026-09-12T10:37:04-07:00","uid":1,"email":"georgemarkle@icloud.com","event":"updateTopicSubtopicDescriptions","details":{"topic_key":"architectural/appeal_rights","category_key":"architectural","sub_key":"appeal_rights"}}
