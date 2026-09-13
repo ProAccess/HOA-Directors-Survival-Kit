@@ -129,11 +129,120 @@
         }
     },
     "jurisdiction_framing": {
-        "_comment": "Names the body of law to search, most specific scope wins: '{country}/{region}' then '{country}'. 'categories' overrides 'default' for one topic category. Falls back to category_defaults.statutory_framing, then defaults.statutory_framing. RULE: name the body of law ONLY — never add topic narrowing words here. A framing applies to every topic in its scope, so a term that fits one subtopic (e.g. 'volunteer officer liability') misdirects the others; topic narrowing belongs in search_terms. NOT operator-editable: these are legal-research judgments, and a wrong value silently sends searches to the wrong statute. Non-US entries are conservative starting points and should be confirmed against real search results before a full sweep.",
+        "_comment": "Names the body of law to search, most specific scope wins: '{country}/{region}' then '{country}'. 'categories' overrides 'default' for one topic category. Falls back to category_defaults.statutory_framing, then defaults.statutory_framing. RULE: name the body of law ONLY — never add topic narrowing words here. A framing applies to every topic in its scope, so a term that fits one subtopic (e.g. 'volunteer officer liability') misdirects the others; topic narrowing belongs in search_terms. NOT operator-editable: these are legal-research judgments, and a wrong value silently sends searches to the wrong statute. Non-US entries are conservative starting points and should be confirmed against real search results before a full sweep. A scope may also carry topic_variants: per-topic {axis, variants} where the axis names the profile field that decides which body of law applies (e.g. FL Ch. 718 vs 720 by assn_type); variants resolve down the same scope chain and every set needs a default. A variant carrying verification_status=unverified names the right chapter but its section-level citations have not been confirmed against a verified source yet.",
         "us/ca": {
             "default": "Davis-Stirling Common Interest Development Act California Civil Code",
             "categories": {
                 "fiduciary": "California Corporations Code director duties and standard of care"
+            }
+        },
+        "us/fl": {
+            "topic_variants": {
+                "architectural/approval_authority": {
+                    "axis": "assn_type",
+                    "variants": {
+                        "condominium_association": {
+                            "values": [
+                                "Condominium Association"
+                            ],
+                            "statutory_framing": "Florida Condominium Act (Chapter 718, Fla. Stat.) — Fla. Stat. § 718.113"
+                        },
+                        "cooperative_association": {
+                            "values": [
+                                "Cooperative Association"
+                            ],
+                            "statutory_framing": "Florida Cooperative Act (Chapter 719, Fla. Stat.)",
+                            "verification_status": "unverified"
+                        },
+                        "default": {
+                            "statutory_framing": "Florida Homeowners' Association Act (Chapter 720, Fla. Stat.) — Fla. Stat. § 720.3035"
+                        }
+                    }
+                },
+                "assessments/regular_assessment_procedures": {
+                    "axis": "assn_type",
+                    "variants": {
+                        "condominium_association": {
+                            "values": [
+                                "Condominium Association"
+                            ],
+                            "statutory_framing": "Florida Condominium Act (Chapter 718, Fla. Stat.) — Fla. Stat. § 718.116"
+                        },
+                        "cooperative_association": {
+                            "values": [
+                                "Cooperative Association"
+                            ],
+                            "statutory_framing": "Florida Cooperative Act (Chapter 719, Fla. Stat.)",
+                            "verification_status": "unverified"
+                        },
+                        "default": {
+                            "statutory_framing": "Florida Homeowners' Association Act (Chapter 720, Fla. Stat.) — Fla. Stat. § 720.308"
+                        }
+                    }
+                },
+                "election/ballot_requirements": {
+                    "axis": "assn_type",
+                    "variants": {
+                        "condominium_association": {
+                            "values": [
+                                "Condominium Association"
+                            ],
+                            "statutory_framing": "Florida Condominium Act (Chapter 718, Fla. Stat.) — Fla. Stat. § 718.112(2)(d)"
+                        },
+                        "cooperative_association": {
+                            "values": [
+                                "Cooperative Association"
+                            ],
+                            "statutory_framing": "Florida Cooperative Act (Chapter 719, Fla. Stat.)",
+                            "verification_status": "unverified"
+                        },
+                        "default": {
+                            "statutory_framing": "Florida Homeowners' Association Act (Chapter 720, Fla. Stat.) — Fla. Stat. § 720.306(9)"
+                        }
+                    }
+                },
+                "enforcement/fine_schedule": {
+                    "axis": "assn_type",
+                    "variants": {
+                        "condominium_association": {
+                            "values": [
+                                "Condominium Association"
+                            ],
+                            "statutory_framing": "Florida Condominium Act (Chapter 718, Fla. Stat.) — Fla. Stat. § 718.303(3)-(4)"
+                        },
+                        "cooperative_association": {
+                            "values": [
+                                "Cooperative Association"
+                            ],
+                            "statutory_framing": "Florida Cooperative Act (Chapter 719, Fla. Stat.)",
+                            "verification_status": "unverified"
+                        },
+                        "default": {
+                            "statutory_framing": "Florida Homeowners' Association Act (Chapter 720, Fla. Stat.) — Fla. Stat. § 720.305(2)"
+                        }
+                    }
+                },
+                "meetings/executive_session": {
+                    "axis": "assn_type",
+                    "variants": {
+                        "condominium_association": {
+                            "values": [
+                                "Condominium Association"
+                            ],
+                            "statutory_framing": "Florida Condominium Act (Chapter 718, Fla. Stat.) — Fla. Stat. § 718.112(2)(c)"
+                        },
+                        "cooperative_association": {
+                            "values": [
+                                "Cooperative Association"
+                            ],
+                            "statutory_framing": "Florida Cooperative Act (Chapter 719, Fla. Stat.)",
+                            "verification_status": "unverified"
+                        },
+                        "default": {
+                            "statutory_framing": "Florida Homeowners' Association Act (Chapter 720, Fla. Stat.) — Fla. Stat. § 720.303(2)"
+                        }
+                    }
+                }
             }
         },
         "au": {

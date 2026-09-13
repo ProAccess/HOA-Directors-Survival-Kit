@@ -781,6 +781,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             transform: scale(1.5);
         }
 
+        .lp-status-spinner.fa-spinner.fa-spin {
+            transform: scale(2.2);
+            margin-right: 10px;
+            color: #1a5fb4;
+        }
+
         .source-discovery-progress {
             display: inline-flex;
             align-items: center;
@@ -995,6 +1001,29 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         .lp-source-card.overdue {
+            border-left-color: #c0392b;
+        }
+
+        .lp-link-status-badge {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 7px;
+            border-radius: 10px;
+            font-size: 0.76em;
+            font-weight: 600;
+            vertical-align: middle;
+            border: 1px solid #d5f5e3;
+            color: #196f3d;
+            background: #eafaf1;
+        }
+
+        .lp-link-status-badge.bad {
+            border-color: #f5b7b1;
+            color: #922b21;
+            background: #fdecea;
+        }
+
+        .lp-source-card.link-bad {
             border-left-color: #c0392b;
         }
 
@@ -3281,6 +3310,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     return rawMessage ? ('Unable to preview topic mutation right now.\n\nDetails: ' + rawMessage) : 'Unable to preview topic mutation right now.';
                 case 'topic_mutation_apply':
                     return rawMessage ? ('Unable to apply topic mutation right now.\n\nDetails: ' + rawMessage) : 'Unable to apply topic mutation right now.';
+                case 'check_source_links':
+                    return rawMessage ? ('Unable to check source links right now.\n\nDetails: ' + rawMessage) : 'Unable to check source links right now.';
                 default:
                     return 'Something went wrong. Please try again.';
             }
@@ -4713,7 +4744,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     // work, so don't highlight one.
                     _clearSourceActiveFrame(jKey);
 
-                    const allMsg = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> ' + escapeHtml(phase) + ' · ' + _formatElapsed(elapsed) + '</span>';
+                    const allMsg = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> ' + escapeHtml(phase) + ' · ' + _formatElapsed(elapsed) + '</span>';
                     if (allHeadStatus) allHeadStatus.innerHTML = allMsg + progressBadge;
                     if (allPaneStatus) allPaneStatus.innerHTML = allMsg + progressBadge;
 
@@ -4727,7 +4758,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     _setSourceActiveFrame(jKey, sourceIndex);
                     const srcStatus = document.getElementById('verify-source-status-' + safeId + '-' + sourceIndex);
                     if (srcStatus) {
-                        srcStatus.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> ' +
+                        srcStatus.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> ' +
                             phase + ' · ' + _formatElapsed(elapsed) + '</span>' + progressBadge;
                     }
                 }
@@ -4796,7 +4827,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const runAll = !!running && mode === 'all';
                 const runSource = !!running && mode === 'source';
 
-                const allLabel = runAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Source Relevance';
+                const allLabel = runAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-search"></i> Verify All Source Relevance';
                 if (headBtn) {
                     headBtn.disabled = runAll;
                     headBtn.innerHTML = allLabel;
@@ -4810,8 +4841,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const thisSourceRunning = runSource && btnIndex === sourceIndex;
                     const disable = runAll || thisSourceRunning;
                     btn.disabled = disable;
-                    btn.innerHTML = thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify source relevance';
+                    btn.innerHTML = thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-search"></i> Verify source relevance';
                 });
+
+                // A relevance run's own reload (_loadJurisdictionSources -> _renderJurisdictionBody)
+                // fires before this function clears checkRunning, so that intermediate render bakes
+                // "disabled" onto the link-check button. Nothing else corrects it afterward, so this
+                // function must also own the link-check button rather than leaving it stuck disabled.
+                const linkBtn = document.getElementById('link-check-' + safeId);
+                if (linkBtn) {
+                    const linkState = _srcAccordionState[jKey] || {};
+                    const sourceCount = Array.isArray(linkState.sources) ? linkState.sources.length : 0;
+                    linkBtn.disabled = !!running || !!linkState.linkCheckRunning || sourceCount === 0;
+                }
             }
 
             _setCheckStatusTicker(jKey, !!running, mode, sourceIndex, opts ? {
@@ -5093,6 +5135,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const hasResumableRun = !!(checkRun && ['running', 'canceled', 'failed'].includes(runStatus) && _isSameDayIso(checkedAt) && totalCount > 0 && matchedCategory === 'all');
             const canVerifyAll = sources.length > 0;
             const resumableHint = hasResumableRun ? '<span class="badge badge-info ml-2">Resume available</span>' : '';
+            const isLinkChecking = !!state.linkCheckRunning;
             const verifyAllTitle = canVerifyAll ?
                 'Run a fast, no-AI relevance check for every source under this level, matching each source to the topics it likely applies to. This does not generate any Context Entry text or approval decision. Review and approval begins under the Topics tab, where you can generate jurisdiction-aligned language and then accept or reject the recommendations.' :
                 'No sources are configured for this jurisdiction in the selected level. Add a source first.';
@@ -5107,15 +5150,48 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 resumableHint +
                 '</div>' +
                 '<div class="d-flex align-items-center" style="gap:6px;margin-top:8px">' +
-                '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(verifyAllTitle) + '" id="verify-all-' + safeId + '" ' + ((isRunningAll || !canVerifyAll) ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
-                (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Source Relevance') + '</button>' +
+                '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(verifyAllTitle) + '" id="verify-all-' + safeId + '" ' + ((isRunningAll || isLinkChecking || !canVerifyAll) ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
+                (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-search"></i> Verify All Source Relevance') + '</button>' +
                 '<span id="verify-all-status-pane-' + safeId + '" style="font-size:0.82em;margin-left:12px;text-align:left">' +
-                (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
+                (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Starting…</span>' : '') +
                 '</span>' +
                 '</div>' +
                 '<div class="text-muted" style="font-size:0.82em;margin-top:4px">Reviewing and approving AI-generated language now happens in the <strong>Topics</strong> tab. Use "Generate Jurisdiction-aligned Language" there once relevant sources are identified here.</div>' +
                 '</div>' +
-                '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Verification in progress…</span>' : '') + '</div>';
+                '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Verification in progress…</span>' : '') + '</div>';
+
+            const linkCheckedAt = state.linkCheckAt || '';
+            const linkSummary = state.linkCheckSummary || null;
+            const linkCheckTitle = canVerifyAll ?
+                'Fetch each source\'s web address and confirm the cited section still appears on the page. This makes real network requests and can take a while for jurisdictions with many sources. Use this occasionally to catch dead links, moved pages, or sites that changed their statute text.' :
+                'No sources are configured for this jurisdiction in the selected level. Add a source first.';
+            const linkSummaryText = linkSummary ? _srcLinkSummaryText(linkSummary) : '';
+
+            h += '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
+                '<div style="font-size:0.9em">' +
+                '<strong>Link check:</strong> ' +
+                (linkCheckedAt ? ('last run ' + fmtDate(linkCheckedAt)) : 'no run yet') +
+                (linkSummaryText ? (' &middot; ' + linkSummaryText) : '') +
+                '</div>' +
+                '<div class="d-flex align-items-center" style="gap:6px;margin-top:8px">' +
+                '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(linkCheckTitle) + '" id="link-check-' + safeId + '" ' + ((isLinkChecking || isRunningAll || !canVerifyAll) ? 'disabled ' : '') + 'onclick="_runCheckSourceLinks(\'' + jKey + '\')">' +
+                (isLinkChecking ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Checking…' : '<i class="fa fa-link"></i> Check Source Links') + '</button>' +
+                '<span id="link-check-status-' + safeId + '" style="font-size:0.82em;margin-left:12px;text-align:left"></span>' +
+                '</div>' +
+                '</div>';
+
+            if (state.linkCheckAlert) {
+                const badKeys = Object.keys(state.linkCheckAlert).filter(k => k !== 'ok');
+                const badTotal = badKeys.reduce((n, k) => n + state.linkCheckAlert[k], 0);
+                if (badTotal > 0) {
+                    h += '<div class="alert alert-danger py-2 px-3 mb-2">' +
+                        '<i class="fa fa-exclamation-triangle"></i> <strong>' + badTotal + ' source' + (badTotal === 1 ? '' : 's') + ' need' + (badTotal === 1 ? 's' : '') + ' attention:</strong> ' +
+                        badKeys.map(k => state.linkCheckAlert[k] + ' ' + _srcLinkStatusLabel(k).toLowerCase()).join(', ') + '. ' +
+                        'Flagged sources are marked below — review each one and update or remove it.' +
+                        '<button type="button" class="btn btn-sm btn-outline-secondary float-right" onclick="_srcDismissLinkAlert(\'' + jKey + '\')">Dismiss</button>' +
+                        '</div>';
+                }
+            }
 
             h += '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
                 '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
@@ -5196,7 +5272,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
                 const formId = 'src-' + safeId + '-' + i;
                 const thisSourceRunning = isRunning && runMode === 'source' && runSourceIndex === i;
-                const verifyModeLabel = sessionVerifyMode === 'ai' ? 'Relevance checked by AI' : 'Reviewed manually';
+                const verifyModeLabel = sessionVerifyMode === 'ai' ? 'Auto-matched (not reviewed)' : 'Reviewed manually';
+                const provenanceTitle = sessionVerifyMode === 'ai' ?
+                    'A fast, deterministic keyword/topic match to likely-relevant topics — not an AI model, and not yet reviewed by a human.' :
+                    'Manually reviewed and marked by a person.';
                 const verifiedToday = _isSameDayIso(s.last_verified);
                 const verificationStateLabel = stateKey === 'overdue' ? 'Overdue' :
                     (stateKey === 'stale' ? 'Due soon' :
@@ -5206,13 +5285,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     escapeHtml(verificationStateLabel) +
                     '</span>';
                 const provenanceBadge = sessionVerified ?
-                    '<span class="lp-source-provenance ' + (sessionVerifyMode === 'ai' ? 'ai' : 'manual') + '">' +
+                    '<span class="lp-source-provenance ' + (sessionVerifyMode === 'ai' ? 'ai' : 'manual') + '" title="' + escapeHtml(provenanceTitle) + '">' +
                     escapeHtml(verifyModeLabel) +
                     '</span>' :
                     (storedVerifyMethod === 'manual' && stateKey === 'verified' ?
-                        '<span class="lp-source-provenance manual">Reviewed manually</span>' :
-                        (storedVerifyMethod === 'ai' && stateKey === 'verified' ? '<span class="lp-source-provenance ai">Relevance checked by AI</span>' : ''));
-                const disableVerifySourceButton = isRunningAll || thisSourceRunning || verifiedToday;
+                        '<span class="lp-source-provenance manual" title="Manually reviewed and marked by a person.">Reviewed manually</span>' :
+                        (storedVerifyMethod === 'ai' && stateKey === 'verified' ? '<span class="lp-source-provenance ai" title="A fast, deterministic keyword/topic match to likely-relevant topics — not an AI model, and not yet reviewed by a human.">Auto-matched (not reviewed)</span>' : ''));
+                const linkStatus = String(s.link_status || '').trim();
+                const linkIsBad = linkStatus !== '' && linkStatus !== 'ok';
+                const linkStatusBadge = '<span id="link-badge-' + safeId + '-' + i + '">' + _srcLinkBadgeInnerHtml(s) + '</span>';
+                const disableVerifySourceButton = isRunningAll || isLinkChecking || thisSourceRunning || verifiedToday;
                 const verifySourceButtonTitle = verifiedToday ?
                     'This source was already verified today. Edit the source to clear verification stamps before running another relevance check.' :
                     'Run a fast, no-AI relevance check for only this source, matching it to the topics it likely applies to.';
@@ -5221,7 +5303,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const verifySourceTitle = disableMarkReviewedButton ?
                     'This source is already marked reviewed for today. Edit the source to re-enable manual marking.' :
                     'Mark this source as manually reviewed without running AI relevance checking. Use this only after you personally verify the source.';
-                h += '<div id="source-card-' + safeId + '-' + i + '" class="lp-source-card ' + stateKey + (sourcePanelOpen ? ' source-open' : '') + '">' +
+                h += '<div id="source-card-' + safeId + '-' + i + '" class="lp-source-card ' + stateKey + (linkIsBad ? ' link-bad' : '') + (sourcePanelOpen ? ' source-open' : '') + '">' +
                     '<div class="d-flex align-items-center justify-content-between mb-1" style="gap:8px">' +
                     '<div class="d-flex align-items-center lp-source-toggle" style="gap:8px;flex:1;cursor:pointer" title="Show or hide this source\'s verification results." onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">' +
                     '<i class="fa source-caret fa-caret-right"></i>' +
@@ -5249,14 +5331,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     ' &middot; last change-check: ' + fmtDate(s.last_change_check);
                 if (s.notes) h += ' &middot; ' + escapeHtml(s.notes);
                 if (sourceTopicKeys.length) h += ' &middot; Expected topics: ' + sourceTopicKeys.map(t => '<code>' + escapeHtml(t) + '</code>').join(', ');
-                h += verificationStateBadge + provenanceBadge + '</div></div>' +
+                h += verificationStateBadge + provenanceBadge + linkStatusBadge + '</div></div>' +
                     '<div class="d-flex align-items-center flex-wrap" style="gap:6px;width:100%;justify-content:flex-end">' +
                     '<span id="verify-source-status-' + safeId + '-' + i + '" style="font-size:0.82em;min-width:260px;text-align:right">' +
-                    (thisSourceRunning ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
+                    (thisSourceRunning ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Starting…</span>' : '') +
                     '</span>' +
                     '<button type="button" class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableVerifySourceButton ? 'disabled ' : '') + 'title="' + escapeHtml(verifySourceButtonTitle) + '" ' +
                     'onclick="_runSourceCheck(\'' + jKey + '\',' + i + ')">' +
-                    (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : (verifiedToday ? '<i class="fa fa-check-circle"></i> Verified today' : '<i class="fa fa-robot"></i> Verify source relevance')) + '</button>' +
+                    (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : (verifiedToday ? '<i class="fa fa-check-circle"></i> Verified today' : '<i class="fa fa-search"></i> Verify source relevance')) + '</button>' +
                     '<button type="button" class="btn btn-sm btn-outline-success" ' + (disableMarkReviewedButton ? 'disabled ' : '') + 'title="' + verifySourceTitle + '" ' +
                     'onclick="_srcMarkVerified(\'' + jKey + '\',' + i + ')"><i class="fa fa-check"></i> ' + verifySourceLabel + '</button>' +
                     '<button type="button" class="btn btn-sm btn-outline-primary" title="Review this source\'s citation, URL, notes, and discovery details; reject part or all of it if no longer suitable." ' +
@@ -7031,6 +7113,55 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // this jurisdiction, e.g. Davis-Stirling for CA vs. the nonprofit corporation code
         // elsewhere. Shown read-only in the Context Entry editor so an operator can see why a
         // topic's sources landed where they did without leaving this dialog.
+        //
+        // Where the jurisdiction declares a variant axis, no single framing is the answer: the
+        // governing chapter depends on a property of the association (FL Ch. 718 condo vs 720
+        // HOA), which is only known at document generation. All variants are listed so the
+        // operator sees every body of law in play.
+        const _EC_VARIANT_AXIS_LABELS = {
+            assn_type: 'association type',
+            yr_assn: 'year the association was formed',
+            incorporated: 'incorporated status',
+            num_homes: 'number of homes',
+            budget_annual: 'annual budget',
+            dwelling_type: 'dwelling type',
+        };
+
+        function _ecVariantRangeText(variant) {
+            const min = variant.min_year;
+            const max = variant.max_year;
+            if (min && max) return String(min) + '–' + String(max);
+            if (min) return String(min) + ' or later';
+            if (max) return 'through ' + String(max);
+            return '';
+        }
+
+        function _ecRenderFramingVariants(axis, variants) {
+            const axisLabel = _EC_VARIANT_AXIS_LABELS[axis] || axis;
+            const keys = Object.keys(variants).filter(k => k !== 'default').concat(
+                Object.prototype.hasOwnProperty.call(variants, 'default') ? ['default'] : []
+            );
+
+            const rows = keys.map(key => {
+                const variant = (variants[key] && typeof variants[key] === 'object') ? variants[key] : {};
+                const framing = String(variant.statutory_framing || '').trim() || '(none)';
+                let when;
+                if (key === 'default') {
+                    when = 'all others';
+                } else if (Array.isArray(variant.values) && variant.values.length) {
+                    when = variant.values.join(', ');
+                } else {
+                    when = _ecVariantRangeText(variant) || key;
+                }
+                const unverified = String(variant.verification_status || '') === 'unverified' ?
+                    ' <span class="text-warning" title="Names the right chapter, but its section-level citations are not yet confirmed against a verified source">&#9888; unverified</span>' : '';
+                return '<span style="display:block;margin-left:12px">&bull; <em>' + escapeHtml(when) + '</em> &rarr; ' +
+                    escapeHtml(framing) + unverified + '</span>';
+            }).join('');
+
+            return 'varies by ' + escapeHtml(axisLabel) + rows;
+        }
+
         async function _ecRenderEditorFraming(jKey, topicKey, layer) {
             const el = document.getElementById('ecEditorFramingLabel');
             if (!el) return;
@@ -7042,9 +7173,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     topic_key: topicKey,
                 });
                 const framing = String(result?.context_entry_parameters?.statutory_framing || '').trim();
+                const axis = String(result?.variant_axis || '').trim();
+                const variants = (result && typeof result.variants === 'object' && result.variants) ? result.variants : {};
                 const currentEl = document.getElementById('ecEditorFramingLabel');
                 if (!currentEl) return;
-                currentEl.textContent = framing || '(none)';
+                if (axis && Object.keys(variants).length) {
+                    currentEl.innerHTML = _ecRenderFramingVariants(axis, variants);
+                } else {
+                    currentEl.textContent = framing || '(none)';
+                }
             } catch (e) {
                 const currentEl = document.getElementById('ecEditorFramingLabel');
                 if (currentEl) currentEl.textContent = '(unavailable)';
@@ -7515,6 +7652,141 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
             _srcAccordionState[jKey].checkContext = _normalizeContextKey(value);
             _refreshCheckPanel(jKey);
+        }
+
+        const _LP_LINK_STATUS_LABELS = {
+            ok: 'Link OK',
+            section_missing: 'Section not found on page',
+            bill_not_statute: 'Bill/session law, not statute',
+            blocked: 'Site blocks automated checks',
+            not_found: 'Page not found',
+            unreachable: 'Page unreachable',
+            no_section_token: 'No section number to check',
+            no_url: 'No URL recorded',
+        };
+
+        function _srcLinkStatusLabel(status) {
+            return _LP_LINK_STATUS_LABELS[status] || status;
+        }
+
+        function _srcLinkSummaryText(summary) {
+            const keys = Object.keys(summary || {}).filter(k => summary[k] > 0);
+            if (!keys.length) return '';
+            keys.sort((a, b) => (a === 'ok' ? -1 : b === 'ok' ? 1 : 0));
+            return keys.map(k => summary[k] + ' ' + _srcLinkStatusLabel(k).toLowerCase()).join(', ');
+        }
+
+        function _srcDismissLinkAlert(jKey) {
+            const state = _srcAccordionState[jKey];
+            if (!state) return;
+            state.linkCheckAlert = null;
+            _renderJurisdictionBody(jKey);
+        }
+
+        function _srcTruncate(text, maxLen) {
+            const t = String(text || '');
+            return t.length > maxLen ? t.slice(0, maxLen - 1) + '…' : t;
+        }
+
+        // Shared by the initial row render and by the live per-source patch during a run, so
+        // the badge never has two divergent markup sources to keep in sync.
+        function _srcLinkBadgeInnerHtml(s) {
+            const linkStatus = String(s.link_status || '').trim();
+            if (linkStatus === '') return '';
+            const linkIsBad = linkStatus !== 'ok';
+            return '<span class="lp-link-status-badge' + (linkIsBad ? ' bad' : '') + '" title="' + escapeHtml(String(s.link_status_detail || '')) + (s.link_checked_at ? ' — checked ' + escapeHtml(fmtDateText(s.link_checked_at)) : '') + '">' +
+                (linkIsBad ? '<i class="fa fa-exclamation-triangle"></i> ' : '<i class="fa fa-check"></i> ') +
+                escapeHtml(_srcLinkStatusLabel(linkStatus)) +
+                '</span>';
+        }
+
+        // Updates one source's badge and card highlighting in place, without a full body
+        // re-render, so a long run doesn't collapse any expanded verification-result panels.
+        function _srcPatchSourceLinkBadge(jKey, index, source) {
+            const safeId = _safeId(jKey);
+            const badgeEl = document.getElementById('link-badge-' + safeId + '-' + index);
+            if (badgeEl) badgeEl.innerHTML = _srcLinkBadgeInnerHtml(source);
+            const cardEl = document.getElementById('source-card-' + safeId + '-' + index);
+            if (cardEl) {
+                const status = String(source.link_status || '').trim();
+                cardEl.classList.toggle('link-bad', status !== '' && status !== 'ok');
+            }
+        }
+
+        // Fetches each source's web address and confirms the cited section still appears
+        // (verifyCandidateContainsSection — the same check discovery runs on a new candidate).
+        // One source per request, not a batch: each request can take up to the full fetch
+        // timeout, so per-source calls are what let progress update after every single source
+        // rather than going silent for a whole batch at a time.
+        async function _runCheckSourceLinks(jKey) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const safeId = _safeId(jKey);
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const sources = Array.isArray(state.sources) ? state.sources : [];
+            if (!sources.length || state.linkCheckRunning) return;
+
+            state.linkCheckRunning = true;
+            const btn = document.getElementById('link-check-' + safeId);
+            const status = document.getElementById('link-check-status-' + safeId);
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin verify-spinner"></i> Checking…';
+            }
+
+            const total = sources.length;
+            const summary = {};
+            let checkedAt = '';
+
+            try {
+                for (let i = 0; i < total; i++) {
+                    const citation = _srcTruncate(sources[i] && sources[i].citation, 60) || ('source ' + (i + 1));
+                    if (status) {
+                        status.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Checking ' +
+                            (i + 1) + ' of ' + total + ': ' + escapeHtml(citation) + '…</span>';
+                    }
+
+                    const r = await call('checkSourceLinks', {
+                        jurisdiction: jKey,
+                        layer,
+                        source_indexes: [i],
+                    });
+                    checkedAt = r.checked_at || checkedAt;
+
+                    const res = (r.results || [])[0];
+                    if (res && sources[i]) {
+                        sources[i].link_status = res.status;
+                        sources[i].link_status_detail = res.detail;
+                        sources[i].link_checked_at = checkedAt;
+                        // Mirrors checkSourceLinks() on the backend: a failed screening
+                        // invalidates any prior relevance stamp, since that stamp was
+                        // computed from page text this screening just proved unavailable
+                        // or stale. Without this, "Verified Today"/"Current" stayed stuck
+                        // on a source this same run just flagged as broken.
+                        if (res.status !== 'ok') {
+                            delete sources[i].last_verified;
+                            delete sources[i].last_verified_method;
+                            _clearSessionVerifiedSource(jKey, i);
+                        }
+                        summary[res.status] = (summary[res.status] || 0) + 1;
+                        _srcPatchSourceLinkBadge(jKey, i, sources[i]);
+                    }
+
+                    if (status) {
+                        const tally = _srcLinkSummaryText(summary);
+                        status.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Checked ' +
+                            (i + 1) + ' of ' + total + (tally ? ' — ' + escapeHtml(tally) : '') + '</span>';
+                    }
+                }
+
+                state.linkCheckAt = checkedAt || new Date().toISOString();
+                state.linkCheckSummary = summary;
+                state.linkCheckAlert = summary;
+            } catch (e) {
+                if (status) status.innerHTML = '<span class="text-danger">' + escapeHtml(_friendlyActionError('check_source_links', e.message)) + '</span>';
+            } finally {
+                state.linkCheckRunning = false;
+                _renderJurisdictionBody(jKey);
+            }
         }
 
         async function _loadCheckResults(jKey, openPanel = false) {

@@ -1693,6 +1693,130 @@ function resolveStatutoryFraming(string $jurisdictionKey, string $topicKey, stri
     return $framing !== '' ? $framing : DEFAULT_STATUTORY_FRAMING;
 }
 
+/**
+ * Declared variant axis for a topic in one jurisdiction: { axis, variants, scope }.
+ *
+ * Some jurisdictions govern one topic under entirely different chapters depending on
+ * a property of the ASSOCIATION, not the jurisdiction — Florida cites Chapter 718
+ * (condominiums) or Chapter 720 (homeowners' associations) for nearly every topic,
+ * confirmed empirically: 18 of 32 stored us/fl sources already cite both chapters in
+ * one citation string, which is the single-source-per-topic model failing to hold two
+ * genuinely different bodies of law. This is a distinct axis from a profile TEMPLATE
+ * VARIABLE (which has a value, not a body of law) — the axis says *which profile field
+ * decides*, and each variant supplies the framing that applies when the profile matches.
+ *
+ * Declarations live under jurisdiction_framing[<scope>].topic_variants and resolve
+ * down the same '{country}/{region}' then '{country}' chain as the framing itself:
+ * both the axis and its citations are legal facts about a place, so a topic-level
+ * (place-agnostic) declaration would hand Florida chapter numbers to every other
+ * state. Which field decides is also per-place — FL splits a topic on assn_type
+ * where NC splits the same topic on yr_assn.
+ *
+ * Read-only for now: nothing in discovery, verification, or content storage consults
+ * this yet. It exists so the resolution logic and its display can be built and
+ * checked before any generation-path behavior changes.
+ */
+function resolveTopicVariantAxis(string $jurisdictionKey, string $topicKey): array
+{
+    $catalog = loadContextEntryCatalog();
+    $map = is_array($catalog['jurisdiction_framing'] ?? null) ? $catalog['jurisdiction_framing'] : [];
+
+    $jKey = strtolower(trim($jurisdictionKey));
+    $country = (string)(explode('/', $jKey)[0] ?? '');
+
+    foreach ([$jKey, $country] as $scope) {
+        if ($scope === '' || !is_array($map[$scope] ?? null)) continue;
+        $declared = $map[$scope]['topic_variants'][$topicKey] ?? null;
+        if (!is_array($declared)) continue;
+
+        $axis = trim((string)($declared['axis'] ?? ''));
+        $variants = is_array($declared['variants'] ?? null) ? $declared['variants'] : [];
+        if ($axis === '' || empty($variants)) continue;
+
+        return ['axis' => $axis, 'variants' => $variants, 'scope' => $scope];
+    }
+
+    return ['axis' => '', 'variants' => [], 'scope' => ''];
+}
+
+/**
+ * Which declared variant a profile resolves to for one topic, or 'default' when the
+ * axis isn't declared, the profile value is missing, or nothing matches.
+ *
+ * yr_assn variants are ranges (min_year/max_year, either end optional) because the
+ * discriminating fact is usually "before/after a recodification date," not an exact
+ * year match. Every other axis is resolved by exact value against the variant's
+ * declared 'values' list, so one variant can legitimately answer to several raw
+ * profile values (e.g. assn_type variants some jurisdictions treat identically).
+ */
+function resolveTopicVariantKey(string $jurisdictionKey, string $topicKey, array $profileValues): string
+{
+    $declared = resolveTopicVariantAxis($jurisdictionKey, $topicKey);
+    if ($declared['axis'] === '') {
+        return 'default';
+    }
+
+    $raw = $profileValues[$declared['axis']] ?? null;
+    if ($raw === null || $raw === '') {
+        return 'default';
+    }
+
+    if ($declared['axis'] === 'yr_assn') {
+        $year = (int)$raw;
+        foreach ($declared['variants'] as $key => $variant) {
+            if ($key === 'default' || !is_array($variant)) continue;
+            $min = isset($variant['min_year']) ? (int)$variant['min_year'] : null;
+            $max = isset($variant['max_year']) ? (int)$variant['max_year'] : null;
+            if ($min !== null && $year < $min) continue;
+            if ($max !== null && $year > $max) continue;
+            return (string)$key;
+        }
+        return 'default';
+    }
+
+    $normalized = strtolower(trim((string)$raw));
+    foreach ($declared['variants'] as $key => $variant) {
+        if ($key === 'default' || !is_array($variant)) continue;
+        $values = array_map(static fn($v) => strtolower(trim((string)$v)), (array)($variant['values'] ?? [$key]));
+        if (in_array($normalized, $values, true)) {
+            return (string)$key;
+        }
+    }
+
+    return 'default';
+}
+
+/**
+ * Statutory framing for display given a resolved profile, preferring a matched
+ * variant's framing over the jurisdiction-only resolution.
+ *
+ * Additive only: resolveStatutoryFraming() (used by live discovery) is untouched, so
+ * this has zero effect on any existing discovery, verification, or generation
+ * behavior. It exists solely for the read-only editor display while the variant
+ * mechanism is being proven out.
+ */
+function resolveStatutoryFramingForProfile(string $jurisdictionKey, string $topicKey, string $category, array $profileValues = []): array
+{
+    $base = resolveStatutoryFraming($jurisdictionKey, $topicKey, $category);
+    $declared = resolveTopicVariantAxis($jurisdictionKey, $topicKey);
+
+    if ($declared['axis'] === '') {
+        return ['framing' => $base, 'axis' => '', 'variant_key' => '', 'variants' => [], 'scope' => ''];
+    }
+
+    $variantKey = resolveTopicVariantKey($jurisdictionKey, $topicKey, $profileValues);
+    $variant = is_array($declared['variants'][$variantKey] ?? null) ? $declared['variants'][$variantKey] : [];
+    $variantFraming = trim((string)($variant['statutory_framing'] ?? ''));
+
+    return [
+        'framing' => $variantFraming !== '' ? $variantFraming : $base,
+        'axis' => $declared['axis'],
+        'variant_key' => $variantKey,
+        'variants' => $declared['variants'],
+        'scope' => $declared['scope'],
+    ];
+}
+
 /** Search phrase: jurisdiction + statutory framing + topic-specific terms. */
 function buildSourceSearchQuery(array $jurisdiction, array $topic): string
 {
@@ -8861,6 +8985,10 @@ switch ($action) {
                 }));
             }
 
+            // No profile exists in the admin context, so report the whole declared axis
+            // rather than one resolved variant.
+            $variantAxis = resolveTopicVariantAxis($jKey, $topicKey);
+
             jsonExit([
                 'ok' => true,
                 'topic_key' => $topicKey,
@@ -8871,6 +8999,9 @@ switch ($action) {
                 'topic_override' => $explicitOverride,
                 'has_topic_override_values' => !empty($explicitOverride),
                 'curated_search_terms' => $curatedSearchTerms,
+                'variant_axis' => $variantAxis['axis'],
+                'variant_scope' => $variantAxis['scope'],
+                'variants' => $variantAxis['variants'],
             ]);
         }
 
