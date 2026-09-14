@@ -1,0 +1,731 @@
+<?php
+
+/**
+ * Loads the declared jurisdiction regime registry and reports how the stored corpus lines
+ * up against it.
+ *
+ * Why a declared registry rather than inference: counting distinct chapters in stored
+ * citations cannot tell "this state has one unified act" apart from "we only ever collected
+ * sources for one of its several acts". us/nv and us/az look identical by that measure —
+ * both almost entirely single-regime — but Nevada's NRS 116 genuinely covers every
+ * association type, while Arizona simply has zero condominium sources. One needs no
+ * multiplication and the other has a silent coverage hole. Only a declaration separates them.
+ *
+ * Usage:
+ *   php docs_factory/utilities/regime_registry.php --report
+ *   php docs_factory/utilities/regime_registry.php --report --jurisdictions=us/az,us/va
+ *   php docs_factory/utilities/regime_registry.php --validate
+ */
+
+require_once __DIR__ . '/legal_maint.php';
+require_once __DIR__ . '/citation_regimes.php';
+
+function regimeRegistryPath(): string
+{
+    return systemBase() . '/jurisdiction_regimes.json';
+}
+
+function loadRegimeRegistry(): array
+{
+    $path = regimeRegistryPath();
+    if (!is_file($path)) return [];
+    $data = json_decode((string)file_get_contents($path), true);
+    return is_array($data['jurisdictions'] ?? null) ? $data['jurisdictions'] : [];
+}
+
+/** Declared regimes for a jurisdiction, excluding overlays. */
+function declaredRegimes(string $jKey): array
+{
+    $entry = loadRegimeRegistry()[$jKey] ?? [];
+    return is_array($entry['regimes'] ?? null) ? $entry['regimes'] : [];
+}
+
+/**
+ * Every declared regime a citation touches.
+ *
+ * Prefixes are tested longest-first, not in declaration order, because acts nest as strings:
+ * "35-8A-315" starts with both "35-8A" and "35-8", and "38-33.3-308" starts with both
+ * "38-33.3" and "38-33". Shortest-match-wins would file every Uniform Condominium Act
+ * citation under the superseded act it replaced.
+ *
+ * Returns every match rather than the first, so a citation naming sections from two acts is
+ * reported as ambiguous instead of being silently filed under whichever was declared first.
+ * Virginia needs this: 55.1-1805 and 55.1-1959 are different acts in one title.
+ *
+ * @return string[] sorted, unique regime keys
+ */
+/**
+ * Numeric span from a citation range, or null.
+ *
+ * Accepts either dash: models emit both "4000-6150" and "4000–6150", and
+ * `citationSectionSignature()` treats them differently — the en-dash form splits into two
+ * section tokens while the hyphen form becomes a single token that looks like a section
+ * number. Neither is usable as a range, so it is parsed here instead.
+ */
+function regimeParseCitationRange(string $citation): ?array
+{
+    // The section symbol may be repeated on the upper bound ("Civil Code §4000-§4795"), and
+    // requiring digits immediately after the dash silently fails to parse that form.
+    if (!preg_match('/(\d+(?:\.\d+)?)\s*[-\x{2010}-\x{2015}]\s*§?\s*(\d+(?:\.\d+)?)/u', $citation, $m)) return null;
+
+    $min = (float)$m[1];
+    $max = (float)$m[2];
+    return $min <= $max ? ['min' => $min, 'max' => $max] : null;
+}
+
+/**
+ * True when a section token falls inside a declared numeric range.
+ *
+ * Restricted to purely numeric tokens. Codes like North Carolina's "47F-3-102" carry meaning
+ * in their segments, and reducing one to its leading number would place it in ranges it has
+ * nothing to do with.
+ */
+function regimeSectionInRange(string $section, array $range): bool
+{
+    if (!preg_match('/^\d+(?:\.\d+)?$/', $section)) return false;
+
+    $value = (float)$section;
+    return $value >= (float)($range['min'] ?? 0) && $value <= (float)($range['max'] ?? 0);
+}
+
+function matchDeclaredRegimes(string $jKey, string $citation): array
+{
+    $regimes = declaredRegimes($jKey);
+
+    $prefixMap = [];
+    foreach ($regimes as $regime) {
+        foreach ((array)($regime['match']['section_prefixes'] ?? []) as $prefix) {
+            $prefixMap[(string)$prefix] = (string)$regime['key'];
+        }
+    }
+    uksort($prefixMap, static fn($a, $b) => strlen($b) <=> strlen($a));
+
+    $hits = [];
+    foreach (citationSectionSignature($citation) as $section) {
+        foreach ($prefixMap as $prefix => $key) {
+            if (str_starts_with($section, $prefix)) {
+                $hits[$key] = true;
+                break;
+            }
+        }
+
+        // Flat-numbered codes have no shared prefix: California's Davis-Stirling Act spans
+        // Civil Code 4000-6150, where 4200 and 6150 have no common leading string.
+        foreach ($regimes as $regime) {
+            foreach ((array)($regime['match']['section_ranges'] ?? []) as $range) {
+                if (regimeSectionInRange($section, (array)$range)) $hits[(string)$regime['key']] = true;
+            }
+        }
+    }
+
+    $chapters = citationRegimeKeys($citation);
+    foreach ($regimes as $regime) {
+        foreach ((array)($regime['match']['chapters'] ?? []) as $chapter) {
+            if (in_array((string)$chapter, $chapters, true)) $hits[(string)$regime['key']] = true;
+        }
+    }
+
+    $hits = array_keys($hits);
+    sort($hits);
+    return $hits;
+}
+
+/** Single regime for a citation, or '' when it matches none or several. */
+function matchDeclaredRegime(string $jKey, string $citation): string
+{
+    $hits = matchDeclaredRegimes($jKey, $citation);
+    return count($hits) === 1 ? $hits[0] : '';
+}
+
+/**
+ * Every evidence record declared for a jurisdiction, from the jurisdiction itself and from
+ * each regime and overlay, tagged with where it came from.
+ */
+function regimeEvidenceRecords(string $jKey): array
+{
+    $entry = loadRegimeRegistry()[$jKey] ?? [];
+    if (!$entry) return [];
+
+    $out = [];
+    foreach ((array)($entry['evidence'] ?? []) as $e) {
+        $out[] = ['owner' => 'jurisdiction', 'evidence' => $e];
+    }
+    foreach (['regimes', 'overlays'] as $bucket) {
+        foreach ((array)($entry[$bucket] ?? []) as $item) {
+            foreach ((array)($item['evidence'] ?? []) as $e) {
+                $out[] = ['owner' => rtrim($bucket, 's') . ':' . (string)($item['key'] ?? '?'), 'evidence' => $e];
+            }
+        }
+    }
+
+    return $out;
+}
+
+/** Claims that carry no evidence and therefore cannot be health-checked. */
+function regimeUnevidencedClaims(string $jKey): array
+{
+    $entry = loadRegimeRegistry()[$jKey] ?? [];
+    $out = [];
+    foreach (['regimes', 'overlays'] as $bucket) {
+        foreach ((array)($entry[$bucket] ?? []) as $item) {
+            if (empty($item['evidence'])) $out[] = rtrim($bucket, 's') . ':' . (string)($item['key'] ?? '?');
+        }
+    }
+    return $out;
+}
+
+/** Quotes are compared after normalisation because statute sites vary in quoting and spacing. */
+function regimeNormalizeForQuote(string $text): string
+{
+    $text = str_replace(["\u{2018}", "\u{2019}", "\u{201C}", "\u{201D}", "\u{2013}", "\u{2014}", "\u{00A0}"], ["'", "'", '"', '"', '-', '-', ' '], $text);
+    return strtolower(trim((string)preg_replace('/\s+/', ' ', $text)));
+}
+
+/**
+ * Section-symbol tolerance for hand-written evidence records.
+ *
+ * `verifyCandidateContainsSection()` returns nothing for "Ala. Code 35-20-1" but works for
+ * "Ala. Code § 35-20-1". Evidence records are written by hand, the requirement is invisible,
+ * and the failure presents as "the law has changed" rather than as a malformed citation.
+ */
+function regimeAuthorityVariants(string $authority): array
+{
+    $authority = trim($authority);
+    if ($authority === '') return [];
+
+    $variants = [$authority];
+    if (!str_contains($authority, '§') && preg_match('/^(\D*?)(\d.*)$/u', $authority, $m)) {
+        $variants[] = rtrim($m[1]) . ' § ' . $m[2];
+    }
+
+    return $variants;
+}
+
+/**
+ * Drops empty query parameters from a URL.
+ *
+ * Models emit URLs like `...?lawCode=CIV&=&sectionNum=4200`; the stray `&=&` makes the page
+ * unreadable, and the failure then presents as "the law may have changed" rather than as a
+ * malformed link. Same tolerance rationale as the section symbol.
+ */
+function regimeNormalizeUrl(string $url): string
+{
+    $parts = parse_url($url);
+    if (!$parts || empty($parts['query'])) return $url;
+
+    // Operate on the raw query string: parse_str() silently discards an empty parameter, so
+    // comparing parsed counts would report no change and hand back the broken URL.
+    $segments = array_filter(explode('&', (string)$parts['query']), static fn($s) => $s !== '' && !str_starts_with($s, '='));
+    $query = implode('&', $segments);
+    if ($query === (string)$parts['query']) return $url;
+
+    $rebuilt = (string)($parts['scheme'] ?? 'https') . '://' . (string)($parts['host'] ?? '') . (string)($parts['path'] ?? '');
+    return $query === '' ? $rebuilt : $rebuilt . '?' . $query;
+}
+
+/**
+ * Checks one evidence record against live statute text.
+ *
+ * Prefers the section-anchored excerpt over the whole page: on several statute sites a
+ * chapter URL returns a table of contents rather than the text, and a raw-page search then
+ * reports a confident false negative.
+ */
+function checkRegimeEvidence(array $evidence): array
+{
+    $url = trim((string)($evidence['url'] ?? ''));
+    $quote = trim((string)($evidence['quote'] ?? ''));
+    $authority = trim((string)($evidence['authority'] ?? ''));
+
+    if ($url === '' || $quote === '') {
+        return ['status' => 'incomplete', 'detail' => 'evidence record needs both url and quote'];
+    }
+
+    $normalizedUrl = regimeNormalizeUrl($url);
+    $urlWasRepaired = $normalizedUrl !== $url;
+    $url = $normalizedUrl;
+
+    $needle = regimeNormalizeForQuote($quote);
+
+    // The section-anchored excerpt is authoritative and is checked first. Preferring whichever
+    // text is LONGER gets this backwards: on client-rendered sites the page shell is larger
+    // than the excerpt while containing none of the statute, which reports a confident false
+    // "law has changed".
+    $excerpt = '';
+    foreach (regimeAuthorityVariants($authority) as $variant) {
+        $verify = verifyCandidateContainsSection($url, $variant);
+        $candidate = (string)($verify['excerpt'] ?? '');
+        if ($candidate === '') continue;
+        $excerpt = $candidate;
+        if (str_contains(regimeNormalizeForQuote($candidate), $needle)) {
+            return ['status' => 'ok', 'detail' => 'quote present in section text' . ($urlWasRepaired ? ' (empty URL parameters dropped)' : '')];
+        }
+    }
+
+    $ctx = stream_context_create([
+        'http' => ['header' => "User-Agent: Mozilla/5.0\r\n", 'timeout' => 40],
+        'ssl' => ['verify_peer' => false, 'verify_peer_name' => false],
+    ]);
+    $raw = @file_get_contents($url, false, $ctx);
+    if ($raw === false && $excerpt === '') {
+        return ['status' => 'unreachable', 'detail' => 'could not fetch ' . $url];
+    }
+
+    $page = regimeNormalizeForQuote(html_entity_decode(strip_tags((string)$raw), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    if (str_contains($page, $needle)) {
+        return ['status' => 'ok', 'detail' => 'quote present on page' . ($urlWasRepaired ? ' (empty URL parameters dropped)' : '')];
+    }
+
+    if ($excerpt !== '') {
+        return ['status' => 'quote_missing', 'detail' => 'section text retrieved but quote absent; the law or the page may have changed'];
+    }
+
+    if (strlen($page) < 2000) {
+        return ['status' => 'inconclusive', 'detail' => 'no section text and page only ' . strlen($page) . ' chars; likely a table of contents'];
+    }
+
+    return ['status' => 'quote_missing', 'detail' => 'quote no longer appears; the law or the page may have changed'];
+}
+
+/**
+ * Re-verifies every evidence-backed claim against live statute text.
+ *
+ * Runnable on any jurisdiction at any time, including one with no registry entry, which is
+ * reported as needing bootstrap rather than as an error. Statutes change, so a claim verified
+ * once is not verified forever; this is the mechanism that notices.
+ */
+function regimeHealthCheck(array $only = []): int
+{
+    $registry = loadRegimeRegistry();
+    $base = systemBase();
+
+    $jurisdictions = $only;
+    if (!$jurisdictions) {
+        foreach (glob($base . '/jurisdictions/*/*/rules.json') as $p) {
+            $j = dirname(substr($p, strlen($base . '/jurisdictions/')));
+            if (!str_ends_with($j, '/default')) $jurisdictions[] = $j;
+        }
+        $jurisdictions = array_values(array_unique(array_merge($jurisdictions, array_keys($registry))));
+        sort($jurisdictions);
+    }
+
+    $broken = 0;
+    $unevidenced = 0;
+    $needBootstrap = [];
+
+    foreach ($jurisdictions as $jKey) {
+        $entry = $registry[$jKey] ?? null;
+
+        if (!$entry) {
+            $needBootstrap[] = $jKey;
+            printf("\n%-8s NO REGISTRY ENTRY — needs bootstrap\n", $jKey);
+            continue;
+        }
+
+        printf("\n%-8s %s%s\n", $jKey, (string)($entry['label'] ?? ''), empty($entry['verified']) ? '  [UNVERIFIED]' : '  [verified]');
+
+        $records = regimeEvidenceRecords($jKey);
+        foreach ($records as $record) {
+            $result = checkRegimeEvidence($record['evidence']);
+            $mark = ['ok' => ' OK ', 'quote_missing' => 'FAIL', 'unreachable' => 'WARN', 'inconclusive' => 'WARN', 'incomplete' => 'WARN'][$result['status']] ?? '????';
+            if ($result['status'] === 'quote_missing') $broken++;
+            printf("  [%s] %-24s %-14s %s\n", $mark, $record['owner'], (string)($record['evidence']['authority'] ?? ''), $result['detail']);
+        }
+
+        $missing = regimeUnevidencedClaims($jKey);
+        if ($missing) {
+            $unevidenced += count($missing);
+            printf("  [ -- ] %d claim(s) with no evidence: %s\n", count($missing), implode(', ', $missing));
+        }
+        if (!$records && !$missing) echo "  no claims declared\n";
+    }
+
+    echo "\n" . str_repeat('-', 78) . "\n";
+    printf("%d broken, %d unevidenced, %d needing bootstrap.\n", $broken, $unevidenced, count($needBootstrap));
+    if ($needBootstrap) printf("Needs bootstrap: %s\n", implode(', ', $needBootstrap));
+    if ($unevidenced) echo "Unevidenced claims are assertions nobody has checked. Attach an evidence block\n(authority + url + quote) so a law change is detected automatically.\n";
+
+    return $broken ? 1 : 0;
+}
+
+/**
+ * Structural validation of the registry, aimed at the mistakes a human editing it will
+ * actually make. The expensive one is a match rule whose format is simply wrong: the first
+ * draft of this registry used chapter keys for Arizona and North Carolina, which matched
+ * nothing at all, and the registry still looked perfectly well-formed. Any rule that matches
+ * zero stored sections is therefore reported as an error rather than assumed to be a gap in
+ * the corpus.
+ */
+function validateRegimeRegistry(): int
+{
+    $registry = loadRegimeRegistry();
+    if (!$registry) {
+        fwrite(STDERR, "No registry at " . regimeRegistryPath() . "\n");
+        return 1;
+    }
+
+    $base = systemBase();
+    $errors = [];
+    $warnings = [];
+
+    foreach ($registry as $jKey => $entry) {
+        $where = "[$jKey]";
+
+        $model = (string)($entry['model'] ?? '');
+        if (!in_array($model, ['unified', 'parallel'], true)) {
+            $errors[] = "$where model must be 'unified' or 'parallel', found '" . $model . "'";
+        }
+        if (!array_key_exists('verified', $entry)) {
+            $errors[] = "$where missing 'verified' flag";
+        } elseif (empty($entry['verified'])) {
+            $warnings[] = "$where is UNVERIFIED — do not rediscover against it";
+        }
+
+        $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+        $corpusSections = [];
+        if (is_file($path)) {
+            $rules = json_decode((string)file_get_contents($path), true) ?? [];
+            foreach (($rules['sources'] ?? []) as $s) {
+                if (!is_array($s)) continue;
+                foreach (citationSectionSignature((string)($s['citation'] ?? '')) as $sec) {
+                    $corpusSections[] = $sec;
+                }
+                foreach (citationRegimeKeys((string)($s['citation'] ?? '')) as $ch) {
+                    $corpusChapters[$jKey][$ch] = true;
+                }
+            }
+        }
+
+        $seenKeys = [];
+        $seenPrefixes = [];
+        $prefixHits = [];
+        $regimes = is_array($entry['regimes'] ?? null) ? $entry['regimes'] : [];
+        if (!$regimes) $errors[] = "$where declares no regimes";
+
+        foreach ($regimes as $regime) {
+            $key = (string)($regime['key'] ?? '');
+            if ($key === '') {
+                $errors[] = "$where a regime has no key";
+                continue;
+            }
+            if (isset($seenKeys[$key])) $errors[] = "$where duplicate regime key '$key'";
+            $seenKeys[$key] = true;
+
+            if (trim((string)($regime['label'] ?? '')) === '') $warnings[] = "$where/$key has no label";
+            if (trim((string)($regime['applies_when'] ?? '')) === '') $warnings[] = "$where/$key has no applies_when";
+
+            // Empty qualifier text means regime-qualified discovery cannot ask for this
+            // regime, which silently reduces it to whatever the unqualified search drifts to.
+            if (trim((string)($regime['qualifier'] ?? '')) === '') {
+                $warnings[] = "$where/$key has no qualifier text — cannot be used for qualified discovery";
+            }
+
+            $prefixes = (array)($regime['match']['section_prefixes'] ?? []);
+            $chapters = (array)($regime['match']['chapters'] ?? []);
+            $ranges = (array)($regime['match']['section_ranges'] ?? []);
+            if (!$prefixes && !$chapters && !$ranges) {
+                $errors[] = "$where/$key has no match rule (needs section_prefixes, section_ranges or chapters)";
+            }
+
+            foreach ($ranges as $range) {
+                $range = (array)$range;
+                if (!isset($range['min'], $range['max']) || (float)$range['min'] > (float)$range['max']) {
+                    $errors[] = "$where/$key has a malformed section_range (needs numeric min <= max)";
+                    continue;
+                }
+                if ($corpusSections) {
+                    $hits = 0;
+                    foreach ($corpusSections as $sec) {
+                        if (regimeSectionInRange($sec, $range)) $hits++;
+                    }
+                    if ($hits === 0) {
+                        $warnings[] = sprintf("$where/$key range %s-%s matches no stored section", (string)$range['min'], (string)$range['max']);
+                    }
+                }
+            }
+
+            foreach ($prefixes as $prefix) {
+                $prefix = (string)$prefix;
+                if (isset($seenPrefixes[$prefix])) {
+                    $errors[] = "$where prefix '$prefix' claimed by both '{$seenPrefixes[$prefix]}' and '$key'";
+                }
+                $seenPrefixes[$prefix] = $key;
+
+                if ($corpusSections) {
+                    $hits = 0;
+                    foreach ($corpusSections as $sec) {
+                        if (str_starts_with($sec, $prefix)) $hits++;
+                    }
+                    $prefixHits[$prefix] = $hits;
+                }
+            }
+
+            foreach ($chapters as $chapter) {
+                if (!empty($corpusChapters[$jKey]) && !isset($corpusChapters[$jKey][(string)$chapter])) {
+                    $warnings[] = "$where/$key chapter '$chapter' matches no stored citation";
+                }
+            }
+        }
+
+        foreach ((array)($entry['overlays'] ?? []) as $overlay) {
+            $oKey = (string)($overlay['key'] ?? '');
+            if ($oKey !== '' && isset($seenKeys[$oKey])) {
+                $errors[] = "$where overlay '$oKey' collides with a regime key of the same name";
+            }
+        }
+
+        foreach ((array)($entry['axes'] ?? []) as $axis) {
+            if (!in_array((string)$axis, ['association_type', 'vintage', 'incorporation', 'num_homes', 'budget_annual'], true)) {
+                $warnings[] = "$where unrecognised axis '" . (string)$axis . "'";
+            }
+        }
+
+        // A prefix matching nothing is ambiguous on its own: it means either the match rule
+        // is written in the wrong format, or the regime is simply not represented in the
+        // corpus yet. Those are opposite problems and must not be conflated, which is the
+        // whole reason this registry exists. When EVERY prefix in a jurisdiction matches
+        // nothing the rules are mis-specified, so that is an error; when some match and
+        // others do not, the others are coverage gaps and --report is where they belong.
+        if ($prefixHits && max($prefixHits) === 0) {
+            $errors[] = "$where NO declared prefix matches any stored section — match rules are probably in the wrong format (corpus sample: "
+                . implode(', ', array_slice(array_unique($corpusSections), 0, 3)) . ')';
+        } else {
+            foreach ($prefixHits as $prefix => $hits) {
+                if ($hits === 0) {
+                    $warnings[] = "$where prefix '$prefix' matches no stored section — expected if that regime has no sources yet, see --report";
+                }
+            }
+        }
+    }
+
+    foreach ($warnings as $w) echo "WARN   $w\n";
+    foreach ($errors as $e) echo "ERROR  $e\n";
+    printf("\n%d error(s), %d warning(s) across %d jurisdiction(s).\n", count($errors), count($warnings), count($registry));
+
+    return $errors ? 1 : 0;
+}
+
+/**
+ * Decides whether a jurisdiction's regime structure can be ratified without a human.
+ *
+ * Deliberately ignores the model's self-reported confidence, which was measured against real
+ * runs and found not to discriminate: one California run returned 0.90-0.92 on four citations
+ * that were all unreachable, while the run that produced three good citations reported
+ * 0.80-0.90. Confidence only carried signal at the low end, so a threshold on it would have
+ * auto-approved the bad run.
+ *
+ * What is used instead is corroboration that can be re-checked at any time: every claim
+ * carries evidence, every quote is present in the live statute right now, every citation is
+ * on an official host, and the probes did not contradict each other about the act's extent.
+ * Those are facts about the world rather than the model's opinion of itself.
+ */
+function regimeAutoRatifyPolicy(): array
+{
+    global $regime_auto_ratify;
+    return is_array($regime_auto_ratify ?? null) ? $regime_auto_ratify : [
+        'min_confidence' => 0.75,
+        'require_evidence' => true,
+        'require_official_host' => true,
+        'block_on_range_disagreement' => true,
+    ];
+}
+
+function regimeAutoRatifyAssessment(string $jKey, array $entry): array
+{
+    $policy = regimeAutoRatifyPolicy();
+    $blockers = [];
+    $checked = 0;
+
+    $claims = [];
+    foreach ((array)($entry['regimes'] ?? []) as $regime) {
+        $claims[] = ['what' => 'regime:' . (string)($regime['key'] ?? '?'), 'node' => $regime];
+    }
+    foreach ((array)($entry['overlays'] ?? []) as $overlay) {
+        $claims[] = ['what' => 'overlay:' . (string)($overlay['key'] ?? '?'), 'node' => $overlay];
+    }
+    if (!$claims) $blockers[] = 'declares no regimes';
+
+    foreach ($claims as $claim) {
+        $node = (array)$claim['node'];
+        $evidence = (array)($node['evidence'] ?? []);
+
+        // Only AI-proposed claims carry a confidence; a hand-authored claim never had one and
+        // is governed by corroboration alone rather than by a score it was never given.
+        if (array_key_exists('bootstrap_confidence', $node)) {
+            $confidence = (float)$node['bootstrap_confidence'];
+            if ($confidence < (float)$policy['min_confidence']) {
+                $blockers[] = sprintf('%s confidence %.2f is below the %.2f threshold', $claim['what'], $confidence, (float)$policy['min_confidence']);
+            }
+        }
+
+        if (!$evidence) {
+            if (!empty($policy['require_evidence'])) $blockers[] = $claim['what'] . ' has no evidence';
+            continue;
+        }
+        if (!empty($node['range_disagreement']) && !empty($policy['block_on_range_disagreement'])) {
+            $blockers[] = $claim['what'] . ' has an unresolved range disagreement';
+        }
+
+        foreach ($evidence as $record) {
+            $record = (array)$record;
+            $host = (string)(parse_url((string)($record['url'] ?? ''), PHP_URL_HOST) ?: '');
+            if (!empty($policy['require_official_host']) && !sourceDiscoveryIsLikelyOfficialHost($host)) {
+                $blockers[] = $claim['what'] . ' cites a non-official host (' . ($host ?: 'no host') . ')';
+            }
+
+            $result = checkRegimeEvidence($record);
+            $checked++;
+            if (($result['status'] ?? '') !== 'ok') {
+                $blockers[] = $claim['what'] . ' evidence does not currently verify (' . (string)($result['status'] ?? '?') . ')';
+            }
+        }
+    }
+
+    return [
+        'eligible' => !$blockers,
+        'blockers' => $blockers,
+        'evidence_checked' => $checked,
+    ];
+}
+
+/**
+ * Ratifies every jurisdiction that corroborates, and REVOKES any auto-ratified jurisdiction
+ * that has since stopped corroborating.
+ *
+ * Revocation matters more than promotion: `verified` gates spending and gates qualifier text
+ * reaching the model, so an auto decision has to be able to undo itself when the law moves
+ * under it. A human ratification is never revoked automatically.
+ */
+function regimeAutoRatify(array $only, bool $apply): int
+{
+    $path = regimeRegistryPath();
+    $document = json_decode((string)file_get_contents($path), true);
+    $promoted = $revoked = $blocked = $untouched = 0;
+
+    foreach (($document['jurisdictions'] ?? []) as $jKey => $entry) {
+        if ($only && !in_array($jKey, $only, true)) continue;
+
+        $assessment = regimeAutoRatifyAssessment($jKey, (array)$entry);
+        $by = (string)($entry['verified_by'] ?? '');
+        $isVerified = !empty($entry['verified']);
+
+        if ($assessment['eligible'] && !$isVerified) {
+            printf("PROMOTE  %-8s all %d evidence record(s) verify against official sources\n", $jKey, (int)$assessment['evidence_checked']);
+            $document['jurisdictions'][$jKey]['verified'] = true;
+            $document['jurisdictions'][$jKey]['verified_by'] = 'auto:corroborated';
+            $document['jurisdictions'][$jKey]['verified_on'] = date('c');
+            $promoted++;
+            continue;
+        }
+
+        if (!$assessment['eligible'] && $isVerified && str_starts_with($by, 'auto:')) {
+            printf("REVOKE   %-8s no longer corroborates: %s\n", $jKey, implode('; ', array_slice($assessment['blockers'], 0, 2)));
+            $document['jurisdictions'][$jKey]['verified'] = false;
+            $document['jurisdictions'][$jKey]['verified_by'] = 'auto:revoked';
+            $document['jurisdictions'][$jKey]['verified_on'] = date('c');
+            $revoked++;
+            continue;
+        }
+
+        if (!$assessment['eligible'] && !$isVerified) {
+            printf("BLOCKED  %-8s %s\n", $jKey, implode('; ', array_slice($assessment['blockers'], 0, 3)));
+            $blocked++;
+            continue;
+        }
+
+        $untouched++;
+    }
+
+    printf("\n%d promoted, %d revoked, %d blocked, %d unchanged.\n", $promoted, $revoked, $blocked, $untouched);
+
+    if (!$apply) {
+        echo "Dry run. Re-run with --apply to write these decisions.\n";
+        return 0;
+    }
+
+    file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+    echo "Written. Human ratification (verified_by other than auto:*) is never overridden here.\n";
+    return 0;
+}
+
+$args = array_slice($argv, 1);
+
+$only = [];
+foreach ($args as $arg) {
+    if (str_starts_with($arg, '--jurisdictions=')) {
+        $only = array_values(array_filter(array_map('trim', explode(',', substr($arg, 16)))));
+    }
+}
+
+if (in_array('--auto-ratify', $args, true)) {
+    exit(regimeAutoRatify($only, in_array('--apply', $args, true)));
+}
+
+if (in_array('--health', $args, true)) {
+    exit(regimeHealthCheck($only));
+}
+
+if (in_array('--validate', $args, true)) {
+    exit(validateRegimeRegistry());
+}
+
+if (!in_array('--report', $args, true)) {
+    return;
+}
+
+$registry = loadRegimeRegistry();
+if (!$registry) {
+    fwrite(STDERR, "No registry at " . regimeRegistryPath() . "\n");
+    exit(1);
+}
+
+$base = systemBase();
+$unverified = [];
+$totalGaps = 0;
+
+foreach ($registry as $jKey => $entry) {
+    if ($only && !in_array($jKey, $only, true)) continue;
+    if (empty($entry['verified'])) $unverified[] = $jKey;
+
+    $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+    $rules = is_file($path) ? (json_decode((string)file_get_contents($path), true) ?? []) : [];
+    $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+
+    $perRegime = [];
+    foreach (declaredRegimes($jKey) as $r) $perRegime[(string)$r['key']] = 0;
+    $ambiguous = 0;
+    $unmatched = 0;
+
+    foreach ($sources as $s) {
+        if (!is_array($s)) continue;
+        $matched = matchDeclaredRegimes($jKey, (string)($s['citation'] ?? ''));
+
+        if (count($matched) > 1) {
+            // More than one declared act in one citation is the schema-pressure case: it
+            // cannot be tagged to a single regime and must be rediscovered per regime.
+            $ambiguous++;
+        } elseif (count($matched) === 1) {
+            $perRegime[$matched[0]]++;
+        } else {
+            $unmatched++;
+        }
+    }
+
+    printf("\n%-8s %-38s model=%s%s\n", $jKey, (string)($entry['label'] ?? ''), (string)($entry['model'] ?? '?'), empty($entry['verified']) ? '  [UNVERIFIED]' : '');
+    foreach (declaredRegimes($jKey) as $regime) {
+        $key = (string)$regime['key'];
+        $n = $perRegime[$key] ?? 0;
+        $flag = $n === 0 ? '  <-- NO SOURCES' : '';
+        if ($n === 0) $totalGaps++;
+        printf("   %-22s %4d  %s%s\n", $key, $n, (string)($regime['citation_prefix'] ?? ''), $flag);
+    }
+    if ($ambiguous) printf("   %-22s %4d  spans several declared acts, needs per-regime rediscovery\n", '(ambiguous)', $ambiguous);
+    if ($unmatched) printf("   %-22s %4d  matches no declared regime, check registry or citation\n", '(unmatched)', $unmatched);
+}
+
+echo "\n" . str_repeat('-', 78) . "\n";
+printf("Declared regimes with zero sources: %d\n", $totalGaps);
+if ($unverified) {
+    printf("UNVERIFIED jurisdictions (%d): %s\n", count($unverified), implode(', ', $unverified));
+    echo "Set \"verified\": true per jurisdiction once a qualified reviewer confirms the acts,\n";
+    echo "effective dates and boundaries. Nothing should be rediscovered against an unverified entry.\n";
+}

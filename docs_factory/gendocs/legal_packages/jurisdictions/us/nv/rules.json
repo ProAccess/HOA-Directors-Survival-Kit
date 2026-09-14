@@ -1,13 +1,13 @@
 {
     "jurisdiction": "us/nv",
-    "jurisdiction_label": "United States — Nevada",
+    "jurisdiction_label": "United States \u2014 Nevada",
     "version": "0.2",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-08-30",
+    "last_verified": "2026-09-10",
     "next_review_due": "",
     "sources": [
         {
-            "citation": "NRS §§ 116.3103, 116.31031, 116.31034, 116.4117",
+            "citation": "NRS \u00a7\u00a7 116.3103, 116.31031, 116.31034, 116.4117",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "2026-08-30T14:10:34-07:00",
             "last_change_check": "2026-08-30T14:10:34-07:00",
@@ -22,10 +22,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "582a8658ed4bc90067bae848883a267366ba1c201e6a2c05c144f082aadd1206"
         },
         {
-            "citation": "NRS §§ 116.3115, 116.31151, 116.31152, 116.4109",
+            "citation": "NRS \u00a7\u00a7 116.3115, 116.31151, 116.31152, 116.4109",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "2026-08-30T14:10:34-07:00",
             "last_change_check": "2026-08-30T14:10:34-07:00",
@@ -40,10 +44,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "5476712e20da879aca87e2721ebb6ac0a5ebf3c99cac34325a977273c8a010ec"
         },
         {
-            "citation": "NRS §§ 116.3103, 116.31085",
+            "citation": "NRS \u00a7\u00a7 116.3103, 116.31085",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "2026-08-30T14:10:34-07:00",
             "last_change_check": "2026-08-30T14:10:34-07:00",
@@ -63,10 +71,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "7898dff3e33659ea314d63c88148af75f0e10d7ecde5e9694d829eec08fe2243"
         },
         {
-            "citation": "NRS §§ 116.31151, 116.4109, 116.4117",
+            "citation": "NRS \u00a7\u00a7 116.31151, 116.4109, 116.4117",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "2026-08-30T14:10:34-07:00",
             "last_change_check": "2026-08-30T14:10:34-07:00",
@@ -80,10 +92,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "830d5820a2550d8627da1ba2066ecad865cd59da8bc05e4bfaf29c3ab3e3765d"
         },
         {
-            "citation": "NRS §§ 116.31034, 116.3108, 116.31083",
+            "citation": "NRS \u00a7\u00a7 116.31034, 116.3108, 116.31083",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "2026-08-30T14:10:34-07:00",
             "last_change_check": "2026-08-30T14:10:34-07:00",
@@ -100,10 +116,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "63604b46ca912e0fcaf114b093927e2557f1d23592d4454f563668f4685da321"
         },
         {
-            "citation": "NRS §§ 116.31031, 116.4117, 116.31184",
+            "citation": "NRS \u00a7\u00a7 116.31031, 116.4117, 116.31184",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "2026-08-30T14:10:34-07:00",
             "last_change_check": "2026-08-30T14:10:34-07:00",
@@ -119,10 +139,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "fdefe83d0d293caa1157c8ee26194938fdf59b3617528ddaea828efdf4f9cb40"
         },
         {
-            "citation": "NRS §§ 116.3108, 116.31083, 116.31085",
+            "citation": "NRS \u00a7\u00a7 116.3108, 116.31083, 116.31085",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "2026-08-30T14:10:34-07:00",
             "last_change_check": "2026-08-30T14:10:34-07:00",
@@ -139,10 +163,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "f3b99fa1d52d5571054395cf4860db6b287875ec92b985b29c4e701df00f1908"
         },
         {
-            "citation": "NRS §§ 116.31151, 116.31152, 116.3115",
+            "citation": "NRS \u00a7\u00a7 116.31151, 116.31152, 116.3115",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "2026-08-30T14:10:34-07:00",
             "last_change_check": "2026-08-30T14:10:34-07:00",
@@ -157,10 +185,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "d3e3f1367c893b00689b8b3e99d478fd78748109958276f6048589191b4b2022"
         },
         {
-            "citation": "NRS §§ 116.31031, 116.4117",
+            "citation": "NRS \u00a7\u00a7 116.31031, 116.4117",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html | https://www.leg.state.nv.us/NRS/NRS-117.html",
             "last_verified": "2026-08-30T14:10:34-07:00",
             "last_change_check": "2026-08-30T14:10:34-07:00",
@@ -174,16 +206,20 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "93abea6bed2393b420af9474b96944a51f80005d1385ed60eb6abd3b52dea270"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.3115 (Assessments for common expenses; installments; liability of units' owners), and Nev. Rev. Stat. § 116.31151 (Annual distribution of operating and reserve budgets or summaries; ratification by units' owners), Nevada Uniform Common-Interest Ownership Act, NRS ch. 116",
+            "citation": "Nev. Rev. Stat. \u00a7 116.3115 (Assessments for common expenses; installments; liability of units' owners), and Nev. Rev. Stat. \u00a7 116.31151 (Annual distribution of operating and reserve budgets or summaries; ratification by units' owners), Nevada Uniform Common-Interest Ownership Act, NRS ch. 116",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec3115",
             "last_verified": "",
             "last_change_check": "",
             "last_verified_method": "",
             "content_hash": "",
-            "notes": "NRS 116.3115 governs the purpose and levying of common-expense assessments by Nevada common-interest community associations, and NRS 116.31151 sets the schedule and manner for distributing budget/assessment information to unit owners (30–60 days before the fiscal year, with a ratification meeting), which together supply the statutory assessment and notice requirements.",
+            "notes": "NRS 116.3115 governs the purpose and levying of common-expense assessments by Nevada common-interest community associations, and NRS 116.31151 sets the schedule and manner for distributing budget/assessment information to unit owners (30\u201360 days before the fiscal year, with a ratification meeting), which together supply the statutory assessment and notice requirements.",
             "topic_keys": [
                 "assessments/general_and_notices",
                 "assessments/regular_assessment_procedures",
@@ -192,10 +228,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "5476712e20da879aca87e2721ebb6ac0a5ebf3c99cac34325a977273c8a010ec"
         },
         {
-            "citation": "Nev. Rev. Stat. §§ 116.3115 (Assessments for common expenses) and 116.31151 (Annual distribution of operating and reserve budgets; ratification of budget), Uniform Common-Interest Ownership Act, NRS Chapter 116",
+            "citation": "Nev. Rev. Stat. \u00a7\u00a7 116.3115 (Assessments for common expenses) and 116.31151 (Annual distribution of operating and reserve budgets; ratification of budget), Uniform Common-Interest Ownership Act, NRS Chapter 116",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html",
             "last_verified": "",
             "last_change_check": "",
@@ -208,10 +248,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "5476712e20da879aca87e2721ebb6ac0a5ebf3c99cac34325a977273c8a010ec"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.3101 (Uniform Common-Interest Ownership Act — Organization of unit-owners' association)",
+            "citation": "Nev. Rev. Stat. \u00a7 116.3101 (Uniform Common-Interest Ownership Act \u2014 Organization of unit-owners' association)",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec3101",
             "last_verified": "",
             "last_change_check": "",
@@ -225,7 +269,11 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "05dd5a69f34a48683ca99968947ff88e4e53caefa4eba49a13f6e88e52599526"
         },
         {
             "citation": "Nev. Rev. Stat. ch. 116 (Common-Interest Ownership Act), esp. NRS 116.1104 (provisions of chapter may not be varied by agreement), NRS 116.1206 (provisions of governing documents in violation of chapter deemed to conform by operation of law), NRS 116.3102 (association powers, subject to the declaration), and NRS 116.31065 (association rules must be consistent with the governing documents)",
@@ -241,10 +289,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "26a01a3dd08f423c107e8aefb747162f142450189448c3f7e2ef60db62205575"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.4109 (Resale of unit; required disclosures and resale package), together with Nev. Rev. Stat. § 116.41095 (required form of statement in resale package)",
+            "citation": "Nev. Rev. Stat. \u00a7 116.4109 (Resale of unit; required disclosures and resale package), together with Nev. Rev. Stat. \u00a7 116.41095 (required form of statement in resale package)",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec4109",
             "last_verified": "",
             "last_change_check": "",
@@ -257,10 +309,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "3e92acab9bbe6a7097abe931c365d31c19ca387b28cba0c95443041f3ac0c4f9"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.31034 (Election of members of executive board; secret written ballots mailed to each unit's owner with two envelopes; return, counting and retention of ballots)",
+            "citation": "Nev. Rev. Stat. \u00a7 116.31034 (Election of members of executive board; secret written ballots mailed to each unit's owner with two envelopes; return, counting and retention of ballots)",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec31034",
             "last_verified": "",
             "last_change_check": "",
@@ -276,10 +332,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "8ba14500b538e17da9c56a3a762ef846d946003648f19c0e4d19e86cb8864e84"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.3109 (Quorum), with related election procedures at Nev. Rev. Stat. § 116.31034 (Election of members of executive board) and § 116.311 (Voting; proxies and absentee ballots), Nevada Uniform Common-Interest Ownership Act, NRS Chapter 116",
+            "citation": "Nev. Rev. Stat. \u00a7 116.3109 (Quorum), with related election procedures at Nev. Rev. Stat. \u00a7 116.31034 (Election of members of executive board) and \u00a7 116.311 (Voting; proxies and absentee ballots), Nevada Uniform Common-Interest Ownership Act, NRS Chapter 116",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec3109",
             "last_verified": "",
             "last_change_check": "2026-09-10T16:33:57-07:00",
@@ -301,10 +361,14 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T16:33:57-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "5b811afa59fb94b76caf0dd88859f949aaa115f14b601cb0375c1f48c2358605"
         },
         {
-            "citation": "Nev. Rev. Stat. §§ 38.300–38.360 (Mediation and Arbitration of Certain Claims Relating to Residential Property), particularly NRS 38.310 (prerequisite to civil action) and NRS 38.320 (written claim submitted to the Real Estate Division)",
+            "citation": "Nev. Rev. Stat. \u00a7\u00a7 38.300\u201338.360 (Mediation and Arbitration of Certain Claims Relating to Residential Property), particularly NRS 38.310 (prerequisite to civil action) and NRS 38.320 (written claim submitted to the Real Estate Division)",
             "url": "https://www.leg.state.nv.us/NRS/NRS-038.html#NRS038Sec310",
             "last_verified": "",
             "last_change_check": "",
@@ -318,10 +382,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "427bbb29e870b79937981e1e3f7ea4cdfbbfd91fdb364c2828d3ed5c41ed613a"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.31031 (Power of units' owners' association to impose fines and other sanctions for violations of governing documents); see also Nev. Rev. Stat. § 116.31085 (right to attend and speak at hearings held in executive session)",
+            "citation": "Nev. Rev. Stat. \u00a7 116.31031 (Power of units' owners' association to impose fines and other sanctions for violations of governing documents); see also Nev. Rev. Stat. \u00a7 116.31085 (right to attend and speak at hearings held in executive session)",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec31031",
             "last_verified": "",
             "last_change_check": "",
@@ -336,7 +404,11 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "ece20671e01c1864b9f93a1373da303b92ea27c8e92e49e85392e7d6e3a041b0"
         },
         {
             "citation": "Nev. Rev. Stat. ch. 116 (Common-Interest Ownership Act), esp. NRS 116.1104 (provisions of chapter may not be varied by agreement), NRS 116.1206 (provisions of declaration, bylaws or other governing documents that violate the chapter are deemed to conform by operation of law), and NRS 116.31065 (rules must be consistent with the declaration, bylaws and other governing documents)",
@@ -352,7 +424,11 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "f2ec4d6d50e5a4a1f424aef55d8e7a05d54b945da5f9a3f4724ebd6b366d21be"
         },
         {
             "citation": "Nev. Rev. Stat. ch. 116 (Common-Interest Ownership (Uniform Act)), esp. NRS 116.3101 (organization of unit-owners' association as a profit or nonprofit corporation, association, LLC, or partnership), NRS 116.3102 (powers of the association, including adopting rules, imposing assessments and, per NRS 116.31031, fines), and NRS 116.1206 (provisions of governing documents conflicting with chapter deemed conformed)",
@@ -361,39 +437,47 @@
             "last_change_check": "",
             "last_verified_method": "",
             "content_hash": "",
-            "notes": "Nevada's version of UCIOA is the controlling statute: it requires the HOA to exist as a business entity (typically a nonprofit corporation) while simultaneously granting it governmental-style powers (rulemaking, assessments/taxation-like levies, fines, due-process hearings), and it subordinates governing documents to the statute — the core of quasi-government status.",
+            "notes": "Nevada's version of UCIOA is the controlling statute: it requires the HOA to exist as a business entity (typically a nonprofit corporation) while simultaneously granting it governmental-style powers (rulemaking, assessments/taxation-like levies, fines, due-process hearings), and it subordinates governing documents to the statute \u2014 the core of quasi-government status.",
             "topic_keys": [
                 "corp_structure/quasi_government"
             ],
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "9dae104c0eab8f45740b6d22f1bd0f48f91b472bea7e684b93a4656632497378"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.31175 (Maintenance and availability of books, records and other papers of association; disclosure required), together with Nev. Rev. Stat. § 116.31151 (annual distribution of operating and reserve budget summaries) and Nev. Rev. Stat. § 116.31083–.31084 (executive board meeting notice and disclosure of financial interests)",
+            "citation": "Nev. Rev. Stat. \u00a7 116.31175 (Maintenance and availability of books, records and other papers of association; disclosure required), together with Nev. Rev. Stat. \u00a7 116.31151 (annual distribution of operating and reserve budget summaries) and Nev. Rev. Stat. \u00a7 116.31083\u2013.31084 (executive board meeting notice and disclosure of financial interests)",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec31175",
             "last_verified": "",
             "last_change_check": "",
             "last_verified_method": "",
             "content_hash": "",
-            "notes": "Nevada's Common-Interest Ownership Act (NRS Chapter 116) governs HOA disclosure duties: § 116.31175 sets deadlines for providing association books and records requested by unit owners and requires disclosure of certain information; § 116.31151 requires annual distribution of the operating and reserve budget summaries; §§ 116.31083–.31084 require board meeting notices and conflict-of-interest disclosures. Resale disclosure (NRS 116.4103–.4109) is excluded per the topic scope.",
+            "notes": "Nevada's Common-Interest Ownership Act (NRS Chapter 116) governs HOA disclosure duties: \u00a7 116.31175 sets deadlines for providing association books and records requested by unit owners and requires disclosure of certain information; \u00a7 116.31151 requires annual distribution of the operating and reserve budget summaries; \u00a7\u00a7 116.31083\u2013.31084 require board meeting notices and conflict-of-interest disclosures. Resale disclosure (NRS 116.4103\u2013.4109) is excluded per the topic scope.",
             "topic_keys": [
                 "disclosures/general_disclosures"
             ],
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "7434b7fd33ce269a548cef04493b63bb94a769f7a3ed84ec89061f7040025897"
         },
         {
-            "citation": "Nev. Rev. Stat. §§ 116.3115 (Assessments for common expenses) and 116.31151 (Annual distribution of operating and reserve budgets; ratification of budget), Nevada Uniform Common-Interest Ownership Act, NRS ch. 116",
+            "citation": "Nev. Rev. Stat. \u00a7\u00a7 116.3115 (Assessments for common expenses) and 116.31151 (Annual distribution of operating and reserve budgets; ratification of budget), Nevada Uniform Common-Interest Ownership Act, NRS ch. 116",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec31151",
             "last_verified": "",
             "last_change_check": "",
             "last_verified_method": "",
             "content_hash": "",
-            "notes": "NRS 116.3115 grants the association authority to levy annual assessments for common expenses based on an adopted budget and allocated per the declaration; NRS 116.31151 sets the annual budget process, requiring distribution of the proposed operating and reserve budgets (or summaries) to owners within 60 days after adoption and a ratification meeting 14–30 days later, with the budget deemed ratified unless rejected by a majority of all owners (or a greater number required by the declaration). Nevada's statute imposes no general fixed percentage cap on regular assessment increases, so any cap or member-vote trigger comes from the declaration; verify the governing documents.",
+            "notes": "NRS 116.3115 grants the association authority to levy annual assessments for common expenses based on an adopted budget and allocated per the declaration; NRS 116.31151 sets the annual budget process, requiring distribution of the proposed operating and reserve budgets (or summaries) to owners within 60 days after adoption and a ratification meeting 14\u201330 days later, with the budget deemed ratified unless rejected by a majority of all owners (or a greater number required by the declaration). Nevada's statute imposes no general fixed percentage cap on regular assessment increases, so any cap or member-vote trigger comes from the declaration; verify the governing documents.",
             "topic_keys": [
                 "assessments/regular_assessment_procedures",
                 "disclosures/general_disclosures"
@@ -401,7 +485,11 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "5476712e20da879aca87e2721ebb6ac0a5ebf3c99cac34325a977273c8a010ec"
         },
         {
             "citation": "Nev. Rev. Stat. ch. 116 (Common-Interest Ownership Act), esp. NRS 116.1104 (provisions of chapter may not be varied by agreement), NRS 116.037 (definition of \"governing documents\"), NRS 116.3106 (bylaws), and NRS 116.31065 (rules must not conflict with the chapter or the association's governing documents)",
@@ -417,26 +505,34 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "d0b520ebece5c708909f7bfc2416945de0ce03a5bef326419e99a8fc05cc327e"
         },
         {
-            "citation": "Nev. Rev. Stat. ch. 116 (Common-Interest Ownership (Uniform Act)), esp. NRS 116.3101 (organization of unit-owners' association as nonprofit/nonstock corporation, association, LLC or partnership), NRS 116.3102 (powers of association, including adopting bylaws and rules, levying assessments, imposing fines, and instituting litigation), NRS 116.1104 (provisions of chapter may not be varied by agreement), and NRS 116.600–116.630 (Commission for Common-Interest Communities and Condominium Hotels; Ombudsman; Real Estate Division regulation)",
+            "citation": "Nev. Rev. Stat. ch. 116 (Common-Interest Ownership (Uniform Act)), esp. NRS 116.3101 (organization of unit-owners' association as nonprofit/nonstock corporation, association, LLC or partnership), NRS 116.3102 (powers of association, including adopting bylaws and rules, levying assessments, imposing fines, and instituting litigation), NRS 116.1104 (provisions of chapter may not be varied by agreement), and NRS 116.600\u2013116.630 (Commission for Common-Interest Communities and Condominium Hotels; Ombudsman; Real Estate Division regulation)",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html",
             "last_verified": "",
             "last_change_check": "",
             "last_verified_method": "",
             "content_hash": "",
-            "notes": "NRS Chapter 116 is Nevada's controlling statute for common-interest communities. It simultaneously requires the association to exist as a business entity (NRS 116.3101) and grants it governmental-style powers—rulemaking, taxation-like assessments, fines and enforcement (NRS 116.3102, 116.31031)—while subjecting it to state administrative oversight and due-process-like procedures, which is the core of the quasi-government question. NRS 116.1104 makes these obligations non-waivable, and the declaration/bylaws/rules hierarchy is set by NRS 116.2103 and 116.3106.",
+            "notes": "NRS Chapter 116 is Nevada's controlling statute for common-interest communities. It simultaneously requires the association to exist as a business entity (NRS 116.3101) and grants it governmental-style powers\u2014rulemaking, taxation-like assessments, fines and enforcement (NRS 116.3102, 116.31031)\u2014while subjecting it to state administrative oversight and due-process-like procedures, which is the core of the quasi-government question. NRS 116.1104 makes these obligations non-waivable, and the declaration/bylaws/rules hierarchy is set by NRS 116.2103 and 116.3106.",
             "topic_keys": [
                 "corp_structure/quasi_government"
             ],
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "d1d4132fee0e97cb2385ef14f4661f2c3f8efbd7c3e002a8565a3cd4ff2fad91"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.2103 (Construction and validity of declaration and bylaws) (\"In the event of a conflict between the provisions of the declaration and the bylaws, the declaration prevails except to the extent the declaration is inconsistent with this chapter.\"); see also Nev. Rev. Stat. §§ 116.1104 (provisions of chapter may not be varied by agreement), 116.1206 (provisions in conflict with chapter deemed conformed), 116.31065 (rules must be reasonable and consistent with governing documents)",
+            "citation": "Nev. Rev. Stat. \u00a7 116.2103 (Construction and validity of declaration and bylaws) (\"In the event of a conflict between the provisions of the declaration and the bylaws, the declaration prevails except to the extent the declaration is inconsistent with this chapter.\"); see also Nev. Rev. Stat. \u00a7\u00a7 116.1104 (provisions of chapter may not be varied by agreement), 116.1206 (provisions in conflict with chapter deemed conformed), 116.31065 (rules must be reasonable and consistent with governing documents)",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec2103",
             "last_verified": "",
             "last_change_check": "",
@@ -449,10 +545,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "e7c002305c5d35b28013c4fd7a959732c890ace5efc74096dc448ad91ce1b533"
         },
         {
-            "citation": "Nev. Rev. Stat. §§ 116.3101–116.3102 (Nevada Common-Interest Ownership Act) (organization of unit-owners' association as a corporation, association, LLC, or partnership; enumerated association powers including adopting/enforcing rules, levying assessments, imposing fines, and regulating common elements); see also NRS 116.31031 (fines), NRS 116.31083 (open meetings), NRS 116.31175 (books and records)",
+            "citation": "Nev. Rev. Stat. \u00a7\u00a7 116.3101\u2013116.3102 (Nevada Common-Interest Ownership Act) (organization of unit-owners' association as a corporation, association, LLC, or partnership; enumerated association powers including adopting/enforcing rules, levying assessments, imposing fines, and regulating common elements); see also NRS 116.31031 (fines), NRS 116.31083 (open meetings), NRS 116.31175 (books and records)",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html",
             "last_verified": "",
             "last_change_check": "",
@@ -465,10 +565,14 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "9dae104c0eab8f45740b6d22f1bd0f48f91b472bea7e684b93a4656632497378"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.1206 (provisions of governing documents that violate NRS Chapter 116 are deemed to conform by operation of law); see also Nev. Rev. Stat. §§ 116.1104, 116.31065",
+            "citation": "Nev. Rev. Stat. \u00a7 116.1206 (provisions of governing documents that violate NRS Chapter 116 are deemed to conform by operation of law); see also Nev. Rev. Stat. \u00a7\u00a7 116.1104, 116.31065",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec1206",
             "last_verified": "",
             "last_change_check": "",
@@ -481,42 +585,54 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "d4a3edf18a73472634452fe524c91742bb87029fddb2cb4a2d7773d9b21cafdf"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.3102 (Powers of unit-owners' association); see also Nev. Rev. Stat. § 116.3101 (Organization of unit-owners' association) and § 116.31035 (Publications: political and legislative activities)",
+            "citation": "Nev. Rev. Stat. \u00a7 116.3102 (Powers of unit-owners' association); see also Nev. Rev. Stat. \u00a7 116.3101 (Organization of unit-owners' association) and \u00a7 116.31035 (Publications: political and legislative activities)",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html",
             "last_verified": "",
             "last_change_check": "",
             "last_verified_method": "",
             "content_hash": "",
-            "notes": "NRS Chapter 116 (Nevada's Uniform Common-Interest Ownership Act) requires the association to be organized as a legal entity (typically a nonprofit corporation) while granting it governmental-like powers — adopting and enforcing rules, levying assessments, imposing fines after notice and hearing, and regulating common elements — which creates the dual business/mini-government status; NAC Chapter 116 and the Real Estate Division/CIC Commission provide administrative oversight.",
+            "notes": "NRS Chapter 116 (Nevada's Uniform Common-Interest Ownership Act) requires the association to be organized as a legal entity (typically a nonprofit corporation) while granting it governmental-like powers \u2014 adopting and enforcing rules, levying assessments, imposing fines after notice and hearing, and regulating common elements \u2014 which creates the dual business/mini-government status; NAC Chapter 116 and the Real Estate Division/CIC Commission provide administrative oversight.",
             "topic_keys": [
                 "corp_structure/quasi_government"
             ],
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "03021f05b87f095b94c17b7332f6cd310b9080e2e7d85096a702e4053626a818"
         },
         {
-            "citation": "Nev. Rev. Stat. §§ 116.3101–116.3102 (organization and powers of unit-owners' association)",
+            "citation": "Nev. Rev. Stat. \u00a7\u00a7 116.3101\u2013116.3102 (organization and powers of unit-owners' association)",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec3102",
             "last_verified": "",
             "last_change_check": "",
             "last_verified_method": "",
             "content_hash": "",
-            "notes": "NRS 116.3101 requires the association to be organized as a corporation, association, LLC or partnership (business entity form), while NRS 116.3102 grants governmental-style powers: adopting and enforcing bylaws and rules, levying assessments, imposing fines, and regulating common elements — the statutory basis for HOAs' dual business/quasi-government character in Nevada.",
+            "notes": "NRS 116.3101 requires the association to be organized as a corporation, association, LLC or partnership (business entity form), while NRS 116.3102 grants governmental-style powers: adopting and enforcing bylaws and rules, levying assessments, imposing fines, and regulating common elements \u2014 the statutory basis for HOAs' dual business/quasi-government character in Nevada.",
             "topic_keys": [
                 "corp_structure/quasi_government"
             ],
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "ce34459c29639e159e507f1e1e9c3a2c5baeca987b67daa976453df4351504b1"
         },
         {
-            "citation": "Nev. Rev. Stat. §§ 116.31175 and 116.31151 (Nevada Uniform Common-Interest Ownership Act)",
+            "citation": "Nev. Rev. Stat. \u00a7\u00a7 116.31175 and 116.31151 (Nevada Uniform Common-Interest Ownership Act)",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html",
             "last_verified": "",
             "last_change_check": "",
@@ -529,16 +645,20 @@
             "admission_status": "",
             "discovery_confidence": null,
             "discovered_at": "",
-            "topic_discovery": []
+            "topic_discovery": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "7434b7fd33ce269a548cef04493b63bb94a769f7a3ed84ec89061f7040025897"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.31152 — Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division; use of money credited against residential construction tax for upkeep of park facilities and related improvements identified in study",
+            "citation": "Nev. Rev. Stat. \u00a7 116.31152 \u2014 Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division; use of money credited against residential construction tax for upkeep of park facilities and related improvements identified in study",
             "url": "https://www.leg.state.nv.us/nrs/nrs-116.html#NRS116Sec31152",
             "last_verified": "2026-09-10T15:15:52-07:00",
             "last_change_check": "2026-09-10T19:06:53-07:00",
             "last_verified_method": "",
             "content_hash": "cdcdacf8bf57044aa7c66ef85d1ff3f82af71a03d548ee2c97f730910c538ce8",
-            "notes": "Nevada Legislature's official NRS Chapter 116 (Common-Interest Ownership (Uniform Act)) page, anchored to Sec. 31152. Retrieved text of the section requires the executive board to, at least once every 5 years, cause a study of reserves to be conducted covering repair, replacement and restoration of major components of the common elements and other portions the association must maintain; at least annually review the study results to determine sufficiency of reserves; and at least annually adjust the funding plan. The study must generally be conducted by a person holding a permit under NRS Chapter 116A, with an exception for communities of 20 or fewer units in counties under 55,000 population; a summary must be submitted to the Division within 45 days after the board adopts the results. Implementing regulations adding to the required scope appear at NAC 116.425–116.435 (https://www.leg.state.nv.us/nac/nac-116.html), but NRS 116.31152 is the single most directly applicable authority on mandatory reserve study frequency and scope. Note: leg.state.nv.us publishes NRS by chapter page with per-section anchors; no standalone per-section official URL exists.",
+            "notes": "Nevada Legislature's official NRS Chapter 116 (Common-Interest Ownership (Uniform Act)) page, anchored to Sec. 31152. Retrieved text of the section requires the executive board to, at least once every 5 years, cause a study of reserves to be conducted covering repair, replacement and restoration of major components of the common elements and other portions the association must maintain; at least annually review the study results to determine sufficiency of reserves; and at least annually adjust the funding plan. The study must generally be conducted by a person holding a permit under NRS Chapter 116A, with an exception for communities of 20 or fewer units in counties under 55,000 population; a summary must be submitted to the Division within 45 days after the board adopts the results. Implementing regulations adding to the required scope appear at NAC 116.425\u2013116.435 (https://www.leg.state.nv.us/nac/nac-116.html), but NRS 116.31152 is the single most directly applicable authority on mandatory reserve study frequency and scope. Note: leg.state.nv.us publishes NRS by chapter page with per-section anchors; no standalone per-section official URL exists.",
             "topic_keys": [
                 "reserves/study_requirement"
             ],
@@ -554,10 +674,14 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T19:06:53-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "cdcdacf8bf57044aa7c66ef85d1ff3f82af71a03d548ee2c97f730910c538ce8"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.31152 — Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division; use of money credited against residential construction tax for upkeep of park facilities and related improvements identified in study.",
+            "citation": "Nev. Rev. Stat. \u00a7 116.31152 \u2014 Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division; use of money credited against residential construction tax for upkeep of park facilities and related improvements identified in study.",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec31152",
             "last_verified": "2026-09-10T16:31:50-07:00",
             "last_change_check": "2026-09-10T23:31:40-07:00",
@@ -579,16 +703,20 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T23:31:40-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "cdcdacf8bf57044aa7c66ef85d1ff3f82af71a03d548ee2c97f730910c538ce8"
         },
         {
-            "citation": "Nev. Rev. Stat. § 82.221",
+            "citation": "Nev. Rev. Stat. \u00a7 82.221",
             "url": "https://www.leg.state.nv.us/nrs/nrs-082.html#NRS082Sec221",
             "last_verified": "2026-09-10T19:04:47-07:00",
             "last_change_check": "2026-09-10T19:04:47-07:00",
             "last_verified_method": "",
             "content_hash": "3697365f6a3494288a4839a88a2cf2943a33edfc73d4e7ec72599485867ad096",
-            "notes": "NRS Chapter 82 governs Nevada nonprofit corporations, the entity form typically used by Nevada HOAs. NRS 82.221 sets the director/officer standard: directors and officers shall exercise their powers in good faith and with a view to the interests of the corporation, and are entitled to rely on information and opinions from officers, employees, committees, counsel, and public accountants as specified. Common-interest community HOAs are separately governed by NRS Chapter 116, but the director standard of care itself is codified in NRS 82.221; NRS 116.3103 also incorporates the ordinary-and-reasonable care/business judgment concept for common-interest community executive boards. The official Nevada Legislature chapter page displays the full text of § 82.221.",
+            "notes": "NRS Chapter 82 governs Nevada nonprofit corporations, the entity form typically used by Nevada HOAs. NRS 82.221 sets the director/officer standard: directors and officers shall exercise their powers in good faith and with a view to the interests of the corporation, and are entitled to rely on information and opinions from officers, employees, committees, counsel, and public accountants as specified. Common-interest community HOAs are separately governed by NRS Chapter 116, but the director standard of care itself is codified in NRS 82.221; NRS 116.3103 also incorporates the ordinary-and-reasonable care/business judgment concept for common-interest community executive boards. The official Nevada Legislature chapter page displays the full text of \u00a7 82.221.",
             "topic_keys": [
                 "fiduciary/standard_of_care"
             ],
@@ -604,16 +732,20 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T19:04:47-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "3697365f6a3494288a4839a88a2cf2943a33edfc73d4e7ec72599485867ad096"
         },
         {
-            "citation": "Nev. Rev. Stat. § 82.221",
+            "citation": "Nev. Rev. Stat. \u00a7 82.221",
             "url": "https://www.leg.state.nv.us/division/legal/lawlibrary/nrs/NRS-082.html#NRS082Sec221",
             "last_verified": "2026-09-10T19:05:40-07:00",
             "last_change_check": "2026-09-10T19:05:40-07:00",
             "last_verified_method": "",
             "content_hash": "3697365f6a3494288a4839a88a2cf2943a33edfc73d4e7ec72599485867ad096",
-            "notes": "NRS 82.221 (Nonprofit Corporations chapter) governs directors' and officers' exercise of powers and performance of duties, including entitlement to rely in good faith on information, opinions, reports, books of account, or statements prepared by officers/employees reasonably believed to be reliable and competent, legal counsel, public accountants, or other qualified persons, and committees — with the limitation that reliance is not warranted if the director/officer has knowledge that would render such reliance unwarranted. This is the informed-decisions/due-diligence provision for Nevada nonprofit corporations, which typically encompasses HOAs organized as nonprofits (HOA-specific provisions appear in NRS Chapter 116, but the fiduciary reliance-on-experts standard for the nonprofit entity itself is in NRS 82.221).",
+            "notes": "NRS 82.221 (Nonprofit Corporations chapter) governs directors' and officers' exercise of powers and performance of duties, including entitlement to rely in good faith on information, opinions, reports, books of account, or statements prepared by officers/employees reasonably believed to be reliable and competent, legal counsel, public accountants, or other qualified persons, and committees \u2014 with the limitation that reliance is not warranted if the director/officer has knowledge that would render such reliance unwarranted. This is the informed-decisions/due-diligence provision for Nevada nonprofit corporations, which typically encompasses HOAs organized as nonprofits (HOA-specific provisions appear in NRS Chapter 116, but the fiduciary reliance-on-experts standard for the nonprofit entity itself is in NRS 82.221).",
             "topic_keys": [
                 "fiduciary/due_diligence"
             ],
@@ -629,10 +761,14 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T19:05:40-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "3697365f6a3494288a4839a88a2cf2943a33edfc73d4e7ec72599485867ad096"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.31083",
+            "citation": "Nev. Rev. Stat. \u00a7 116.31083",
             "url": "https://www.leg.state.nv.us/nrs/nrs-116.html",
             "last_verified": "2026-09-10T19:08:08-07:00",
             "last_change_check": "2026-09-10T23:35:23-07:00",
@@ -654,10 +790,14 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T23:35:23-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "ee430a82b7b05220d9c3d4cda7db851fe006c98409706717b44ab3338c09cbb3"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.2111 (Alterations of units; access to units)",
+            "citation": "Nev. Rev. Stat. \u00a7 116.2111 (Alterations of units; access to units)",
             "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec2111",
             "last_verified": "2026-09-10T19:25:32-07:00",
             "last_change_check": "2026-09-10T19:25:32-07:00",
@@ -679,10 +819,14 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T19:25:32-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "e42af0e91fac3c8b8d4030b70bb8cc4be198054fd7585d8f67eb33565d5ee18e"
         },
         {
-            "citation": "Nevada Revised Statutes § 116.3103 — Power of executive board to act on behalf of association; members and officers are fiduciaries; duty of care; application of business-judgment rule and conflict of interest rules; limitations on power",
+            "citation": "Nevada Revised Statutes \u00a7 116.3103 \u2014 Power of executive board to act on behalf of association; members and officers are fiduciaries; duty of care; application of business-judgment rule and conflict of interest rules; limitations on power",
             "url": "https://www.leg.state.nv.us/nrs/nrs-116.html",
             "last_verified": "2026-09-10T19:40:50-07:00",
             "last_change_check": "2026-09-10T19:40:50-07:00",
@@ -704,10 +848,14 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T19:40:50-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "577712d67c935b364388cea816c3bb44bdfb9b5e225666b80f570f01ed40ff7c"
         },
         {
-            "citation": "Nevada Revised Statutes § 116.31152 — Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
+            "citation": "Nevada Revised Statutes \u00a7 116.31152 \u2014 Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
             "url": "https://red.nv.gov/uploadedfiles/rednvgov/Content/CIC/Manual/CIC_Manual.pdf",
             "last_verified": "2026-09-10T19:42:44-07:00",
             "last_change_check": "2026-09-10T19:42:44-07:00",
@@ -729,16 +877,20 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T19:42:44-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "0ebd8aca742b53fb5f7f516d636a9f28e5705e4a4511e6bc26df44c18105acc8"
         },
         {
-            "citation": "Nev. Rev. Stat. § 116.2111 (NRS Chapter 116 — Common-Interest Ownership (Uniform Act))",
+            "citation": "Nev. Rev. Stat. \u00a7 116.2111 (NRS Chapter 116 \u2014 Common-Interest Ownership (Uniform Act))",
             "url": "https://www.leg.state.nv.us/nrs/nrs-116.html",
             "last_verified": "2026-09-10T19:46:19-07:00",
             "last_change_check": "2026-09-10T19:46:19-07:00",
             "last_verified_method": "",
             "content_hash": "e42af0e91fac3c8b8d4030b70bb8cc4be198054fd7585d8f67eb33565d5ee18e",
-            "notes": "NRS § 116.2111, titled 'Alterations of units; access to units,' is the primary statutory provision governing architectural approval authority for Nevada HOAs under NRS Chapter 116 (Common-Interest Ownership (Uniform Act)). It restricts associations from unreasonably withholding approval for certain unit alterations (e.g., accessibility improvements, security additions, energy systems) and sets the framework within which an association's architectural review authority must operate. Broader association rulemaking authority — including the power to adopt and enforce design guidelines and require prior written approval for exterior modifications — flows from NRS § 116.3102 (powers of the association) and the community's CC&Rs, but § 116.2111 is the specific statutory provision most directly regulating the scope and limits of architectural/alteration approval authority. The section-specific URL above is from Justia's 2025 Nevada Revised Statutes. The Nevada Legislature's official chapter index is at https://www.leg.state.nv.us/nrs/nrs-116.html.",
+            "notes": "NRS \u00a7 116.2111, titled 'Alterations of units; access to units,' is the primary statutory provision governing architectural approval authority for Nevada HOAs under NRS Chapter 116 (Common-Interest Ownership (Uniform Act)). It restricts associations from unreasonably withholding approval for certain unit alterations (e.g., accessibility improvements, security additions, energy systems) and sets the framework within which an association's architectural review authority must operate. Broader association rulemaking authority \u2014 including the power to adopt and enforce design guidelines and require prior written approval for exterior modifications \u2014 flows from NRS \u00a7 116.3102 (powers of the association) and the community's CC&Rs, but \u00a7 116.2111 is the specific statutory provision most directly regulating the scope and limits of architectural/alteration approval authority. The section-specific URL above is from Justia's 2025 Nevada Revised Statutes. The Nevada Legislature's official chapter index is at https://www.leg.state.nv.us/nrs/nrs-116.html.",
             "topic_keys": [
                 "architectural/approval_authority"
             ],
@@ -754,7 +906,11 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T19:46:19-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "e42af0e91fac3c8b8d4030b70bb8cc4be198054fd7585d8f67eb33565d5ee18e"
         },
         {
             "citation": "NRS 82.221 - Directors and officers: Exercise of powers and performance of duties; personal liability",
@@ -779,7 +935,11 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T20:40:57-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "3697365f6a3494288a4839a88a2cf2943a33edfc73d4e7ec72599485867ad096"
         },
         {
             "citation": "NRS 116.31152 - Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
@@ -804,7 +964,11 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T20:41:31-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "cdcdacf8bf57044aa7c66ef85d1ff3f82af71a03d548ee2c97f730910c538ce8"
         },
         {
             "citation": "NRS 116.3108(3)",
@@ -829,7 +993,11 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T20:41:40-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "0488f5068309aebb34bca2067a2b5edf2f7e6e24b8a984707820787977e4aa1d"
         },
         {
             "citation": "NRS 116.31152 - Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
@@ -854,7 +1022,11 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T23:29:10-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "eb6aa2c40dbd3c8343fac9c300656e705e2994718a32f28ce86d31595a2bf605"
         },
         {
             "citation": "NRS 116.31083",
@@ -879,16 +1051,20 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T23:34:22-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "ee430a82b7b05220d9c3d4cda7db851fe006c98409706717b44ab3338c09cbb3"
         },
         {
-            "citation": "Nevada Revised Statutes § 116.31152",
+            "citation": "Nevada Revised Statutes \u00a7 116.31152",
             "url": "https://www.leg.state.nv.us/nrs/nrs-116.html",
             "last_verified": "2026-09-10T23:34:12-07:00",
             "last_change_check": "2026-09-10T23:34:12-07:00",
             "last_verified_method": "",
             "content_hash": "cdcdacf8bf57044aa7c66ef85d1ff3f82af71a03d548ee2c97f730910c538ce8",
-            "notes": "NRS 116.31152 directly governs reserve study requirements for Nevada common-interest communities, requiring a comprehensive study at least once every 5 years with annual reviews. The statute specifies conduct by a licensed reserve study specialist (with exceptions for small rural associations) and mandates coverage of major components of common elements. Scope and specific content requirements are further detailed in Nevada Administrative Code § 116.425.",
+            "notes": "NRS 116.31152 directly governs reserve study requirements for Nevada common-interest communities, requiring a comprehensive study at least once every 5 years with annual reviews. The statute specifies conduct by a licensed reserve study specialist (with exceptions for small rural associations) and mandates coverage of major components of common elements. Scope and specific content requirements are further detailed in Nevada Administrative Code \u00a7 116.425.",
             "topic_keys": [
                 "reserves/study_requirement"
             ],
@@ -904,10 +1080,14 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T23:34:12-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "cdcdacf8bf57044aa7c66ef85d1ff3f82af71a03d548ee2c97f730910c538ce8"
         },
         {
-            "citation": "Nevada Revised Statutes § 116.31152 - Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
+            "citation": "Nevada Revised Statutes \u00a7 116.31152 - Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
             "url": "https://nevada.public.law/statutes/nrs_116.31152",
             "last_verified": "2026-09-10T23:35:12-07:00",
             "last_change_check": "2026-09-10T23:35:12-07:00",
@@ -929,7 +1109,11 @@
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-10T23:35:12-07:00"
                 }
-            }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "eb6aa2c40dbd3c8343fac9c300656e705e2994718a32f28ce86d31595a2bf605"
         }
     ],
     "topic_status": {
@@ -949,7 +1133,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Nev. Rev. Stat. § 116.3109 (Common-Interest Ownership (Uniform Act) — Quorum)",
+            "citation_proposed": "Nev. Rev. Stat. \u00a7 116.3109 (Common-Interest Ownership (Uniform Act) \u2014 Quorum)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -985,7 +1169,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Nevada Revised Statutes § 116.31083",
+            "citation_proposed": "Nevada Revised Statutes \u00a7 116.31083",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -997,7 +1181,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Nevada Revised Statutes § 116.31152 - Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
+            "citation_proposed": "Nevada Revised Statutes \u00a7 116.31152 - Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 2,

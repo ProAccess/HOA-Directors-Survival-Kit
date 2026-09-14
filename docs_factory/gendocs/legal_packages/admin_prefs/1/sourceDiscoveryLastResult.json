@@ -1,121 +1,1402 @@
 {
     "value": {
-        "saved_at": "2026-09-09T02:42:14.086Z",
+        "saved_at": "2026-09-14T02:46:48.932Z",
         "data": {
             "ok": true,
             "layer": "system",
-            "minimum_confidence": 0.75,
+            "minimum_confidence": 0,
             "run_status": "completed",
-            "processed": 5,
-            "total_requested": 5,
-            "topics_used": 5,
-            "topics_available": 5,
+            "processed": 32,
+            "total_requested": 32,
+            "topics_used": 32,
+            "topics_available": 32,
             "topics_truncated": 0,
             "summary": {
-                "requested": 5,
-                "admitted": 0,
-                "needs_review": 4,
-                "blocked": 1,
-                "no_authority_found": 0,
+                "requested": 32,
+                "admitted": 30,
+                "needs_review": 0,
+                "blocked": 0,
+                "no_authority_found": 2,
                 "request_errors": 0
             },
             "outcomes": [
                 {
-                    "jurisdiction": "us/al",
+                    "jurisdiction": "us/ca",
                     "topic_key": "assessments/general_and_notices",
-                    "registered": true,
-                    "registered_citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
-                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
-                    "status": "needs_review",
-                    "citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, Assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7 35-20-1 et seq.",
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
-                    "notes": "Section 35-8A-315 governs adoption of a budget and levy of periodic and special common expense assessments for condominium associations created after Jan. 1, 1991; Alabama has no comprehensive assessment statute for non-condominium HOAs, whose assessment purposes, notice, and increase procedures are set by the recorded declaration and bylaws under Ala. Code \u00a7 35-20-1 et seq.",
-                    "confidence": 0.6,
-                    "reasons": [
-                        "AI confidence is below the automatic-admission threshold."
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5600.",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "fallback_recommendation": "use_local"
+                    "search_requests": 3,
+                    "input_tokens": 47141,
+                    "output_tokens": 2050,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code assessment liability begins common expense liability allocated statement of assessments due assessments payable in installments surplus funds common expenses delivery of notice to unit owners assessment for common expenses shall be",
+                    "search_queries": [
+                        "California Civil Code 5600 assessments common interest development",
+                        "California Civil Code 5605 notice assessment increase Davis-Stirling",
+                        "leginfo.legislature.ca.gov Civil Code Section 5600"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5600",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5600.",
+                    "authority_tier": "official",
+                    "confidence": 0.65,
+                    "governs_topic": "partial",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5600"
+                    ],
+                    "content_hash": "cfd3ab4b06a64aae21410fedd15493eb9f1eb708e2fa49d78633f1a17926c324",
+                    "notes": "Civil Code \u00a75600 establishes the core purpose/duty of assessments under the Davis-Stirling Act: the association must levy regular and special assessments sufficient to perform its obligations under the governing documents and the Act, and may not collect an assessment exceeding the amount necessary to defray the costs for which it is levied. This section addresses the 'purpose' half of the topic directly, but does not itself contain the notice requirements. Notice obligations are set out in separate, related sections (e.g., \u00a75615 'Notice of Assessment Increase,' which requires individual notice under \u00a74040 of any increase in regular or special assessments, and \u00a75300 governing the annual budget report that discloses assessments to members). If a single section must be chosen to represent the combined 'purpose and notice' topic, \u00a75600 is the most directly applicable as the operative assessments statute, with notice mechanics supplied by the cross-referenced sections rather than within \u00a75600 itself.",
+                    "reasons": []
                 },
                 {
-                    "jurisdiction": "us/al",
+                    "jurisdiction": "us/ca",
                     "topic_key": "assessments/regular_assessment_procedures",
-                    "registered": true,
-                    "registered_citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
-                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
-                    "status": "needs_review",
-                    "citation": "Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-13; Alabama Uniform Condominium Act, Ala. Code \u00a7 35-8A-315 (assessments for common expenses, condominiums)",
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-1",
-                    "notes": "Alabama's HOA Act governs non-condominium homeowners associations but does not prescribe a general annual assessment procedure, percentage cap on dues increases, or member-vote trigger; assessment authority and budget/increase approval come from the recorded declaration and bylaws. For condominiums, Ala. Code \u00a7 35-8A-315 sets the statutory framework for common expense assessments. Verify exact section numbers and current text on the official Code of Alabama site before relying on them.",
-                    "confidence": 0.55,
-                    "reasons": [
-                        "AI confidence is below the automatic-admission threshold.",
-                        "The fetched official section text does not appear to address this topic: The fetched text is only Ala. Code \u00a7 35-20-1, the short-title provision naming the Alabama Homeowners' Association Act; it contains no content on regular assessment authority, procedures, increase limits, or member-vote triggers (which would appear in provisions such as \u00a7 35-8A-315)."
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5605.&lawCode=CIV",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "fallback_recommendation": "use_local"
+                    "search_requests": 2,
+                    "input_tokens": 20432,
+                    "output_tokens": 738,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code adopt annual budget summary of the budget budget ratification meeting annual assessment increase limit percentage increase over previous fiscal year fiscal year assessment levied budget rejected by owners reserve study budget",
+                    "search_queries": [
+                        "California Civil Code 5605 assessment increase 20 percent Davis-Stirling",
+                        "California Civil Code section 5605 leginfo"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5605",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5605.&lawCode=CIV",
+                    "authority_tier": "official",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5605"
+                    ],
+                    "content_hash": "1eaf4b98fa9e0a88840ff9659fe1c1949e5e4f133e6ee5acbefee5dc6bc8da34",
+                    "notes": "Civil Code \u00a75605(a) requires that annual increases in regular assessments not be imposed unless the board has complied with the budget disclosure requirements of Civil Code \u00a75300(b)(1),(2),(4)-(8), or has obtained approval of a majority of a quorum of members under \u00a74070 at a member meeting or election. \u00a75605(b) caps board-imposed regular assessment increases at 20% greater than the preceding fiscal year's assessment (and special assessments at 5% of budgeted gross expenses in the aggregate) without membership approval; \u00a75605(c) defines quorum as more than 50% of members. Related procedural/budget-disclosure requirements are in Civil Code \u00a75300 (annual budget report/pro forma operating budget), and emergency-assessment exceptions are in \u00a75610, but \u00a75605 is the single most directly applicable provision for annual regular assessment increase limits and member-vote triggers.",
+                    "reasons": []
                 },
                 {
-                    "jurisdiction": "us/al",
+                    "jurisdiction": "us/ca",
                     "topic_key": "assessments/special_assessment_procedures",
-                    "registered": true,
-                    "registered_citation": "Ala. Code \u00a7 35-20-12 (Alabama Homeowners' Association Act, assessments and liens); see also Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act, assessments for common expenses)",
-                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
-                    "status": "blocked",
-                    "citation": "Ala. Code \u00a7\u00a7 35-20-1 to 35-20-13 (Alabama Homeowners' Association Act); see also Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act, assessments for common expenses)",
-                    "url": "",
-                    "notes": "Alabama's Homeowners' Association Act governs HOAs formed or electing coverage under it and addresses assessment liens, but it does not prescribe special assessment procedures, dollar limits, or member-vote triggers; those come from the declaration and bylaws. Condominium associations follow the Uniform Condominium Act's common expense assessment rules. Exact section text should be verified in the official code.",
-                    "confidence": 0.45,
-                    "reasons": [
-                        "Source web address is missing.",
-                        "Invalid web address.",
-                        "Source does not appear to use an official government or legislative website.",
-                        "AI confidence is below the automatic-admission threshold.",
-                        "AI identified this source as uncertain."
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "fallback_recommendation": "use_local"
+                    "search_requests": 2,
+                    "input_tokens": 21745,
+                    "output_tokens": 808,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code capital improvement assessment assessment in excess of emergency special assessment vote of owners required for assessment one-time assessment extraordinary expense assessment special assessment notice and meeting",
+                    "search_queries": [
+                        "California Civil Code 5605 special assessment Davis-Stirling",
+                        "California Civil Code 5605 regular and special assessments limitations"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5605",
+                    "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+                    "authority_tier": "official",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5605"
+                    ],
+                    "content_hash": "579bb703109d4743b4ac12ff179a67f6d64d495aa008c697e17bf289693af86f",
+                    "notes": "Cal. Civ. Code \u00a7 5605 is the core Davis-Stirling Act provision governing special assessment authority and limits. Subdivision (b) caps board-imposed special assessments at 5% of the association's budgeted gross expenses per fiscal year absent membership approval: <cite index=\"10-1\">the board may not impose a regular assessment that is more than 20 percent greater than the regular assessment for the association's preceding fiscal year or impose special assessments which in the aggregate exceed 5 percent of the budgeted gross expenses of the association for that fiscal year without the approval of a majority of a quorum of members, pursuant to Section 4070, at a member meeting or election.</cite> Related provisions supplement this section: Section 5610 exempts emergency situations from the \u00a7 5605 cap (extraordinary court-ordered expenses, safety threats, or unforeseeable repairs), and Section 5615 requires notice of assessment increases. Section 4070 governs the secret-ballot election procedure referenced in \u00a7 5605(b), and \u00a7 5605(c) sets the quorum at more than 50% of members. Because \u00a7 5605 is the section most directly setting the special assessment authority, numeric limit, and vote trigger, it is reported as the single most applicable section, though 5610 and 5615 are closely related companion provisions for emergency exceptions and notice procedures respectively.",
+                    "reasons": []
                 },
                 {
-                    "jurisdiction": "us/al",
+                    "jurisdiction": "us/ca",
+                    "topic_key": "corp_structure/entity_type",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4800.",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 45864,
+                    "output_tokens": 1200,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code articles of incorporation shall nonstock corporation membership corporation corporate existence of the association profit or nonprofit corporation trust or limited liability company status as a corporation does not affect",
+                    "search_queries": [
+                        "California Civil Code association \"incorporated or unincorporated\" Davis-Stirling",
+                        "California Civil Code 4280 Davis-Stirling corporate existence association",
+                        "California Civil Code section 4800 leginfo"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 4800",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4800.",
+                    "authority_tier": "official",
+                    "confidence": 0.85,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "4800"
+                    ],
+                    "content_hash": "59abebb4c4fc19607dd463c7f01424d6ea539b72a31b80bcb28d921841edac81",
+                    "notes": "Civil Code \u00a7 4800 provides that 'a common interest development shall be managed by an association that may be incorporated or unincorporated,' establishing California's baseline entity-classification rule for HOAs under the Davis-Stirling Act. Related provisions clarify the consequences of this choice: Civil Code \u00a7 4805 states that, unless the governing documents provide otherwise, the association (whether incorporated or unincorporated) may exercise the powers of a nonprofit mutual benefit corporation under Corporations Code \u00a7 7140, and Civil Code \u00a7 4280 requires an incorporated association's articles of incorporation to identify it as a Davis-Stirling association. \u00a7 4800 is the most directly applicable section because it is the operative statute establishing that an association's corporate status is optional rather than mandated, with incorporated associations typically organized as nonprofit mutual benefit corporations under the Corporations Code.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "corp_structure/governing_hierarchy",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4205.",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 47236,
+                    "output_tokens": 832,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code void to the extent inconsistent with this chapter provisions of this chapter prevail declaration, bylaws, and rules articles of incorporation control over the bylaws amendment inconsistent with this chapter rule that conflicts with the declaration is void bylaws may not conflict",
+                    "search_queries": [
+                        "California Civil Code 4205 conflict declaration bylaws operating rules articles of incorporation",
+                        "Davis-Stirling Civil Code \"4205\" hierarchy governing documents",
+                        "leginfo.legislature.ca.gov codes_displaySection CIV 4205"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civil Code \u00a7 4205",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4205.",
+                    "authority_tier": "official",
+                    "confidence": 0.97,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "4205"
+                    ],
+                    "content_hash": "d62bd3b6fbd7fb25ebcb2c4dc36d3f63ea6c891000ddebd7ebce328882feee5e",
+                    "notes": "Civil Code \u00a74205, part of the Davis-Stirling Common Interest Development Act (Civil Code Div. 4, Part 5, Ch. 3, Art. 1), establishes the express priority order for California HOA governing documents: (a) law prevails over governing documents; (b) declaration prevails over articles of incorporation; (c) articles of incorporation or declaration prevail over bylaws; (d) bylaws, articles of incorporation, or declaration prevail over operating rules. This creates the hierarchy: Statutes > Declaration (CC&Rs)/Articles > Bylaws > Operating Rules.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "corp_structure/quasi_government",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5855",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 59370,
+                    "output_tokens": 1260,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code notice and opportunity to be heard levy reasonable fines uniformly enforced against all members adopt and amend rules regulating use meetings open to all members records available for examination reasonable restrictions on display of signs procedures for imposing sanctions",
+                    "search_queries": [
+                        "California Civil Code 5850 notice and hearing before imposing fine homeowners association",
+                        "Davis-Stirling Act Civil Code 4900 association governing documents enforcement powers",
+                        "leginfo.legislature.ca.gov Civil Code Section 5855"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civil Code \u00a7 5855",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5855",
+                    "authority_tier": "official",
+                    "confidence": 0.72,
+                    "governs_topic": "partial",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5855"
+                    ],
+                    "content_hash": "7977ed9541e13730db96c1937c25634a9e2f294d20aedd348886d46f51467aef",
+                    "notes": "Section 5855 is the core Davis-Stirling provision imposing due-process-style obligations on HOA boards -- treating the association like a mini-government -- by requiring written notice and a hearing before the board can impose discipline (fines, suspension of privileges) or a damage-reimbursement charge on a member. As one practitioner summary frames it, 'associations as miniature governments in which each homeowner would have certain constitutional rights associated with their life, liberty, and property' and 'due process refers to the fact that in such matters, the association must provide homeowners with notice of the violation, the opportunity to be heard, and a decision upon neutral analyzation by the association (Civil Code section 5855).' Related sections work together with 5855: Section 5850 requires the association to adopt and disclose a fine schedule/policy, and Section 5865 clarifies that neither section creates or limits the board's underlying authority to impose penalties. Because the broad 'quasi-government' topic covers many distinct duties (open meetings under \u00a7\u00a74900-4955, records access under \u00a75200, uniform rule enforcement, sign restrictions, etc.) and 5855 addresses specifically the notice-and-hearing/due-process piece, it is marked 'partial' rather than a full match to every element of the topic description. Note that Civil Code \u00a7\u00a75850 and 5855 were both recently amended by AB 130 (effective June 30, 2025), and the version retrieved reflects the current codified text.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "disclosures/general_disclosures",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://california.public.law/codes/civil_code_section_5300",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 21937,
+                    "output_tokens": 876,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code annual budget delivered to members financial statement made available to members notice of increase in periodic assessment reserve study summary provided annually insurance coverage summary furnished to members inspection of books and records upon written request annual report of receipts and expenditures written notice within thirty days of adoption",
+                    "search_queries": [
+                        "California Civil Code 5300 annual budget report disclosures homeowners association",
+                        "California Civil Code 5310 annual policy statement disclosures"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5300",
+                    "url": "https://california.public.law/codes/civil_code_section_5300",
+                    "authority_tier": "secondary",
+                    "confidence": 0.75,
+                    "governs_topic": "partial",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5300"
+                    ],
+                    "content_hash": "2710bb74b8d95d84e89ab6a23a0de98b7a60d157afe5deda1ddcc37f94e353dd",
+                    "notes": "Civil Code \u00a75300 requires an association to distribute an 'annual budget report' to all members 30 to 90 days before the end of its fiscal year, containing a pro forma operating budget, insurance summary, and reserve summary. This is the core general disclosure provision in California's Davis-Stirling Act, but it is only part of a broader disclosure scheme: the companion Annual Policy Statement (Civ. Code \u00a75310) covers notice/communication and dispute-resolution policy disclosures, \u00a75305 covers CPA review of financial statements over $75,000 income, \u00a75565/\u00a75570 cover reserve study and funding disclosure details, and \u00a74525 (not requested here) covers resale disclosures. Because the topic explicitly asks about the general umbrella of required disclosures (annual, assessment-related, member-requested, etc.) rather than one narrow sub-topic, \u00a75300 is reported as the single most directly applicable section, though it does not by itself cover every sub-element (e.g., member-requested record inspections are governed separately by Civ. Code \u00a7\u00a75200-5240).",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "disclosures/resale_disclosure",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "http://www.leginfo.ca.gov/pub/13-14/bill/asm/ab_2401-2450/ab_2430_bill_20140507_amended_asm_v96.html",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Source address is not secure (HTTPS required)."
+                        },
+                        {
+                            "url": "https://california.public.law/codes/civil_code_section_4525",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 20131,
+                    "output_tokens": 679,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code resale certificate furnished by association documents delivered before closing of sale certificate of unpaid assessments for the unit purchaser right to cancel contract after receipt fee for preparation of resale documents association shall furnish within ten days of written request statement of pending litigation and violations transfer of title to prospective purchaser",
+                    "search_queries": [
+                        "California Civil Code 4525 resale disclosure common interest development",
+                        "California Civil Code 4530 association shall provide documents seller request days"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 4525",
+                    "url": "https://california.public.law/codes/civil_code_section_4525",
+                    "authority_tier": "secondary",
+                    "confidence": 0.93,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "4525"
+                    ],
+                    "content_hash": "f42604d54ab6b18cb8ed671a8da88d967e5e767b3daeaf745e1db7ee906ff18f",
+                    "notes": "Civil Code \u00a74525, part of the Davis-Stirling Common Interest Development Act, enumerates the specific disclosure documents (governing documents, financial statements, assessment/lien information, pending litigation notices, rental restriction statements, inspection reports, etc.) that must be provided to a prospective purchaser before transfer of title or execution of a real property sales contract. Related Civil Code \u00a74530 separately governs the association's mechanical obligation to furnish these \u00a74525 documents to the owner/escrow within 10 days of a written request and addresses fees; \u00a74525 is the operative section defining what must be disclosed at resale, so it is reported as the most directly applicable provision.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "election/ballot_requirements",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=4.&part=5.&chapter=6.&article=4.",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 21505,
+                    "output_tokens": 716,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code written ballot voting by absentee ballot ballot shall be mailed to each member identity of the voter ballots shall not be identifiable to the voter sealed ballot deposited ballot without a meeting voting by electronic ballot",
+                    "search_queries": [
+                        "California Civil Code 5115 secret ballot double envelope association election",
+                        "California Civil Code 5100 5130 election ballot association secret ballot procedures"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5115",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=4.&part=5.&chapter=6.&article=4.",
+                    "authority_tier": "official",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5115"
+                    ],
+                    "content_hash": "2d6591bcc2f1da2163fe05d286125cf446b771555e4f451b9ed99525f2ab76bf",
+                    "notes": "Civil Code \u00a75115 sets out California's HOA secret ballot and double-envelope mail ballot requirements. It requires that ballots and two preaddressed envelopes be mailed or delivered to every member at least 30 days before the voting deadline, that the inner ballot envelope not identify the voter by name, address, or unit number, and that the association model its procedures on those used by California counties for vote-by-mail confidentiality, including sealing the unsigned ballot in an inner envelope which is placed inside a second, voter-signed envelope addressed to the inspector(s) of elections. Related provisions (Civ. Code \u00a75100 establishing the secret ballot mandate generally, and \u00a75105 on electronic secret ballots) supplement but do not supersede \u00a75115 as the specific ballot/double-envelope/mail rule.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "election/candidate_eligibility",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5105.",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 43955,
+                    "output_tokens": 799,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code eligible to serve as a director nominee for the board self-nomination convicted of a felony co-owner of the same separate interest term limits for directors not eligible for election to the board",
+                    "search_queries": [
+                        "California Civil Code 5105 candidate qualifications election rules HOA board",
+                        "California Civil Code director eligibility disqualify candidate association board Davis-Stirling",
+                        "leginfo.legislature.ca.gov Civil Code 5105"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5105",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5105.",
+                    "authority_tier": "official",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5105"
+                    ],
+                    "content_hash": "5ba775fc02caa181b022022e2876b3a4c440311551792b15e89b5e54a3506d8c",
+                    "notes": "Civil Code \u00a75105, part of the Davis-Stirling Common Interest Development Act, governs HOA election operating rules, including candidate qualifications and nomination procedures. It mandates that an association shall disqualify a nominee for not being a member of the association at the time of nomination, and provides an exhaustive, permissive list of other disqualification grounds (e.g., not current on assessments, having served maximum term limits, certain felony convictions affecting fidelity bond coverage, and co-owners of the same separate interest serving simultaneously) that associations may adopt via bylaws or election rules. It also requires that any nomination or election procedure not disallow self-nomination, and that disqualification bases apply equally to sitting directors and offer an IDR opportunity before disqualification.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "election/inspector",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5110.",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 37645,
+                    "output_tokens": 760,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code duties of the inspector sign the certification of results custody of the ballots verify eligibility to vote impartial third party retention of election materials count and tabulate",
+                    "search_queries": [
+                        "California Civil Code 5110 inspector of elections duties",
+                        "Davis-Stirling Civil Code 5000 inspectors of elections qualifications",
+                        "leginfo.legislature.ca.gov Civil Code 5110"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5110",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5110.",
+                    "authority_tier": "official",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5110"
+                    ],
+                    "content_hash": "55fe819b22ca43090a0f23606fab0eb80094854b582d7572fe4cb2f1e8d0955d",
+                    "notes": "California Civil Code Section 5110, part of the Davis-Stirling Common Interest Development Act, requires associations to select an independent third party as inspector(s) of elections, defines qualifications for independence, and lists their duties. The statute states the association shall select an independent third party or parties as inspector of elections, with the number being one or three, and specifies an independent third party includes but is not limited to a volunteer poll worker with the county registrar of voters, a licensee of the California Board of Accountancy, or a notary public, and may not be a director, candidate for director, or related to one. Subsection (c) enumerates the inspector's duties beginning with determining the number of memberships entitled to vote and the voting power of each, and subsection (d) requires inspectors to perform duties impartially, in good faith, and in a manner that protects the interests of all members, with majority decisions controlling when there are three inspectors and their reports serving as prima facie evidence of stated facts.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "election/quorum",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.leginfo.ca.gov/pub/09-10/bill/asm/ab_1701-1750/ab_1726_bill_20100412_amended_asm_v97.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.leginfo.ca.gov/pub/09-10/bill/asm/ab_1701-1750/ab_1726_bill_20100616_amended_sen_v95.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.leginfo.ca.gov/pub/13-14/bill/asm/ab_0951-1000/ab_968_bill_20130222_introduced.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.leginfo.ca.gov/pub/09-10/bill/asm/ab_1701-1750/ab_1726_bill_20100616_amended_sen_v95.html",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.leginfo.ca.gov/pub/15-16/bill/asm/ab_1751-1800/ab_1799_bill_20160208_introduced.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 20130,
+                    "output_tokens": 690,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code present in person or by proxy members entitled to vote percentage of the voting power quorum shall consist of no quorum is required to elect directors one-third of the voting interests adjourned meeting quorum",
+                    "search_queries": [
+                        "California Civil Code 5115 quorum election directors",
+                        "Davis-Stirling \"no quorum\" required to elect directors Civil Code"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Cal. Civ. Code \u00a7 5115(d)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "election/timeline",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://law.justia.com/codes/california/code-civ/division-4/part-5/chapter-6/article-4/section-5115/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://california.public.law/codes/civil_code_section_5115",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 19664,
+                    "output_tokens": 827,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code first notice of election second notice of election not less than thirty days prior candidate nomination period date time and place of the election deadline for receipt of ballots list of candidates delivered to members",
+                    "search_queries": [
+                        "California Civil Code 5115 first notice election second notice 30 days",
+                        "Civil Code 5115 Davis-Stirling election timeline HOA California"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5115",
+                    "url": "https://california.public.law/codes/civil_code_section_5115",
+                    "authority_tier": "secondary",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5115"
+                    ],
+                    "content_hash": "d6ca30e27f6a5c025198e4c7cadefbc32051694ca0c21c1f35eda9be4c6017f4",
+                    "notes": "Civil Code \u00a75115 (Davis-Stirling Common Interest Development Act) sets the required election notice and preparation timeline for HOA director elections and recall elections. Subsection (a) requires general notice of the nomination procedure/deadline at least 30 days before the nomination deadline; subsection (b) requires general notice of ballot return date/time/location, meeting date/time/location for ballot counting, and the candidate list at least 30 days before ballots are distributed; subsection (c) requires ballots and preaddressed envelopes be mailed/delivered not less than 30 days prior to the voting deadline; and provisions on reconvened meetings for quorum require 15 days' notice. This creates the layered '30-30-15' notice and preparation timeline for CID elections.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "enforcement/adrs",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5930.",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 55819,
+                    "output_tokens": 1216,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code certificate of compliance with prefiling requirements acceptance of the request for resolution tolling of the applicable statute of limitations costs and fees of the dispute resolution proceeding service of the request on the other party refusal to participate considered by the court",
+                    "search_queries": [
+                        "California Civil Code 5930 alternative dispute resolution prerequisite civil action common interest development",
+                        "leginfo.legislature.ca.gov Civil Code 5930",
+                        "\"Civil Code\" \"5930\" California leginfo current text enforcement action ADR 2024"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5930",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5930.",
+                    "authority_tier": "official",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5930"
+                    ],
+                    "content_hash": "48bd852bdb64b629dbb7a1df3e80db175875466cd834a54e970675c4145eb672",
+                    "notes": "Section 5930 is part of Article 3 (Alternative Dispute Resolution Prerequisite to Civil Action), Chapter 10 of the Davis-Stirling Common Interest Development Act. It provides that <cite index=\"21-3\">an association or a member may not file an enforcement action in the superior court unless the parties have endeavored to submit their dispute to alternative dispute resolution pursuant to this article.</cite> The requirement is limited: <cite index=\"21-4,21-5,21-6\">This section applies only to an enforcement action that is solely for declaratory, injunctive, or writ relief, or for that relief in conjunction with a claim for monetary damages not in excess of the jurisdictional limits stated in Sections 116.220 and 116.221 of the Code of Civil Procedure. This section does not apply to a small claims action. Except as otherwise provided by law, this section does not apply to an assessment dispute.</cite> Related provisions in the same Article (e.g., \u00a75935 governing the Request for Resolution process, \u00a75945 on tolling, \u00a75960 on attorney's fees for refusal to participate) supplement \u00a75930 but \u00a75930 is the core prerequisite-to-litigation provision. The leginfo.legislature.ca.gov page is the official state source; the returned page content was a search-index placeholder, but the section text was verified via Justia, FindLaw, and other code-mirror sites that quote the identical statutory language from this leginfo URL.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "enforcement/due_process",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5855",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 47151,
+                    "output_tokens": 852,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code at least ten days prior to the hearing date time and place of the hearing nature of the alleged violation and the provision violated decision in writing provided to the member disciplinary action against a member suspension of rights or privileges of membership right to attend and present a defense",
+                    "search_queries": [
+                        "California Civil Code 5850 notice hearing before imposing fine Davis-Stirling",
+                        "California Civil Code 5855 hearing decision writing member disciplinary",
+                        "leginfo.legislature.ca.gov civil code section 5855"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5855",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5855",
+                    "authority_tier": "official",
+                    "confidence": 0.97,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5855"
+                    ],
+                    "content_hash": "7977ed9541e13730db96c1937c25634a9e2f294d20aedd348886d46f51467aef",
+                    "notes": "Civil Code \u00a7 5855 (Davis-Stirling Common Interest Development Act) requires that before an HOA board imposes discipline or a monetary charge on a member, it must give written notice at least 10 days prior to the meeting, with the notice containing the date, time, and place of the meeting, the nature of the alleged violation, and a statement of the member's right to attend and address the board. If the board imposes discipline, it must provide written notification of the decision within 14 days following the action, and the action is not effective against the member unless these requirements are met. Section was amended effective June 30, 2025 by AB 130 (Stats. 2025, Ch. 22, Sec. 4), and the current codified text (not the bill itself) is reported here.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "enforcement/fine_schedule",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5850.",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 46043,
+                    "output_tokens": 961,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code may not exceed per violation levy reasonable fines for violations fine for each day the violation continues aggregate amount of the fines adopted and distributed schedule of fines fine may not constitute a lien increase in the amount of the fine",
+                    "search_queries": [
+                        "California Civil Code 5850 Davis-Stirling fine schedule enforcement",
+                        "California Civil Code schedule of monetary penalties homeowners association board hearing",
+                        "leginfo.legislature.ca.gov Civil Code Section 5850"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5850",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5850.",
+                    "authority_tier": "official",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5850"
+                    ],
+                    "content_hash": "033aabca0f6c11ae0ce05b443f11b7e15c83764734bd527a7b7a7289d4a9cb25",
+                    "notes": "Civil Code Section 5850 (Davis-Stirling Common Interest Development Act) governs HOA fine schedules in California. It requires that if an association adopts a policy imposing monetary penalties, the board must adopt and distribute a schedule of penalties as part of the annual policy statement, and specifies that 'Monetary penalties shall be reasonable.' As amended by AB 130 (effective June 30, 2025), subdivision (c) now caps monetary penalties at $100 per violation, with an exception allowing higher penalties only where the board makes a written finding of an adverse health or safety impact. The section also bars late charges/interest on fines and requires the association to provide the fine schedule to members upon request. Related procedural requirements (notice/hearing) are in the companion Civil Code Section 5855.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "enforcement/idrs",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://law.justia.com/codes/california/code-civ/division-4/part-5/chapter-10/article-2/section-5915/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/california/code-civ/division-4/part-5/chapter-10/article-2/section-5905/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://california.public.law/codes/civil_code_section_5905",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 32953,
+                    "output_tokens": 927,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code informal procedure to resolve a dispute written agreement reached by the parties is binding no fee charged for participation in the procedure director or committee designated to meet with the member either party may refuse to participate deemed to have satisfied the procedure explanation of the internal procedure in the annual disclosure",
+                    "search_queries": [
+                        "California Civil Code 5905 internal dispute resolution association",
+                        "California Civil Code 5915 internal dispute resolution default procedure no fee"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5915",
+                    "url": "https://california.public.law/codes/civil_code_section_5905",
+                    "authority_tier": "secondary",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5915"
+                    ],
+                    "content_hash": "df9ab7e86f7b971609d29c69264cb66316e470fa44c6d43fa9462891f380512c",
+                    "notes": "Section 5915 sets out the default 'meet and confer' internal dispute resolution (IDR) procedure that applies whenever an association does not otherwise provide its own fair, reasonable, and expeditious dispute resolution procedure, and satisfies the general IDR mandate in Civil Code \u00a7 5905. It provides that either party may invoke the procedure by written request, that a member may refuse to meet and confer but the association may not, that the board must designate a director to meet and confer, that any resulting written agreement signed by both parties is binding and judicially enforceable if it does not conflict with law or governing documents and is within the designee's authority or ratified by the board, and that a member shall not be charged a fee to participate. Related provisions include Civil Code \u00a7 5900 (scope), \u00a7 5905 (general duty to provide a fair procedure), \u00a7 5910 (requirements for association-created IDR procedures), and \u00a7 5920 (requirement that the annual policy statement under \u00a7 5310 describe the IDR process).",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "fiduciary/business_judgment",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231.&lawCode=CORP",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 44323,
+                    "output_tokens": 1258,
+                    "query": "California California Corporations Code director duties and standard of care business judgment rule director liability good faith ordinarily prudent person board of directors",
+                    "search_queries": [
+                        "California Civil Code 5260 business judgment rule director standard of care Davis-Stirling",
+                        "California Corporations Code 7231 business judgment rule director",
+                        "leginfo.legislature.ca.gov CORP 7231"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Corp. Code \u00a7 7231",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231.&lawCode=CORP",
+                    "authority_tier": "official",
+                    "confidence": 0.9,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "7231"
+                    ],
+                    "content_hash": "998d3a2157ef4ad94177b9f6c91f9d9938f4a21907aed219248545cd6c297014",
+                    "notes": "California HOAs are almost always organized as nonprofit mutual benefit corporations, and Corporations Code \u00a77231 supplies the statutory business judgment rule/standard of care for their directors. As summarized by secondary sources, the statute requires a director to perform duties 'in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances,' and a director who meets these criteria 'shall have no liability based upon any alleged failure to discharge the person's obligations as a director.' California courts have described this as creating 'a presumption that directors' decisions are based on sound business judgment,' rebuttable 'only be a factual showing of fraud, bad faith or gross overreaching,' and appellate decisions (e.g., Palm Springs Villas II HOA v. Parth (2016) and Ridley v. Rancho Palma Grande HOA (2025)) establish limits \u2014 the rule does not shield directors who fail to exercise reasonable diligence, act outside their authority under governing documents, fail to conduct a reasonable investigation, or act in bad faith. A related provision, Corp. Code \u00a77231.5, gives additional immunity specifically to uncompensated volunteer directors/officers of certain nonprofit corporations, and Civil Code \u00a75800 (Davis-Stirling Act) separately limits volunteer director/officer tort liability, but \u00a77231 is the core statutory source of the business-judgment-rule standard of care and its limits for HOA directors.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "fiduciary/due_diligence",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://california.public.law/codes/corporations_code_section_7231",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 20675,
+                    "output_tokens": 930,
+                    "query": "California California Corporations Code director duties and standard of care reasonable inquiry informed decision reliance on reports reliance on experts officers and directors",
+                    "search_queries": [
+                        "California Corporations Code 7231 director standard of care reasonable inquiry",
+                        "California Civil Code 5500 5980 board reasonable investigation reserve study fiduciary duty HOA"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Corp. Code \u00a7 7231(a)-(b)",
+                    "url": "https://california.public.law/codes/corporations_code_section_7231",
+                    "authority_tier": "secondary",
+                    "confidence": 0.92,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "7231"
+                    ],
+                    "content_hash": "7bb8a457a30254b7e1a811724ed75d51733a762504445a421c545f2b9a1019f1",
+                    "notes": "California HOAs are typically organized as nonprofit mutual benefit corporations under the Corporations Code, and Section 7231 supplies the general director duty-of-care standard applicable to their boards. Subdivision (a) requires directors to act in good faith and 'with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances,' establishing the investigation/informed-decision requirement. Subdivision (b) permits reliance on officers, counsel, accountants, or committees, but only 'after reasonable inquiry when the need therefor is indicated by the circumstances and without knowledge that would cause such reliance to be unwarranted,' i.e., due diligence before relying on others' reports. California case law applying this standard to HOA boards (e.g., Ridley v. Rancho Palma Grande Homeowners Association) confirms that the business judgment rule will not shield a board that fails to conduct a reasonable investigation. More specific statutes such as Civil Code \u00a75500 (financial review) and \u00a75550 (reserve studies) impose particular investigatory duties in narrower contexts, but \u00a77231 is the general, most directly applicable source of the board's overarching duty of reasonable inquiry and informed decision-making.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "fiduciary/duty_of_loyalty",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5350&lawCode=CIV",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 43229,
+                    "output_tokens": 1157,
+                    "query": "California California Corporations Code director duties and standard of care conflict of interest self-dealing interested director transaction disclosure of interest",
+                    "search_queries": [
+                        "California Civil Code Davis-Stirling conflict of interest director HOA",
+                        "California Corporations Code 7233 self-dealing mutual benefit corporation director",
+                        "leginfo California Civil Code 5350 conflict of interest"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5350",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5350&lawCode=CIV",
+                    "authority_tier": "official",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5350"
+                    ],
+                    "content_hash": "00dab184653e9f33c9654bca39b28aa42d964aaea9b3d4f24d3cb998874f8620",
+                    "notes": "Civil Code \u00a7 5350 is the Davis-Stirling Act's HOA-specific conflict-of-interest provision. Subdivision (a) expressly incorporates Corporations Code \u00a7\u00a7 7233 and 7234 (the general nonprofit mutual benefit corporation self-dealing/interested-director rules) to apply to any contract or transaction authorized, approved, or ratified by an HOA board or committee, 'regardless of whether an association is incorporated or unincorporated.' Subdivision (b) then adds HOA-specific mandatory recusal rules, barring a director or committee member from voting on matters such as their own discipline, assessments/damage charges against them, payment-plan requests, foreclosure decisions, architectural review of their own property, and grants of exclusive use common area to themselves. Because \u00a7 5350 is the section specifically tailored to HOA boards (layering additional duty-of-loyalty rules on top of the general Corp. Code \u00a7 7233 self-dealing framework), it is the single most directly applicable statute for this topic in California, though it operates by cross-referencing Corp. Code \u00a7\u00a7 7233-7234 for the core self-dealing/disclosure-and-ratification standard.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "fiduciary/liability_exposure",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://california.public.law/codes/civil_code_section_5800",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 20493,
+                    "output_tokens": 752,
+                    "query": "California California Corporations Code director duties and standard of care personal liability of directors indemnification volunteer immunity limitation of liability directors and officers insurance",
+                    "search_queries": [
+                        "California Civil Code 5800 volunteer officer director liability insurance homeowners association",
+                        "Civil Code section 5800 Davis-Stirling limitation liability volunteer director"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5800",
+                    "url": "https://california.public.law/codes/civil_code_section_5800",
+                    "authority_tier": "secondary",
+                    "confidence": 0.93,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5800"
+                    ],
+                    "content_hash": "d4339d1fbf553fcc9f4ccf8bdf703a157c0384d0692a1626e1298e397d6ddf17",
+                    "notes": "Part of the Davis-Stirling Common Interest Development Act. Section 5800 provides that a volunteer officer or volunteer director of a residential or mixed-use common interest development association shall not be personally liable in excess of specified insurance coverage for tortious acts/omissions, provided the act was within the scope of duties, in good faith, and not willful, wanton, or grossly negligent, and the association maintained minimum general liability and individual officer/director liability insurance ($500,000 for developments of 100 or fewer separate interests; $1,000,000 for larger developments). It expressly does not limit the association's own liability for negligence, and excludes declarants/compensated persons and owners of more than two separate interests from 'volunteer' status. This is the primary statutory provision addressing personal liability exposure and the D&O insurance context for California HOA directors/officers.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "fiduciary/standard_of_care",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231.&lawCode=CORP",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 45791,
+                    "output_tokens": 841,
+                    "query": "California California Corporations Code director duties and standard of care standard of care duty of care ordinarily prudent person in a like position good faith best interests of the corporation",
+                    "search_queries": [
+                        "California Corporations Code 7231 director standard of care nonprofit mutual benefit",
+                        "California Civil Code homeowners association director duty of care standard",
+                        "leginfo.legislature.ca.gov Corporations Code section 7231"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Corp. Code \u00a7 7231(a)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231.&lawCode=CORP",
+                    "authority_tier": "official",
+                    "confidence": 0.93,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "7231"
+                    ],
+                    "content_hash": "998d3a2157ef4ad94177b9f6c91f9d9938f4a21907aed219248545cd6c297014",
+                    "notes": "California HOAs are typically organized as nonprofit mutual benefit corporations under the Corporations Code, and Section 7231(a) sets the statutory duty-of-care standard: a director must act in good faith, in a manner believed to be in the best interests of the corporation, and with the care an ordinarily prudent person in a like position would use under similar circumstances. The California Supreme Court in Frances T. v. Village Green Owners Association (1986) confirmed this section as 'the guiding principle for a director in carrying out his or her obligations' for HOA boards organized as mutual benefit corporations. The Davis-Stirling Act (Civil Code \u00a74000 et seq.) governs many HOA operational matters but does not itself restate the director standard of care, which remains sourced in Corporations Code \u00a77231.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "meetings/executive_session",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.davis-stirling.com/HOME/Statutes/Civil-Code-4935",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.tahoedonner.com/wp-content/uploads/2018/07/Item-15-b-Summary-of-Davis-Stirling-Open-Meeting-Act.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 1,
+                    "input_tokens": 14206,
+                    "output_tokens": 448,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code may be closed to discuss employment and personnel matters alleged violations of the declaration collection of unpaid assessments attorney-client privileged communications reconvene in open session general subject matter noted in the minutes disciplinary hearing of a member",
+                    "search_queries": [
+                        "California Civil Code 4935 executive session board meeting Davis-Stirling"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 4935",
+                    "url": "https://www.tahoedonner.com/wp-content/uploads/2018/07/Item-15-b-Summary-of-Davis-Stirling-Open-Meeting-Act.pdf",
+                    "authority_tier": "secondary",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "4935"
+                    ],
+                    "content_hash": "ede064cdf16247378a6b08a6ebe6cd943d1b6cdb4ed009506460261f3ec55171",
+                    "notes": "Civil Code \u00a7 4935 governs executive sessions under the Davis-Stirling Common Interest Development Act's Open Meeting Act (Civ. Code \u00a7\u00a7 4900-4955). It specifies the board may adjourn to or meet solely in executive session to consider litigation, formation of contracts with third parties, member discipline, personnel matters, or to meet with a member regarding assessment payment upon the member's request. Subsection (b) requires the board to hold disciplinary hearings in executive session if requested by the subject member, who is entitled to attend that portion. The statute also requires that matters discussed in executive session be generally noted in the minutes of the next open meeting, consistent with the topic description provided.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "meetings/member_participation",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.leginfo.ca.gov/pub/15-16/bill/asm/ab_1701-1750/ab_1720_bill_20160404_amended_asm_v98.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/california/code-civ/division-4/part-5/chapter-6/article-2/section-4925/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://california.public.law/codes/civil_code_section_4925",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 21539,
+                    "output_tokens": 482,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code meetings shall be open to all members reasonable opportunity to be heard designated period for owner comment prior to a vote on an agenda item rules governing member comments subject to reasonable rules of order before board action is taken",
+                    "search_queries": [
+                        "California Civil Code 4925 members shall be permitted to speak meeting",
+                        "Davis-Stirling Civil Code open meetings members entitled to attend reasonable opportunity to speak"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 4925",
+                    "url": "https://california.public.law/codes/civil_code_section_4925",
+                    "authority_tier": "secondary",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "4925"
+                    ],
+                    "content_hash": "177df4afc1522083ff289ce67f1fdfcc489671071740eaec975e7734d88c0774",
+                    "notes": "Civil Code \u00a7 4925(a) provides that any member may attend board meetings except when the board adjourns to or meets solely in executive session, and it also addresses teleconference attendance rights. Subdivision (b) requires that the board shall permit any member to speak at any meeting of the association or the board (except executive session), while allowing the board to set a reasonable time limit for member speaking. This is the core Davis-Stirling Act provision on member attendance and speaking rights at HOA meetings in California.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "meetings/minutes_requirement",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 21347,
+                    "output_tokens": 533,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code minutes shall be maintained record of the votes cast action taken by the board made available within a reasonable time written record of the proceedings minute book retained for a period of request for a copy of the minutes",
+                    "search_queries": [
+                        "California Civil Code 4950 minutes board meeting Davis-Stirling",
+                        "Davis-Stirling minutes of meetings shall be available to members Civil Code section"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 4950",
+                    "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+                    "authority_tier": "official",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "4950"
+                    ],
+                    "content_hash": "4f135c3d9d032b18df15ea16ff38cce0721f464ed386c1e6e5f2f577ea0c2be5",
+                    "notes": "Civil Code \u00a7 4950(a) provides that the minutes, minutes proposed for adoption marked as drafts, or a summary of the minutes of any board meeting (other than executive session) shall be available to members within 30 days of the meeting, and must be distributed to any member upon request and reimbursement of distribution costs. Subdivision (b) requires the annual policy statement (Section 5310) to inform members of their right to obtain copies of board meeting minutes. Related recordkeeping/retention and inspection rights for minutes (which are subject to permanent inspection) are found in Civil Code \u00a7 5210, but \u00a7 4950 is the section specifically titled 'Minutes of Meetings' and most directly governs the recording/availability obligation.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "meetings/notice_requirement",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4920.",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 45019,
+                    "output_tokens": 697,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code at least ten days before the meeting hand delivery or first-class mail notice by electronic mail posted on the association website time date and location of the meeting emergency meeting without notice notice shall state affidavit of mailing or posting",
+                    "search_queries": [
+                        "California Civil Code 4920 notice board meeting Davis-Stirling",
+                        "Davis-Stirling Civil Code notice of board meeting four days",
+                        "leginfo.ca.gov Civil Code Section 4920"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civil Code \u00a7 4920",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4920.",
+                    "authority_tier": "official",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "4920"
+                    ],
+                    "content_hash": "0bba7699f22badd78d7d253235d9a7c0fd65d686e79a2f6725abfd78f035dddd",
+                    "notes": "Civil Code \u00a74920(a) requires the association to give notice of the time and place of a board meeting at least four days before the meeting, except for emergency meetings (no notice required, \u00a74923) and executive-session-only meetings (two days' notice). Section 4920(c) requires notice to be given by 'general delivery' pursuant to Section 4045 (which covers first-class mail, email with consent, or posting), and 4920(d) requires the notice to contain the agenda. If governing documents require longer notice, that longer period controls.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "meetings/virtual_meetings",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4926",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 42717,
+                    "output_tokens": 804,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code without a physical location deemed present in person concurrently hear one another hybrid meeting designated electronic platform reasonable measures to verify identification opportunity to participate and to vote",
+                    "search_queries": [
+                        "California Civil Code 4090 board meeting teleconference Davis-Stirling",
+                        "California Civil Code 4926 member meeting without physical location electronic Davis-Stirling",
+                        "leginfo.legislature.ca.gov Civil Code 4926"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civil Code \u00a7 4926",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4926",
+                    "authority_tier": "official",
+                    "confidence": 0.9,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "4926"
+                    ],
+                    "content_hash": "6e81a0eb6f7833f9fa0b289ebceb07e7032159136cd5cab16f3eece58b601f65",
+                    "notes": "Civil Code \u00a74926 (added by AB 648, effective Jan 1, 2024) authorizes California HOA board and member meetings to be conducted entirely by teleconference/virtual means without any physical location, subject to conditions including clear technical instructions in the notice, technical assistance contact info, and a reminder about individual notice delivery requests. It works alongside \u00a74090, which defines 'board meeting' to include teleconference meetings and generally requires a physical location for teleconference meetings unless conducted under \u00a74926 (or \u00a75450, the emergency-meeting analog). \u00a74926 does not apply to ballot-counting meetings under \u00a75120, which still require a physical location per \u00a74090(b). Given the topic's focus on authority and considerations for virtual/hybrid meetings, \u00a74926 is the most directly applicable provision, though \u00a74090 supplies the underlying definitional framework.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "reserves/disclosures",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4530.",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=4.&title=&part=5.&chapter=4.&article=2.",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/california/code-civ/division-4/part-5/chapter-6/article-7/section-5300/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://california.public.law/codes/civil_code_section_5300",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 21483,
+                    "output_tokens": 1051,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code public offering statement reserve information resale package statement of reserves statement of the balance of reserve accounts estimated current replacement cost of components budget summary delivered to unit owners disclosure of deferred maintenance notice that reserves are not funded certificate of assessments and reserve balances",
+                    "search_queries": [
+                        "California Civil Code 5300 annual budget report reserve disclosure",
+                        "California Civil Code 4530 resale disclosure reserve balance"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 5300",
+                    "url": "https://california.public.law/codes/civil_code_section_5300",
+                    "authority_tier": "secondary",
+                    "confidence": 0.88,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5300"
+                    ],
+                    "content_hash": "2710bb74b8d95d84e89ab6a23a0de98b7a60d157afe5deda1ddcc37f94e353dd",
+                    "notes": "Civil Code \u00a75300 is the core Davis-Stirling provision requiring an association's annual budget report to include a summary of the association's reserves (prepared under \u00a75565), a summary of the board-adopted reserve funding plan (with notice that the full reserve study is available on request), a statement on any decision to defer major-component repairs, and the statutory Assessment and Reserve Funding Disclosure Summary form (\u00a75570) \u2014 i.e., reserve disclosure to members. This same annual budget report/reserve summary is also one of the documents an association or seller must furnish to a prospective purchaser during resale under \u00a74525(a)(3)-(4) and \u00a74530, so \u00a75300 is the substantive source of the reserve disclosure content that flows through to both members and prospective buyers, while \u00a74525/4530 govern the delivery mechanics of that (and other) documents in a resale transaction.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "reserves/funding_standard",
+                    "registered": false,
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 42233,
+                    "output_tokens": 1277,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code minimum annual reserve contribution waiver of reserve funding by vote of the members baseline funding threshold funding special assessment in lieu of reserve contributions reserves for major repair and replacement establish a reserve account for capital expenditures reduce or waive reserve contributions",
+                    "search_queries": [
+                        "California Civil Code 5570 reserve funding plan Davis-Stirling",
+                        "California Civil Code reserve account funding minimum percentage HOA",
+                        "leginfo.legislature.ca.gov Civil Code 5550"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "topic_not_governed",
+                    "citation": "Cal. Civ. Code \u00a7 5550",
+                    "governs_topic": "no",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "California's Davis-Stirling Act (Civil Code \u00a7\u00a75550, 5560, 5565, 5570) requires associations to conduct a reserve study at least every three years, adopt a funding plan, and annually disclose a 'percent funded' figure to members, but it does not set any minimum required funding level or percentage. Multiple sources confirm this: one source states plainly that California 'has established reserve study performance and disclosure requirements, but has not established any minimum funding requirements,' another notes 'Currently, there is no statutory minimum requirement for any Reserve account to be funded,' and a third states 'The law does not mandate a specific funding percentage (e.g., 70% or 100% funded).' A pending bill (AB 2050) would add a new Section 5552 creating a minimum contribution trigger, but as of now this is only proposed legislation, not codified law. Section 5550 is reported here as the closest applicable provision (governing reserve studies and the funding plan review process) since no section imposes an actual minimum funding standard."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "reserves/study_requirement",
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5550.",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 41523,
+                    "output_tokens": 825,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code structural integrity reserve study conducted at least once every three years qualifications of the person preparing the study identification of common element components estimated cost of repair or replacement of components date of the last reserve study on-site inspection of components scope of the study",
+                    "search_queries": [
+                        "California Civil Code 5550 reserve study conducted at least once every three years",
+                        "California Civil Code reserve study requirements Davis-Stirling section 5550",
+                        "leginfo.legislature.ca.gov Civil Code 5550"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civil Code \u00a7 5550(a)-(b)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5550.",
+                    "authority_tier": "official",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5550"
+                    ],
+                    "content_hash": "910ed3607e5bda41ee7d3635a39f44d4759c901d4ead63a0de2a96d0f8bb0e0f",
+                    "notes": "Section 5550 of the Davis-Stirling Common Interest Development Act requires the board to cause a reasonably competent and diligent visual inspection of accessible areas of major components at least once every three years as part of a reserve study, provided the current replacement value of major components equals or exceeds one-half of the association's gross budget (excluding reserves). The statute requires the board to review the study annually and mandates minimum content including identification of components with remaining useful life under 30 years, estimated remaining useful life, estimated repair/replacement costs, estimated total annual contribution needed, and a reserve funding plan. This is the current codified text as displayed on the official California Legislative Information site.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ca",
                     "topic_key": "rules/amendment_procedures",
-                    "registered": true,
-                    "registered_citation": "Ala. Code \u00a7 35-20-11 (Alabama Homeowners' Association Act, declaration amendment); see also Ala. Code \u00a7 10A-3-2.09 (nonprofit corporation bylaw amendment)",
-                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
-                    "status": "needs_review",
-                    "citation": "Ala. Code \u00a7 35-8A-302(a)(1) (Alabama Uniform Condominium Act of 1991); see also Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act)",
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302",
-                    "notes": "For condominiums, \u00a7 35-8A-302(a)(1) empowers the association to adopt and amend bylaws, rules, and regulations, subject to the declaration; \u00a7 35-8A-303 governs board action and meeting/notice requirements. Alabama's Homeowners' Association Act (\u00a7 35-20-1 et seq.) addresses declarations and amendments but prescribes no detailed operating-rule adoption procedure, so the recorded declaration and bylaws control for non-condominium HOAs.",
-                    "confidence": 0.62,
-                    "reasons": [
-                        "AI confidence is below the automatic-admission threshold."
+                    "registered": false,
+                    "candidates_tried": [
+                        {
+                            "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "fallback_recommendation": "use_local"
+                    "search_requests": 2,
+                    "input_tokens": 22899,
+                    "output_tokens": 745,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code adopt amend or repeal rules notice of proposed rule change thirty days before adoption rule becomes effective members may petition for reversal rule adopted at open meeting notice of rule change to members board authority to adopt rules",
+                    "search_queries": [
+                        "California Civil Code 4360 operating rules notice 28 days member comment",
+                        "California Civil Code Section 4340 operating rules definition Davis-Stirling"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 4360",
+                    "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+                    "authority_tier": "official",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "4360"
+                    ],
+                    "content_hash": "9a7dcb7603cd98cbf59d42b5fdafaafec24e88cb5c485ff01f239ef074494908",
+                    "notes": "Civil Code Section 4360, part of the Davis-Stirling Common Interest Development Act (Article 5 - Operating Rules), governs the procedural requirements for adopting or amending operating rules. It requires the board to provide general notice of a proposed rule change at least 28 days before making the change, with the notice including the text of the proposed change and its purpose/effect, unless an emergency exception applies. The decision must be made at a board meeting after considering member comments, and notice of the adopted change must be delivered within 15 days thereafter. Related sections in the same article (4340 defining 'operating rule,' 4350 on validity requirements, 4355 on applicability of the review/comment requirement, and 4365 on member reversal rights) work together with 4360, but 4360 is the core provision governing the amendment/adoption procedure itself.",
+                    "reasons": []
                 },
                 {
-                    "jurisdiction": "us/al",
+                    "jurisdiction": "us/ca",
                     "topic_key": "rules/enforcement_consistency",
                     "registered": false,
-                    "status": "needs_review",
-                    "citation": "Ala. Code \u00a7 35-8A-303 (Alabama Uniform Condominium Act of 1991, board duty of good faith and ordinary care); see also Ala. Code \u00a7\u00a7 35-20-1 to 35-20-17 (Alabama Homeowners' Association Act)",
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-303",
-                    "notes": "Alabama has no statute expressly requiring uniform, non-arbitrary rule enforcement by HOAs; the Homeowners' Association Act (Ala. Code ch. 35-20) governs declarations and association authority, while \u00a7 35-8A-303 imposes good-faith/ordinary-care duties on condominium boards. Consistency obligations otherwise arise from the governing documents and Alabama case law applying reasonableness and good-faith standards to covenant enforcement.",
-                    "confidence": 0.42,
-                    "reasons": [
-                        "AI confidence is below the automatic-admission threshold.",
-                        "AI identified this source as uncertain."
+                    "candidates_tried": [
+                        {
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4350.",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "fallback_recommendation": "manual_review_required"
+                    "search_requests": 2,
+                    "input_tokens": 22380,
+                    "output_tokens": 1584,
+                    "query": "California Davis-Stirling Common Interest Development Act California Civil Code enforced uniformly against all members reasonable and not arbitrary applied in good faith waiver of enforcement discriminatory application of rules similarly situated members failure to enforce does not waive",
+                    "search_queries": [
+                        "California Civil Code 4340 4350 enforcement rules uniformly reasonable not arbitrary",
+                        "Davis-Stirling Act operating rule reasonable uniformly applied Civil Code section"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Cal. Civ. Code \u00a7 4350",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4350.",
+                    "authority_tier": "official",
+                    "confidence": 0.55,
+                    "governs_topic": "partial",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "4350"
+                    ],
+                    "content_hash": "e2977885188d1592c43726d75e03ada1cfbece46bd77316807bcc7f2032c25cb",
+                    "notes": "California Civil Code \u00a74350 provides that <cite index=\"7-1\">An operating rule is valid and enforceable only if all of the following requirements are satisfied</cite>, including (per secondary sources summarizing the statute) that <cite index=\"8-8\">The rule is adopted, amended, or repealed in good faith and in substantial compliance with the requirements of this article</cite> and that the rule must be reasonable. This governs the *validity* of a rule (good faith, reasonableness, non-conflict with governing documents/law) but does not itself codify a freestanding statutory duty that a validly-adopted rule be *enforced* uniformly against all similarly situated members on a case-by-case basis. The specific doctrine that CC&R/rule restrictions 'will be enforced uniformly against all association members unless the restrictions are arbitrary' arbitrary, or violate fundamental public policy derives from California Supreme Court case law rather than a distinct Civil Code section: <cite index=\"2-1\">CC&R restrictions are presumed reasonable and will be enforced uniformly against all association members unless the restrictions are arbitrary, impose burdens on the property that substantially outweigh the restriction's benefits to the development's residents, or violate a fundamental public policy</cite> (Nahrstedt v. Lakeside Village Condominium Assn., 8 Cal.4th 361 (1994)). No Civil Code section in the Davis-Stirling Act (Civ. Code \u00a7\u00a74000-6150) was found that separately and explicitly imposes a 'uniform, non-arbitrary, non-capricious enforcement' standard distinct from the rule-validity requirements of \u00a74350; the enforcement-consistency principle is best understood as a judicially-created gloss on the reasonableness requirement in \u00a74350 and on CC&R enforcement generally, rather than a standalone statutory command. Because of this, \u00a74350 is reported as the closest codified provision, but coverage of the specific 'enforcement consistency' topic is only partial.",
+                    "reasons": []
                 }
             ]
         },
         "jurisdictions": [
-            "us/al"
+            "us/ca"
         ],
         "topic_keys": [
             "assessments/general_and_notices",
             "assessments/regular_assessment_procedures",
             "assessments/special_assessment_procedures",
+            "corp_structure/entity_type",
+            "corp_structure/governing_hierarchy",
+            "corp_structure/quasi_government",
+            "disclosures/general_disclosures",
+            "disclosures/resale_disclosure",
+            "election/ballot_requirements",
+            "election/candidate_eligibility",
+            "election/inspector",
+            "election/quorum",
+            "election/timeline",
+            "enforcement/adrs",
+            "enforcement/due_process",
+            "enforcement/fine_schedule",
+            "enforcement/idrs",
+            "fiduciary/business_judgment",
+            "fiduciary/due_diligence",
+            "fiduciary/duty_of_loyalty",
+            "fiduciary/liability_exposure",
+            "fiduciary/standard_of_care",
+            "meetings/executive_session",
+            "meetings/member_participation",
+            "meetings/minutes_requirement",
+            "meetings/notice_requirement",
+            "meetings/virtual_meetings",
+            "reserves/disclosures",
+            "reserves/funding_standard",
+            "reserves/study_requirement",
             "rules/amendment_procedures",
             "rules/enforcement_consistency"
         ]
     },
-    "updated_at": "2026-09-08T19:42:14-07:00"
+    "updated_at": "2026-09-13T19:46:49-07:00"
 }

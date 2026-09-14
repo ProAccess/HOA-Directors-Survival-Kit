@@ -1,0 +1,273 @@
+{
+    "generated_on": "2026-09-13T16:27:27-07:00",
+    "generator": "docs_factory/utilities/jurisdiction_recon.php",
+    "jurisdictions": [
+        {
+            "jurisdiction": "us/ak",
+            "sources": 2,
+            "distinct_urls": 2,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "official_first",
+                "search_domains": []
+            },
+            "representative_url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
+            "page_bytes": 4331,
+            "page_shape": "no_statute_prose",
+            "section_excerpt_works": "no",
+            "section_symbol_required": "no",
+            "short_titles_found": [],
+            "needs_ai": [
+                "could not confirm act names from this site (no_statute_prose)"
+            ],
+            "long_sentences": 5
+        },
+        {
+            "jurisdiction": "us/al",
+            "sources": 14,
+            "distinct_urls": 5,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "official_first",
+                "search_domains": []
+            },
+            "representative_url": "https://alison.legislature.state.al.us/code-of-alabama",
+            "page_bytes": 27452,
+            "page_shape": "no_statute_prose",
+            "section_excerpt_works": "yes",
+            "section_symbol_required": "yes",
+            "short_titles_found": [
+                "35-20-1: known and may be cited as the Alabama Homeowners’ Association Act.",
+                "35-8A-101: known and may be cited as the “Alabama Uniform Condominium Act of 1991.",
+                "35-8-1: shall be known as the “Condominium Ownership Act."
+            ],
+            "needs_ai": [],
+            "long_sentences": 3
+        },
+        {
+            "jurisdiction": "us/az",
+            "sources": 19,
+            "distinct_urls": 14,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "official_first",
+                "search_domains": []
+            },
+            "representative_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm ",
+            "page_bytes": 21156,
+            "page_shape": "no_statute_prose",
+            "section_excerpt_works": "yes",
+            "section_symbol_required": "no",
+            "short_titles_found": [],
+            "needs_ai": [
+                "could not confirm act names from this site (no_statute_prose)"
+            ],
+            "long_sentences": 9
+        },
+        {
+            "jurisdiction": "us/ca",
+            "sources": 44,
+            "distinct_urls": 42,
+            "registry_entry": false,
+            "gate": {
+                "authority_preference": "official_first",
+                "search_domains": []
+            },
+            "representative_url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+            "page_bytes": 4252,
+            "page_shape": "no_statute_prose",
+            "section_excerpt_works": "yes",
+            "section_symbol_required": "not_applicable_in_stored_citations",
+            "short_titles_found": [],
+            "needs_ai": [
+                "could not confirm act names from this site (no_statute_prose)",
+                "no registry entry; regimes must be bootstrapped"
+            ],
+            "long_sentences": 1
+        },
+        {
+            "jurisdiction": "us/co",
+            "sources": 9,
+            "distinct_urls": 7,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "secondary_only",
+                "search_domains": [
+                    "colorado.public.law"
+                ]
+            },
+            "representative_url": "https://colorado.public.law/statutes/crs_38-33.3-302",
+            "page_bytes": 13613,
+            "page_shape": "inconclusive",
+            "section_excerpt_works": "yes",
+            "section_symbol_required": "no",
+            "short_titles_found": [],
+            "needs_ai": [
+                "could not confirm act names from this site (inconclusive)"
+            ],
+            "long_sentences": 21
+        },
+        {
+            "jurisdiction": "us/fl",
+            "sources": 32,
+            "distinct_urls": 25,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "official_first",
+                "search_domains": []
+            },
+            "representative_url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 ",
+            "page_bytes": 65198,
+            "page_shape": "statute_text",
+            "section_excerpt_works": "yes",
+            "section_symbol_required": "no",
+            "short_titles_found": [],
+            "needs_ai": [
+                "statute text readable but no short-title provision found; act names are conventional and must be supplied"
+            ],
+            "long_sentences": 124
+        },
+        {
+            "jurisdiction": "us/nc",
+            "sources": 9,
+            "distinct_urls": 1,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "official_first",
+                "search_domains": []
+            },
+            "representative_url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F ",
+            "page_bytes": 1565,
+            "page_shape": "no_statute_prose",
+            "section_excerpt_works": "yes",
+            "section_symbol_required": "no",
+            "short_titles_found": [],
+            "needs_ai": [
+                "could not confirm act names from this site (no_statute_prose)"
+            ],
+            "long_sentences": 1
+        },
+        {
+            "jurisdiction": "us/nv",
+            "sources": 46,
+            "distinct_urls": 24,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "official_first",
+                "search_domains": []
+            },
+            "representative_url": "https://www.leg.state.nv.us/NRS/NRS-116.html ",
+            "page_bytes": 527939,
+            "page_shape": "statute_text",
+            "section_excerpt_works": "yes",
+            "section_symbol_required": "no",
+            "short_titles_found": [],
+            "needs_ai": [
+                "statute text readable but no short-title provision found; act names are conventional and must be supplied"
+            ],
+            "long_sentences": 1495
+        },
+        {
+            "jurisdiction": "us/or",
+            "sources": 25,
+            "distinct_urls": 1,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "official_first",
+                "search_domains": []
+            },
+            "representative_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html ",
+            "page_bytes": 347189,
+            "page_shape": "statute_text",
+            "section_excerpt_works": "yes",
+            "section_symbol_required": "no",
+            "short_titles_found": [],
+            "needs_ai": [
+                "statute text readable but no short-title provision found; act names are conventional and must be supplied"
+            ],
+            "long_sentences": 997
+        },
+        {
+            "jurisdiction": "us/tx",
+            "sources": 14,
+            "distinct_urls": 7,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "secondary_only",
+                "search_domains": [
+                    "texas.public.law"
+                ]
+            },
+            "representative_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm ",
+            "page_bytes": 187901,
+            "page_shape": "statute_text",
+            "section_excerpt_works": "no",
+            "section_symbol_required": "no",
+            "short_titles_found": [],
+            "needs_ai": [
+                "statute text readable but no short-title provision found; act names are conventional and must be supplied"
+            ],
+            "long_sentences": 75
+        },
+        {
+            "jurisdiction": "us/ut",
+            "sources": 1,
+            "distinct_urls": 1,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "official_first",
+                "search_domains": []
+            },
+            "representative_url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
+            "page_bytes": 16863,
+            "page_shape": "no_statute_prose",
+            "section_excerpt_works": "yes",
+            "section_symbol_required": "no",
+            "short_titles_found": [],
+            "needs_ai": [
+                "could not confirm act names from this site (no_statute_prose)"
+            ],
+            "long_sentences": 6
+        },
+        {
+            "jurisdiction": "us/va",
+            "sources": 17,
+            "distinct_urls": 8,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "official_first",
+                "search_domains": []
+            },
+            "representative_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ ",
+            "page_bytes": 5418,
+            "page_shape": "no_statute_prose",
+            "section_excerpt_works": "yes",
+            "section_symbol_required": "no",
+            "short_titles_found": [],
+            "needs_ai": [
+                "could not confirm act names from this site (no_statute_prose)"
+            ],
+            "long_sentences": 6
+        },
+        {
+            "jurisdiction": "us/wa",
+            "sources": 17,
+            "distinct_urls": 9,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "official_first",
+                "search_domains": []
+            },
+            "representative_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 ",
+            "page_bytes": 5287,
+            "page_shape": "no_statute_prose",
+            "section_excerpt_works": "yes",
+            "section_symbol_required": "no",
+            "short_titles_found": [],
+            "needs_ai": [
+                "could not confirm act names from this site (no_statute_prose)"
+            ],
+            "long_sentences": 3
+        }
+    ]
+}

@@ -1,13 +1,13 @@
 {
     "jurisdiction": "us/wa",
-    "jurisdiction_label": "United States — Washington",
+    "jurisdiction_label": "United States \u2014 Washington",
     "version": "0.1",
     "effective_date": "2026-05-30",
     "last_verified": "",
     "next_review_due": "",
     "sources": [
         {
-            "citation": "RCW §§ 64.38.020, 64.38.050, 64.90.405, 64.90.470",
+            "citation": "RCW \u00a7\u00a7 64.38.020, 64.38.050, 64.90.405, 64.90.470",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -23,13 +23,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "1b39be85f5edd4c7fa4497dc8b7e2ccd1e4e7334a68945def5364497a18f925c"
         },
         {
-            "citation": "RCW §§ 64.38.100, 64.90.525, 64.90.530",
+            "citation": "RCW \u00a7\u00a7 64.38.100, 64.90.525, 64.90.530",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -45,13 +45,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "f16c48f0f5fe237d2be824acd3d0692cd7aab5408c11591b6286e7c4eae26b74"
         },
         {
-            "citation": "RCW §§ 64.38.025, 64.90.405, 64.90.410",
+            "citation": "RCW \u00a7\u00a7 64.38.025, 64.90.405, 64.90.410",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -72,13 +72,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "8205baeaec8f6d18e823ee2166b2ed39e985ce26c77c5da9095f1ba57297d324"
         },
         {
-            "citation": "RCW §§ 64.38.045, 64.90.495, 64.90.640",
+            "citation": "RCW \u00a7\u00a7 64.38.045, 64.90.495, 64.90.640",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -93,13 +93,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "33331946819eb683467a6717735b314b0a97dce5893999cc8dd13233ffa88c14"
         },
         {
-            "citation": "RCW §§ 64.38.035, 64.38.040, 64.90.445, 64.90.455",
+            "citation": "RCW \u00a7\u00a7 64.38.035, 64.38.040, 64.90.445, 64.90.455",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -117,13 +117,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "b6c56a72e5e2bb66c3f0b533df06bb830b83e8257b130cc66d9460f55c539ded"
         },
         {
-            "citation": "RCW §§ 64.38.050, 64.90.470, 64.90.485",
+            "citation": "RCW \u00a7\u00a7 64.38.050, 64.90.470, 64.90.485",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -140,13 +140,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "30a4e634b660bd0f991e6e811a6b9d2e70a8eda673a55447b25e48c15831426f"
         },
         {
-            "citation": "RCW §§ 64.38.035, 64.38.040, 64.90.445",
+            "citation": "RCW \u00a7\u00a7 64.38.035, 64.38.040, 64.90.445",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -164,13 +164,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "b6c56a72e5e2bb66c3f0b533df06bb830b83e8257b130cc66d9460f55c539ded"
         },
         {
-            "citation": "RCW §§ 64.38.070, 64.90.525, 64.90.530",
+            "citation": "RCW \u00a7\u00a7 64.38.070, 64.90.525, 64.90.530",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -186,13 +186,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "090d6cc318fcac0b6d55ebf1599ca68a2c81370c33c5dbb9f503f6d40ec37a7a"
         },
         {
-            "citation": "RCW §§ 64.38.020, 64.38.050, 64.90.470",
+            "citation": "RCW \u00a7\u00a7 64.38.020, 64.38.050, 64.90.470",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
             "last_verified": "",
             "last_change_check": "",
@@ -207,19 +207,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "1b39be85f5edd4c7fa4497dc8b7e2ccd1e4e7334a68945def5364497a18f925c"
         },
         {
-            "citation": "Wash. Rev. Code § 64.90.405 (Washington Uniform Common Interest Ownership Act — Powers of unit owners association); see also Wash. Rev. Code § 64.90.510 (Rules) and Wash. Rev. Code § 64.38.020 (Homeowners' associations — Powers)",
+            "citation": "Wash. Rev. Code \u00a7 64.90.405 (Washington Uniform Common Interest Ownership Act \u2014 Powers of unit owners association); see also Wash. Rev. Code \u00a7 64.90.510 (Rules) and Wash. Rev. Code \u00a7 64.38.020 (Homeowners' associations \u2014 Powers)",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.405",
             "last_verified": "",
             "last_change_check": "",
             "last_verified_method": "",
             "content_hash": "",
-            "notes": "RCW 64.90.405 grants associations power to adopt and enforce rules and to regulate the use, maintenance, repair, replacement, and modification of units and common elements, and to delegate powers to committees — the statutory basis for architectural review authority. RCW 64.90.510 sets rule adoption/notice procedures. Associations created before July 1, 2018 that have not opted in may instead be governed by RCW 64.38 (HOAs) or RCW 64.34 (condominiums); the governing declaration and CC&Rs remain the primary source of architectural approval authority.",
+            "notes": "RCW 64.90.405 grants associations power to adopt and enforce rules and to regulate the use, maintenance, repair, replacement, and modification of units and common elements, and to delegate powers to committees \u2014 the statutory basis for architectural review authority. RCW 64.90.510 sets rule adoption/notice procedures. Associations created before July 1, 2018 that have not opted in may instead be governed by RCW 64.38 (HOAs) or RCW 64.34 (condominiums); the governing declaration and CC&Rs remain the primary source of architectural approval authority.",
             "topic_keys": [
                 "architectural/approval_authority",
                 "corp_structure/entity_type",
@@ -229,13 +229,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "5f63ac55150ae793685df3c55adb37bcd53c45fec9bd8163c74584b4c0db5354"
         },
         {
-            "citation": "Wash. Rev. Code § 64.90.480 (Washington Uniform Common Interest Ownership Act — Assessments)",
+            "citation": "Wash. Rev. Code \u00a7 64.90.480 (Washington Uniform Common Interest Ownership Act \u2014 Assessments)",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.480",
             "last_verified": "",
             "last_change_check": "",
@@ -251,13 +251,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "f1910bd277805b4663eb9e999b1651f705fdcf2809327df2ceb5d1ef91dc58d7"
         },
         {
-            "citation": "Wash. Rev. Code § 64.90.225 (Washington Uniform Common Interest Ownership Act — Declaration, bylaws, rules; conflicts); see also RCW 64.90.080 (variation by agreement) and RCW 64.90.405 (rulemaking)",
+            "citation": "Wash. Rev. Code \u00a7 64.90.225 (Washington Uniform Common Interest Ownership Act \u2014 Declaration, bylaws, rules; conflicts); see also RCW 64.90.080 (variation by agreement) and RCW 64.90.405 (rulemaking)",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.225",
             "last_verified": "",
             "last_change_check": "",
@@ -271,13 +271,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "5a7468b7a61b2b06bcdd2129ff3e7720544290f91062fbdad31e013109bf6931"
         },
         {
-            "citation": "Wash. Rev. Code § 64.90.495 (Washington Uniform Common Interest Ownership Act — Association records; availability, disclosure)",
+            "citation": "Wash. Rev. Code \u00a7 64.90.495 (Washington Uniform Common Interest Ownership Act \u2014 Association records; availability, disclosure)",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.495",
             "last_verified": "",
             "last_change_check": "",
@@ -291,13 +291,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "d09f451eab947e41ce3b234305028668f4fd59da264c263cecf875cef74e9e61"
         },
         {
-            "citation": "Wash. Rev. Code § 64.90.640 (Resale of unit) and § 64.90.645 (Resale certificate — contents), Washington Uniform Common Interest Ownership Act; see also Wash. Rev. Code § 64.34.425 (Condominium Act resale certificate) for pre-WUCIOA condominiums",
+            "citation": "Wash. Rev. Code \u00a7 64.90.640 (Resale of unit) and \u00a7 64.90.645 (Resale certificate \u2014 contents), Washington Uniform Common Interest Ownership Act; see also Wash. Rev. Code \u00a7 64.34.425 (Condominium Act resale certificate) for pre-WUCIOA condominiums",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.640",
             "last_verified": "",
             "last_change_check": "",
@@ -311,19 +311,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "c8cf0ba962bc56b29314659853fea50e1ecc762e196aad9668c4c9f4adcdc498"
         },
         {
-            "citation": "Wash. Rev. Code § 64.90.445 (Quorums), Washington Uniform Common Interest Ownership Act; see also Wash. Rev. Code § 64.38.040 for associations governed by the older Homeowners' Associations Act",
+            "citation": "Wash. Rev. Code \u00a7 64.90.445 (Quorums), Washington Uniform Common Interest Ownership Act; see also Wash. Rev. Code \u00a7 64.38.040 for associations governed by the older Homeowners' Associations Act",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.445",
             "last_verified": "",
             "last_change_check": "",
             "last_verified_method": "",
             "content_hash": "",
-            "notes": "WUCIOA § 64.90.445 sets default quorum thresholds for association membership meetings and board meetings, including quorum requirements applicable to owner votes and director elections; RCW 64.38.040 supplies the default quorum rule for pre-WUCIOA homeowners associations not electing to be governed by chapter 64.90.",
+            "notes": "WUCIOA \u00a7 64.90.445 sets default quorum thresholds for association membership meetings and board meetings, including quorum requirements applicable to owner votes and director elections; RCW 64.38.040 supplies the default quorum rule for pre-WUCIOA homeowners associations not electing to be governed by chapter 64.90.",
             "topic_keys": [
                 "election/quorum",
                 "election/timeline"
@@ -332,13 +332,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "bd1d858b30c82e1ebb6725f965e40fb4b936c89d16eb8715449272605851cfd9"
         },
         {
-            "citation": "Wash. Rev. Code § 64.90.510 (Washington Uniform Common Interest Ownership Act)",
+            "citation": "Wash. Rev. Code \u00a7 64.90.510 (Washington Uniform Common Interest Ownership Act)",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.510",
             "last_verified": "",
             "last_change_check": "",
@@ -353,13 +353,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "01cb186e086720dc3dd022a2f26f4bcef6be1a300c8adf62427004e6c3e63144"
         },
         {
-            "citation": "Wash. Rev. Code § 64.90.455 (Washington Uniform Common Interest Ownership Act — Voting; proxies; ballots)",
+            "citation": "Wash. Rev. Code \u00a7 64.90.455 (Washington Uniform Common Interest Ownership Act \u2014 Voting; proxies; ballots)",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.455",
             "last_verified": "",
             "last_change_check": "",
@@ -373,10 +373,10 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "ab005ffe4ea24d4674b1fd07bca958a115d4f1037036ee2aa5138d5d9b6cb8ed"
         }
     ]
 }

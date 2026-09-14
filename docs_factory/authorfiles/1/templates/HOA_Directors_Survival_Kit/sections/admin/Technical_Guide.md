@@ -599,6 +599,172 @@ The utility applies the same completeness rules as the extraction gate to every 
 
 Run it after any batch of extractions, before publishing for an association, and when investigating missing or truncated legal content. Remediate by re-extracting the reported topics through Create Documents, Test Topic/Subtopic, with force refresh enabled.
 
+## Chapter 11: Source Qualification And The Jurisdiction Regime Model
+
+This chapter covers why a single "the statute for this topic in this state" slot is not sufficient, which association attributes change the answer, and the tooling that measures it. The findings here are measured, not assumed; the commands that produced them are listed in section 11.7 so they can be re-run.
+
+### 11.1 The Governing Assumption And Why It Fails
+
+The source model holds one source per topic per jurisdiction. Reality is that a state commonly governs the same topic through several parallel acts, and which one applies depends on the association, not on the topic. The model has nowhere to record the alternatives, so the discovery step resolves the ambiguity in one of two ways, both bad:
+
+1. **Bundling.** The citation names several acts at once. In Oregon, 25 of 25 stored sources cite ORS chapter 94 and ORS chapter 100 together.
+2. **Silent selection.** The citation names exactly one act, looks clean, verifies against a real page, and is simply wrong for every association of the other type.
+
+The second is more dangerous than the first. A bundled citation at least announces its ambiguity; a silently selected one passes verification, link screening, and relevance scoring without a mark against it. Washington is the worst case observed: the unqualified search chose RCW 64.38 for three topics and RCW 64.90 for a fourth, so the bias is not even consistent within a jurisdiction and cannot be corrected after the fact.
+
+Stating the association's attributes removes the ambiguity entirely. Measured with qualified discovery: Oregon returned 5 of 5 clean on each of the two regimes with no cross-contamination, and Washington returned 4 of 4 clean on each of WUCIOA and the legacy Homeowners' Associations Act.
+
+### 11.2 The Five Qualification Axes
+
+Five attributes have been measured as changing the governing authority. They are structurally different from one another and must not be modelled the same way.
+
+| Axis | Effect on the answer | Evidence |
+| --- | --- | --- |
+| Association type | Selects a different **act** | Oregon ORS 94 vs 100; Florida 720 vs 718 vs 719 |
+| Adoption vintage | Selects a different **act** | Washington RCW 64.90 vs 64.38 |
+| Incorporation | Adds an **overlay act**, additively | ORS 94.640 expressly adopts the ORS 65.357 standard of care |
+| Number of homes | Adds an **applicability/classification section** that gates whether the substantive section reaches the association at all | Oregon: an 8-lot association returned ORS 94.570 and 94.550(3), which 30-lot and 400-lot associations did not |
+| Annual budget | Selects a different **subsection tier** of one section | Florida: $90,000 revenue returned 720.303(7)(b); $2,400,000 returned 720.303(7)(a) |
+
+Three consequences follow directly:
+
+* **The incorporation axis is additive, not exclusive.** A citation naming both the association act and the nonprofit corporation act is usually correct law, not contamination. Scoring that treats it as a miss will reject good sources.
+* **The number-of-homes axis needs a companion citation, not a replacement.** The answer is not a different statute; it is a second statute deciding whether the first one applies. A single slot cannot express "ORS 94.595 governs, but only if ORS 94.570 says it reaches you."
+* **Threshold axes are invisible at chapter granularity.** Comparing at act level reports 720.303(7)(a) and 720.303(7)(b) as identical. Any check for threshold sensitivity must compare section plus subsection.
+
+Two limits on the evidence are worth recording. The model did **not** resolve the interaction case where axes conflict, hedging to a generic subsection when asked about a small-parcel association with large revenue, so conflicts between axes require a human ruling. And model behaviour is not stable over time: the stored corpus is 100 percent bundled for Oregon while live qualified runs are clean, so **corpus shape must not be used to predict current model behaviour.**
+
+### 11.3 The Sixth Outcome: No Governing Authority
+
+A jurisdiction may impose no duty of the kind a topic describes. Florida chapter 720 imposes no reserve-study requirement; that duty is the Structural Integrity Reserve Study in chapter 718, which reaches condominiums only.
+
+Discovery previously had no way to express this, so it returned the closest related provision, `720.303(6)`, at confidence 0.75 to 0.92 — at or above the admission threshold, and therefore admitted as though it were the reserve-study authority. The disconfirming evidence sat in the proposal's own notes field, unread.
+
+**Confidence cannot catch this class of error, at any threshold.** The two signals are orthogonal: confidence grades whether the citation is correct, which it was, while the question that matters is whether the duty exists. Measured across 17 items, the confidence gate caught 0 of the 6 proposals the model itself reported as not governing; their confidence ranged 0.80 to 0.92.
+
+The retrieval prompt therefore carries an explicit `governs_topic` field, valued `yes`, `no`, or `partial`, and stated to the model as a separate judgement from confidence. Admission behaviour:
+
+| `governs_topic` | Outcome | Recorded as |
+| --- | --- | --- |
+| `yes` | Admitted normally | `coverage: full` |
+| `partial` | Admitted, flagged for review | `coverage: partial` plus an explicit review reason |
+| `no` | **Not admitted** | `reason_code: topic_not_governed`, with the closest citation kept for the record |
+
+A `no` outcome returns before the candidate verification loop, so no page fetches are paid for on a topic that is about to be rejected. It is recorded rather than discarded for two reasons: "this state imposes no such requirement" is itself useful guidance for a board, and recording it applies the 365-day retry backoff so the topic is not re-searched at cost on every future sweep. The operator UI reports this as **Not required here**, deliberately distinct from "Use fallback", which would misdescribe a settled finding as a gap to be filled.
+
+One side effect is worth knowing when reading run statistics: after `governs_topic` was added to the prompt, some searches began returning `source_found: "no"` outright where they previously returned a citation. Those stop at the older `no_authority_found` gate instead of the new one, so a low `topic_not_governed` count does not mean the gate is idle.
+
+### 11.4 The Jurisdiction Regime Registry
+
+Counting distinct acts in stored citations cannot distinguish two opposite situations that look identical:
+
+* Nevada is single-regime because NRS chapter 116 genuinely covers every association type. Multiplying discovery across regimes there would be pure waste.
+* Arizona appeared single-regime because of a parser limitation (see 11.6). It holds sources for both the Condominium Act and Planned Communities, and 17 of its 19 sources span both.
+
+Only a declaration separates "this state has one unified act" from "we only ever collected one of this state's several acts." That declaration is:
+
+* **Data:** [docs_factory/gendocs/legal_packages/jurisdiction_regimes.json](../../gendocs/legal_packages/jurisdiction_regimes.json)
+* **Code:** [docs_factory/utilities/regime_registry.php](../../utilities/regime_registry.php)
+
+Each jurisdiction declares its `model` (`unified` or `parallel`), the profile `axes` that select among its regimes, each regime's match rule, applicability, and the qualifier text sent to the model during qualified discovery, plus any additive `overlays`. Two fields exist specifically to keep the system honest:
+
+* `default_regime` records which act an unqualified search has historically drifted to, so silent bias is visible rather than invisible.
+* `verified` is false until a qualified reviewer confirms the acts, effective dates, and boundaries.
+
+**Nothing should be rediscovered against an unverified entry.** The qualifier text is sent verbatim to the model, so a wrong act name there produces confidently wrong law rather than a visible error.
+
+### 11.5 Match Rules: Section Prefixes, Longest First
+
+Regime match rules use `section_prefixes` rather than chapter keys in most jurisdictions, because chapter keys are derived from citation text and are too coarse for dash-form numbering. Texas is the exception and uses `chapters`, because its keys carry the code prefix (`Prop|209` versus `BusOrgs|22`) that a bare section prefix would discard.
+
+Prefixes are tested **longest first, across all regimes**, not in declaration order. Acts nest as strings:
+
+* `35-8A-315` starts with both `35-8A` and `35-8`
+* `38-33.3-308` starts with both `38-33.3` and `38-33`
+
+Shortest-match-wins would file every Uniform Act citation under the superseded act it replaced. `matchDeclaredRegimes()` also returns **every** match rather than the first, so a citation drawing on two acts is reported as ambiguous instead of being filed under whichever regime happened to be declared first. That distinction is not cosmetic: filing on first match initially hid twelve ambiguous Virginia sources, because Virginia's acts all sit in title 55.1 and the Property Owners' Association Act was declared before the Condominium Act.
+
+### 11.6 Known Parser Limits
+
+`citationRegimeKey()` derives an act key from citation text and is deliberately simple. Two limits must be understood before trusting any act-level statistic:
+
+1. **Dash-form numbering collapses.** Arizona sections `33-1242` (Condominium Act) and `33-1803` (Planned Communities) both reduce to chapter key `33`. Arizona consequently reported as 0 percent multi-regime and was briefly treated as a unified-act control case. It is not one. Virginia collapses the same way within title 55.1.
+2. **Loose numbers in citation text.** `citationStripNonSectionNumbers()` removes parenthesised years and currency amounts before parsing, because `ORS 65.357 (2023)` otherwise yields a phantom section `2023`, and `revenues of $500,000 or more` yields phantom sections `500` and `000`. Threshold statutes state their thresholds in dollars, so this noise is systematic rather than rare.
+
+Use `--explain` (section 11.7) to see exactly what the parser makes of any citation before drawing a conclusion from an aggregate.
+
+A related caveat applies to link screening: `verifyCandidateContainsSection()` passes when **any** cited section is found on the page, not all of them. An `ok` verdict on a regime-spanning citation therefore validates only one regime's page. `ok` means "at least one cited section is displayed," not "this citation is fully correct."
+
+### 11.7 Command Reference
+
+All commands are read-only unless stated otherwise. None makes AI calls except `try_profile_qualified_discovery.php`.
+
+```bash
+# Validate the regime registry. Run after ANY hand-edit.
+# Exits non-zero on structural errors; warnings are advisory.
+php docs_factory/utilities/regime_registry.php --validate
+
+# Coverage report: which declared regimes have sources, which are ambiguous.
+php docs_factory/utilities/regime_registry.php --report [--jurisdictions=us/az,us/va]
+
+# Inspect one citation exactly as the parser sees it.
+php docs_factory/utilities/citation_regimes.php --explain="A.R.S. 33-1242 and 33-1803" --jurisdiction=us/az
+
+# Corpus-wide act-spanning analysis (act granularity; see 11.6 limits).
+php docs_factory/utilities/analyze_citation_regimes.php [--jurisdictions=...] [--verbose]
+
+# Regression test for the governs_topic admission gate. Stubs the AI client, no cost.
+php docs_factory/utilities/test_governs_topic_gate.php
+
+# COSTS MONEY. Measures whether a profile attribute changes the governing authority.
+php docs_factory/utilities/try_profile_qualified_discovery.php \
+  --jurisdiction=us/fl --set=threshold \
+  --topics=disclosures/general_disclosures --model=claude-sonnet-5 \
+  --out=docs_factory/gendocs/legal_packages/cache/probe.json
+```
+
+The probe supports two scoring modes because the axes differ in kind. `--set=regime` scores **on-target**: each leg has an expected act, and a leg passes only if it returns that act with no other association-type act mixed in. `--set=threshold` scores **differentiation**: there is no single right act to aim at, so the question is whether the answer moved across profiles. A threshold set collapsing to one answer is ambiguous evidence — either no threshold exists in that state or the model ignored it — and needs a human to read the cited provision.
+
+### 11.8 Methodology Requirements For Future Measurement
+
+These follow from defects already encountered and should be preserved.
+
+1. **Measurement must not mutate the corpus.** `discoverSourceForTopic()` admits sources as a side effect. The probe deliberately calls `runRetrievalSourceSearch()` and `verifyCandidateContainsSection()` instead, so it writes nothing and needs no snapshot/restore. Do not grow an admission step into it. Verify by comparing a `rules.json` checksum before and after a run.
+2. **Verify test fixtures; do not trust first match.** A fixture selected as "the first stored source citing 720.303" resolved to `720.3035`, an adjacent section whose page does not display 720.303. Stored citations routinely name several sections, so fixture selection by substring is unsafe.
+3. **Add new source fields to the loader whitelist in the same change.** `loadRulesJsonFromBase()` rebuilds source and `topic_discovery` records from explicit field lists. This trap has now consumed three fields, most recently the admission-time `verification` provenance block, which was written correctly to disk and then silently discarded on every read.
+4. **Compare at the granularity of the effect being measured.** Act-level comparison is blind to threshold axes; see 11.6.
+5. **Do not infer current model behaviour from stored data.** The corpus reflects the prompt and model in force when it was written.
+
+### 11.9 Evidence-Backed Claims And Jurisdiction Health Checks
+
+A registry claim verified once is not verified forever. Legislatures amend acts, renumber sections, and occasionally move an obligation between regimes, so the registry needs a mechanism that notices when a claim has gone stale rather than relying on the date it was last reviewed.
+
+Every claim may therefore carry an `evidence` block naming the authority, the URL, and the exact quote that supports it:
+
+```json
+"evidence": [{
+  "claim": "ORS 65 director duties apply regardless of incorporation",
+  "authority": "ORS 94.640",
+  "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
+  "quote": "whether or not the association is incorporated under ORS chapter 65",
+  "checked_on": "2026-09-13"
+}]
+```
+
+```bash
+php docs_factory/utilities/regime_registry.php --health [--jurisdictions=us/or]
+```
+
+The check re-fetches each authority and confirms the quote still appears. It exits non-zero when any quote has gone missing, so it can gate a release or run on a schedule. Evidence may be attached to the jurisdiction, to a regime, or to an overlay; claims with no evidence are reported as unverifiable rather than assumed sound, and a jurisdiction absent from the registry is reported as needing bootstrap rather than treated as an error. That makes the check safe to run against jurisdictions the system has never visited.
+
+Three behaviours exist because each was a real false result during construction:
+
+1. **The section-anchored excerpt is checked before the raw page.** Preferring whichever text is longer inverts the priority: on client-rendered sites the page shell is larger than the excerpt while containing none of the statute, which reports a confident "the law has changed" for a law that has not.
+2. **A page under 2000 characters with no section text is inconclusive, not failed.** Several chapter URLs return a table of contents; searching one produces a false negative that looks authoritative.
+3. **A missing section symbol is tolerated.** `verifyCandidateContainsSection()` returns nothing for `Ala. Code 35-20-1` but succeeds for `Ala. Code § 35-20-1`. Evidence records are hand-written, the requirement is invisible, and the failure presents as a law change rather than as a malformed citation, so the checker retries with the symbol inserted.
+
+When a check fails, confirm against the official source before editing the registry. A failure means the quote is gone, which may mean the law changed, the citation was wrong to begin with, or the publisher restructured the page.
+
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 
 Use this checklist for PR review and release readiness. If any item fails, stop and fix before merge.
@@ -659,6 +825,14 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 + No extraction path can persist content that fails the completeness contract in section 10.1.
 + No retry path reduces the output token budget below the attempt that preceded it.
 + Truncated runs are still excluded from calibration sampling.
+
+12. Source Qualification Integrity
+
++ `php docs_factory/utilities/regime_registry.php --validate` exits 0.
++ `php docs_factory/utilities/test_governs_topic_gate.php` exits 0.
++ Any new source or `topic_discovery` field is added to `loadRulesJsonFromBase()` in the same change (section 11.8).
++ No qualified rediscovery has been run against a registry entry whose `verified` flag is still false.
++ Admission remains gated on `governs_topic`, and a `no` result is still recorded rather than discarded.
 
 ## Companion References
 

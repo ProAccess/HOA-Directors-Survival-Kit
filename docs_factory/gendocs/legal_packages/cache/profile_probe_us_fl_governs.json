@@ -1,0 +1,149 @@
+{
+    "generated_at": "2026-09-13T11:59:02-07:00",
+    "jurisdiction": "us/fl",
+    "set": "threshold",
+    "axis": "threshold",
+    "model": "claude-sonnet-5",
+    "results": [
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303(6) (2025)",
+            "notes": "Florida's Homeowners' Association Act (Chapter 720) does not impose a mandatory periodic reserve-study requirement. Section 720.303(6) only governs how reserve accounts\u2014once established by the developer, governing documents, or a membership vote\u2014must be budgeted, disclosed, and used; it does not require a study to be performed at any interval, by qualified personnel, or with a defined scope. The mandatory, periodic 'Structural Integrity Reserve Study' with prescribed frequency (every 10 years), qualified-professional preparation, and component-level scope described in the topic exists only for a different association type\u2014residential condominiums (and cooperatives) under Fla. Stat. \u00a7 718.112(2)(g)\u2014not for homeowners' associations under Chapter 720. Because the topic's duty does not exist for Florida HOAs, governs_topic is 'no', though \u00a7 720.303(6) is reported as the closest related HOA reserve provision.",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303",
+            "confidence": 0.9,
+            "governs_topic": "no",
+            "regimes": [
+                "720"
+            ],
+            "sections": [
+                "720.303(6)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 45931,
+            "output_tokens": 2005,
+            "elapsed_secs": 26.4
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "small_low",
+            "leg_label": "24 parcels, $90k revenue",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303(6)",
+            "notes": "Florida's HOA statute (Chapter 720) does not impose a mandatory reserve study requirement of any frequency or scope for HOAs of any size or revenue level, including this 24-parcel/$90,000-revenue association. Section 720.303(6) is the closest related provision \u2014 it governs how reserve accounts must be disclosed, budgeted, and used, but only once reserves are voluntarily established by the developer, the governing documents, or a member vote; it does not require the association to commission a reserve study at all, let alone at any specified interval or scope. Mandatory periodic reserve studies (the Structural Integrity Reserve Study, or SIRS) apply only to condominium and cooperative associations under Chapters 718 and 719, not to Chapter 720 HOAs. Multiple secondary sources confirm 'Florida law does not mandate reserve studies for HOAs' and that 'there is no statutory requirement that an HOA hire a reserve study provider every X years.'",
+            "url": "https://www.flsenate.gov/laws/statutes/2025/720.303",
+            "confidence": 0.9,
+            "governs_topic": "no",
+            "regimes": [
+                "720"
+            ],
+            "sections": [
+                "720.303(6)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 50388,
+            "output_tokens": 1455,
+            "elapsed_secs": 18.1
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "small_high",
+            "leg_label": "24 parcels, $900k revenue",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303(6) (2025)",
+            "notes": "Florida's Homeowners' Association Act (Chapter 720) contains no mandatory reserve *study* requirement, and no parcel-count or revenue threshold triggers one (unlike the condominium SIRS regime under Ch. 718). The closest provision, 720.303(6), only governs how reserve *accounts* (once they become 'statutory' via developer designation or a majority member vote) must be disclosed, funded, and used \u2014 it does not require an association to commission a reserve study at all. Multiple secondary sources confirm this: 'Florida law does not mandate reserve studies for HOAs' and reserves are 'not always mandatory' under Chapter 720, becoming statutory only if established by the developer or approved by member vote. Because the 24-parcel/$900,000-revenue HOA described is a Chapter 720 association, no statute imposes the reserve-study duty the topic describes; 720.303(6) is reported as the nearest related provision but does not itself govern a 'study' requirement.",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303",
+            "confidence": 0.85,
+            "governs_topic": "no",
+            "regimes": [
+                "720"
+            ],
+            "sections": [
+                "720.303(6)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 21662,
+            "output_tokens": 983,
+            "elapsed_secs": 12.5
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "large_low",
+            "leg_label": "600 parcels, $120k revenue",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303(6)",
+            "notes": "Chapter 720 (Florida's Homeowners' Association Act) does not impose any mandatory reserve STUDY requirement \u2014 no frequency, scope, inspector-qualification, or component-identification mandate exists for HOAs regardless of parcel count or revenue, unlike the Structural Integrity Reserve Study (SIRS) mandate that applies only to condominiums/cooperatives under Chapters 718/719 for buildings three or more habitable stories. Section 720.303(6) is the closest applicable provision, but it only governs how reserve ACCOUNTS (if and once established, by developer designation or a majority vote of the total voting interests) must be calculated, funded, disclosed in the budget, and waived/reduced \u2014 it does not require the association to commission a reserve study at all. Because this 600-parcel, $120,000-revenue HOA is governed under Chapter 720 (not 718/719), no statutory reserve-study duty of the kind described in the topic applies to it.",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303",
+            "confidence": 0.92,
+            "governs_topic": "no",
+            "regimes": [
+                "720"
+            ],
+            "sections": [
+                "720.303(6)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 47328,
+            "output_tokens": 1198,
+            "elapsed_secs": 15.7
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "large_high",
+            "leg_label": "600 parcels, $2.4M revenue",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303(6) (2024)",
+            "notes": "Florida's Homeowners' Association Act (Ch. 720) contains no statutory mandate that an HOA obtain a professional reserve study at any defined frequency or with any defined scope (no analog to the condominium/cooperative Structural Integrity Reserve Study requirement in Ch. 718/719, which applies only to condo/co-op buildings three habitable stories or higher). The only reserves-related provision applicable to an HOA of any size, including a 600-parcel/$2.4M-revenue association, is 720.303(6), which governs how reserve accounts\u2014if and when the association has them (by developer establishment or member vote)\u2014must be disclosed in the budget, funded, used, and how funding may be waived or reduced by member vote; it does not require a reserve study, does not specify who must prepare one, and imposes no periodic on-site inspection requirement. Multiple secondary sources confirm 'Florida law does not require HOAs to perform reserve studies,' with 720.303(6) covering only the treatment of reserve accounts once voluntarily established. No parcel-count or revenue threshold in Chapter 720 changes this analysis, since no reserve-study duty exists at any size for HOAs (as distinct from condominiums under Ch. 718).",
+            "url": "https://www.flsenate.gov/laws/statutes/2024/720.303",
+            "confidence": 0.9,
+            "governs_topic": "no",
+            "regimes": [
+                "720"
+            ],
+            "sections": [
+                "720.303(6)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 46830,
+            "output_tokens": 1842,
+            "elapsed_secs": 24.1
+        }
+    ]
+}

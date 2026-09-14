@@ -95,6 +95,50 @@
   + Writes dated bundle folder: docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Rewrite_Evidence_<YYYY-MM-DD>/
   + Bundle contents: index.csv, SUMMARY.md, excerpts/section_*.md
 
+## Source Qualification And Regime Analysis
+
+Background and findings: [Technical Guide, Chapter 11](Technical_Guide.md). All read-only and free except the probe, which is marked.
+
+* Validate the jurisdiction regime registry (run after any hand-edit; exits non-zero on structural errors):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/regime_registry.php --validate
+* **COSTS MONEY.** Bootstrap or repair a jurisdiction's regime structure (works on jurisdictions never visited before):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/bootstrap_jurisdiction_regimes.php --jurisdiction=us/xx [--types=condominium,planned_community] [--apply]
+  + About four web searches per jurisdiction. **The dry run still makes the AI calls**; only `--apply` writes.
+  + AI proposes the act, the association type it governs, and the provision saying so. Code then fetches that page and requires the quote to appear. `verified` is never set true by the tool.
+  + Proposals that cannot be confirmed are written with their failure recorded, not dropped and not trusted.
+  + Follow with `--validate` and `--health`.
+* Propose evidence records from statute text without AI (limited yield; see Technical Guide 11.9):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/propose_regime_evidence.php [--jurisdictions=us/nv] [--apply]
+  + Dry-run by default. Rejects any quote that fails to round-trip through the health check.
+* Reconnaissance pass: how each jurisdiction's statute site actually behaves (run before designing anything against it):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/jurisdiction_recon.php [--jurisdictions=us/or,us/wa] [--out=<json>]
+  + Writes: docs_factory/gendocs/legal_packages/labelled_cases/jurisdiction_recon.json
+  + Reports per jurisdiction whether section text is retrievable, whether the section symbol is required, whether a short-title provision exists, and what still needs AI.
+  + Reports `inconclusive` rather than guessing. Page size and section-number density are both unsound signals for "is this statute text"; the classifier uses long-sentence count instead.
+* Health-check a jurisdiction's regime claims against live statute text (run any time; detects law changes):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/regime_registry.php --health [--jurisdictions=us/or]
+  + Re-fetches each claim's cited authority and confirms the supporting quote still appears. Exits non-zero if any quote has gone missing.
+  + Safe on jurisdictions with no registry entry: reports "needs bootstrap" rather than failing.
+  + Run after any statutory amendment, when a jurisdiction starts behaving oddly, or when counsel reports a change.
+* Regime coverage report (which declared acts have sources, which citations span several acts):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/regime_registry.php --report [--jurisdictions=us/az,us/va]
+* Inspect a single citation exactly as the parser sees it (sections, subsections, act keys, declared regimes):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/citation_regimes.php --explain="A.R.S. 33-1242 and 33-1803" --jurisdiction=us/az
+  + Use before drawing any conclusion from an aggregate; act-key granularity has known limits (Technical Guide 11.6).
+* Corpus-wide analysis of act-spanning citations:
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/analyze_citation_regimes.php [--jurisdictions=us/or,us/fl] [--verbose] [--out=<json>]
+* Regression test for the `governs_topic` admission gate (stubs the AI client, snapshots and restores rules.json itself):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/test_governs_topic_gate.php
+* Harvest candidate defective sources into a self-contained labelled test set:
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/harvest_labelled_source_cases.php [--jurisdictions=us/al,us/fl] [--out=<json>]
+  + Writes: docs_factory/gendocs/legal_packages/labelled_cases/known_bad_candidates.json
+  + Signals are candidates requiring human adjudication, not verdicts; `label` is left empty. Records are self-contained so the set survives rediscovery or deletion of the source corpus.
+  + Run this BEFORE any corpus wipe. Known-bad examples are the test material for relevance work and cannot be recovered once the sources are replaced.
+* **COSTS MONEY.** Measure whether an association attribute changes the governing authority:
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/try_profile_qualified_discovery.php --jurisdiction=us/fl --set=threshold --topics=disclosures/general_disclosures --model=claude-sonnet-5 --out=<json>
+  + `--set=regime` scores on-target against an expected act; `--set=threshold` scores whether the answer moved across profiles.
+  + Writes nothing to rules.json by design; verify with a checksum before and after.
+
 ## Verified Source Seed
 
 * source_register_seed_ca.csv

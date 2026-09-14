@@ -1,0 +1,467 @@
+<?php
+
+/**
+ * Bootstraps or repairs a jurisdiction's regime structure: which acts govern associations
+ * there, which association type each governs, and where each act says so.
+ *
+ * Why this needs AI at all. Three deterministic routes were measured and all failed:
+ * short-title provisions exist in 1 jurisdiction of 13; no regime could be evidenced from a
+ * source citing it alone, because the corpus ambiguity is the very thing being resolved; and
+ * whole-chapter extraction produced quotes that verify forever while proving nothing, once
+ * offering a timeshare definition as evidence for the condominium act. Choosing the right
+ * supporting provision is a judgment task.
+ *
+ * The division of labour is fixed and must not drift:
+ *   AI proposes      — which act, which association type, and the provision that says so.
+ *   Code disposes    — the cited page is fetched and the quote must actually appear on it.
+ *   A human ratifies — `verified` stays false; only a qualified reviewer may set it true.
+ *
+ * This flow deliberately does NOT reuse the topic-discovery prompt. That prompt injects the
+ * jurisdiction's known statutory framing into the search query, which for a bootstrap is
+ * circular: asking "which act governs condominiums in California" while the query already
+ * contains "Davis-Stirling Common Interest Development Act" measures only whether the model
+ * agrees with the answer it was handed. It also demands `governs_topic`, which is meaningless
+ * for a question about regime structure.
+ *
+ * COSTS MONEY. One web search per association type probed (about four per jurisdiction).
+ *
+ * Usage:
+ *   php docs_factory/utilities/bootstrap_jurisdiction_regimes.php --jurisdiction=us/ca --show-prompts
+ *   php docs_factory/utilities/bootstrap_jurisdiction_regimes.php --jurisdiction=us/ca
+ *   php docs_factory/utilities/bootstrap_jurisdiction_regimes.php --jurisdiction=us/ca --apply
+ */
+
+require_once __DIR__ . '/legal_maint.php';
+require_once __DIR__ . '/citation_regimes.php';
+require_once __DIR__ . '/regime_registry.php';
+require_once __DIR__ . '/propose_regime_evidence.php';
+
+/**
+ * The association types worth probing, and how to ask about each.
+ *
+ * `corporate_import` exists because of Oregon: ORS 94.640 imports nonprofit-corporation
+ * director duties "whether or not the association is incorporated", making the corporate act
+ * unconditional law rather than an incorporation-conditional overlay. An earlier registry
+ * draft asserted the opposite for all twelve jurisdictions, and a later check found the
+ * Oregon mechanism absent in Nevada, Washington and Virginia — so it is asked, never assumed.
+ */
+function bootstrapProbeTypes(): array
+{
+    return [
+        'condominium' => [
+            'label' => 'Condominium associations',
+            'question' => 'Which statute governs CONDOMINIUM associations (units in a shared structure with common elements)?',
+            'query' => 'statute governing condominium associations scope applicability',
+            'terms' => ['condominium'],
+        ],
+        'planned_community' => [
+            'label' => 'Planned communities and homeowners associations',
+            'question' => 'Which statute governs PLANNED COMMUNITIES or HOMEOWNERS ASSOCIATIONS of separately owned lots? This is the detached-lot regime, which in many states is a different act from the condominium act. If the same act governs both, say so explicitly in notes.',
+            'query' => 'statute governing homeowners association planned community lots scope applicability',
+            'terms' => ['planned community', 'homeowners association', "homeowners' association", 'property owners association', 'common interest', 'development'],
+        ],
+        'cooperative' => [
+            'label' => 'Housing cooperatives',
+            'question' => 'Which statute governs HOUSING COOPERATIVES (stock cooperatives, where residents own shares rather than real property)? If cooperatives are governed by the same act as condominiums or planned communities, say so explicitly in notes.',
+            'query' => 'statute governing housing cooperative stock cooperative association scope',
+            'terms' => ['cooperative'],
+        ],
+        'corporate_import' => [
+            'label' => 'Nonprofit corporation duty import',
+            'question' => 'Do the association statutes expressly apply nonprofit-corporation director duties to associations REGARDLESS of whether the association is incorporated? Cite the exact section containing that language if it exists. If no such provision exists, answer act_found "no" and say so in notes.',
+            'query' => 'association statute director duties nonprofit corporation whether or not incorporated',
+            'terms' => ['whether or not', 'incorporated', 'nonprofit corporation', 'director'],
+        ],
+    ];
+}
+
+/** Place name only; jurisdiction labels carry "Country — Region" decoration. */
+function bootstrapPlaceName(array $jurisdiction): string
+{
+    $label = trim((string)($jurisdiction['label'] ?? $jurisdiction['key'] ?? ''));
+    $parts = preg_split('/\s+[—-]\s+/u', $label) ?: [$label];
+    $place = trim((string)(count($parts) > 1 ? $parts[1] : $parts[0]));
+    return $place !== '' ? $place : $label;
+}
+
+/** Place and question only: naming the act we are trying to discover would be circular. */
+function bootstrapSearchQuery(array $jurisdiction, array $probe): string
+{
+    return trim(bootstrapPlaceName($jurisdiction) . ' ' . (string)$probe['query']);
+}
+
+function bootstrapPrompt(array $jurisdiction, array $probe, array $domains): array
+{
+    $system = implode("\n", [
+        'You identify which statutes govern community associations in a specific jurisdiction.',
+        'Use the web search tool. Search official government, legislative, and code-publisher sources only.',
+        'Report only what the pages you actually retrieved say. Never supply an act name, citation, URL, or quotation from memory.',
+        'Prefer a URL that displays the specific cited section rather than a chapter index, table of contents, or landing page.',
+        'Report codified law as it currently stands. Do not report a bill, enrolled bill, or session law.',
+        '',
+        'Return one compact JSON object only, with no markdown fences and no commentary.',
+        'Use exactly these keys: act_found, act_name, citation_range, scope_section, scope_url, scope_quote, effective_date_note, confidence, notes.',
+        '',
+        'act_found must be exactly "yes", "no", or "uncertain". Answer "no" when this jurisdiction has no such act,',
+        'including when that association type is governed by an act you were asked about separately — name that act in notes.',
+        'act_name is the act\'s name as the statute or publisher states it. If the act has no formal short title, give the chapter description and say so in notes.',
+        // A worked example here would hand over the answer in the jurisdiction it came from.
+        'citation_range is the span the act occupies in this jurisdiction\'s own citation format, from its first section to its last.',
+        'scope_section is the single section stating who or what the act applies to — its scope or applicability provision, NOT a substantive duty.',
+        'scope_url must display scope_section.',
+        'scope_quote must be a VERBATIM sentence or clause copied from the page at scope_url showing which associations the act governs.',
+        'Do not paraphrase scope_quote and do not quote a definition of an unrelated term. The quote will be checked against the page.',
+        'effective_date_note states any vintage cut-off, for example if the act applies only to associations created after a given date, or "none known".',
+        'confidence is a number from 0 to 1 reflecting how certain you are that act_name and scope_section are correct.',
+        'If you cannot find the act, set act_found to "no" and leave the citation, url, and quote fields empty.',
+    ]);
+
+    $user = json_encode([
+        'jurisdiction' => bootstrapPlaceName($jurisdiction),
+        'question' => (string)$probe['question'],
+        'suggested_search_query' => bootstrapSearchQuery($jurisdiction, $probe),
+        'official_domains' => array_values($domains),
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+    return [$system, $user];
+}
+
+function bootstrapParseAnswer(string $text): array
+{
+    $text = trim($text);
+    if ($text === '') return ['error' => 'empty response'];
+    if (preg_match('/\{.*\}/s', $text, $m)) $text = $m[0];
+
+    $decoded = json_decode($text, true);
+    if (!is_array($decoded)) return ['error' => 'response was not JSON'];
+
+    return [
+        'act_found' => strtolower(trim((string)($decoded['act_found'] ?? ''))),
+        'act_name' => trim((string)($decoded['act_name'] ?? '')),
+        'citation_range' => trim((string)($decoded['citation_range'] ?? '')),
+        'scope_section' => trim((string)($decoded['scope_section'] ?? '')),
+        'scope_url' => trim((string)($decoded['scope_url'] ?? '')),
+        'scope_quote' => trim((string)($decoded['scope_quote'] ?? '')),
+        'effective_date_note' => trim((string)($decoded['effective_date_note'] ?? '')),
+        'confidence' => max(0.0, min(1.0, (float)($decoded['confidence'] ?? 0))),
+        'notes' => trim((string)($decoded['notes'] ?? '')),
+    ];
+}
+
+/**
+ * Finds the official domain publishing this jurisdiction's statutes, and confirms we can read it.
+ *
+ * Without a domain allowlist the model's source choice is a coin flip, and the consequence is
+ * not merely stylistic: secondary legal publishers return HTTP 403 to automated fetches.
+ * Measured on California — davis-stirling.com, law.justia.com and codes.findlaw.com all 403,
+ * while leginfo.legislature.ca.gov returns 200 with 163KB. The model can read those sites
+ * through its own search tool, so it cites them happily, but verification then cannot read
+ * them back. A claim cited to a blocked publisher is unverifiable by construction, which is
+ * why an official domain is a technical requirement here rather than a preference.
+ *
+ * Proposed by AI, then disposed of by a fetch: a domain that does not answer is not used.
+ */
+function bootstrapDiscoverOfficialDomain($client, array $jurisdiction, array $policy): array
+{
+    $place = bootstrapPlaceName($jurisdiction);
+    $system = implode("\n", [
+        'You identify the official government website that publishes a jurisdiction\'s statutes.',
+        'Use the web search tool. Return the primary official source, not a commercial republisher',
+        'such as Justia, FindLaw, Casetext or a law firm site.',
+        'Return one compact JSON object only: {"domain": "...", "url": "...", "confidence": 0.0}',
+        'domain is the bare hostname, for example "leginfo.legislature.state.xx.us".',
+        'url is a page on that domain displaying any statute section.',
+    ]);
+    $user = json_encode(['jurisdiction' => $place, 'question' => 'Which official government domain publishes the statutes or code for ' . $place . '?'], JSON_UNESCAPED_SLASHES);
+
+    $tool = ['type' => (string)$policy['web_search_tool_version'], 'name' => 'web_search', 'max_uses' => 3, 'allowed_callers' => ['direct']];
+
+    try {
+        $result = $client->createMessageWithTools([['role' => 'user', 'content' => $user]], $system, 1200, [$tool]);
+    } catch (\Throwable $e) {
+        return ['domain' => '', 'detail' => 'request failed: ' . mb_substr($e->getMessage(), 0, 80)];
+    }
+    if (empty($result['ok'])) return ['domain' => '', 'detail' => 'request failed'];
+
+    $text = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null);
+    if (preg_match('/\{.*\}/s', $text, $m)) $text = $m[0];
+    $decoded = json_decode($text, true);
+    if (!is_array($decoded) || empty($decoded['domain'])) return ['domain' => '', 'detail' => 'no domain proposed'];
+
+    $domain = trim((string)$decoded['domain']);
+    $probeUrl = trim((string)($decoded['url'] ?? ''));
+
+    if ($probeUrl !== '') {
+        $ctx = stream_context_create(['http' => ['header' => "User-Agent: Mozilla/5.0\r\n", 'timeout' => 30, 'follow_location' => 1], 'ssl' => ['verify_peer' => false, 'verify_peer_name' => false]]);
+        $raw = @file_get_contents($probeUrl, false, $ctx);
+        if ($raw === false || strlen((string)$raw) < 2000) {
+            return ['domain' => '', 'detail' => 'proposed domain ' . $domain . ' could not be read (' . ($raw === false ? 'fetch failed' : 'page too small') . ')', 'searches' => (int)($result['web_search_requests'] ?? 0)];
+        }
+    }
+
+    return ['domain' => $domain, 'detail' => 'confirmed readable', 'searches' => (int)($result['web_search_requests'] ?? 0)];
+}
+
+$options = ['jurisdiction' => '', 'model' => null, 'types' => [], 'apply' => false, 'showPrompts' => false];
+foreach (array_slice($argv, 1) as $arg) {
+    if (str_starts_with($arg, '--jurisdiction=')) $options['jurisdiction'] = trim(substr($arg, 15));
+    if (str_starts_with($arg, '--model=')) $options['model'] = trim(substr($arg, 8));
+    if (str_starts_with($arg, '--types=')) $options['types'] = array_values(array_filter(array_map('trim', explode(',', substr($arg, 8)))));
+    if ($arg === '--apply') $options['apply'] = true;
+    if ($arg === '--show-prompts') $options['showPrompts'] = true;
+}
+
+if ($options['jurisdiction'] === '') {
+    fwrite(STDERR, "Usage: --jurisdiction=us/xx [--types=a,b] [--model=...] [--show-prompts] [--apply]\n");
+    fwrite(STDERR, "COSTS MONEY unless --show-prompts is used.\n");
+    exit(1);
+}
+
+$jKey = $options['jurisdiction'];
+$rules = loadRulesJson($jKey, 'system');
+$jurisdiction = ['key' => $jKey, 'label' => (string)($rules['jurisdiction_label'] ?? $jKey)];
+
+$probes = bootstrapProbeTypes();
+if ($options['types']) {
+    $probes = array_intersect_key($probes, array_flip($options['types']));
+    if (!$probes) {
+        fwrite(STDERR, 'No known types selected. Available: ' . implode(', ', array_keys(bootstrapProbeTypes())) . "\n");
+        exit(1);
+    }
+}
+
+$domains = jurisdictionSearchDomains($jKey, $rules);
+
+if ($options['showPrompts']) {
+    printf(
+        "Prompts for %s (%s)\nAllowed domains: %s\n\n",
+        $jKey,
+        bootstrapPlaceName($jurisdiction),
+        $domains ? implode(', ', $domains) : '(none configured — open search; official hosts preferred by instruction only)'
+    );
+    foreach ($probes as $typeKey => $probe) {
+        [$system, $user] = bootstrapPrompt($jurisdiction, $probe, $domains);
+        echo str_repeat('=', 78) . "\n" . strtoupper($typeKey) . "\n" . str_repeat('=', 78) . "\n";
+        printf("SEARCH QUERY: %s\n\nSYSTEM:\n%s\n\nUSER:\n%s\n\n", bootstrapSearchQuery($jurisdiction, $probe), $system, $user);
+    }
+    echo "No AI calls were made.\n";
+    return;
+}
+
+$policy = sourceDiscoveryPolicy();
+$client = makeConfiguredAiClient($options['model'], (int)$policy['web_search_timeout_secs']);
+
+$findings = [];
+$searches = 0;
+
+if (!$domains) {
+    fwrite(STDERR, "official domain     ... ");
+    $discovered = bootstrapDiscoverOfficialDomain($client, $jurisdiction, $policy);
+    $searches += (int)($discovered['searches'] ?? 0);
+    if ($discovered['domain'] !== '') {
+        $domains = [$discovered['domain']];
+        fwrite(STDERR, $discovered['domain'] . "\n");
+    } else {
+        fwrite(STDERR, 'NOT FOUND (' . (string)$discovered['detail'] . ") — searching openly; expect unverifiable citations\n");
+    }
+}
+
+foreach ($probes as $typeKey => $probe) {
+    fwrite(STDERR, sprintf('%-20s ... ', $typeKey));
+
+    [$system, $user] = bootstrapPrompt($jurisdiction, $probe, $domains);
+
+    $tool = [
+        'type' => (string)$policy['web_search_tool_version'],
+        'name' => 'web_search',
+        'max_uses' => (int)$policy['max_searches_per_topic'],
+        'allowed_callers' => ['direct'],
+    ];
+    if (!empty($domains)) $tool['allowed_domains'] = array_values($domains);
+
+    $calibrator = \HOAKit\AI\AiCallCalibrator::forFlow('source_search', $client->resolveEffectiveModel());
+    $startedAt = microtime(true);
+
+    try {
+        $result = $client->createMessageWithTools(
+            [['role' => 'user', 'content' => $user]],
+            $system,
+            $calibrator->maxTokens(mb_strlen($user), 2.0, 1500, 4000),
+            [$tool]
+        );
+    } catch (\Throwable $e) {
+        fwrite(STDERR, 'ERROR ' . mb_substr($e->getMessage(), 0, 60) . "\n");
+        $findings[] = ['type' => $typeKey, 'status' => 'error', 'detail' => mb_substr($e->getMessage(), 0, 200)];
+        continue;
+    }
+
+    $calibrator->record(mb_strlen($user), $result, $startedAt, 1);
+    $searches += (int)($result['web_search_requests'] ?? 0);
+
+    if (empty($result['ok'])) {
+        fwrite(STDERR, "request failed\n");
+        $findings[] = ['type' => $typeKey, 'status' => 'error', 'detail' => (string)($result['error'] ?? 'request failed')];
+        continue;
+    }
+
+    $answer = bootstrapParseAnswer(\HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null));
+    if (!empty($answer['error'])) {
+        fwrite(STDERR, "unparseable\n");
+        $findings[] = ['type' => $typeKey, 'status' => 'parse_error', 'detail' => (string)$answer['error']];
+        continue;
+    }
+
+    $finding = [
+        'type' => $typeKey,
+        'act_found' => (string)$answer['act_found'],
+        'act_name' => (string)$answer['act_name'],
+        'citation_range' => (string)$answer['citation_range'],
+        'scope_section' => (string)$answer['scope_section'],
+        'scope_url' => (string)$answer['scope_url'],
+        'claimed_quote' => (string)$answer['scope_quote'],
+        'effective_date_note' => (string)$answer['effective_date_note'],
+        'confidence' => (float)$answer['confidence'],
+        'notes' => (string)$answer['notes'],
+        'official_host' => sourceDiscoveryIsLikelyOfficialHost((string)(parse_url((string)$answer['scope_url'], PHP_URL_HOST) ?: '')),
+    ];
+
+    if ($answer['act_found'] === 'no' || $answer['scope_section'] === '' || $answer['scope_url'] === '') {
+        $finding['status'] = $answer['act_found'] === 'no' ? 'reported_absent' : 'incomplete';
+        fwrite(STDERR, strtoupper((string)$finding['status']) . "\n");
+        $findings[] = $finding;
+        continue;
+    }
+
+    // The claim is only a claim until the cited page is read. This is the whole safeguard.
+    $evidence = [
+        'claim' => (string)$probe['label'],
+        'authority' => (string)$answer['scope_section'],
+        'url' => (string)$answer['scope_url'],
+        'quote' => (string)$answer['scope_quote'],
+        'checked_on' => date('Y-m-d'),
+        'proposed_by' => 'bootstrap_jurisdiction_regimes.php',
+    ];
+    $check = checkRegimeEvidence($evidence);
+
+    $finding['verification'] = $check;
+    $finding['status'] = ($check['status'] ?? '') === 'ok' ? 'verified' : ('unverified_' . (string)($check['status'] ?? 'unknown'));
+    if ($finding['status'] === 'verified') $finding['evidence'] = $evidence;
+
+    fwrite(STDERR, strtoupper((string)$finding['status']) . "\n");
+    $findings[] = $finding;
+}
+
+echo "\n" . str_repeat('=', 78) . "\n";
+printf("BOOTSTRAP PROPOSAL for %s  (%d web searches)\n", $jKey, $searches);
+echo str_repeat('=', 78) . "\n\n";
+
+foreach ($findings as $f) {
+    printf("%-20s %s   confidence %.2f\n", (string)$f['type'], strtoupper((string)($f['status'] ?? '?')), (float)($f['confidence'] ?? 0));
+    foreach (['act_name' => 'act', 'citation_range' => 'range', 'scope_section' => 'scope', 'scope_url' => 'url', 'effective_date_note' => 'vintage'] as $key => $label) {
+        if (!empty($f[$key])) printf("   %-9s %s\n", $label, mb_strimwidth((string)$f[$key], 0, 110, '..'));
+    }
+    if (!empty($f['claimed_quote'])) printf("   %-9s \"%s\"\n", 'quote', mb_strimwidth((string)$f['claimed_quote'], 0, 130, '..'));
+    if (isset($f['official_host']) && !$f['official_host'] && !empty($f['scope_url'])) echo "   WARNING   cited page is not on a recognised official host\n";
+    if (!empty($f['verification']['detail']) && ($f['status'] ?? '') !== 'verified') printf("   %-9s %s\n", 'check', (string)$f['verification']['detail']);
+    if (!empty($f['detail'])) printf("   %-9s %s\n", 'detail', (string)$f['detail']);
+    if (!empty($f['notes'])) printf("   %-9s %s\n", 'notes', mb_strimwidth((string)$f['notes'], 0, 200, '..'));
+    echo "\n";
+}
+
+$verified = count(array_filter($findings, static fn($f) => ($f['status'] ?? '') === 'verified'));
+printf("%d of %d proposals carry a quote confirmed against the cited page.\n", $verified, count($findings));
+echo "Nothing here is authoritative. `verified` stays false until a qualified reviewer\nconfirms the acts, their boundaries and their effective dates.\n";
+
+if (!$options['apply']) {
+    echo "\nDry run. Re-run with --apply to write this as an UNVERIFIED registry entry.\n";
+    return;
+}
+
+$registryPath = regimeRegistryPath();
+$document = json_decode((string)file_get_contents($registryPath), true);
+
+/**
+ * Several probes reporting the SAME act is the expected answer in a unified jurisdiction, not
+ * a duplicate to be written twice. California's Davis-Stirling Act governs condominiums,
+ * planned developments and stock cooperatives alike; emitting one regime per probe there
+ * would manufacture the very regime ambiguity this registry exists to remove.
+ */
+$byAct = [];
+foreach ($findings as $f) {
+    if ((string)$f['type'] === 'corporate_import') continue;
+    if (($f['status'] ?? '') === 'reported_absent' || empty($f['citation_range'])) continue;
+
+    $actKey = regimeNormalizeForQuote((string)($f['act_name'] ?: $f['citation_range']));
+    if (!isset($byAct[$actKey])) {
+        $byAct[$actKey] = ['finding' => $f, 'types' => [], 'all' => []];
+    }
+    $byAct[$actKey]['types'][] = (string)$f['type'];
+    $byAct[$actKey]['all'][] = $f;
+
+    // Prefer the probe whose quote actually verified as the record for this act.
+    if (($f['status'] ?? '') === 'verified' && ($byAct[$actKey]['finding']['status'] ?? '') !== 'verified') {
+        $byAct[$actKey]['finding'] = $f;
+    }
+}
+
+$regimes = [];
+foreach ($byAct as $group) {
+    $f = $group['finding'];
+    $types = array_values(array_unique($group['types']));
+
+    // Probes routinely disagree about how far an act extends — California came back as both
+    // 4000-6150 and 4000-4795 in one run. Taking whichever verified first would have silently
+    // dropped sections 5300 and 6150 from the narrower answer, so the widest span is used and
+    // every variant is recorded for review rather than discarded.
+    $ranges = [];
+    foreach ($group['types'] as $i => $_) {
+        $variant = $group['all'][$i] ?? null;
+        if (!$variant) continue;
+        $parsed = regimeParseCitationRange((string)$variant['citation_range']);
+        if ($parsed) $ranges[] = $parsed + ['claimed_by' => (string)$variant['type'], 'citation' => (string)$variant['citation_range']];
+    }
+
+    $widest = null;
+    foreach ($ranges as $r) {
+        if ($widest === null || ($r['max'] - $r['min']) > ($widest['max'] - $widest['min'])) $widest = $r;
+    }
+
+    $match = $widest
+        ? ['section_ranges' => [['min' => $widest['min'], 'max' => $widest['max']]]]
+        : ['section_prefixes' => array_slice(citationSectionSignature((string)$f['citation_range']), 0, 1)];
+
+    $regime = [
+        'key' => count($types) > 1 ? 'common_interest' : (string)$types[0],
+        'label' => (string)($f['act_name'] ?: ($probes[$types[0]]['label'] ?? $types[0])),
+        'citation_prefix' => (string)$f['citation_range'],
+        'match' => $match,
+        'covers_association_types' => $types,
+        'applies_when' => trim('PROPOSED BY BOOTSTRAP — requires review. ' . (string)($f['effective_date_note'] ?? '')),
+        'qualifier' => '',
+        'bootstrap_status' => (string)$f['status'],
+        'bootstrap_confidence' => (float)($f['confidence'] ?? 0),
+    ];
+
+    $distinct = [];
+    foreach ($ranges as $r) $distinct[$r['min'] . '-' . $r['max']] = $r['claimed_by'];
+    if (count($distinct) > 1) {
+        $regime['range_disagreement'] = $distinct;
+        $regime['range_note'] = 'Probes disagreed on the act\'s extent. The widest span was used; confirm the true end section before relying on this.';
+    }
+    if (count($types) > 1) {
+        $regime['note'] = 'One act reported for ' . implode(', ', $types) . '. Confirm no separate act governs any of them before relying on this.';
+    }
+    if (!empty($f['evidence'])) $regime['evidence'] = [$f['evidence']];
+    $regimes[] = $regime;
+}
+
+$document['jurisdictions'][$jKey] = array_merge($document['jurisdictions'][$jKey] ?? [], [
+    'label' => bootstrapPlaceName($jurisdiction),
+    'model' => count($regimes) > 1 ? 'parallel' : 'unified',
+    'verified' => false,
+    'regimes' => $regimes,
+    'bootstrap' => ['generated_on' => date('c'), 'findings' => $findings],
+]);
+
+file_put_contents($registryPath, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+printf("\nWrote UNVERIFIED entry for %s with %d regime(s). Run --validate and --health next.\n", $jKey, count($regimes));

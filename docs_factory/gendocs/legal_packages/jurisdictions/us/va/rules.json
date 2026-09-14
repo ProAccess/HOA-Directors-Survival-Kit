@@ -1,13 +1,13 @@
 {
     "jurisdiction": "us/va",
-    "jurisdiction_label": "United States — Virginia",
+    "jurisdiction_label": "United States \u2014 Virginia",
     "version": "0.2",
     "effective_date": "2026-05-30",
     "last_verified": "2026-09-05",
     "next_review_due": "2027-01-01",
     "sources": [
         {
-            "citation": "Va. Code §§ 55.1-1805, 55.1-1819, 55.1-1959",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1805, 55.1-1819, 55.1-1959",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
@@ -23,13 +23,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "f5e8c9c4cf21cbc0dd715c5a72397450b34501660affafa9fde06dc5e61972e9"
         },
         {
-            "citation": "Va. Code §§ 55.1-1819, 55.1-1959, 55.1-1965",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1819, 55.1-1959, 55.1-1965",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
@@ -45,13 +45,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "b5829d69764ee0de96b5861cbb6c8626eefbf66ba5e27a3460109354cc774423"
         },
         {
-            "citation": "Va. Code §§ 55.1-1815, 55.1-1816, 55.1-1941",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1815, 55.1-1816, 55.1-1941",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
@@ -72,13 +72,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "503043964ce7d51b4c74fd31cde38487c6c05e687593660016b92b791ff6389b"
         },
         {
-            "citation": "Va. Code §§ 55.1-1820, 55.1-1999, 55.1-1965",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1820, 55.1-1999, 55.1-1965",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
@@ -93,13 +93,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "ea28aa777cf9416296fc740c20a3ac53ffcfcfcdf0dbe7ea694257a37cd3a799"
         },
         {
-            "citation": "Va. Code §§ 55.1-1816, 55.1-1817, 55.1-1942",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1816, 55.1-1817, 55.1-1942",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
@@ -122,13 +122,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "53673f7f8610b2ebca10b05a9eb5d972d7ede6c55b6f87806e9ca4a832733cc3"
         },
         {
-            "citation": "Va. Code §§ 55.1-1819, 55.1-1959, 55.1-1821",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1819, 55.1-1959, 55.1-1821",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
@@ -145,13 +145,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "696eebb199c35054b4bcf5327ed0eae686ea834a8c1048ad48f9fef0a6ff442b"
         },
         {
-            "citation": "Va. Code §§ 55.1-1826, 55.1-1965",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1826, 55.1-1965",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
@@ -167,13 +167,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "bb97695750c84ccf55f5fddb9403f86e1e2a387aea8860c65459931a3e426934"
         },
         {
-            "citation": "Va. Code §§ 55.1-1819, 55.1-1821, 55.1-1959",
+            "citation": "Va. Code \u00a7\u00a7 55.1-1819, 55.1-1821, 55.1-1959",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
@@ -188,19 +188,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "696eebb199c35054b4bcf5327ed0eae686ea834a8c1048ad48f9fef0a6ff442b"
         },
         {
-            "citation": "Va. Code § 55.1-1805 (Property Owners' Association Act — Association charges; assessments)",
+            "citation": "Va. Code \u00a7 55.1-1805 (Property Owners' Association Act \u2014 Association charges; assessments)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1805/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Virginia's Property Owners' Association Act governs authority to levy assessments, their purposes, and related notice/collection procedures; see also § 55.1-1816 on annual meetings/budget notice and § 55.1-1957 for condominiums under the Condominium Act.",
+            "notes": "Virginia's Property Owners' Association Act governs authority to levy assessments, their purposes, and related notice/collection procedures; see also \u00a7 55.1-1816 on annual meetings/budget notice and \u00a7 55.1-1957 for condominiums under the Condominium Act.",
             "topic_keys": [
                 "assessments/general_and_notices"
             ],
@@ -208,13 +208,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "f110dd1bacff88184a14eaeba983cbbe9eca36056477568e3962be8d5647b16f"
         },
         {
-            "citation": "Va. Code Ann. § 55.1-1817 (Property Owners' Association Act — Authority to levy assessments); see also Va. Code Ann. § 55.1-1955 (Virginia Condominium Act — common expense assessments)",
+            "citation": "Va. Code Ann. \u00a7 55.1-1817 (Property Owners' Association Act \u2014 Authority to levy assessments); see also Va. Code Ann. \u00a7 55.1-1955 (Virginia Condominium Act \u2014 common expense assessments)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1817/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
@@ -229,19 +229,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "c45afc7840c7cb1097a449ad218d79137677e40e5c8b10df8c524b2690489c14"
         },
         {
-            "citation": "Va. Code Ann. §§ 55.1-1800 et seq. (Property Owners' Association Act), incl. § 55.1-1815 (association organized as nonstock corporation or unincorporated association) and § 55.1-1830 (board of directors' powers, meetings, and records)",
+            "citation": "Va. Code Ann. \u00a7\u00a7 55.1-1800 et seq. (Property Owners' Association Act), incl. \u00a7 55.1-1815 (association organized as nonstock corporation or unincorporated association) and \u00a7 55.1-1830 (board of directors' powers, meetings, and records)",
             "url": "https://law.lis.virginia.gov/vacodefull/title55.1/chapter18/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Virginia's POA Act governs associations' dual nature: they are typically Virginia nonstock corporations under Title 13.1 Chapter 10 while exercising quasi-governmental powers (rulemaking, assessments, enforcement) subject to statutory due-process, open-meeting, and records requirements; Condominium Act (§§ 55.1-1900 et seq.) applies to condominiums.",
+            "notes": "Virginia's POA Act governs associations' dual nature: they are typically Virginia nonstock corporations under Title 13.1 Chapter 10 while exercising quasi-governmental powers (rulemaking, assessments, enforcement) subject to statutory due-process, open-meeting, and records requirements; Condominium Act (\u00a7\u00a7 55.1-1900 et seq.) applies to condominiums.",
             "topic_keys": [
                 "corp_structure/quasi_government"
             ],
@@ -249,19 +249,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "b5f43f69f989dcde1bbdbc0897aebd25a8f0635eebc44e488ec0a9054c2d58c4"
         },
         {
-            "citation": "Va. Code Ann. § 55.1-1835 (Property Owners' Association Act — books and records; annual report and disclosure requirements); see also Va. Code Ann. § 55.1-1980 (Virginia Condominium Act — books and records)",
+            "citation": "Va. Code Ann. \u00a7 55.1-1835 (Property Owners' Association Act \u2014 books and records; annual report and disclosure requirements); see also Va. Code Ann. \u00a7 55.1-1980 (Virginia Condominium Act \u2014 books and records)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1835/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Virginia POA Act governs association record-keeping, member inspection rights and timelines for producing requested records, plus annual report filing with the Common Interest Community Board; condominium equivalent at § 55.1-1980. Resale certificate disclosures are addressed separately in §§ 55.1-1808 et seq.",
+            "notes": "Virginia POA Act governs association record-keeping, member inspection rights and timelines for producing requested records, plus annual report filing with the Common Interest Community Board; condominium equivalent at \u00a7 55.1-1980. Resale certificate disclosures are addressed separately in \u00a7\u00a7 55.1-1808 et seq.",
             "topic_keys": [
                 "disclosures/general_disclosures"
             ],
@@ -269,19 +269,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "1565db0371cd493f49c0f7a3f9d895eab0eeb43df08b139b7ec8f3e65ce5245a"
         },
         {
-            "citation": "Va. Code § 55.1-1809 (Virginia Property Owners' Association Act — resale certificate/association disclosure packet; contents and delivery); see also Va. Code § 55.1-1808 (contract disclosure and purchaser cancellation rights) and Va. Code § 55.1-1990 (Virginia Condominium Act — resale certificate)",
+            "citation": "Va. Code \u00a7 55.1-1809 (Virginia Property Owners' Association Act \u2014 resale certificate/association disclosure packet; contents and delivery); see also Va. Code \u00a7 55.1-1808 (contract disclosure and purchaser cancellation rights) and Va. Code \u00a7 55.1-1990 (Virginia Condominium Act \u2014 resale certificate)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1809/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Virginia's POAA specifies the documents an association must furnish to a seller for delivery to a resale purchaser (governing documents, assessments, violations, reserves, insurance, etc.), with the parallel condominium requirement at § 55.1-1990 and cancellation rights at § 55.1-1808.",
+            "notes": "Virginia's POAA specifies the documents an association must furnish to a seller for delivery to a resale purchaser (governing documents, assessments, violations, reserves, insurance, etc.), with the parallel condominium requirement at \u00a7 55.1-1990 and cancellation rights at \u00a7 55.1-1808.",
             "topic_keys": [
                 "disclosures/resale_disclosure"
             ],
@@ -289,13 +289,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "69683bea36dbb8fe6b62aacc21c0443f94a222a4174fe9fa6bd8695dc501e52a"
         },
         {
-            "citation": "Va. Code § 55.1-1819 (Virginia Property Owners' Association Act — Compliance with declaration; charges for violations)",
+            "citation": "Va. Code \u00a7 55.1-1819 (Virginia Property Owners' Association Act \u2014 Compliance with declaration; charges for violations)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
@@ -310,19 +310,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43"
         },
         {
-            "citation": "Va. Code § 54.1-2354.4 (association complaint procedure); see also Va. Code § 55.1-1819 (POA hearing before charges/suspension) and § 55.1-1959 (condominium hearing)",
+            "citation": "Va. Code \u00a7 54.1-2354.4 (association complaint procedure); see also Va. Code \u00a7 55.1-1819 (POA hearing before charges/suspension) and \u00a7 55.1-1959 (condominium hearing)",
             "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter23.3/section54.1-2354.4/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "§ 54.1-2354.4 requires every Virginia common interest community association to establish a written complaint procedure meeting Common Interest Community Board regulations (18 VAC 48-70), with notice of the right to file a Determination request with the CIC Ombudsman; the cited POA and condominium sections govern notice-and-hearing due process before assessing charges or suspending rights.",
+            "notes": "\u00a7 54.1-2354.4 requires every Virginia common interest community association to establish a written complaint procedure meeting Common Interest Community Board regulations (18 VAC 48-70), with notice of the right to file a Determination request with the CIC Ombudsman; the cited POA and condominium sections govern notice-and-hearing due process before assessing charges or suspending rights.",
             "topic_keys": [
                 "enforcement/idrs"
             ],
@@ -330,19 +330,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "5da10e91706b9d07908787066a5d3b183f9606fac7cf6ca2349b8bd1667f2a7b"
         },
         {
-            "citation": "Va. Code Ann. § 55.1-1819 (Property Owners' Association Act — Association charges; architectural review; hearing before the board)",
+            "citation": "Va. Code Ann. \u00a7 55.1-1819 (Property Owners' Association Act \u2014 Association charges; architectural review; hearing before the board)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Virginia POAA requires that an owner whose architectural application or other request is denied by a committee be given notice and an opportunity for a hearing/appeal before the board of directors; related complaint procedures appear in § 55.1-1833 and 18 VAC 48-70.",
+            "notes": "Virginia POAA requires that an owner whose architectural application or other request is denied by a committee be given notice and an opportunity for a hearing/appeal before the board of directors; related complaint procedures appear in \u00a7 55.1-1833 and 18 VAC 48-70.",
             "topic_keys": [
                 "architectural/appeal_rights"
             ],
@@ -350,19 +350,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43"
         },
         {
-            "citation": "Va. Code Ann. § 55.1-1819 (Property Owners' Association Act — Association charges; architectural review; hearing before the board)",
+            "citation": "Va. Code Ann. \u00a7 55.1-1819 (Property Owners' Association Act \u2014 Association charges; architectural review; hearing before the board)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/",
             "last_verified": "2026-09-05T16:37:40-07:00",
             "last_change_check": "2026-09-05T16:37:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Virginia POAA requires that an owner whose architectural application or other request is denied by a committee be given notice and an opportunity for a hearing/appeal before the board of directors; related complaint procedures appear in § 55.1-1833 and 18 VAC 48-70.",
+            "notes": "Virginia POAA requires that an owner whose architectural application or other request is denied by a committee be given notice and an opportunity for a hearing/appeal before the board of directors; related complaint procedures appear in \u00a7 55.1-1833 and 18 VAC 48-70.",
             "topic_keys": [
                 "architectural/appeal_rights"
             ],
@@ -370,10 +370,10 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43"
         }
     ]
 }

@@ -1,0 +1,5 @@
+California Corporations Code section 7231 {ifThenElse(incorporated, "sets", "informs")} the standard of care for our directors: each director must act *in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.*
+
+The same statute protects a director who meets that standard. Acting in good faith and after reasonable inquiry, a director may rely on information, reports, and financial statements from officers or employees the director reasonably believes reliable and competent; from attorneys, accountants, or other professionals on matters within their competence; and from board committees on which the director does not serve — unless the director knows something that makes reliance unwarranted.
+
+So before voting on significant matters, we must consider the issue caredfully, ask questions, obtain qualified advice when warranted, and document in the minutes the information we considered.

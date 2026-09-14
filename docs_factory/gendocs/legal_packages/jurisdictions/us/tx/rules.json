@@ -1,17 +1,15 @@
 {
     "jurisdiction": "us/tx",
-    "jurisdiction_label": "United States — Texas",
+    "jurisdiction_label": "United States \u2014 Texas",
     "version": "0.1",
     "effective_date": "2026-05-30",
     "last_verified": "",
     "next_review_due": "2027-01-01",
     "sources": [
         {
-            "citation": "Tex. Prop. Code §§ 202.004, 209.00505, 209.0051, 82.102",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 202.004, 209.00505, 209.0051, 82.102",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.202.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -20,55 +18,59 @@
                 "architectural/decision_timeline",
                 "rules/amendment_procedures",
                 "rules/enforcement_consistency"
-            ]
+            ],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.005, 209.0051, 209.0052, 82.113, 82.157",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.005, 209.0051, 209.0052, 82.113, 82.157",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
             "topic_keys": [
                 "assessments/general_and_notices",
                 "assessments/regular_assessment_procedures",
                 "assessments/special_assessment_procedures"
-            ]
+            ],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.0051, 82.102, 82.103, 82.108",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.0051, 82.102, 82.103, 82.108",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
             "topic_keys": [
                 "corp_structure/entity_type",
                 "corp_structure/governing_hierarchy",
                 "corp_structure/quasi_government"
-            ]
+            ],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.005, 209.0051, 82.111, 82.157, 82.159",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.005, 209.0051, 82.111, 82.157, 82.159",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
             "topic_keys": [
                 "disclosures/general_disclosures",
                 "disclosures/resale_disclosure"
-            ]
+            ],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.0056, 209.0058, 209.0059, 82.103, 82.108",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.0056, 209.0058, 209.0059, 82.103, 82.108",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -77,14 +79,15 @@
                 "election/inspector",
                 "election/quorum",
                 "election/timeline"
-            ]
+            ],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
-            "citation": "Tex. Prop. Code §§ 202.004, 209.006, 209.007, 82.102",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 202.004, 209.006, 209.007, 82.102",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.202.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -92,14 +95,15 @@
                 "enforcement/due_process",
                 "enforcement/fine_schedule",
                 "enforcement/idrs"
-            ]
+            ],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.0051, 82.103, 82.108",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.0051, 82.103, 82.108",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -108,14 +112,15 @@
                 "fiduciary/duty_of_loyalty",
                 "fiduciary/liability_exposure",
                 "fiduciary/standard_of_care"
-            ]
+            ],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.0051, 209.0058, 209.0059, 82.108",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.0051, 209.0058, 209.0059, 82.108",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -124,28 +129,30 @@
                 "meetings/minutes_requirement",
                 "meetings/notice_requirement",
                 "meetings/virtual_meetings"
-            ]
+            ],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
-            "citation": "Tex. Prop. Code §§ 209.005, 209.0051, 82.157",
+            "citation": "Tex. Prop. Code \u00a7\u00a7 209.005, 209.0051, 82.157",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm | https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for TX; verify exact subsection applicability during human legal review.",
             "topic_keys": [
                 "reserves/disclosures",
                 "reserves/funding_standard",
                 "reserves/study_requirement"
-            ]
+            ],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
-            "citation": "Tex. Prop. Code § 209.00505 (Architectural Review Authority), esp. subsecs. (e)-(h)",
+            "citation": "Tex. Prop. Code \u00a7 209.00505 (Architectural Review Authority), esp. subsecs. (e)-(h)",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Texas Residential Property Owners Protection Act provision governing architectural review committees; requires written notice of denial with reasons and gives the owner the right to request a hearing before the board to appeal a denied application, with specified notice timelines.",
             "topic_keys": [
@@ -167,16 +174,17 @@
                 "meetings/notice_requirement",
                 "meetings/virtual_meetings",
                 "rules/amendment_procedures"
-            ]
+            ],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
-            "citation": "Tex. Prop. Code § 202.003; see also Tex. Prop. Code ch. 209 (Texas Residential Property Owners Protection Act) and Tex. Bus. Orgs. Code § 22.102",
+            "citation": "Tex. Prop. Code \u00a7 202.003; see also Tex. Prop. Code ch. 209 (Texas Residential Property Owners Protection Act) and Tex. Bus. Orgs. Code \u00a7 22.102",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.202.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Chapter 202 governs construction and enforcement of restrictive covenants (dedicatory instruments) for Texas property owners' associations; Chapter 209 statutory requirements control over conflicting dedicatory instruments for residential subdivisions, and BOC § 22.102 subordinates nonprofit corporation bylaws to the certificate of formation and statute, establishing the statute > declaration > bylaws > rules hierarchy.",
+            "notes": "Chapter 202 governs construction and enforcement of restrictive covenants (dedicatory instruments) for Texas property owners' associations; Chapter 209 statutory requirements control over conflicting dedicatory instruments for residential subdivisions, and BOC \u00a7 22.102 subordinates nonprofit corporation bylaws to the certificate of formation and statute, establishing the statute > declaration > bylaws > rules hierarchy.",
             "topic_keys": [
                 "corp_structure/governing_hierarchy",
                 "enforcement/fine_schedule",
@@ -184,48 +192,54 @@
             ],
             "admission_status": "admitted",
             "discovery_confidence": 0.86,
-            "discovered_at": "2026-09-05T19:34:08-07:00"
+            "discovered_at": "2026-09-05T19:34:08-07:00",
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
-            "citation": "Tex. Prop. Code § 207.003 (Ch. 207, Disclosure of Information by Property Owners' Associations); see also Tex. Prop. Code § 82.157 (condominium resale certificate)",
+            "citation": "Tex. Prop. Code \u00a7 207.003 (Ch. 207, Disclosure of Information by Property Owners' Associations); see also Tex. Prop. Code \u00a7 82.157 (condominium resale certificate)",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.207.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Chapter 207 requires a Texas POA to deliver a subdivision information/resale certificate (dedicatory instruments, assessments, violations, fees) on request of an owner or prospective buyer; Section 82.157 imposes parallel resale certificate duties for condominiums under the Texas Uniform Condominium Act.",
             "topic_keys": [
                 "disclosures/resale_disclosure",
                 "reserves/disclosures"
-            ]
+            ],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
-            "citation": "Tex. Prop. Code § 82.109 (condominium association meetings/quorum); Tex. Bus. Orgs. Code § 22.153 (nonprofit corporation quorum); see also Tex. Prop. Code ch. 209 (§§ 209.0056, 209.0058, 209.00593) for POA meeting notice, ballots, and board election procedures",
+            "citation": "Tex. Prop. Code \u00a7 82.109 (condominium association meetings/quorum); Tex. Bus. Orgs. Code \u00a7 22.153 (nonprofit corporation quorum); see also Tex. Prop. Code ch. 209 (\u00a7\u00a7 209.0056, 209.0058, 209.00593) for POA meeting notice, ballots, and board election procedures",
             "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Texas has no single POA quorum statute: condominiums governed by the Uniform Condominium Act use § 82.109 (20% quorum unless the declaration provides otherwise, deemed present throughout the meeting), while most other HOAs are Texas nonprofit corporations subject to Tex. Bus. Orgs. Code § 22.153 (one-tenth of votes unless the certificate of formation or bylaws state otherwise). Chapter 209 governs election notice, balloting, and director election mechanics but not quorum thresholds.",
+            "notes": "Texas has no single POA quorum statute: condominiums governed by the Uniform Condominium Act use \u00a7 82.109 (20% quorum unless the declaration provides otherwise, deemed present throughout the meeting), while most other HOAs are Texas nonprofit corporations subject to Tex. Bus. Orgs. Code \u00a7 22.153 (one-tenth of votes unless the certificate of formation or bylaws state otherwise). Chapter 209 governs election notice, balloting, and director election mechanics but not quorum thresholds.",
             "topic_keys": [
                 "election/quorum"
-            ]
+            ],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
-            "citation": "Tex. Bus. Orgs. Code § 22.221 (General Standards for Directors of Nonprofit Corporations)",
+            "citation": "Tex. Bus. Orgs. Code \u00a7 22.221 (General Standards for Directors of Nonprofit Corporations)",
             "url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
-            "last_verified": "2026-09-05T19:35:54-07:00",
             "last_change_check": "2026-09-05T19:35:54-07:00",
-            "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Most Texas HOAs are nonprofit corporations; § 22.221 sets the director standard of care and good-faith reliance on reports/experts, which Texas courts apply alongside the judicially created business judgment rule limiting review absent fraud, ultra vires acts, or self-dealing (see Gearhart Indus. v. Smith Int'l; Sneed v. Webre).",
+            "notes": "Most Texas HOAs are nonprofit corporations; \u00a7 22.221 sets the director standard of care and good-faith reliance on reports/experts, which Texas courts apply alongside the judicially created business judgment rule limiting review absent fraud, ultra vires acts, or self-dealing (see Gearhart Indus. v. Smith Int'l; Sneed v. Webre).",
             "topic_keys": [
                 "fiduciary/business_judgment",
                 "fiduciary/due_diligence",
                 "fiduciary/duty_of_loyalty",
                 "fiduciary/liability_exposure",
                 "fiduciary/standard_of_care"
-            ]
+            ],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         }
     ],
     "source_discovery": {

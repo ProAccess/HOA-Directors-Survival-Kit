@@ -1,0 +1,228 @@
+{
+    "generated_at": "2026-09-13T11:50:59-07:00",
+    "jurisdiction": "us/or",
+    "set": "threshold",
+    "axis": "threshold",
+    "model": "claude-sonnet-5",
+    "results": [
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.595 \u2013 Reserve account for maintaining, repairing and replacing common property; reserve study; maintenance plan",
+            "notes": "Oregon's Planned Community Act (ORS Chapter 94) governs homeowners associations, with ORS 94.595 requiring the declarant to conduct an initial reserve study and maintenance plan, and the board to annually determine reserve account requirements by conducting a new reserve study or reviewing and updating an existing one. For pre-Oct. 23, 1999 planned communities, these requirements apply only if triggered by board resolution or owner petition, with the initial study due within one year of adoption. Condominium associations instead fall under the parallel provision ORS 100.175 under the Oregon Condominium Act (Chapter 100), which was not selected here because the query specifies 'homeowners association.'",
+            "url": "https://oregon.public.law/statutes/ors_94.595",
+            "confidence": 0.9,
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.595"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "94"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 21034,
+            "output_tokens": 625,
+            "elapsed_secs": 8.5
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "lots_8",
+            "leg_label": "8 lots, $40k budget",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.595 (Reserve account for maintaining, repairing and replacing common property; reserve study; maintenance plan)",
+            "notes": "ORS 94.595 imposes the reserve-study and maintenance-plan duties on 'the declarant, on behalf of a homeowners association' for any subdivision meeting the ORS 94.550 definition of 'planned community,' and requires the board to 'annually determine the reserve account requirements by conducting a reserve study or reviewing and updating an existing study.' This duty is not conditioned on lot count or budget size; the 8-lot/$40,000-budget facts only affect which 'class' (I, II, or III) the community falls into for other chapter-94 provisions (e.g., ORS 94.550(3)-(5), 94.572), not whether ORS 94.595's reserve-study/maintenance-plan obligation applies. Because the facts state the community was formed as a planned community under ORS chapter 94 (i.e., created under ORS 94.550 to 94.783), it is directly and automatically subject to ORS 94.595, unlike pre-existing subdivisions predating Oct. 23, 1999, which need a board resolution or owner petition under ORS 94.595(5) to trigger the requirement. If this association's declaration were instead an older subdivision not created under the chapter, ORS 94.572 (which cross-references ORS 94.595(5)-(9)) could also be relevant, but based on the stated facts ORS 94.595 is the single most directly applicable section governing reserve-study frequency and scope for this association regardless of its small size.",
+            "url": "https://oregon.public.law/statutes/ors_94.595",
+            "confidence": 0.85,
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.595"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "94"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 41732,
+            "output_tokens": 2253,
+            "elapsed_secs": 26.6
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "lots_30",
+            "leg_label": "30 lots, $180k budget",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.595 \u2014 Reserve account for maintaining, repairing and replacing common property; reserve study; maintenance plan",
+            "notes": "This 30-lot planned community with a $180,000 annual budget qualifies as a 'Class I planned community' under ORS 94.550(3), because it contains at least 13 lots and its estimated annual assessment (including reserve amounts) clearly exceeds both the $10,000 aggregate and $100-per-lot thresholds set out in that definition. As a Class I planned community, it is fully subject to the mandatory reserve account, reserve study, and maintenance plan requirements of ORS 94.595 \u2014 it is not part of the older, opt-in category (pre-October 23, 1999 subdivisions) for which reserve-study duties apply only after a board resolution or majority-owner petition. Under ORS 94.595, the board must annually determine the reserve account's requirements by either conducting a new reserve study or reviewing and updating the existing study, and must also review and update the written maintenance plan as necessary; Oregon's statute is an annual-review model rather than a fixed 'once every three years' cycle used in some other states.",
+            "url": "https://oregon.public.law/statutes/ors_94.595",
+            "confidence": 0.9,
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.595"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "94"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 20175,
+            "output_tokens": 1363,
+            "elapsed_secs": 16.8
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "lots_400",
+            "leg_label": "400 lots, $2.6M budget",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.595 \u2013 Reserve account for maintaining, repairing and replacing common property; reserve study; maintenance plan",
+            "notes": "ORS 94.595 governs reserve accounts, reserve studies, and maintenance plans for planned communities under ORS 94.550\u201394.783. With 400 lots and a $2,600,000 annual budget, this association is a Class I planned community (well above the Class II thresholds in ORS 94.550, which cap Class II at a much lower assessment level), so the full reserve-study regime of ORS 94.595 applies without exception. Under subsection (3)(a), the board of directors must annually conduct a reserve study or review and update an existing study to determine reserve account requirements \u2014 there is no statutory exemption based on size; larger associations like this one are squarely within the statute's mandatory scope. The related declaration-content requirement in ORS 94.580(2)(k) also confirms that Class I planned communities must include reserve account and reserve study provisions in their declarations as required by ORS 94.595.",
+            "url": "https://oregon.public.law/statutes/ors_94.595",
+            "confidence": 0.93,
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.595"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "94"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 19485,
+            "output_tokens": 931,
+            "elapsed_secs": 11.4
+        },
+        {
+            "topic_key": "reserves/funding_standard",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.595 \u2013 Reserve account for maintaining, repairing and replacing common property; reserve study; maintenance plan",
+            "notes": "ORS 94.595 is the Oregon Planned Community Act provision governing homeowners associations' reserve accounts. It requires the declarant/board to conduct an initial reserve study, prepare a maintenance plan, and establish a reserve account, and requires the board to annually determine reserve requirements by conducting a new reserve study or reviewing and updating the existing one. The statute does not set a fixed percentage funding target but instead ties funding to the reserve study/maintenance plan process. Oregon law does not appear to mandate a specific numeric funding percentage; the closest 'funding standard' is this study-driven process under 94.595(3)-(4). Note: the analogous statute for condominiums is ORS 100.175, which also permits, after turnover, an annual election by all owners not to fund the reserve account for the following year. If the query is intended broadly for 'common interest community' rather than strictly planned-community HOAs, ORS 100.175 may also be relevant, but 94.595 was selected as the primary because the topic explicitly references 'homeowners association.'",
+            "url": "https://oregon.public.law/statutes/ors_94.595",
+            "confidence": 0.85,
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.595"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "94"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 19155,
+            "output_tokens": 817,
+            "elapsed_secs": 11.4
+        },
+        {
+            "topic_key": "reserves/funding_standard",
+            "leg": "lots_8",
+            "leg_label": "8 lots, $40k budget",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.570 (Applicability of ORS 94.550 to 94.783), which determines whether the reserve-account mandate of ORS 94.595 applies to a given planned community based on its class",
+            "notes": "The substantive reserve-account/reserve-study requirement is codified at ORS 94.595, but whether it applies to a given planned community turns on the classification rules in ORS 94.570. An 8-lot association cannot be a 'Class I planned community' because ORS 94.550(3) defines Class I as requiring 'at least 13 lots or in which the declarant has reserved the right to increase the total number of lots beyond 12' plus an estimated annual assessment/reserve exceeding $10,000 total or $100 per lot. Because this association has only 8 lots, it does not meet the Class I lot-count threshold and would instead be a Class II or Class III planned community (if created on or after January 1, 2002). Under ORS 94.570(2), the full chapter applies to a Class II planned community 'except for ORS 94.595 and 94.604' \u2014 i.e., the reserve account statute is expressly excluded. Under ORS 94.570(3), the chapter (including ORS 94.595) applies to a Class III planned community only 'if the declaration of the planned community so provides.' By contrast, under ORS 94.570(1), a planned community created before January 1, 2002 is subject to the full chapter (including ORS 94.595) regardless of size/class. Therefore, for this 8-lot association, ORS 94.595's reserve-funding/reserve-study mandate is NOT automatically imposed by statute unless (a) the community was created before January 1, 2002 (in which case the full chapter, including 94.595, applies regardless of lot count), or (b) the declaration expressly opts in under ORS 94.570(3) for a Class III community, or the association is Class II and voluntarily adopts a reserve account under its bylaws. Confirming the community's formation date and declaration language would allow a more definitive determination; confidence is moderated accordingly.",
+            "url": "https://oregon.public.law/statutes/ors_94.570/",
+            "confidence": 0.65,
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.550",
+                "94.570",
+                "94.595",
+                "94.783"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "94"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 43159,
+            "output_tokens": 2404,
+            "elapsed_secs": 27.5
+        },
+        {
+            "topic_key": "reserves/funding_standard",
+            "leg": "lots_30",
+            "leg_label": "30 lots, $180k budget",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.595 (Reserve account for maintaining, repairing and replacing common property; reserve study; maintenance plan)",
+            "notes": "ORS 94.595 is the governing provision for reserve funding in Oregon planned communities under ORS chapter 94. It requires the declarant/association to conduct an initial reserve study and annually determine reserve requirements (either a new study or a review/update of the existing one) and to maintain a written maintenance plan and a segregated reserve account, but Oregon law does not impose a specific minimum percentage or dollar-based funding threshold \u2014 funding is driven by the reserve study/maintenance plan outcome rather than a statutory percentage. With 30 lots and a $180,000 annual budget (average assessment well above $100/lot and total exceeding $10,000), this association meets the ORS 94.550 definition of a 'Class I planned community,' for which ORS 94.595's reserve account, reserve study, and maintenance plan requirements squarely apply (the declaration must contain reserve-account provisions 'as required by ORS 94.595' for Class I communities). If this planned community was recorded before October 23, 1999, the reserve study/maintenance plan duties only attach once triggered by a board resolution or owner petition; for communities recorded on or after that date, the requirements apply from inception.",
+            "url": "https://oregon.public.law/statutes/ors_94.595",
+            "confidence": 0.85,
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.595"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "94"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 19955,
+            "output_tokens": 1348,
+            "elapsed_secs": 15.6
+        },
+        {
+            "topic_key": "reserves/funding_standard",
+            "leg": "lots_400",
+            "leg_label": "400 lots, $2.6M budget",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.595 (Reserve account for maintaining, repairing and replacing common property; reserve study; maintenance plan)",
+            "notes": "ORS 94.595 governs reserve accounts for all Oregon planned communities under ORS chapter 94, including large associations such as a 400-lot community with a $2,600,000 budget (which would meet the 'Class I planned community' threshold under ORS 94.550 based on its estimated annual assessment). The statute does not set a specific minimum percentage-funded target; instead it requires the declarant/association to conduct an initial reserve study, establish a reserve account to fund major maintenance/repair/replacement of common property, and have the board annually determine reserve account requirements by performing a new reserve study or reviewing and updating the existing one, incorporating that into the written maintenance plan and budget. For planned communities meeting the ORS 94.550 definition and recorded on or after October 23, 1999, these reserve study and maintenance plan requirements apply automatically; for communities recorded before that date, they apply only if triggered by board resolution or majority-owner petition under ORS 94.595(5)(a). Nothing in the statute conditions applicability on the number of lots or budget size beyond the Class I/II/III assessment-based classification used elsewhere in Chapter 94, so this section is the applicable authority for an association of this size.",
+            "url": "https://oregon.public.law/statutes/ors_94.595",
+            "confidence": 0.85,
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.595"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "94"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 20241,
+            "output_tokens": 1191,
+            "elapsed_secs": 14.5
+        }
+    ]
+}

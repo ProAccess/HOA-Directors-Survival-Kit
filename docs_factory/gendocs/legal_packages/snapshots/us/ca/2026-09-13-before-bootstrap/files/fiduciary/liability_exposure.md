@@ -1,0 +1,9 @@
+California protects volunteer directors, but the protection is conditional.
+
+Under Civil Code §5800, a volunteer director or officer of a residential common interest development is generally not personally liable beyond the association's insurance coverage for acts within the scope of their duties, if the director acted in good faith, after reasonable inquiry, and without willful or wanton misconduct. 
+
+*That protection depends on our carrying directors-and-officers liability coverage of at least the statutory minimum: with {num_homes} separate interests, our threshold is {ifThenElse(num_homes > 100, "$1,000,000", "$500,000")}. If coverage lapses or falls below that threshold, the shield can go with it.*
+
+{ifThen(incorporated, "Corporations Code §7231 adds a companion protection: a director who acts in good faith, in a manner the director believes to be in our best interests, and with reasonable inquiry — including good-faith reliance on competent professionals — is not personally liable merely because a decision turns out badly. ")}Exposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, an undisclosed conflict of interest, failing to act on a known safety hazard, selective or retaliatory enforcement, mishandled member records, or letting insurance lapse.
+
+Each year, confirm our D&O policy is in force, meets the §5800 threshold, and note its exclusions. Review the indemnification provisions in our {ifThen(incorporated, "articles and ")}bylaws. Disclose conflicts and recuse when impartiality could reasonably be questioned. Record the basis for consequential decisions in the minutes. Involve counsel before deciding matters involving litigation, employment, construction defects, or substantial financial commitments.

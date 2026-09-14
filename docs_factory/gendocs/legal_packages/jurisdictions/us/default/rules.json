@@ -10,29 +10,35 @@
         {
             "citation": "Community Associations Institute (CAI) national guidelines",
             "url": "",
-            "last_verified": "2026-08-29T13:15:12-07:00",
             "last_change_check": "2026-08-29T13:15:12-07:00",
             "content_hash": "",
             "notes": "",
-            "topic_keys": []
+            "topic_keys": [],
+            "link_status": "no_url",
+            "link_status_detail": "No web address recorded, so nothing can be screened.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
             "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
             "url": "",
-            "last_verified": "2026-08-29T13:15:12-07:00",
             "last_change_check": "2026-08-29T13:15:12-07:00",
             "content_hash": "",
             "notes": "",
-            "topic_keys": []
+            "topic_keys": [],
+            "link_status": "no_url",
+            "link_status_detail": "No web address recorded, so nothing can be screened.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         },
         {
             "citation": "General US nonprofit corporate governance",
             "url": "",
-            "last_verified": "2026-08-29T13:15:12-07:00",
             "last_change_check": "2026-08-29T13:15:12-07:00",
             "content_hash": "",
             "notes": "",
-            "topic_keys": []
+            "topic_keys": [],
+            "link_status": "no_url",
+            "link_status_detail": "No web address recorded, so nothing can be screened.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00"
         }
     ],
     "notes": "Content here should be accurate for most US states. Where significant variation exists, the content should note that local statutes may differ and recommend attorney review. State-specific packages override this tier."

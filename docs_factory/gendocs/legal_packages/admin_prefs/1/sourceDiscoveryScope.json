@@ -1,15 +1,42 @@
 {
     "value": {
         "jurisdictions": [
-            "us/al"
+            "us/ca"
         ],
         "topics": [
             "assessments/general_and_notices",
             "assessments/regular_assessment_procedures",
             "assessments/special_assessment_procedures",
+            "corp_structure/entity_type",
+            "corp_structure/governing_hierarchy",
+            "corp_structure/quasi_government",
+            "disclosures/general_disclosures",
+            "disclosures/resale_disclosure",
+            "election/ballot_requirements",
+            "election/candidate_eligibility",
+            "election/inspector",
+            "election/quorum",
+            "election/timeline",
+            "enforcement/adrs",
+            "enforcement/due_process",
+            "enforcement/fine_schedule",
+            "enforcement/idrs",
+            "fiduciary/business_judgment",
+            "fiduciary/due_diligence",
+            "fiduciary/duty_of_loyalty",
+            "fiduciary/liability_exposure",
+            "fiduciary/standard_of_care",
+            "meetings/executive_session",
+            "meetings/member_participation",
+            "meetings/minutes_requirement",
+            "meetings/notice_requirement",
+            "meetings/virtual_meetings",
+            "reserves/disclosures",
+            "reserves/funding_standard",
+            "reserves/study_requirement",
             "rules/amendment_procedures",
             "rules/enforcement_consistency"
         ]
     },
-    "updated_at": "2026-09-09T15:01:44-07:00"
+    "updated_at": "2026-09-13T19:38:43-07:00"
 }

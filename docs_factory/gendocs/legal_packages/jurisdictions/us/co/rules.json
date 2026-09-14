@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Colorado",
     "version": "0.2",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-08-29",
+    "last_verified": "2026-09-11",
     "next_review_due": "2027-01-01",
     "source_discovery": {
         "authority_preference": "secondary_only",
@@ -40,7 +40,7 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-11T12:23:10-07:00",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
             "link_content_hash": "2d3c39b1684d74628af27e8e1e4a4233601547837ecac164b59316303c5c360c"
         },
         {
@@ -69,7 +69,7 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-11T12:23:10-07:00",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
             "link_content_hash": "52db3ef1c9c2afc8771e4994dd6b8d4b9248d9cbca8bd3deddbdc4efcf63b17e"
         },
         {
@@ -98,8 +98,8 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-11T12:23:10-07:00",
-            "link_content_hash": "a2661556dfccae6bbc5a421b20f7febd9bf527d7c3378474de08cec5db79a362"
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "aa4e78493737f19be676c32f094b72fc241606ebde08a50501970c6cdd95e359"
         },
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-308",
@@ -127,7 +127,7 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-11T12:23:28-07:00",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
             "link_content_hash": "921ee1000de84239a13a531b3806175e9ea0322f07c766a42647b5dea524a1ad"
         },
         {
@@ -156,7 +156,7 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-11T12:23:28-07:00",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
             "link_content_hash": "279a0f1cb701db79a0ea6c16d2f8ef53d4e4968d9e0d6e98ef96a1c8c4293e9e"
         },
         {
@@ -185,7 +185,7 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-11T12:23:28-07:00",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
             "link_content_hash": "c86fd9472a8a08056545ad56957986faff7a06a2ff90c248a7856865586eb44d"
         },
         {
@@ -214,7 +214,7 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-11T12:23:29-07:00",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
             "link_content_hash": "d05a0ecd0f7dd2e42f7ae4bfb2f7a73b12800e0e536546569a700e4a1c658b9c"
         },
         {
@@ -243,7 +243,7 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-11T12:23:29-07:00",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
             "link_content_hash": "d05a0ecd0f7dd2e42f7ae4bfb2f7a73b12800e0e536546569a700e4a1c658b9c"
         },
         {
@@ -272,7 +272,7 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-11T12:23:29-07:00",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
             "link_content_hash": "279a0f1cb701db79a0ea6c16d2f8ef53d4e4968d9e0d6e98ef96a1c8c4293e9e"
         }
     ],

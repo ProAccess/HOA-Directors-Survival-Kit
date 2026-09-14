@@ -2,9 +2,9 @@
 
 ## Purpose
 
-This guide explains how the Sources tab `Verify Source` action builds its topic list, why topic overlap across sources is expected, and what steps are required to make accepted updates live for template `contextTopic()` resolution.
+This guide explains how the Sources tab `Verify Source` action builds its topic list, why topic overlap across sources is expected, what the discovery outcomes mean, and what steps are required to make accepted updates live for template `contextTopic()` resolution.
 
-This document is part of the Jurisdiction Context Engine documentation set.
+This document is part of the Jurisdiction Context Engine documentation set. For the qualification model behind the outcomes described below, see [Technical Guide, Chapter 11](Technical_Guide.md).
 
 ## Short Answer To The Observed Behavior
 
@@ -40,6 +40,23 @@ For a `Verify Source` click on one source row:
   + In strict source mode for single-source runs, only positively matched topics are kept (`source_match_score > 0`).
 
 Because legal citations often share vocabulary (board authority, procedural standards, governance terms), one topic can score as relevant for multiple sources.
+
+## A Second Cause Of Overlap: Several Acts In One Citation
+
+Shared vocabulary is not the only reason a topic appears under several sources. In most states a citation may name more than one act, because several parallel acts genuinely govern different associations: a condominium act, a planned community or homeowners association act, and often the nonprofit corporation act on top.
+
+This matters when reading a topic list:
+
+1. A source whose citation spans several acts is relevant to the topic for **some** associations, not all of them. It cannot be attributed to a single act, and is reported as ambiguous by the regime coverage report.
+2. A citation naming both an association act and the nonprofit corporation act is usually **correct law rather than an error**. Several association acts expressly adopt the corporate standard of care by cross-reference, so the corporate act applies in addition to, not instead of, the association act.
+3. A source can look clean and still be wrong for half the associations in the state, because an unqualified search may silently pick one act without saying so.
+
+To see which acts a given citation actually touches:
+
+```bash
+php docs_factory/utilities/citation_regimes.php --explain="<citation>" --jurisdiction=us/xx
+php docs_factory/utilities/regime_registry.php --report --jurisdictions=us/xx
+```
 
 ## Why Overlap Across Different California Citations Happens
 
@@ -86,6 +103,20 @@ Review actions:
 * `rejected`
 * `deferred`
 
+## Discovery Outcomes And What They Mean For A Reviewer
+
+Automated source discovery reports one of several outcomes. Three of them need interpretation, because they look similar in a results list but call for different responses.
+
+| Shown as | Meaning | What to do |
+| --- | --- | --- |
+| **Not required here** | The state imposes no requirement of this kind on associations like this one. | Nothing. This is a settled finding, not a missing source. |
+| **Use fallback** | No suitable local authority could be identified. | Add a known official source manually, or rely on the fallback text. |
+| **Cannot use** | The result failed source requirements (missing citation, bad link, unusable response). | Retry later; this is usually an infrastructure problem. |
+
+**"Not required here" is a result, not a gap.** The clearest example is reserve studies in Florida: chapter 720 imposes no reserve-study duty on homeowners associations, because that obligation is the Structural Integrity Reserve Study in chapter 718 and reaches condominiums only. Before this outcome existed, discovery returned the nearest related provision with high confidence and it was admitted as though it were the reserve-study authority. Recording the absence also stops the topic being re-searched at cost on every future sweep.
+
+A source may also be admitted but marked **partial coverage**, meaning the provision addresses only part of the topic. Such a record carries an explicit review reason and should not be relied on as a complete statement of the duty without a reviewer confirming what it leaves out.
+
 ## Critical Step: Making Accepted Changes Live
 
 Accepting in the Review modal does not by itself update the file used by `contextTopic()` .
@@ -124,3 +155,12 @@ If a topic appears unchanged after review:
 Current behavior intentionally permits a topic to be reviewed from multiple source perspectives. This supports evidence triangulation rather than forcing a single citation-to-topic ownership model.
 
 If desired in the future, stricter source-to-topic constraints can be implemented by increasing use of source `topic_keys[]` and/or by tightening source token scoring thresholds.
+
+## Known Limits Of Verification
+
+Two limits are worth holding in mind when judging a verified source.
+
+1. **Verification proves display, not relevance.** The check answers "is this section actually on this page?" It has never answered "does this section govern this topic?" A real, displayed, correctly cited section can still be the wrong authority for the topic.
+2. **A passing check may be a partial check.** Verification passes when *any* cited section is found on the page, not all of them. For a citation naming several acts, a pass confirms only one of them. Treat `ok` as "at least one cited section is displayed," not "this citation is fully correct."
+
+The `governs_topic` judgement described above is the gate that addresses the first limit at admission time. It is deliberately separate from the confidence score, which grades whether the citation is correct rather than whether the duty exists; measured on live results, confidence alone caught none of the proposals the model itself reported as non-governing.

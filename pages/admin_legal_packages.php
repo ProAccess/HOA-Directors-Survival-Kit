@@ -1004,27 +1004,61 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             border-left-color: #c0392b;
         }
 
-        .lp-link-status-badge {
+        /* Link health is independent of review status: a source can be reviewed and
+           approved while its page has since stopped showing the cited section. */
+        .lp-source-link-badge {
             display: inline-block;
-            margin-left: 6px;
-            padding: 1px 7px;
+            margin-left: 8px;
+            padding: 2px 8px;
             border-radius: 10px;
-            font-size: 0.76em;
-            font-weight: 600;
-            vertical-align: middle;
-            border: 1px solid #d5f5e3;
-            color: #196f3d;
-            background: #eafaf1;
+            font-size: 0.78em;
+            font-weight: 700;
         }
 
-        .lp-link-status-badge.bad {
-            border-color: #f5b7b1;
-            color: #922b21;
-            background: #fdecea;
+        .lp-source-link-badge.not_found,
+        .lp-source-link-badge.unreachable,
+        .lp-source-link-badge.section_missing {
+            background: #c0392b;
+            color: #fff;
+        }
+
+        .lp-source-link-badge.blocked,
+        .lp-source-link-badge.bill_not_statute {
+            background: #e67e22;
+            color: #fff;
+        }
+
+        .lp-source-link-badge.no_url,
+        .lp-source-link-badge.no_section_token {
+            background: #7f8c8d;
+            color: #fff;
+        }
+
+        .lp-source-link-badge.ok {
+            background: #d5f5e3;
+            color: #1d6f42;
         }
 
         .lp-source-card.link-bad {
             border-left-color: #c0392b;
+            background: #fdf3f2;
+        }
+
+        .lp-bulk-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            border: 1px solid #e0d6c8;
+            border-radius: 6px;
+            background: #faf7f2;
+        }
+
+        .lp-src-select {
+            transform: scale(1.2);
+            cursor: pointer;
         }
 
         .lp-source-card.verified {
@@ -4109,6 +4143,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         let _ecSynthesisBatch = null;
         const _checkProgressIntervals = {};
         const _checkAbortControllers = {};
+        const _linkCheckAbortControllers = {};
 
         function _safeStorageGet(key) {
             try {
@@ -5136,61 +5171,83 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const canVerifyAll = sources.length > 0;
             const resumableHint = hasResumableRun ? '<span class="badge badge-info ml-2">Resume available</span>' : '';
             const isLinkChecking = !!state.linkCheckRunning;
+            const flaggedCount = sources.filter(s => {
+                const st = String((s && s.link_status) || '');
+                return st && st !== 'ok';
+            }).length;
+            const lastScreened = sources.map(s => String((s && s.link_checked_at) || '')).filter(Boolean).sort().pop() || '';
+            const linkCheckTitle = canVerifyAll ?
+                'Fetch every source page and confirm it still displays its cited section. This is the same screening a newly discovered source must pass, so a page that loads but no longer shows the section is caught.' :
+                'No sources are configured for this jurisdiction in the selected level. Add a source first.';
+            const canResumeLinkCheck = !isLinkChecking && Number.isInteger(state.linkCheckPausedAt) && state.linkCheckPausedAt > 0 && state.linkCheckPausedAt < sources.length;
             const verifyAllTitle = canVerifyAll ?
                 'Run a fast, no-AI relevance check for every source under this level, matching each source to the topics it likely applies to. This does not generate any Context Entry text or approval decision. Review and approval begins under the Topics tab, where you can generate jurisdiction-aligned language and then accept or reject the recommendations.' :
                 'No sources are configured for this jurisdiction in the selected level. Add a source first.';
 
             h += '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
-                '<div style="font-size:0.9em">' +
-                '<strong>Relevance check:</strong> ' +
+                '<div class="text-muted mb-2" style="font-size:0.82em">Screening comes first: relevance is judged from each source page\'s text, so a source whose page no longer shows its cited section produces unreliable topic matches.</div>' +
+
+                // Step 1 — integrity.
+                '<div class="d-flex align-items-center flex-wrap" style="gap:8px">' +
+                '<span class="badge badge-secondary">1</span>' +
+                '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(linkCheckTitle) + '" id="link-check-' + safeId + '" ' + ((isLinkChecking || isRunningAll || !canVerifyAll) ? 'disabled ' : '') +
+                (canResumeLinkCheck ? 'onclick="_runCheckSourceLinks(\'' + jKey + '\', {resumeFrom: ' + state.linkCheckPausedAt + '})">' : 'onclick="_runCheckSourceLinks(\'' + jKey + '\')">') +
+                (isLinkChecking ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Screening…' :
+                    (canResumeLinkCheck ? '<i class="fa fa-play"></i> Resume screening (' + state.linkCheckPausedAt + ' of ' + sources.length + ')' : '<i class="fa fa-link"></i> Screen source pages')) + '</button>' +
+                '<button class="btn btn-sm btn-outline-secondary" id="link-check-pause-' + safeId + '" title="Finish the source currently being checked, then stop. You can resume from here later." ' +
+                'style="display:' + (isLinkChecking ? '' : 'none') + '" onclick="_pauseCheckSourceLinks(\'' + jKey + '\')"><i class="fa fa-pause"></i> Pause</button>' +
+                '<button class="btn btn-sm btn-outline-danger" id="link-check-stop-' + safeId + '" title="Stop immediately, without waiting for the source currently being checked. You can resume from here later." ' +
+                'style="display:' + (isLinkChecking ? '' : 'none') + '" onclick="_stopCheckSourceLinks(\'' + jKey + '\')"><i class="fa fa-stop"></i> Stop</button>' +
+                (canResumeLinkCheck ? '<button class="btn btn-sm btn-link p-0" style="font-size:0.82em" title="Discard the resume point and screen all sources from the start." onclick="_srcRestartLinkCheck(\'' + jKey + '\')">Start over</button>' : '') +
+                '<span class="text-muted" style="font-size:0.82em">' +
+                (lastScreened ?
+                    (flaggedCount ?
+                        '<span class="text-danger"><strong>✕</strong> ' + flaggedCount + ' failed screening</span> &middot; last screened ' + escapeHtml(fmtDateText(lastScreened) || '') :
+                        '<span class="text-success"><strong>✓</strong> all sources confirmed</span> &middot; last screened ' + escapeHtml(fmtDateText(lastScreened) || '')) :
+                    'not screened yet') +
+                '</span>' +
+                '</div>' +
+                '<div id="link-check-status-' + safeId + '" style="font-size:0.82em;margin-top:4px">' +
+                (canResumeLinkCheck ? '<span class="text-warning"><i class="fa fa-pause-circle"></i> Paused after ' + state.linkCheckPausedAt + ' of ' + sources.length + '. Resume to continue from here.</span>' : '') +
+                '</div>' +
+
+                // Step 2 — relevance, which depends on step 1 having produced usable pages.
+                '<div class="d-flex align-items-center flex-wrap" style="gap:8px;margin-top:10px">' +
+                '<span class="badge badge-secondary">2</span>' +
+                '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(verifyAllTitle) + '" id="verify-all-' + safeId + '" ' + ((isRunningAll || isLinkChecking || !canVerifyAll) ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
+                (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-search"></i> Verify All Source Relevance') + '</button>' +
+                '<span id="verify-all-status-pane-' + safeId + '" style="font-size:0.82em;text-align:left">' +
+                (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Starting…</span>' : '') +
+                '</span>' +
+                '<span class="text-muted" style="font-size:0.82em">' +
                 (checkedAt ? ('last run ' + fmtDate(checkedAt)) : 'no run yet') +
                 (runStatus ? (' &middot; status: ' + escapeHtml(runStatus)) : '') +
                 (matchedCategory ? (' &middot; matched category: ' + escapeHtml(matchedCategory)) : '') +
                 (totalCount ? (' &middot; ' + pendingCount + ' pending of ' + totalCount) : '') +
                 resumableHint +
-                '</div>' +
-                '<div class="d-flex align-items-center" style="gap:6px;margin-top:8px">' +
-                '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(verifyAllTitle) + '" id="verify-all-' + safeId + '" ' + ((isRunningAll || isLinkChecking || !canVerifyAll) ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
-                (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-search"></i> Verify All Source Relevance') + '</button>' +
-                '<span id="verify-all-status-pane-' + safeId + '" style="font-size:0.82em;margin-left:12px;text-align:left">' +
-                (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Starting…</span>' : '') +
                 '</span>' +
                 '</div>' +
-                '<div class="text-muted" style="font-size:0.82em;margin-top:4px">Reviewing and approving AI-generated language now happens in the <strong>Topics</strong> tab. Use "Generate Jurisdiction-aligned Language" there once relevant sources are identified here.</div>' +
+
+                (flaggedCount ? '<div class="text-danger mt-2" style="font-size:0.82em;font-weight:600">' + flaggedCount + ' source' + (flaggedCount === 1 ? '' : 's') + ' failed screening. Resolve or remove them below before relying on a relevance run.</div>' : '') +
+                '<div class="text-muted" style="font-size:0.82em;margin-top:6px">Reviewing and approving AI-generated language now happens in the <strong>Topics</strong> tab. Use "Generate Jurisdiction-aligned Language" there once relevant sources are identified here.</div>' +
                 '</div>' +
                 '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Verification in progress…</span>' : '') + '</div>';
 
-            const linkCheckedAt = state.linkCheckAt || '';
-            const linkSummary = state.linkCheckSummary || null;
-            const linkCheckTitle = canVerifyAll ?
-                'Fetch each source\'s web address and confirm the cited section still appears on the page. This makes real network requests and can take a while for jurisdictions with many sources. Use this occasionally to catch dead links, moved pages, or sites that changed their statute text.' :
-                'No sources are configured for this jurisdiction in the selected level. Add a source first.';
-            const linkSummaryText = linkSummary ? _srcLinkSummaryText(linkSummary) : '';
-
-            h += '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
-                '<div style="font-size:0.9em">' +
-                '<strong>Link check:</strong> ' +
-                (linkCheckedAt ? ('last run ' + fmtDate(linkCheckedAt)) : 'no run yet') +
-                (linkSummaryText ? (' &middot; ' + linkSummaryText) : '') +
-                '</div>' +
-                '<div class="d-flex align-items-center" style="gap:6px;margin-top:8px">' +
-                '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(linkCheckTitle) + '" id="link-check-' + safeId + '" ' + ((isLinkChecking || isRunningAll || !canVerifyAll) ? 'disabled ' : '') + 'onclick="_runCheckSourceLinks(\'' + jKey + '\')">' +
-                (isLinkChecking ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Checking…' : '<i class="fa fa-link"></i> Check Source Links') + '</button>' +
-                '<span id="link-check-status-' + safeId + '" style="font-size:0.82em;margin-left:12px;text-align:left"></span>' +
-                '</div>' +
-                '</div>';
-
-            if (state.linkCheckAlert) {
-                const badKeys = Object.keys(state.linkCheckAlert).filter(k => k !== 'ok');
-                const badTotal = badKeys.reduce((n, k) => n + state.linkCheckAlert[k], 0);
-                if (badTotal > 0) {
-                    h += '<div class="alert alert-danger py-2 px-3 mb-2">' +
-                        '<i class="fa fa-exclamation-triangle"></i> <strong>' + badTotal + ' source' + (badTotal === 1 ? '' : 's') + ' need' + (badTotal === 1 ? 's' : '') + ' attention:</strong> ' +
-                        badKeys.map(k => state.linkCheckAlert[k] + ' ' + _srcLinkStatusLabel(k).toLowerCase()).join(', ') + '. ' +
-                        'Flagged sources are marked below — review each one and update or remove it.' +
-                        '<button type="button" class="btn btn-sm btn-outline-secondary float-right" onclick="_srcDismissLinkAlert(\'' + jKey + '\')">Dismiss</button>' +
-                        '</div>';
-                }
+            // Derived live from current sources, not a frozen snapshot from when screening
+            // finished — otherwise deleting or editing a flagged source afterward leaves this
+            // banner showing counts that no longer match what's actually on the page.
+            if (flaggedCount > 0 && !state.linkCheckAlertDismissed) {
+                const liveBadTally = {};
+                sources.forEach(s => {
+                    const st = String((s && s.link_status) || '');
+                    if (st && st !== 'ok') liveBadTally[st] = (liveBadTally[st] || 0) + 1;
+                });
+                h += '<div class="alert alert-danger py-2 px-3 mb-2">' +
+                    '<i class="fa fa-exclamation-triangle"></i> <strong>' + flaggedCount + ' source' + (flaggedCount === 1 ? '' : 's') + ' need' + (flaggedCount === 1 ? 's' : '') + ' attention:</strong> ' +
+                    Object.keys(liveBadTally).map(k => liveBadTally[k] + ' ' + _srcLinkStatusLabel(k).toLowerCase()).join(', ') + '. ' +
+                    'Flagged sources are marked below — review each one and update or remove it.' +
+                    '<button type="button" class="btn btn-sm btn-outline-secondary float-right" onclick="_srcDismissLinkAlert(\'' + jKey + '\')">Dismiss</button>' +
+                    '</div>';
             }
 
             h += '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
@@ -5200,6 +5257,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<button class="btn btn-sm btn-outline-secondary" title="Find records that share the same exact official source location and the same primary citation. This does not change any records." onclick="_srcPreviewDuplicateConsolidation(\'' + jKey + '\')">' +
                 '<i class="fa fa-clone"></i> Find duplicate sources</button>' +
                 '</div>';
+
+            if (sources.length > 0) {
+                h += '<div class="lp-bulk-bar">' +
+                    '<label class="mb-0" style="font-size:0.82em;cursor:pointer">' +
+                    '<input type="checkbox" class="lp-src-select" id="src-select-all-' + safeId + '" onchange="_srcToggleSelectAll(\'' + jKey + '\', this.checked)"> Select all</label>' +
+                    (flaggedCount ?
+                        '<button class="btn btn-sm btn-outline-warning" title="Tick every source that failed screening, so they can be removed together." ' +
+                        'onclick="_srcSelectFlagged(\'' + jKey + '\')"><i class="fa fa-exclamation-triangle"></i> Select failed (' + flaggedCount + ')</button>' : '') +
+                    '<button class="btn btn-sm btn-danger" id="src-delete-selected-' + safeId + '" disabled ' +
+                    'title="Permanently remove every ticked source from this jurisdiction\'s rules file." ' +
+                    'onclick="_srcDeleteSelected(\'' + jKey + '\')"><i class="fa fa-trash"></i> Delete selected</button>' +
+                    '</div>';
+            }
 
             if (duplicatePlan) {
                 const groups = Array.isArray(duplicatePlan.duplicate_groups) ? duplicatePlan.duplicate_groups : [];
@@ -5305,6 +5375,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'Mark this source as manually reviewed without running AI relevance checking. Use this only after you personally verify the source.';
                 h += '<div id="source-card-' + safeId + '-' + i + '" class="lp-source-card ' + stateKey + (linkIsBad ? ' link-bad' : '') + (sourcePanelOpen ? ' source-open' : '') + '">' +
                     '<div class="d-flex align-items-center justify-content-between mb-1" style="gap:8px">' +
+                    '<input type="checkbox" class="lp-src-select src-select-' + safeId + '" value="' + i + '" ' +
+                    'title="Tick this source for bulk deletion." onchange="_srcUpdateBulkState(\'' + jKey + '\')">' +
                     '<div class="d-flex align-items-center lp-source-toggle" style="gap:8px;flex:1;cursor:pointer" title="Show or hide this source\'s verification results." onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">' +
                     '<i class="fa source-caret fa-caret-right"></i>' +
                     '<strong>' + escapeHtml(s.citation) + '</strong>' +
@@ -5330,6 +5402,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 h += '<div class="meta">verified: ' + fmtDate(s.last_verified) +
                     ' &middot; last change-check: ' + fmtDate(s.last_change_check);
                 if (s.notes) h += ' &middot; ' + escapeHtml(s.notes);
+                h += _srcLinkFailureDetailHtml(s);
                 if (sourceTopicKeys.length) h += ' &middot; Expected topics: ' + sourceTopicKeys.map(t => '<code>' + escapeHtml(t) + '</code>').join(', ');
                 h += verificationStateBadge + provenanceBadge + linkStatusBadge + '</div></div>' +
                     '<div class="d-flex align-items-center flex-wrap" style="gap:6px;width:100%;justify-content:flex-end">' +
@@ -5343,9 +5416,33 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'onclick="_srcMarkVerified(\'' + jKey + '\',' + i + ')"><i class="fa fa-check"></i> ' + verifySourceLabel + '</button>' +
                     '<button type="button" class="btn btn-sm btn-outline-primary" title="Review this source\'s citation, URL, notes, and discovery details; reject part or all of it if no longer suitable." ' +
                     'onclick="_openAcceptedSourceReview(\'' + jKey + '\',' + i + ')"><i class="fa fa-search"></i> Review</button>' +
+                    '<button type="button" class="btn btn-sm btn-outline-primary" title="Edit this source citation, URL, or notes. Saving changes will re-enable manual verification for this source in the current session." ' +
+                    'onclick="_srcStartEdit(\'' + jKey + '\',' + i + ')"><i class="fa fa-edit"></i> Edit</button>' +
                     '<button type="button" class="btn btn-sm btn-outline-danger" title="Delete this source from this jurisdiction\'s rules file. This cannot be undone from the current screen." ' +
                     'onclick="_srcDelete(\'' + jKey + '\',' + i + ')"><i class="fa fa-trash"></i></button>' +
                     '</div></div></div>' +
+                    '<div id="' + formId + '-edit" style="display:none;margin-top:8px">' +
+                    '<div class="form-group mb-2">' +
+                    '<label style="font-size:0.82em;font-weight:600">Citation <span class="text-danger">*</span></label>' +
+                    '<input type="text" class="form-control form-control-sm" id="' + formId + '-citation" value="' +
+                    escapeHtml(s.citation) + '" placeholder="Full citation text">' +
+                    '</div>' +
+                    '<div class="form-group mb-2">' +
+                    '<label style="font-size:0.82em;font-weight:600">URL <small class="text-muted">(optional)</small></label>' +
+                    '<input type="url" class="form-control form-control-sm" id="' + formId + '-url" value="' +
+                    escapeHtml(s.url || '') + '" placeholder="https://…">' +
+                    '</div>' +
+                    '<div class="form-group mb-2">' +
+                    '<label style="font-size:0.82em;font-weight:600">Notes <small class="text-muted">(optional)</small></label>' +
+                    '<input type="text" class="form-control form-control-sm" id="' + formId + '-notes" value="' +
+                    escapeHtml(s.notes || '') + '" placeholder="Scope, conditions…">' +
+                    '</div>' +
+                    '<div class="d-flex" style="gap:6px">' +
+                    '<button type="button" class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">' +
+                    'Cancel</button>' +
+                    '<button type="button" class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
+                    '<i class="fa fa-save"></i> Save</button>' +
+                    '</div></div>' +
                     '<div id="' + formId + '-results" style="display:none;margin-top:8px;margin-left:10pt;padding-left:10pt;padding-bottom:8px;border-bottom:1px solid #000"></div>' +
                     '</div>';
             });
@@ -5716,6 +5813,100 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const s = state.sources[i];
             if (!confirm('Delete source "' + (s.citation || '(unnamed)') + '"?\nThis cannot be undone.')) return;
             state.sources.splice(i, 1);
+            state.sessionVerifiedSources = {};
+            state.sessionVerifiedSourceModes = {};
+            await _srcPersist(jKey);
+        }
+
+        function _srcStartEdit(jKey, i) {
+            const formId = 'src-' + _safeId(jKey) + '-' + i;
+            document.getElementById(formId + '-view').style.display = 'none';
+            document.getElementById(formId + '-edit').style.display = 'block';
+            document.getElementById(formId + '-citation').focus();
+        }
+
+        function _srcCancelEdit(jKey, i) {
+            const formId = 'src-' + _safeId(jKey) + '-' + i;
+            document.getElementById(formId + '-edit').style.display = 'none';
+            document.getElementById(formId + '-view').style.display = 'block';
+        }
+
+        async function _srcSaveEdit(jKey, i) {
+            const formId = 'src-' + _safeId(jKey) + '-' + i;
+            const citation = (document.getElementById(formId + '-citation').value || '').trim();
+            if (!citation) {
+                alert('Citation is required.');
+                return;
+            }
+            const state = _srcAccordionState[jKey];
+            const prior = Object.assign({}, state.sources[i] || {});
+            const updatedUrl = (document.getElementById(formId + '-url').value || '').trim();
+            const updatedNotes = (document.getElementById(formId + '-notes').value || '').trim();
+            const sourceChanged =
+                String(prior.citation || '').trim() !== citation ||
+                String(prior.url || '').trim() !== updatedUrl ||
+                String(prior.notes || '').trim() !== updatedNotes;
+            state.sources[i] = Object.assign({}, state.sources[i], {
+                citation,
+                url: updatedUrl,
+                notes: updatedNotes,
+                // Source edits invalidate prior verification stamps and should
+                // re-enable verify/review actions immediately.
+                last_verified: sourceChanged ? '' : (state.sources[i].last_verified || ''),
+                last_change_check: sourceChanged ? '' : (state.sources[i].last_change_check || ''),
+            });
+            _clearSessionVerifiedSource(jKey, i);
+            await _srcPersist(jKey);
+        }
+
+        // -- bulk source selection --------------------------------------------------
+        function _srcSelectedIndexes(jKey) {
+            const safeId = _safeId(jKey);
+            return Array.from(document.querySelectorAll('.src-select-' + safeId))
+                .filter(cb => cb.checked)
+                .map(cb => parseInt(cb.value, 10))
+                .filter(n => Number.isInteger(n));
+        }
+
+        function _srcUpdateBulkState(jKey) {
+            const safeId = _safeId(jKey);
+            const count = _srcSelectedIndexes(jKey).length;
+            const btn = document.getElementById('src-delete-selected-' + safeId);
+            if (btn) {
+                btn.disabled = count === 0;
+                btn.innerHTML = '<i class="fa fa-trash"></i> Delete selected' + (count ? ' (' + count + ')' : '');
+            }
+        }
+
+        function _srcToggleSelectAll(jKey, checked) {
+            const safeId = _safeId(jKey);
+            document.querySelectorAll('.src-select-' + safeId).forEach(cb => {
+                cb.checked = !!checked;
+            });
+            _srcUpdateBulkState(jKey);
+        }
+
+        function _srcSelectFlagged(jKey) {
+            const safeId = _safeId(jKey);
+            const sources = (_srcAccordionState[jKey] || {}).sources || [];
+            document.querySelectorAll('.src-select-' + safeId).forEach(cb => {
+                const s = sources[parseInt(cb.value, 10)] || {};
+                const st = String(s.link_status || '');
+                cb.checked = !!st && st !== 'ok';
+            });
+            _srcUpdateBulkState(jKey);
+        }
+
+        async function _srcDeleteSelected(jKey) {
+            const state = _srcAccordionState[jKey] || {};
+            const indexes = _srcSelectedIndexes(jKey);
+            if (!indexes.length) return;
+
+            const names = indexes.map(i => '  • ' + ((state.sources[i] || {}).citation || '(unnamed)')).join('\n');
+            if (!confirm('Delete ' + indexes.length + ' source' + (indexes.length === 1 ? '' : 's') + '?\n\n' + names + '\n\nThis cannot be undone.')) return;
+
+            // Descending so each splice cannot shift an index still to be removed.
+            indexes.sort((a, b) => b - a).forEach(i => state.sources.splice(i, 1));
             state.sessionVerifiedSources = {};
             state.sessionVerifiedSourceModes = {};
             await _srcPersist(jKey);
@@ -7655,14 +7846,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         const _LP_LINK_STATUS_LABELS = {
-            ok: 'Link OK',
-            section_missing: 'Section not found on page',
-            bill_not_statute: 'Bill/session law, not statute',
-            blocked: 'Site blocks automated checks',
+            ok: 'Section confirmed',
+            section_missing: 'Section not shown',
             not_found: 'Page not found',
-            unreachable: 'Page unreachable',
-            no_section_token: 'No section number to check',
-            no_url: 'No URL recorded',
+            unreachable: 'Unreachable',
+            blocked: 'Blocked by site',
+            bill_not_statute: 'Bill, not statute',
+            no_section_token: 'No section number',
+            no_url: 'No web address',
         };
 
         function _srcLinkStatusLabel(status) {
@@ -7679,7 +7870,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _srcDismissLinkAlert(jKey) {
             const state = _srcAccordionState[jKey];
             if (!state) return;
-            state.linkCheckAlert = null;
+            state.linkCheckAlertDismissed = true;
             _renderJurisdictionBody(jKey);
         }
 
@@ -7693,11 +7884,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _srcLinkBadgeInnerHtml(s) {
             const linkStatus = String(s.link_status || '').trim();
             if (linkStatus === '') return '';
-            const linkIsBad = linkStatus !== 'ok';
-            return '<span class="lp-link-status-badge' + (linkIsBad ? ' bad' : '') + '" title="' + escapeHtml(String(s.link_status_detail || '')) + (s.link_checked_at ? ' — checked ' + escapeHtml(fmtDateText(s.link_checked_at)) : '') + '">' +
-                (linkIsBad ? '<i class="fa fa-exclamation-triangle"></i> ' : '<i class="fa fa-check"></i> ') +
+            return '<span class="lp-source-link-badge ' + escapeHtml(linkStatus) + '" title="' + escapeHtml(String(s.link_status_detail || '')) + (s.link_checked_at ? ' — checked ' + escapeHtml(fmtDateText(s.link_checked_at)) : '') + '">' +
                 escapeHtml(_srcLinkStatusLabel(linkStatus)) +
                 '</span>';
+        }
+
+        // The badge names the status; this line carries the WHY, which is often the more
+        // actionable part (e.g. which URL 404'd, or that the section text no longer matches).
+        function _srcLinkFailureDetailHtml(s) {
+            const linkStatus = String(s.link_status || '').trim();
+            if (linkStatus === '' || linkStatus === 'ok' || !s.link_status_detail) return '';
+            return '<div class="text-danger" style="font-weight:600;margin-top:2px">' + escapeHtml(String(s.link_status_detail)) + '</div>';
         }
 
         // Updates one source's badge and card highlighting in place, without a full body
@@ -7717,39 +7914,77 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // (verifyCandidateContainsSection — the same check discovery runs on a new candidate).
         // One source per request, not a batch: each request can take up to the full fetch
         // timeout, so per-source calls are what let progress update after every single source
-        // rather than going silent for a whole batch at a time.
-        async function _runCheckSourceLinks(jKey) {
+        // rather than going silent for a whole batch at a time. Pause finishes the in-flight
+        // request then stops (graceful checkpoint); Stop aborts it immediately. Both leave
+        // linkCheckPausedAt set so the same "Resume" affordance covers either case.
+        async function _runCheckSourceLinks(jKey, options = {}) {
             const layer = document.getElementById('sourcesLayer').value;
             const safeId = _safeId(jKey);
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             const sources = Array.isArray(state.sources) ? state.sources : [];
             if (!sources.length || state.linkCheckRunning) return;
 
+            const startIndex = Number.isInteger(options.resumeFrom) ? options.resumeFrom : 0;
             state.linkCheckRunning = true;
+            state.linkCheckPauseRequested = false;
+            const controller = new AbortController();
+            _linkCheckAbortControllers[jKey] = controller;
             const btn = document.getElementById('link-check-' + safeId);
             const status = document.getElementById('link-check-status-' + safeId);
+            const pauseBtn = document.getElementById('link-check-pause-' + safeId);
+            const stopBtn = document.getElementById('link-check-stop-' + safeId);
+            const yBefore = window.scrollY || 0;
             if (btn) {
                 btn.disabled = true;
-                btn.innerHTML = '<i class="fa fa-spinner fa-spin verify-spinner"></i> Checking…';
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin verify-spinner"></i> Screening…';
             }
+            if (pauseBtn) {
+                pauseBtn.style.display = '';
+                pauseBtn.disabled = false;
+                pauseBtn.innerHTML = '<i class="fa fa-pause"></i> Pause';
+            }
+            if (stopBtn) stopBtn.style.display = '';
 
             const total = sources.length;
-            const summary = {};
-            let checkedAt = '';
+            const summary = (startIndex > 0 && state.linkCheckSummary) ? Object.assign({}, state.linkCheckSummary) : {};
+            const started = Date.now();
+            let checkedAt = state.linkCheckAt || '';
+            let stoppedAt = null;
+            let stopReason = '';
 
             try {
-                for (let i = 0; i < total; i++) {
-                    const citation = _srcTruncate(sources[i] && sources[i].citation, 60) || ('source ' + (i + 1));
-                    if (status) {
-                        status.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Checking ' +
-                            (i + 1) + ' of ' + total + ': ' + escapeHtml(citation) + '…</span>';
+                for (let i = startIndex; i < total; i++) {
+                    if (state.linkCheckPauseRequested) {
+                        stoppedAt = i;
+                        stopReason = 'paused';
+                        break;
                     }
 
-                    const r = await call('checkSourceLinks', {
-                        jurisdiction: jKey,
-                        layer,
-                        source_indexes: [i],
-                    });
+                    const citation = _srcTruncate(sources[i] && sources[i].citation, 60) || ('source ' + (i + 1));
+                    const elapsed = _formatElapsed(Date.now() - started);
+                    if (status) {
+                        status.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Screening ' +
+                            (i + 1) + ' of ' + total + ': ' + escapeHtml(citation) + '… <span class="text-muted">' + escapeHtml(elapsed) + '</span></span>' +
+                            _renderProgressBar(i / total);
+                    }
+
+                    let r;
+                    try {
+                        r = await call('checkSourceLinks', {
+                            jurisdiction: jKey,
+                            layer,
+                            source_indexes: [i],
+                        }, {
+                            signal: controller.signal
+                        });
+                    } catch (e) {
+                        if (String(e && e.name || '') === 'AbortError') {
+                            stoppedAt = i;
+                            stopReason = 'stopped';
+                            break;
+                        }
+                        throw e;
+                    }
                     checkedAt = r.checked_at || checkedAt;
 
                     const res = (r.results || [])[0];
@@ -7773,20 +8008,68 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                     if (status) {
                         const tally = _srcLinkSummaryText(summary);
-                        status.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Checked ' +
-                            (i + 1) + ' of ' + total + (tally ? ' — ' + escapeHtml(tally) : '') + '</span>';
+                        status.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Screened ' +
+                            (i + 1) + ' of ' + total + (tally ? ' — ' + escapeHtml(tally) : '') + '</span>' +
+                            _renderProgressBar((i + 1) / total);
                     }
                 }
 
-                state.linkCheckAt = checkedAt || new Date().toISOString();
                 state.linkCheckSummary = summary;
-                state.linkCheckAlert = summary;
+                if (stoppedAt !== null) {
+                    state.linkCheckPausedAt = stoppedAt;
+                    state.linkCheckAt = checkedAt || state.linkCheckAt || '';
+                    if (status) {
+                        status.innerHTML = '<span class="text-warning"><i class="fa fa-pause-circle"></i> ' +
+                            (stopReason === 'paused' ? 'Paused' : 'Stopped') + ' after ' + stoppedAt + ' of ' + total +
+                            '. Resume to continue from here.</span>';
+                    }
+                } else {
+                    state.linkCheckPausedAt = null;
+                    state.linkCheckAt = checkedAt || new Date().toISOString();
+                    // A fresh run's own findings should surface even if a stale alert was
+                    // dismissed earlier this session; the banner itself is now always derived
+                    // live from current sources (see _renderJurisdictionBody), not from this run.
+                    state.linkCheckAlertDismissed = false;
+                }
+                window.scrollTo(0, yBefore);
             } catch (e) {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa fa-link"></i> Screen source pages';
+                }
                 if (status) status.innerHTML = '<span class="text-danger">' + escapeHtml(_friendlyActionError('check_source_links', e.message)) + '</span>';
             } finally {
                 state.linkCheckRunning = false;
+                state.linkCheckPauseRequested = false;
+                delete _linkCheckAbortControllers[jKey];
                 _renderJurisdictionBody(jKey);
             }
+        }
+
+        // Pause finishes whatever request is already in flight, then stops before the next one.
+        function _pauseCheckSourceLinks(jKey) {
+            const state = _srcAccordionState[jKey];
+            if (!state || !state.linkCheckRunning) return;
+            state.linkCheckPauseRequested = true;
+            const pauseBtn = document.getElementById('link-check-pause-' + _safeId(jKey));
+            if (pauseBtn) {
+                pauseBtn.disabled = true;
+                pauseBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Pausing…';
+            }
+        }
+
+        // Stop aborts the in-flight request immediately, unlike Pause which lets it finish.
+        function _stopCheckSourceLinks(jKey) {
+            const controller = _linkCheckAbortControllers[jKey];
+            if (controller) controller.abort();
+        }
+
+        function _srcRestartLinkCheck(jKey) {
+            const state = _srcAccordionState[jKey];
+            if (!state) return;
+            state.linkCheckPausedAt = null;
+            state.linkCheckSummary = null;
+            _renderJurisdictionBody(jKey);
         }
 
         async function _loadCheckResults(jKey, openPanel = false) {
@@ -9741,17 +10024,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     // hiding "Rejected" whenever any source was already registered wrongly
                     // suppressed the reviewer's own decision on this specific proposal.
                     const isRejected = status !== 'admitted' && _sourceDiscoveryRejectedKeys.has(outcomeKey);
-                    const label = isRejected ? 'Rejected' : (alreadyRegistered ? savedLabel : (status === 'needs_review' ? 'Needs review' : (status === 'blocked' ? 'Cannot use' : 'Use fallback')));
-                    const color = isRejected ? '#a5231a' : (alreadyRegistered ? '#1e7e34' : (status === 'needs_review' ? '#725b00' : (status === 'blocked' ? '#a5231a' : '#5d6870')));
+                    // Distinct from "we found nothing": the state genuinely imposes no such
+                    // duty, which is a finding a board can rely on rather than a gap to fill.
+                    const notGoverned = String(item.reason_code || '') === 'topic_not_governed';
+                    const label = isRejected ? 'Rejected' : (alreadyRegistered ? savedLabel : (notGoverned ? 'Not required here' : (status === 'needs_review' ? 'Needs review' : (status === 'blocked' ? 'Cannot use' : 'Use fallback'))));
+                    const color = isRejected ? '#a5231a' : (alreadyRegistered ? '#1e7e34' : (notGoverned ? '#1f6f8b' : (status === 'needs_review' ? '#725b00' : (status === 'blocked' ? '#a5231a' : '#5d6870'))));
                     const statusTitle = isRejected ?
                         'Reviewer rejected this proposed source. Use applicable fallback language unless a better official source is added manually.' :
                         (alreadyRegistered ? 'This topic already has an official source on record (added automatically or by a reviewer), matched independent of this search\'s own result.' :
-                            (status === 'needs_review' ? 'A possible source was found, but a person should inspect it before adding it.' :
-                                (status === 'blocked' ? 'The result failed source requirements, such as a missing citation, invalid link, or unusable response.' :
-                                    'No suitable local authority was identified, so the applicable fallback text remains the working source.')));
-                    const noProposalMessage = status === 'no_authority_found' ?
-                        'No suitable local authority was identified. Use the applicable fallback or add a known official source manually.' :
-                        'No usable source was returned. Use a known official source manually or rely on the applicable fallback.';
+                            (notGoverned ? 'This state imposes no requirement of this kind on associations like this one. That is a finding, not a missing source: nothing needs to be added, and this topic will not be searched again for a year.' :
+                                (status === 'needs_review' ? 'A possible source was found, but a person should inspect it before adding it.' :
+                                    (status === 'blocked' ? 'The result failed source requirements, such as a missing citation, invalid link, or unusable response.' :
+                                        'No suitable local authority was identified, so the applicable fallback text remains the working source.'))));
+                    const noProposalMessage = notGoverned ?
+                        'This state imposes no requirement of this kind. No source is needed for this topic.' :
+                        (status === 'no_authority_found' ?
+                            'No suitable local authority was identified. Use the applicable fallback or add a known official source manually.' :
+                            'No usable source was returned. Use a known official source manually or rely on the applicable fallback.');
                     const reasons = Array.isArray(item.reasons) ? item.reasons.slice() : [];
                     if (status === 'no_authority_found' && fallbackRecommendation) {
                         reasons.push('Recommended fallback: ' + fallbackRecommendation);

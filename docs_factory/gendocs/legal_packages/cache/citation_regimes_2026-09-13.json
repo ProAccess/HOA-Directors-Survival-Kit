@@ -1,0 +1,522 @@
+{
+    "totals": {
+        "sources": 254,
+        "multi_section": 176,
+        "multi_regime": 113
+    },
+    "jurisdictions": {
+        "global/default": {
+            "sources": 2,
+            "multi_section": 0,
+            "multi_regime": 0,
+            "regimes": [],
+            "regime_pairs": [],
+            "examples": []
+        },
+        "us/ak": {
+            "sources": 2,
+            "multi_section": 2,
+            "multi_regime": 0,
+            "regimes": {
+                "34.08": 2
+            },
+            "regime_pairs": [],
+            "examples": []
+        },
+        "us/al": {
+            "sources": 14,
+            "multi_section": 14,
+            "multi_regime": 14,
+            "regimes": {
+                "35-20": 10,
+                "35-8A": 8,
+                "10A-3": 7,
+                "1991": 4,
+                "10A-2A": 1,
+                "35-8B": 1,
+                "6-5": 1
+            },
+            "regime_pairs": {
+                "35-20 + 35-8A": 5,
+                "10A-3 + 35-20": 5,
+                "1991 + 35-8A": 4,
+                "1991 + 35-20": 2,
+                "10A-3 + 35-8A": 2,
+                "10A-2A + 10A-3": 1,
+                "10A-2A + 35-8A": 1,
+                "10A-3 + 35-8B": 1,
+                "35-20 + 6-5": 1
+            },
+            "examples": [
+                {
+                    "citation": "Ala. Code \u00a7 35-20-12 (Alabama Homeowners' Association Act, assessments and liens); see also Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act, assessments for common expenses)",
+                    "regimes": [
+                        "35-20",
+                        "35-8A"
+                    ]
+                },
+                {
+                    "citation": "Ala. Code \u00a7 35-20-2 (Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-15); Alabama Nonprofit Corporation Law, Ala. Code \u00a7 10A-3-1.01 et seq.",
+                    "regimes": [
+                        "10A-3",
+                        "35-20"
+                    ]
+                },
+                {
+                    "citation": "Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act), esp. \u00a7\u00a7 35-20-2, 35-20-4, 35-20-6; see also Ala. Code \u00a7 35-8A-101 et seq. (Alabama Uniform Condominium Act of 1991), \u00a7 35-8A-103, \u00a7 35-8A-302",
+                    "regimes": [
+                        1991,
+                        "35-20",
+                        "35-8A"
+                    ]
+                }
+            ]
+        },
+        "us/az": {
+            "sources": 19,
+            "multi_section": 17,
+            "multi_regime": 0,
+            "regimes": {
+                "33": 19
+            },
+            "regime_pairs": [],
+            "examples": []
+        },
+        "us/ca": {
+            "sources": 44,
+            "multi_section": 13,
+            "multi_regime": 13,
+            "regimes": {
+                "Civ|5550": 5,
+                "Civ|4765": 4,
+                "Civ|5300": 3,
+                "Civ|5855": 3,
+                "Civ|4920": 3,
+                "Civ|5100": 2,
+                "Civ|5310": 2,
+                "Civ|5900": 2,
+                "Civ|5925": 2,
+                "Corp|7231": 2,
+                "Civ|5105": 2,
+                "Civ|5600": 2,
+                "Civ|5605": 2,
+                "Civ|4080": 2,
+                "Civ|4800": 2,
+                "Civ|7110": 2,
+                "Civ|5850": 2,
+                "Civ|4000": 1,
+                "Civ|4040": 1,
+                "Civ|4935": 1,
+                "Civ|5200": 1,
+                "Civ|5965": 1,
+                "Corp|7210": 1,
+                "1115": 1,
+                "1285": 1,
+                "249": 1,
+                "1999": 1,
+                "Civ|5103": 1,
+                "Civ|5115": 1,
+                "Civ|7512": 1,
+                "Civ|5615": 1,
+                "Civ|4805": 1,
+                "Civ|4205": 1,
+                "Civ|5975": 1,
+                "Civ|4525": 1,
+                "Civ|4528": 1,
+                "Civ|4530": 1,
+                "Civ|5110": 1,
+                "Civ|5930": 1,
+                "Civ|5935": 1,
+                "Civ|5865": 1,
+                "Civ|5905": 1,
+                "Civ|5910": 1,
+                "Civ|5915": 1,
+                "Civ|5920": 1,
+                "Civ|4775": 1,
+                "Civ|7231": 1
+            },
+            "regime_pairs": {
+                "Civ|5600 + Civ|5605": 2,
+                "Civ|4080 + Civ|4800": 2,
+                "Civ|4080 + Civ|7110": 2,
+                "Civ|4800 + Civ|7110": 2,
+                "Civ|5850 + Civ|5855": 2,
+                "249 + 1999": 1,
+                "Civ|5100 + Civ|5103": 1,
+                "Civ|5100 + Civ|5105": 1,
+                "Civ|5100 + Civ|5115": 1,
+                "Civ|5100 + Civ|7512": 1,
+                "Civ|5103 + Civ|5105": 1,
+                "Civ|5103 + Civ|5115": 1,
+                "Civ|5103 + Civ|7512": 1,
+                "Civ|5105 + Civ|5115": 1,
+                "Civ|5105 + Civ|7512": 1,
+                "Civ|5115 + Civ|7512": 1,
+                "Civ|5600 + Civ|5615": 1,
+                "Civ|5605 + Civ|5615": 1,
+                "Civ|5300 + Civ|5600": 1,
+                "Civ|5300 + Civ|5605": 1,
+                "Civ|4080 + Civ|4805": 1,
+                "Civ|4800 + Civ|4805": 1,
+                "Civ|4805 + Civ|7110": 1,
+                "Civ|4080 + Civ|5975": 1,
+                "Civ|4800 + Civ|5975": 1,
+                "Civ|5975 + Civ|7110": 1,
+                "Civ|5300 + Civ|5310": 1,
+                "Civ|4525 + Civ|4528": 1,
+                "Civ|4525 + Civ|4530": 1,
+                "Civ|4528 + Civ|4530": 1,
+                "Civ|5925 + Civ|5930": 1,
+                "Civ|5925 + Civ|5935": 1,
+                "Civ|5930 + Civ|5935": 1,
+                "Civ|5850 + Civ|5865": 1,
+                "Civ|5855 + Civ|5865": 1,
+                "Civ|5900 + Civ|5905": 1,
+                "Civ|5900 + Civ|5910": 1,
+                "Civ|5900 + Civ|5915": 1,
+                "Civ|5900 + Civ|5920": 1,
+                "Civ|5905 + Civ|5910": 1,
+                "Civ|5905 + Civ|5915": 1,
+                "Civ|5905 + Civ|5920": 1,
+                "Civ|5910 + Civ|5915": 1,
+                "Civ|5910 + Civ|5920": 1,
+                "Civ|5915 + Civ|5920": 1,
+                "Civ|4775 + Civ|7231": 1
+            },
+            "examples": [
+                {
+                    "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
+                    "regimes": [
+                        249,
+                        1999
+                    ]
+                },
+                {
+                    "citation": "Cal. Civ. Code \u00a7 5115 (Davis-Stirling Common Interest Development Act); see also Cal. Civ. Code \u00a7\u00a7 5100, 5103, 5105 and Cal. Corp. Code \u00a7 7512",
+                    "regimes": [
+                        "Civ|5100",
+                        "Civ|5103",
+                        "Civ|5105",
+                        "Civ|5115",
+                        "Civ|7512"
+                    ]
+                },
+                {
+                    "citation": "Cal. Civ. Code \u00a7\u00a7 5600, 5605, 5615 (Davis-Stirling Common Interest Development Act)",
+                    "regimes": [
+                        "Civ|5600",
+                        "Civ|5605",
+                        "Civ|5615"
+                    ]
+                }
+            ]
+        },
+        "us/co": {
+            "sources": 9,
+            "multi_section": 1,
+            "multi_regime": 1,
+            "regimes": {
+                "38-33.3": 6,
+                "7-128": 3,
+                "128": 1
+            },
+            "regime_pairs": {
+                "128 + 7-128": 1
+            },
+            "examples": [
+                {
+                    "citation": "Colo. Rev. Stat. \u00a7 7-128-401 \u2014 General standards of conduct for directors and officers (Colorado Revised Nonprofit Corporation Act, Title 7, Article 128, Part 4)",
+                    "regimes": [
+                        128,
+                        "7-128"
+                    ]
+                }
+            ]
+        },
+        "us/default": {
+            "sources": 3,
+            "multi_section": 0,
+            "multi_regime": 0,
+            "regimes": [],
+            "regime_pairs": [],
+            "examples": []
+        },
+        "us/fl": {
+            "sources": 32,
+            "multi_section": 28,
+            "multi_regime": 25,
+            "regimes": {
+                "720": 32,
+                "718": 18,
+                "617": 6,
+                "61B": 1,
+                "784": 1,
+                "2010": 1,
+                "617.0820": 1,
+                "393": 1,
+                "637": 1,
+                "1981": 1
+            },
+            "regime_pairs": {
+                "718 + 720": 18,
+                "617 + 720": 6,
+                "61B + 718": 1,
+                "61B + 720": 1,
+                "617 + 784": 1,
+                "617 + 2010": 1,
+                "720 + 784": 1,
+                "720 + 2010": 1,
+                "784 + 2010": 1,
+                "617.0820 + 720": 1,
+                "393 + 637": 1,
+                "393 + 718": 1,
+                "393 + 720": 1,
+                "393 + 1981": 1,
+                "637 + 718": 1,
+                "637 + 720": 1,
+                "637 + 1981": 1,
+                "718 + 1981": 1,
+                "720 + 1981": 1
+            },
+            "examples": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "regimes": [
+                        718,
+                        720
+                    ]
+                },
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.308, 718.116",
+                    "regimes": [
+                        718,
+                        720
+                    ]
+                },
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.303, 720.306, 718.111, 718.112",
+                    "regimes": [
+                        718,
+                        720
+                    ]
+                }
+            ]
+        },
+        "us/nc": {
+            "sources": 9,
+            "multi_section": 9,
+            "multi_regime": 9,
+            "regimes": {
+                "47C-3": 9,
+                "47F-3": 9,
+                "47C-4": 1,
+                "47F-4": 1
+            },
+            "regime_pairs": {
+                "47C-3 + 47F-3": 9,
+                "47C-3 + 47C-4": 1,
+                "47C-3 + 47F-4": 1,
+                "47C-4 + 47F-3": 1,
+                "47C-4 + 47F-4": 1,
+                "47F-3 + 47F-4": 1
+            },
+            "examples": [
+                {
+                    "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-102, 47F-3-107.1, 47C-3-102",
+                    "regimes": [
+                        "47C-3",
+                        "47F-3"
+                    ]
+                },
+                {
+                    "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-115, 47F-3-116, 47C-3-115",
+                    "regimes": [
+                        "47C-3",
+                        "47F-3"
+                    ]
+                },
+                {
+                    "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-103, 47C-3-103",
+                    "regimes": [
+                        "47C-3",
+                        "47F-3"
+                    ]
+                }
+            ]
+        },
+        "us/nv": {
+            "sources": 46,
+            "multi_section": 29,
+            "multi_regime": 1,
+            "regimes": {
+                "116": 42,
+                "82": 3,
+                "38": 1,
+                "31084": 1
+            },
+            "regime_pairs": {
+                "116 + 31084": 1
+            },
+            "examples": [
+                {
+                    "citation": "Nev. Rev. Stat. \u00a7 116.31175 (Maintenance and availability of books, records and other papers of association; disclosure required), together with Nev. Rev. Stat. \u00a7 116.31151 (annual distribution of operating and reserve budget summaries) and Nev. Rev. Stat. \u00a7 116.31083\u2013.31084 (executive board meeting notice and disclosure of financial interests)",
+                    "regimes": [
+                        116,
+                        31084
+                    ]
+                }
+            ]
+        },
+        "us/or": {
+            "sources": 25,
+            "multi_section": 25,
+            "multi_regime": 25,
+            "regimes": {
+                "94": 25,
+                "100": 25
+            },
+            "regime_pairs": {
+                "94 + 100": 25
+            },
+            "examples": [
+                {
+                    "citation": "ORS \u00a7\u00a7 94.630, 94.635, 100.405, 100.415",
+                    "regimes": [
+                        94,
+                        100
+                    ]
+                },
+                {
+                    "citation": "ORS \u00a7\u00a7 94.635, 94.650, 100.407, 100.425",
+                    "regimes": [
+                        94,
+                        100
+                    ]
+                },
+                {
+                    "citation": "ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530",
+                    "regimes": [
+                        94,
+                        100
+                    ]
+                }
+            ]
+        },
+        "us/tx": {
+            "sources": 14,
+            "multi_section": 12,
+            "multi_regime": 12,
+            "regimes": {
+                "Prop|209": 11,
+                "Prop|82": 11,
+                "Prop|202": 3,
+                "BusOrgs|22": 3,
+                "Prop|207": 1,
+                "BusOrgs|209": 1
+            },
+            "regime_pairs": {
+                "Prop|209 + Prop|82": 9,
+                "Prop|202 + Prop|209": 3,
+                "Prop|202 + Prop|82": 2,
+                "BusOrgs|22 + Prop|202": 1,
+                "BusOrgs|22 + Prop|209": 1,
+                "Prop|207 + Prop|82": 1,
+                "BusOrgs|209 + BusOrgs|22": 1,
+                "BusOrgs|209 + Prop|82": 1,
+                "BusOrgs|22 + Prop|82": 1
+            },
+            "examples": [
+                {
+                    "citation": "Tex. Prop. Code \u00a7\u00a7 202.004, 209.00505, 209.0051, 82.102",
+                    "regimes": [
+                        "Prop|202",
+                        "Prop|209",
+                        "Prop|82"
+                    ]
+                },
+                {
+                    "citation": "Tex. Prop. Code \u00a7\u00a7 209.005, 209.0051, 209.0052, 82.113, 82.157",
+                    "regimes": [
+                        "Prop|209",
+                        "Prop|82"
+                    ]
+                },
+                {
+                    "citation": "Tex. Prop. Code \u00a7\u00a7 209.0051, 82.102, 82.103, 82.108",
+                    "regimes": [
+                        "Prop|209",
+                        "Prop|82"
+                    ]
+                }
+            ]
+        },
+        "us/ut": {
+            "sources": 1,
+            "multi_section": 0,
+            "multi_regime": 0,
+            "regimes": {
+                "57-8a": 1
+            },
+            "regime_pairs": [],
+            "examples": []
+        },
+        "us/va": {
+            "sources": 17,
+            "multi_section": 13,
+            "multi_regime": 1,
+            "regimes": {
+                "55.1": 17,
+                "54.1": 1
+            },
+            "regime_pairs": {
+                "54.1 + 55.1": 1
+            },
+            "examples": [
+                {
+                    "citation": "Va. Code \u00a7 54.1-2354.4 (association complaint procedure); see also Va. Code \u00a7 55.1-1819 (POA hearing before charges/suspension) and \u00a7 55.1-1959 (condominium hearing)",
+                    "regimes": [
+                        "54.1",
+                        "55.1"
+                    ]
+                }
+            ]
+        },
+        "us/wa": {
+            "sources": 17,
+            "multi_section": 13,
+            "multi_regime": 12,
+            "regimes": {
+                "64.90": 17,
+                "64.38": 11,
+                "64.34": 1
+            },
+            "regime_pairs": {
+                "64.38 + 64.90": 11,
+                "64.34 + 64.90": 1
+            },
+            "examples": [
+                {
+                    "citation": "RCW \u00a7\u00a7 64.38.020, 64.38.050, 64.90.405, 64.90.470",
+                    "regimes": [
+                        "64.38",
+                        "64.90"
+                    ]
+                },
+                {
+                    "citation": "RCW \u00a7\u00a7 64.38.100, 64.90.525, 64.90.530",
+                    "regimes": [
+                        "64.38",
+                        "64.90"
+                    ]
+                },
+                {
+                    "citation": "RCW \u00a7\u00a7 64.38.025, 64.90.405, 64.90.410",
+                    "regimes": [
+                        "64.38",
+                        "64.90"
+                    ]
+                }
+            ]
+        }
+    }
+}

@@ -1,13 +1,13 @@
 {
     "sources": [
         {
-            "citation": "Ala. Code § 35-20-12 (Alabama Homeowners' Association Act, assessments and liens); see also Ala. Code § 35-8A-315 (Alabama Uniform Condominium Act, assessments for common expenses)",
+            "citation": "Ala. Code \u00a7 35-20-12 (Alabama Homeowners' Association Act, assessments and liens); see also Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act, assessments for common expenses)",
             "url": "https://alison.legislature.state.al.us/code-of-alabama",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Alabama's HOA Act (Ala. Code tit. 35, ch. 20, art. 1) governs assessment authority and liens for homeowners associations formed on/after Jan. 1, 2016; condominium associations follow § 35-8A-315. Specific special assessment procedures, caps, and member-vote triggers are largely left to the declaration and bylaws, so governing documents control.",
+            "notes": "Alabama's HOA Act (Ala. Code tit. 35, ch. 20, art. 1) governs assessment authority and liens for homeowners associations formed on/after Jan. 1, 2016; condominium associations follow \u00a7 35-8A-315. Specific special assessment procedures, caps, and member-vote triggers are largely left to the declaration and bylaws, so governing documents control.",
             "topic_keys": [
                 "assessments/special_assessment_procedures",
                 "corp_structure/entity_type",
@@ -19,16 +19,16 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:14-07:00",
+            "link_content_hash": "e7b8bb232bb0b1190dd84b161e848e69ae3f8b56712a0b10e051d35f474ad5bc"
         },
         {
-            "citation": "Ala. Code § 35-20-2 (Alabama Homeowners' Association Act, Ala. Code §§ 35-20-1 to 35-20-15); Alabama Nonprofit Corporation Law, Ala. Code § 10A-3-1.01 et seq.",
+            "citation": "Ala. Code \u00a7 35-20-2 (Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-15); Alabama Nonprofit Corporation Law, Ala. Code \u00a7 10A-3-1.01 et seq.",
             "url": "https://alison.legislature.state.al.us/code-of-alabama",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "The Alabama Homeowners' Association Act governs formation of residential HOAs (generally those formed on or after Jan. 1, 2016) and directs that an association be organized as a nonprofit corporation, with entity governance supplied by Alabama's Nonprofit Corporation Law in Title 10A; Alabama does not use a 'mutual benefit corporation' classification.",
@@ -39,16 +39,16 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:15-07:00",
+            "link_content_hash": "e293601362f03ccc48ecd078c289bd689c79df7a323df7b94ad70a95127e9506"
         },
         {
-            "citation": "Ala. Code § 35-20-1 et seq. (Alabama Homeowners' Association Act), esp. §§ 35-20-2, 35-20-4, 35-20-6; see also Ala. Code § 35-8A-101 et seq. (Alabama Uniform Condominium Act of 1991), § 35-8A-103, § 35-8A-302",
+            "citation": "Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act), esp. \u00a7\u00a7 35-20-2, 35-20-4, 35-20-6; see also Ala. Code \u00a7 35-8A-101 et seq. (Alabama Uniform Condominium Act of 1991), \u00a7 35-8A-103, \u00a7 35-8A-302",
             "url": "https://alison.legislature.state.al.us/code-of-alabama",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Alabama's HOA Act (applies to associations formed on/after Jan. 1, 2016) requires declarations and bylaws, mandates incorporation as a nonprofit corporation under Ala. Code Title 10A, and sets statutory requirements that override inconsistent governing documents; the Condominium Act similarly makes declaration provisions controlling over bylaws and rules. Together with Title 10A nonprofit corporation law, these establish the statute > declaration/CC&Rs > bylaws > rules hierarchy.",
@@ -60,19 +60,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:16-07:00",
+            "link_content_hash": "ab8d043da39500483d5474b8f500f1c8fb3cccfb6c2eb04526a55125e8a9ea7a"
         },
         {
-            "citation": "Ala. Code § 35-8A-409 (Alabama Uniform Condominium Act of 1991, \"Resales of units\")",
+            "citation": "Ala. Code \u00a7 35-8A-409 (Alabama Uniform Condominium Act of 1991, \"Resales of units\")",
             "url": "https://alison.legislature.state.al.us/code-of-alabama",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Requires a condominium unit seller to furnish the purchaser, before conveyance, a resale certificate from the association including the declaration, bylaws, rules, assessment and budget information, unpaid assessments, reserves, and pending litigation; applies to condominiums created after Jan. 1, 1991. Alabama's Homeowners' Association Act (Ala. Code § 35-20-1 et seq.) contains no comparable general resale-package mandate for non-condominium HOAs, so governing documents and contract terms control there.",
+            "notes": "Requires a condominium unit seller to furnish the purchaser, before conveyance, a resale certificate from the association including the declaration, bylaws, rules, assessment and budget information, unpaid assessments, reserves, and pending litigation; applies to condominiums created after Jan. 1, 1991. Alabama's Homeowners' Association Act (Ala. Code \u00a7 35-20-1 et seq.) contains no comparable general resale-package mandate for non-condominium HOAs, so governing documents and contract terms control there.",
             "topic_keys": [
                 "disclosures/resale_disclosure"
             ],
@@ -80,19 +80,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:16-07:00",
+            "link_content_hash": "228457e1961d2952370b562df908cc87125c3753b109251e082cb32aae6768c8"
         },
         {
-            "citation": "Ala. Code § 10A-3-2.41 (director standard of care under the Alabama Nonprofit Corporation Law); see also Ala. Code § 35-20-1 et seq. (Alabama Homeowners' Association Act)",
+            "citation": "Ala. Code \u00a7 10A-3-2.41 (director standard of care under the Alabama Nonprofit Corporation Law); see also Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act)",
             "url": "https://alison.legislature.state.al.us/code-of-alabama",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Most Alabama HOAs are nonprofit corporations, so directors owe the statutory duty to act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner reasonably believed to be in the corporation's best interests — the basis for investigation and informed decision-making; directors may rely on reports of officers, counsel, and experts. Ala. Code § 35-20-1 et seq. governs HOAs formed on or after Jan. 1, 2016 but does not restate the care standard.",
+            "notes": "Most Alabama HOAs are nonprofit corporations, so directors owe the statutory duty to act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner reasonably believed to be in the corporation's best interests \u2014 the basis for investigation and informed decision-making; directors may rely on reports of officers, counsel, and experts. Ala. Code \u00a7 35-20-1 et seq. governs HOAs formed on or after Jan. 1, 2016 but does not restate the care standard.",
             "topic_keys": [
                 "fiduciary/due_diligence"
             ],
@@ -100,19 +100,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:17-07:00",
+            "link_content_hash": "e346d37bdd2b399737b9508dcfafa06126bb92819044e34354875d59ede0cd4d"
         },
         {
-            "citation": "Ala. Code § 10A-3-2.42 (standard of conduct for directors of nonprofit corporations); see also Ala. Code § 35-8A-303 (Alabama Uniform Condominium Act, executive board standard of care) and Ala. Code § 35-20-1 et seq. (Alabama Homeowners' Association Act)",
+            "citation": "Ala. Code \u00a7 10A-3-2.42 (standard of conduct for directors of nonprofit corporations); see also Ala. Code \u00a7 35-8A-303 (Alabama Uniform Condominium Act, executive board standard of care) and Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act)",
             "url": "https://alison.legislature.state.al.us/code-of-alabama",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Most Alabama HOAs are nonprofit corporations, so directors are governed by the nonprofit corporation director standard of conduct (good faith, ordinary prudent person in like position, best interests of the corporation); condominium boards are additionally subject to § 35-8A-303's care standard.",
+            "notes": "Most Alabama HOAs are nonprofit corporations, so directors are governed by the nonprofit corporation director standard of conduct (good faith, ordinary prudent person in like position, best interests of the corporation); condominium boards are additionally subject to \u00a7 35-8A-303's care standard.",
             "topic_keys": [
                 "fiduciary/standard_of_care"
             ],
@@ -120,16 +120,16 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:17-07:00",
+            "link_content_hash": "1268b4699ce056adda33325cd8a8dc0477e9a08034a13cdd9ce5c7429b16e598"
         },
         {
-            "citation": "Ala. Code § 35-20-11 (Alabama Homeowners' Association Act, declaration amendment); see also Ala. Code § 10A-3-2.09 (nonprofit corporation bylaw amendment)",
+            "citation": "Ala. Code \u00a7 35-20-11 (Alabama Homeowners' Association Act, declaration amendment); see also Ala. Code \u00a7 10A-3-2.09 (nonprofit corporation bylaw amendment)",
             "url": "https://alison.legislature.state.al.us/code-of-alabama",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Alabama's HOA Act (Ala. Code Title 35, Chapter 20, Article 1) governs associations formed on or after Jan. 1, 2016 and addresses amendment of governing documents; board-adopted operating rules are otherwise controlled by the declaration/bylaws and nonprofit corporation law, as Alabama has no comprehensive statutory rulemaking procedure for HOA operating rules.",
@@ -140,19 +140,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:18-07:00",
+            "link_content_hash": "27c8f77225bd74c3c473d072c38401bcc43a0cf566857104357ae2be2c8ac5dc"
         },
         {
-            "citation": "Ala. Code § 10A-2A-7.09 (remote participation in shareholder meetings, applicable to nonprofit corporations via Ala. Code § 10A-3-1.01 et seq.); Ala. Code § 35-8A-308 (Alabama Uniform Condominium Act, association meetings)",
+            "citation": "Ala. Code \u00a7 10A-2A-7.09 (remote participation in shareholder meetings, applicable to nonprofit corporations via Ala. Code \u00a7 10A-3-1.01 et seq.); Ala. Code \u00a7 35-8A-308 (Alabama Uniform Condominium Act, association meetings)",
             "url": "https://alison.legislature.state.al.us/code-of-alabama",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Alabama has no HOA-specific virtual meeting statute; the Alabama Homeowners' Association Act (Ala. Code § 35-20-1 et seq.) does not address electronic meetings, so authority is generally drawn from nonprofit corporation law and, for condominiums, the Uniform Condominium Act. Section numbers and applicability should be verified against current code and the association's governing documents.",
+            "notes": "Alabama has no HOA-specific virtual meeting statute; the Alabama Homeowners' Association Act (Ala. Code \u00a7 35-20-1 et seq.) does not address electronic meetings, so authority is generally drawn from nonprofit corporation law and, for condominiums, the Uniform Condominium Act. Section numbers and applicability should be verified against current code and the association's governing documents.",
             "topic_keys": [
                 "meetings/virtual_meetings"
             ],
@@ -160,16 +160,16 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:18-07:00",
+            "link_content_hash": "ea8f123afad42d209a8892c5cf73c3fecc4cd7b26cf793b17d1237a9cdb4bf99"
         },
         {
-            "citation": "Ala. Code § 35-8B-2 (Alabama Homeowners' Association Act, records) and Ala. Code § 10A-3-2.09 (nonprofit corporation books and records)",
+            "citation": "Ala. Code \u00a7 35-8B-2 (Alabama Homeowners' Association Act, records) and Ala. Code \u00a7 10A-3-2.09 (nonprofit corporation books and records)",
             "url": "https://alison.legislature.state.al.us/code-of-alabama",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Alabama has no comprehensive HOA meeting-minutes statute for most associations; minutes obligations generally arise from the Alabama Nonprofit Corporation Act's books-and-records provisions and the association's governing documents. Condominiums are governed separately under the Alabama Uniform Condominium Act (Ala. Code tit. 35, ch. 8A).",
@@ -180,16 +180,16 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:19-07:00",
+            "link_content_hash": "b3563554133d1bf30d991fd733086e0511d4341d737f75621239b952297fefe4"
         },
         {
-            "citation": "Ala. Code § 35-20-10 (Alabama Homeowners' Association Act); Ala. Code § 10A-3-2.09 (Alabama Nonprofit Corporation Law, notice of meetings)",
+            "citation": "Ala. Code \u00a7 35-20-10 (Alabama Homeowners' Association Act); Ala. Code \u00a7 10A-3-2.09 (Alabama Nonprofit Corporation Law, notice of meetings)",
             "url": "https://alison.legislature.state.al.us/code-of-alabama",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Alabama's HOA Act (Ala. Code tit. 35, ch. 20, art. 1) addresses association governance and declaration/bylaw requirements but does not clearly prescribe a general advance-notice period or delivery method for board meetings; nonprofit corporation law and the association's own bylaws typically supply notice rules. Condominiums are governed separately under Ala. Code tit. 35, ch. 8A. Section text should be verified before reliance.",
@@ -200,16 +200,16 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:19-07:00",
+            "link_content_hash": "8d584fe1f725bf8b9f46a531f12d0a6497a7e4e89030696c114497aab3037768"
         },
         {
-            "citation": "Ala. Code § 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code §§ 35-20-1 et seq.",
+            "citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
             "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Alabama's condominium act sets budget-based assessment and notice duties for condominium associations; non-condominium HOAs are governed mainly by the Homeowners' Association Act and the recorded declaration/bylaws, which control assessment amounts, increases, and notice.",
@@ -221,16 +221,16 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:20-07:00",
+            "link_content_hash": "fab4cb232bc93d65e9456ff0b6bf6496750bd3510208d2576417fba94687972f"
         },
         {
-            "citation": "Ala. Code § 35-20-4 (Alabama Homeowners' Association Act); see also Ala. Code § 35-8A-301 (Alabama Uniform Condominium Act) and Alabama Nonprofit Corporation Law, Ala. Code tit. 10A, ch. 3",
+            "citation": "Ala. Code \u00a7 35-20-4 (Alabama Homeowners' Association Act); see also Ala. Code \u00a7 35-8A-301 (Alabama Uniform Condominium Act) and Alabama Nonprofit Corporation Law, Ala. Code tit. 10A, ch. 3",
             "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-4",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "The Alabama Homeowners' Association Act requires a homeowners' association subject to it to be formed/incorporated as a nonprofit corporation under Alabama's nonprofit corporation law; the Uniform Condominium Act separately addresses permissible entity forms for condominium associations.",
@@ -241,19 +241,19 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:20-07:00",
+            "link_content_hash": "0aca362e23d73e4e21a578c8819786af4c22222288b82ec40374a2e3d21af297"
         },
         {
-            "citation": "Ala. Code § 35-8A-302(a)(11) (Alabama Uniform Condominium Act of 1991) (association may, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules and regulations)",
+            "citation": "Ala. Code \u00a7 35-8A-302(a)(11) (Alabama Uniform Condominium Act of 1991) (association may, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules and regulations)",
             "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Alabama's principal statutory due-process requirement for community association fines appears in the Uniform Condominium Act, which conditions fines on prior notice and an opportunity to be heard; it governs condominiums created after Jan. 1, 1991. Alabama's Homeowners' Association Act (Ala. Code § 35-20-1 et seq.) does not impose a comparable general fine/hearing procedure, so non-condominium HOA enforcement procedures are governed by the recorded declaration and bylaws.",
+            "notes": "Alabama's principal statutory due-process requirement for community association fines appears in the Uniform Condominium Act, which conditions fines on prior notice and an opportunity to be heard; it governs condominiums created after Jan. 1, 1991. Alabama's Homeowners' Association Act (Ala. Code \u00a7 35-20-1 et seq.) does not impose a comparable general fine/hearing procedure, so non-condominium HOA enforcement procedures are governed by the recorded declaration and bylaws.",
             "topic_keys": [
                 "enforcement/due_process"
             ],
@@ -261,16 +261,16 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:21-07:00",
+            "link_content_hash": "2835d3052761e641b0bef1d810a32d9132d8f456a3e570a608dc48448248dce8"
         },
         {
-            "citation": "Ala. Code § 6-5-336 (Volunteer Service Act); see also Alabama Homeowners' Association Act, Ala. Code § 35-20-1 et seq.",
+            "citation": "Ala. Code \u00a7 6-5-336 (Volunteer Service Act); see also Alabama Homeowners' Association Act, Ala. Code \u00a7 35-20-1 et seq.",
             "url": "https://alison.legislature.state.al.us/code-of-alabama?section=6-5-336",
-            "last_verified": "2026-09-09T16:24:19-07:00",
-            "last_change_check": "2026-09-09T16:24:19-07:00",
+            "last_verified": "2026-09-13T12:57:56-07:00",
+            "last_change_check": "2026-09-13T12:57:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section 6-5-336 grants qualified immunity from personal civil liability to uncompensated volunteers, including directors and officers of nonprofit organizations such as most HOAs, when acting within the scope of official duties and without willful or wanton misconduct; the Homeowners' Association Act supplies the general governance framework for covered Alabama HOAs. Alabama has no statute mandating D&O coverage, so indemnification and insurance obligations turn on the declaration, bylaws, and nonprofit corporation law.",
@@ -281,13 +281,13 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": ""
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T12:57:21-07:00",
+            "link_content_hash": "1cbc755b8d9d4493705de091418b864b100ea59eb1dee6e084baeed782ed6116"
         }
     ],
     "next_review_due": "2027-01-01",
-    "last_verified": "2026-09-04",
+    "last_verified": "2026-09-13",
     "version": "1.2"
 }

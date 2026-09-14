@@ -1,0 +1,7 @@
+California Civil Code §4360 sets the baseline process for changing our operating rules. Before the board adopts, amends, or repeals a covered operating rule, we must give members general notice of the proposed rule change—including the text of the proposed change and the date, time, and place of the board meeting—at least 28 days before that action.
+
+At the meeting, the board considers the proposed change, giving members a reasonable opportunity to comment before the board votes. After the board acts, we must deliver general notice of the decision to members within 15 days.
+
+There is a narrow exception for emergencies. Under §4360(d), the board may adopt an operating rule without the advance notice described above if it determines that an immediate rule change is necessary to address an imminent threat to public health or safety, or an imminent risk of substantial economic loss to the association. An emergency rule is temporary: it is effective for no more than 120 days, unless the emergency rule provides for a shorter effective period, and it may not be readopted under the emergency provision.
+
+As a best practice, {assn_name} should keep a written rule-change record documenting each procedural step—when and how the 28-day notice went out, the member comments received, the board's action and vote, and the post-adoption notice within 15 days. A clean record helps demonstrate that we followed the required process should a rule change ever be questioned.

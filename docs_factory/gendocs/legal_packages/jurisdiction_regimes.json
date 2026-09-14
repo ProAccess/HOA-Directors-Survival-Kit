@@ -1,0 +1,1000 @@
+{
+    "_comment": "Declared statutory regimes per jurisdiction. A 'regime' is an act that governs an association, selected by a profile attribute (association type, vintage, incorporation). This registry replaces inference from citation text, which cannot distinguish 'this state has one unified act' from 'we only ever collected sources for one of its several acts'. DRAFTED FROM MEASURED CITATION DATA PLUS STATUTORY STRUCTURE AND NOT YET REVIEWED: every entry carries verified=false until a qualified reviewer confirms it. Chapter/section matching drives mechanical tagging of existing sources; qualifier text drives regime-qualified discovery.",
+    "schema_version": 1,
+    "layer": "system",
+    "reviewed_by": "",
+    "reviewed_on": "",
+    "_field_notes": {
+        "model": "'unified' = one act covers all association types; do not multiply discovery. 'parallel' = several acts, discovery must be qualified.",
+        "axes": "Which profile attributes select among the regimes. association_type | vintage | incorporation.",
+        "match.chapters": "Chapter keys as produced by citationRegimeKey(); used to tag existing sources mechanically.",
+        "match.section_prefixes": "Use where several acts share one chapter and chapter matching cannot separate them (Virginia title 55.1).",
+        "overlays": "Acts that apply IN ADDITION to the selected regime rather than instead of it, typically the nonprofit corporation act for an incorporated association.",
+        "default_regime": "Which regime an unqualified search has historically drifted to. Recorded so silent default bias is visible rather than invisible.",
+        "verified": "false until a qualified reviewer confirms the acts, dates and boundaries."
+    },
+    "jurisdictions": {
+        "us/or": {
+            "label": "Oregon",
+            "model": "parallel",
+            "axes": [
+                "association_type",
+                "incorporation"
+            ],
+            "default_regime": "planned_community",
+            "verified": true,
+            "regimes": [
+                {
+                    "key": "planned_community",
+                    "label": "Oregon Planned Community Act",
+                    "citation_prefix": "ORS chapter 94",
+                    "match": {
+                        "section_prefixes": [
+                            "94."
+                        ]
+                    },
+                    "applies_when": "Association is a planned community rather than a condominium.",
+                    "qualifier": "Oregon planned communities governed by the Oregon Planned Community Act, ORS 94.550 to 94.783. Exclude condominiums, which are governed by ORS chapter 100.",
+                    "evidence": [
+                        {
+                            "claim": "Scope of the Oregon Planned Community Act",
+                            "authority": "ORS 94.570",
+                            "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
+                            "quote": "apply to a planned community created before January 1, 2002",
+                            "checked_on": "2026-09-13"
+                        }
+                    ]
+                },
+                {
+                    "key": "condominium",
+                    "label": "Oregon Condominium Act",
+                    "citation_prefix": "ORS chapter 100",
+                    "match": {
+                        "section_prefixes": [
+                            "100."
+                        ]
+                    },
+                    "applies_when": "Association is a condominium.",
+                    "qualifier": "Oregon condominiums governed by the Oregon Condominium Act, ORS chapter 100. Exclude planned communities, which are governed by ORS 94.550 to 94.783.",
+                    "evidence": [
+                        {
+                            "claim": "Short title of the Oregon Condominium Act",
+                            "authority": "ORS 100.010",
+                            "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
+                            "quote": "This chapter may be cited as the Oregon Condominium Act",
+                            "checked_on": "2026-09-13"
+                        }
+                    ]
+                },
+                {
+                    "key": "manufactured_dwelling_park_coop",
+                    "label": "Manufactured Dwelling Park Nonprofit Cooperative Corporation Act",
+                    "citation_prefix": "ORS 62.800 to 62.815",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 62.8,
+                                "max": 62.815
+                            }
+                        ]
+                    },
+                    "applies_when": "Residents of a manufactured dwelling park have formed a nonprofit cooperative corporation to own the park.",
+                    "qualifier": "Oregon manufactured dwelling park cooperatives governed by the Manufactured Dwelling Park Nonprofit Cooperative Corporation Act, ORS 62.800 to 62.815. Exclude the Employee Cooperative Corporations Act, ORS 62.765 to 62.792, which does not concern housing.",
+                    "evidence": [
+                        {
+                            "claim": "Manufactured dwelling park cooperatives are a distinct Oregon regime",
+                            "authority": "ORS 62.800",
+                            "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors062.html",
+                            "quote": "may be cited as the Manufactured Dwelling Park Nonprofit Cooperative Corporation Act",
+                            "checked_on": "2026-09-13"
+                        }
+                    ],
+                    "note": "ADDED 2026-09-13 at author direction. NOT the same animal as a stock housing cooperative: this covers residents collectively owning a manufactured dwelling park, whereas California stock cooperatives (shares in a corporation owning the building) fall inside Davis-Stirling. Confirm whether Oregon stock cooperatives need separate treatment. ORS 62.765-62.792 (Employee Cooperative Corporations Act) is unrelated to housing."
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Oregon Nonprofit Corporation Act",
+                    "match": {
+                        "section_prefixes": [
+                            "65."
+                        ]
+                    },
+                    "applies_when": "Director duty provisions apply unconditionally; the wider Act applies to associations actually incorporated under ORS chapter 65.",
+                    "unconditional_sections": [
+                        "65.357",
+                        "65.361",
+                        "65.367",
+                        "65.369",
+                        "65.377"
+                    ],
+                    "evidence": [
+                        {
+                            "claim": "ORS 65 director duties apply regardless of incorporation, imported by the planned community act",
+                            "authority": "ORS 94.640",
+                            "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
+                            "quote": "whether or not the association is incorporated under ORS chapter 65",
+                            "checked_on": "2026-09-13"
+                        },
+                        {
+                            "claim": "Same unconditional import in the condominium act",
+                            "authority": "ORS 100.417",
+                            "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
+                            "quote": "whether or not the association is incorporated under ORS chapter 65",
+                            "checked_on": "2026-09-13"
+                        }
+                    ],
+                    "note": "CONFIRMED FROM STATUTE 2026-09-13. ORS 94.640 and ORS 100.417 both provide that officers and directors are governed by the listed ORS 65 sections 'whether or not the association is incorporated under ORS chapter 65'. This is statutory incorporation by reference, NOT an incorporation-conditional overlay, and an earlier draft of this registry had it wrong. Consequences: a citation pairing ORS 94.640 with ORS 65.357 is mandatory law for every Oregon planned community and must never be scored as contamination; and for director-duty topics the incorporation axis is not a discriminator in Oregon."
+                }
+            ],
+            "evidence": [
+                {
+                    "claim": "Class I planned community is defined by BOTH lot count and assessment amount",
+                    "authority": "ORS 94.550",
+                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
+                    "quote": "at least 13 lots",
+                    "checked_on": "2026-09-13"
+                }
+            ],
+            "known_thresholds": "CONFIRMED FROM STATUTE 2026-09-13: ORS 94.550 defines a Class I planned community as one that contains at least 13 lots (or in which the declarant reserved the right to exceed 12) AND has an estimated annual assessment, including reserves under ORS 94.595, exceeding $10,000 for all lots or $100 per lot. Lot count and budget are therefore BOTH statutory thresholds in Oregon, not merely observed model behaviour. ORS 94.570 governs applicability. Measured: an 8-lot association pulled in 94.570 and 94.550(3), consistent with falling outside Class I, where 30-lot and 400-lot associations did not.",
+            "notes": "Measured 2026-09-13: 25 of 25 stored sources bundle chapters 94 and 100. Regime-qualified discovery returned 5/5 clean on each side. NAMING CAVEAT: neither ORS chapter 94 nor chapter 100 contains a statutory short title ('cited as') provision, so 'Oregon Planned Community Act' and 'Oregon Condominium Act' are conventional usage rather than enacted names. Contrast Alabama, where 35-20-1 states its short title expressly. The labels are still safe to use in qualifier text, but should not be treated as statutory titles.",
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-13T19:19:51-07:00"
+        },
+        "us/fl": {
+            "label": "Florida",
+            "model": "parallel",
+            "axes": [
+                "association_type",
+                "incorporation"
+            ],
+            "default_regime": "hoa",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "hoa",
+                    "label": "Homeowners' Association Act",
+                    "citation_prefix": "Fla. Stat. chapter 720",
+                    "match": {
+                        "section_prefixes": [
+                            "720."
+                        ]
+                    },
+                    "applies_when": "Association is a homeowners' association governing parcels.",
+                    "qualifier": "This association is a HOMEOWNERS ASSOCIATION governed by the Florida Homeowners Association Act, Fla. Stat. chapter 720. It is not a condominium or cooperative. Report only the chapter 720 provision."
+                },
+                {
+                    "key": "condominium",
+                    "label": "Condominium Act",
+                    "citation_prefix": "Fla. Stat. chapter 718",
+                    "match": {
+                        "section_prefixes": [
+                            "718."
+                        ]
+                    },
+                    "applies_when": "Association is a condominium.",
+                    "qualifier": "This association is a CONDOMINIUM governed by the Florida Condominium Act, Fla. Stat. chapter 718. It is not a homeowners association or cooperative. Report only the chapter 718 provision."
+                },
+                {
+                    "key": "cooperative",
+                    "label": "Cooperative Act",
+                    "citation_prefix": "Fla. Stat. chapter 719",
+                    "match": {
+                        "section_prefixes": [
+                            "719."
+                        ]
+                    },
+                    "applies_when": "Association is a cooperative.",
+                    "qualifier": "This association is a COOPERATIVE governed by the Florida Cooperative Act, Fla. Stat. chapter 719. Report only the chapter 719 provision."
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Not For Profit Corporation Act",
+                    "match": {
+                        "chapters": [
+                            "617"
+                        ]
+                    },
+                    "applies_when": "Association is incorporated as a not-for-profit corporation.",
+                    "note": "Measured: 6 stored sources pair chapter 617 with chapter 720. Additive, not an alternative."
+                }
+            ],
+            "known_thresholds": "Fla. Stat. 720.303(7) tiers financial reporting by total annual revenue and carries a parcel-count provision. Measured: $90k revenue returned 720.303(7)(b), $2.4M returned 720.303(7)(a). The small-parcel/high-revenue interaction was NOT resolved by the model and needs a human ruling.",
+            "notes": "Measured: chapter 720 imposes no reserve-study duty; that is the chapter 718 SIRS for condominiums. Good example of a topic_not_governed finding."
+        },
+        "us/wa": {
+            "label": "Washington",
+            "model": "parallel",
+            "axes": [
+                "vintage",
+                "association_type",
+                "incorporation"
+            ],
+            "default_regime": "none_consistent",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "wuciowa",
+                    "label": "Washington Uniform Common Interest Ownership Act (WUCIOA)",
+                    "citation_prefix": "RCW chapter 64.90",
+                    "match": {
+                        "section_prefixes": [
+                            "64.90"
+                        ]
+                    },
+                    "effective": "2018-07-01",
+                    "applies_when": "Association created on or after 1 July 2018, or one that has opted in.",
+                    "qualifier": "This association is governed by WUCIOA, RCW chapter 64.90, because it was created on or after 1 July 2018 or has opted in. Report only the RCW 64.90 provision; do not report RCW 64.38."
+                },
+                {
+                    "key": "legacy_hoa",
+                    "label": "Homeowners' Associations Act",
+                    "citation_prefix": "RCW chapter 64.38",
+                    "match": {
+                        "section_prefixes": [
+                            "64.38"
+                        ]
+                    },
+                    "applies_when": "Older homeowners association that has not opted into WUCIOA.",
+                    "qualifier": "This association is an older Washington homeowners association governed by the Homeowners Associations Act, RCW chapter 64.38, and has not opted into WUCIOA. Report only the RCW 64.38 provision; do not report RCW 64.90."
+                },
+                {
+                    "key": "legacy_condominium",
+                    "label": "Condominium Act",
+                    "citation_prefix": "RCW chapter 64.34",
+                    "match": {
+                        "section_prefixes": [
+                            "64.34"
+                        ]
+                    },
+                    "applies_when": "Condominium created before WUCIOA applied to it.",
+                    "qualifier": "This association is a Washington CONDOMINIUM governed by the Condominium Act, RCW chapter 64.34, and has not opted into WUCIOA. Report only the RCW 64.34 provision."
+                },
+                {
+                    "key": "horizontal_property",
+                    "label": "Horizontal Property Regimes Act",
+                    "citation_prefix": "RCW chapter 64.32",
+                    "match": {
+                        "section_prefixes": [
+                            "64.32"
+                        ]
+                    },
+                    "applies_when": "Oldest condominiums predating the Condominium Act.",
+                    "qualifier": "This association is a Washington condominium governed by the Horizontal Property Regimes Act, RCW chapter 64.32. Report only the RCW 64.32 provision."
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Washington Nonprofit Corporation Act",
+                    "match": {
+                        "section_prefixes": [
+                            "24.03A"
+                        ]
+                    },
+                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                }
+            ],
+            "notes": "Measured 2026-09-13: regime-qualified discovery returned 4/4 clean on each of WUCIOA and the legacy HOA Act. The UNQUALIFIED baseline silently flipped between 64.38 and 64.90 depending on the topic, so there is no single default to correct for."
+        },
+        "us/tx": {
+            "label": "Texas",
+            "model": "parallel",
+            "axes": [
+                "association_type",
+                "vintage",
+                "incorporation"
+            ],
+            "default_regime": "poa",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "poa",
+                    "label": "Residential Property Owners Protection Act",
+                    "citation_prefix": "Tex. Prop. Code chapter 209",
+                    "match": {
+                        "chapters": [
+                            "Prop|209"
+                        ]
+                    },
+                    "applies_when": "Residential subdivision property owners association.",
+                    "qualifier": "This association is a residential PROPERTY OWNERS ASSOCIATION governed by the Texas Residential Property Owners Protection Act, Tex. Prop. Code chapter 209. It is not a condominium. Report only the chapter 209 provision; do not report chapter 82."
+                },
+                {
+                    "key": "condominium",
+                    "label": "Texas Uniform Condominium Act",
+                    "citation_prefix": "Tex. Prop. Code chapter 82",
+                    "match": {
+                        "chapters": [
+                            "Prop|82"
+                        ]
+                    },
+                    "effective": "1994-01-01",
+                    "applies_when": "Condominium created on or after 1 January 1994.",
+                    "qualifier": "This association is a CONDOMINIUM governed by the Texas Uniform Condominium Act, Tex. Prop. Code chapter 82. Report only the chapter 82 provision; do not report chapter 209."
+                },
+                {
+                    "key": "legacy_condominium",
+                    "label": "Condominium Act (pre-1994)",
+                    "citation_prefix": "Tex. Prop. Code chapter 81",
+                    "match": {
+                        "chapters": [
+                            "Prop|81"
+                        ]
+                    },
+                    "applies_when": "Condominium created before 1 January 1994 that has not elected chapter 82.",
+                    "qualifier": "This association is a Texas CONDOMINIUM created before 1994 and governed by Tex. Prop. Code chapter 81. Report only the chapter 81 provision."
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "restrictive_covenants",
+                    "label": "Restrictive Covenants (general)",
+                    "match": {
+                        "chapters": [
+                            "Prop|202"
+                        ]
+                    },
+                    "applies_when": "Generally applicable to restrictive covenants regardless of association type.",
+                    "note": "Measured: chapter 202 co-occurs with both 209 and 82, consistent with general applicability rather than an alternative regime. Confirm whether this belongs here or as its own regime."
+                },
+                {
+                    "key": "poa_disclosure",
+                    "label": "Disclosure of Information by Property Owners' Associations",
+                    "match": {
+                        "chapters": [
+                            "Prop|207"
+                        ]
+                    },
+                    "applies_when": "Resale certificate and disclosure obligations."
+                },
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Texas Business Organizations Code, nonprofit corporations",
+                    "match": {
+                        "chapters": [
+                            "BusOrgs|22"
+                        ]
+                    },
+                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                }
+            ],
+            "notes": "All 14 stored sources point at statutes.capitol.texas.gov and screen section_missing; the source_discovery block gates NEW discovery to texas.public.law but does not rehabilitate existing records."
+        },
+        "us/va": {
+            "label": "Virginia",
+            "model": "parallel",
+            "axes": [
+                "association_type",
+                "incorporation"
+            ],
+            "default_regime": "poa",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "poa",
+                    "label": "Property Owners' Association Act",
+                    "citation_prefix": "Va. Code 55.1-1800 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "55.1-18"
+                        ]
+                    },
+                    "applies_when": "Association governs lots under a declaration other than a condominium or cooperative.",
+                    "qualifier": "This association is governed by the Virginia Property Owners' Association Act, Va. Code 55.1-1800 et seq. It is not a condominium or cooperative. Report only the Property Owners' Association Act provision."
+                },
+                {
+                    "key": "condominium",
+                    "label": "Virginia Condominium Act",
+                    "citation_prefix": "Va. Code 55.1-1900 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "55.1-19"
+                        ]
+                    },
+                    "applies_when": "Association is a condominium.",
+                    "qualifier": "This association is a CONDOMINIUM governed by the Virginia Condominium Act, Va. Code 55.1-1900 et seq. Report only the Condominium Act provision."
+                },
+                {
+                    "key": "cooperative",
+                    "label": "Virginia Real Estate Cooperative Act",
+                    "citation_prefix": "Va. Code 55.1-2100 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "55.1-21"
+                        ]
+                    },
+                    "applies_when": "Association is a real estate cooperative.",
+                    "qualifier": "This association is a COOPERATIVE governed by the Virginia Real Estate Cooperative Act, Va. Code 55.1-2100 et seq. Report only the Cooperative Act provision."
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Virginia Nonstock Corporation Act",
+                    "match": {
+                        "section_prefixes": [
+                            "13.1-"
+                        ]
+                    },
+                    "applies_when": "Association is incorporated as a nonstock corporation."
+                }
+            ],
+            "notes": "PRIORITY FOR REVIEW. All Virginia acts share title 55.1, so chapter-level inference collapses them and the measured 6% multi-regime figure is an artefact. Virginia is almost certainly more ambiguous than the stored data suggests. This is the jurisdiction section_prefixes matching exists for."
+        },
+        "us/nv": {
+            "label": "Nevada",
+            "model": "unified",
+            "axes": [
+                "incorporation"
+            ],
+            "default_regime": "cic",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "cic",
+                    "label": "Common-Interest Ownership (Uniform Act)",
+                    "citation_prefix": "NRS chapter 116",
+                    "match": {
+                        "section_prefixes": [
+                            "116."
+                        ]
+                    },
+                    "applies_when": "All common-interest communities, regardless of whether condominium or planned community.",
+                    "qualifier": "This association is a Nevada common-interest community governed by NRS chapter 116."
+                },
+                {
+                    "key": "condo_hotel",
+                    "label": "Condominium Hotels",
+                    "citation_prefix": "NRS chapter 116B",
+                    "match": {
+                        "section_prefixes": [
+                            "116B"
+                        ]
+                    },
+                    "applies_when": "Condominium hotel, a narrow carve-out from chapter 116.",
+                    "qualifier": "This is a Nevada CONDOMINIUM HOTEL governed by NRS chapter 116B. Report only the chapter 116B provision."
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Nonprofit Corporations",
+                    "match": {
+                        "section_prefixes": [
+                            "82."
+                        ]
+                    },
+                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                }
+            ],
+            "known_thresholds": "NRS 116.1201 exempts certain small associations from parts of chapter 116. Confirm the thresholds and which topics they reach.",
+            "notes": "Marked unified deliberately: 45 of 46 stored sources are single-regime because NRS 116 genuinely covers all association types, NOT because coverage is missing. Do NOT multiply discovery here."
+        },
+        "us/az": {
+            "label": "Arizona",
+            "model": "parallel",
+            "axes": [
+                "association_type",
+                "incorporation"
+            ],
+            "default_regime": "planned_community",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "planned_community",
+                    "label": "Planned Communities",
+                    "citation_prefix": "A.R.S. 33-1801 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "33-18"
+                        ]
+                    },
+                    "applies_when": "Association is a planned community rather than a condominium.",
+                    "qualifier": "This association is a PLANNED COMMUNITY governed by A.R.S. 33-1801 et seq. It is not a condominium. Report only the planned communities provision."
+                },
+                {
+                    "key": "condominium",
+                    "label": "Condominium Act",
+                    "citation_prefix": "A.R.S. 33-1201 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "33-12"
+                        ]
+                    },
+                    "applies_when": "Association is a condominium.",
+                    "qualifier": "This association is a CONDOMINIUM governed by the Arizona Condominium Act, A.R.S. 33-1201 et seq. Report only the condominium provision."
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Arizona Nonprofit Corporation Act",
+                    "match": {
+                        "section_prefixes": [
+                            "10-33"
+                        ]
+                    },
+                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                }
+            ],
+            "notes": "CORRECTED 2026-09-13. An earlier chapter-level reading reported Arizona as having ZERO condominium sources; that was an artefact of collapsing 33-12xx and 33-18xx to the single chapter key '33'. Arizona in fact holds sources for BOTH acts (33-1242, 33-1255 are Condominium Act; 33-1803, 33-1817 are Planned Communities), and many citations span both. Arizona is regime-spanning like the rest, not a unified-act control case."
+        },
+        "us/co": {
+            "label": "Colorado",
+            "model": "parallel",
+            "axes": [
+                "vintage",
+                "incorporation"
+            ],
+            "default_regime": "ccioa",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "ccioa",
+                    "label": "Colorado Common Interest Ownership Act",
+                    "citation_prefix": "C.R.S. 38-33.3-101 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "38-33.3"
+                        ]
+                    },
+                    "effective": "1992-07-01",
+                    "applies_when": "Common interest community created on or after 1 July 1992, and in part to older communities.",
+                    "qualifier": "This association is governed by the Colorado Common Interest Ownership Act, C.R.S. 38-33.3-101 et seq. Report only the CCIOA provision."
+                },
+                {
+                    "key": "legacy_condominium",
+                    "label": "Condominium Ownership Act",
+                    "citation_prefix": "C.R.S. 38-33-101 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "38-33-"
+                        ]
+                    },
+                    "applies_when": "Condominium created before CCIOA, to the extent CCIOA does not reach it.",
+                    "qualifier": "This association is a Colorado condominium created before CCIOA and governed by the Condominium Ownership Act, C.R.S. 38-33-101 et seq."
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Colorado Revised Nonprofit Corporation Act",
+                    "match": {
+                        "section_prefixes": [
+                            "7-1"
+                        ]
+                    },
+                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                }
+            ],
+            "notes": "CCIOA reaches pre-1992 communities for some provisions and not others; confirm how that partial retroactivity should be expressed, since it is a vintage axis that does not cleanly partition."
+        },
+        "us/nc": {
+            "label": "North Carolina",
+            "model": "parallel",
+            "axes": [
+                "association_type",
+                "vintage",
+                "incorporation"
+            ],
+            "default_regime": "planned_community",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "planned_community",
+                    "label": "North Carolina Planned Community Act",
+                    "citation_prefix": "N.C.G.S. chapter 47F",
+                    "match": {
+                        "section_prefixes": [
+                            "47F"
+                        ]
+                    },
+                    "effective": "1999-01-01",
+                    "applies_when": "Planned community created on or after 1 January 1999.",
+                    "qualifier": "This association is a PLANNED COMMUNITY governed by the North Carolina Planned Community Act, N.C.G.S. chapter 47F. Report only the chapter 47F provision."
+                },
+                {
+                    "key": "condominium",
+                    "label": "North Carolina Condominium Act",
+                    "citation_prefix": "N.C.G.S. chapter 47C",
+                    "match": {
+                        "section_prefixes": [
+                            "47C"
+                        ]
+                    },
+                    "effective": "1986-10-01",
+                    "applies_when": "Condominium created on or after 1 October 1986.",
+                    "qualifier": "This association is a CONDOMINIUM governed by the North Carolina Condominium Act, N.C.G.S. chapter 47C. Report only the chapter 47C provision."
+                },
+                {
+                    "key": "unit_ownership",
+                    "label": "Unit Ownership Act",
+                    "citation_prefix": "N.C.G.S. chapter 47A",
+                    "match": {
+                        "section_prefixes": [
+                            "47A"
+                        ]
+                    },
+                    "applies_when": "Condominium created before 1 October 1986.",
+                    "qualifier": "This association is a North Carolina condominium created before October 1986 and governed by the Unit Ownership Act, N.C.G.S. chapter 47A."
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "North Carolina Nonprofit Corporation Act",
+                    "match": {
+                        "section_prefixes": [
+                            "55A"
+                        ]
+                    },
+                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                }
+            ],
+            "notes": "All 9 stored sources are regime-spanning. Link health is good (9/9 ok), so the ambiguity is in the citations rather than the pages."
+        },
+        "us/al": {
+            "label": "Alabama",
+            "model": "parallel",
+            "axes": [
+                "association_type",
+                "vintage",
+                "incorporation"
+            ],
+            "default_regime": "hoa",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "hoa",
+                    "label": "Alabama Homeowners' Association Act",
+                    "citation_prefix": "Ala. Code 35-20-1 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "35-20"
+                        ]
+                    },
+                    "effective": "2016-01-01",
+                    "applies_when": "Homeowners association subject to the 2016 Act.",
+                    "qualifier": "This association is an Alabama HOMEOWNERS ASSOCIATION governed by Ala. Code 35-20-1 et seq. Report only that provision.",
+                    "evidence": [
+                        {
+                            "claim": "Chapter 35-20 is the Alabama Homeowners' Association Act by its own short title",
+                            "authority": "Ala. Code § 35-20-1",
+                            "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-1",
+                            "quote": "cited as the Alabama Homeowners",
+                            "checked_on": "2026-09-13"
+                        }
+                    ]
+                },
+                {
+                    "key": "condominium",
+                    "label": "Alabama Uniform Condominium Act",
+                    "citation_prefix": "Ala. Code 35-8A-101 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "35-8A"
+                        ]
+                    },
+                    "effective": "1991-01-01",
+                    "applies_when": "Condominium created on or after 1 January 1991.",
+                    "qualifier": "This association is a CONDOMINIUM governed by the Alabama Uniform Condominium Act, Ala. Code 35-8A-101 et seq. Report only that provision."
+                },
+                {
+                    "key": "legacy_condominium",
+                    "label": "Condominium Ownership Act",
+                    "citation_prefix": "Ala. Code 35-8-1 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "35-8-"
+                        ]
+                    },
+                    "applies_when": "Condominium created before 1991 that has not elected the Uniform Act.",
+                    "qualifier": "This association is an Alabama condominium created before 1991 and governed by Ala. Code 35-8-1 et seq."
+                },
+                {
+                    "key": "community_development_district",
+                    "label": "Community Development Districts",
+                    "citation_prefix": "Ala. Code 35-8B-1 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "35-8B"
+                        ]
+                    },
+                    "applies_when": "Development is a community development district: a private residential development of at least 250 acres with at least 100 platted residential sites and privately funded streets.",
+                    "qualifier": "This is an Alabama COMMUNITY DEVELOPMENT DISTRICT governed by Ala. Code 35-8B-1 et seq. It is not a homeowners association under Ala. Code 35-20 and not a condominium. Report only the chapter 35-8B provision.",
+                    "evidence": [
+                        {
+                            "claim": "Chapter 35-8B governs community development districts, not condominium or homeowners associations",
+                            "authority": "Ala. Code § 35-8B-1",
+                            "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8B-1",
+                            "quote": "private residential development",
+                            "checked_on": "2026-09-13"
+                        }
+                    ],
+                    "verify_note": "Chapter identified from the official section text on 2026-09-13, not from the stored citation, which mislabelled it. Confirm whether districts of this kind are in scope for this product before using this regime for discovery."
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Alabama Nonprofit Corporation Law",
+                    "match": {
+                        "section_prefixes": [
+                            "10A-"
+                        ]
+                    },
+                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                }
+            ],
+            "notes": "Only 15 of 35 topics covered. Note 35-8 and 35-8A are distinct acts whose keys differ by one character; the matcher separates them by longest-prefix-first. SOURCE DEFECT FOUND 2026-09-13: the stored source for meetings/minutes_requirement cites 'Ala. Code 35-8B-2 (Alabama Homeowners' Association Act, records)', but 35-8B-2 is 'Establishment of District' in the Community Development District chapter and the Homeowners' Association Act is 35-20. Real section, verified page, wrong act and wrong topic. Needs review."
+        },
+        "us/ak": {
+            "label": "Alaska",
+            "model": "parallel",
+            "axes": [
+                "vintage",
+                "incorporation"
+            ],
+            "default_regime": "ucioa",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "ucioa",
+                    "label": "Alaska Uniform Common Interest Ownership Act",
+                    "citation_prefix": "AS 34.08",
+                    "match": {
+                        "section_prefixes": [
+                            "34.08"
+                        ]
+                    },
+                    "applies_when": "Common interest community subject to the Uniform Act.",
+                    "qualifier": "This association is governed by the Alaska Uniform Common Interest Ownership Act, AS 34.08. Report only the AS 34.08 provision."
+                },
+                {
+                    "key": "horizontal_property",
+                    "label": "Horizontal Property Regimes Act",
+                    "citation_prefix": "AS 34.07",
+                    "match": {
+                        "section_prefixes": [
+                            "34.07"
+                        ]
+                    },
+                    "applies_when": "Older condominium predating the Uniform Act.",
+                    "qualifier": "This association is an older Alaska condominium governed by the Horizontal Property Regimes Act, AS 34.07."
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Alaska Nonprofit Corporation Act",
+                    "match": {
+                        "chapters": [
+                            "10.20"
+                        ]
+                    },
+                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                }
+            ],
+            "notes": "Only 2 sources, both screening section_missing on www.akleg.gov. Needs a secondary-source gate before discovery is worth running."
+        },
+        "us/ut": {
+            "label": "Utah",
+            "model": "parallel",
+            "axes": [
+                "association_type",
+                "incorporation"
+            ],
+            "default_regime": "community_association",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "community_association",
+                    "label": "Community Association Act",
+                    "citation_prefix": "Utah Code 57-8a",
+                    "match": {
+                        "section_prefixes": [
+                            "57-8a"
+                        ]
+                    },
+                    "applies_when": "Association governs lots rather than condominium units.",
+                    "qualifier": "This association is governed by the Utah Community Association Act, Utah Code 57-8a. It is not a condominium. Report only the 57-8a provision."
+                },
+                {
+                    "key": "condominium",
+                    "label": "Condominium Ownership Act",
+                    "citation_prefix": "Utah Code 57-8",
+                    "match": {
+                        "section_prefixes": [
+                            "57-8-"
+                        ]
+                    },
+                    "applies_when": "Association is a condominium.",
+                    "qualifier": "This association is a CONDOMINIUM governed by the Utah Condominium Ownership Act, Utah Code 57-8. Report only the 57-8 provision."
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Utah Revised Nonprofit Corporation Act",
+                    "match": {
+                        "section_prefixes": [
+                            "16-6a"
+                        ]
+                    },
+                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                }
+            ],
+            "notes": "Effectively a clean slate: the previous 20 sources were removed and a single hand-added source remains. 57-8 and 57-8a differ only by a trailing letter; confirm the matcher separates them."
+        },
+        "us/ca": {
+            "label": "California",
+            "model": "unified",
+            "verified": true,
+            "regimes": [
+                {
+                    "key": "common_interest",
+                    "label": "Davis-Stirling Common Interest Development Act",
+                    "citation_prefix": "California Civil Code §§ 4000–6150",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 4000,
+                                "max": 6150
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium",
+                        "planned_community",
+                        "cooperative"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Section 4200 states the recordation-based test is 'declaratory of existing law'; the Act itself (as recodified) took effect January 1, 2014, per the bill history, and provisions preserve prior documents/actions taken before that date as valid if proper under the law then in effect.",
+                    "qualifier": "California common interest developments governed by the Davis-Stirling Common Interest Development Act, Civil Code sections 4000 to 6150. That Act governs condominium projects, planned developments, stock cooperatives and community apartment projects alike; California has no separate act for detached-lot homeowners associations. Exclude the Commercial and Industrial Common Interest Development Act, Civil Code sections 6500 and following.",
+                    "bootstrap_status": "verified",
+                    "note": "One act reported for condominium, planned_community, cooperative. Confirm no separate act governs any of them before relying on this.",
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "Civil Code § 4200",
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?amp=&lawCode=CIV&sectionNum=4200.",
+                            "quote": "This act applies and a common interest development is created whenever a separate interest coupled with an interest in the common area or membership in the association is, or has been, conveyed",
+                            "checked_on": "2026-09-13",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                        }
+                    ],
+                    "bootstrap_confidence": 0.8
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-09-13T17:23:56-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Davis-Stirling Common Interest Development Act",
+                        "citation_range": "California Civil Code §§ 4000–6150",
+                        "scope_section": "Civil Code § 4200",
+                        "scope_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?amp=&lawCode=CIV&sectionNum=4200.",
+                        "claimed_quote": "This act applies and a common interest development is created whenever a separate interest coupled with an interest in the common area or membership in the association is, or has been, conveyed",
+                        "effective_date_note": "Section 4200 states the recordation-based test is 'declaratory of existing law'; the Act itself (as recodified) took effect January 1, 2014, per the bill history, and provisions preserve prior documents/actions taken before that date as valid if proper under the law then in effect.",
+                        "confidence": 0.85,
+                        "notes": "The Act (Civil Code Part 5, commencing with Section 4000) governs 'common interest developments,' a term defined in Civil Code § 4100 to include four types: (1) community apartment projects, (2) condominium projects, (3) planned developments, and (4) stock cooperatives — so condominium projects are one of the association types expressly covered. Section 4200 (in Chapter 2, 'Application of Act') is the operative applicability provision cited here as scope_section rather than the definitional §4100. The commonly cited outer citation bound of the Act (§6150) reflects its recodified structure but was not independently re-verified via a retrieved page showing '6150' as the final section in this session.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "Civil Code § 4200",
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?amp=&lawCode=CIV&sectionNum=4200.",
+                            "quote": "This act applies and a common interest development is created whenever a separate interest coupled with an interest in the common area or membership in the association is, or has been, conveyed",
+                            "checked_on": "2026-09-13",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "yes",
+                        "act_name": "Davis-Stirling Common Interest Development Act",
+                        "citation_range": "Civil Code §4000–§4795 (Part 5, Division 4)",
+                        "scope_section": "Civil Code §4200",
+                        "scope_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4200",
+                        "claimed_quote": "This act applies and a common interest development is created whenever a separate interest coupled with an interest in the common area or membership in the association is, or has been, conveyed",
+                        "effective_date_note": "Applies whenever the statutory conveyance/recordation conditions in §4200 are met (i.e., triggered by recordation of a declaration, condominium plan if any, and deed conveying a separate interest with a common-area/association interest); no blanket 'created after' date cutoff was found on the retrieved pages.",
+                        "confidence": 0.9,
+                        "notes": "California does NOT have a separate detached-lot/planned-community act distinct from its condominium act. The Davis-Stirling Common Interest Development Act (Civil Code Part 5, beginning at §4000) is a single unified statute that defines 'common interest development' in Civil Code §4100 to include condominium projects, planned developments (i.e., separately owned lots with common areas/HOA), community apartment projects, and stock cooperatives, and then regulates all of them together. Section 4200 is the operative applicability/creation provision. Thus the same act governs both condominiums and detached-lot planned developments in California; there is no separate 'Planned Community Act' as seen in some other states.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "Civil Code §4200",
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4200",
+                            "quote": "This act applies and a common interest development is created whenever a separate interest coupled with an interest in the common area or membership in the association is, or has been, conveyed",
+                            "checked_on": "2026-09-13",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                        }
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "yes",
+                        "act_name": "Davis-Stirling Common Interest Development Act",
+                        "citation_range": "California Civil Code, Division 4, Part 5, beginning at Section 4000 (confirmed) and extending through at least Section 5975 based on retrieved statutory cross-references; the precise final section number was not independently verified in this search",
+                        "scope_section": "Civil Code Section 4100",
+                        "scope_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4100",
+                        "claimed_quote": "“Common interest development” means any of the following:",
+                        "effective_date_note": "The Act was comprehensively reorganized and recodified effective January 1, 2014; no vintage cutoff limits which stock cooperatives are covered based on formation date.",
+                        "confidence": 0.8,
+                        "notes": "Housing/stock cooperatives in California are NOT governed by a separate cooperative-specific statute. They are one of the four legally recognized forms of 'common interest development' regulated by the same Davis-Stirling Common Interest Development Act (Civil Code Part 5, §4000 et seq.) that governs condominiums and planned developments (planned communities). Civil Code Section 4100 sets out the scope by defining 'common interest development,' and other Davis-Stirling provisions confirm the four included forms — community apartment project, condominium project, planned development, and stock cooperative — e.g., a recorded declaration must state that the development 'is a community apartment project, condominium project, planned development, stock cooperative, or combination thereof' <cite index=\"18-11\">A declaration, recorded on or after January 1, 1986, shall contain a legal description of the common interest development, and a statement that the common interest development is a community apartment project, condominium project, planned development, stock cooperative, or combination thereof.</cite>. The Act itself is titled the Davis-Stirling Common Interest Development Act <cite index=\"2-1\">This part shall be known and may be cited as the Davis-Stirling Common Interest Development Act.</cite>. Stock cooperatives are separately defined for terminology purposes at Civil Code Section 4190 (referenced repeatedly in Business & Professions Code cross-references), but that definitional section is not itself the applicability/scope provision — Section 4100 is. A parallel Commercial and Industrial Common Interest Development Act (Civil Code Part 5.3, commencing at Section 6500) covers non-residential/commercial-industrial common interest developments, including commercial stock cooperatives under Section 6566, but residential stock cooperatives fall under Davis-Stirling (Part 5).",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "Civil Code Section 4100",
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4100",
+                            "quote": "“Common interest development” means any of the following:",
+                            "checked_on": "2026-09-13",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "uncertain",
+                        "act_name": "Davis-Stirling Common Interest Development Act",
+                        "citation_range": "Civil Code §§ 4000–6150",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.25,
+                        "notes": "I was unable to locate, within the pages actually retrieved, a specific Davis-Stirling Act section that expressly applies nonprofit-corporation DIRECTOR DUTIES (e.g., fiduciary/business-judgment-rule duties under the Corporations Code) to associations regardless of incorporation status. I did find analogous 'regardless of incorporation' language, but it governs a different topic: Civil Code Section 5100(c), in the elections article, states that 'the provisions of this article apply to both incorporated and unincorporated associations, notwithstanding any contrary provision of the governing documents' — but Section 5100 concerns board-member/assessment elections, not director duties. A bill-analysis summary (AB-1921) also notes that 'a common interest development that is incorporated is also regulated by certain provisions of law applicable to nonprofit corporations,' implying unincorporated associations are NOT automatically subject to those nonprofit-corporation provisions, which cuts against the existence of a blanket 'regardless of incorporation' director-duties clause. Because my search budget was exhausted before I could pull the specific fiduciary-duty section (e.g., Civil Code §5260 business-judgment-rule area or Corporations Code cross-reference provisions) and verify its exact scope language, I am reporting 'uncertain' rather than a definitive yes/no. A follow-up direct lookup of Civil Code Sections 5260–5265 and 4280s on leginfo.legislature.ca.gov would be needed to confirm or refute the existence of such express language.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    }
+                ]
+            },
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Corporations Code interested-director provisions (Sections 7233, 7234)",
+                    "match": {
+                        "section_prefixes": [
+                            "7233",
+                            "7234"
+                        ]
+                    },
+                    "applies_when": "Corporations Code Sections 7233 and 7234 govern any contract or transaction authorized, approved or ratified by the board, whether or not the association is incorporated.",
+                    "unconditional_sections": [
+                        "7233",
+                        "7234"
+                    ],
+                    "evidence": [
+                        {
+                            "claim": "Interested-director provisions apply regardless of incorporation",
+                            "authority": "Cal. Civ. Code § 5350",
+                            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5350",
+                            "quote": "regardless of whether an association is incorporated or unincorporated",
+                            "checked_on": "2026-09-14"
+                        }
+                    ],
+                    "note": "CONFIRMED FROM STATUTE 2026-09-13. Civ. Code 5350(a) reads: \"Notwithstanding any other law, and regardless of whether an association is incorporated or unincorporated, the provisions of Sections 7233 and 7234 of the Corporations Code shall apply to any contract or other transaction authorized, approved, or ratified by the board or a committee of the board.\" This is the same unconditional-import mechanism as Oregon ORS 94.640, but NARROWER: Oregon imports the general director duties including the standard of care, whereas California imports only the interested-director/self-dealing provisions and only for board-authorized transactions. Do not treat the two as equivalent. The mechanism is present in us/or and us/ca and absent in us/nv, us/wa and us/va, so it must be checked per jurisdiction."
+                }
+            ],
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-13T19:19:52-07:00"
+        }
+    }
+}

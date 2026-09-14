@@ -743,6 +743,16 @@ function sourceCanonicalLocationKey(string $url): string
     $host = strtolower((string)($parsed['host'] ?? ''));
     $path = (string)($parsed['path'] ?? '');
     $query = (string)($parsed['query'] ?? '');
+    // Parameters are sorted because the same page is reachable with them in any order:
+    // leginfo serves identical content for '?sectionNum=4765&lawCode=CIV' and
+    // '?lawCode=CIV&sectionNum=4765', and different runs emit different orders. Comparing
+    // the raw string made one page look like two, which defeats duplicate detection and
+    // makes cached evidence look unrelated to the source it actually came from.
+    if ($query !== '') {
+        parse_str($query, $params);
+        ksort($params);
+        $query = http_build_query($params);
+    }
     // A fragment identifies a distinct passage on the same page, so it stays part of the key.
     $fragment = strtolower(trim((string)($parsed['fragment'] ?? '')));
     if ($scheme === '' || $host === '') return '';
@@ -1319,6 +1329,7 @@ function sourceDiscoveryPolicy(): array
 
     return [
         'minimum_confidence' => (float)$source_discovery_policy['minimum_confidence'],
+        'require_cited_section_present' => (bool)($source_discovery_policy['require_cited_section_present'] ?? true),
         'require_https_url' => (bool)$source_discovery_policy['require_https_url'],
         'require_reachable_url' => (bool)$source_discovery_policy['require_reachable_url'],
         'require_official_domain' => (bool)$source_discovery_policy['require_official_domain'],
@@ -1450,13 +1461,42 @@ function assessSourceDiscoveryCandidate(array $candidate, ?array $topic = null, 
         $needsReview = true;
         $reasons[] = 'Source does not appear to use an official government or legislative website.';
     }
-    if ($confidence < $policy['minimum_confidence']) {
+    if ($confidence > 0 && $confidence < $policy['minimum_confidence']) {
         $needsReview = true;
         $reasons[] = 'AI confidence is below the automatic-admission threshold.';
     }
     if ($sourceFound === 'uncertain') {
         $needsReview = true;
         $reasons[] = 'AI identified this source as uncertain.';
+    }
+
+    // The check that actually predicts correctness: fetch the page and confirm the cited
+    // section is displayed on it. Reachability alone cannot do this — alison.legislature
+    // .state.al.us returns HTTP 200 for any query — and self-reported confidence was measured
+    // not to discriminate. This also rejects bills and session laws, which are changes to the
+    // law rather than the law of record.
+    if (!empty($policy['require_cited_section_present']) && $url !== '' && !$hardFailure) {
+        $sectionSeen = false;
+        $sectionCheckable = false;
+        $sectionReason = 'The cited section could not be confirmed on the page.';
+        foreach (preg_split('/\s*\|\s*/', $url) ?: [] as $part) {
+            $part = trim((string)$part);
+            if ($part === '') continue;
+            $presence = verifyCandidateContainsSection($part, $citation);
+            if (!empty($presence['contains'])) {
+                $sectionSeen = true;
+                $sectionCheckable = true;
+                break;
+            }
+            // A guidance page or practice note carries no section number, so this test says
+            // nothing about it either way; such sources stand or fall on the domain rule.
+            if (!empty(extractCitedSectionTokens($citation))) $sectionCheckable = true;
+            if (!empty($presence['reason'])) $sectionReason = (string)$presence['reason'];
+        }
+        if ($sectionCheckable && !$sectionSeen) {
+            $needsReview = true;
+            $reasons[] = $sectionReason;
+        }
     }
 
     // A pure reachability check can never catch a citation the AI recalled wrong (e.g. a
@@ -1848,9 +1888,11 @@ function retrievalSourceSearchPrompt(array $jurisdiction, array $topic, string $
         'Report the codified statute or regulation as it currently stands. Do not report a bill, enrolled bill, or session law as the source, even when it amends the section — those are changes to the law, not the law of record.',
         'If several sections apply, report the single most directly applicable one.',
         'Return one compact JSON object only, with no markdown fences and no commentary.',
-        'Use exactly these keys: source_found, citation, url, section_number, confidence, notes.',
+        'Use exactly these keys: source_found, citation, url, section_number, governs_topic, confidence, notes.',
         'source_found must be exactly "yes", "no", or "uncertain".',
         'section_number must be the bare section number as printed on the page, for example "4040" or "47F-3-102".',
+        'governs_topic must be exactly "yes", "no", or "partial". Answer "no" when this jurisdiction imposes no requirement of the kind the topic describes, even if you are reporting the closest related provision — for example when the duty exists only for a different association type. Answer "partial" when the provision addresses only part of the topic.',
+        'governs_topic is a separate judgement from confidence: confidence is about whether the citation and page are correct, governs_topic is about whether this jurisdiction actually imposes the duty the topic describes.',
         'confidence is a number from 0 to 1 reflecting how certain you are that this section governs the topic in this jurisdiction.',
         'If no official authority governs this topic in this jurisdiction, set source_found to "no" and leave citation, url, and section_number empty.',
     ]);
@@ -2076,6 +2118,97 @@ function verifyCandidateContainsSection(string $url, string $citation): array
     ];
 }
 
+/** Verdict precedence when a source lists several URLs: best wins, 'ok' short-circuits. */
+const SOURCE_LINK_STATUS_RANK = [
+    'ok' => 0,
+    'section_missing' => 1,
+    'bill_not_statute' => 2,
+    'blocked' => 3,
+    'not_found' => 4,
+    'unreachable' => 5,
+    'no_section_token' => 6,
+    'no_url' => 7,
+];
+
+/**
+ * Screens one existing source the way discovery screens a new candidate: the page must
+ * still display the cited section. Shared by the checkSourceLinks HTTP action and the
+ * screen_source_links CLI so the two cannot report different verdicts for the same page.
+ *
+ * @return array{status:string,detail:string,url:string,hash:string}
+ */
+function screenSourceLink(array $source, int $timeout): array
+{
+    $citation = (string)($source['citation'] ?? '');
+    $urls = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))));
+
+    if (empty($urls)) {
+        return ['status' => 'no_url', 'detail' => 'No web address recorded, so nothing can be screened.', 'url' => '', 'hash' => ''];
+    }
+
+    $best = null;
+    foreach ($urls as $url) {
+        $check = verifyCandidateContainsSection($url, $citation);
+
+        if (!empty($check['contains'])) {
+            $verdict = 'ok';
+            $detail = 'Cited section is still displayed on this page.';
+        } elseif (str_contains((string)$check['reason'], 'could not be retrieved')) {
+            // Containment gives one verdict for every fetch failure; a cheap status probe
+            // distinguishes "deleted" from "refuses robots", which call for different
+            // operator action.
+            $probe = sourceDiscoveryCheckUrl($url, $timeout);
+            $status = (int)($probe['http_status'] ?? 0);
+            if (in_array($status, [404, 410], true)) {
+                $verdict = 'not_found';
+                $detail = 'HTTP ' . $status . ' — the page is gone.';
+            } elseif (in_array($status, [401, 403, 405, 429], true)) {
+                $verdict = 'blocked';
+                $detail = 'HTTP ' . $status . ' — the site refuses automated requests, so this source cannot be screened automatically.';
+            } else {
+                $verdict = 'unreachable';
+                $detail = $status > 0 ? ('HTTP ' . $status . ' — the page could not be read.') : 'The page could not be reached.';
+            }
+        } elseif (str_contains((string)$check['reason'], 'bill or session law')) {
+            $verdict = 'bill_not_statute';
+            $detail = (string)$check['reason'];
+        } elseif (str_contains((string)$check['reason'], 'no section number')) {
+            $verdict = 'no_section_token';
+            $detail = 'This citation carries no section number, so the page cannot be screened automatically.';
+        } else {
+            $verdict = 'section_missing';
+            $detail = 'The page loads but no longer displays the cited section.';
+        }
+
+        if ($best === null || SOURCE_LINK_STATUS_RANK[$verdict] < SOURCE_LINK_STATUS_RANK[$best['status']]) {
+            $best = ['status' => $verdict, 'detail' => $detail, 'url' => $url, 'hash' => (string)($check['content_hash'] ?? '')];
+        }
+        if ($verdict === 'ok') break;
+    }
+
+    return $best;
+}
+
+/**
+ * Applies a screening verdict to a source record in place.
+ *
+ * A failed screen also clears last_verified/last_verified_method: a relevance claim
+ * computed from page text this screening just proved unavailable or stale is not
+ * trustworthy and must be recomputed.
+ */
+function applySourceLinkVerdict(array &$source, array $verdict, string $checkedAt): void
+{
+    $source['link_status'] = $verdict['status'];
+    $source['link_status_detail'] = $verdict['detail'];
+    $source['link_checked_at'] = $checkedAt;
+    if (($verdict['hash'] ?? '') !== '') $source['link_content_hash'] = $verdict['hash'];
+
+    if ($verdict['status'] !== 'ok') {
+        unset($source['last_verified']);
+        unset($source['last_verified_method']);
+    }
+}
+
 /**
  * Paces requests to one host across EVERY process, not just this one.
  *
@@ -2146,7 +2279,7 @@ function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKe
     $retryDays = match ($reasonCode) {
         'search_failed', 'unreadable_response', 'write_failed' => 1,
         'no_verifiable_page' => 30,
-        'no_authority_found' => 365,
+        'no_authority_found', 'topic_not_governed' => 365,
         default => 30,
     };
 
@@ -2231,6 +2364,7 @@ function formatDuration(int $secs): string
  *   search_failed        the search call itself failed
  *   unreadable_response  the model's reply could not be parsed
  *   no_authority_found   the model reports no governing authority exists
+ *   topic_not_governed   authority exists nearby but this jurisdiction imposes no such duty
  *   no_verifiable_page   a citation was proposed but no candidate page proved it
  */
 function discoverSourceForTopic($client, array $jurisdiction, array $topic, string $jKey, string $layer, array $rules): array
@@ -2266,6 +2400,7 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
 
     $proposal = (array)($search['proposal'] ?? []);
     $claimedCitation = trim((string)($proposal['citation'] ?? ''));
+    $governsTopic = (string)($proposal['governs_topic'] ?? '');
 
     if (($proposal['source_found'] ?? '') === 'no' || $claimedCitation === '') {
         return $base + [
@@ -2273,6 +2408,29 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
             'reason_code' => 'no_authority_found',
             'fallback_recommendation' => (string)($proposal['fallback_recommendation'] ?? ''),
             'reasons' => [(string)($proposal['notes'] ?? 'No governing authority identified for this topic.')],
+        ];
+    }
+
+    // A model will name the closest related provision with high confidence while its own
+    // notes say the jurisdiction imposes no such duty at all — Fla. Stat. ch. 720 has no
+    // reserve-study mandate, that being ch. 718 and condominiums only, yet 720.303(6) came
+    // back at confidence 0.85-0.92 on every profile tested. Confidence cannot catch this
+    // because it grades whether the CITATION is right, not whether the DUTY exists, so the
+    // model is asked that question directly. The finding is recorded rather than discarded:
+    // "this jurisdiction imposes no such requirement" is itself useful to a board, and
+    // recording it stops the topic being re-searched at cost on every future sweep.
+    if ($governsTopic === 'no') {
+        return $base + [
+            'status' => 'no_authority_found',
+            'reason_code' => 'topic_not_governed',
+            'citation' => $claimedCitation,
+            'governs_topic' => $governsTopic,
+            'fallback_recommendation' => (string)($proposal['fallback_recommendation'] ?? ''),
+            'reasons' => [
+                trim((string)($proposal['notes'] ?? '')) !== ''
+                    ? (string)$proposal['notes']
+                    : 'This jurisdiction imposes no requirement of this kind. The citation recorded above is the closest related provision, not the governing authority for this topic.',
+            ],
         ];
     }
 
@@ -2331,11 +2489,18 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
 
         if (empty($check['contains'])) continue;
 
+        $isPartial = ($governsTopic === 'partial');
         $assessment = [
             'citation' => $claimedCitation,
             'url' => $url,
             'confidence' => (float)($proposal['confidence'] ?? 0),
-            'reasons' => ['Cited section located on the retrieved official page.'],
+            'coverage' => $isPartial ? 'partial' : 'full',
+            'reasons' => $isPartial
+                ? [
+                    'Cited section located on the retrieved official page.',
+                    'Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.',
+                ]
+                : ['Cited section located on the retrieved official page.'],
         ];
         $verification = $check + [
             'url' => $url,
@@ -2356,6 +2521,8 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
             'url' => $url,
             'authority_tier' => $authorityTier,
             'confidence' => (float)($proposal['confidence'] ?? 0),
+            'governs_topic' => $governsTopic,
+            'coverage' => $isPartial ? 'partial' : 'full',
             'sections_observed' => (array)$check['found_sections'],
             'content_hash' => (string)($check['content_hash'] ?? ''),
             'notes' => (string)($proposal['notes'] ?? ''),
@@ -2433,6 +2600,12 @@ function sourceDiscoveryParseProposal(string $text): array
         'fallback_recommendation' => trim((string)($decoded['fallback_recommendation'] ?? '')),
         // Retrieval-grounded search only: the section number as printed on the page.
         'section_number' => trim((string)($decoded['section_number'] ?? '')),
+        // Whether the jurisdiction imposes the duty at all, as opposed to whether the
+        // citation is correct. A model will report the closest related provision with high
+        // confidence while its own notes say the duty does not exist for this association
+        // type, so confidence alone cannot catch that case. Captured for measurement only —
+        // nothing gates on it yet.
+        'governs_topic' => strtolower(trim((string)($decoded['governs_topic'] ?? ''))),
     ];
 }
 
@@ -2566,6 +2739,14 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
         'reasons' => array_values(array_filter(array_map('strval', (array)($assessment['reasons'] ?? [])))),
         'admission_status' => 'admitted',
         'discovered_at' => $now,
+        'coverage' => in_array((string)($assessment['coverage'] ?? ''), ['full', 'partial'], true) ? (string)$assessment['coverage'] : 'full',
+        // Kept per topic rather than per source: the same statute can govern one topic and
+        // merely mention another. "partial" means the provision addresses only part of it.
+        // Recorded because it answers a question confidence cannot — whether the duty exists
+        // here at all — and because a value generated then discarded cannot be measured later.
+        'governs_topic' => in_array(strtolower(trim((string)($proposal['governs_topic'] ?? ''))), ['yes', 'no', 'partial'], true)
+            ? strtolower(trim((string)$proposal['governs_topic']))
+            : '',
     ];
 
     // Proof of grounding, recorded at admission: what was actually found on the page,
@@ -2633,6 +2814,12 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
         ];
     }
     $rules['sources'] = $sources;
+    // Admitting a source means its cited section was just confirmed present on the live
+    // official page, so the jurisdiction has been verified today whatever else is stale.
+    // Deliberately not touching 'version' (ruleset content did not change) or
+    // 'next_review_due' (a section-presence check is not an annual legal review, and
+    // advancing it would let a discovery run skip a year-end cycle).
+    $rules['last_verified'] = date('Y-m-d');
     $base = $layer === 'system' ? systemBase() : authorBase();
     if ($base === '') {
         return ['ok' => false, 'error' => 'Unable to resolve legal package storage path.'];
@@ -3201,6 +3388,17 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                             'reasons' => array_values(array_filter(array_map('strval', (array)($entry['reasons'] ?? [])))),
                             'admission_status' => (string)($entry['admission_status'] ?? ''),
                             'discovered_at' => (string)($entry['discovered_at'] ?? ''),
+                            // 'partial' means the model reported the provision covers only
+                            // part of the topic, so it is admitted but must not be relied on
+                            // as complete.
+                            'coverage' => in_array((string)($entry['coverage'] ?? ''), ['full', 'partial'], true) ? (string)$entry['coverage'] : 'full',
+                            // Same preservation risk as 'verification' below: this is a
+                            // whitelist, so a field absent here is discarded on every read.
+                            'governs_topic' => in_array((string)($entry['governs_topic'] ?? ''), ['yes', 'no', 'partial'], true) ? (string)$entry['governs_topic'] : '',
+                            // Admission-time proof of grounding written by
+                            // addAdmittedDiscoveredSource(). Omitting it here silently threw
+                            // that provenance away on every read.
+                            'verification' => is_array($entry['verification'] ?? null) ? $entry['verification'] : [],
                         ];
                     }
                 }
@@ -4367,17 +4565,107 @@ function getLastSaved(string $jKey, string $layer, string $topicKey, string $con
     return '';
 }
 
+/**
+ * The source identities a jurisdiction currently has, for deciding whether a cached check
+ * record still describes something real.
+ */
+function checkRunLiveSourceIdentities(string $jKey, string $layer): array
+{
+    static $cache = [];
+    $cacheKey = $jKey . '|' . $layer;
+    if (isset($cache[$cacheKey])) return $cache[$cacheKey];
+
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    $rules = $base !== '' ? loadRulesJsonFromBase($jKey, $base) : [];
+
+    $identities = ['groups' => [], 'signatures' => []];
+    foreach ((array)($rules['sources'] ?? []) as $source) {
+        if (!is_array($source)) continue;
+        $identities['groups'][sourceDuplicateGroupKey($source)] = true;
+        $signature = sourceCitationSignature((string)($source['citation'] ?? ''));
+        if ($signature !== '') $identities['signatures'][$signature] = true;
+    }
+
+    return $cache[$cacheKey] = $identities;
+}
+
+/**
+ * Whether a cached check record still refers to a source the jurisdiction actually has.
+ *
+ * Deliberately generous: an exact location+citation match OR the same primary statutory
+ * reference is enough. A source whose URL was repaired, or whose citation was reformatted,
+ * is still the same law, and discarding expensive synthesis over a cosmetic edit would be
+ * worse than showing it.
+ */
+function checkRecordHasLiveSource(array $record, array $identities): bool
+{
+    $citation = (string)($record['source_evidence']['citation'] ?? '');
+    $url = (string)($record['source_evidence']['url'] ?? '');
+    if ($citation === '' && $url === '') return true; // Not source-scoped; nothing to orphan.
+
+    if (isset($identities['groups'][sourceDuplicateGroupKey(['citation' => $citation, 'url' => $url])])) {
+        return true;
+    }
+
+    $signature = sourceCitationSignature($citation);
+    return $signature !== '' && isset($identities['signatures'][$signature]);
+}
+
+/** Splits records into those whose source still exists and those whose source is gone. */
+function partitionCheckRecordsByLiveSource(string $jKey, string $layer, array $records): array
+{
+    if (!$records) return [[], []];
+
+    $identities = checkRunLiveSourceIdentities($jKey, $layer);
+    $live = $retired = [];
+    foreach ($records as $record) {
+        if (is_array($record) && !checkRecordHasLiveSource($record, $identities)) {
+            $retired[] = $record;
+            continue;
+        }
+        $live[] = $record;
+    }
+
+    return [$live, $retired];
+}
+
 function loadCheckRun(string $jKey, string $layer): array
 {
     $path = aiChecksFile($jKey, $layer);
     if (!file_exists($path)) return [];
     $data = json_decode(file_get_contents($path), true);
-    return is_array($data) ? $data : [];
+    if (!is_array($data)) return [];
+
+    // Sources can be replaced or cleared without anything telling this cache, which left it
+    // describing a corpus that no longer existed — a jurisdiction with zero sources still
+    // reported a full set of prior results. Retired records are set aside rather than
+    // deleted, so paid synthesis survives and returns if its source does.
+    [$live, $retired] = partitionCheckRecordsByLiveSource($jKey, $layer, (array)($data['records'] ?? []));
+    if ($retired) {
+        $data['records'] = $live;
+        $data['retired_records'] = array_merge((array)($data['retired_records'] ?? []), $retired);
+    }
+
+    return $data;
 }
 
 function saveCheckRun(string $jKey, string $layer, array $run): void
 {
     $path = aiChecksFile($jKey, $layer);
+
+    // Several callers build a fresh run array rather than passing the loaded one through, so
+    // the retired set is derived here instead of relying on each call site. Copying it from
+    // disk is not enough: retirement happens in memory at load time, so the first save after
+    // a load would otherwise be what destroys the records.
+    if (!isset($run['retired_records']) && file_exists($path)) {
+        $existing = json_decode((string)file_get_contents($path), true);
+        if (is_array($existing)) {
+            [, $retired] = partitionCheckRecordsByLiveSource($jKey, $layer, (array)($existing['records'] ?? []));
+            $carried = array_merge((array)($existing['retired_records'] ?? []), $retired);
+            if ($carried) $run['retired_records'] = $carried;
+        }
+    }
+
     @file_put_contents($path, json_encode($run, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 }
 
@@ -10509,11 +10797,6 @@ switch ($action) {
             $onlyIndexes = $params['source_indexes'] ?? null;
             $onlyIndexes = is_array($onlyIndexes) ? array_map('intval', $onlyIndexes) : null;
 
-            // Screens an existing source the same way discovery screens a new candidate:
-            // the page must still display the cited section. A plain status check would
-            // pass a page that returns 200 and no longer shows the section — which is
-            // exactly how dead weight accumulated in these registers.
-            $rank = ['ok' => 0, 'section_missing' => 1, 'bill_not_statute' => 2, 'blocked' => 3, 'not_found' => 4, 'unreachable' => 5, 'no_section_token' => 6, 'no_url' => 7];
             $summary = [];
             $results = [];
 
@@ -10521,64 +10804,8 @@ switch ($action) {
                 if (!is_array($source)) continue;
                 if ($onlyIndexes !== null && !in_array((int)$idx, $onlyIndexes, true)) continue;
 
-                $citation = (string)($source['citation'] ?? '');
-                $urls = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))));
-
-                if (empty($urls)) {
-                    $best = ['status' => 'no_url', 'detail' => 'No web address recorded, so nothing can be screened.', 'url' => '', 'hash' => ''];
-                } else {
-                    $best = null;
-                    foreach ($urls as $url) {
-                        $check = verifyCandidateContainsSection($url, $citation);
-
-                        if (!empty($check['contains'])) {
-                            $verdict = 'ok';
-                            $detail = 'Cited section is still displayed on this page.';
-                        } elseif (str_contains((string)$check['reason'], 'could not be retrieved')) {
-                            // Containment gives one verdict for every fetch failure; a cheap
-                            // status probe distinguishes "deleted" from "refuses robots", which
-                            // call for different operator action.
-                            $probe = sourceDiscoveryCheckUrl($url, $timeout);
-                            $status = (int)($probe['http_status'] ?? 0);
-                            if (in_array($status, [404, 410], true)) {
-                                $verdict = 'not_found';
-                                $detail = 'HTTP ' . $status . ' — the page is gone.';
-                            } elseif (in_array($status, [401, 403, 405, 429], true)) {
-                                $verdict = 'blocked';
-                                $detail = 'HTTP ' . $status . ' — the site refuses automated requests, so this source cannot be screened automatically.';
-                            } else {
-                                $verdict = 'unreachable';
-                                $detail = $status > 0 ? ('HTTP ' . $status . ' — the page could not be read.') : 'The page could not be reached.';
-                            }
-                        } elseif (str_contains((string)$check['reason'], 'bill or session law')) {
-                            $verdict = 'bill_not_statute';
-                            $detail = (string)$check['reason'];
-                        } elseif (str_contains((string)$check['reason'], 'no section number')) {
-                            $verdict = 'no_section_token';
-                            $detail = 'This citation carries no section number, so the page cannot be screened automatically.';
-                        } else {
-                            $verdict = 'section_missing';
-                            $detail = 'The page loads but no longer displays the cited section.';
-                        }
-
-                        if ($best === null || $rank[$verdict] < $rank[$best['status']]) {
-                            $best = ['status' => $verdict, 'detail' => $detail, 'url' => $url, 'hash' => (string)($check['content_hash'] ?? '')];
-                        }
-                        if ($verdict === 'ok') break;
-                    }
-                }
-
-                $sources[$idx]['link_status'] = $best['status'];
-                $sources[$idx]['link_status_detail'] = $best['detail'];
-                $sources[$idx]['link_checked_at'] = $checkedAt;
-                if ($best['hash'] !== '') $sources[$idx]['link_content_hash'] = $best['hash'];
-
-                // Screening that fails invalidates any previous relevance claim, since relevance
-                // was computed from page text this screening now proves was unavailable or stale.
-                if ($best['status'] !== 'ok') {
-                    unset($sources[$idx]['last_verified']);
-                    unset($sources[$idx]['last_verified_method']);
-                }
+                $best = screenSourceLink($source, $timeout);
+                applySourceLinkVerdict($sources[$idx], $best, $checkedAt);
 
                 $summary[$best['status']] = (int)($summary[$best['status']] ?? 0) + 1;
                 $results[] = ['index' => $idx, 'status' => $best['status'], 'detail' => $best['detail'], 'url' => $best['url']];
@@ -11136,9 +11363,11 @@ switch ($action) {
                         } elseif ($status === 'no_authority_found') {
                             $summary['no_authority_found']++;
                             $reportDiscoveryProgress(
-                                ((string)$found['reason_code'] === 'no_verifiable_page'
-                                    ? 'Proposed citation could not be verified on any retrieved page — recorded and using fallback guidance. '
-                                    : 'No official source governs this topic here — recorded and using fallback guidance. ')
+                                match ((string)$found['reason_code']) {
+                                    'no_verifiable_page' => 'Proposed citation could not be verified on any retrieved page — recorded and using fallback guidance. ',
+                                    'topic_not_governed' => 'This jurisdiction imposes no requirement of this kind — recorded as a finding so it is not searched again. ',
+                                    default => 'No official source governs this topic here — recorded and using fallback guidance. ',
+                                }
                                     . $position . '.' . $spendText
                             );
                         } else {

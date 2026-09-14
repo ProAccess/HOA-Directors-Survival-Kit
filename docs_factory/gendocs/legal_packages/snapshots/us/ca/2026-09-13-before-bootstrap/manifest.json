@@ -1,0 +1,189 @@
+{
+    "jurisdiction": "us/ca",
+    "label": "before-bootstrap",
+    "created_on": "2026-09-13T16:52:59-07:00",
+    "file_count": 36,
+    "total_words": 17241,
+    "files": {
+        "architectural/appeal_rights.md": {
+            "bytes": 901,
+            "words": 142,
+            "sha1": "b87354e5c08df4c888b609c7452cbd4b469a3d8b"
+        },
+        "architectural/approval_authority.md": {
+            "bytes": 1105,
+            "words": 172,
+            "sha1": "8ec4097ab9d3c81b7504f4fc9e66a172c3ee05af"
+        },
+        "architectural/decision_timeline.md": {
+            "bytes": 828,
+            "words": 128,
+            "sha1": "c9cea89ff83762d0387365a040642f383829b28b"
+        },
+        "assessments/general_and_notices.md": {
+            "bytes": 1825,
+            "words": 267,
+            "sha1": "e1560db9efc3505e8ebed84a1f7aacd25d31a427"
+        },
+        "assessments/regular_assessment_procedures.md": {
+            "bytes": 1655,
+            "words": 261,
+            "sha1": "90bb82ceea954357dd02236dc3858417e55da72f"
+        },
+        "assessments/special_assessment_procedures.md": {
+            "bytes": 2116,
+            "words": 330,
+            "sha1": "747288eeab11b3bef763d7b67423934ed4e23dc7"
+        },
+        "corp_structure/entity_type.md": {
+            "bytes": 1079,
+            "words": 155,
+            "sha1": "5e07ff5ad6f392266fdd0f125ef197c624995412"
+        },
+        "corp_structure/governing_hierarchy.md": {
+            "bytes": 649,
+            "words": 104,
+            "sha1": "1873ad06ab8d0d482d938d2b6b459df5d6c8d082"
+        },
+        "corp_structure/quasi_government.md": {
+            "bytes": 2616,
+            "words": 387,
+            "sha1": "172ba2b2fbace3f7630858377b86dec1bcdf3fe8"
+        },
+        "disclosures/general_disclosures.md": {
+            "bytes": 4162,
+            "words": 656,
+            "sha1": "edb2db070e440faf44c75cda374354ecd6683172"
+        },
+        "disclosures/resale_disclosure.md": {
+            "bytes": 2116,
+            "words": 332,
+            "sha1": "8ab72d3f7508fe73ea7de599b87006d9a0a6e96c"
+        },
+        "election/ballot_requirements.md": {
+            "bytes": 2131,
+            "words": 332,
+            "sha1": "0f1b6750739edbba1d9c08681a82a3fd7e456571"
+        },
+        "election/candidate_eligibility.md": {
+            "bytes": 2575,
+            "words": 394,
+            "sha1": "4b3ce5231a8a676b30cdbfc9df60108815615b1d"
+        },
+        "election/inspector.md": {
+            "bytes": 1794,
+            "words": 288,
+            "sha1": "88fef3de79ea303df9297e59736d07b6d114b640"
+        },
+        "election/quorum.md": {
+            "bytes": 1734,
+            "words": 280,
+            "sha1": "84f4022677b23da21dcd1c3e1a768e664de0d407"
+        },
+        "election/timeline.md": {
+            "bytes": 1792,
+            "words": 271,
+            "sha1": "0ef0a0d306c6bb0d7a1d4a339a362e9f22d436b9"
+        },
+        "enforcement/adrs.md": {
+            "bytes": 3503,
+            "words": 551,
+            "sha1": "0a38c2a6d2c8ead1707049e1caf5925f8cc6c1e2"
+        },
+        "enforcement/due_process.md": {
+            "bytes": 1766,
+            "words": 285,
+            "sha1": "1d931deabb0f53fe6bc581a41c0c173da6d5f20d"
+        },
+        "enforcement/fine_schedule.md": {
+            "bytes": 2166,
+            "words": 344,
+            "sha1": "cb3c5952285b9928ee1b73493dc2422a1a7a0209"
+        },
+        "enforcement/idrs.md": {
+            "bytes": 2593,
+            "words": 422,
+            "sha1": "373abc9bfaef50a0bd8f19660be6214fbba63656"
+        },
+        "fiduciary/business_judgment.md": {
+            "bytes": 1659,
+            "words": 237,
+            "sha1": "f4acd6d6574f6d15d47dd85ac3397dc531ecfec1"
+        },
+        "fiduciary/due_diligence.md": {
+            "bytes": 1107,
+            "words": 160,
+            "sha1": "e581a26061f784dcdffa446bf9b7bb38ece3586e"
+        },
+        "fiduciary/duty_of_loyalty.md": {
+            "bytes": 1033,
+            "words": 149,
+            "sha1": "34919aed0b23665306c688d44723b1c9c03b4f02"
+        },
+        "fiduciary/liability_exposure.md": {
+            "bytes": 1832,
+            "words": 257,
+            "sha1": "c39383857e9830458273018cb013ee12b6b9c74b"
+        },
+        "fiduciary/standard_of_care.md": {
+            "bytes": 1076,
+            "words": 157,
+            "sha1": "844f28a657bf246878ea85cb94d5bea260caf236"
+        },
+        "meetings/executive_session.md": {
+            "bytes": 2109,
+            "words": 329,
+            "sha1": "2a17f91f2773c229b4981e2143eb4f5af2e6d2b6"
+        },
+        "meetings/member_participation.md": {
+            "bytes": 2336,
+            "words": 387,
+            "sha1": "ac0006ab3d91f5dc328cce83e9371efe247e90e7"
+        },
+        "meetings/minutes_requirement.md": {
+            "bytes": 1510,
+            "words": 240,
+            "sha1": "dd8f7d9654be1072e4f5f58f4739504145e571d3"
+        },
+        "meetings/notice_requirement.md": {
+            "bytes": 1591,
+            "words": 255,
+            "sha1": "d02d1a402155bd7a746a234a0df5740e780d1d57"
+        },
+        "meetings/virtual_meetings.md": {
+            "bytes": 2641,
+            "words": 410,
+            "sha1": "5c0238b86b360ca9ed1d71df03a10e4a6d3ce5c2"
+        },
+        "reserves/disclosures.md": {
+            "bytes": 2342,
+            "words": 370,
+            "sha1": "99f66dc6740b57092a616bd10a74dd2e7f4f0e06"
+        },
+        "reserves/funding_standard.md": {
+            "bytes": 2592,
+            "words": 368,
+            "sha1": "fe5589a941a6715d4051426da4a04cfbb993a171"
+        },
+        "reserves/study_requirement.md": {
+            "bytes": 2191,
+            "words": 335,
+            "sha1": "f15a744e419ae40eff36376cf542e20392894782"
+        },
+        "rules.json": {
+            "bytes": 64378,
+            "words": 6879,
+            "sha1": "4ca75bbedde574e172b5fc37e60abaa27fb2040e"
+        },
+        "rules/amendment_procedures.md": {
+            "bytes": 1483,
+            "words": 238,
+            "sha1": "239ac5cf461893f57832e33ca3a4f289bde8af99"
+        },
+        "rules/enforcement_consistency.md": {
+            "bytes": 2482,
+            "words": 369,
+            "sha1": "a5d720f6e0f91bd3c9df414b3d12b6fb427de933"
+        }
+    }
+}

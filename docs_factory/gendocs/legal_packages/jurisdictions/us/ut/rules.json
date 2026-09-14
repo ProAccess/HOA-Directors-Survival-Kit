@@ -3,319 +3,84 @@
     "jurisdiction_label": "United States \u2014 Utah",
     "version": "0.1",
     "effective_date": "2026-05-30",
-    "last_verified": "",
+    "last_verified": "2026-09-12",
     "next_review_due": "2027-01-01",
     "sources": [
         {
-            "citation": "Utah Code \u00a7\u00a7 57-8-8.1, 57-8a-208",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
+            "citation": "Utah Code \u00a7 57-8a-109",
+            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
+            "last_verified": "2026-09-12T20:35:08-07:00",
+            "last_change_check": "2026-09-12T20:35:37-07:00",
+            "last_verified_method": "",
+            "content_hash": "ca9e6942e829aea2238710ef0d07a636ec51bd39804f5b10c1a131765b8bbd2b",
+            "notes": "Utah's Community Association Act (Title 57, Chapter 8a) governs HOAs formed under that act. Secondary legal sources (e.g., Counsel Our HOA's architectural-review summary) identify Utah Code \u00a7 57-8a-109 as the provision requiring that, when an association denies approval of a lot owner's architectural/design plans, it must give written notice specifying each governing document provision relied upon and the specific nonconforming aspect of the plan \u2014 the core 'appeal/denial-rights' protection for members in this context. I was unable to retrieve the full verbatim text of \u00a7 57-8a-109 directly from the Utah Legislature site in this session (the direct page returned only site-navigation boilerplate), so the specific procedural appeal mechanics (e.g., whether a further hearing before the board is separately codified) could not be independently confirmed from the statute's text itself. A separate, related provision (\u00a7 57-8a-227) concerns records availability, not architectural denials, and should not be confused with this topic despite appearing in some secondary sources' citations. Users should verify current text directly at the Utah Legislature's codified statutes site before relying on this for legal purposes, since the section has been amended in recent legislative sessions (e.g., 2025 HB 217).",
             "topic_keys": [
                 "architectural/appeal_rights",
-                "architectural/approval_authority",
-                "rules/enforcement_consistency"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T15:56:58-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-42, 57-8a-208",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
                 "architectural/decision_timeline"
             ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T15:57:06-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-24, 57-8-44, 57-8a-301",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "assessments/regular_assessment_procedures",
-                "assessments/special_assessment_procedures"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T15:57:21-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-40, 57-8a-101",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "corp_structure/entity_type",
-                "corp_structure/quasi_government"
-            ],
-            "link_status": "unreachable",
-            "link_status_detail": "HTTP 200 \u2014 the page could not be read.",
-            "link_checked_at": "2026-09-12T15:57:34-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-40, 57-8a-102",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "corp_structure/governing_hierarchy"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T15:58:14-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-17, 57-8-57, 57-8a-227, 57-8a-217",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T15:58:27-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-17, 57-8a-227",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "disclosures/general_disclosures"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T15:58:53-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-44, 57-8a-301",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T15:59:08-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-6.1, 57-8-54, 57-8a-227",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "disclosures/resale_disclosure"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T15:59:09-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-57, 57-8a-227",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "election/ballot_requirements",
-                "election/inspector",
-                "election/quorum"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T15:59:11-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-59, 57-8a-501",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "election/candidate_eligibility"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T15:59:17-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-42, 57-8-57, 57-8a-217, 57-8a-227",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "election/timeline"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T15:59:29-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-38, 57-8a-208",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "enforcement/adrs",
-                "enforcement/idrs"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T15:59:41-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-42, 57-8-52, 57-8a-208",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "enforcement/due_process"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T15:59:47-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-37, 57-8-52, 57-8a-208",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "enforcement/fine_schedule"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T16:00:01-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-58, 57-8a-501",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "fiduciary/business_judgment",
-                "fiduciary/due_diligence",
-                "fiduciary/duty_of_loyalty",
-                "fiduciary/liability_exposure",
-                "fiduciary/standard_of_care"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T16:00:12-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-57, 57-8a-217",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "meetings/executive_session",
-                "meetings/member_participation",
-                "meetings/minutes_requirement"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T16:00:18-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-42, 57-8-57, 57-8a-217",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "meetings/notice_requirement"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T16:00:21-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-7.5, 57-8a-211",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "reserves/disclosures",
-                "reserves/funding_standard",
-                "reserves/study_requirement"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T16:00:34-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
-        },
-        {
-            "citation": "Utah Code \u00a7\u00a7 57-8-15, 57-8-16, 57-8a-208",
-            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/57-8a.html | https://le.utah.gov/xcode/Title57/Chapter8/57-8.html",
-            "last_change_check": "2026-09-12T16:18:04-07:00",
-            "content_hash": "",
-            "notes": "Section-level citation draft for UT; chapter URL retained as official xcode entry point for cited sections.",
-            "topic_keys": [
-                "rules/amendment_procedures"
-            ],
-            "link_status": "section_missing",
-            "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-09-12T16:00:48-07:00",
-            "last_verified": "2026-09-12T16:18:04-07:00",
-            "last_verified_method": "ai"
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-12T20:35:37-07:00",
+            "topic_discovery": {
+                "architectural/appeal_rights": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-12T20:35:08-07:00"
+                },
+                "architectural/decision_timeline": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-12T20:35:37-07:00"
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-13T11:08:21-07:00",
+            "link_content_hash": "ca9e6942e829aea2238710ef0d07a636ec51bd39804f5b10c1a131765b8bbd2b"
         }
-    ]
+    ],
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Utah Code \u00a7 57-8a-109",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 2,
+            "checked_at": "2026-09-12T20:35:08-07:00",
+            "recheck_after": "2026-10-12T20:35:08-07:00",
+            "attempts": 1
+        },
+        "architectural/approval_authority": {
+            "status": "blocked",
+            "reason_code": "search_failed",
+            "detail": "Web search error: max_uses_exceeded",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "checked_at": "2026-09-12T20:35:21-07:00",
+            "recheck_after": "2026-09-13T20:35:21-07:00",
+            "attempts": 1
+        },
+        "architectural/decision_timeline": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Utah Code \u00a7 57-8a-109 (Community Association Act, Part 1, General Provisions) \u2014 Approval of plans",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 2,
+            "checked_at": "2026-09-12T20:35:37-07:00",
+            "recheck_after": "2026-10-12T20:35:37-07:00",
+            "attempts": 1
+        }
+    }
 }

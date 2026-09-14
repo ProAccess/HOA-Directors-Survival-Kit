@@ -294,8 +294,18 @@ if ($source_review_schedule['post_anchor_grace_days'] < 0) {
 // AI source discovery admission policy. A source proposal that meets every
 // required rule can be added automatically; other proposals remain visible as
 // exceptions for review or repair.
+//
+// 'minimum_confidence' is ADVISORY by default (0.0) and no longer gates admission.
+// Measured 2026-09-13 against stored data: self-reported confidence did not predict
+// correctness. Regime probes reported 0.90-0.92 on four citations that were all
+// unreachable, and evidence-stage records only ever took two values (0.9 / 0.3), making a
+// fractional threshold meaningless. Admission is now gated on 'require_cited_section_present',
+// which fetches the page and confirms the cited section is actually displayed there —
+// a fact about the page rather than the model's opinion of itself.
+// Raise minimum_confidence above 0 to reinstate the old secondary gate.
 $source_discovery_policy = [
-    'minimum_confidence' => (float)(getenv('SOURCE_DISCOVERY_MINIMUM_CONFIDENCE') ?: 0.75),
+    'minimum_confidence' => (float)(getenv('SOURCE_DISCOVERY_MINIMUM_CONFIDENCE') ?: 0.0),
+    'require_cited_section_present' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_CITED_SECTION_PRESENT') ?: '1'))) !== '0',
     'require_https_url' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_HTTPS_URL') ?: '1'))) !== '0',
     'require_reachable_url' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_REACHABLE_URL') ?: '1'))) !== '0',
     'require_official_domain' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_OFFICIAL_DOMAIN') ?: '1'))) !== '0',
@@ -340,6 +350,32 @@ if ($source_discovery_policy['minimum_confidence'] < 0.0) {
     $source_discovery_policy['minimum_confidence'] = 0.0;
 } elseif ($source_discovery_policy['minimum_confidence'] > 1.0) {
     $source_discovery_policy['minimum_confidence'] = 1.0;
+}
+
+// Regime registry auto-ratification policy. A jurisdiction whose regime structure meets
+// every required rule is marked verified automatically, and is un-marked automatically when
+// it stops meeting them.
+//
+// Confidence is a secondary gate, not the primary one. Measured against real California runs,
+// self-reported confidence did not separate good answers from bad: one run reported 0.90-0.92
+// on four citations that were all unreachable, while the run that produced three sound
+// citations reported 0.80-0.90. It discriminated only at the low end — an honest 0.25 on a
+// probe that found nothing. The threshold is set there accordingly: low enough to catch an
+// admitted non-answer, not so high that it pretends 0.75-vs-0.85 means something.
+// In practice it rarely decides anything, because a probe that unsure almost never produces
+// verifiable evidence either, and the evidence rule blocks it first. It is a backstop.
+// The primary gate is corroboration — evidence that verifies against the live statute on an
+// official host. Set the threshold to 0 to rely on corroboration alone.
+$regime_auto_ratify = [
+    'min_confidence' => (float)(getenv('REGIME_AUTO_RATIFY_MIN_CONFIDENCE') ?: 0.5),
+    'require_evidence' => strtolower(trim((string)(getenv('REGIME_AUTO_RATIFY_REQUIRE_EVIDENCE') ?: '1'))) !== '0',
+    'require_official_host' => strtolower(trim((string)(getenv('REGIME_AUTO_RATIFY_REQUIRE_OFFICIAL_HOST') ?: '1'))) !== '0',
+    'block_on_range_disagreement' => strtolower(trim((string)(getenv('REGIME_AUTO_RATIFY_BLOCK_ON_RANGE_DISAGREEMENT') ?: '1'))) !== '0',
+];
+if ($regime_auto_ratify['min_confidence'] < 0.0) {
+    $regime_auto_ratify['min_confidence'] = 0.0;
+} elseif ($regime_auto_ratify['min_confidence'] > 1.0) {
+    $regime_auto_ratify['min_confidence'] = 1.0;
 }
 if ($source_discovery_policy['request_timeout_secs'] < 5) {
     $source_discovery_policy['request_timeout_secs'] = 5;

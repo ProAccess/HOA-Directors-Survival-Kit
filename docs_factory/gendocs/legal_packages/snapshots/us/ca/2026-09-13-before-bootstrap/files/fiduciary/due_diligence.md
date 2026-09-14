@@ -1,0 +1,5 @@
+Before we act, we gather the facts. Corporations Code section 7231 requires each director to act in good faith, in a manner the director believes best for the corporation, and with the care an ordinarily prudent person would use in similar circumstances — including reasonable inquiry when circumstances indicate the need.
+
+That sections allows directors to satisfy the requirement for reasonable inquiry by relying on information, opinions, reports, or statements from officers, employees, board committees, or professionals such as legal counsel, accountants, engineers, and reserve specialists, when the matter is within that person's competence and the director reasonably believes the source reliable. That protection disappears if a director knows something making the reliance unwarranted.
+
+Practical steps for our board: define the question, obtain a written proposal, bid, or professional opinion, ask follow-up questions about assumptions and alternatives, and record in the minutes what we reviewed and why we relied on it. Under *Lamden*, courts defer to reasoned board decisions, not guesses.
