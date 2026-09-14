@@ -16,6 +16,15 @@
  *   Code disposes    — the cited page is fetched and the quote must actually appear on it.
  *   A human ratifies — `verified` stays false; only a qualified reviewer may set it true.
  *
+ * Applying to a jurisdiction that already declares regimes is ADDITIVE: evidence is attached
+ * to the matching declared regime and nothing else is altered. Declared `match` rules are the
+ * operative field — losing them disables citation-to-regime matching entirely — so replacing
+ * the structure requires --force-structure and should be reserved for a jurisdiction whose
+ * declared acts are actually wrong.
+ *
+ * Note that a dry run and an --apply run are SEPARATE AI calls and will not agree. Reviewing
+ * a dry run does not tell you what --apply will write.
+ *
  * This flow deliberately does NOT reuse the topic-discovery prompt. That prompt injects the
  * jurisdiction's known statutory framing into the search query, which for a bootstrap is
  * circular: asking "which act governs condominiums in California" while the query already
@@ -29,11 +38,43 @@
  *   php docs_factory/utilities/bootstrap_jurisdiction_regimes.php --jurisdiction=us/ca --show-prompts
  *   php docs_factory/utilities/bootstrap_jurisdiction_regimes.php --jurisdiction=us/ca
  *   php docs_factory/utilities/bootstrap_jurisdiction_regimes.php --jurisdiction=us/ca --apply
+ *   php docs_factory/utilities/bootstrap_jurisdiction_regimes.php --jurisdiction=us/ca --apply --force-structure
  */
 
 require_once __DIR__ . '/legal_maint.php';
 require_once __DIR__ . '/citation_regimes.php';
 require_once __DIR__ . '/regime_registry.php';
+
+/** Match rules a regime can be recognised by, normalised for comparison. */
+function bootstrapRegimeMatchKeys(array $regime): array
+{
+    $match = (array)($regime['match'] ?? []);
+    $keys = array_merge((array)($match['section_prefixes'] ?? []), (array)($match['chapters'] ?? []));
+    if (!$keys && trim((string)($regime['citation_prefix'] ?? '')) !== '') {
+        $keys = array_slice(citationSectionSignature((string)$regime['citation_prefix']), 0, 1);
+    }
+    return array_values(array_filter(array_map(static fn($k): string => strtolower(trim((string)$k)), $keys)));
+}
+
+/**
+ * Whether two regimes describe the same act.
+ *
+ * Compared by match key rather than by `key`, because the bootstrap names regimes after
+ * association types while declared entries often use local names — Florida's chapter 720
+ * regime is declared as `hoa` but proposed as `planned_community`. Either key being a prefix
+ * of the other counts, since a declared rule is frequently broader than a cited section
+ * (`33-18` declared against `33-1801` proposed).
+ */
+function bootstrapRegimesOverlap(array $a, array $b): bool
+{
+    foreach (bootstrapRegimeMatchKeys($a) as $ka) {
+        foreach (bootstrapRegimeMatchKeys($b) as $kb) {
+            if ($ka === '' || $kb === '') continue;
+            if (str_starts_with($ka, $kb) || str_starts_with($kb, $ka)) return true;
+        }
+    }
+    return false;
+}
 require_once __DIR__ . '/propose_regime_evidence.php';
 
 /**
@@ -208,6 +249,7 @@ foreach (array_slice($argv, 1) as $arg) {
     if (str_starts_with($arg, '--model=')) $options['model'] = trim(substr($arg, 8));
     if (str_starts_with($arg, '--types=')) $options['types'] = array_values(array_filter(array_map('trim', explode(',', substr($arg, 8)))));
     if ($arg === '--apply') $options['apply'] = true;
+    if ($arg === '--force-structure') $options['forceStructure'] = true;
     if ($arg === '--show-prompts') $options['showPrompts'] = true;
 }
 
@@ -455,7 +497,55 @@ foreach ($byAct as $group) {
     $regimes[] = $regime;
 }
 
-$document['jurisdictions'][$jKey] = array_merge($document['jurisdictions'][$jKey] ?? [], [
+$existingEntry = (array)($document['jurisdictions'][$jKey] ?? []);
+$existingRegimes = is_array($existingEntry['regimes'] ?? null) ? $existingEntry['regimes'] : [];
+
+if ($existingRegimes && empty($options['forceStructure'])) {
+    // Evidence is the ONLY field a bootstrap may add to an already-declared regime.
+    // Replacing wholesale dropped a regime and every section_prefix on 2026-09-14, which
+    // silently disabled citation->regime matching for the whole jurisdiction.
+    //
+    // bootstrap_confidence is deliberately NOT written onto a declared regime: it would
+    // convert a hand-authored claim into a confidence-gated one (see regimeAutoRatifyPolicy),
+    // and a low score for the evidence search would then block a claim a human wrote.
+    // Everything else the run learned stays in `bootstrap.findings` for the reviewer.
+    $attached = 0;
+    $unmatched = [];
+    foreach ($regimes as $proposed) {
+        $target = null;
+        foreach ($existingRegimes as $i => $current) {
+            if ((string)($current['key'] ?? '') === (string)($proposed['key'] ?? '')
+                || bootstrapRegimesOverlap($current, $proposed)) {
+                $target = $i;
+                break;
+            }
+        }
+        if ($target === null) {
+            $unmatched[] = (string)($proposed['key'] ?? '?');
+            continue;
+        }
+        if (!empty($proposed['evidence'])) {
+            $existingRegimes[$target]['evidence'] = $proposed['evidence'];
+            $attached++;
+        }
+    }
+
+    $document['jurisdictions'][$jKey] = array_merge($existingEntry, [
+        'verified' => false,
+        'regimes' => $existingRegimes,
+        'bootstrap' => ['generated_on' => date('c'), 'findings' => $findings],
+    ]);
+
+    file_put_contents($registryPath, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+    printf("\nAttached evidence to %d of %d declared regime(s) for %s. Structure left untouched.\n", $attached, count($existingRegimes), $jKey);
+    if ($unmatched) {
+        printf("Not merged, no declared regime matches: %s. Re-run with --force-structure to replace the declared structure.\n", implode(', ', $unmatched));
+    }
+    printf("Run --validate and --health next.\n");
+    return;
+}
+
+$document['jurisdictions'][$jKey] = array_merge($existingEntry, [
     'label' => bootstrapPlaceName($jurisdiction),
     'model' => count($regimes) > 1 ? 'parallel' : 'unified',
     'verified' => false,

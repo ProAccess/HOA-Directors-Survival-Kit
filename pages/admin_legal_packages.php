@@ -301,7 +301,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             background: #dee2e6;
         }
 
-        /* Authority = share of manifest topics with an AI-confirmed relevant source.
+        /* Authority = share of manifest topics with a source matched to them by the
+           deterministic keyword/tag matcher (not a model, not yet human-reviewed).
            Deliberately neutral/muted - a low share is expected for jurisdictions that
            lean on nation/global fallback text, not a defect. */
         .lp-authority-pill {
@@ -315,47 +316,50 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             border: 1px solid #dee2e6;
         }
 
-        /* Readiness = per-topic Context Entry lifecycle, stacked so proportion is
-           visible at a glance: activated+current, activated+stale, accepted-but-not-
-           written, and not-yet-generated. */
+        /* Readiness = per-topic Context Entry lifecycle, shown as counts so the states
+           that need action stay legible. A 60px stacked bar could not render one topic
+           out of 35 (1.71px), which is exactly the case an operator must act on. */
         .lp-readiness-wrap {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             white-space: nowrap;
         }
 
-        .lp-readiness-bar {
-            display: inline-flex;
-            width: 60px;
-            height: 10px;
-            border-radius: 3px;
-            overflow: hidden;
-            background: #e9ecef;
-            flex: 0 0 auto;
-        }
-
-        .lp-ready-green {
-            background: #27ae60;
-        }
-
-        .lp-ready-amber {
-            background: #e2a336;
-        }
-
-        .lp-ready-blue {
-            background: #2e86de;
-        }
-
-        .lp-ready-gray {
-            background: #e9ecef;
-        }
-
-        .lp-readiness-pct {
+        .lp-readiness-count {
             font-size: 0.82em;
             font-weight: 700;
             color: #343a40;
-            min-width: 30px;
+        }
+
+        .lp-ready-done {
+            color: #27ae60;
+        }
+
+        .lp-ready-tag {
+            font-size: 0.76em;
+            font-weight: 600;
+            padding: 1px 6px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+        }
+
+        .lp-ready-tag-amber {
+            background: #fdf3e0;
+            color: #8a6116;
+            border-color: #f0d9ad;
+        }
+
+        .lp-ready-tag-blue {
+            background: #e8f1fc;
+            color: #1f5c9e;
+            border-color: #c3d9f2;
+        }
+
+        .lp-ready-tag-gray {
+            background: #f1f3f5;
+            color: #6c757d;
+            border-color: #dee2e6;
         }
 
         .lp-cell {
@@ -3624,8 +3628,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '">' + escapeHtml(String(count)) + '</span>';
             }
 
-            // Authority: share of manifest topics with at least one AI-confirmed relevant
-            // source. Intentionally neutral styling - low authority usually means this
+            // Authority: share of manifest topics with at least one source matched to them.
+            // Matching is scoreInventoryItemAgainstSource() - deterministic keyword/tag
+            // scoring, NOT a model - and carries no human review, so the copy must not
+            // imply either. Intentionally neutral styling - low authority usually means this
             // jurisdiction relies on nation/global fallback text, not that setup is missing.
             // Shown for every review status - it's a coverage fact, not a review-cycle one.
             function authorityIndicatorHtml(r) {
@@ -3634,15 +3640,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (!Number.isFinite(total) || total <= 0) return '';
                 const pct = Math.round((authority / total) * 100);
                 return '<span class="lp-authority-pill" title="' +
-                    escapeHtml(authority + ' of ' + total + ' Topic/Subtopics have an AI-confirmed relevant source (' + pct + '%). A low share usually means this jurisdiction relies on nation/global fallback guidance rather than jurisdiction-specific authority.') +
+                    escapeHtml(authority + ' of ' + total + ' Topic/Subtopics have a source matched to them. Matching is automatic and not yet reviewed by a person. A low share usually means this jurisdiction relies on nation/global fallback guidance rather than jurisdiction-specific authority.') +
                     '">' + pct + '%</span>';
             }
 
             // Readiness: per-topic Context Entry lifecycle as a stacked bar, so proportion
-            // is visible at a glance. Percentage counts only activated-and-current entries.
-            // Amber (activated but stale) only appears when Status is 'overdue' - see
-            // jurisdictionReadinessSummary() in legal_maint.php - so this must render for
-            // every status, not just current/upcoming, or amber could never be seen.
+            // Readiness: per-topic Context Entry lifecycle as counts rather than a bar.
+            // A stacked bar gave 35 topics 1.71px each, so the two states that need action -
+            // accepted-but-not-applied and stale - were literally sub-pixel, and a green-only
+            // percentage read identically for "3 waiting to apply" and "nothing pending".
+            // Amber only appears when Status is 'overdue' (see jurisdictionReadinessSummary()
+            // in legal_maint.php), so this must render for every status or it is never seen.
             function readinessIndicatorHtml(r) {
                 const total = Number(r.topic_count || 0);
                 if (!Number.isFinite(total) || total <= 0) return '';
@@ -3650,22 +3658,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const amber = Number(r.ready_amber || 0);
                 const blue = Number(r.ready_blue || 0);
                 const gray = Math.max(0, total - green - amber - blue);
-                const segment = (count, cls) => count > 0 ? '<span class="' + cls + '" style="width:' + (count / total * 100) + '%"></span>' : '';
-                const pct = Math.round((green / total) * 100);
-                return '<span class="lp-readiness-wrap" title="' + escapeHtml(_readinessTooltipText(r)) + '">' +
-                    '<span class="lp-readiness-bar">' +
-                    segment(green, 'lp-ready-green') +
-                    segment(amber, 'lp-ready-amber') +
-                    segment(blue, 'lp-ready-blue') +
-                    segment(gray, 'lp-ready-gray') +
-                    '</span>' +
-                    '<span class="lp-readiness-pct">' + pct + '%</span>' +
-                    '</span>';
+                const title = escapeHtml(_readinessTooltipText(r));
+
+                if (green === total) {
+                    return '<span class="lp-readiness-wrap" title="' + title + '">' +
+                        '<i class="fa fa-check-circle lp-ready-done"></i>' +
+                        '<span class="lp-readiness-count">' + total + '</span></span>';
+                }
+
+                const parts = [];
+                if (amber) parts.push('<span class="lp-ready-tag lp-ready-tag-amber">' + amber + ' stale</span>');
+                if (blue) parts.push('<span class="lp-ready-tag lp-ready-tag-blue">' + blue + ' to apply</span>');
+                // Only worth stating when something else competes for the remainder; with no
+                // stale or pending entries it is just total minus ready, which the fraction
+                // already shows, and most jurisdictions are 0/total.
+                if (gray && (amber || blue)) parts.push('<span class="lp-ready-tag lp-ready-tag-gray">' + gray + ' not started</span>');
+
+                return '<span class="lp-readiness-wrap" title="' + title + '">' +
+                    '<span class="lp-readiness-count">' + green + '/' + total + '</span>' +
+                    parts.join('') + '</span>';
             }
 
             let h = '<table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
                 '<th>Jurisdiction</th><th>Layer</th><th>Version</th><th>Last verified</th>' +
-                '<th>Next review</th><th>Days</th><th>Status <i class="fa fa-info-circle text-muted" title="Status may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th><th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with an AI-confirmed relevant source. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Context Entry status: activated and current (green), activated but stale (amber - only flagged once Status is Overdue), accepted but not yet written to file (blue), not yet generated (gray).">Readiness</th><th></th></tr></thead><tbody>';
+                '<th>Next review</th><th>Days</th><th>Status <i class="fa fa-info-circle text-muted" title="Status may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th><th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with a source matched to them. Matching is automatic and not yet reviewed by a person. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Context Entry status, shown as ready/total. A green check means every topic is activated and current. Tags show topics that need action: stale (only flagged once Status is Overdue), accepted but not yet written to file, and not yet generated.">Readiness</th><th></th></tr></thead><tbody>';
             for (const r of filteredRows) {
                 const rowAuthorUid = Number.isFinite(parseInt(r.author_uid, 10)) ? parseInt(r.author_uid, 10) : null;
                 const nonSelfAuthorRow = r.layer === 'author' && rowAuthorUid !== null && rowAuthorUid !== CURRENT_ADMIN_UID;

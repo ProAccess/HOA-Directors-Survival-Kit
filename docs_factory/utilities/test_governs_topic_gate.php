@@ -179,7 +179,15 @@ if ($partialUrl === '') {
 // original corpus rather than inheriting the previous case's admitted source.
 $policy = sourceDiscoveryPolicy();
 $runTopicMatchCase = static function (string $label, array $topicMatch, array $expect) use (
-    $policy, $partialUrl, $partialCitation, $rulesPath, $snapshot, $jKey, $jurisdiction, $topic, $check
+    $policy,
+    $partialUrl,
+    $partialCitation,
+    $rulesPath,
+    $snapshot,
+    $jKey,
+    $jurisdiction,
+    $topic,
+    $check
 ): void {
     echo "\n$label\n";
     if (empty($policy['verify_topic_match'])) {
@@ -218,7 +226,10 @@ $runTopicMatchCase = static function (string $label, array $topicMatch, array $e
         $stored = '';
         foreach ((loadRulesJsonFromBase($jKey, systemBase())['sources'] ?? []) as $s) {
             $entry = $s['topic_discovery'][(string)$topic['topic_key']] ?? null;
-            if (is_array($entry) && ($entry['coverage'] ?? '') === 'partial') { $stored = 'partial'; break; }
+            if (is_array($entry) && ($entry['coverage'] ?? '') === 'partial') {
+                $stored = 'partial';
+                break;
+            }
         }
         $check('coverage=partial survives reload', $stored === 'partial');
     }
