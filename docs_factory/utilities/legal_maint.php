@@ -974,7 +974,6 @@ function sourceCoverageGapPresets(string $layer): array
         'never_searched' => ['label' => 'No source linked yet', 'j' => [], 't' => [], 'pairs' => 0],
         'review_overdue' => ['label' => 'Review overdue or due soon', 'j' => [], 't' => [], 'pairs' => 0],
         'unverified_sources' => ['label' => 'Sources never verified', 'j' => [], 't' => [], 'pairs' => 0],
-        'low_confidence' => ['label' => 'Sources below the confidence floor', 'j' => [], 't' => [], 'pairs' => 0],
     ];
     $add = function (string $preset, string $jKey, array $topicKeys) use (&$presets) {
         if (empty($topicKeys)) return;
@@ -1023,7 +1022,6 @@ function sourceCoverageGapPresets(string $layer): array
         }
 
         $unverifiedTopics = [];
-        $lowConfidenceTopics = [];
         foreach ((array)($rules['sources'] ?? []) as $source) {
             if (!is_array($source)) continue;
             $sourceTopics = [];
@@ -1036,15 +1034,8 @@ function sourceCoverageGapPresets(string $layer): array
             if (trim((string)($source['last_verified'] ?? '')) === '') {
                 $unverifiedTopics = array_merge($unverifiedTopics, $sourceTopics);
             }
-            if (isset($source['discovery_confidence'])) {
-                $confidence = (float)$source['discovery_confidence'];
-                if ($confidence > 0 && $confidence < (float)$policy['minimum_confidence']) {
-                    $lowConfidenceTopics = array_merge($lowConfidenceTopics, $sourceTopics);
-                }
-            }
         }
         $add('unverified_sources', $jKey, array_values(array_unique($unverifiedTopics)));
-        $add('low_confidence', $jKey, array_values(array_unique($lowConfidenceTopics)));
     }
 
     $out = [];
@@ -1060,7 +1051,6 @@ function sourceCoverageGapPresets(string $layer): array
             'pair_count' => (int)$preset['pairs'],
         ];
     }
-    $out['low_confidence']['threshold'] = (float)$policy['minimum_confidence'];
 
     return [
         'presets' => $out,
@@ -1328,11 +1318,8 @@ function sourceDiscoveryPolicy(): array
     }
 
     return [
-        'minimum_confidence' => (float)$source_discovery_policy['minimum_confidence'],
-        'require_cited_section_present' => (bool)($source_discovery_policy['require_cited_section_present'] ?? true),
         'require_https_url' => (bool)$source_discovery_policy['require_https_url'],
-        'require_reachable_url' => (bool)$source_discovery_policy['require_reachable_url'],
-        'require_official_domain' => (bool)$source_discovery_policy['require_official_domain'],
+        'verify_topic_match' => (bool)$source_discovery_policy['verify_topic_match'],
         'request_timeout_secs' => (int)$source_discovery_policy['request_timeout_secs'],
         'web_search_tool_version' => (string)$source_discovery_policy['web_search_tool_version'],
         'max_searches_per_topic' => (int)$source_discovery_policy['max_searches_per_topic'],
@@ -1394,143 +1381,6 @@ function sourceDiscoveryCheckUrl(string $url, int $timeoutSecs): array
         'http_status' => $status,
         'host' => $host,
         'reason' => $status >= 200 && $status < 400 ? '' : ($error !== '' ? $error : ('HTTP ' . $status)),
-    ];
-}
-
-function assessSourceDiscoveryCandidate(array $candidate, ?array $topic = null, $verifyClient = null): array
-{
-    $policy = sourceDiscoveryPolicy();
-    $citation = normalizeSourceCitation((string)($candidate['citation'] ?? ''));
-    $url = normalizeSourceUrlList((string)($candidate['url'] ?? ''));
-    // Upgrade a recognized generic landing-page URL to a section-specific deep link before
-    // checking/saving it, so "Open source" lands on the right provision.
-    if ($url !== '' && $citation !== '') {
-        $specialized = array_map(
-            static fn(string $part): string => sourceDiscoverySpecializeUrl(trim($part), $citation),
-            preg_split('/\s*\|\s*/', $url) ?: []
-        );
-        $url = normalizeSourceUrlList(implode(' | ', $specialized));
-    }
-    $sourceFound = strtolower(trim((string)($candidate['source_found'] ?? 'yes')));
-    $confidence = max(0.0, min(1.0, (float)($candidate['confidence'] ?? 0)));
-    $reasons = [];
-    $hardFailure = false;
-    $needsReview = false;
-    $reviewableLocatedSource = $sourceFound !== 'no' && $confidence > 0.50 && ($citation !== '' || $url !== '');
-
-    if ($citation === '') {
-        $reasons[] = 'Citation is missing.';
-        $hardFailure = true;
-    }
-    if ($url === '') {
-        $reasons[] = 'Source web address is missing.';
-        $hardFailure = true;
-    }
-
-    $urlChecks = [];
-    $officialHostFound = false;
-    // Distinct from $hardFailure/$needsReview: this flags specifically that a URL failed
-    // the reachability check, regardless of which overall status it produced, so the
-    // discovery loop knows exactly when a stale-URL follow-up correction is worth trying
-    // (as opposed to other needs_review causes like a non-official domain, where asking
-    // the AI for "a current URL" would not address the actual concern).
-    $urlUnreachable = false;
-    foreach (preg_split('/\s*\|\s*/', $url) ?: [] as $part) {
-        $check = sourceDiscoveryCheckUrl((string)$part, $policy['request_timeout_secs']);
-        $urlChecks[] = $check;
-        if (!$check['valid']) {
-            $hardFailure = true;
-            $reasons[] = $check['reason'];
-        } elseif ($policy['require_https_url'] && !str_starts_with(strtolower((string)$part), 'https://')) {
-            $hardFailure = true;
-            $reasons[] = 'Source web address must use HTTPS.';
-        } elseif ($policy['require_reachable_url'] && !$check['reachable']) {
-            $urlUnreachable = true;
-            if ($reviewableLocatedSource) {
-                $needsReview = true;
-                $reasons[] = 'Automated availability check was denied or unavailable (' . $check['reason'] . '); open and review this source manually.';
-            } else {
-                $hardFailure = true;
-                $reasons[] = 'Source web address could not be reached (' . $check['reason'] . ').';
-            }
-        }
-        $officialHostFound = $officialHostFound || sourceDiscoveryIsLikelyOfficialHost((string)$check['host']);
-    }
-
-    if ($policy['require_official_domain'] && !$officialHostFound) {
-        $needsReview = true;
-        $reasons[] = 'Source does not appear to use an official government or legislative website.';
-    }
-    if ($confidence > 0 && $confidence < $policy['minimum_confidence']) {
-        $needsReview = true;
-        $reasons[] = 'AI confidence is below the automatic-admission threshold.';
-    }
-    if ($sourceFound === 'uncertain') {
-        $needsReview = true;
-        $reasons[] = 'AI identified this source as uncertain.';
-    }
-
-    // The check that actually predicts correctness: fetch the page and confirm the cited
-    // section is displayed on it. Reachability alone cannot do this — alison.legislature
-    // .state.al.us returns HTTP 200 for any query — and self-reported confidence was measured
-    // not to discriminate. This also rejects bills and session laws, which are changes to the
-    // law rather than the law of record.
-    if (!empty($policy['require_cited_section_present']) && $url !== '' && !$hardFailure) {
-        $sectionSeen = false;
-        $sectionCheckable = false;
-        $sectionReason = 'The cited section could not be confirmed on the page.';
-        foreach (preg_split('/\s*\|\s*/', $url) ?: [] as $part) {
-            $part = trim((string)$part);
-            if ($part === '') continue;
-            $presence = verifyCandidateContainsSection($part, $citation);
-            if (!empty($presence['contains'])) {
-                $sectionSeen = true;
-                $sectionCheckable = true;
-                break;
-            }
-            // A guidance page or practice note carries no section number, so this test says
-            // nothing about it either way; such sources stand or fall on the domain rule.
-            if (!empty(extractCitedSectionTokens($citation))) $sectionCheckable = true;
-            if (!empty($presence['reason'])) $sectionReason = (string)$presence['reason'];
-        }
-        if ($sectionCheckable && !$sectionSeen) {
-            $needsReview = true;
-            $reasons[] = $sectionReason;
-        }
-    }
-
-    // A pure reachability check can never catch a citation the AI recalled wrong (e.g. a
-    // section number that doesn't actually cover the claimed topic) when the site returns
-    // HTTP 200 for any query, as alison.legislature.state.al.us does. Where a content
-    // fetcher is registered (sourceContentFetchers()) we can fetch the REAL section text
-    // and have the AI verify it actually addresses this topic, instead of trusting
-    // reachability + self-reported confidence alone. Skipped entirely (zero extra cost)
-    // for every URL with no matching content fetcher.
-    if ($topic !== null && $verifyClient !== null && $url !== '') {
-        foreach (preg_split('/\s*\|\s*/', $url) ?: [] as $part) {
-            $specializedText = fetchSpecializedSourceContent(trim((string)$part), $citation);
-            if ($specializedText === '') continue;
-            $verify = verifyFetchedContentMatchesTopic($verifyClient, $topic, $citation, $specializedText);
-            if ($verify['matches'] === 'no') {
-                $needsReview = true;
-                $reasons[] = 'The fetched official section text does not appear to address this topic'
-                    . ($verify['reason'] !== '' ? (': ' . $verify['reason']) : '.');
-            }
-            break;
-        }
-    }
-
-    // A located, moderately credible proposal belongs in human review even when an
-    // automated check rejects one of its fields (for example, a bot-blocking 403).
-    $status = ($hardFailure && !$reviewableLocatedSource) ? 'blocked' : (($needsReview || $hardFailure) ? 'needs_review' : 'admitted');
-    return [
-        'status' => $status,
-        'citation' => $citation,
-        'url' => $url,
-        'confidence' => $confidence,
-        'reasons' => array_values(array_unique($reasons)),
-        'url_checks' => $urlChecks,
-        'url_unreachable' => $urlUnreachable,
     ];
 }
 
@@ -2489,24 +2339,41 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
 
         if (empty($check['contains'])) continue;
 
+        // Containment proves the section is ON the page, not that it ADDRESSES this topic.
+        // The excerpt is already in hand from that fetch, so one small call replaces the
+        // model's unread self-report (governs_topic) with a reading of the real text.
+        // A mismatch flags for review rather than rejecting: this catches clear errors,
+        // it is not a second hard gate.
+        $topicMatch = ['matches' => 'skipped', 'reason' => ''];
+        if (!empty($policy['verify_topic_match']) && trim((string)($check['excerpt'] ?? '')) !== '') {
+            $topicMatch = verifyFetchedContentMatchesTopic($client, $topic, $claimedCitation, (string)$check['excerpt']);
+        }
+        $topicMismatch = ((string)($topicMatch['matches'] ?? '') === 'no');
+
         $isPartial = ($governsTopic === 'partial');
+        $coverage = ($isPartial || $topicMismatch) ? 'partial' : 'full';
+        $reasons = ['Cited section located on the retrieved official page.'];
+        if ($isPartial) {
+            $reasons[] = 'Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.';
+        }
+        if ($topicMismatch) {
+            $reasons[] = 'The section text on the page does not appear to address this topic'
+                . (trim((string)($topicMatch['reason'] ?? '')) !== '' ? (': ' . trim((string)$topicMatch['reason'])) : '.');
+        }
         $assessment = [
             'citation' => $claimedCitation,
             'url' => $url,
             'confidence' => (float)($proposal['confidence'] ?? 0),
-            'coverage' => $isPartial ? 'partial' : 'full',
-            'reasons' => $isPartial
-                ? [
-                    'Cited section located on the retrieved official page.',
-                    'Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.',
-                ]
-                : ['Cited section located on the retrieved official page.'],
+            'coverage' => $coverage,
+            'reasons' => $reasons,
         ];
         $verification = $check + [
             'url' => $url,
             'citation_claimed' => $claimedCitation,
             'authority_tier' => $authorityTier,
             'page_age' => (string)($search['page_ages'][$url] ?? ''),
+            'topic_match' => (string)($topicMatch['matches'] ?? ''),
+            'topic_match_reason' => (string)($topicMatch['reason'] ?? ''),
         ];
 
         $write = addAdmittedDiscoveredSource($jKey, $layer, $proposal, $assessment, $topicKey, $verification);
@@ -2522,11 +2389,12 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
             'authority_tier' => $authorityTier,
             'confidence' => (float)($proposal['confidence'] ?? 0),
             'governs_topic' => $governsTopic,
-            'coverage' => $isPartial ? 'partial' : 'full',
+            'topic_match' => (string)($topicMatch['matches'] ?? ''),
+            'coverage' => $coverage,
             'sections_observed' => (array)$check['found_sections'],
             'content_hash' => (string)($check['content_hash'] ?? ''),
             'notes' => (string)($proposal['notes'] ?? ''),
-            'reasons' => [],
+            'reasons' => $topicMismatch ? array_slice($reasons, -1) : [],
         ];
     }
 
@@ -4644,6 +4512,23 @@ function loadCheckRun(string $jKey, string $layer): array
     if ($retired) {
         $data['records'] = $live;
         $data['retired_records'] = array_merge((array)($data['retired_records'] ?? []), $retired);
+
+        // The run header describes a corpus that has since changed, so "completed" and its
+        // timestamp would claim a verification that never covered the sources now on file.
+        // 'last_source_index' is the dangerous one: it is a resume position into the old
+        // source list and would resume at the wrong source. Kept under 'superseded_run'
+        // for provenance; the UI falls back to "no run yet", which is the honest state.
+        $superseded = [];
+        foreach (['run_id', 'checked_at', 'updated_at', 'status', 'record_count', 'completed_count', 'total_count', 'last_source_index'] as $runField) {
+            if (array_key_exists($runField, $data)) {
+                $superseded[$runField] = $data[$runField];
+                unset($data[$runField]);
+            }
+        }
+        if ($superseded) {
+            $superseded['superseded_because'] = 'sources changed after this run';
+            $data['superseded_run'] = $superseded;
+        }
     }
 
     return $data;
@@ -11418,7 +11303,6 @@ switch ($action) {
             jsonExit([
                 'ok' => true,
                 'layer' => $layer,
-                'minimum_confidence' => (float)$policy['minimum_confidence'],
                 'run_status' => $canceled ? 'canceled' : 'completed',
                 'processed' => $processed,
                 'total_requested' => $totalRequested,

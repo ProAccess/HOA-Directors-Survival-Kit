@@ -291,24 +291,35 @@ if ($source_review_schedule['post_anchor_grace_days'] < 0) {
     $source_review_schedule['post_anchor_grace_days'] = 0;
 }
 
-// AI source discovery admission policy. A source proposal that meets every
-// required rule can be added automatically; other proposals remain visible as
-// exceptions for review or repair.
+// AI source discovery admission policy.
 //
-// 'minimum_confidence' is ADVISORY by default (0.0) and no longer gates admission.
-// Measured 2026-09-13 against stored data: self-reported confidence did not predict
-// correctness. Regime probes reported 0.90-0.92 on four citations that were all
-// unreachable, and evidence-stage records only ever took two values (0.9 / 0.3), making a
-// fractional threshold meaningless. Admission is now gated on 'require_cited_section_present',
-// which fetches the page and confirms the cited section is actually displayed there —
-// a fact about the page rather than the model's opinion of itself.
-// Raise minimum_confidence above 0 to reinstate the old secondary gate.
+// WHAT ACTUALLY GATES ADMISSION (verified against the live discovery loop, 2026-09-13):
+//   1. The cited section must be present on the retrieved page. This is UNCONDITIONAL —
+//      there is deliberately no switch for it. A candidate that fails is skipped, and the
+//      next candidate is tried. It also subsumes reachability, since a page that cannot be
+//      fetched cannot be shown to contain the section, and it rejects bills and session
+//      laws, which are changes to the law rather than the law of record.
+//   2. HTTPS, via 'require_https_url' below.
+// 'verify_topic_match' is NOT a gate: it reads the fetched section text and flags a source
+// whose text does not address the topic (coverage 'partial'), but never rejects it.
+// Authority is NOT a global switch. Candidates are ordered official-host-first, so an
+// official source is always tried before a commercial one (Justia, Cornell LII), and the
+// tier that won is recorded as 'official' or 'secondary' so it stays visible downstream.
+// To force a single jurisdiction onto non-official sources, set
+// source_discovery.authority_preference = "secondary_only" in that jurisdiction's
+// rules.json; see jurisdictionAuthorityPreference() in legal_maint.php.
+//
+// There is deliberately NO confidence threshold here. Self-reported confidence was measured
+// on 2026-09-13 not to predict correctness: regime probes reported 0.90-0.92 on four citations
+// that were all unreachable, and evidence-stage records only ever took two values (0.9 / 0.3).
+// A floor on it was removed rather than lowered, so no setting can reintroduce a gate on a
+// signal that does not discriminate. Rule 1 above replaced it: a fact about the page.
 $source_discovery_policy = [
-    'minimum_confidence' => (float)(getenv('SOURCE_DISCOVERY_MINIMUM_CONFIDENCE') ?: 0.0),
-    'require_cited_section_present' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_CITED_SECTION_PRESENT') ?: '1'))) !== '0',
     'require_https_url' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_HTTPS_URL') ?: '1'))) !== '0',
-    'require_reachable_url' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_REACHABLE_URL') ?: '1'))) !== '0',
-    'require_official_domain' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_OFFICIAL_DOMAIN') ?: '1'))) !== '0',
+    // One extra small AI call per admitted source, reusing the page excerpt already fetched
+    // for the containment test, to confirm the section actually addresses the topic.
+    // Set to 0 to skip it and rely on the model's unread governs_topic self-report instead.
+    'verify_topic_match' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_VERIFY_TOPIC_MATCH') ?: '1'))) !== '0',
     'request_timeout_secs' => (int)(getenv('SOURCE_DISCOVERY_REQUEST_TIMEOUT_SECS') ?: 20),
     // Before re-running a search, offer to reuse a prior search's results if it covered
     // the exact same jurisdictions/topics within this many hours (avoids redundant, paid
@@ -346,26 +357,26 @@ if ($source_discovery_policy['max_candidates_per_topic'] < 1) {
 } elseif ($source_discovery_policy['max_candidates_per_topic'] > 20) {
     $source_discovery_policy['max_candidates_per_topic'] = 20;
 }
-if ($source_discovery_policy['minimum_confidence'] < 0.0) {
-    $source_discovery_policy['minimum_confidence'] = 0.0;
-} elseif ($source_discovery_policy['minimum_confidence'] > 1.0) {
-    $source_discovery_policy['minimum_confidence'] = 1.0;
-}
 
 // Regime registry auto-ratification policy. A jurisdiction whose regime structure meets
 // every required rule is marked verified automatically, and is un-marked automatically when
 // it stops meeting them.
 //
-// Confidence is a secondary gate, not the primary one. Measured against real California runs,
-// self-reported confidence did not separate good answers from bad: one run reported 0.90-0.92
-// on four citations that were all unreachable, while the run that produced three sound
-// citations reported 0.80-0.90. It discriminated only at the low end — an honest 0.25 on a
-// probe that found nothing. The threshold is set there accordingly: low enough to catch an
-// admitted non-answer, not so high that it pretends 0.75-vs-0.85 means something.
-// In practice it rarely decides anything, because a probe that unsure almost never produces
-// verifiable evidence either, and the evidence rule blocks it first. It is a backstop.
-// The primary gate is corroboration — evidence that verifies against the live statute on an
-// official host. Set the threshold to 0 to rely on corroboration alone.
+// Every rule below contributes to one accumulated blocker list; a jurisdiction is eligible
+// only when that list is empty. No rule short-circuits, so none of them "fires first".
+//
+// 'min_confidence' applies ONLY to claims carrying a bootstrap_confidence, meaning claims an
+// AI proposed. A hand-authored claim never had a score and is judged on corroboration alone.
+// The threshold is deliberately low. Measured against real California runs, self-reported
+// confidence did not separate good answers from bad: one run reported 0.90-0.92 on four
+// citations that were all unreachable, while the run that produced three sound citations
+// reported 0.80-0.90. It discriminated only at the low end, on an honest 0.25 from a probe
+// that found nothing, so the threshold is set to catch an admitted non-answer rather than to
+// pretend 0.75-vs-0.85 means something.
+//
+// The rules that do the real work are corroboration: evidence must exist, its quotes must
+// still verify against the live statute, and it must sit on an official host. Set
+// min_confidence to 0 to rely on corroboration alone.
 $regime_auto_ratify = [
     'min_confidence' => (float)(getenv('REGIME_AUTO_RATIFY_MIN_CONFIDENCE') ?: 0.5),
     'require_evidence' => strtolower(trim((string)(getenv('REGIME_AUTO_RATIFY_REQUIRE_EVIDENCE') ?: '1'))) !== '0',

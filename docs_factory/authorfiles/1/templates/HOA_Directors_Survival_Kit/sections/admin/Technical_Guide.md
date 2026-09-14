@@ -498,7 +498,8 @@ When behavior appears inconsistent:
 3. Confirm active layer and fallback path.
 4. Compare the association override against its base entry (see section 2.7). The admin dialog shows the base only, so an override defect is invisible there.
 5. Check cache invalidation/state freshness.
-6. Confirm UI diagnostics match resolver output.
+6. Confirm that a check-run header is not describing a corpus that has since changed (see section 11.13).
+7. Confirm UI diagnostics match resolver output.
 
 Treat cache mismatch and stale state as first-class failure modes.
 
@@ -734,6 +735,8 @@ These follow from defects already encountered and should be preserved.
 3. **Add new source fields to the loader whitelist in the same change.** `loadRulesJsonFromBase()` rebuilds source and `topic_discovery` records from explicit field lists. This trap has now consumed three fields, most recently the admission-time `verification` provenance block, which was written correctly to disk and then silently discarded on every read.
 4. **Compare at the granularity of the effect being measured.** Act-level comparison is blind to threshold axes; see 11.6.
 5. **Do not infer current model behaviour from stored data.** The corpus reflects the prompt and model in force when it was written.
+6. **Removing a configuration key requires removing its reader in the same change.** `sourceDiscoveryPolicy()` rebuilds the policy array by direct array access on every key, so deleting a key from `config.php` while leaving its line there produces undefined-key warnings at runtime. This is item 3's trap in the opposite direction: that one drops a field on read, this one demands a field that no longer exists. Grep for readers after any config removal.
+7. **Audit configuration keys for readers, and search beyond single-quoted PHP.** A key with no reader means the comment describing it is fiction. When auditing, note that keys are also consumed as bare identifiers in embedded JavaScript after `json_encode`, so a search restricted to `'key'` in PHP reports false positives; the jurisdiction alignment ratios and the profiler banner text are read exactly that way.
 
 ### 11.9 Evidence-Backed Claims And Jurisdiction Health Checks
 
@@ -764,6 +767,92 @@ Three behaviours exist because each was a real false result during construction:
 3. **A missing section symbol is tolerated.** `verifyCandidateContainsSection()` returns nothing for `Ala. Code 35-20-1` but succeeds for `Ala. Code § 35-20-1`. Evidence records are hand-written, the requirement is invisible, and the failure presents as a law change rather than as a malformed citation, so the checker retries with the symbol inserted.
 
 When a check fails, confirm against the official source before editing the registry. A failure means the quote is gone, which may mean the law changed, the citation was wrong to begin with, or the publisher restructured the page.
+
+#### Auto-ratification mechanics
+
+`regimeAutoRatifyAssessment()` accumulates **every** failing rule into one blocker list and treats a jurisdiction as eligible only when that list is empty. No rule short-circuits, so it is wrong to describe any rule as firing first or as taking precedence; they are simultaneous conditions, and a jurisdiction can fail several at once.
+
+Two details matter when reading a result:
+
+1. `min_confidence` is tested **only** against claims carrying a `bootstrap_confidence`, meaning claims an AI proposed. A hand-authored claim never received a score and is judged on corroboration alone, so a registry of hand-authored claims is unaffected by that threshold at any value.
+2. Evidence rules are per evidence record, not per claim. A claim with three evidence records is checked three times for official host and three times for live quote presence, so one stale quote among several blocks the whole jurisdiction.
+
+`regimeAutoRatifyPolicy()` deliberately carries **no local defaults**. It throws when `config.php` has not been loaded rather than substituting literals, because a local default that drifts from the configured value applies a different threshold than the one an operator reads in configuration. This mirrors `sourceDiscoveryPolicy()`, and the hazard is not hypothetical: the removed fallback specified `0.75` against a configured `0.5`.
+
+### 11.10 Admission Gates: What Actually Decides
+
+Admission is decided by two hard rules and one preference. There is no confidence threshold at all.
+
+| Rule | Status | Where |
+| --- | --- | --- |
+| Cited section present on the retrieved page | **Hard gate, unconditional** | `verifyCandidateContainsSection()` in the candidate loop |
+| HTTPS | **Hard gate** | `require_https_url` |
+| Official versus secondary authority | Ordering preference, not a gate | `jurisdictionAuthorityPreference()` |
+| Topic match against retrieved text | Flags for review, never rejects | `verify_topic_match`, section 11.11 |
+
+The containment rule has deliberately **no switch**. A candidate that fails it is skipped and the next candidate is tried; when all are exhausted the topic returns `no_verifiable_page`. It also subsumes reachability, since a page that cannot be fetched cannot be shown to contain the section, and it rejects bills and session laws, which are changes to the law rather than the law of record.
+
+Authority is a preference rather than a requirement. Candidates are ordered official-host-first, so an official source is always tried before a commercial publisher such as Justia or Cornell LII; a secondary source is accepted only when no official page proves out, and the tier that won is recorded as `official` or `secondary` so it stays visible downstream rather than silently equivalent to the statute site. The per-jurisdiction escape hatch is `source_discovery.authority_preference = "secondary_only"` in that jurisdiction's `rules.json`.
+
+Confidence plays no part, and the setting that once expressed it has been **removed rather than lowered**. It was measured not to predict correctness: regime probes reported 0.90 to 0.92 on four citations that were all unreachable, and evidence-stage records only ever took two values, 0.9 and 0.3, which makes a fractional threshold meaningless. Deleting the key rather than defaulting it to zero is deliberate, because a dormant threshold invites a future maintainer to "just raise it a little" and reintroduce a gate on a signal that does not discriminate. This is the same finding as section 11.3 arrived at from a different direction: confidence grades the model's belief about itself, and the gates that work grade facts about the page.
+
+Removing it also retired the `low_confidence` coverage-gap preset, which offered operators a filter named *Sources below the confidence floor* that could never return a row once the floor was zero — and would have surfaced noise as though it were a defect list if it ever did.
+
+Confidence thresholds that remain elsewhere are legitimate and unrelated, because they grade different questions: `legal_check_auto_apply.min_confidence_default` gates whether AI-recommended text is applied without human review, and `governing_suggestions_config.min_confidence` gates whether an extracted value is written into an empty profile field. Both are decisions about accepting *generated output*, not about whether a citation is real.
+
+#### A configuration switch must have a live reader
+
+Until 2026-09-14 the policy array advertised three switches — `require_cited_section_present`, `require_reachable_url`, and `require_official_domain` — that were read **only** by `assessSourceDiscoveryCandidate()`, a function left behind with zero callers when retrieval-grounded discovery replaced it. The failure mode was not merely cosmetic: `require_official_domain` defaulted true and therefore asserted the opposite of the live behaviour, which knowingly admits secondary publishers. A maintainer reading the configuration would have drawn a false conclusion about what the corpus contains.
+
+The function and the three switches were removed. The rule that follows is narrow and worth enforcing in review: **a switch in `$source_discovery_policy` must be read by code on the live path.** Confirm by grepping for readers outside `config.php`, and prefer exercising the gate over reading it, since reading is exactly what produced the wrong conclusion.
+
+The same audit should extend to operator-facing text, which misleads more directly than a comment does. The source-search results panel stated *"Automatic admission threshold: N% confidence, valid official HTTPS source, and reachable URL"* — three claims, all false by then: confidence gated nothing, official was a preference rather than a requirement, and reachability had been subsumed by the containment test. Interface copy describing a rule set is a second place the rules are written down, and it drifts exactly as comments do.
+
+### 11.11 Topic-Match Verification Against Retrieved Text
+
+Containment proves *identity* — the cited section is displayed on the page. It cannot prove *aptness* — that the section addresses the topic being asked about. The `governs_topic` field of section 11.3 asks that second question, but it asks the model, which answers from training knowledge without reading the page it just proposed.
+
+`verify_topic_match` closes that gap using evidence already in hand. `verifyCandidateContainsSection()` fetches page text through the generic `fetchSourceExcerptForRecommendation()` and returns it as `$check['excerpt']`, so the check costs one small model call and **no additional fetch**.
+
+Its behaviour is deliberately weaker than a gate:
+
+1. A `no` result sets `coverage: partial` and appends an explicit review reason. It never rejects a source.
+2. The verdict and its reason are recorded as `topic_match` and `topic_match_reason` on the source verification block.
+3. The check exists to catch clear mismatches, not to impose a second hard requirement, so any AI failure or malformed response is treated as `uncertain` and changes nothing.
+
+**Why this generalises, and why it previously did not.** The capability existed before but was wired to `fetchSpecializedSourceContent()`, whose registry holds exactly one entry: an Alabama GraphQL fetcher added because that site is a client-side SPA whose rendered HTML contains no statute text. Gated that way, the check was a no-op everywhere else. Measured across us/ca, us/fl, us/nv, us/al, and us/or, a generic excerpt was available for 15 of 15 sources while the specialised fetcher covered 3 of 15 — and the Alabama rows returned byte-identical lengths from both paths, because the generic fetcher already routes through the specialised one. Alabama therefore needs no special-casing at the call site.
+
+Discrimination was confirmed against live text for Cal. Civ. Code § 4765: `architectural/approval_authority` returned `yes`, and `reserves/funding_requirements` returned `no` with the reason that the section concerns architectural approval procedures rather than reserve studies. Contrast that with confidence, which does not separate good from bad in either direction.
+
+The check runs at admission, so it applies to **newly discovered sources only**. Sources admitted before it existed carry no `topic_match` value, and absence of the field must not be read as a passing verdict. Configuration is `verify_topic_match` (`SOURCE_DISCOVERY_VERIFY_TOPIC_MATCH`, default on); the cost is one small call per admitted source.
+
+### 11.12 Relevance Screening Is Deterministic, Not AI
+
+The Sources tab presents two sequential operations that are easy to conflate, and conflating them produces wrong expectations about how much verification a corpus has actually received.
+
+1. **Screen source pages.** Re-runs the containment test against each stored source and reports whether the page still displays its cited section.
+2. **Verify All Source Relevance.** Scores each source against each topic using `scoreInventoryItemAgainstSource()`, which is a keyword and tag match, **not a model call**.
+
+The scoring runs on one of two paths, which is worth knowing when reading records. A source that carries explicit `topic_keys` tags is scored against those tags alone: a sentinel 10 when the topic is listed, 0 when it is not. A source with no tags falls to `scoreInventoryItemAgainstSource()`, where a matching cited section number scores 4 and each additional shared content word scores 1. The admission threshold for the untagged path is `evidence_fuzzy_relevance_min_score` (default 3), clamped below 10 so the explicit-tag path always counts as relevant.
+
+Two consequences for maintainers and for UI wording:
+
+* The **Auto-matched (not reviewed)** badge means a deterministic match, not an AI reading. Documentation and interface text must not describe it as AI-verified. The existing tooltip states this correctly and should stay that way.
+* Records carry `decision: deferred` until a human reviews them, so a status line reading *N pending of N* immediately after a completed run is the normal resting state, not a defect.
+
+This is precisely why section 11.11 matters. Before it, nothing in the pipeline read statutory text semantically; identity was checked deterministically and relevance was matched lexically, leaving aptness entirely to the model's unread self-report.
+
+### 11.13 Check-Run Cache Invalidation When The Corpus Changes
+
+A check run is a cache keyed to the source list that existed when it ran. Replace or extend that list and two separate things go stale, not one.
+
+**Records.** `loadCheckRun()` partitions stored records against the live sources. Survivors are kept; the rest move to `retired_records`, which is never deleted, so a record returns automatically if its source returns. Matching is by canonical source location rather than citation string, because citations are routinely reformatted — a us/ca corpus refresh that rewrote section symbols would have discarded all 596 stored records under naive string matching, when in fact 176 still pointed at live sources and only 420 were genuinely orphaned.
+
+**The run header.** This is the part that is easy to miss and was missed. The header fields — `checked_at`, `status`, `record_count`, `completed_count`, `total_count`, `last_source_index` — describe the *previous* corpus, and the operator UI reads them directly, so a replaced corpus still reported a completed verification dated weeks earlier. `last_source_index` is worse than a display defect: it is a resume position into the old list, and resuming at index 18 of a list that now holds 28 different sources restarts at the wrong source. On retirement these fields are moved to `superseded_run` for provenance and the UI degrades honestly to *no run yet*.
+
+The general rule is worth stating plainly, because it generalises past this subsystem: **when invalidating cached data, invalidate the summary and header fields as well as the rows.** A header outlives the data it summarises and keeps asserting a conclusion the rows no longer support.
+
+A related invariant applies to jurisdiction metadata: the `last_verified` stamp in `rules.json` must not lag the newest `last_verified` among its own sources. A jurisdiction claiming to be verified earlier than the evidence it rests on will misreport review scheduling.
 
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 
@@ -833,6 +922,9 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 + Any new source or `topic_discovery` field is added to `loadRulesJsonFromBase()` in the same change (section 11.8).
 + No qualified rediscovery has been run against a registry entry whose `verified` flag is still false.
 + Admission remains gated on `governs_topic`, and a `no` result is still recorded rather than discarded.
++ Every switch in `$source_discovery_policy` has a reader on the live path (section 11.10).
++ `verify_topic_match` still flags rather than rejects, and records `topic_match` on admitted sources (section 11.11).
++ Check-run invalidation clears the run header, not only the records, and `last_source_index` cannot survive a corpus change (section 11.13).
 
 ## Companion References
 

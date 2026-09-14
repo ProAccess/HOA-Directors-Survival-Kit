@@ -4874,9 +4874,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 srcBtns.forEach(btn => {
                     const btnIndex = parseInt(btn.getAttribute('data-verify-source-i'), 10);
                     const thisSourceRunning = runSource && btnIndex === sourceIndex;
-                    const disable = runAll || thisSourceRunning;
-                    btn.disabled = disable;
-                    btn.innerHTML = thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-search"></i> Verify source relevance';
+                    // This runs after the post-run re-render, so it must reproduce that render's
+                    // verified-today state rather than reset every button to the generic label —
+                    // otherwise finishing a run re-enables sources it just verified.
+                    const btnSources = Array.isArray((_srcAccordionState[jKey] || {}).sources) ? _srcAccordionState[jKey].sources : [];
+                    const btnSource = btnSources[btnIndex] || null;
+                    const btnVerifiedToday = !runAll && !thisSourceRunning && !!btnSource && _isSameDayIso(btnSource.last_verified);
+                    btn.disabled = runAll || thisSourceRunning || btnVerifiedToday;
+                    btn.innerHTML = thisSourceRunning ?
+                        '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' :
+                        (btnVerifiedToday ?
+                            '<i class="fa fa-check-circle"></i> Verified today' :
+                            '<i class="fa fa-search"></i> Verify source relevance');
                 });
 
                 // A relevance run's own reload (_loadJurisdictionSources -> _renderJurisdictionBody)
@@ -9988,15 +9997,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _sourceDiscoveryProposals = [];
             const summary = data && data.summary ? data.summary : {};
             const outcomes = Array.isArray(data && data.outcomes ? data.outcomes : []) ? data.outcomes : [];
-            const minimumConfidence = Number(data && data.minimum_confidence !== undefined ? data.minimum_confidence : 0.80);
 
             let html = '<div class="border rounded p-2" style="background:#fff">' +
                 '<strong>Source Search Results</strong>' +
-                '<div class="mt-1">Added automatically: <strong class="text-success" title="Official source met the automatic admission rules and was saved or matched to an existing source.">' + Number(summary.admitted || 0) + '</strong>' +
+                '<div class="mt-1">Added automatically: <strong class="text-success" title="The cited section was found displayed on the retrieved page, so the source was saved or matched to an existing source.">' + Number(summary.admitted || 0) + '</strong>' +
                 ' | Needs review: <strong style="color:#725b00" title="A possible source was found, but a person should inspect it before adding it.">' + Number(summary.needs_review || 0) + '</strong>' +
                 ' | Cannot use: <strong class="text-danger" title="The result failed source requirements, such as a missing citation, invalid link, or unusable response.">' + Number(summary.blocked || 0) + '</strong>' +
                 ' | Use fallback: <strong class="text-muted" title="No suitable local authority was identified, so the applicable fallback text remains the working source.">' + Number(summary.no_authority_found || 0) + '</strong></div>' +
-                '<div class="text-muted" style="font-size:0.84em;margin-top:3px">Automatic admission threshold: ' + Math.round(minimumConfidence * 100) + '% confidence, valid official HTTPS source, and reachable URL.</div>';
+                '<div class="text-muted" style="font-size:0.84em;margin-top:3px">A source is added automatically when the page actually displays the cited section and its address is secure (HTTPS). Official sources are tried first; a commercial publisher is used only when no official page shows the section, and is then recorded as a secondary source.</div>';
 
             if (outcomes.length) {
                 html += '<div class="mt-2" style="font-size:0.9em"><strong>Located sources and search results</strong></div>' +

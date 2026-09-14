@@ -521,12 +521,14 @@ function validateRegimeRegistry(): int
 function regimeAutoRatifyPolicy(): array
 {
     global $regime_auto_ratify;
-    return is_array($regime_auto_ratify ?? null) ? $regime_auto_ratify : [
-        'min_confidence' => 0.75,
-        'require_evidence' => true,
-        'require_official_host' => true,
-        'block_on_range_disagreement' => true,
-    ];
+
+    // No local default set: config.php owns and clamps these values, and a literal here
+    // would silently apply a different threshold than the configured one.
+    if (!is_array($regime_auto_ratify ?? null)) {
+        throw new RuntimeException('Regime auto-ratify policy is unavailable because docs_factory/config.php was not loaded.');
+    }
+
+    return $regime_auto_ratify;
 }
 
 function regimeAutoRatifyAssessment(string $jKey, array $entry): array
