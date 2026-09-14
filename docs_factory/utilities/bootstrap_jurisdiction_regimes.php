@@ -45,6 +45,111 @@ require_once __DIR__ . '/legal_maint.php';
 require_once __DIR__ . '/citation_regimes.php';
 require_once __DIR__ . '/regime_registry.php';
 
+/**
+ * Recovers a missing scope_quote by re-reading the section the model itself cited.
+ *
+ * Measured on us/fl 2026-09-14: when unsure, the model returns act, section and url but
+ * omits the quote, hedging into ~1,300 characters of `notes` instead. Three of four probes
+ * failed exactly this way while every field AFTER scope_quote was populated and 0 of 25
+ * calls truncated, so the cause is the model declining to commit, not a budget limit.
+ *
+ * Judgment stays with the model: it must choose the sentence that establishes scope, and the
+ * result is still checked for presence by checkRegimeEvidence(). This is NOT the rejected
+ * whole-chapter extraction described above, which selected text with no judgment at all and
+ * once offered a timeshare definition as evidence for the condominium act. Returning "" is
+ * a valid answer here and leaves the finding unverified.
+ */
+function bootstrapRecoverScopeQuote($client, string $url, string $section): string
+{
+    $excerpt = '';
+    foreach (regimeAuthorityVariants($section) as $variant) {
+        $candidate = (string)(verifyCandidateContainsSection($url, $variant)['excerpt'] ?? '');
+        if ($candidate !== '') {
+            $excerpt = $candidate;
+            break;
+        }
+    }
+    if ($excerpt === '') return '';
+
+    return bootstrapSelectScopeSentence($client, $section, $excerpt);
+}
+
+/** Asks the model to pick the scope sentence out of section text it can actually see. */
+function bootstrapSelectScopeSentence($client, string $section, string $excerpt): string
+{
+    $system = implode("\n", [
+        'You select the one sentence in a statute section that states which associations the act governs.',
+        'Return one compact JSON object only. Do not include markdown fences, analysis, or any other text.',
+        'Use exactly these keys: quote.',
+        'quote must be copied VERBATIM from the supplied section_text, or be exactly "" if no sentence there states the act\'s scope.',
+        'Never paraphrase, and never return a sentence that is not present in section_text.',
+        'A scope statement normally opens a section headed Purpose, Scope, Application, or Applicability. If section_text is a substantive duty section — records, assessments, meetings, powers and duties — it will not contain one, and "" is the correct answer.',
+        'Example: {"quote":"This chapter applies to all common interest communities created within this state."}',
+    ]);
+    $user = json_encode([
+        'section' => $section,
+        'section_text' => mb_substr($excerpt, 0, 4000),
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+    $calibrator = \HOAKit\AI\AiCallCalibrator::forFlow('source_search', $client->resolveEffectiveModel());
+    $baseChars = mb_strlen((string)$user);
+    $startedAt = microtime(true);
+    try {
+        $result = $client->createMessage([['role' => 'user', 'content' => (string)$user]], $system, $calibrator->maxTokens($baseChars, 1.0, 300, 900));
+    } catch (Throwable $e) {
+        return '';
+    }
+    $calibrator->record($baseChars, $result, $startedAt, 1);
+    if (empty($result['ok'])) return '';
+
+    $text = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null);
+    $text = trim((string)preg_replace('/^```(?:json)?\s*|\s*```$/i', '', trim($text)));
+    $decoded = json_decode($text, true);
+    return is_array($decoded) ? trim((string)($decoded['quote'] ?? '')) : '';
+}
+
+/**
+ * Finds the act's scope provision by reading headings, when the section the model cited has
+ * none.
+ *
+ * A statute labels its own scope section — "720.302 Purposes, scope, and application",
+ * "719.102 Purpose", "718.102 Applicability" — and that heading is a fact on the page rather
+ * than a claim, so code can check it where the model cannot fake it. Putting the same hint in
+ * the proposal prompt backfired: it produced "719.103 Purposes" for a Definitions section.
+ *
+ * Only the opening sections of the act are scanned, since scope provisions sit at the front,
+ * and the model still chooses the sentence and may still decline. Evidence found this way is
+ * tagged `located_by` so a reviewer can see the section was not the one originally proposed.
+ *
+ * @return array{quote:string,section:string,url:string}|null
+ */
+function bootstrapScanForScopeSection($client, string $scopeUrl, string $citedSection, string $citationRange): ?array
+{
+    if (!preg_match('/(\d+)\.(\d+)/', $citedSection . ' ' . $citationRange, $m)) return null;
+    $chapter = $m[1];
+
+    // The cited section number must appear in its own URL for a sibling URL to be derivable.
+    if (!preg_match('/(\d+\.\d+)/', $citedSection, $cm) || !str_contains($scopeUrl, $cm[1])) return null;
+    $citedToken = $cm[1];
+
+    foreach (['101', '102', '103', '104', '105'] as $suffix) {
+        $candidate = $chapter . '.' . $suffix;
+        if ($candidate === $citedToken) continue;
+
+        $url = str_replace($citedToken, $candidate, $scopeUrl);
+        $excerpt = (string)(verifyCandidateContainsSection($url, $candidate)['excerpt'] ?? '');
+        if ($excerpt === '') continue;
+
+        $heading = mb_substr(trim(preg_replace('/\s+/', ' ', $excerpt)), 0, 120);
+        if (!preg_match('/\b(purpose|purposes|scope|applicab\w*|application)\b/i', $heading)) continue;
+
+        $quote = bootstrapSelectScopeSentence($client, $candidate, $excerpt);
+        if ($quote !== '') return ['quote' => $quote, 'section' => $candidate, 'url' => $url];
+    }
+
+    return null;
+}
+
 /** Match rules a regime can be recognised by, normalised for comparison. */
 function bootstrapRegimeMatchKeys(array $regime): array
 {
@@ -149,12 +254,22 @@ function bootstrapPrompt(array $jurisdiction, array $probe, array $domains): arr
         // A worked example here would hand over the answer in the jurisdiction it came from.
         'citation_range is the span the act occupies in this jurisdiction\'s own citation format, from its first section to its last.',
         'scope_section is the single section stating who or what the act applies to — its scope or applicability provision, NOT a substantive duty.',
+        // A heading hint was tried here on 2026-09-14 and backfired: told that scope sections
+        // are headed Purpose/Scope/Application, the model returned "719.103 Purposes" when
+        // 719.103 is Definitions. Naming the shape of a good answer invited it to assert that
+        // shape. The hint stays only in the recovery prompt, where real section text is in
+        // front of the model and the claim cannot be manufactured.
         'scope_url must display scope_section.',
         'scope_quote must be a VERBATIM sentence or clause copied from the page at scope_url showing which associations the act governs.',
         'Do not paraphrase scope_quote and do not quote a definition of an unrelated term. The quote will be checked against the page.',
         'effective_date_note states any vintage cut-off, for example if the act applies only to associations created after a given date, or "none known".',
         'confidence is a number from 0 to 1 reflecting how certain you are that act_name and scope_section are correct.',
+        'notes must be at most two sentences. Never use notes in place of a missing scope_quote.',
         'If you cannot find the act, set act_found to "no" and leave the citation, url, and quote fields empty.',
+        // Measured 2026-09-14: given no legal move for a PARTIAL answer, the model filled what
+        // it had, left scope_quote empty and explained itself in ~1,300 characters of notes.
+        'If act_found is "yes", then scope_section, scope_url and scope_quote must all be non-empty.',
+        'If you found the act but cannot supply all three from a page you actually retrieved, set act_found to "uncertain" and name which one is missing in notes. A partial answer with an empty quote is not acceptable.',
     ]);
 
     $user = json_encode([
@@ -295,6 +410,9 @@ $client = makeConfiguredAiClient($options['model'], (int)$policy['web_search_tim
 
 $findings = [];
 $searches = 0;
+// First URL in this run whose page was actually read, kept as a shape for probes that name a
+// section without one.
+$urlTemplate = null;
 
 if (!$domains) {
     fwrite(STDERR, "official domain     ... ");
@@ -367,11 +485,50 @@ foreach ($probes as $typeKey => $probe) {
         'official_host' => sourceDiscoveryIsLikelyOfficialHost((string)(parse_url((string)$answer['scope_url'], PHP_URL_HOST) ?: '')),
     ];
 
+    // Probes often name the section but omit its URL, which strands both recovery paths since
+    // each needs a page to read. A sibling probe in this same run has usually already proved
+    // the publisher's URL shape for this jurisdiction, so reuse it rather than losing the probe.
+    if ((string)$answer['scope_url'] === '' && (string)$answer['scope_section'] !== '' && $urlTemplate !== null
+        && preg_match('/(\d+\.\d+)/', (string)$answer['scope_section'], $sm)) {
+        $derived = str_replace($urlTemplate['token'], $sm[1], $urlTemplate['url']);
+        if (!empty(verifyCandidateContainsSection($derived, $sm[1])['contains'])) {
+            $answer['scope_url'] = $derived;
+            $finding['scope_url'] = $derived;
+            $finding['url_derived'] = true;
+        }
+    }
+
     if ($answer['act_found'] === 'no' || $answer['scope_section'] === '' || $answer['scope_url'] === '') {
         $finding['status'] = $answer['act_found'] === 'no' ? 'reported_absent' : 'incomplete';
         fwrite(STDERR, strtoupper((string)$finding['status']) . "\n");
         $findings[] = $finding;
         continue;
+    }
+
+    // A missing quote is the dominant failure and it is recoverable: the model cited a
+    // section, so read that section and ask it to pick the sentence it would not commit to.
+    if ((string)$answer['scope_quote'] === '') {
+        $recovered = bootstrapRecoverScopeQuote($client, (string)$answer['scope_url'], (string)$answer['scope_section']);
+        if ($recovered !== '') {
+            $answer['scope_quote'] = $recovered;
+            $finding['claimed_quote'] = $recovered;
+            $finding['quote_recovered'] = true;
+        } else {
+            // The act is usually right and the SECTION wrong, so look for the act's scope
+            // provision by heading before giving up on the probe.
+            $scan = bootstrapScanForScopeSection($client, (string)$answer['scope_url'], (string)$answer['scope_section'], (string)$answer['citation_range']);
+            if ($scan !== null) {
+                $answer['scope_section'] = $scan['section'];
+                $answer['scope_url'] = $scan['url'];
+                $answer['scope_quote'] = $scan['quote'];
+                $finding['scope_section'] = $scan['section'];
+                $finding['scope_url'] = $scan['url'];
+                $finding['claimed_quote'] = $scan['quote'];
+                $finding['located_by'] = 'heading_scan';
+            } else {
+                $finding['detail'] = 'the cited section states no scope for the act, and no scope provision was found in the act\'s opening sections; the act itself may be wrong';
+            }
+        }
     }
 
     // The claim is only a claim until the cited page is read. This is the whole safeguard.
@@ -389,6 +546,12 @@ foreach ($probes as $typeKey => $probe) {
     $finding['status'] = ($check['status'] ?? '') === 'ok' ? 'verified' : ('unverified_' . (string)($check['status'] ?? 'unknown'));
     if ($finding['status'] === 'verified') $finding['evidence'] = $evidence;
 
+    // Remember a URL shape only once the page behind it has been read successfully.
+    if ($finding['status'] === 'verified' && preg_match('/(\d+\.\d+)/', (string)$answer['scope_section'], $tm)
+        && str_contains((string)$answer['scope_url'], $tm[1])) {
+        $urlTemplate = ['url' => (string)$answer['scope_url'], 'token' => $tm[1]];
+    }
+
     fwrite(STDERR, strtoupper((string)$finding['status']) . "\n");
     $findings[] = $finding;
 }
@@ -402,7 +565,7 @@ foreach ($findings as $f) {
     foreach (['act_name' => 'act', 'citation_range' => 'range', 'scope_section' => 'scope', 'scope_url' => 'url', 'effective_date_note' => 'vintage'] as $key => $label) {
         if (!empty($f[$key])) printf("   %-9s %s\n", $label, mb_strimwidth((string)$f[$key], 0, 110, '..'));
     }
-    if (!empty($f['claimed_quote'])) printf("   %-9s \"%s\"\n", 'quote', mb_strimwidth((string)$f['claimed_quote'], 0, 130, '..'));
+    if (!empty($f['claimed_quote'])) printf("   %-9s \"%s\"%s\n", 'quote', mb_strimwidth((string)$f['claimed_quote'], 0, 130, '..'), !empty($f['located_by']) ? '  (scope section located by heading, not as proposed)' : (!empty($f['quote_recovered']) ? '  (recovered by re-reading the cited section)' : ''));
     if (isset($f['official_host']) && !$f['official_host'] && !empty($f['scope_url'])) echo "   WARNING   cited page is not on a recognised official host\n";
     if (!empty($f['verification']['detail']) && ($f['status'] ?? '') !== 'verified') printf("   %-9s %s\n", 'check', (string)$f['verification']['detail']);
     if (!empty($f['detail'])) printf("   %-9s %s\n", 'detail', (string)$f['detail']);
@@ -514,8 +677,10 @@ if ($existingRegimes && empty($options['forceStructure'])) {
     foreach ($regimes as $proposed) {
         $target = null;
         foreach ($existingRegimes as $i => $current) {
-            if ((string)($current['key'] ?? '') === (string)($proposed['key'] ?? '')
-                || bootstrapRegimesOverlap($current, $proposed)) {
+            if (
+                (string)($current['key'] ?? '') === (string)($proposed['key'] ?? '')
+                || bootstrapRegimesOverlap($current, $proposed)
+            ) {
                 $target = $i;
                 break;
             }

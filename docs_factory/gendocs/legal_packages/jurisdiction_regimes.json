@@ -162,7 +162,17 @@
                         ]
                     },
                     "applies_when": "Association is a homeowners' association governing parcels.",
-                    "qualifier": "This association is a HOMEOWNERS ASSOCIATION governed by the Florida Homeowners Association Act, Fla. Stat. chapter 720. It is not a condominium or cooperative. Report only the chapter 720 provision."
+                    "qualifier": "This association is a HOMEOWNERS ASSOCIATION governed by the Florida Homeowners Association Act, Fla. Stat. chapter 720. It is not a condominium or cooperative. Report only the chapter 720 provision.",
+                    "evidence": [
+                        {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "720.302",
+                            "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.302.html",
+                            "quote": "Unless expressly stated to the contrary, corporations that operate residential homeowners’ associations in this state shall be governed by and subject to part I of chapter 607, if the association was incorporated under that part, or to chapter 617, if the association was incorporated under that chapter, and this chapter.",
+                            "checked_on": "2026-09-14",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                        }
+                    ]
                 },
                 {
                     "key": "condominium",
@@ -178,7 +188,7 @@
                     "evidence": [
                         {
                             "claim": "Condominium associations",
-                            "authority": "718.102 Applicability",
+                            "authority": "718.102",
                             "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=display_statute&URL=0700-0799%2F0718%2F0718.html",
                             "quote": "Every condominium created and existing in this state shall be subject to the provisions of this chapter",
                             "checked_on": "2026-09-14",
@@ -196,7 +206,17 @@
                         ]
                     },
                     "applies_when": "Association is a cooperative.",
-                    "qualifier": "This association is a COOPERATIVE governed by the Florida Cooperative Act, Fla. Stat. chapter 719. Report only the chapter 719 provision."
+                    "qualifier": "This association is a COOPERATIVE governed by the Florida Cooperative Act, Fla. Stat. chapter 719. Report only the chapter 719 provision.",
+                    "evidence": [
+                        {
+                            "claim": "Housing cooperatives",
+                            "authority": "719.102",
+                            "url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799%2F0719%2FSections%2F0719.102.html",
+                            "quote": "The purpose of this chapter is to give statutory recognition to the cooperative form of ownership of real property.",
+                            "checked_on": "2026-09-14",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                        }
+                    ]
                 }
             ],
             "overlays": [
@@ -215,19 +235,19 @@
             "known_thresholds": "Fla. Stat. 720.303(7) tiers financial reporting by total annual revenue and carries a parcel-count provision. Measured: $90k revenue returned 720.303(7)(b), $2.4M returned 720.303(7)(a). The small-parcel/high-revenue interaction was NOT resolved by the model and needs a human ruling.",
             "notes": "Measured: chapter 720 imposes no reserve-study duty; that is the chapter 718 SIRS for condominiums. Good example of a topic_not_governed finding.",
             "bootstrap": {
-                "generated_on": "2026-09-14T13:46:40-07:00",
+                "generated_on": "2026-09-14T14:45:51-07:00",
                 "findings": [
                     {
                         "type": "condominium",
                         "act_found": "yes",
-                        "act_name": "Florida Condominium Act (Chapter 718, Florida Statutes)",
-                        "citation_range": "718.101–718.641, Florida Statutes",
-                        "scope_section": "718.102 Applicability",
+                        "act_name": "Florida Condominium Act",
+                        "citation_range": "718.101–718.622, Florida Statutes",
+                        "scope_section": "718.102",
                         "scope_url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=display_statute&URL=0700-0799%2F0718%2F0718.html",
                         "claimed_quote": "Every condominium created and existing in this state shall be subject to the provisions of this chapter",
-                        "effective_date_note": "none known; the Act applies to every condominium created and existing in Florida regardless of creation date, subject to certain provisions being applied prospectively as amended over time",
-                        "confidence": 0.85,
-                        "notes": "The retrieved page was the Chapter 718 index/landing page displaying this applicability language (commonly codified at s. 718.102, titled 'Applicability'); a direct section-specific URL for 718.102 could not be independently re-verified within the search budget, but the quoted applicability language was confirmed verbatim from the official leg.state.fl.us chapter page. Cooperative associations are governed separately under Chapter 719, and homeowners' associations under Chapter 720, not this Act.",
+                        "effective_date_note": "none known; applies to every condominium created and existing in Florida regardless of creation date",
+                        "confidence": 0.72,
+                        "notes": "The quoted applicability language was retrieved from the full-chapter text page (0718.html) rather than a page limited to Section 718.102 alone, so the section-specific URL could not be independently confirmed in this session; 718.102 is the commonly cited 'Applicability' section of the Florida Condominium Act.",
                         "official_host": true,
                         "verification": {
                             "status": "ok",
@@ -236,7 +256,7 @@
                         "status": "verified",
                         "evidence": {
                             "claim": "Condominium associations",
-                            "authority": "718.102 Applicability",
+                            "authority": "718.102",
                             "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=display_statute&URL=0700-0799%2F0718%2F0718.html",
                             "quote": "Every condominium created and existing in this state shall be subject to the provisions of this chapter",
                             "checked_on": "2026-09-14",
@@ -245,57 +265,71 @@
                     },
                     {
                         "type": "planned_community",
-                        "act_found": "yes",
-                        "act_name": "Chapter 720, Florida Statutes",
-                        "citation_range": "720.301–720.318 (approx., Florida Statutes)",
-                        "scope_section": "720.302, Florida Statutes",
-                        "scope_url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799%2F0720%2FSections%2F0720.302.html",
-                        "claimed_quote": "",
-                        "effective_date_note": "none known",
-                        "confidence": 0.45,
-                        "notes": "Chapter 720, Florida Statutes, is the Florida statute confirmed by leg.state.fl.us pages to govern homeowners' associations of parcel/lot owners (e.g., sections 720.303, 720.305, and 720.307 of Chapter 720 were retrieved and relate to association powers, budgets, and developer turnover for such associations). This is distinct from Chapter 718, Florida Statutes, the Condominium Act, which a retrieved page confirms applies specifically to condominiums: \"Every condominium created and existing in this state shall be subject to the provisions of this chapter.\" However, despite multiple targeted searches, I was unable to retrieve the actual verbatim text of the Chapter 720 applicability/scope section (720.301 or 720.302) — the pages returned only navigation boilerplate or unrelated notice-text snippets, not the substantive scope language. Therefore scope_quote is left blank rather than supplied from memory, and confidence is reduced accordingly. The citation_range given is an approximation based on known section numbers referenced in retrieved results (720.301, 720.302, 720.303, 720.304, 720.305, 720.306, 720.307, 720.3075, 720.3033, 720.3035) and should be verified against a full chapter table of contents page, which was not successfully retrieved with content in this session.",
+                        "act_found": "uncertain",
+                        "act_name": "Florida Homeowners' Association Act (Chapter 720, Florida Statutes)",
+                        "citation_range": "720.301–720.407",
+                        "scope_section": "720.302",
+                        "scope_url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.302.html",
+                        "claimed_quote": "Unless expressly stated to the contrary, corporations that operate residential homeowners’ associations in this state shall be governed by and subject to part I of chapter 607, if the association was incorporated under that part, or to chapter 617, if the association was incorporated under that chapter, and this chapter.",
+                        "effective_date_note": "unknown - not verified from retrieved page",
+                        "confidence": 0.4,
+                        "notes": "Search results returned only page metadata/boilerplate rather than the actual statutory text of 720.302, so a verbatim scope_quote could not be confirmed from a retrieved page. Confirmed separately that condominiums are governed by a distinct act, Chapter 718 (the Condominium Act), whose scope section (718.101) states that section applies to condominiums, not the same act as HOAs.",
                         "official_host": true,
+                        "quote_recovered": true,
                         "verification": {
-                            "status": "incomplete",
-                            "detail": "evidence record needs both url and quote"
+                            "status": "ok",
+                            "detail": "quote present in section text"
                         },
-                        "status": "unverified_incomplete"
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "720.302",
+                            "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.302.html",
+                            "quote": "Unless expressly stated to the contrary, corporations that operate residential homeowners’ associations in this state shall be governed by and subject to part I of chapter 607, if the association was incorporated under that part, or to chapter 617, if the association was incorporated under that chapter, and this chapter.",
+                            "checked_on": "2026-09-14",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                        }
                     },
                     {
                         "type": "cooperative",
-                        "act_found": "yes",
-                        "act_name": "Cooperatives (Chapter 719, Florida Statutes) — commonly cited as the Florida Cooperative Act",
-                        "citation_range": "719.101–719.622 (approx., Fla. Stat.)",
-                        "scope_section": "719.104",
-                        "scope_url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799%2F0719%2FSections%2F0719.104.html",
-                        "claimed_quote": "",
-                        "effective_date_note": "none confirmed from retrieved text",
-                        "confidence": 0.45,
-                        "notes": "Florida's housing/stock cooperatives are governed by Chapter 719, Florida Statutes, a separate act from the Condominium Act (Chapter 718, which explicitly states 'Every condominium created and existing in this state shall be subject to the provisions of this chapter') and from the Homeowners' Association Act (Chapter 720) governing planned communities. I was able to confirm via retrieval that Chapter 719 exists and contains substantive cooperative-specific provisions (e.g., §719.503 developer disclosure/voidability language, voting-procedure text in the chapter), and that §719.103 and §719.104 exist as sections in the chapter (719.103 is Florida's cooperative-act definitions section; 719.104 is understood to be the applicability/'every cooperative' scope section by chapter structure). However, the search tool returned only page metadata ('We cannot provide a description for this page right now') rather than the visible statutory text for §719.104 itself, so I could not extract a verbatim scope sentence to populate scope_quote, and I could not confirm the chapter's exact first/last section numbers or its official short title from retrieved text. These fields should be verified directly against the leg.state.fl.us page for §719.104 (and §719.622, the likely final section) before relying on them.",
+                        "act_found": "uncertain",
+                        "act_name": "Cooperatives (Florida Statutes Chapter 719, commonly known as the 'Cooperative Act')",
+                        "citation_range": "719.101-719.622 (based on chapter listing; end-section not independently verified)",
+                        "scope_section": "719.102",
+                        "scope_url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799%2F0719%2FSections%2F0719.102.html",
+                        "claimed_quote": "The purpose of this chapter is to give statutory recognition to the cooperative form of ownership of real property.",
+                        "effective_date_note": "unknown - not verified from retrieved text",
+                        "confidence": 0.35,
+                        "notes": "Florida's Online Sunshine index confirms Chapter 719 is titled 'COOPERATIVES,' separate from Chapter 718 (Condominiums) and Chapter 720 (Homeowners' Associations), so cooperatives are NOT governed by the condominium or HOA acts. However, the actual applicability/scope section text (719.104, or possibly 719.103) could not be retrieved verbatim from the page in this session, so scope_quote is missing and act_found is marked uncertain pending direct retrieval of that section's text.",
                         "official_host": true,
+                        "located_by": "heading_scan",
                         "verification": {
-                            "status": "incomplete",
-                            "detail": "evidence record needs both url and quote"
+                            "status": "ok",
+                            "detail": "quote present in section text"
                         },
-                        "status": "unverified_incomplete"
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "719.102",
+                            "url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799%2F0719%2FSections%2F0719.102.html",
+                            "quote": "The purpose of this chapter is to give statutory recognition to the cooperative form of ownership of real property.",
+                            "checked_on": "2026-09-14",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                        }
                     },
                     {
                         "type": "corporate_import",
                         "act_found": "uncertain",
-                        "act_name": "Florida Condominium Act (chapter 718, Florida Statutes)",
-                        "citation_range": "718.101–718.130",
-                        "scope_section": "718.111",
-                        "scope_url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799%2F0718%2FSections%2F0718.111.html",
+                        "act_name": "Florida Homeowners' Association Act (Chapter 720, Florida Statutes) / Condominium Act (Chapter 718, Florida Statutes)",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
                         "confidence": 0.2,
-                        "notes": "I could not retrieve verbatim text on the 718.111 page confirming the specific 'whether or not the association is incorporated' director-duties language from my searches; the search snippets returned only surrounding provisions (financial reporting, director certification requirements) rather than the fiduciary-duty/officer-and-director scope clause itself. I did confirm via the Chapter 718 landing page that 'Every condominium created and existing in this state shall be subject to the provisions of this chapter,' but this is a chapter-wide applicability statement, not the specific director-duties-regardless-of-incorporation clause requested. Per instructions not to supply a quotation from memory, I am not asserting the exact statutory language exists at 718.111 or elsewhere (e.g., 720.303) without having directly retrieved and verified it on the cited page. A follow-up direct page fetch of 718.111(1)(a) and 720.303(1) would be needed to confirm or deny this provision with a verbatim quote.",
-                        "official_host": true,
-                        "verification": {
-                            "status": "incomplete",
-                            "detail": "evidence record needs both url and quote"
-                        },
-                        "status": "unverified_incomplete"
+                        "notes": "Web searches returned only navigation/disclaimer text from leg.state.fl.us pages (e.g., for 720.303, 718.111) rather than the actual statutory paragraph text, so I could not verify or retrieve a verbatim clause stating that director fiduciary/nonprofit-corporation duties apply 'regardless of' or 'whether or not' the association is incorporated. I am not confident enough to confirm such express language exists or to supply a verified scope_quote from a page I actually retrieved.",
+                        "official_host": false,
+                        "status": "incomplete"
                     }
                 ]
             }
