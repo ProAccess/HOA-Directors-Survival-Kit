@@ -714,7 +714,8 @@ php docs_factory/utilities/citation_regimes.php --explain="A.R.S. 33-1242 and 33
 # Corpus-wide act-spanning analysis (act granularity; see 11.6 limits).
 php docs_factory/utilities/analyze_citation_regimes.php [--jurisdictions=...] [--verbose]
 
-# Regression test for the governs_topic admission gate. Stubs the AI client, no cost.
+# Regression test for the governs_topic admission gate and the verify_topic_match
+# text reading. Stubs the AI client, no cost, restores every file it writes.
 php docs_factory/utilities/test_governs_topic_gate.php
 
 # COSTS MONEY. Measures whether a profile attribute changes the governing authority.
@@ -737,6 +738,8 @@ These follow from defects already encountered and should be preserved.
 5. **Do not infer current model behaviour from stored data.** The corpus reflects the prompt and model in force when it was written.
 6. **Removing a configuration key requires removing its reader in the same change.** `sourceDiscoveryPolicy()` rebuilds the policy array by direct array access on every key, so deleting a key from `config.php` while leaving its line there produces undefined-key warnings at runtime. This is item 3's trap in the opposite direction: that one drops a field on read, this one demands a field that no longer exists. Grep for readers after any config removal.
 7. **Audit configuration keys for readers, and search beyond single-quoted PHP.** A key with no reader means the comment describing it is fiction. When auditing, note that keys are also consumed as bare identifiers in embedded JavaScript after `json_encode`, so a search restricted to `'key'` in PHP reports false positives; the jurisdiction alignment ratios and the profiler banner text are read exactly that way.
+8. **A stub must implement every method the path under test calls.** `verifyFetchedContentMatchesTopic()` treats any failure as `uncertain` so that an AI outage cannot block discovery. That safety property also means a stub lacking `createMessage()` makes the call throw, get swallowed, and return `uncertain` — the suite then passes every assertion while covering none of the logic. This happened: the topic-match integration was added, the existing regression test passed unchanged, and the new path had never executed. When a function degrades gracefully, a passing test proves only that it degraded.
+9. **A test that writes must restore everything it writes, not only the obvious file.** `test_governs_topic_gate.php` correctly snapshotted `rules.json` from the start, but each stubbed call also appended a calibration sample, dirtying a tracked cache on every run. Per-model bucketing kept those zero-valued samples out of real budgets (see 10.4), which is the only reason it was harmless.
 
 ### 11.9 Evidence-Backed Claims And Jurisdiction Health Checks
 
@@ -825,6 +828,8 @@ Its behaviour is deliberately weaker than a gate:
 Discrimination was confirmed against live text for Cal. Civ. Code § 4765: `architectural/approval_authority` returned `yes`, and `reserves/funding_requirements` returned `no` with the reason that the section concerns architectural approval procedures rather than reserve studies. Contrast that with confidence, which does not separate good from bad in either direction.
 
 The check runs at admission, so it applies to **newly discovered sources only**. Sources admitted before it existed carry no `topic_match` value, and absence of the field must not be read as a passing verdict. Configuration is `verify_topic_match` (`SOURCE_DISCOVERY_VERIFY_TOPIC_MATCH`, default on); the cost is one small call per admitted source.
+
+Cases C and D of `test_governs_topic_gate.php` cover this behaviour without AI cost. Case C is the one that matters: the stub reports `governs_topic: "yes"` while the text reading returns `no`, and the assertion is that coverage is downgraded to `partial` anyway. That is the whole point of the check — a reading of the page outranks the model's claim about a page it did not read.
 
 ### 11.12 Relevance Screening Is Deterministic, Not AI
 
@@ -918,7 +923,7 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 12. Source Qualification Integrity
 
 + `php docs_factory/utilities/regime_registry.php --validate` exits 0.
-+ `php docs_factory/utilities/test_governs_topic_gate.php` exits 0.
++ `php docs_factory/utilities/test_governs_topic_gate.php` exits 0. It covers the `governs_topic` gate (cases A/B) and `verify_topic_match` (cases C/D), and must leave the working tree clean.
 + Any new source or `topic_discovery` field is added to `loadRulesJsonFromBase()` in the same change (section 11.8).
 + No qualified rediscovery has been run against a registry entry whose `verified` flag is still false.
 + Admission remains gated on `governs_topic`, and a `no` result is still recorded rather than discarded.

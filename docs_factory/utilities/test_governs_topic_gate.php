@@ -14,9 +14,13 @@
  *                                  and gated BEFORE any page fetch is paid for.
  * Case B  governs_topic=partial -> admitted, but recorded with coverage='partial' so it
  *                                  is flagged for review rather than treated as complete.
+ * Case C  verify_topic_match=no -> still admitted (this check flags, it does not reject),
+ *                                  coverage forced to 'partial' even though the model
+ *                                  claimed governs_topic='yes', and the mismatch recorded.
+ * Case D  verify_topic_match=yes-> coverage left at 'full'.
  *
- * Case B performs a real page fetch (free) and a real write, so it snapshots and restores
- * the target rules.json itself.
+ * Cases B, C and D perform a real page fetch (free) and a real write, so they snapshot and
+ * restore the target rules.json themselves.
  *
  * Usage: php docs_factory/utilities/test_governs_topic_gate.php
  */
@@ -24,10 +28,10 @@
 require_once __DIR__ . '/legal_maint.php';
 
 /** Minimal stand-in for the AI client: returns one canned proposal, performs no I/O. */
-function makeStubAiClient(array $proposalJson): object
+function makeStubAiClient(array $proposalJson, array $topicMatchJson = ['matches' => 'yes', 'reason' => '']): object
 {
-    return new class($proposalJson) {
-        public function __construct(private array $proposal) {}
+    return new class($proposalJson, $topicMatchJson) {
+        public function __construct(private array $proposal, private array $topicMatch) {}
 
         public function resolveEffectiveModel(): string
         {
@@ -36,9 +40,21 @@ function makeStubAiClient(array $proposalJson): object
 
         public function createMessageWithTools(array $messages, string $system, int $maxTokens, array $tools): array
         {
+            return $this->canned($this->proposal);
+        }
+
+        // Serves verifyFetchedContentMatchesTopic(). Without it that call throws and is
+        // swallowed as 'uncertain', which still passes every assertion while testing nothing.
+        public function createMessage(array $messages, string $system, int $maxTokens): array
+        {
+            return $this->canned($this->topicMatch);
+        }
+
+        private function canned(array $payload): array
+        {
             return [
                 'ok' => true,
-                'response' => ['content' => [['type' => 'text', 'text' => json_encode($this->proposal)]]],
+                'response' => ['content' => [['type' => 'text', 'text' => json_encode($payload)]]],
                 'model' => 'stub-model',
                 'input_tokens' => 0,
                 'output_tokens' => 0,
@@ -61,6 +77,13 @@ if (!$topic) {
 
 $rulesPath = systemBase() . '/jurisdictions/' . $jKey . '/rules.json';
 $snapshot = file_get_contents($rulesPath);
+
+// Each stubbed call still records a calibration sample. Bucketing by model keeps those
+// zero-valued samples out of real budgets, but they would dirty a tracked cache file on
+// every run, so the file is restored alongside rules.json.
+$calibrationPath = systemBase() . '/cache/extraction_calibration.json';
+$calibrationSnapshot = is_file($calibrationPath) ? file_get_contents($calibrationPath) : null;
+
 $failures = 0;
 
 $check = static function (string $label, bool $ok, string $detail = '') use (&$failures): void {
@@ -150,8 +173,74 @@ if ($partialUrl === '') {
     }
 }
 
+// ── Cases C/D: verify_topic_match reads the retrieved text ───────────────────
+// Both use governs_topic='yes' so coverage is driven only by the text reading, isolating
+// this check from the Case B path. rules.json is reset first so each case starts from the
+// original corpus rather than inheriting the previous case's admitted source.
+$policy = sourceDiscoveryPolicy();
+$runTopicMatchCase = static function (string $label, array $topicMatch, array $expect) use (
+    $policy, $partialUrl, $partialCitation, $rulesPath, $snapshot, $jKey, $jurisdiction, $topic, $check
+): void {
+    echo "\n$label\n";
+    if (empty($policy['verify_topic_match'])) {
+        echo "  SKIP   verify_topic_match is disabled in configuration\n";
+        return;
+    }
+    if ($partialUrl === '') {
+        echo "  SKIP   no stored us/fl source page could be confirmed to display 720.303\n";
+        return;
+    }
+
+    file_put_contents($rulesPath, $snapshot);
+    $rules = loadRulesJsonFromBase($jKey, systemBase());
+
+    $client = makeStubAiClient([
+        'source_found' => 'yes',
+        'citation' => $partialCitation,
+        'url' => $partialUrl,
+        'section_number' => '720.303',
+        'governs_topic' => 'yes',
+        'confidence' => 0.9,
+        'notes' => 'Model reports this governs the topic.',
+    ], $topicMatch);
+
+    $r = discoverSourceForTopic($client, $jurisdiction, $topic, $jKey, 'system', $rules);
+
+    $check('admitted', ($r['status'] ?? '') === 'admitted', (string)($r['reason_code'] ?? ''));
+    $check('topic_match recorded as ' . $expect['topic_match'], ($r['topic_match'] ?? '') === $expect['topic_match'], (string)($r['topic_match'] ?? ''));
+    $check('coverage is ' . $expect['coverage'], ($r['coverage'] ?? '') === $expect['coverage'], (string)($r['coverage'] ?? ''));
+
+    if ($expect['topic_match'] === 'no') {
+        $check(
+            'mismatch reason recorded',
+            (bool)array_filter((array)($r['reasons'] ?? []), static fn($x) => str_contains((string)$x, 'does not appear to address this topic'))
+        );
+        $stored = '';
+        foreach ((loadRulesJsonFromBase($jKey, systemBase())['sources'] ?? []) as $s) {
+            $entry = $s['topic_discovery'][(string)$topic['topic_key']] ?? null;
+            if (is_array($entry) && ($entry['coverage'] ?? '') === 'partial') { $stored = 'partial'; break; }
+        }
+        $check('coverage=partial survives reload', $stored === 'partial');
+    }
+};
+
+$runTopicMatchCase(
+    'Case C — verify_topic_match=no (section is on the page but addresses another topic)',
+    ['matches' => 'no', 'reason' => 'The section concerns association records, not reserve studies.'],
+    ['topic_match' => 'no', 'coverage' => 'partial']
+);
+
+$runTopicMatchCase(
+    'Case D — verify_topic_match=yes',
+    ['matches' => 'yes', 'reason' => 'The section sets the reserve disclosure duty.'],
+    ['topic_match' => 'yes', 'coverage' => 'full']
+);
+
 file_put_contents($rulesPath, $snapshot);
 $restored = file_get_contents($rulesPath) === $snapshot;
+if ($calibrationSnapshot !== null) {
+    file_put_contents($calibrationPath, $calibrationSnapshot);
+}
 printf("\n%s\n", $restored ? 'rules.json restored to its original state.' : 'WARNING: could not restore rules.json.');
 
 printf("%s\n", $failures === 0 ? 'All checks passed.' : $failures . ' check(s) FAILED.');
