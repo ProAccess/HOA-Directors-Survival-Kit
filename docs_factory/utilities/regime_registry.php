@@ -649,6 +649,13 @@ function regimeAutoRatify(array $only, bool $apply): int
     return 0;
 }
 
+// Everything below is the command line interface. This file is also a library — legal_maint.php
+// loads it for the qualified-discovery ratification gate — and without this guard the
+// dispatcher runs on include and exits the host process mid-request.
+if (PHP_SAPI !== 'cli' || !isset($argv[0]) || realpath($argv[0]) !== __FILE__) {
+    return;
+}
+
 $args = array_slice($argv, 1);
 
 $only = [];

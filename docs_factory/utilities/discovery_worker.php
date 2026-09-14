@@ -38,6 +38,8 @@ declare(strict_types=1);
  */
 
 require_once __DIR__ . '/discovery_batch.php';
+// Not reachable through discovery_batch.php, and a qualified item needs declaredRegimes().
+require_once __DIR__ . '/regime_registry.php';
 
 if (PHP_SAPI !== 'cli') {
     http_response_code(403);
@@ -290,8 +292,21 @@ while (!$stopRequested) {
     $rules = loadRulesJson($jKey, $layer);
     $jurisdiction = ['key' => $jKey, 'label' => (string)($rules['jurisdiction_label'] ?? $jKey)];
 
+    // Absent on unqualified work, which is every item until the queue builder starts
+    // enqueueing one item per declared regime for parallel jurisdictions.
+    $regime = [];
+    $regimeKey = trim((string)($item['regime'] ?? ''));
+    if ($regimeKey !== '') {
+        foreach (declaredRegimes($jKey) as $declared) {
+            if ((string)($declared['key'] ?? '') === $regimeKey) {
+                $regime = $declared;
+                break;
+            }
+        }
+    }
+
     try {
-        $outcome = discoverSourceForTopic($client, $jurisdiction, $topic, $jKey, $layer, $rules);
+        $outcome = discoverSourceForTopic($client, $jurisdiction, $topic, $jKey, $layer, $rules, $regime);
     } catch (Throwable $e) {
         // Left unclaimed rather than marked done, so the lease expiry hands it to a
         // later worker instead of silently dropping the pair from the sweep.

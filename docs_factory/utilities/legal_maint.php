@@ -2216,21 +2216,50 @@ function formatDuration(int $secs): string
  *   no_authority_found   the model reports no governing authority exists
  *   topic_not_governed   authority exists nearby but this jurisdiction imposes no such duty
  *   no_verifiable_page   a citation was proposed but no candidate page proved it
+ *   regime_unverified    a regime was requested but its registry entry is not ratified
+ *
+ * Passing a `$regime` from the registry restricts the search to one act. Without it the
+ * search is unqualified, which in a parallel-regime state silently returns whichever act the
+ * model favours: measured on us/or, the unqualified leg returned ORS ch. 94 for 3 topics of 3,
+ * presenting planned-community law as the state's answer for condominium associations too.
  */
-function discoverSourceForTopic($client, array $jurisdiction, array $topic, string $jKey, string $layer, array $rules): array
+function discoverSourceForTopic($client, array $jurisdiction, array $topic, string $jKey, string $layer, array $rules, array $regime = []): array
 {
     $policy = sourceDiscoveryPolicy();
     $topicKey = (string)($topic['topic_key'] ?? '');
     $domains = jurisdictionSearchDomains($jKey, $rules);
+    $regimeKey = trim((string)($regime['key'] ?? ''));
 
     $base = [
         'jurisdiction' => $jKey,
         'topic_key' => $topicKey,
+        'regime' => $regimeKey,
         'candidates_tried' => [],
         'search_requests' => 0,
         'input_tokens' => 0,
         'output_tokens' => 0,
     ];
+
+    if ($regimeKey !== '') {
+        // Required here rather than at the top of the file: regime_registry.php requires
+        // legal_maint.php, so a top-level include would be circular. Only a qualified run
+        // needs it, and a caller cannot reach this branch without asking for a regime.
+        require_once __DIR__ . '/regime_registry.php';
+
+        // The qualifier reaches the model verbatim, so an unratified act name would produce
+        // confidently wrong law rather than a visible error.
+        $entry = loadRegimeRegistry()[$jKey] ?? [];
+        if (empty($entry['verified'])) {
+            return $base + ['status' => 'blocked', 'reason_code' => 'regime_unverified', 'reasons' => ['regime ' . $regimeKey . ' is declared for ' . $jKey . ' but the registry entry is not ratified']];
+        }
+        $qualifier = trim((string)($regime['qualifier'] ?? ''));
+        if ($qualifier !== '') {
+            // Rides on the description because that is what reaches both the search-query
+            // builder and the prompt's topic_description, so the whole pipeline is qualified
+            // rather than only the final answer step.
+            $topic['description'] = trim(trim((string)($topic['description'] ?? '')) . ' ' . $qualifier);
+        }
+    }
 
     $search = runRetrievalSourceSearch($client, $jurisdiction, $topic, $domains);
     $base['query'] = (string)($search['query'] ?? '');
@@ -2376,7 +2405,7 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
             'topic_match_reason' => (string)($topicMatch['reason'] ?? ''),
         ];
 
-        $write = addAdmittedDiscoveredSource($jKey, $layer, $proposal, $assessment, $topicKey, $verification);
+        $write = addAdmittedDiscoveredSource($jKey, $layer, $proposal, $assessment, $topicKey, $verification, $regimeKey);
         if (empty($write['ok'])) {
             return $base + ['status' => 'blocked', 'reason_code' => 'write_failed', 'reasons' => [(string)($write['error'] ?? 'Unable to save source.')]];
         }
@@ -2582,7 +2611,7 @@ function loadSourceEvidence(string $jKey, string $layer, string $contentHash): s
     return ($path !== '' && is_file($path)) ? (string)@file_get_contents($path) : '';
 }
 
-function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposal, array $assessment, string $topicKey, array $verification = []): array
+function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposal, array $assessment, string $topicKey, array $verification = [], string $regimeKey = ''): array
 {
     $rules = loadRulesJson($jKey, $layer);
     if (empty($rules) || !is_array($rules)) {
@@ -2616,6 +2645,10 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
             ? strtolower(trim((string)$proposal['governs_topic']))
             : '',
     ];
+
+    // Present only on qualified runs. Its absence means the source was found without being
+    // told which act to search, so in a parallel-regime state it may be the wrong one.
+    if ($regimeKey !== '') $topicEntry['regime'] = $regimeKey;
 
     // Proof of grounding, recorded at admission: what was actually found on the page,
     // a hash for annual change detection, and the model's claimed citation alongside
@@ -3263,6 +3296,10 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                             // Same preservation risk as 'verification' below: this is a
                             // whitelist, so a field absent here is discarded on every read.
                             'governs_topic' => in_array((string)($entry['governs_topic'] ?? ''), ['yes', 'no', 'partial'], true) ? (string)$entry['governs_topic'] : '',
+                            // Which act the search was restricted to. Empty means the source
+                            // was found unqualified, so in a parallel-regime state it may be
+                            // the wrong act — that distinction has to survive a read.
+                            'regime' => (string)($entry['regime'] ?? ''),
                             // Admission-time proof of grounding written by
                             // addAdmittedDiscoveredSource(). Omitting it here silently threw
                             // that provenance away on every read.

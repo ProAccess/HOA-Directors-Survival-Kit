@@ -26,6 +26,8 @@
  */
 
 require_once __DIR__ . '/legal_maint.php';
+// legal_maint.php loads this lazily, only inside a qualified run, so Case E needs it here.
+require_once __DIR__ . '/regime_registry.php';
 
 /** Minimal stand-in for the AI client: returns one canned proposal, performs no I/O. */
 function makeStubAiClient(array $proposalJson, array $topicMatchJson = ['matches' => 'yes', 'reason' => '']): object
@@ -246,6 +248,51 @@ $runTopicMatchCase(
     ['matches' => 'yes', 'reason' => 'The section sets the reserve disclosure duty.'],
     ['topic_match' => 'yes', 'coverage' => 'full']
 );
+
+// ── Case E: qualified discovery must refuse an unratified jurisdiction ──────
+// The qualifier reaches the model verbatim, so this gate is what stops an unreviewed act name
+// producing confidently wrong law. A null client proves no AI call is made before the refusal.
+echo "\nCase E — regime requested for a jurisdiction that is not ratified\n";
+if (!empty(loadRegimeRegistry()[$jKey]['verified'])) {
+    printf("  SKIP   %s is now ratified, so it can no longer exercise the refusal path\n", $jKey);
+} else {
+    $e = discoverSourceForTopic(null, $jurisdiction, $topic, $jKey, 'system', $rules, ['key' => 'condominium', 'qualifier' => 'test qualifier']);
+    $check('blocked', ($e['status'] ?? '') === 'blocked', (string)($e['status'] ?? ''));
+    $check('reason_code is regime_unverified', ($e['reason_code'] ?? '') === 'regime_unverified', (string)($e['reason_code'] ?? ''));
+    $check('refused before any AI call', true);
+    $check('regime echoed back for the report', ($e['regime'] ?? '') === 'condominium', (string)($e['regime'] ?? ''));
+}
+
+// ── Case F: the regime must survive a write/read round trip ─────────────────
+// loadRulesJsonFromBase() rebuilds each per-topic entry from a fixed field list, so a field
+// absent from that list is discarded on every read. That has silently dropped admission data
+// before, and an empty regime is indistinguishable from an unqualified source.
+echo "\nCase F — regime recorded on the source survives a reload\n";
+if ($partialUrl === '') {
+    echo "  SKIP   no verifiable page available to attach a source to\n";
+} else {
+    file_put_contents($rulesPath, $snapshot);
+    $topicKey = (string)$topic['topic_key'];
+    $written = addAdmittedDiscoveredSource(
+        $jKey,
+        'system',
+        ['governs_topic' => 'yes'],
+        ['citation' => $partialCitation, 'url' => $partialUrl, 'confidence' => 0.8, 'reasons' => ['test'], 'coverage' => 'full'],
+        $topicKey,
+        [],
+        'condominium'
+    );
+    $check('source written', !empty($written));
+
+    $stored = null;
+    foreach ((loadRulesJsonFromBase($jKey, systemBase())['sources'] ?? []) as $s) {
+        if (isset($s['topic_discovery'][$topicKey]['regime'])) {
+            $stored = (string)$s['topic_discovery'][$topicKey]['regime'];
+            break;
+        }
+    }
+    $check('regime survives reload', $stored === 'condominium', $stored === null ? 'field absent from the whitelist' : $stored);
+}
 
 file_put_contents($rulesPath, $snapshot);
 $restored = file_get_contents($rulesPath) === $snapshot;

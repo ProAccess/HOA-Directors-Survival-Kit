@@ -125,15 +125,19 @@ function bootstrapSelectScopeSentence($client, string $section, string $excerpt)
  */
 function bootstrapScanForScopeSection($client, string $scopeUrl, string $citedSection, string $citationRange): ?array
 {
-    if (!preg_match('/(\d+)\.(\d+)/', $citedSection . ' ' . $citationRange, $m)) return null;
-    $chapter = $m[1];
-
     // The cited section number must appear in its own URL for a sibling URL to be derivable.
     if (!preg_match('/(\d+\.\d+)/', $citedSection, $cm) || !str_contains($scopeUrl, $cm[1])) return null;
     $citedToken = $cm[1];
 
-    foreach (['101', '102', '103', '104', '105'] as $suffix) {
-        $candidate = $chapter . '.' . $suffix;
+    // Scan forward from where the act actually begins, not from a fixed .101: Fla. Stat.
+    // ch. 720 Part I opens at 720.301 and has no 720.101 at all, so a hardcoded start finds
+    // nothing. The cited section is the fallback origin when no range was reported.
+    if (!preg_match('/(\d+)\.(\d+)/', $citationRange !== '' ? $citationRange : $citedSection, $om)) return null;
+    [$chapter, $first] = [$om[1], (int)$om[2]];
+
+    $width = strlen($om[2]);
+    for ($i = 0; $i < 6; $i++) {
+        $candidate = $chapter . '.' . str_pad((string)($first + $i), $width, '0', STR_PAD_LEFT);
         if ($candidate === $citedToken) continue;
 
         $url = str_replace($citedToken, $candidate, $scopeUrl);
@@ -141,7 +145,7 @@ function bootstrapScanForScopeSection($client, string $scopeUrl, string $citedSe
         if ($excerpt === '') continue;
 
         $heading = mb_substr(trim(preg_replace('/\s+/', ' ', $excerpt)), 0, 120);
-        if (!preg_match('/\b(purpose|purposes|scope|applicab\w*|application)\b/i', $heading)) continue;
+        if (!preg_match('/\b(purpose\w*|scope|applicab\w*|application|coverage|intent|findings|construction)\b/i', $heading)) continue;
 
         $quote = bootstrapSelectScopeSentence($client, $candidate, $excerpt);
         if ($quote !== '') return ['quote' => $quote, 'section' => $candidate, 'url' => $url];
@@ -488,8 +492,10 @@ foreach ($probes as $typeKey => $probe) {
     // Probes often name the section but omit its URL, which strands both recovery paths since
     // each needs a page to read. A sibling probe in this same run has usually already proved
     // the publisher's URL shape for this jurisdiction, so reuse it rather than losing the probe.
-    if ((string)$answer['scope_url'] === '' && (string)$answer['scope_section'] !== '' && $urlTemplate !== null
-        && preg_match('/(\d+\.\d+)/', (string)$answer['scope_section'], $sm)) {
+    if (
+        (string)$answer['scope_url'] === '' && (string)$answer['scope_section'] !== '' && $urlTemplate !== null
+        && preg_match('/(\d+\.\d+)/', (string)$answer['scope_section'], $sm)
+    ) {
         $derived = str_replace($urlTemplate['token'], $sm[1], $urlTemplate['url']);
         if (!empty(verifyCandidateContainsSection($derived, $sm[1])['contains'])) {
             $answer['scope_url'] = $derived;
@@ -547,8 +553,10 @@ foreach ($probes as $typeKey => $probe) {
     if ($finding['status'] === 'verified') $finding['evidence'] = $evidence;
 
     // Remember a URL shape only once the page behind it has been read successfully.
-    if ($finding['status'] === 'verified' && preg_match('/(\d+\.\d+)/', (string)$answer['scope_section'], $tm)
-        && str_contains((string)$answer['scope_url'], $tm[1])) {
+    if (
+        $finding['status'] === 'verified' && preg_match('/(\d+\.\d+)/', (string)$answer['scope_section'], $tm)
+        && str_contains((string)$answer['scope_url'], $tm[1])
+    ) {
         $urlTemplate = ['url' => (string)$answer['scope_url'], 'token' => $tm[1]];
     }
 
