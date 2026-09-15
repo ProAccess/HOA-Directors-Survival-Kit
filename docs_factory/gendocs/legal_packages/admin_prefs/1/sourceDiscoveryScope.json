@@ -1,7 +1,13 @@
 {
     "value": {
-        "jurisdictions": [],
-        "topics": []
+        "jurisdictions": [
+            "us/ak",
+            "us/al",
+            "us/or"
+        ],
+        "topics": [
+            "architectural/approval_authority"
+        ]
     },
-    "updated_at": "2026-09-14T11:41:14-07:00"
+    "updated_at": "2026-09-15T09:08:43-07:00"
 }

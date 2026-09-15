@@ -30,6 +30,8 @@ declare(strict_types=1);
  */
 
 require_once __DIR__ . '/legal_maint.php';
+// Not reachable through legal_maint.php, which loads it lazily inside a qualified run only.
+require_once __DIR__ . '/regime_registry.php';
 
 const DISCOVERY_ITEM_LEASE_SECS = 900;   // Generous: one item can legitimately take minutes.
 const DISCOVERY_MAX_ATTEMPTS = 3;        // Stops a poison item from being retried forever.
@@ -98,6 +100,13 @@ function readDiscoveryRunState(string $runId): array
 
 /**
  * Creates a run covering the cross product of jurisdictions and topics.
+ *
+ * A ratified jurisdiction declaring more than one act gets one item per act, because a single
+ * unqualified search in a parallel-regime state returns whichever act the model favours and
+ * records nothing to say the others were never considered — measured on us/or, the
+ * unqualified leg returned ORS ch. 94 for 3 topics of 3. This multiplies that jurisdiction's
+ * item count by its regime count, which is visible in the run's progress and cost estimate.
+ *
  * Returns the run id, or '' on failure.
  */
 function createDiscoveryRun(array $jurisdictionKeys, array $topicKeys, string $layer, array $options = []): string
@@ -109,19 +118,22 @@ function createDiscoveryRun(array $jurisdictionKeys, array $topicKeys, string $l
     $items = [];
     foreach ($jurisdictionKeys as $jKey) {
         foreach ($topicKeys as $topicKey) {
-            $items[] = [
-                'jurisdiction' => (string)$jKey,
-                'topic_key' => (string)$topicKey,
-                'status' => 'pending',
-                'attempts' => 0,
-                'lease_until' => 0,
-                'worker' => '',
-                'reason_code' => '',
-                'detail' => '',
-                'started_at' => '',
-                'finished_at' => '',
-                'duration_secs' => 0,
-            ];
+            foreach (discoveryRegimePasses((string)$jKey) as $regime) {
+                $items[] = [
+                    'jurisdiction' => (string)$jKey,
+                    'topic_key' => (string)$topicKey,
+                    'regime' => (string)($regime['key'] ?? ''),
+                    'status' => 'pending',
+                    'attempts' => 0,
+                    'lease_until' => 0,
+                    'worker' => '',
+                    'reason_code' => '',
+                    'detail' => '',
+                    'started_at' => '',
+                    'finished_at' => '',
+                    'duration_secs' => 0,
+                ];
+            }
         }
     }
 

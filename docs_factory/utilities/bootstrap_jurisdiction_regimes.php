@@ -703,14 +703,34 @@ if ($existingRegimes && empty($options['forceStructure'])) {
         }
     }
 
+    // The corporate-import probe is excluded from $byAct above because it names no regime of
+    // its own. Its answer is still evidence — of the provision that imports nonprofit
+    // corporation duties — and leaving it unattached made an overlay impossible to corroborate
+    // at all, which blocked us/fl on 2026-09-14 with no action an operator could take.
+    $existingOverlays = is_array($existingEntry['overlays'] ?? null) ? $existingEntry['overlays'] : [];
+    $overlayEvidence = null;
+    foreach ($findings as $f) {
+        if ((string)$f['type'] === 'corporate_import' && !empty($f['evidence'])) $overlayEvidence = $f['evidence'];
+    }
+    $overlaysAttached = 0;
+    if ($overlayEvidence !== null) {
+        foreach ($existingOverlays as $i => $overlay) {
+            if (!empty($overlay['evidence'])) continue;
+            $name = strtolower((string)($overlay['key'] ?? '') . ' ' . (string)($overlay['label'] ?? ''));
+            if (!str_contains($name, 'nonprofit') && !str_contains($name, 'corp')) continue;
+            $existingOverlays[$i]['evidence'] = [$overlayEvidence];
+            $overlaysAttached++;
+        }
+    }
+
     $document['jurisdictions'][$jKey] = array_merge($existingEntry, [
         'verified' => false,
         'regimes' => $existingRegimes,
         'bootstrap' => ['generated_on' => date('c'), 'findings' => $findings],
-    ]);
+    ], $existingOverlays ? ['overlays' => $existingOverlays] : []);
 
     file_put_contents($registryPath, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
-    printf("\nAttached evidence to %d of %d declared regime(s) for %s. Structure left untouched.\n", $attached, count($existingRegimes), $jKey);
+    printf("\nAttached evidence to %d of %d declared regime(s) and %d overlay(s) for %s. Structure left untouched.\n", $attached, count($existingRegimes), $overlaysAttached, $jKey);
     if ($unmatched) {
         printf("Not merged, no declared regime matches: %s. Re-run with --force-structure to replace the declared structure.\n", implode(', ', $unmatched));
     }

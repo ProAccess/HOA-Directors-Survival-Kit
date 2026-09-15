@@ -33,6 +33,30 @@ function loadRegimeRegistry(): array
     return is_array($data['jurisdictions'] ?? null) ? $data['jurisdictions'] : [];
 }
 
+/**
+ * Discovery passes for a jurisdiction: one per declared act when the entry is ratified and
+ * declares more than one, otherwise a single unqualified pass.
+ *
+ * Shared by the batch queue and the interactive search so the two cannot drift. They did:
+ * the queue was taught to expand per regime while the interactive button was not, and the
+ * first real use returned an unqualified ORS ch. 94 source for a topic whose ch. 100
+ * counterpart had just been deleted.
+ *
+ * @return array<int,array> a regime array per pass; a single empty array means unqualified
+ */
+function discoveryRegimePasses(string $jKey): array
+{
+    $entry = loadRegimeRegistry()[$jKey] ?? [];
+    if (empty($entry['verified'])) return [[]];
+
+    $regimes = array_values(array_filter(
+        (array)($entry['regimes'] ?? []),
+        static fn($r): bool => is_array($r) && trim((string)($r['key'] ?? '')) !== ''
+    ));
+
+    return count($regimes) > 1 ? $regimes : [[]];
+}
+
 /** Declared regimes for a jurisdiction, excluding overlays. */
 function declaredRegimes(string $jKey): array
 {
@@ -535,20 +559,29 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
 {
     $policy = regimeAutoRatifyPolicy();
     $blockers = [];
+    // Written beside each blocker rather than derived from it later: an operator-facing
+    // sentence parsed back out of a diagnostic string drifts the moment either is reworded.
+    $plain = [];
     $checked = 0;
 
     $claims = [];
     foreach ((array)($entry['regimes'] ?? []) as $regime) {
-        $claims[] = ['what' => 'regime:' . (string)($regime['key'] ?? '?'), 'node' => $regime];
+        $claims[] = ['what' => 'regime:' . (string)($regime['key'] ?? '?'), 'node' => $regime, 'kind' => 'regime'];
     }
     foreach ((array)($entry['overlays'] ?? []) as $overlay) {
-        $claims[] = ['what' => 'overlay:' . (string)($overlay['key'] ?? '?'), 'node' => $overlay];
+        $claims[] = ['what' => 'overlay:' . (string)($overlay['key'] ?? '?'), 'node' => $overlay, 'kind' => 'overlay'];
     }
-    if (!$claims) $blockers[] = 'declares no regimes';
+    if (!$claims) {
+        $blockers[] = 'declares no regimes';
+        $plain[] = 'No governing acts are recorded for this state yet, so there is nothing to confirm.';
+    }
 
     foreach ($claims as $claim) {
         $node = (array)$claim['node'];
         $evidence = (array)($node['evidence'] ?? []);
+        $name = trim((string)($node['label'] ?? '')) !== ''
+            ? trim((string)$node['label'])
+            : trim((string)($node['key'] ?? 'this act'));
 
         // Only AI-proposed claims carry a confidence; a hand-authored claim never had one and
         // is governed by corroboration alone rather than by a score it was never given.
@@ -556,15 +589,22 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
             $confidence = (float)$node['bootstrap_confidence'];
             if ($confidence < (float)$policy['min_confidence']) {
                 $blockers[] = sprintf('%s confidence %.2f is below the %.2f threshold', $claim['what'], $confidence, (float)$policy['min_confidence']);
+                $plain[] = $name . ' was proposed with too little certainty to accept without a person looking at it.';
             }
         }
 
         if (!$evidence) {
-            if (!empty($policy['require_evidence'])) $blockers[] = $claim['what'] . ' has no evidence';
+            if (!empty($policy['require_evidence'])) {
+                $blockers[] = $claim['what'] . ' has no evidence';
+                $plain[] = $claim['kind'] === 'overlay'
+                    ? 'Nothing has been recorded showing that ' . $name . ' applies to associations in this state.'
+                    : 'Nothing has been recorded showing where ' . $name . ' says which associations it governs.';
+            }
             continue;
         }
         if (!empty($node['range_disagreement']) && !empty($policy['block_on_range_disagreement'])) {
             $blockers[] = $claim['what'] . ' has an unresolved range disagreement';
+            $plain[] = 'Searches disagreed about which sections ' . $name . ' covers, so someone needs to settle its boundaries.';
         }
 
         foreach ($evidence as $record) {
@@ -572,12 +612,14 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
             $host = (string)(parse_url((string)($record['url'] ?? ''), PHP_URL_HOST) ?: '');
             if (!empty($policy['require_official_host']) && !sourceDiscoveryIsLikelyOfficialHost($host)) {
                 $blockers[] = $claim['what'] . ' cites a non-official host (' . ($host ?: 'no host') . ')';
+                $plain[] = 'The proof recorded for ' . $name . ' comes from ' . ($host !== '' ? $host : 'a page with no address') . ', which is not a recognised official source.';
             }
 
             $result = checkRegimeEvidence($record);
             $checked++;
             if (($result['status'] ?? '') !== 'ok') {
                 $blockers[] = $claim['what'] . ' evidence does not currently verify (' . (string)($result['status'] ?? '?') . ')';
+                $plain[] = 'The passage recorded as proof for ' . $name . ' is no longer on the official page it cites.';
             }
         }
     }
@@ -585,7 +627,61 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
     return [
         'eligible' => !$blockers,
         'blockers' => $blockers,
+        'blockers_plain' => $plain,
         'evidence_checked' => $checked,
+    ];
+}
+
+/**
+ * Decides and records one jurisdiction's ratification from its evidence.
+ *
+ * One decision path for the estate sweep below and for the admin screen, so a button and a
+ * command line cannot reach different conclusions about the same evidence.
+ *
+ * @return array{outcome:string,blockers:array,blockers_plain:array,evidence_checked:int}
+ *         outcome: promoted | revoked | blocked | unchanged | unknown_jurisdiction
+ */
+function regimeRatifyFromEvidence(string $jKey, bool $apply = true): array
+{
+    $path = regimeRegistryPath();
+    $document = json_decode((string)file_get_contents($path), true);
+    $entry = (array)($document['jurisdictions'][$jKey] ?? []);
+    if (!$entry) {
+        return [
+            'outcome' => 'unknown_jurisdiction',
+            'blockers' => ['no registry entry'],
+            'blockers_plain' => ['This state has no record of its governing acts yet.'],
+            'evidence_checked' => 0,
+        ];
+    }
+
+    $assessment = regimeAutoRatifyAssessment($jKey, $entry);
+    $isVerified = !empty($entry['verified']);
+    $verifiedBy = (string)($entry['verified_by'] ?? '');
+
+    $outcome = 'unchanged';
+    $change = null;
+    if ($assessment['eligible'] && !$isVerified) {
+        $outcome = 'promoted';
+        $change = ['verified' => true, 'verified_by' => 'auto:corroborated'];
+    } elseif (!$assessment['eligible'] && $isVerified && str_starts_with($verifiedBy, 'auto:')) {
+        // A human ratification is never revoked automatically.
+        $outcome = 'revoked';
+        $change = ['verified' => false, 'verified_by' => 'auto:revoked'];
+    } elseif (!$assessment['eligible'] && !$isVerified) {
+        $outcome = 'blocked';
+    }
+
+    if ($change !== null && $apply) {
+        $document['jurisdictions'][$jKey] = array_merge($entry, $change, ['verified_on' => date('c')]);
+        file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+    }
+
+    return [
+        'outcome' => $outcome,
+        'blockers' => $assessment['blockers'],
+        'blockers_plain' => $assessment['blockers_plain'],
+        'evidence_checked' => (int)$assessment['evidence_checked'],
     ];
 }
 
@@ -599,37 +695,28 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
  */
 function regimeAutoRatify(array $only, bool $apply): int
 {
-    $path = regimeRegistryPath();
-    $document = json_decode((string)file_get_contents($path), true);
+    $document = json_decode((string)file_get_contents(regimeRegistryPath()), true);
     $promoted = $revoked = $blocked = $untouched = 0;
 
-    foreach (($document['jurisdictions'] ?? []) as $jKey => $entry) {
+    foreach (array_keys((array)($document['jurisdictions'] ?? [])) as $jKey) {
         if ($only && !in_array($jKey, $only, true)) continue;
 
-        $assessment = regimeAutoRatifyAssessment($jKey, (array)$entry);
-        $by = (string)($entry['verified_by'] ?? '');
-        $isVerified = !empty($entry['verified']);
+        $result = regimeRatifyFromEvidence((string)$jKey, $apply);
 
-        if ($assessment['eligible'] && !$isVerified) {
-            printf("PROMOTE  %-8s all %d evidence record(s) verify against official sources\n", $jKey, (int)$assessment['evidence_checked']);
-            $document['jurisdictions'][$jKey]['verified'] = true;
-            $document['jurisdictions'][$jKey]['verified_by'] = 'auto:corroborated';
-            $document['jurisdictions'][$jKey]['verified_on'] = date('c');
+        if ($result['outcome'] === 'promoted') {
+            printf("PROMOTE  %-8s all %d evidence record(s) verify against official sources\n", $jKey, (int)$result['evidence_checked']);
             $promoted++;
             continue;
         }
 
-        if (!$assessment['eligible'] && $isVerified && str_starts_with($by, 'auto:')) {
-            printf("REVOKE   %-8s no longer corroborates: %s\n", $jKey, implode('; ', array_slice($assessment['blockers'], 0, 2)));
-            $document['jurisdictions'][$jKey]['verified'] = false;
-            $document['jurisdictions'][$jKey]['verified_by'] = 'auto:revoked';
-            $document['jurisdictions'][$jKey]['verified_on'] = date('c');
+        if ($result['outcome'] === 'revoked') {
+            printf("REVOKE   %-8s no longer corroborates: %s\n", $jKey, implode('; ', array_slice($result['blockers'], 0, 2)));
             $revoked++;
             continue;
         }
 
-        if (!$assessment['eligible'] && !$isVerified) {
-            printf("BLOCKED  %-8s %s\n", $jKey, implode('; ', array_slice($assessment['blockers'], 0, 3)));
+        if ($result['outcome'] === 'blocked') {
+            printf("BLOCKED  %-8s %s\n", $jKey, implode('; ', array_slice($result['blockers'], 0, 3)));
             $blocked++;
             continue;
         }
@@ -644,7 +731,6 @@ function regimeAutoRatify(array $only, bool $apply): int
         return 0;
     }
 
-    file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
     echo "Written. Human ratification (verified_by other than auto:*) is never overridden here.\n";
     return 0;
 }

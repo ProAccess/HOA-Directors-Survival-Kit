@@ -898,6 +898,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             font-weight: 600;
         }
 
+        /* The same yellow as an active topic row or dependency entry: one colour means "this
+           is the item you asked for" everywhere on this screen. */
+        .lp-source-card.lp-jump-highlight {
+            background: #fff7d6 !important;
+            border-color: #e6cc7a !important;
+            border-left-color: #e6cc7a !important;
+        }
+
         .lp-source-card .url {
             font-size: 0.85em;
             color: #2980b9;
@@ -4160,6 +4168,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const _checkProgressIntervals = {};
         const _checkAbortControllers = {};
         const _linkCheckAbortControllers = {};
+        const _srcJumpHighlightTimers = {};
 
         function _safeStorageGet(key) {
             try {
@@ -4712,6 +4721,26 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        // Takes the operator from a line in the problem report to the source card it describes.
+        // Highlighted yellow, like any other item picked out on this screen; the blue frame is
+        // reserved for work actually in progress.
+        function _srcJumpToSource(jKey, sourceIndex) {
+            const safeId = _safeId(jKey);
+            const card = document.getElementById('source-card-' + safeId + '-' + sourceIndex);
+            if (!card) return;
+            card.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+            document.querySelectorAll('.lp-source-card.lp-jump-highlight').forEach(el => el.classList.remove('lp-jump-highlight'));
+            card.classList.add('lp-jump-highlight');
+            if (_srcJumpHighlightTimers[jKey]) clearTimeout(_srcJumpHighlightTimers[jKey]);
+            _srcJumpHighlightTimers[jKey] = setTimeout(function() {
+                delete _srcJumpHighlightTimers[jKey];
+                card.classList.remove('lp-jump-highlight');
+            }, 6000);
+        }
+
         function _setCheckStatusTicker(jKey, running, mode = 'all', sourceIndex = null, opts = null) {
             const safeId = _safeId(jKey);
             const ids = (opts && opts.ids) ? opts.ids : {
@@ -5208,6 +5237,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const verifyAllTitle = canVerifyAll ?
                 'Run a fast, no-AI relevance check for every source under this level, matching each source to the topics it likely applies to. This does not generate any Context Entry text or approval decision. Review and approval begins under the Topics tab, where you can generate jurisdiction-aligned language and then accept or reject the recommendations.' :
                 'No sources are configured for this jurisdiction in the selected level. Add a source first.';
+
+            // Problems in the stored records themselves are free to find — no page fetches and no
+            // AI — so this sits above the screening steps, which cost time and network.
+            const integrityResult = state.integrityResult || null;
+            const integrityRunning = !!state.integrityRunning;
+            h += '<div class="border rounded p-2 mb-2" style="background:#fbf9f4">' +
+                '<div class="d-flex align-items-center flex-wrap" style="gap:8px">' +
+                '<button class="btn btn-sm btn-outline-dark" id="integrity-check-' + safeId + '" ' + (integrityRunning ? 'disabled ' : '') +
+                'title="Look for problems in the source records that are already saved — for example a citation that covers two different acts at once, or a link to a bill rather than the law in force. Reads only what is stored: no searching, no cost, and nothing is changed." ' +
+                'onclick="_runSourceIntegrityCheck(\'' + jKey + '\')">' +
+                (integrityRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Checking…' : '<i class="fa fa-clipboard-list"></i> Check saved sources for problems') + '</button>' +
+                '<span class="text-muted" style="font-size:0.82em">Free to run. Nothing is changed or deleted.</span>' +
+                '</div>' +
+                '<div id="integrity-result-' + safeId + '">' + _srcIntegrityHtml(integrityResult, jKey, safeId) + '</div>' +
+                '</div>';
 
             h += '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
                 '<div class="text-muted mb-2" style="font-size:0.82em">Screening comes first: relevance is judged from each source page\'s text, so a source whose page no longer shows its cited section produces unreliable topic matches.</div>' +
@@ -7942,6 +7986,216 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // rather than going silent for a whole batch at a time. Pause finishes the in-flight
         // request then stops (graceful checkpoint); Stop aborts it immediately. Both leave
         // linkCheckPausedAt set so the same "Resume" affordance covers either case.
+        // Renders the saved-source problem report. Kept separate from the button markup so the
+        // result pane can be refreshed on its own without re-rendering the whole jurisdiction.
+        function _srcIntegrityHtml(result, jKey, safeId) {
+            if (!result) return '';
+            const counts = result.counts || {};
+            const groups = result.groups || [];
+            if (!groups.length) {
+                return '<div class="mt-2 text-success" style="font-size:0.85em"><strong>✓</strong> No problems found in the saved sources.</div>';
+            }
+
+            let out = '<div class="mt-2" style="font-size:0.85em">';
+            out += '<div class="mb-1"><strong>' + groups.length + ' kind(s) of problem found.</strong> ' +
+                ((counts.blocking || 0) > 0 ? '<span class="text-danger">' + counts.blocking + ' should not be relied on yet.</span> ' : '') +
+                ((counts.review || 0) > 0 ? '<span class="text-warning">' + counts.review + ' need a look.</span> ' : '') +
+                ((counts.info || 0) > 0 ? '<span class="text-muted">' + counts.info + ' for information.</span>' : '') +
+                '</div>';
+
+            // An unconfirmed state can repair nothing, so the report would otherwise be a list
+            // of problems with no action attached to any of them.
+            if (result.acts_confirmed === false && jKey) {
+                out += '<div class="border-left pl-2 mb-2" style="border-left-width:3px !important;border-left-color:#999 !important">' +
+                    '<div><strong>This state\'s governing acts have not been confirmed.</strong></div>' +
+                    '<div class="text-muted">Until they are, a search cannot tell one act from another, so the repairs below stay unavailable.</div>' +
+                    '<div class="mt-1">' +
+                    '<button type="button" class="btn btn-sm btn-outline-primary" id="confirm-acts-' + safeId + '" ' +
+                    'title="Re-reads the passage recorded for each act on its official page. Costs nothing. If no passage is on file, you are then offered a paid search for one." ' +
+                    'onclick="_runConfirmJurisdictionActs(\'' + jKey + '\')">' +
+                    '<i class="fa fa-gavel"></i> Confirm this state\'s governing acts</button>' +
+                    '</div>' +
+                    '<div id="confirm-acts-status-' + safeId + '" class="mt-1"></div>' +
+                    '</div>';
+            }
+
+            groups.forEach(function(g, gi) {
+                const tone = g.severity === 'blocking' ? 'danger' : (g.severity === 'review' ? 'warning' : 'secondary');
+                const groupTopics = Array.isArray(g.topics) ? g.topics : [];
+                // One source can serve several subjects, so the repair button's count differs
+                // from the source count; saying both here stops that reading as a contradiction.
+                const coverage = (groupTopics.length && groupTopics.length !== (g.count || 0)) ?
+                    ', covering ' + groupTopics.length + ' subject(s)' : '';
+                out += '<div class="border-left pl-2 mb-2" style="border-left-width:3px !important;border-left-color:var(--' + tone + ',#999) !important">' +
+                    '<div><span class="badge badge-' + tone + '">' + escapeHtml(g.label || '') + '</span> ' +
+                    '<strong>' + (g.count || 0) + ' source(s)' + coverage + '</strong></div>' +
+                    '<div class="text-muted">' + escapeHtml(g.detail || '') + '</div>' +
+                    '<div><em>What to do:</em> ' + escapeHtml(g.repair || '') + '</div>';
+                (g.examples || []).forEach(function(ex) {
+                    const exText = (ex && typeof ex === 'object') ? String(ex.text || '') : String(ex || '');
+                    const exIndex = (ex && typeof ex === 'object' && Number.isInteger(ex.source_index) && ex.source_index >= 0) ? ex.source_index : null;
+                    out += '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(_srcTruncate(exText, 90)) +
+                        (exIndex === null ? '' :
+                            ' <button type="button" class="btn btn-link p-0 align-baseline" style="font-size:1em" ' +
+                            'title="Go to this source in the list below and highlight it." ' +
+                            'onclick="_srcJumpToSource(\'' + jKey + '\', ' + exIndex + ')">Show me</button>') +
+                        '</div>';
+                });
+                if (g.repairable && groupTopics.length && jKey) {
+                    out += '<div class="mt-1">' +
+                        '<button class="btn btn-sm btn-outline-primary" id="integrity-repair-' + safeId + '-' + gi + '" ' +
+                        'title="AI searches official sources again for each affected subject, once for each governing act. A subject is only repaired when a replacement is confirmed on an official page, and the source you have now is kept either way. Uses paid searches." ' +
+                        'onclick="_runSourceIntegrityRepair(\'' + jKey + '\', ' + gi + ')">' +
+                        '<i class="fa fa-search"></i> Repair these ' + groupTopics.length + ' subject(s) using AI</button>' +
+                        '<span id="integrity-repair-status-' + safeId + '-' + gi + '" class="text-muted ml-2" style="font-size:0.95em"></span>' +
+                        '</div>';
+                }
+                out += '</div>';
+            });
+
+            out += '<div class="text-muted">Sources are never removed automatically. A source left in place and flagged is visible; a subject with no source at all is silent, which is worse.</div>';
+            return out + '</div>';
+        }
+
+        // Repairs one subject per request: a group can be dozens of paid searches, and a single
+        // long request would risk timing out with no feedback and no record of what was done.
+        async function _runSourceIntegrityRepair(jKey, groupIndex) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const safeId = _safeId(jKey);
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const group = ((state.integrityResult || {}).groups || [])[groupIndex];
+            if (!group || state.integrityRepairRunning) return;
+
+            const topics = Array.isArray(group.topics) ? group.topics : [];
+            if (!topics.length) return;
+
+            // The number that matters is searches, not subjects: each subject is searched once
+            // per governing act, so a modest-looking list can be three times the spend.
+            const passes = Math.max(1, Number((state.integrityResult || {}).search_passes) || 1);
+            const place = String(((state.rules || {}).jurisdiction_label) || jKey);
+            const scale = passes > 1 ?
+                'once for each of the ' + passes + ' acts governing ' + place + ' — about ' + (topics.length * passes) + ' searches' :
+                'about ' + topics.length + ' searches';
+
+            if (!confirm('Repair ' + topics.length + ' subject(s) for ' + place + ' using AI?\n\n' +
+                    'AI will search official sources again for each subject, ' + scale + '. They are paid searches and this takes a while.\n\n' +
+                    'A subject is only repaired when a replacement is confirmed on an official page. The sources you have now are kept either way, and nothing is deleted.\n\n' +
+                    'Continue?')) return;
+
+            state.integrityRepairRunning = true;
+            const btn = document.getElementById('integrity-repair-' + safeId + '-' + groupIndex);
+            const status = document.getElementById('integrity-repair-status-' + safeId + '-' + groupIndex);
+            if (btn) btn.disabled = true;
+
+            let replaced = 0;
+            let unchanged = 0;
+            try {
+                for (let i = 0; i < topics.length; i++) {
+                    if (status) {
+                        status.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Searching ' +
+                            (i + 1) + ' of ' + topics.length + ': ' + escapeHtml(_srcTruncate(String(topics[i]), 46));
+                    }
+                    try {
+                        const r = await call('sourceIntegrityRepair', {
+                            jurisdiction: jKey,
+                            layer,
+                            topic_key: topics[i]
+                        });
+                        if (r && r.repaired) replaced++;
+                        else unchanged++;
+                    } catch (e) {
+                        unchanged++;
+                    }
+                }
+                if (status) {
+                    status.innerHTML = escapeHtml(replaced + ' replaced, ' + unchanged + ' left as they were.') +
+                        ' <a href="#" onclick="_runSourceIntegrityCheck(\'' + jKey + '\');return false;">Check again</a>';
+                }
+            } finally {
+                state.integrityRepairRunning = false;
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        // Free first, paid only on a second press. Re-reading the proof already on file costs
+        // nothing and finishes the job for any state that has some, so spending is never the
+        // opening move, and the cost is stated before it is authorised.
+        async function _runConfirmJurisdictionActs(jKey, withSearch = false) {
+            const safeId = _safeId(jKey);
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            if (state.confirmActsRunning) return;
+
+            if (withSearch && !confirm('This will search official sources for the passage in each act that says which associations it governs, using paid searches.\n\nNothing is deleted, and the acts on record are not changed.\n\nContinue?')) return;
+
+            state.confirmActsRunning = true;
+            const btn = document.getElementById('confirm-acts-' + safeId);
+            const status = document.getElementById('confirm-acts-status-' + safeId);
+            if (btn) btn.disabled = true;
+            if (status) {
+                status.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> ' +
+                    (withSearch ? 'Searching official sources. This takes a few minutes…' : 'Checking the proof already on file…');
+            }
+
+            try {
+                const r = await call('confirmJurisdictionActs', {
+                    jurisdiction: jKey,
+                    search: withSearch ? 1 : 0
+                });
+                let html = '<div class="' + (r && r.confirmed ? 'text-success' : 'text-muted') + '">' +
+                    escapeHtml(String((r && r.message) || '')) + '</div>';
+                ((r && r.reasons) || []).forEach(function(reason) {
+                    html += '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(String(reason)) + '</div>';
+                });
+                if (r && !r.confirmed && !withSearch) {
+                    html += '<div class="mt-1"><button type="button" class="btn btn-sm btn-outline-primary" ' +
+                        'onclick="_runConfirmJurisdictionActs(\'' + jKey + '\', true)">' +
+                        '<i class="fa fa-search"></i> Search official sources for the missing proof</button></div>';
+                }
+                if (status) status.innerHTML = html;
+                if (r && r.confirmed) _runSourceIntegrityCheck(jKey);
+            } catch (e) {
+                if (status) {
+                    status.innerHTML = '<div class="text-danger">The acts could not be confirmed: ' +
+                        escapeHtml(String((e && e.message) || e)) + '</div>';
+                }
+            } finally {
+                state.confirmActsRunning = false;
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function _runSourceIntegrityCheck(jKey) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const safeId = _safeId(jKey);
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            if (state.integrityRunning) return;
+            state.integrityRunning = true;
+
+            const btn = document.getElementById('integrity-check-' + safeId);
+            const pane = document.getElementById('integrity-result-' + safeId);
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin verify-spinner"></i> Checking…';
+            }
+
+            try {
+                const r = await call('sourceIntegrityCheck', {
+                    jurisdiction: jKey,
+                    layer
+                });
+                state.integrityResult = r || null;
+                if (pane) pane.innerHTML = _srcIntegrityHtml(state.integrityResult, jKey, safeId);
+            } catch (e) {
+                if (pane) pane.innerHTML = '<div class="mt-2 text-danger" style="font-size:0.85em">The check could not be completed: ' + escapeHtml(String((e && e.message) || e)) + '</div>';
+            } finally {
+                state.integrityRunning = false;
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa fa-clipboard-list"></i> Check saved sources for problems';
+                }
+            }
+        }
+
         async function _runCheckSourceLinks(jKey, options = {}) {
             const layer = document.getElementById('sourcesLayer').value;
             const safeId = _safeId(jKey);

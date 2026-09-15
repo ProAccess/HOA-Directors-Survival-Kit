@@ -2205,6 +2205,39 @@ function formatDuration(int $secs): string
 }
 
 /**
+ * Whether a URL points at an uncodified session law, enrolled bill or slip law.
+ *
+ * The discovery prompt already asks for codified law only, and asking is not enough: a us/or
+ * run returned ORS 94.580 cited to `.../lawsstatutes/2003orLaw0569ses.html`, a 2003 session
+ * law, and it was admitted because the section string does appear on that page. Session laws
+ * show the text as enacted in one year, so they neither reflect later amendments nor stop
+ * verifying — the check passes forever while the law moves on beneath it.
+ *
+ * Deliberately narrow. Oregon publishes CODIFIED statute under /bills_laws/ors/ too, so
+ * anything matching on 'bills_laws' alone would reject the correct pages along with the wrong
+ * ones.
+ */
+function sourceDiscoveryIsUncodifiedLawUrl(string $url): bool
+{
+    $patterns = [
+        // No \b before orLaw: the real URL reads 2003orLaw0569ses.html and digit-to-letter
+        // is not a word boundary, so an anchored pattern silently matches nothing.
+        '~orlaw\d+~i',              // Oregon session law file name
+        '~/lawsstatutes/~i',        // Oregon session law archive; codified ORS is /bills_laws/ors/
+        '~/bills?/~i',              // note: does NOT match Oregon's /bills_laws/ path segment
+        '~\benrolled\b~i',
+        '~session[-_]?laws?~i',
+        '~slip[-_]?law~i',
+        '~bill[-_]?text~i',
+        '~\bchaptered\b~i',
+    ];
+    foreach ($patterns as $pattern) {
+        if (preg_match($pattern, $url)) return true;
+    }
+    return false;
+}
+
+/**
  * One topic, end to end: search, then fetch and section-test each returned page until
  * one proves out. Returns a structured outcome (never throws) so a batch run can
  * aggregate results across jurisdictions without special-casing failures.
@@ -2352,6 +2385,16 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
                 'origin' => (string)$candidate['origin'],
                 'passed' => false,
                 'reason' => 'Source address is not secure (HTTPS required).',
+            ];
+            continue;
+        }
+
+        if (sourceDiscoveryIsUncodifiedLawUrl($url)) {
+            $base['candidates_tried'][] = [
+                'url' => $url,
+                'origin' => (string)$candidate['origin'],
+                'passed' => false,
+                'reason' => 'Page is a session law, enrolled bill or slip law rather than codified law in force.',
             ];
             continue;
         }
@@ -10697,6 +10740,171 @@ switch ($action) {
             ]);
         }
 
+        // Read-only and free: inspects what is already stored, with no page fetches and no AI, so
+        // unlike checkSourceLinks below it needs no chunking and returns in one request.
+    case 'sourceIntegrityCheck': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            require_once __DIR__ . '/source_integrity.php';
+            $findings = sourceIntegrityFindings($jKey, $layer);
+
+            // Repair searches one act at a time using the recorded act names, which is only
+            // allowed once those names have been confirmed. Offering the button anyway would
+            // promise an action that refuses every time it is pressed.
+            $canRepair = !empty(loadRegimeRegistry()[$jKey]['verified']);
+
+            // Grouped by problem so the operator reads one explanation rather than the same
+            // sentence repeated once per affected source.
+            $groups = [];
+            $counts = ['blocking' => 0, 'review' => 0, 'info' => 0];
+            foreach ($findings as $f) {
+                $code = (string)$f['code'];
+                if (!isset($groups[$code])) {
+                    $groups[$code] = [
+                        'code' => $code,
+                        'severity' => (string)$f['severity'],
+                        'label' => sourceIntegritySeverityLabel((string)$f['severity']),
+                        'detail' => (string)$f['detail'],
+                        'repair' => $canRepair
+                            ? (string)$f['repair']
+                            : 'Confirm this state\'s governing acts first, using the button above. Until then a fresh search cannot tell the acts apart.',
+                        'repairable' => $canRepair && in_array($code, sourceIntegrityRepairableCodes(), true),
+                        'topics' => [],
+                        'count' => 0,
+                        'examples' => [],
+                    ];
+                }
+                foreach (array_filter(array_map('trim', explode(',', (string)$f['topic_key']))) as $t) {
+                    if (!in_array($t, $groups[$code]['topics'], true)) $groups[$code]['topics'][] = $t;
+                }
+                $groups[$code]['count']++;
+                if (count($groups[$code]['examples']) < 5) {
+                    $example = (string)($f['citation'] !== '' ? $f['citation'] : $f['url']);
+                    if (!empty($f['acts'])) $example .= '  (' . implode(' and ', (array)$f['acts']) . ')';
+                    $groups[$code]['examples'][] = [
+                        'text' => $example,
+                        'source_index' => (int)($f['source_index'] ?? -1),
+                    ];
+                }
+                $counts[(string)$f['severity']] = ($counts[(string)$f['severity']] ?? 0) + 1;
+            }
+
+            jsonExit([
+                'ok' => true,
+                'jurisdiction' => $jKey,
+                'checked_at' => date('c'),
+                'counts' => $counts,
+                'total' => count($findings),
+                'acts_confirmed' => $canRepair,
+                // A repair searches once per governing act, so this is what turns a count of
+                // subjects into the number of searches the operator is about to pay for.
+                'search_passes' => count(discoveryRegimePasses($jKey)),
+                'groups' => array_values($groups),
+            ]);
+        }
+
+        // Confirms a state's governing acts without a person having to know what that means.
+        //
+        // The free half runs first and often finishes the job: confirmation is decided by
+        // re-reading the passage recorded for each act on its official page, which costs
+        // nothing. Only when nothing has been recorded yet does the paid half run, and only
+        // when the caller asked for it.
+        //
+        // The search half runs the bootstrap utility as a command rather than reimplementing
+        // it: that utility is the tested path for spending money on this question, and it
+        // writes its own results, so a request that dies mid-search still keeps what was found.
+    case 'confirmJurisdictionActs': {
+            requireLegalMaint();
+            requireSystemLegalMaint();
+            $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            $allowSearch = !empty($params['search']);
+
+            require_once __DIR__ . '/regime_registry.php';
+
+            $result = regimeRatifyFromEvidence($jKey, true);
+            $searched = false;
+            $searchLog = '';
+
+            if ($result['outcome'] === 'blocked' && $allowSearch) {
+                $command = escapeshellarg((string)PHP_CLI_BIN)
+                    . ' ' . escapeshellarg(__DIR__ . '/bootstrap_jurisdiction_regimes.php')
+                    . ' ' . escapeshellarg('--jurisdiction=' . $jKey)
+                    . ' --apply 2>&1';
+                $searchLog = (string)@shell_exec($command);
+                $searched = true;
+                $result = regimeRatifyFromEvidence($jKey, true);
+            }
+
+            $confirmed = !empty(loadRegimeRegistry()[$jKey]['verified']);
+
+            if ($confirmed) {
+                $message = 'The acts governing this state are confirmed. Every recorded passage was found on the official page it cites'
+                    . ($searched ? ', after searching official sources for the missing ones.' : '.');
+            } elseif ($result['outcome'] === 'blocked' && !$allowSearch) {
+                $message = 'The acts could not be confirmed from what is on file. Searching official sources for the missing proof is the next step, and it uses paid searches.';
+            } else {
+                $message = 'The acts still could not be confirmed. Nothing was changed about them, and the reasons are listed below.';
+            }
+
+            appendAuditLog('confirmJurisdictionActs', [
+                'jurisdiction' => $jKey,
+                'outcome' => (string)$result['outcome'],
+                'confirmed' => $confirmed,
+                'searched' => $searched,
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'jurisdiction' => $jKey,
+                'confirmed' => $confirmed,
+                'outcome' => (string)$result['outcome'],
+                'searched' => $searched,
+                'message' => $message,
+                'reasons' => array_values(array_unique((array)$result['blockers_plain'])),
+                'evidence_checked' => (int)$result['evidence_checked'],
+                'search_log' => $searched ? mb_substr(trim($searchLog), -4000) : '',
+            ]);
+        }
+
+        // Repairs ONE subject per request so the caller can show progress and so a long run cannot
+        // exceed the request limit. Spends money: one search per governing act.
+    case 'sourceIntegrityRepair': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            $topicKey = trim((string)($params['topic_key'] ?? ''));
+            if (!$jKey || $topicKey === '') jsonExit(['error' => 'Missing jurisdiction or subject.'], 400);
+
+            require_once __DIR__ . '/source_integrity.php';
+
+            $policy = sourceDiscoveryPolicy();
+            $client = makeConfiguredAiClient('', (int)$policy['web_search_timeout_secs']);
+            $result = sourceIntegrityRepairTopic($client, $jKey, $layer, $topicKey, true);
+
+            appendAuditLog('sourceIntegrityRepair', [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'topic_key' => $topicKey,
+                'repaired' => (bool)$result['repaired'],
+                'added' => $result['added'],
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'jurisdiction' => $jKey,
+                'topic_key' => $topicKey,
+                'repaired' => (bool)$result['repaired'],
+                'added' => $result['added'],
+                'detail' => (string)$result['detail'],
+            ]);
+        }
+
     case 'checkSourceLinks': {
             requireLegalMaint();
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
@@ -11191,7 +11399,16 @@ switch ($action) {
             $spentInputTokens = 0;
             $spentOutputTokens = 0;
             $spentSearches = 0;
-            $totalRequested = count($jurisdictionKeys) * count($topics);
+            // Loaded here rather than at the top of the file: regime_registry.php requires
+            // legal_maint.php, so a top-level include would be circular.
+            require_once __DIR__ . '/regime_registry.php';
+
+            // Counts passes, not topics: a ratified parallel jurisdiction searches once per
+            // declared act, so counting topics alone would report progress past 100%.
+            $totalRequested = 0;
+            foreach (array_keys($jurisdictionKeys) as $countKey) {
+                $totalRequested += count($topics) * count(discoveryRegimePasses((string)$countKey));
+            }
             $jurisdictionTotal = count($jurisdictionKeys);
             $jurisdictionPosition = 0;
             $topicIndex = 0;
@@ -11253,8 +11470,11 @@ switch ($action) {
                     $reportDiscoveryProgress();
 
                     // Retrieval-grounded discovery: search official sources, then admit only
-                    // a page that demonstrably contains the cited section.
-                    {
+                    // a page that demonstrably contains the cited section. One pass per
+                    // declared act, so a parallel-regime state gets a source for each.
+                    foreach (discoveryRegimePasses($jKey) as $regime) {
+                        $regimeKey = (string)($regime['key'] ?? '');
+                        $regimeNote = $regimeKey === '' ? '' : ' [' . $regimeKey . ']';
                         $baseOutcome = [
                             'jurisdiction' => $jKey,
                             'topic_key' => $topicLabel,
@@ -11262,7 +11482,7 @@ switch ($action) {
 
                         $position = 'Jurisdiction ' . $jurisdictionPosition . ' of ' . $jurisdictionTotal
                             . ' (' . (string)($jurisdiction['label'] ?? $jKey) . '), topic '
-                            . ($topicIndex + 1) . ' of ' . count($topics) . ' — ' . $topicLabel;
+                            . ($topicIndex + 1) . ' of ' . count($topics) . ' — ' . $topicLabel . $regimeNote;
 
                         $reportDiscoveryProgress('Searching official sources. ' . $position . '.');
                         $found = discoverSourceForTopic(
@@ -11271,7 +11491,8 @@ switch ($action) {
                             $topic,
                             $jKey,
                             $layer,
-                            loadRulesJson($jKey, $layer)
+                            loadRulesJson($jKey, $layer),
+                            $regime
                         );
 
                         $status = (string)$found['status'];
@@ -11305,7 +11526,6 @@ switch ($action) {
 
                         $outcomes[] = array_merge($baseOutcome, $found);
                         $processed++;
-                        continue;
                     }
                 }
             }

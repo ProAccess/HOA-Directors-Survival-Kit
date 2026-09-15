@@ -279,7 +279,7 @@ while (!$stopRequested) {
     $topic = $topicCache[$topicKey];
 
     $progress = discoveryRunProgress($runId);
-    printf("[%s] %s  %-38s  (%d%% — %s — %s)\n", $workerId, $jKey, $topicKey, $progress['percent'], $progress['position'], $progress['approx_cost']);
+    printf("[%s] %s  %-38s%s  (%d%% — %s — %s)\n", $workerId, $jKey, $topicKey, ($item['regime'] ?? '') !== '' ? '  [' . $item['regime'] . ']' : '', $progress['percent'], $progress['position'], $progress['approx_cost']);
 
     if ($topic === null) {
         completeDiscoveryItem($runId, (int)$item['index'], [

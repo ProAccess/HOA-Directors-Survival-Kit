@@ -37,7 +37,7 @@ if ($default_timezone !== '') {
 
 // --- External binary paths (env-overridable for production/Docker; MAMP/Homebrew paths as fallback) ---
 // Resolution order: explicit env var -> `command -v` on PATH -> known install locations.
-// Set R_BIN/PANDOC_BIN/RSVG_BIN/GS_BIN in .env to override on hosts where none of this applies.
+// Set R_BIN/PANDOC_BIN/RSVG_BIN/GS_BIN/PHP_CLI_BIN in .env to override on hosts where none of this applies.
 function resolveExternalBinary(string $envVar, string $binaryName, array $fallbackPaths): string
 {
     $envVal = trim((string)(getenv($envVar) ?: ''));
@@ -70,6 +70,16 @@ if (!defined('RSVG_BIN')) {
 }
 if (!defined('GS_BIN')) {
     define('GS_BIN', resolveExternalBinary('GS_BIN', 'gs', ['/opt/homebrew/bin/gs', '/usr/local/bin/gs', '/usr/bin/gs']));
+}
+// PHP_BINARY points at the web server under Apache/FPM, so a command-line PHP has to be found
+// the same way as any other external tool.
+if (!defined('PHP_CLI_BIN')) {
+    define('PHP_CLI_BIN', resolveExternalBinary('PHP_CLI_BIN', 'php', [
+        '/Applications/MAMP/bin/php/php8.4.17/bin/php',
+        '/usr/local/bin/php',
+        '/opt/homebrew/bin/php',
+        '/usr/bin/php',
+    ]));
 }
 
 // --- Protocol/hostname resolution (env-overridable for production) ---
