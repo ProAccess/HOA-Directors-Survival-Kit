@@ -859,6 +859,86 @@ The general rule is worth stating plainly, because it generalises past this subs
 
 A related invariant applies to jurisdiction metadata: the `last_verified` stamp in `rules.json` must not lag the newest `last_verified` among its own sources. A jurisdiction claiming to be verified earlier than the evidence it rests on will misreport review scheduling.
 
+## Chapter 12: Source Health, Repair Boundaries, And Trust Provenance
+
+This chapter covers the passive health snapshot surfaced in the Review table, the split between the two repair mechanisms operators can trigger from the Sources tab, when a defective source is rejected rather than repaired, and two traps found while building this: one where an act-spanning citation was flagged as a defect it is not, and one where a stored "link checked OK" status turned out to prove nothing about the link itself.
+
+### 12.1 The Health Column Is A Snapshot, Not A Check
+
+Three per-source operations exist and must not be conflated, because they differ in cost and in what they prove:
+
+| Operation | Cost | What it proves |
+| --- | --- | --- |
+| Integrity check (`sourceIntegrityFindings()`) | Free, offline | Structural defects already visible in stored data: bad URLs, act-spanning or act-unrecorded citations, unmatched citations |
+| Link screening (`checkSourceLinks`) | Free, but fetches every page | Whether the cited section is still displayed today |
+| Relevance verification | Free, deterministic (section 11.12) | Whether a source is tagged or scored against a topic |
+
+`sourceHealthSummary()` (`docs_factory/utilities/source_health.php`) does none of these itself. It reads whatever the three checks have already recorded — `link_status` on each source, the last relevance run's header, and a fresh (free) integrity pass — and reports it as a single per-jurisdiction rollup for the Review table's Health column. Running it never changes anything on disk; it can go stale the moment a source is added or a page changes, and its only guarantee is that it reflects the most recent check of each kind that was actually run.
+
+The Health pill's number is the count of sources affected by the **worst-severity** finding, not the number of finding categories. An earlier version showed category count and reported "1" for a jurisdiction where 17 sources needed review — a smaller number for a larger problem. A trailing `+` marks that lower-severity findings also exist, kept out of the headline number so it never collapses two facts into one.
+
+### 12.2 Source Provenance: Legacy Sources Are Not Verified Sources
+
+`sourceHasReliableProvenance()` classifies a source as reliable only when it carries `discovered_at` or `topic_discovery` — i.e., it was admitted by a discovery pass that checked its origin. Measured 2026-09-15: 86 of 240 stored sources (36 percent) carry neither field. Most still check out — 65 of the 86 hold a current `link_status: ok` — so the right response is a trust tier, not a purge: a legacy source's link can be perfectly healthy while its provenance (was the right body of law chosen, was the topic match checked) was never established by anything this system can verify after the fact.
+
+This tier gates two things:
+
+1. **The discovery skip-gate.** A fresh "Search for Official Sources" run skips a topic already covered by a *reliable* source, since re-searching only spends money to relearn what is already known. A legacy source does not qualify for the skip — it is searched again like an uncovered topic, because its origin was never checked and leaving it unexamined would let a suspect citation sit unexamined indefinitely. An explicit override (`force_research`) exists for an operator who wants a second opinion even on a reliable source.
+2. **The "Already listed" label.** A topic already covered by a reliable source reads "Already listed." A topic covered only by a legacy source reads "Listed (unverified origin)" in a distinct color, so a legacy source's presence is never mistaken for a vetted one.
+
+### 12.3 Repair Is Two Independent Mechanisms
+
+`sourceIntegrityRepairableCodes()` and `sourceIntegrityFreeRepairableCodes()` in `docs_factory/utilities/source_integrity.php` gate two mechanisms that must not be merged:
+
+| Mechanism | Codes | Gate | Cost |
+| --- | --- | --- | --- |
+| `sourceIntegrityRepairTopic()` — AI search, once per governing act | `uncodified_url`, `insecure_url`, `act_not_recorded`, `citation_unmatched` | Requires the jurisdiction's regime entry `verified` | Paid |
+| `sourceIntegrityRebuildContentsPageLinks()` — deterministic URL rewrite from the citation | `url_is_contents_page` | None | Free |
+
+`url_is_contents_page` was originally placed in the AI-search list. That was wrong in a way that produced a visibly wrong instruction: every group's "what to do" text is overridden to "Confirm this state's governing acts first" whenever a code sits in the AI-search list and the acts are not yet confirmed, regardless of whether *that* code's own repair depends on the acts at all. A landing-page link has nothing to do with which act governs a topic, and rebuilding it needs no act confirmation — so an unconfirmed jurisdiction was telling operators to solve a link-quality problem by confirming legal authority, which does nothing for it. The fix was to give the free mechanism its own list, checked independently by the frontend before the AI-repair gate is even considered.
+
+### 12.4 Rejection Is Not Deletion, And Is Distinct From The Chapter 11 "Never Delete" Rule
+
+Section 11.1's rule against deleting a source and re-searching is about a specific, measured failure: deleting Oregon's only source for a topic and re-searching returned a materially worse replacement, leaving the topic with **no** authority at all — a silent gap, which this subsystem treats as worse than a flagged defect.
+
+Source rejection is a different action with a different safety property. When the AI-search repair has been genuinely attempted for a citation-level defect and confirms no replacement, `sourceIntegrityRejectUnrepairable()` sets the same `admission_status: rejected` the reviewer's own manual "Reject this entire source" control already sets. The record, its citation, and the reason stay on disk; a badge marks it Rejected; one click restores it. Nothing is silent, and nothing is gone — only its use as authority stops, and generation falls back to the resolver chain for that topic instead of citing a source proven wrong.
+
+`sourceIntegrityCitationLevelCodes()` intentionally holds only `uncodified_url`, `insecure_url`, and `citation_unmatched` — defects that are properties of the citation or the document type, wrong for every subject the source covers. `act_not_recorded` is deliberately excluded: it means one subject was searched without naming an act, which says nothing about whether the citation itself is sound, and rejecting the whole source over it would discard good subject mappings for a bookkeeping gap. `citation_spans_acts` is excluded for the reason in the next section.
+
+### 12.5 One Act Can Govern Several Association Types: `citation_spans_acts` Is Informational
+
+A finding once reported "this citation covers more than one of the state's governing acts, so it cannot be matched to a single kind of association" as a defect. The inference is false in general, proven by the jurisdiction registry's own data: California declares a single act, `common_interest` (Davis-Stirling), whose `covers_association_types` lists condominium, planned_community, and cooperative together. Act count does not determine association type, so a citation naming two acts is not evidence of ambiguity — for the jurisdictions that do declare several acts, `covers_association_types` is not even recorded, so the original claim had no data behind it in either direction.
+
+The check is now `info` severity: it reports the fact (a citation names sections from more than one act) without implying a defect, because nothing downstream selects sources by act — selection is by `topic_keys` — and a citation naming both acts a subject is governed under is usually the fuller answer, not a mistake.
+
+This check is also unrelated to section 12.6 despite sitting next to it in code. Confirmed by testing already-rebuilt Alabama sources with proper section-specific deep links: they still span acts, because the citation text itself bundles both with "see also," independent of what the URL resolves to. Reading the URL and reading the citation text are two different, independent checks; an earlier comment in the code claimed one explained the other, and it was wrong.
+
+### 12.6 Detecting Table-Of-Contents Links, And Why A Stored `ok` Can Still Be Misleading
+
+`sourceUrlIsContentsPage()` flags a URL when the citation names a section but the URL identifies none — but a stored `link_status: ok` does not automatically disprove the guess, because of how content verification actually works for some hosts.
+
+`fetchSourceExcerptForRecommendation()` checks `sourceContentFetchers()` (`docs_factory/utilities/legal_maint.php`) before reading a page at all. When a host is registered there, it calls a specialized, citation-keyed fetch — for Alabama, a direct GraphQL request to the legislature's own API — and never touches the stored URL if that succeeds. Measured directly: fetching Alabama's stored landing page with curl returns 59,401 bytes of Next.js shell and **zero** bytes of statute text, yet every citation checked against it scored `ok`, because the specialized fetcher supplied the real text through a side channel the stored link plays no part in. A person who opens that link sees only the landing page.
+
+The rule that follows: `link_status: ok` is trusted as evidence the *stored link itself* displays the content only when the host has no specialized content fetcher (`sourceUrlUsesSpecializedContentFetcher()`). For a host on that list, `ok` proves the citation is real and findable somewhere, not that the link is good. A host with no specialized fetcher — Nevada's PDF manual is the control case — has no such side channel, so its `ok` genuinely came from reading the fetched page, and is trusted.
+
+### 12.7 Deferred Findings: When "Confirm The Acts" Stops Being A Real Instruction
+
+Several findings can only be repaired once a jurisdiction's governing acts are confirmed (`verified: true` in the regime registry). That instruction is a real next step only while confirming the acts is still worth attempting. Once a paid search has already been run (`bootstrap.generated_on` present on the registry entry) and the acts are still not confirmed, repeating the same instruction asks the operator to fix a stuck finding using a step already shown not to work.
+
+Such findings are moved out of the counted, headline "N kind(s) of problem found" line into a separate, uncounted, unlabeled-as-urgent section — collapsed, titled by count, with its own explanation of why nothing is offered — rather than either staying in the alarming list or being hidden entirely. The subsystem's long-standing rule (11.3, 12.4) is that a flagged, visible item is safer than a silent one; a permanently unresolvable item wearing the same badge as an actionable one is a different failure of the same kind, misrepresenting urgency rather than existence.
+
+A manual "an attorney has confirmed this" override was built as the completion path for this state, then deliberately removed. This application's operating premise is that an admin runs it without routine attorney involvement, and every generated document already carries a mandatory attorney-review instruction before use — so a rubber-stamp control asserting legal confirmation, recorded only as an admin's own click, misrepresented what had actually been established. If a future need for a genuine human-confirmation path arises, it should capture who confirmed the acts and how, not merely that a button was pressed — this was a considered removal, not an oversight, and should not be silently reintroduced.
+
+### 12.8 Stale Async Poll Callbacks Can Overwrite A Finished Result
+
+Any status line fed by `setInterval` polling a server-side progress file has a race that `clearInterval()` alone does not close: it stops *future* ticks, but a tick already suspended on its own `await` will still resolve and repaint the DOM after the main operation's own result has been shown. The visible symptom is a spinner and a stale "in progress" message that never clears, because no later tick exists to correct it.
+
+The fix is a boolean guard (e.g. `progressStopped`) set in the main operation's `finally` block, checked immediately after the poll's own `await` resolves, before that callback touches the DOM. This is distinct from the timing bug in 11.9's "processed" counter — this one is about a callback executing after its result is no longer wanted, not about the number reported inside it. Both the confirm-acts flow and the source-discovery search in `pages/admin_legal_packages.php` had this race; both needed the same guard.
+
+### 12.9 PHP Does Not Allow Reference Assignment Inside A Ternary
+
+`$bucket = $cond ? &$a : &$b;` is a syntax error, not a warning. A conditional choice of which array to append to and read from must be written as an `if`/`else` that performs the reference assignment (`$bucket = &$a;`) on each branch separately.
+
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 
 Use this checklist for PR review and release readiness. If any item fails, stop and fix before merge.
@@ -930,6 +1010,15 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 + Every switch in `$source_discovery_policy` has a reader on the live path (section 11.10).
 + `verify_topic_match` still flags rather than rejects, and records `topic_match` on admitted sources (section 11.11).
 + Check-run invalidation clears the run header, not only the records, and `last_source_index` cannot survive a corpus change (section 11.13).
+
+13. Source Health And Repair Integrity
+
++ `url_is_contents_page` remains in `sourceIntegrityFreeRepairableCodes()`, not `sourceIntegrityRepairableCodes()` — its fix does not depend on regime confirmation (section 12.3).
++ A new citation-level defect code is added to `sourceIntegrityCitationLevelCodes()` only if it is wrong for every subject the source covers; per-subject defects (like `act_not_recorded`) must not condemn the whole source (section 12.4).
++ Any new stored source field (e.g. `admission_rejected_reason`) is added to `loadRulesJsonFromBase()` in the same change (same trap as section 11.8, item 3).
++ A host added to `sourceContentFetchers()` is also covered by `sourceUrlUsesSpecializedContentFetcher()`, so a side-channel `ok` cannot be read as proof the stored link displays content (section 12.6).
++ A finding whose only repair depends on regime confirmation is deferred out of the counted "problems" list only after a real search has already been attempted for that jurisdiction, never merely because confirmation has not been tried yet (section 12.7).
++ Any new `setInterval` progress poll checks a stop flag immediately after its own `await`, not only via `clearInterval()`, before writing to the DOM (section 12.8).
 
 ## Companion References
 

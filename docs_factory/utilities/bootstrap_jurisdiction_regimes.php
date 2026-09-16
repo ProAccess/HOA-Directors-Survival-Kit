@@ -362,11 +362,13 @@ function bootstrapDiscoverOfficialDomain($client, array $jurisdiction, array $po
     return ['domain' => $domain, 'detail' => 'confirmed readable', 'searches' => (int)($result['web_search_requests'] ?? 0)];
 }
 
-$options = ['jurisdiction' => '', 'model' => null, 'types' => [], 'apply' => false, 'showPrompts' => false];
+$options = ['jurisdiction' => '', 'model' => null, 'types' => [], 'apply' => false, 'showPrompts' => false, 'progressId' => '', 'uid' => 0];
 foreach (array_slice($argv, 1) as $arg) {
     if (str_starts_with($arg, '--jurisdiction=')) $options['jurisdiction'] = trim(substr($arg, 15));
     if (str_starts_with($arg, '--model=')) $options['model'] = trim(substr($arg, 8));
     if (str_starts_with($arg, '--types=')) $options['types'] = array_values(array_filter(array_map('trim', explode(',', substr($arg, 8)))));
+    if (str_starts_with($arg, '--progress-id=')) $options['progressId'] = preg_replace('/[^a-zA-Z0-9_\-]/', '', substr($arg, 14));
+    if (str_starts_with($arg, '--uid=')) $options['uid'] = (int)substr($arg, 6);
     if ($arg === '--apply') $options['apply'] = true;
     if ($arg === '--force-structure') $options['forceStructure'] = true;
     if ($arg === '--show-prompts') $options['showPrompts'] = true;
@@ -412,6 +414,21 @@ if ($options['showPrompts']) {
 $policy = sourceDiscoveryPolicy();
 $client = makeConfiguredAiClient($options['model'], (int)$policy['web_search_timeout_secs']);
 
+// Optional: lets a caller (confirmJurisdictionActs) poll the same progress file the
+// interactive source search already uses, instead of the browser staring at a static
+// "this takes a few minutes" message for the whole run.
+$reportBootstrapProgress = static function (string $activity, int $processed) use (&$options, &$probes): void {
+    if ($options['progressId'] === '') return;
+    saveSourceDiscoveryProgress($options['progressId'], [
+        'status' => 'running',
+        'jurisdiction' => $options['jurisdiction'],
+        'topic_key' => 'governing acts',
+        'processed' => $processed,
+        'total' => count($probes),
+        'activity' => $activity,
+    ], $options['uid']);
+};
+
 $findings = [];
 $searches = 0;
 // First URL in this run whose page was actually read, kept as a shape for probes that name a
@@ -420,6 +437,7 @@ $urlTemplate = null;
 
 if (!$domains) {
     fwrite(STDERR, "official domain     ... ");
+    $reportBootstrapProgress('Finding the state\'s official legislature website…', 0);
     $discovered = bootstrapDiscoverOfficialDomain($client, $jurisdiction, $policy);
     $searches += (int)($discovered['searches'] ?? 0);
     if ($discovered['domain'] !== '') {
@@ -432,6 +450,11 @@ if (!$domains) {
 
 foreach ($probes as $typeKey => $probe) {
     fwrite(STDERR, sprintf('%-20s ... ', $typeKey));
+    // count($findings) is how many probes have already FINISHED, so the one about to run is
+    // the next position past that - reporting the raw count here would read one behind the
+    // probe actually named in the same message (the exact mismatch fixed elsewhere for the
+    // interactive source search's own progress counter).
+    $reportBootstrapProgress('Searching for the act governing ' . (string)($probe['label'] ?? $typeKey) . '…', count($findings) + 1);
 
     [$system, $user] = bootstrapPrompt($jurisdiction, $probe, $domains);
 
@@ -563,6 +586,8 @@ foreach ($probes as $typeKey => $probe) {
     fwrite(STDERR, strtoupper((string)$finding['status']) . "\n");
     $findings[] = $finding;
 }
+
+$reportBootstrapProgress('Finished searching. Checking what was found against official pages…', count($findings));
 
 echo "\n" . str_repeat('=', 78) . "\n";
 printf("BOOTSTRAP PROPOSAL for %s  (%d web searches)\n", $jKey, $searches);

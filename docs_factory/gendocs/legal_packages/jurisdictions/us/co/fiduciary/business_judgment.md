@@ -1,9 +1,0 @@
-The business judgment rule protects directors who decide carefully, not directors who decide casually. A director who acts in good faith, in what he or she reasonably believes to be the association's best interests, and after reasonable inquiry is generally shielded from personal liability for a decision that later proves wrong.
-
-Notice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning stands on solid ground even if the roof still fails early. A board that settles the same question in a hallway conversation has no record to point to.
-
-The protection has boundaries. It does not cover acts outside our authority, decisions made despite an undisclosed conflict of interest, disregard of our governing documents or a statute, or inaction in the face of a known hazard. Nor does it protect a decision no informed board could reasonably have reached.
-
-Our working rule: before a consequential vote, ask what a careful board would want to know, obtain it, and record in the minutes what we relied on — the report, the bids, the professional opinion, the alternatives considered. Disclose conflicts before discussion and note any recusal.
-
-Colorado's Common Interest Ownership Act, at C.R.S. § 38-33.3-303, addresses the standard of care that applies to executive board members and the handling of board conflicts of interest. Because that standard, and the deference courts extend to association boards, is a legal question, our counsel should confirm how it applies to a particular decision before we rely on it.

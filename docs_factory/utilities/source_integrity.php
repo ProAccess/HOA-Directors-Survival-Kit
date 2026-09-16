@@ -16,6 +16,16 @@
  * verify it, and retire the old record only once the new one proves out. Nothing here
  * deletes anything.
  *
+ * REJECTION IS NOT DELETION EITHER, and it is the right end state once repair has genuinely
+ * failed. The Oregon lesson above is about a SILENT gap; a rejected source is not silent - it
+ * keeps its record, shows a "Rejected" badge, and can be restored in one click. What it stops
+ * doing is presenting a citation as this jurisdiction's authority when the citation may be the
+ * wrong body of law. That matters because the whole product assumes no attorney is involved in
+ * running it: every document generated is already marked as requiring attorney review before
+ * use, so the realistic choice is not "wrong citation vs. attorney scrutiny", it is "wrong
+ * citation presented as law vs. honest general guidance". General guidance is the safer of the
+ * two. See sourceIntegrityCitationLevelCodes().
+ *
  * Severity:
  *   blocking  the source should not be relied on for drafting until it is replaced
  *   review    usable, but a person should look at it
@@ -98,14 +108,54 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
             );
         }
 
-        // Only meaningful where more than one act governs: elsewhere there is nothing to confuse.
-        if ($isParallel && count($matched) > 1) {
+        // Unrelated to the act-spanning note below, despite sitting next to it: this reads the
+        // URL, that reads the citation text, and neither depends on the other. Confirmed
+        // 2026-09-15 - us/al sources with an already-rebuilt, section-specific deep link
+        // (?section=35-8A-315) still name sections from more than one act, because the
+        // CITATION ITSELF bundles both with "see also", regardless of what the link points at.
+        // An earlier version of this comment claimed the link explained the bundling; it did
+        // not, and the claim was never checked before it was written.
+        //
+        // A stored 'link_status: ok' is trusted as proof the LINK is fine only when nothing
+        // fetched that content through a side channel. For a host with a specialized content
+        // fetcher (see sourceUrlUsesSpecializedContentFetcher()), 'ok' can mean a citation-keyed
+        // API call succeeded while the stored URL itself was never read at all - confirmed
+        // 2026-09-15 by fetching Alabama's raw landing page directly: 59KB of Table-of-Contents
+        // shell with zero bytes of statute text, despite every citation against it scoring 'ok'.
+        // A person who clicks that link would see exactly that shell, so it is reported here
+        // regardless of 'ok'. A host with no specialized fetcher (e.g. Nevada's PDF manual) has
+        // no such side channel - its 'ok' came from actually reading the page - and is trusted.
+        $verifiedViaOwnPage = (string)($source['link_status'] ?? '') === 'ok' && !sourceUrlUsesSpecializedContentFetcher($url);
+        if ($url !== '' && $citation !== '' && !$verifiedViaOwnPage && sourceUrlIsContentsPage($url, $citation)) {
+            $usesSpecialFetcher = sourceUrlUsesSpecializedContentFetcher($url);
             $add(
                 'review',
+                'url_is_contents_page',
+                implode(', ', $topicKeys),
+                $usesSpecialFetcher
+                    ? 'The link goes to the code\'s contents or landing page, not to the section this citation names. A person clicking it sees only the landing page - the correct text is fetched separately through this site\'s own API, which the stored link does not reflect.'
+                    : 'The link looks like it goes to the code\'s contents or landing page rather than the section this citation names, and it has not been screened to confirm otherwise.',
+                $usesSpecialFetcher
+                    ? 'Rebuild this link so it points at the section directly, for anyone who opens it by hand.'
+                    : 'Screen this source\'s page to check whether it actually displays the cited section before assuming the link needs rebuilding.'
+            );
+        }
+
+        // Information only, deliberately. This was once reported as a defect on the reasoning
+        // that one act implies one kind of association - which is false. California declares a
+        // single act (Davis-Stirling) that covers condominiums, planned communities and
+        // cooperatives alike, so act count says nothing about association type; and the states
+        // that DO declare several acts have no covers_association_types recorded, so the claim
+        // had no data behind it either. Nothing downstream selects sources by act in any case
+        // (selection is by topic_keys), so a citation naming both acts is usually fuller
+        // coverage than one naming a single act - the opposite of a fault.
+        if ($isParallel && count($matched) > 1) {
+            $add(
+                'info',
                 'citation_spans_acts',
                 implode(', ', $topicKeys),
-                'Each citation below covers more than one of the state\'s governing acts, so it cannot be matched to a single kind of association.',
-                'Search again for these subjects; each act is now searched separately.',
+                'This citation names sections from more than one of the state\'s acts. Where a subject is governed separately for each kind of association, citing both is usually the fuller answer rather than a mistake.',
+                'No action needed unless the cited sections actually conflict; if they do, record a separate source for each act.',
                 $matched
             );
         }
@@ -116,7 +166,7 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
                 'citation_unmatched',
                 implode(', ', $topicKeys),
                 'This citation does not fall under any act recorded for this state, so it may be the wrong body of law.',
-                'Check the citation, or check that the state\'s acts are recorded correctly.'
+                'Search again for this subject; the current source is kept unless a verified replacement is found.'
             );
         }
 
@@ -172,7 +222,36 @@ function sourceIntegritySeverityLabel(string $severity): string
 /** Defects a fresh search can fix. The rest need a person, and saying so is the honest answer. */
 function sourceIntegrityRepairableCodes(): array
 {
-    return ['uncodified_url', 'insecure_url', 'citation_spans_acts', 'act_not_recorded'];
+    return ['uncodified_url', 'insecure_url', 'act_not_recorded', 'citation_unmatched'];
+}
+
+/**
+ * Defects a free, offline link rebuild can fix - a different, unrelated mechanism from
+ * sourceIntegrityRepairableCodes() above. url_is_contents_page must NOT be in that list: its
+ * fix is sourceIntegrityRebuildContentsPageLinks(), which does not touch acts confirmation at
+ * all, and including it there made this group show "Confirm this state's governing acts
+ * first" - wrong, since rebuilding the link needs no such thing and is available right now.
+ */
+function sourceIntegrityFreeRepairableCodes(): array
+{
+    return ['url_is_contents_page'];
+}
+
+/**
+ * Defects that condemn the SOURCE itself: the citation points at no act this state records, or
+ * the page behind it is the wrong kind of document. Either way the fault applies to every
+ * subject the source covers, so a failed repair justifies rejecting the whole record.
+ *
+ * citation_spans_acts is deliberately absent - see the note at that finding. A citation naming
+ * two acts is usually fuller coverage, not a fault, and rejecting on it would have stripped
+ * Alabama of authority for eight subjects over a non-problem.
+ *
+ * act_not_recorded is absent too: it means one subject was searched without naming an act,
+ * which says nothing about whether the citation itself is sound.
+ */
+function sourceIntegrityCitationLevelCodes(): array
+{
+    return ['uncodified_url', 'insecure_url', 'citation_unmatched'];
 }
 
 /**
@@ -224,18 +303,131 @@ function sourceIntegrityRepairTopic($client, string $jKey, string $layer, string
     }
 
     if (!$added) {
+        $rejected = sourceIntegrityRejectUnrepairable($jKey, $layer, $topicKey);
         return [
             'repaired' => false,
             'added' => [],
-            'detail' => 'No replacement could be confirmed on an official page, so the current source has been left in place.',
+            'rejected' => $rejected,
+            'detail' => $rejected
+                ? 'No replacement could be confirmed on an official page, so ' . count($rejected) . ' source(s) whose citation could not be validated were rejected. They stay on file, marked Rejected, and can be restored; general guidance is used for their subjects meanwhile.'
+                : 'No replacement could be confirmed on an official page, so the current source has been left in place.',
         ];
     }
 
     return [
         'repaired' => true,
         'added' => $added,
+        'rejected' => [],
         'detail' => 'Confirmed ' . count($added) . ' replacement source(s). The previous source was left in place for review rather than deleted.',
     ];
+}
+
+/**
+ * Rejects sources whose own citation could not be validated, after a repair search has
+ * genuinely been tried and found nothing. Soft rejection only: this sets the same
+ * admission_status the reviewer's own "Reject this entire source" button sets, so the record,
+ * its badge and its one-click restore all behave exactly as a hand-rejected source does.
+ *
+ * @return array<int,array{index:int,citation:string,code:string}>
+ */
+function sourceIntegrityRejectUnrepairable(string $jKey, string $layer, string $topicKey): array
+{
+    $condemning = [];
+    foreach (sourceIntegrityFindings($jKey, $layer) as $f) {
+        if (!in_array((string)$f['code'], sourceIntegrityCitationLevelCodes(), true)) continue;
+        $findingTopics = array_filter(array_map('trim', explode(',', (string)$f['topic_key'])));
+        if (!in_array($topicKey, $findingTopics, true)) continue;
+        $condemning[(int)$f['source_index']] = $f;
+    }
+    if (!$condemning) return [];
+
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base === '') return [];
+    $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+
+    $rules = loadRulesJson($jKey, $layer);
+    $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+
+    $rejected = [];
+    foreach ($condemning as $sourceIndex => $f) {
+        if (!isset($sources[$sourceIndex]) || !is_array($sources[$sourceIndex])) continue;
+        if ((string)($sources[$sourceIndex]['admission_status'] ?? '') === 'rejected') continue;
+        $sources[$sourceIndex]['admission_status'] = 'rejected';
+        $sources[$sourceIndex]['admission_rejected_reason'] = (string)$f['detail']
+            . ' A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.';
+        $sources[$sourceIndex]['admission_rejected_at'] = date('c');
+        $rejected[] = [
+            'index' => $sourceIndex,
+            'citation' => (string)($sources[$sourceIndex]['citation'] ?? ''),
+            'code' => (string)$f['code'],
+        ];
+    }
+    if (!$rejected) return [];
+
+    $rules['sources'] = $sources;
+    if (@file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) return [];
+
+    return $rejected;
+}
+
+/**
+ * Rebuilds contents-page links into section-specific ones, using only the deterministic
+ * per-site patterns in sourceDiscoveryUrlSpecializers(). Free: no AI and no network.
+ *
+ * The rebuilt URL is NOT proven correct - several statute sites answer 200 for any deep-link
+ * value - so every page-derived field is cleared rather than carried across. Those values
+ * described the contents page that was there before; leaving them attached would let a link
+ * that has never been fetched inherit a "checked" status from a different page.
+ *
+ * @return array{fixed:array<int,array{index:int,citation:string,url:string}>,unfixable:int}
+ */
+function sourceIntegrityRebuildContentsPageLinks(string $jKey, string $layer): array
+{
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base === '') return ['fixed' => [], 'unfixable' => 0];
+    $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+
+    $rules = loadRulesJson($jKey, $layer);
+    $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+
+    $fixed = [];
+    $unfixable = 0;
+
+    foreach ($sources as $i => $source) {
+        if (!is_array($source)) continue;
+        $citation = trim((string)($source['citation'] ?? ''));
+        // Alternate URLs are stored pipe-separated; only the primary is rebuilt, and the
+        // rest are carried through untouched.
+        $parts = explode('|', (string)($source['url'] ?? ''));
+        $primary = trim($parts[0] ?? '');
+        if ($primary === '' || $citation === '') continue;
+        if (!sourceUrlIsContentsPage($primary, $citation)) continue;
+
+        $rebuilt = sourceDiscoverySpecializeUrl($primary, $citation);
+        if ($rebuilt === $primary) {
+            $unfixable++;
+            continue;
+        }
+
+        $parts[0] = $rebuilt;
+        $sources[$i]['url'] = implode('|', $parts);
+        $sources[$i]['content_hash'] = '';
+        $sources[$i]['link_status'] = '';
+        $sources[$i]['link_status_detail'] = '';
+        $sources[$i]['link_checked_at'] = '';
+        $sources[$i]['link_content_hash'] = '';
+
+        $fixed[] = ['index' => $i, 'citation' => $citation, 'url' => $rebuilt];
+    }
+
+    if ($fixed) {
+        $rules['sources'] = $sources;
+        if (@file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+            return ['fixed' => [], 'unfixable' => $unfixable];
+        }
+    }
+
+    return ['fixed' => $fixed, 'unfixable' => $unfixable];
 }
 
 if (PHP_SAPI !== 'cli' || !isset($argv[0]) || realpath($argv[0]) !== __FILE__) {

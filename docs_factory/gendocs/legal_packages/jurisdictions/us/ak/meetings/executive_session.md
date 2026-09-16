@@ -1,9 +1,0 @@
-Executive session exists for a narrow set of subjects where open discussion would harm the association or a member: pending or anticipated litigation, contract negotiation, personnel matters, member discipline and enforcement hearings, and confidential member financial matters such as delinquencies and payment plans.
-
-That list is a limit, not a convenience. Closing the door on routine operations because the conversation is easier without members present is the most common misuse, and the one that most reliably damages a board's credibility. A chain of emails among directors that settles a question is not an executive session either — it is an unnoticed meeting, and it should be avoided.
-
-Follow the mechanics every time. Convene the executive session from an open meeting, state the general subject on the record without disclosing the confidential content, take up only that subject, and return to open session before taking any action. As a matter of good practice, final votes belong in open session, described in the minutes in terms that record the decision without exposing privileged or personal information.
-
-Keep what is said there confidential. A director who repeats executive session discussion undermines the very protection the session exists to provide, and can waive the association's attorney-client privilege on litigation matters.
-
-Alaska's Uniform Common Interest Ownership Act, AS 34.08.010–34.08.995, supplies the statutory framework for our meetings and records. Before closing any meeting, confirm the permitted subjects and the notice and minute requirements under that Act, and read them together with our {docs_abbrev} and bylaws, which may impose stricter limits than the statute does.

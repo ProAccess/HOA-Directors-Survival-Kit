@@ -1,9 +1,0 @@
-A fine is enforceable only if the groundwork exists first. Adopt a written schedule of monetary penalties by board resolution, distribute it to members before enforcing under it, and keep it current. A penalty imposed under a schedule members never received is vulnerable from the outset, and the recordkeeping burden of proving distribution falls on us.
-
-Build the schedule around violations we actually enforce. State the amount or range for each, and say plainly whether penalties escalate for continuing or repeated violations. Vague categories produce arguments about whether a particular fine was authorized; specific ones prevent them.
-
-Pair the schedule with due process. Before levying a fine, give the owner written notice of the alleged violation, a reasonable chance to cure where a cure is possible, and an opportunity to be heard by the board. Record the decision and the amount in the minutes. A schedule without a hearing procedure invites the argument that the fine was arbitrary.
-
-Keep fines separate from our common expense budgeting. Under the Alaska Uniform Common Interest Ownership Act, the executive board adopts a proposed budget subject to unit owner ratification, and common expense assessments are levied under that budget (AS 34.08.330(b); AS 34.08.470; see also AS 34.08.590). Fines are not budgeted common expenses, so we should not count anticipated fine revenue toward operations. Before posting an unpaid fine to an owner's ledger as an assessment, or asserting a lien or foreclosure remedy for it, confirm with counsel that our {docs_abbrev} and Alaska law permit collection on that footing. Boards are regularly surprised on this point, and our collection policy should say clearly how unpaid fines are pursued.
-
-Revise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case.

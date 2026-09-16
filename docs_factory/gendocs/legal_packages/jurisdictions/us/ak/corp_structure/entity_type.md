@@ -1,5 +1,0 @@
-{formal_name}—known to us as {assn_name}—is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. Alaska's Uniform Common Interest Ownership Act (AS 34.08.010–34.08.995) governs common interest communities here, and we are {ifThenElse(incorporated, "also incorporated as a nonprofit corporation", "unincorporated")}, so statute and our governing documents together shape how we operate.
-
-Our {num_directors} directors act only as a board, in properly noticed meetings, and each owes the association duties of care, loyalty, and good faith. Personal preferences yield to the association's interests.
-
-Practically, we keep records current and orderly: {ifThen(incorporated, "file required corporate reports and maintain a registered agent, ")}keep accurate minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's. The board adopts the annual budget and levies common expense assessments, and we give owners the budget ratification opportunity AS 34.08.330(b) requires before the budget takes effect.

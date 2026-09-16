@@ -811,6 +811,33 @@ function sourceExtractPrimarySectionToken(string $citation): string
     return '';
 }
 
+/**
+ * True when a link points at a code's contents or landing page rather than the section the
+ * citation names. This is why such a source can look as though it "covers" several acts at
+ * once: the contents page shows the entire code, so the breadth is the LINK's fault, not the
+ * citation's.
+ *
+ * Detected offline, and deliberately conservative: only a URL that identifies no section at
+ * all qualifies. A site that identifies sections by an opaque id, or that carries a year or
+ * title number in the path, is left alone rather than risk condemning a good deep link.
+ */
+function sourceUrlIsContentsPage(string $url, string $citation): bool
+{
+    $section = sourceExtractPrimarySectionToken($citation);
+    if ($section === '' || trim($url) === '') return false;
+
+    $parsed = parse_url(trim($url));
+    if (!is_array($parsed)) return false;
+
+    $tail = (string)($parsed['path'] ?? '') . ' ' . (string)($parsed['query'] ?? '') . ' ' . (string)($parsed['fragment'] ?? '');
+
+    // Compare with separators removed so "35-20-12", "35.20.12" and "352012" all match.
+    $squash = static fn(string $s): string => strtolower((string)preg_replace('/[^a-z0-9]/i', '', $s));
+    if (str_contains($squash($tail), $squash($section))) return false;
+
+    return !preg_match('/\d/', $tail);
+}
+
 // ============================================================================
 // SOURCE URL SPECIALIZERS (jurisdiction-specific link quirks — keep ALL of them here)
 // ============================================================================
@@ -882,19 +909,24 @@ function sourceDiscoverySpecializeUrl(string $url, string $citation): string
     return $url;
 }
 
-function sourceDiscoveryProgressPath(string $progressId): string
+function sourceDiscoveryProgressPath(string $progressId, ?int $uidOverride = null): string
 {
     $cleanId = preg_replace('/[^a-zA-Z0-9_\-]/', '', $progressId);
     if ($cleanId === '') return '';
     $cacheDir = systemBase() . '/cache/source_discovery_progress';
     if (!is_dir($cacheDir)) @mkdir($cacheDir, 0775, true);
-    $uid = (int)($_SESSION['uid'] ?? 0);
+    // A CLI subprocess (e.g. bootstrap_jurisdiction_regimes.php run via shell_exec) has no
+    // HTTP session, so $_SESSION['uid'] there is always 0 - silently writing to a different
+    // file than the browser's own polling request reads, which would make progress updates
+    // never appear despite everything else working. Callers without a session pass the uid
+    // they already know some other way (e.g. --uid= on the command line).
+    $uid = $uidOverride ?? (int)($_SESSION['uid'] ?? 0);
     return $cacheDir . '/uid_' . $uid . '_' . $cleanId . '.json';
 }
 
-function saveSourceDiscoveryProgress(string $progressId, array $progress): void
+function saveSourceDiscoveryProgress(string $progressId, array $progress, ?int $uidOverride = null): void
 {
-    $path = sourceDiscoveryProgressPath($progressId);
+    $path = sourceDiscoveryProgressPath($progressId, $uidOverride);
     if ($path === '') return;
     $progress['updated_at'] = date('c');
     @file_put_contents($path, json_encode($progress, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
@@ -2790,6 +2822,21 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
  * never cross-checked, so it kept reappearing as "Needs review" with no indication it
  * was already in the register.
  */
+/**
+ * Distinguishes sources this app can vouch for from ones it merely inherited.
+ *
+ * Measured 2026-09-15: 86 of 240 stored sources (36%) carry neither `discovered_at` nor
+ * `topic_discovery` - they predate the methods that now check a citation before admitting
+ * it. Most still check out (65 of the 86 hold a current `link_status: ok`), so deleting them
+ * would discard more good citations than bad ones. But their ORIGIN is unverifiable, which
+ * is a different fact from their current link health, so they must not be treated as equal
+ * to a provenance-backed source when deciding whether a topic still needs a fresh search.
+ */
+function sourceHasReliableProvenance(array $source): bool
+{
+    return trim((string)($source['discovered_at'] ?? '')) !== '' || !empty($source['topic_discovery']);
+}
+
 function sourceDiscoveryExistingRegistration(string $jKey, string $layer, string $topicKey): array
 {
     $rules = loadRulesJson($jKey, $layer);
@@ -2802,11 +2849,12 @@ function sourceDiscoveryExistingRegistration(string $jKey, string $layer, string
         if ((string)($source['admission_status'] ?? '') === 'rejected') continue;
         return [
             'registered' => true,
+            'registered_reliable' => sourceHasReliableProvenance($source),
             'registered_citation' => (string)($source['citation'] ?? ''),
             'registered_url' => (string)($source['url'] ?? ''),
         ];
     }
-    return ['registered' => false];
+    return ['registered' => false, 'registered_reliable' => false];
 }
 
 function loadSourceBootstrapRows(string $dataset, ?string &$error = null): array
@@ -3370,9 +3418,14 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'link_status_detail'  => (string)($s['link_status_detail'] ?? ''),
                     'link_checked_at'     => (string)($s['link_checked_at'] ?? ''),
                     'link_content_hash'   => (string)($s['link_content_hash'] ?? ''),
+                    // Why an automatic rejection happened, so a reviewer deciding whether to
+                    // restore it is not left guessing. Same preservation risk as the fields
+                    // above: absent here means discarded on every read.
+                    'admission_rejected_reason' => (string)($s['admission_rejected_reason'] ?? ''),
+                    'admission_rejected_at'     => (string)($s['admission_rejected_at'] ?? ''),
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'admission_rejected_reason' => '', 'admission_rejected_at' => ''];
         }, $data['sources']);
     }
 
@@ -3594,7 +3647,12 @@ function manifestTopicKeys(): array
  *            of the review cycle should not itself raise an alarm.
  *   blue   = no file yet, but a synthesis record was accepted and is only waiting
  *            to be written to disk (accepted != applied - see applyAcceptedChanges).
- *   gray   = nothing generated for this topic yet.
+ *   inherit= no file here, but a parent tier (nation, then global) has one, so
+ *            LegalPackageResolver already serves this topic correctly. This is a
+ *            legitimate finished state, not a gap: writing a local copy would
+ *            permanently shadow the parent tier and block every later improvement
+ *            to it from reaching this jurisdiction.
+ *   gray   = nothing generated for this topic at any tier.
  *
  * Freshness never compares file text against the AI's canonical/accepted text -
  * an author manually tweaking generated language is presumed to be an
@@ -3615,6 +3673,7 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
             'ready_green' => 0,
             'ready_amber' => 0,
             'ready_blue' => 0,
+            'ready_inherited' => 0,
             'ready_gray' => $total,
         ];
     }
@@ -3675,8 +3734,17 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
     $green = 0;
     $amber = 0;
     $blue = 0;
+    $inherited = 0;
     $gray = 0;
     $canFlagStale = ($reviewStatus === 'overdue');
+
+    // Same order LegalPackageResolver::fallbackChain() walks, so "inherited" here means
+    // exactly what the resolver will actually serve at generation time.
+    [$country, $region] = array_pad(explode('/', $jKey, 2), 2, 'default');
+    $parentKeys = [];
+    if ($region !== 'default') $parentKeys[] = $country . '/default';
+    if ($jKey !== 'global/default') $parentKeys[] = 'global/default';
+
     foreach ($topicKeys as $topicKey) {
         if (!str_contains($topicKey, '/')) {
             $gray++;
@@ -3695,7 +3763,18 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
         } elseif (!empty($acceptedNotApplied[$topicKey])) {
             $blue++;
         } else {
-            $gray++;
+            $servedByParent = false;
+            foreach ($parentKeys as $parentKey) {
+                if (is_file($base . '/jurisdictions/' . $parentKey . '/' . $cat . '/' . $sub . '.md')) {
+                    $servedByParent = true;
+                    break;
+                }
+            }
+            if ($servedByParent) {
+                $inherited++;
+            } else {
+                $gray++;
+            }
         }
     }
 
@@ -3704,6 +3783,7 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
         'ready_green' => $green,
         'ready_amber' => $amber,
         'ready_blue' => $blue,
+        'ready_inherited' => $inherited,
         'ready_gray' => $gray,
     ];
 }
@@ -5429,6 +5509,30 @@ function sourceContentFetchers(): array
     ];
 }
 
+/**
+ * True when $url is served by a specialized content fetcher rather than being read
+ * directly. This matters because a 'link_status: ok' produced through one of these proves
+ * only that the side-channel (e.g. an API keyed on the citation) returned the right text -
+ * it proves nothing about what the STORED LINK ITSELF shows a person who clicks it. For
+ * Alabama specifically, the stored link is the site's Table of Contents shell; the real text
+ * comes from a GraphQL call that never touches that URL. Treating 'ok' as evidence the link
+ * is fine, for a host on this list, would be trusting a fact this mechanism cannot establish.
+ */
+function sourceUrlUsesSpecializedContentFetcher(string $url): bool
+{
+    $parsed = parse_url(trim($url));
+    if (!is_array($parsed)) return false;
+    $host = strtolower((string)($parsed['host'] ?? ''));
+    $path = rtrim((string)($parsed['path'] ?? ''), '/');
+
+    foreach (sourceContentFetchers() as $fetcher) {
+        if ($host === strtolower((string)($fetcher['host'] ?? '')) && $path === rtrim((string)($fetcher['path'] ?? ''), '/')) {
+            return true;
+        }
+    }
+    return false;
+}
+
 /** Applies the first matching content fetcher for $url, or '' if none matches/succeeds. */
 function fetchSpecializedSourceContent(string $url, string $citation): string
 {
@@ -7133,6 +7237,18 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
 
     $aborted = false;
     $eligibleTotal = 0;
+
+    // Topics this jurisdiction has authority of its own for. Soft-rejected records are
+    // excluded so an unlinked source cannot keep a topic looking grounded.
+    $topicsWithLocalAuthority = [];
+    foreach ((array)($rules['sources'] ?? []) as $ruleSource) {
+        if (!is_array($ruleSource)) continue;
+        if ((string)($ruleSource['admission_status'] ?? '') === 'rejected') continue;
+        foreach ((array)($ruleSource['topic_keys'] ?? []) as $ruleTopicKey) {
+            $topicsWithLocalAuthority[strtolower(trim((string)$ruleTopicKey))] = true;
+        }
+    }
+
     foreach ($inv as $item) {
         if (($item['category'] ?? '') === $category && !empty($item['found']) && !empty($item['full_path'])) {
             if ($topicKeyFilter === '' || (($item['topic_key'] ?? '') === $topicKeyFilter)) {
@@ -7298,8 +7414,22 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             continue;
         }
 
-        $recommendationContext = buildRecommendationContext($item, $rules, $jKey, $layer);
+        // This topic resolved to a PARENT tier's file and this jurisdiction has no source of
+        // its own for it, so there is nothing local to say. Synthesizing here would paraphrase
+        // the parent text into a local file, and because LegalPackageResolver returns the first
+        // tier with a file, that copy would permanently shadow the parent - blocking every
+        // later improvement to the shared guidance from ever reaching this jurisdiction, while
+        // presenting general guidance as though it were local law. Inheriting is the correct
+        // finished state (see the 'inherited' bucket in jurisdictionReadinessSummary), so skip
+        // it and leave the resolver to do its job. A jurisdiction that later gains a source for
+        // this topic passes this gate and gets its own entry then.
+        $resolvedFromParentTier = !str_contains($fullPath, '/jurisdictions/' . $jKey . '/');
+        $hasLocalAuthority = isset($topicsWithLocalAuthority[strtolower(trim((string)($item['topic_key'] ?? '')))]);
+        if ($resolvedFromParentTier && !$hasLocalAuthority) {
+            continue;
+        }
 
+        $recommendationContext = buildRecommendationContext($item, $rules, $jKey, $layer);
         // This is the slow step (one AI request per topic). Save a marker
         // naming the exact topic being synthesized right now so polling
         // during the wait shows specific, real progress rather than a vague
@@ -10757,40 +10887,78 @@ switch ($action) {
             // promise an action that refuses every time it is pressed.
             $canRepair = !empty(loadRegimeRegistry()[$jKey]['verified']);
 
+            // A finding blocked on acts confirmation is only a live "problem" while confirming
+            // the acts is itself a real next step. Once a real search has already been tried
+            // and failed, repeating that instruction is asking the operator to fix a stuck
+            // finding using a step already proven not to work - noise, not a problem report.
+            // Such findings are moved out of the counted, headline "problems" list below into
+            // a separate, quieter bucket that still shows the citation but does not claim
+            // urgency the app cannot back up.
+            $actsExhausted = !$canRepair && !empty(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? '');
+
             // Grouped by problem so the operator reads one explanation rather than the same
             // sentence repeated once per affected source.
             $groups = [];
+            $deferredGroups = [];
             $counts = ['blocking' => 0, 'review' => 0, 'info' => 0];
             foreach ($findings as $f) {
                 $code = (string)$f['code'];
-                if (!isset($groups[$code])) {
-                    $groups[$code] = [
-                        'code' => $code,
-                        'severity' => (string)$f['severity'],
-                        'label' => sourceIntegritySeverityLabel((string)$f['severity']),
-                        'detail' => (string)$f['detail'],
-                        'repair' => $canRepair
-                            ? (string)$f['repair']
-                            : 'Confirm this state\'s governing acts first, using the button above. Until then a fresh search cannot tell the acts apart.',
-                        'repairable' => $canRepair && in_array($code, sourceIntegrityRepairableCodes(), true),
-                        'topics' => [],
-                        'count' => 0,
-                        'examples' => [],
-                    ];
+                // Only findings a search could actually repair get the confirm-acts
+                // instruction. Applying it to the rest told the operator to go and confirm
+                // the acts in order to fix something confirming the acts would not fix.
+                $blockedOnActs = !$canRepair && in_array($code, sourceIntegrityRepairableCodes(), true);
+                $deferred = $blockedOnActs && $actsExhausted;
+
+                if ($deferred) {
+                    if (!isset($deferredGroups[$code])) {
+                        $deferredGroups[$code] = [
+                            'code' => $code,
+                            'severity' => (string)$f['severity'],
+                            'label' => sourceIntegritySeverityLabel((string)$f['severity']),
+                            'detail' => (string)$f['detail'],
+                            'repair' => 'This state\'s governing acts could not be confirmed, even after searching official sources. There is currently no automated next step for this finding.',
+                            'repairable' => false,
+                            'topics' => [],
+                            'count' => 0,
+                            'examples' => [],
+                        ];
+                    }
+                    $bucket = &$deferredGroups[$code];
+                } else {
+                    if (!isset($groups[$code])) {
+                        $groups[$code] = [
+                            'code' => $code,
+                            'severity' => (string)$f['severity'],
+                            'label' => sourceIntegritySeverityLabel((string)$f['severity']),
+                            'detail' => (string)$f['detail'],
+                            'repair' => $blockedOnActs
+                                ? 'Confirm this state\'s governing acts first, using the button above. Until then a fresh search cannot tell the acts apart.'
+                                : (string)$f['repair'],
+                            'repairable' => $canRepair && in_array($code, sourceIntegrityRepairableCodes(), true),
+                            'topics' => [],
+                            'count' => 0,
+                            'examples' => [],
+                        ];
+                    }
+                    $bucket = &$groups[$code];
                 }
+
                 foreach (array_filter(array_map('trim', explode(',', (string)$f['topic_key']))) as $t) {
-                    if (!in_array($t, $groups[$code]['topics'], true)) $groups[$code]['topics'][] = $t;
+                    if (!in_array($t, $bucket['topics'], true)) $bucket['topics'][] = $t;
                 }
-                $groups[$code]['count']++;
-                if (count($groups[$code]['examples']) < 5) {
+                $bucket['count']++;
+                if (count($bucket['examples']) < 5) {
                     $example = (string)($f['citation'] !== '' ? $f['citation'] : $f['url']);
                     if (!empty($f['acts'])) $example .= '  (' . implode(' and ', (array)$f['acts']) . ')';
-                    $groups[$code]['examples'][] = [
+                    $bucket['examples'][] = [
                         'text' => $example,
                         'source_index' => (int)($f['source_index'] ?? -1),
                     ];
                 }
-                $counts[(string)$f['severity']] = ($counts[(string)$f['severity']] ?? 0) + 1;
+                // Deferred findings do not count toward the headline severity tally - they
+                // are not being presented as something needing attention right now.
+                if (!$deferred) $counts[(string)$f['severity']] = ($counts[(string)$f['severity']] ?? 0) + 1;
+                unset($bucket);
             }
 
             jsonExit([
@@ -10800,10 +10968,16 @@ switch ($action) {
                 'counts' => $counts,
                 'total' => count($findings),
                 'acts_confirmed' => $canRepair,
+                // Without this, an operator can see "search official sources" as a fresh,
+                // untried option immediately after that exact search already ran and failed -
+                // measured on us/al, where a search from earlier the same day is still on
+                // record but the panel gave no sign of it.
+                'acts_last_search' => $canRepair ? null : (string)(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? ''),
                 // A repair searches once per governing act, so this is what turns a count of
                 // subjects into the number of searches the operator is about to pay for.
                 'search_passes' => count(discoveryRegimePasses($jKey)),
                 'groups' => array_values($groups),
+                'deferred_groups' => array_values($deferredGroups),
             ]);
         }
 
@@ -10823,6 +10997,7 @@ switch ($action) {
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
             $allowSearch = !empty($params['search']);
+            $progressId = preg_replace('/[^a-zA-Z0-9_\-]/', '', (string)($params['progress_id'] ?? ''));
 
             require_once __DIR__ . '/regime_registry.php';
 
@@ -10831,10 +11006,19 @@ switch ($action) {
             $searchLog = '';
 
             if ($result['outcome'] === 'blocked' && $allowSearch) {
+                // Matches the interactive source search's own pattern: without this, the
+                // session lock held for the whole (multi-minute) shell_exec below would make
+                // the browser's own progress-poll requests queue behind this one instead of
+                // running concurrently, defeating the point of polling.
+                if ($progressId !== '' && session_status() === PHP_SESSION_ACTIVE) {
+                    session_write_close();
+                }
                 $command = escapeshellarg((string)PHP_CLI_BIN)
                     . ' ' . escapeshellarg(__DIR__ . '/bootstrap_jurisdiction_regimes.php')
                     . ' ' . escapeshellarg('--jurisdiction=' . $jKey)
-                    . ' --apply 2>&1';
+                    . ' --apply'
+                    . ($progressId !== '' ? ' ' . escapeshellarg('--progress-id=' . $progressId) . ' ' . escapeshellarg('--uid=' . (int)($_SESSION['uid'] ?? 0)) : '')
+                    . ' 2>&1';
                 $searchLog = (string)@shell_exec($command);
                 $searched = true;
                 $result = regimeRatifyFromEvidence($jKey, true);
@@ -10846,9 +11030,27 @@ switch ($action) {
                 $message = 'The acts governing this state are confirmed. Every recorded passage was found on the official page it cites'
                     . ($searched ? ', after searching official sources for the missing ones.' : '.');
             } elseif ($result['outcome'] === 'blocked' && !$allowSearch) {
-                $message = 'The acts could not be confirmed from what is on file. Searching official sources for the missing proof is the next step, and it uses paid searches.';
+                // Without this, an operator sees "search official sources" as an untried next
+                // step immediately after clicking Confirm - even when that exact search already
+                // ran, possibly the same day, and produced this exact blocked result. The
+                // banner above the button says so too, but a message this specific needs to
+                // survive on its own: it is what is on screen right after the click that
+                // prompted the question.
+                $lastSearch = (string)(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? '');
+                $message = 'The acts could not be confirmed from what is on file.'
+                    . ($lastSearch !== ''
+                        ? (' A search already ran on ' . date('M j, Y g:i A', strtotime($lastSearch)) . ' and produced these same gaps. Searching again is unlikely to find something new unless the source material has changed.')
+                        : ' Searching official sources for the missing proof is the next step, and it uses paid searches.');
             } else {
-                $message = 'The acts still could not be confirmed. Nothing was changed about them, and the reasons are listed below.';
+                // Says "scope passages for the acts" rather than a bare passage count: the
+                // count sits directly above the source-problem groups, and a bare number there
+                // was read as meaning those groups had been dealt with. This step only ever
+                // concerns which acts govern the state - it repairs no sources.
+                $message = 'Automated search checked the scope passages for this state\'s governing acts ('
+                    . (int)$result['evidence_checked'] . ' checked) and still could not confirm which acts govern associations here.'
+                    . ' This step only identifies the acts - it has not repaired any of the source problems listed below.'
+                    . ' See what the search found below for which acts are still unproven.'
+                    . ' Because the acts cannot be told apart, repair-by-search stays unavailable for this state\'s sources.';
             }
 
             appendAuditLog('confirmJurisdictionActs', [
@@ -10873,6 +11075,38 @@ switch ($action) {
 
         // Repairs ONE subject per request so the caller can show progress and so a long run cannot
         // exceed the request limit. Spends money: one search per governing act.
+        // Free counterpart to sourceIntegrityRepair: rebuilds contents-page links from the
+        // citation using known per-site URL patterns. No AI, no network, no spend.
+    case 'sourceIntegrityFixContentsLinks': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            require_once __DIR__ . '/source_integrity.php';
+            $result = sourceIntegrityRebuildContentsPageLinks($jKey, $layer);
+
+            appendAuditLog('sourceIntegrityFixContentsLinks', [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'fixed' => count($result['fixed']),
+                'unfixable' => (int)$result['unfixable'],
+            ]);
+
+            $fixedCount = count($result['fixed']);
+            jsonExit([
+                'ok' => true,
+                'jurisdiction' => $jKey,
+                'fixed' => $result['fixed'],
+                'unfixable' => (int)$result['unfixable'],
+                'message' => $fixedCount
+                    ? ($fixedCount . ' link(s) rebuilt to point at the cited section. They have not been fetched yet, so run "Screen source pages" to confirm each one opens.'
+                        . ((int)$result['unfixable'] > 0 ? ' ' . (int)$result['unfixable'] . ' could not be rebuilt automatically: no link pattern is on record for that site.' : ''))
+                    : 'No links could be rebuilt automatically: no link pattern is on record for these sites. They need a fresh search instead.',
+            ]);
+        }
+
     case 'sourceIntegrityRepair': {
             requireLegalMaint();
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
@@ -10893,6 +11127,7 @@ switch ($action) {
                 'topic_key' => $topicKey,
                 'repaired' => (bool)$result['repaired'],
                 'added' => $result['added'],
+                'rejected' => $result['rejected'] ?? [],
             ]);
 
             jsonExit([
@@ -10901,8 +11136,32 @@ switch ($action) {
                 'topic_key' => $topicKey,
                 'repaired' => (bool)$result['repaired'],
                 'added' => $result['added'],
+                'rejected' => $result['rejected'] ?? [],
                 'detail' => (string)$result['detail'],
             ]);
+        }
+
+        // Free, read-only: reports whatever the three per-source checks have already
+        // recorded, and runs none of them. Feeds the Health column on the Review Status
+        // table, which is a passive snapshot, not a check in itself.
+    case 'getJurisdictionHealth': {
+            requireLegalMaint();
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            $requested = array_values(array_filter(array_map(
+                static fn($k): string => preg_replace('/[^a-z0-9_\-\/]/', '', (string)$k),
+                (array)($params['jurisdictions'] ?? [])
+            )));
+            if (!$requested) jsonExit(['error' => 'Missing jurisdictions.'], 400);
+
+            require_once __DIR__ . '/source_health.php';
+
+            $health = [];
+            foreach ($requested as $jKey) {
+                $health[$jKey] = sourceHealthSummary($jKey, $layer);
+            }
+
+            jsonExit(['ok' => true, 'layer' => $layer, 'health' => $health]);
         }
 
     case 'checkSourceLinks': {
@@ -11304,6 +11563,12 @@ switch ($action) {
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
             if ($layer === 'system') requireSystemLegalMaint();
             $progressId = preg_replace('/[^a-zA-Z0-9_\-]/', '', (string)($params['progress_id'] ?? ''));
+            // Default skips a topic already covered by a provenance-backed source, since that
+            // is the common case and searching it again only spends money to relearn what is
+            // already known. Legacy sources (see sourceHasReliableProvenance) are NOT enough to
+            // skip on: their origin was never checked, so leaving them unexamined would let
+            // suspect citations sit unexamined forever. Set true to re-search everything anyway.
+            $forceResearch = !empty($params['force_research']);
 
             $requestedJurisdictions = is_array($params['jurisdictions'] ?? null) ? $params['jurisdictions'] : [];
             $requestedTopics = is_array($params['topic_keys'] ?? null) ? $params['topic_keys'] : [];
@@ -11388,6 +11653,7 @@ switch ($action) {
                 'blocked' => 0,
                 'no_authority_found' => 0,
                 'request_errors' => 0,
+                'skipped_already_reliable' => 0,
             ];
             $outcomes = [];
             $parseRetries = 0;
@@ -11439,7 +11705,12 @@ switch ($action) {
                 }
                 saveSourceDiscoveryProgress($progressId, [
                     'status' => 'running',
-                    'processed' => $processed,
+                    // $processed only advances once an item finishes, so while this closure
+                    // fires the item named by $topic/$jKey is always the NEXT one, not the
+                    // $processed'th. Reporting $processed+1 here keeps this figure and the
+                    // "topic N of M" text built from $topicIndex in sync — they showed
+                    // "(5 of 35)" beside "topic 6 of 35" for the same in-progress item before.
+                    'processed' => min($totalRequested, $processed + 1),
                     'total' => $totalRequested,
                     'jurisdiction' => $jKey,
                     'topic_key' => (string)$topic['topic_key'],
@@ -11483,6 +11754,29 @@ switch ($action) {
                         $position = 'Jurisdiction ' . $jurisdictionPosition . ' of ' . $jurisdictionTotal
                             . ' (' . (string)($jurisdiction['label'] ?? $jKey) . '), topic '
                             . ($topicIndex + 1) . ' of ' . count($topics) . ' — ' . $topicLabel . $regimeNote;
+
+                        // A provenance-backed source already covers this topic: searching again
+                        // would only spend money to relearn what is already known. A LEGACY
+                        // source (registered_reliable false) does NOT qualify - its origin was
+                        // never checked, so it still needs the same scrutiny as an uncovered
+                        // topic. force_research overrides this for an operator who deliberately
+                        // wants a second opinion even on a reliable source.
+                        if (!$forceResearch && !empty($baseOutcome['registered']) && !empty($baseOutcome['registered_reliable'])) {
+                            $summary['skipped_already_reliable']++;
+                            $reportDiscoveryProgress('Already covered by a verified source — not searched again. ' . $position . '.');
+                            $outcomes[] = array_merge($baseOutcome, [
+                                'status' => 'skipped_already_reliable',
+                                'reason_code' => 'already_reliable',
+                                'reasons' => ['A verified source already covers this subject, so it was not searched again.'],
+                                'candidates_tried' => [],
+                                'search_requests' => 0,
+                                'input_tokens' => 0,
+                                'output_tokens' => 0,
+                                'regime' => $regimeKey,
+                            ]);
+                            $processed++;
+                            continue;
+                        }
 
                         $reportDiscoveryProgress('Searching official sources. ' . $position . '.');
                         $found = discoverSourceForTopic(

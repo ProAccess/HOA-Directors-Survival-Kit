@@ -1,76 +1,1749 @@
 {
     "value": {
-        "saved_at": "2026-09-14T23:06:21.254Z",
+        "saved_at": "2026-09-15T21:33:30.174Z",
         "data": {
             "ok": true,
             "layer": "system",
             "run_status": "completed",
-            "processed": 1,
-            "total_requested": 1,
-            "topics_used": 1,
-            "topics_available": 1,
+            "processed": 35,
+            "total_requested": 35,
+            "topics_used": 35,
+            "topics_available": 35,
             "topics_truncated": 0,
             "summary": {
-                "requested": 1,
-                "admitted": 1,
+                "requested": 35,
+                "admitted": 2,
                 "needs_review": 0,
                 "blocked": 0,
-                "no_authority_found": 0,
+                "no_authority_found": 33,
                 "request_errors": 0
             },
             "outcomes": [
                 {
-                    "jurisdiction": "us/or",
+                    "jurisdiction": "us/al",
+                    "topic_key": "architectural/appeal_rights",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 48697,
+                    "output_tokens": 1081,
+                    "query": "Alabama homeowners association common interest community statute architectural review design review committee denial of application appeal hearing before the board written decision reconsideration",
+                    "search_queries": [
+                        "Alabama homeowners association architectural review committee denial appeal statute",
+                        "Alabama Code homeowners association architectural review decision hearing board",
+                        "\"35-20-11\" Alabama code powers of board architectural"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "Alabama's governing statute for HOAs is the Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-14 (applicable to associations formed on/after Jan. 1, 2016, or older ones that opt in). Reviewed the Act's provisions, including \u00a7 35-20-11 (Powers of Board), which addresses the board's authority to suspend privileges or assess penalties for rule/declaration violations and requires that a member be given an opportunity to be heard before the board before a penalty is assessed. However, this provision governs enforcement penalties for violations, not architectural review committee application denials or a member's right to appeal such a denial. No section in Chapter 20 (or elsewhere in the Alabama Code identified in this search) establishes a statutory right to appeal a denied architectural application; that process, if it exists, is left to the association's own declaration/governing documents rather than being mandated by state statute."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
                     "topic_key": "architectural/approval_authority",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 43607,
+                    "output_tokens": 1617,
+                    "query": "Alabama homeowners association common interest community statute architectural control architectural review committee design guidelines prior written approval exterior modification improvement to a unit alteration",
+                    "search_queries": [
+                        "Alabama homeowners association architectural review committee statute prior written approval exterior modification",
+                        "Alabama Code 35-8A architectural control approval",
+                        "\"35-20\" Alabama Homeowners Association Act architectural review committee"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "The Alabama Homeowners' Association Act (Ala. Code \u00a7 35-20-1 et seq.) does not create or authorize architectural review committees or grant architectural approval authority. Section 35-20-5(c)(4) only requires organizational documents to include rules for 'the use, maintenance, repair, replacement, or modification of any common areas' \u2014 this concerns common-area rulemaking generally, not approval authority over exterior modifications to individually owned lots/homes, which is the core of the architectural-approval topic. Independent research confirms architectural control in Alabama HOAs is established purely through the recorded declaration/CC&Rs, not by statute; commentary notes that for matters like exterior/landscaping restrictions 'none' of Alabama's statutes override or establish such authority, leaving it to the governing documents. No provision in Title 35, Chapter 20 (or Chapter 8A, which applies to condominiums, not HOAs) statutorily creates architectural review/approval power for a homeowners' association."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "architectural/decision_timeline",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 46624,
+                    "output_tokens": 993,
+                    "query": "Alabama homeowners association common interest community statute architectural review days after receipt of application deemed approved failure to act written notice of decision time for approval",
+                    "search_queries": [
+                        "Alabama homeowners association architectural review deemed approved days statute",
+                        "Alabama Code 35-8A architectural review committee decision time period",
+                        "\"35-20\" Alabama Homeowners Association Act architectural review committee \"days\""
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "Alabama has no statute imposing a required decision timeframe for architectural review submissions on homeowners' associations. The Alabama Homeowners' Association Act (Ala. Code Title 35, Chapter 20) governs formation, board powers, notices of election, and records access, but its enumerated sections (35-20-1 through 35-20-13, per the index at law.onecle.com/alabama/title-35/chapter-20/index.html) contain no provision addressing architectural review committee decision deadlines or deemed-approval consequences for failure to act. The Alabama Uniform Condominium Act (Chapter 8A) likewise does not appear to contain such a provision based on its section index. Architectural decision timelines in Alabama are left entirely to each association's declaration/governing documents, which is consistent with commentary noting Alabama 'does not have a single comprehensive HOA law' and relies on internal governing documents for such matters. No official statutory or regulatory source was found that imposes a state-mandated architectural review timeline."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "assessments/general_and_notices",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://lawfilesext.leg.wa.gov/Law/RCWArchive/2023/htm/RCW%20%2064%20%20TITLE/RCW%20%2064%20.%2034%20%20CHAPTER/RCW%20%2064%20.%2034%20.360.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.revisor.mn.gov/statutes/2017/2017-09-08%2003:32:06+00:00/cite/515B.3-1151/pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-1151/pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.revisor.mn.gov/statutes/2025/2025-10-19%2014:11:53+00:00/cite/515A.3-102/pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-12/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 51505,
+                    "output_tokens": 1956,
+                    "query": "Alabama homeowners association common interest community statute assessment liability begins common expense liability allocated statement of assessments due assessments payable in installments surplus funds common expenses delivery of notice to unit owners assessment for common expenses shall be",
+                    "search_queries": [
+                        "Alabama Code Homeowners' Association Act assessments section",
+                        "Alabama Code Title 35 Chapter 20 homeowners association assessment notice",
+                        "\"35-20-11\" Alabama \"powers of board\" assessments common expenses"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-12 (Alabama Homeowners' Association Act)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "assessments/regular_assessment_procedures",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://archive.legmt.gov/content/Committees/Interim/2023-2024/Local-Government/Meetings/January-24-2024/4.03_2021_UCIOA_HOA_Final_Act.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.sos.alabama.gov/business-entities/homeowners-associations",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-5/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.communitypay.us/laws/alabama/statute/ala-code-35-8a-315/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.steadily.com/blog/alabama-hoa-laws-regulations",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 51315,
+                    "output_tokens": 2086,
+                    "query": "Alabama homeowners association common interest community statute adopt annual budget summary of the budget budget ratification meeting annual assessment increase limit percentage increase over previous fiscal year fiscal year assessment levied budget rejected by owners reserve study budget",
+                    "search_queries": [
+                        "Alabama Uniform Common Interest Ownership Act assessment budget ratification",
+                        "Code of Alabama homeowners association annual assessment statute",
+                        "\"35-20-11\" Alabama \"Powers of Board\" assessment budget"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-5(c)(7)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-12 (Alabama Homeowners' Association Act, assessments and liens); see also Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act, assessments for common expenses)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 48744,
+                    "output_tokens": 2986,
+                    "query": "Alabama homeowners association common interest community statute capital improvement assessment assessment in excess of emergency special assessment vote of owners required for assessment one-time assessment extraordinary expense assessment special assessment notice and meeting",
+                    "search_queries": [
+                        "Alabama Uniform Common Interest Ownership Act special assessment section",
+                        "Ala. Code 35-20 assessment budget increase vote",
+                        "Alabama Code 35-20-11 powers of board assessments"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "topic_not_governed",
+                    "citation": "Ala. Code \u00a7 35-20-11 (Alabama Homeowners' Association Act, Powers of Board)",
+                    "governs_topic": "no",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "Alabama's Homeowners' Association Act (Ala. Code Title 35, Ch. 20), which governs planned-community HOAs formed on/after Jan. 1, 2016 (or opting in), contains no dedicated statute establishing special-assessment authority, procedural limits, caps, or member-vote triggers. The only assessment-adjacent provisions are Section 35-20-11 (Powers of Board), which lets the board suspend services for nonpayment of assessments and levy rule-violation penalties 'to the extent authorized by the declaration and governing documents,' and Section 35-20-12 (Liens for Unpaid Assessments), which addresses lien/collection mechanics rather than the authority or process for levying a special assessment itself. The Act's construction clause (\u00a735-20-4) directs reliance on nonprofit corporation law and the declaration/bylaws for matters like assessment authority, meaning special assessment procedures and vote thresholds in Alabama are set entirely by the association's governing documents rather than by statute. This contrasts with Alabama's condominium statutes (e.g., Ala. Code \u00a7 35-8A-315, which does codify special assessment mechanics for condominiums), but that chapter applies only to condominiums, not to HOAs/planned communities, which is the subject of this topic."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "corp_structure/entity_type",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-12 (Alabama Homeowners' Association Act, assessments and liens); see also Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act, assessments for common expenses)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.sos.alabama.gov/sites/default/files/Business-Entities/Home_Owners_Act_2015-292.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2015RS/PrintFiles/HB241-Enr.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://archive.legmt.gov/content/Committees/Interim/2023-2024/Local-Government/Meetings/January-24-2024/4.03_2021_UCIOA_HOA_Final_Act.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-5/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.steadily.com/blog/alabama-hoa-laws-regulations",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 48299,
+                    "output_tokens": 834,
+                    "query": "Alabama homeowners association common interest community statute articles of incorporation shall nonstock corporation membership corporation corporate existence of the association profit or nonprofit corporation trust or limited liability company status as a corporation does not affect",
+                    "search_queries": [
+                        "Alabama homeowners association statute nonprofit corporation articles of incorporation Alabama Code",
+                        "Alabama Uniform Common Interest Ownership Act \"shall be organized as\" corporation trust",
+                        "\"35-20-5\" Alabama Code justia organization of associations"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-5(a)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "corp_structure/governing_hierarchy",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-12 (Alabama Homeowners' Association Act, assessments and liens); see also Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act, assessments for common expenses)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.sos.alabama.gov/sites/default/files/Business-Entities/Home_Owners_Act_2015-292.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://archive.legmt.gov/content/Committees/Interim/2023-2024/Local-Government/Meetings/January-24-2024/4.03_2021_UCIOA_HOA_Final_Act.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/2022/title-35/chapter-20/section-35-20-8/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.steadily.com/blog/alabama-hoa-laws-regulations",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 51288,
+                    "output_tokens": 880,
+                    "query": "Alabama homeowners association common interest community statute void to the extent inconsistent with this chapter provisions of this chapter prevail declaration, bylaws, and rules articles of incorporation control over the bylaws amendment inconsistent with this chapter rule that conflicts with the declaration is void bylaws may not conflict",
+                    "search_queries": [
+                        "Alabama Code homeowners association declaration bylaws rules conflict prevail",
+                        "Alabama Uniform Common Interest Ownership Act declaration bylaws rules conflict",
+                        "\"35-20-8\" Alabama Code \"Priority of declaration\" justia"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-8",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "corp_structure/quasi_government",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-12 (Alabama Homeowners' Association Act, assessments and liens); see also Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act, assessments for common expenses)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.sos.alabama.gov/sites/default/files/Business-Entities/Home_Owners_Act_2015-292.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-11/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.doorloop.com/laws/alabama-hoa-laws",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://ipropertymanagement.com/laws/alabama-hoa-rules-regulations",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cedarmanagementgroup.com/alabama-hoa-laws/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 24618,
+                    "output_tokens": 1277,
+                    "query": "Alabama homeowners association common interest community statute notice and opportunity to be heard levy reasonable fines uniformly enforced against all members adopt and amend rules regulating use meetings open to all members records available for examination reasonable restrictions on display of signs procedures for imposing sanctions",
+                    "search_queries": [
+                        "Alabama Homeowners Association Act notice and opportunity to be heard fines code",
+                        "Alabama Code 35-20 homeowners association rules meetings open records"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-11",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "disclosures/general_disclosures",
                     "registered": false,
                     "regime": "",
                     "candidates_tried": [
                         {
-                            "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2003orLaw0569ses.html",
+                            "url": "https://www.sos.alabama.gov/business-entities/homeowners-associations",
                             "origin": "search_result",
                             "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-13/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-5/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.steadily.com/blog/alabama-hoa-laws-regulations",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.hoamanagement.com/alabama-hoa-laws/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 22108,
+                    "output_tokens": 944,
+                    "query": "Alabama homeowners association common interest community statute annual budget delivered to members financial statement made available to members notice of increase in periodic assessment reserve study summary provided annually insurance coverage summary furnished to members inspection of books and records upon written request annual report of receipts and expenditures written notice within thirty days of adoption",
+                    "search_queries": [
+                        "Alabama Homeowners Association Act annual budget disclosure members statute",
+                        "Code of Alabama 35-20 homeowners association books and records inspection"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-13 (Alabama Homeowners' Association Act, Records)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "disclosures/resale_disclosure",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-12 (Alabama Homeowners' Association Act, assessments and liens); see also Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act, assessments for common expenses)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-13/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-12/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.nolo.com/legal-encyclopedia/alabama-hoa-foreclosures.html",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.communitypay.us/directory/alabama/wetumpka/lake-jordan-homeowners-boatowners-association/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.communitypay.us/directory/alabama/muscle-shoals/4-the-shoals-united-appeal-fund-inc/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 50625,
+                    "output_tokens": 2247,
+                    "query": "Alabama homeowners association common interest community statute resale certificate furnished by association documents delivered before closing of sale certificate of unpaid assessments for the unit purchaser right to cancel contract after receipt fee for preparation of resale documents association shall furnish within ten days of written request statement of pending litigation and violations transfer of title to prospective purchaser",
+                    "search_queries": [
+                        "Alabama homeowners association resale certificate statute unpaid assessments",
+                        "Alabama Code 35-8A resale certificate association",
+                        "Alabama Code 35-20-13 Records homeowners association justia"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-13 (Alabama Homeowners' Association Act \u2014 Records)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "election/ballot_requirements",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 45641,
+                    "output_tokens": 1350,
+                    "query": "Alabama homeowners association common interest community statute written ballot voting by absentee ballot ballot shall be mailed to each member identity of the voter ballots shall not be identifiable to the voter sealed ballot deposited ballot without a meeting voting by electronic ballot",
+                    "search_queries": [
+                        "Alabama Code homeowners association secret ballot mail ballot statute",
+                        "Alabama Uniform Common Interest Ownership Act ballot voting section",
+                        "\"35-20-9\" Alabama notice of election text ballot"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "The Alabama Homeowners' Association Act (Ala. Code \u00a7\u00a7 35-20-1 to 35-20-14) is the only HOA-specific statute (applicable to associations formed on or after Jan. 1, 2016), but it contains no provisions on secret ballots, double-envelope procedures, or mail/absentee balloting. Its only election-related provision, \u00a7 35-20-9 (Notice of Election), addresses meeting notice content \u2014 stating the election purpose, nomination procedures via 10% member consent, and listing existing directors \u2014 not ballot format, secrecy, or mailing. Multiple secondary sources confirm Alabama has no statute governing electronic or mail ballot procedures for HOAs and that such matters are left entirely to each association's declaration and bylaws. Alabama's condominium statutes (Alabama Condominium Ownership Act, Ala. Code \u00a7\u00a735-8-1 et seq., and Alabama Uniform Condominium Act, \u00a7\u00a735-8A-101 et seq.) likewise defer voting procedure details to declarations/bylaws rather than imposing statutory secret-ballot or double-envelope mail-ballot requirements. Because the topic specifically concerns non-condominium HOAs and no Alabama statute imposes secret ballot/double-envelope/mail ballot duties on them, source_found is 'no'."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "election/candidate_eligibility",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.sos.alabama.gov/business-entities/homeowners-associations",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2024RS/SB344-int.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://capitol.texas.gov/tlodocs/87R/billtext/pdf/HB04575I.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://capitol.texas.gov/tlodocs/76R/billtext/html/HB00834S.htm",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://capitol.texas.gov/tlodocs/80R/billtext/html/HB04087I.htm",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-9/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/2016/title-35/chapter-20",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 49326,
+                    "output_tokens": 1746,
+                    "query": "Alabama homeowners association common interest community statute eligible to serve as a director nominee for the board self-nomination convicted of a felony co-owner of the same separate interest term limits for directors not eligible for election to the board",
+                    "search_queries": [
+                        "Alabama homeowners association director candidate eligibility statute felony",
+                        "Code of Alabama homeowners association reform act 2020 director election qualification",
+                        "\"35-20-7\" Alabama board of directors eligible qualify elected"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-9 (Notice of Election)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "election/inspector",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 50591,
+                    "output_tokens": 1214,
+                    "query": "Alabama homeowners association common interest community statute duties of the inspector sign the certification of results custody of the ballots verify eligibility to vote impartial third party retention of election materials count and tabulate",
+                    "search_queries": [
+                        "Alabama homeowners association statute inspector of elections",
+                        "Alabama Code common interest community election inspector ballots",
+                        "\"35-20-7\" Alabama election board directors officers text"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "The Alabama Homeowners' Association Act (Ala. Code Title 35, Chapter 20) contains only 14 sections and does not establish an 'inspector of elections' role, qualifications, or duties for HOA board elections. Section 35-20-7 (Election of a board of directors and officers) merely states: 'A declaration or the governing documents of a homeowners' association may provide for a period in which the declarant will maintain control of the election of directors and officers of the association and a right to reasonably alter, amend, or modify the declaration.' Section 35-20-9 covers 'Notice of election' only. Alabama's statutory 'inspector of elections' concept exists solely in Title 17 (public/political elections, e.g. Ala. Code \u00a7 17-8-1) and has no application to private homeowners' associations. No provision in the HOA Act, the Alabama Nonprofit Corporation Law summaries reviewed, or related condominium acts imposes duties on an election inspector for HOA elections; such matters are left to the association's own bylaws/governing documents rather than statute."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "election/quorum",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.azleg.gov/legtext/53leg/1r/bills/hb2321p.htm",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.azleg.gov/ars/33/01250.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://sjud.senate.ca.gov/media/1495",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-10a/chapter-3/article-2/division-a/section-10a-3-2-06/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
                             "passed": true,
                             "reason": ""
                         }
                     ],
-                    "search_requests": 2,
-                    "input_tokens": 19857,
-                    "output_tokens": 850,
-                    "query": "Oregon homeowners association common interest community statute architectural control architectural review committee design guidelines prior written approval exterior modification improvement to a unit alteration",
+                    "search_requests": 3,
+                    "input_tokens": 49270,
+                    "output_tokens": 1244,
+                    "query": "Alabama homeowners association common interest community statute present in person or by proxy members entitled to vote percentage of the voting power quorum shall consist of no quorum is required to elect directors one-third of the voting interests adjourned meeting quorum",
                     "search_queries": [
-                        "Oregon Planned Community Act architectural control ORS",
-                        "ORS 94 architectural review committee design guidelines homeowners association"
+                        "Alabama homeowners association quorum \"voting power\" elect directors statute",
+                        "Code of Alabama 35-20 quorum board of directors homeowners association",
+                        "Alabama Code 10A-3-2.07 quorum members meeting nonprofit corporation"
                     ],
                     "legs": 1,
                     "model": "claude-sonnet-5",
                     "authority_preference": "official_first",
                     "status": "admitted",
                     "reason_code": "admitted",
-                    "citation": "ORS 94.580 (Declaration; recordation; contents)",
-                    "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2003orLaw0569ses.html",
-                    "authority_tier": "official",
-                    "confidence": 0.72,
-                    "governs_topic": "partial",
-                    "topic_match": "no",
-                    "coverage": "partial",
+                    "citation": "Ala. Code \u00a7 10A-3-2.06 (Quorum of Members), applicable to homeowners' associations via Ala. Code \u00a7 35-20-5(b)(1)",
+                    "url": "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3",
+                    "authority_tier": "secondary",
+                    "confidence": 0.85,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
                     "sections_observed": [
-                        "94.580"
+                        "10A-3-2.06"
                     ],
-                    "content_hash": "497d3c51834301dd94eaffc3113fec758d0cedb165c1307562482e8fd4ff27a8",
-                    "notes": "ORS 94.580 governs the required contents of a planned community declaration and expressly requires that the declaration contain provisions establishing 'The requirement for architectural controls, including but not limited to fencing, landscaping or choice of exterior colors and materials of structures to be placed on the common property or on a lot' and 'The requirement of review of any plans of any structure to be placed on the common property or a lot.' This statute establishes that architectural approval authority must be created via the declaration, but it does not itself create or vest an architectural review committee/board with approval authority or set procedural standards (timelines, criteria) for approval \u2014 those are left to the declaration/governing documents. No separate Oregon statute or administrative regulation independently vests an architectural review body with approval authority; the Oregon Planned Community Act (ORS 94.550-94.783) is the governing framework, and 94.580 is the most directly on-point provision within it.",
+                    "content_hash": "66d6be2b21c656a5f06d2b7463149fad97a130cc851fce339b1d3054eb2321d6",
+                    "notes": "Alabama has no standalone HOA election/quorum statute; the Alabama Homeowners' Association Act (Title 35, Ch. 20) instead requires HOAs to be organized as nonprofit corporations under Title 10A-3 and subjects members and directors to that chapter's obligations (Ala. Code \u00a7 35-20-5(b)(1)). Section 10A-3-2.06 governs quorum for member/owner votes, providing that bylaws may set the quorum percentage and that absent such a provision, 'members holding one-tenth of the votes entitled to be cast on the matter to be voted upon, represented in person or by proxy, shall constitute a quorum.' Since directors are elected by members at member meetings, this section governs quorum for director elections as well. A separate, related provision, \u00a7 10A-3-2.11 (Quorum of Directors), governs quorum for board-of-directors meetings themselves, but the section most directly on point for 'quorum thresholds for director elections and owner votes' as posed is \u00a7 10A-3-2.06.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "election/timeline",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.justice.gov/sites/default/files/crt/legacy/2014/03/20/al_uocava_order119.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.sos.alabama.gov/sites/default/files/Candidate%20Filing%20Guidelines%202022.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.legislature.state.al.us/pdf/lsa/law-institute/election-handbook-chapter-1.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.sos.alabama.gov/alabama-votes/voter/absentee-voting",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.sos.alabama.gov/sites/default/files/Business-Entities/Home_Owners_Act_2015-292.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 22536,
+                    "output_tokens": 984,
+                    "query": "Alabama homeowners association common interest community statute first notice of election second notice of election not less than thirty days prior candidate nomination period date time and place of the election deadline for receipt of ballots list of candidates delivered to members",
+                    "search_queries": [
+                        "Alabama Uniform Common Interest Community Act election notice candidate nomination \"days prior\" statute",
+                        "Alabama homeowners association election first notice second notice code section"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-9 (Alabama Homeowners' Association Act, Notice of Election)",
+                    "fallback_recommendation": "",
                     "reasons": [
-                        "The section text on the page does not appear to address this topic: ORS 94.580 concerns declaration recordation and required contents, not the statutory basis for architectural approval authority."
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "enforcement/adrs",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 47127,
+                    "output_tokens": 1482,
+                    "query": "Alabama homeowners association common interest community statute certificate of compliance with prefiling requirements acceptance of the request for resolution tolling of the applicable statute of limitations costs and fees of the dispute resolution proceeding service of the request on the other party refusal to participate considered by the court",
+                    "search_queries": [
+                        "Alabama homeowners association alternative dispute resolution statute before litigation",
+                        "Alabama Code common interest community dispute resolution requirement before filing lawsuit",
+                        "\"Alabama Homeowners' Association Act\" Code of Alabama 35-20 dispute resolution mediation section"
                     ],
-                    "write_result": "added"
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "The Alabama Homeowners' Association Act (Ala. Code Title 35, Chapter 20) contains no provision requiring alternative dispute resolution (e.g., a certificate of compliance, request-for-resolution process, tolling of limitations, etc.) as a prerequisite to litigation between an association and a member. The Act's sections run from short title and definitions through applicability, organization/filing requirements, records, and dissolution, with no dedicated ADR-prefiling section; one records provision (35-20-13) only requires disclosure of case numbers for any pending 'lawsuits, judgments, liens, arbitration, or any other dispute resolution process,' which is a recordkeeping/disclosure duty, not a prefiling ADR mandate. Alabama's general mandatory-mediation statute (Ala. Code 6-6-20, Title 6, Chapter 6) is a court-ordered mediation mechanism available in civil actions generally (once a court refers a case), not a common-interest-community-specific prelitigation ADR requirement of the kind described. Secondary sources confirm Alabama has no HOA ombudsman or dedicated statutory HOA ADR pathway, unlike states such as California, Colorado, or Virginia."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "enforcement/due_process",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-8A-302(a)(11) (Alabama Uniform Condominium Act of 1991) (association may, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules and regulations)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302",
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://macon.alacourt.gov/media/1026/universal-residential-landlord-and-tenant-act.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-11/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.nolo.com/legal-encyclopedia/alabama-hoa-foreclosures.html",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-12/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.hoamanagement.com/hoa-violation-laws/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 50025,
+                    "output_tokens": 1088,
+                    "query": "Alabama homeowners association common interest community statute at least ten days prior to the hearing date time and place of the hearing nature of the alleged violation and the provision violated decision in writing provided to the member disciplinary action against a member suspension of rights or privileges of membership right to attend and present a defense",
+                    "search_queries": [
+                        "Alabama Code homeowners association fine notice hearing \"at least\" days written notice",
+                        "Alabama Uniform Common Interest Ownership Act enforcement notice hearing fine 35-20",
+                        "\"35-20-11\" Alabama Code justia opportunity to be heard represented by counsel"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-11(a)(2) (Alabama Homeowners' Association Act)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "enforcement/fine_schedule",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-11/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.nolo.com/legal-encyclopedia/alabama-hoa-foreclosures.html",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.doorloop.com/laws/alabama-hoa-laws",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.hoamanagement.com/hoa-violation-laws/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cedarmanagementgroup.com/alabama-hoa-laws/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 53722,
+                    "output_tokens": 1198,
+                    "query": "Alabama homeowners association common interest community statute may not exceed per violation levy reasonable fines for violations fine for each day the violation continues aggregate amount of the fines adopted and distributed schedule of fines fine may not constitute a lien increase in the amount of the fine",
+                    "search_queries": [
+                        "Alabama Code homeowners association reasonable fines violation schedule of fines",
+                        "Alabama Reformed Nonprofit Corporation Act HOA fines \"35-20\"",
+                        "\"35-20-11\" Code of Alabama justia powers of board reasonable fines"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-11(a)(2)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "enforcement/idrs",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.steadily.com/blog/alabama-hoa-laws-regulations",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://ipropertymanagement.com/laws/alabama-hoa-rules-regulations",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.hopb.co/alabama",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/2016/title-35/chapter-20",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.hoamanagement.com/alabama-hoa-laws/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 43848,
+                    "output_tokens": 2663,
+                    "query": "Alabama homeowners association common interest community statute informal procedure to resolve a dispute written agreement reached by the parties is binding no fee charged for participation in the procedure director or committee designated to meet with the member either party may refuse to participate deemed to have satisfied the procedure explanation of the internal procedure in the annual disclosure",
+                    "search_queries": [
+                        "Alabama homeowners association internal dispute resolution statute",
+                        "Alabama Uniform Common Interest Community Act \"resolve disputes\" section",
+                        "\"11-81B-2\" Alabama code justia \"resolution efforts prior to suit\""
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 11-81B-2 (Resolution efforts prior to suit; award to prevailing party)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "fiduciary/business_judgment",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2023RS/HB267-enr.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2023RS/SB245-eng.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3A-6.13",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 50928,
+                    "output_tokens": 2531,
+                    "query": "Alabama nonprofit corporation act business judgment rule director liability good faith ordinarily prudent person board of directors",
+                    "search_queries": [
+                        "Alabama nonprofit corporation act director standard of conduct good faith ordinarily prudent person Code of Alabama",
+                        "Code of Alabama 10A-3 director duties business judgment",
+                        "\"10A-3A\" Alabama Nonprofit Corporation Law effective date replaces chapter 3"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Ala. Code \u00a7 10A-3A-8.30",
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3A-6.13",
+                    "authority_tier": "official",
+                    "confidence": 0.85,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "10A-3A-8.30"
+                    ],
+                    "content_hash": "58b5ccc75d958bffc476a6928acc8d0bb7cc2c80057eb906d44750a11058ca8a",
+                    "notes": "Alabama HOAs are required to organize as nonprofit corporations under Title 10A, and the currently effective 'Alabama Nonprofit Corporation Law' (Chapter 3A, added 2023, superseding the older Chapter 3 standards) sets the director standard of conduct in \u00a7 10A-3A-8.30: directors must act in good faith, in a manner reasonably believed to be in the corporation's best interests, and with the care a person in a like position would reasonably believe appropriate under similar circumstances (the functional equivalent of the business judgment rule), and may rely on officers, committees, and outside experts absent unwarranted knowledge. This section (Division C, Article 8) is the directly applicable, currently codified provision; the older Chapter 3 (\u00a710A-3-1.01 et seq.) lacked an equivalent standard-of-conduct section for directors.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "fiduciary/due_diligence",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 10A-3-2.41 (director standard of care under the Alabama Nonprofit Corporation Law); see also Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-450-2541.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://code.dccouncil.gov/us/dc/council/code/sections/29-406.30",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.azleg.gov/ars/10/03830.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-10a/chapter-3a/article-8/division-c/section-10a-3a-8-30/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 20618,
+                    "output_tokens": 1088,
+                    "query": "Alabama nonprofit corporation act reasonable inquiry informed decision reliance on reports reliance on experts officers and directors",
+                    "search_queries": [
+                        "Alabama Nonprofit Corporation Act director standard of care reliance on information reports",
+                        "Code of Alabama 10A-3 director duties general standards reliance on reports"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 10A-3A-8.30 (Standards of Conduct for Directors)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "fiduciary/duty_of_loyalty",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.ethics.alabama.gov/news/ethicslaw.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/2013/title-10a/chapter-3",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-10a/chapter-2/article-8/division-f/section-10a-2-8-60/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/2020/title-10a/chapter-2/article-8/division-f/section-10a-2-8-60/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/2021/title-10a/chapter-2a/article-1/division-c/section-10a-2a-1-43/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 40993,
+                    "output_tokens": 3091,
+                    "query": "Alabama nonprofit corporation act conflict of interest self-dealing interested director transaction disclosure of interest",
+                    "search_queries": [
+                        "Alabama nonprofit corporation act conflicting interest transaction director statute",
+                        "Alabama Code 10A-3 conflicting interest transaction director",
+                        "\"10A-3\" Alabama nonprofit corporation \"conflicting interest\" OR \"duty of loyalty\" director"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 10A-3-2.42 (Loans to directors and officers prohibited)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "fiduciary/liability_exposure",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 6-5-336 (Volunteer Service Act); see also Alabama Homeowners' Association Act, Ala. Code \u00a7 35-20-1 et seq.",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=6-5-336",
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.sos.alabama.gov/business-entities/homeowners-associations",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-10a/chapter-3a/article-8/division-e/section-10a-3a-8-57/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/2013/title-10a/chapter-2/section-10a-2-8.51/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/2014/title-10a/chapter-2/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.dentons.com/en/-/media/3f1384569eb44a10be508dc25d2542f4.ashx",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 52439,
+                    "output_tokens": 4175,
+                    "query": "Alabama nonprofit corporation act personal liability of directors indemnification volunteer immunity limitation of liability directors and officers insurance",
+                    "search_queries": [
+                        "Alabama Code director officer liability limitation nonprofit corporation indemnification section",
+                        "Alabama Homeowners Association Act director liability",
+                        "Alabama Code 10A-3A-8.51 permissible indemnification nonprofit corporation"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 10A-3A-8.57 (Alabama Nonprofit Corporation Law, Title 10A, Chapter 3A, Article 8, Division E \u2014 Indemnification and Advancement of Expenses)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "fiduciary/standard_of_care",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 10A-3-2.42 (standard of conduct for directors of nonprofit corporations); see also Ala. Code \u00a7 35-8A-303 (Alabama Uniform Condominium Act, executive board standard of care) and Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-10a/chapter-3a/article-8/division-c/section-10a-3a-8-30/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-10a/chapter-3/article-2/division-a/section-10a-3-2-09/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/2022/title-10a/chapter-3/article-2/division-a/section-10a-3-2-09/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/2014/title-10a/chapter-3/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 21734,
+                    "output_tokens": 1414,
+                    "query": "Alabama nonprofit corporation act standard of care duty of care ordinarily prudent person in a like position good faith best interests of the corporation",
+                    "search_queries": [
+                        "Alabama nonprofit corporation act director standard of care 10A-3",
+                        "Alabama Code 10A-3-2.61 director duty of care"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 10A-3A-8.30 (Standards of Conduct for Directors)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "meetings/executive_session",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 49816,
+                    "output_tokens": 1300,
+                    "query": "Alabama homeowners association common interest community statute may be closed to discuss employment and personnel matters alleged violations of the declaration collection of unpaid assessments attorney-client privileged communications reconvene in open session general subject matter noted in the minutes disciplinary hearing of a member",
+                    "search_queries": [
+                        "Alabama Uniform Common Interest Community Act executive session code section",
+                        "Alabama Code homeowners association board meeting executive session closed personnel attorney-client",
+                        "\"35-20\" Alabama Homeowners Association Act executive session board meeting closed"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "Alabama's Homeowners' Association Act (Ala. Code \u00a7\u00a7 35-20-1 to 35-20-14) contains no provision addressing executive/closed sessions for HOA board meetings; it covers organization, board powers, liens, records, and dissolution only. The state's only executive-session statute is the Alabama Open Meetings Act (Ala. Code \u00a7 36-25A-7(a)), but that Act applies to 'governmental bodies' and does not extend to private homeowners' associations, which are organized as nonprofit corporations under Title 10A, Chapter 3. Sources reviewing Alabama HOA law explicitly flag the belief that the Open Meetings Act applies to HOAs as a common misconception. No condominium-specific meeting statute (Ala. Code \u00a7 35-8A-308) addresses executive sessions either. Therefore no codified Alabama statute or regulation governs permitted topics/procedures for HOA board executive sessions; this is left to each association's governing documents (bylaws) and general nonprofit corporation law."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "meetings/member_participation",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 46915,
+                    "output_tokens": 1660,
+                    "query": "Alabama homeowners association common interest community statute meetings shall be open to all members reasonable opportunity to be heard designated period for owner comment prior to a vote on an agenda item rules governing member comments subject to reasonable rules of order before board action is taken",
+                    "search_queries": [
+                        "Alabama homeowners association meetings open to members reasonable opportunity to be heard statute",
+                        "Code of Alabama homeowners association act meetings members section",
+                        "\"35-20\" Alabama homeowners association \"open to\" members meeting attend speak"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "The Alabama Homeowners' Association Act (Ala. Code \u00a735-20-5(c)(2)) only requires that an association's organizational documents provide 'Rules and regulations for the conduct of any meetings of the association' \u2014 it delegates the substance of meeting conduct entirely to the association's own governing documents rather than imposing a statutory mandate that meetings be open to members or that members have a right to attend and speak, as some other states' statutes do (e.g., Arizona Rev. Stat. \u00a733-1804). No Alabama statute found in searches establishes a direct, self-executing member right to attend and speak at HOA meetings; that right, if any, arises from each association's own bylaws/CC&Rs rather than from state law."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "meetings/minutes_requirement",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-8B-2 (Alabama Homeowners' Association Act, records) and Ala. Code \u00a7 10A-3-2.09 (nonprofit corporation books and records)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://archive.legmt.gov/content/Committees/Interim/2023-2024/Local-Government/Meetings/January-24-2024/4.03_2021_UCIOA_HOA_Final_Act.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-13/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.caionline.org/advocacy/advocacy-priorities-overview/electronic-voting-and-virtual-meetings/alabama-virtual-meeting-statute/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-8a/article-3/section-35-8a-308/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.doorloop.com/laws/alabama-hoa-laws",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 53157,
+                    "output_tokens": 3867,
+                    "query": "Alabama homeowners association common interest community statute minutes shall be maintained record of the votes cast action taken by the board made available within a reasonable time written record of the proceedings minute book retained for a period of request for a copy of the minutes",
+                    "search_queries": [
+                        "Alabama homeowners association minutes meetings statute code",
+                        "Alabama Uniform Common Interest Ownership Act minutes board meeting",
+                        "Ala. Code \u00a7 35-20-13 justia homeowners association records"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-13",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "meetings/notice_requirement",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-10 (Alabama Homeowners' Association Act); Ala. Code \u00a7 10A-3-2.09 (Alabama Nonprofit Corporation Law, notice of meetings)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.sos.alabama.gov/sites/default/files/Business-Entities/Home_Owners_Act_2015-292.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-10a/chapter-3/article-2/division-a/section-10a-3-2-13/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.steadily.com/blog/alabama-hoa-laws-regulations",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/2006/25326/135208.html",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.hopb.co/alabama-condominium-ownership-act-chapter-8",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 52348,
+                    "output_tokens": 2206,
+                    "query": "Alabama homeowners association common interest community statute at least ten days before the meeting hand delivery or first-class mail notice by electronic mail posted on the association website time date and location of the meeting emergency meeting without notice notice shall state affidavit of mailing or posting",
+                    "search_queries": [
+                        "Alabama Uniform Common Interest Ownership Act board meeting notice statute",
+                        "Alabama Code homeowners association board meeting notice requirement statute",
+                        "Alabama Code 10A-3-2.13 place and notice of directors meetings"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 10A-3-2.13",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "meetings/virtual_meetings",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 10A-2A-7.09 (remote participation in shareholder meetings, applicable to nonprofit corporations via Ala. Code \u00a7 10A-3-1.01 et seq.); Ala. Code \u00a7 35-8A-308 (Alabama Uniform Condominium Act, association meetings)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 47687,
+                    "output_tokens": 2420,
+                    "query": "Alabama homeowners association common interest community statute without a physical location deemed present in person concurrently hear one another hybrid meeting designated electronic platform reasonable measures to verify identification opportunity to participate and to vote",
+                    "search_queries": [
+                        "Alabama homeowners association act virtual meeting electronic means statute",
+                        "Code of Alabama 35-20 meeting electronic participation",
+                        "\"10A-3-2.13\" Alabama code place and notice of directors' meetings text"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "Neither the Alabama Homeowners' Association Act (Ala. Code \u00a7 35-20-1 et seq.) nor the Alabama Uniform Condominium Act addresses virtual or hybrid meetings; secondary sources confirm 'The Condominium Act nor the Alabama Homeowners' Association Act speaks to the question of remote meetings.' The Alabama Nonprofit Corporation Law's meeting provision, Ala. Code \u00a7 10A-3-2.13 (which some secondary sources cite as authorizing telephone/electronic participation), was retrieved directly and its actual text only addresses the physical place meetings may be held (within or without Alabama) and notice requirements for directors'/committee meetings \u2014 it contains no language authorizing electronic, telephonic, or video participation, contrary to how some secondary sources (e.g., CAI, BuildingBoard) characterize it. The Alabama Open Meetings Act (Title 36, Ch. 25A), which does contain detailed electronic-participation provisions, applies only to public governmental bodies and does not extend to private HOAs. Because governing documents (bylaws/articles) are silent-permissive under general corporate practice, associations may allow remote meetings via their own bylaws, but no Alabama statute or regulation itself authorizes, requires, or sets standards for virtual/hybrid HOA meetings."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "reserves/disclosures",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.sos.alabama.gov/business-entities/homeowners-associations",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://archive.legmt.gov/content/Committees/Interim/2023-2024/Local-Government/Meetings/January-24-2024/4.03_2021_UCIOA_HOA_Final_Act.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-13/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.doorloop.com/laws/alabama-hoa-laws",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 23026,
+                    "output_tokens": 674,
+                    "query": "Alabama homeowners association common interest community statute public offering statement reserve information resale package statement of reserves statement of the balance of reserve accounts estimated current replacement cost of components budget summary delivered to unit owners disclosure of deferred maintenance notice that reserves are not funded certificate of assessments and reserve balances",
+                    "search_queries": [
+                        "Alabama homeowners association reserve disclosure statute code",
+                        "Alabama Uniform Common Interest Ownership Act reserves disclosure resale certificate"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-13",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "reserves/funding_standard",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 2,
+                    "input_tokens": 20031,
+                    "output_tokens": 879,
+                    "query": "Alabama homeowners association common interest community statute minimum annual reserve contribution waiver of reserve funding by vote of the members baseline funding threshold funding special assessment in lieu of reserve contributions reserves for major repair and replacement establish a reserve account for capital expenditures reduce or waive reserve contributions",
+                    "search_queries": [
+                        "Alabama Uniform Common Interest Ownership Act reserve funding capital expenditures section",
+                        "Alabama Code homeowners association reserve account capital expenditures"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "Alabama has no statute establishing a minimum reserve funding level or percentage for homeowners associations. The Alabama Uniform Condominium Act (Ala. Code \u00a7 35-8A-302) grants condominium unit owners' associations the power to adopt budgets that include reserves, and defines common expenses to include reserve allocations, but sets no minimum funding threshold, percentage, or mandatory reserve study requirement, and this Act applies only to condominiums, not general HOAs. The Alabama Homeowners' Association Act (Ala. Code \u00a7 35-20-13) requires only that reserve fund balances (if any exist) be disclosed in association records available to members; it imposes no funding standard. Multiple secondary sources confirm Alabama imposes no statutory mandate for a minimum reserve fund balance or funding percentage for HOAs or condominium associations."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "reserves/study_requirement",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 2,
+                    "input_tokens": 22273,
+                    "output_tokens": 585,
+                    "query": "Alabama homeowners association common interest community statute structural integrity reserve study conducted at least once every three years qualifications of the person preparing the study identification of common element components estimated cost of repair or replacement of components date of the last reserve study on-site inspection of components scope of the study",
+                    "search_queries": [
+                        "Alabama homeowners association reserve study requirement statute",
+                        "Alabama Uniform Common Interest Ownership Act reserve study Code of Alabama"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "Multiple secondary sources confirm Alabama has no statute mandating reserve studies or specifying their frequency/scope for HOAs or condominium associations. The Alabama Homeowners' Association Act (Ala. Code \u00a7\u00a7 35-20-1 et seq.) requires associations to keep records including 'reserve funds, if any' and make them available to owners, but does not mandate that a reserve study be conducted at all, nor does it specify frequency or scope. Similarly, the Alabama Uniform Condominium Act (\u00a7 35-8A-302) only authorizes associations to assess and collect funds for reserves as part of budgeting powers, without mandating a study or setting a required cycle. Sources describing 'reserve study' requirements under Ala. Code 35-8A-302 appear to be conflating discretionary budgeting powers with an actual study mandate; no primary statutory text found requires periodic on-site inspections, qualified preparers, or component-level reporting."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "rules/amendment_procedures",
+                    "registered": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-11 (Alabama Homeowners' Association Act, declaration amendment); see also Ala. Code \u00a7 10A-3-2.09 (nonprofit corporation bylaw amendment)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama",
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://admincode.legislature.state.al.us/api/chapter/355-6-1",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://archive.legmt.gov/content/Committees/Interim/2023-2024/Local-Government/Meetings/January-24-2024/4.03_2021_UCIOA_HOA_Final_Act.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/alabama/title-35/chapter-20/section-35-20-5/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://ipropertymanagement.com/laws/alabama-hoa-rules-regulations",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.thepollinatorpatchgarden.com/blog/unenforceable-hoa-rules-alabama",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 46818,
+                    "output_tokens": 1376,
+                    "query": "Alabama homeowners association common interest community statute adopt amend or repeal rules notice of proposed rule change thirty days before adoption rule becomes effective members may petition for reversal rule adopted at open meeting notice of rule change to members board authority to adopt rules",
+                    "search_queries": [
+                        "Alabama Code homeowners association board adopt rule notice 30 days members petition reversal",
+                        "Alabama Uniform Common Interest Ownership Act rules adoption section",
+                        "\"35-20-5\" Alabama rulemaking authority board adopt rule notice members petition Justia"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Ala. Code \u00a7 35-20-5",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "rules/enforcement_consistency",
+                    "registered": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 51450,
+                    "output_tokens": 2207,
+                    "query": "Alabama homeowners association common interest community statute enforced uniformly against all members reasonable and not arbitrary applied in good faith waiver of enforcement discriminatory application of rules similarly situated members failure to enforce does not waive",
+                    "search_queries": [
+                        "Alabama homeowners association code enforcement of rules uniformly reasonable not arbitrary capricious",
+                        "Alabama Code 35-20 homeowners association rules enforcement",
+                        "\"35-20-11\" Alabama Code \"Powers of board\" full text fines hearing"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "The Alabama Homeowners' Association Act (Ala. Code \u00a735-20-1 et seq., effective for declarations recorded on or after Jan. 1, 2016) does not contain a codified requirement that HOA rules be enforced uniformly, non-arbitrarily, or non-capriciously against all members. The Act's enforcement-related provision, \u00a735-20-11 (Powers of board), only requires that penalties assessed against a member be 'reasonable' and that the member be given an opportunity to be heard and represented by counsel before the board \u2014 a due-process/reasonableness requirement, not a uniform-enforcement mandate. Secondary legal commentary indicates that any 'uniform enforcement' or anti-selective-enforcement principle applicable to Alabama HOAs derives from common-law contract/equitable-servitude doctrine applied by courts, not from a specific statute or administrative regulation. No Alabama statute or regulation was found that expressly codifies a duty of uniform, non-arbitrary enforcement of association rules."
+                    ]
                 }
             ]
         },
         "jurisdictions": [
-            "us/or"
+            "us/al"
         ],
-        "topic_keys": [
-            "architectural/approval_authority"
-        ]
+        "topic_keys": []
     },
-    "updated_at": "2026-09-14T16:06:21-07:00"
+    "updated_at": "2026-09-15T14:33:30-07:00"
 }

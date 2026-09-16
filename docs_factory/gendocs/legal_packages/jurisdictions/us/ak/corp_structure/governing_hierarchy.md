@@ -1,3 +1,0 @@
-Our governing framework is a hierarchy: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. A lower provision cannot override a higher one. Where the Alaska Uniform Common Interest Ownership Act applies, its requirements — such as owner ratification of the board-adopted budget — prevail over conflicting document language.
-
-So we cannot fix a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.
