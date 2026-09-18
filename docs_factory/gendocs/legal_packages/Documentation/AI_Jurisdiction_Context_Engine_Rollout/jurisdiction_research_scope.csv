@@ -1,9 +1,0 @@
-jurisdiction_key,country_code,region_code,country_label,region_label,in_registry,source_research_status,fallback_policy,notes
-global/default,global,default,Global,Default,yes,best_practice,n/a,"Global best-practice fallback"
-us/default,us,default,"United States",Default,yes,federal_or_us_wide_only,fallback_to_global_default_when_blank,"Middle fallback layer for US"
-ca/default,ca,default,Canada,Default,no,pending_registry_setup,fallback_to_global_default_when_blank,"Country requested but not present in registry"
-za/default,za,default,"South Africa",Default,no,pending_registry_setup,fallback_to_global_default_when_blank,"Country requested but not present in registry"
-au/default,au,default,Australia,Default,no,pending_registry_setup,fallback_to_global_default_when_blank,"Country requested but not present in registry"
-ae/default,ae,default,"United Arab Emirates",Default,no,pending_registry_setup,fallback_to_global_default_when_blank,"Country requested but not present in registry"
-es/default,es,default,Spain,Default,no,pending_registry_setup,fallback_to_global_default_when_blank,"Country requested but not present in registry"
-gb/default,gb,default,"United Kingdom",Default,no,pending_registry_setup,fallback_to_global_default_when_blank,"Country requested but not present in registry"
