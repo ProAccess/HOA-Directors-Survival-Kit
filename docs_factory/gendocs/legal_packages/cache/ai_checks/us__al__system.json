@@ -1,14 +1,14 @@
 {
-    "run_id": "run_cf8ff98e700e0ed1",
-    "checked_at": "2026-09-18T10:52:14-07:00",
+    "run_id": "run_053fc1562cdc2028",
+    "checked_at": "2026-09-18T10:59:49-07:00",
     "jurisdiction": "us/al",
     "level": "system",
-    "category": "architectural",
+    "category": "assessments",
     "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 560,
-    "completed_count": 0,
+    "record_count": 563,
+    "completed_count": 3,
     "total_count": 3,
     "status": "completed",
     "records": [
@@ -36901,8 +36901,249 @@
                     "notes": "Evidence relevance scoring record generated during source verification."
                 }
             ]
+        },
+        {
+            "record_id": "chk_30dd7342b6ae6891c4de",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-18T11:00:23-07:00",
+            "jurisdiction": "us/al",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "assessments/general_and_notices",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/al/assessments/general_and_notices.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
+                    "consulted_at": "2026-09-18T10:59:49-07:00",
+                    "source_index": 10,
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
+                    "notes": "Alabama's condominium act sets budget-based assessment and notice duties for condominium associations; non-condominium HOAs are governed mainly by the Homeowners' Association Act and the recorded declaration/bylaws, which control assessment amounts, increases, and notice.",
+                    "topic_keys": [
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures"
+                    ]
+                }
+            ],
+            "previous_text": "Assessments fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend. {ifThenElse(hasText(assn_type, \"Condominium\"), \"As a condominium, our common expense assessments are governed by the Alabama Uniform Condominium Act, Ala. Code \u00a7 35-8A-315, together with our declaration.\", \"Our assessments are governed by our recorded documents, read together with the Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-17, where it applies to us.\")} Directors who set and levy assessments act in a fiduciary capacity and are expected to act in good faith, with ordinary prudence, and in the best interests of the association ({ifThenElse(hasText(assn_type, \"Condominium\"), \"Ala. Code \u00a7 35-8A-303\", \"Ala. Code \u00a7 10A-3-2.42\")}).\n\nEvery assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and what happens if it is not paid on time. State the due date, any late charge or interest, and the collection consequences plainly rather than burying them, because these are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget, deliver notices by the method and within the timeframe our {docs_abbrev} requires, and retain proof of what was sent, to whom, and when. Collection efforts fail more often on a defective notice than on the underlying debt.\n\nCalendar the sequence each year: board review of the draft budget, adoption by recorded vote in the minutes, then notice to every owner of record before the new amounts take effect. Before changing the assessment rate or levying a special assessment, confirm the specific approval and notice steps our {docs_abbrev} prescribes, follow them exactly, and document that we did.",
+            "canonical_text": "Assessments fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend. {ifThenElse(hasText(assn_type, \"Condominium\"), \"As a condominium, our common expense assessments are governed by the Alabama Uniform Condominium Act, Ala. Code \u00a7 35-8A-315, together with our declaration.\", \"Our assessments are governed by our recorded documents, read together with the Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-17, where it applies to us.\")} Directors who set and levy assessments act in a fiduciary capacity and are expected to act in good faith, with ordinary prudence, and in the best interests of the association ({ifThenElse(hasText(assn_type, \"Condominium\"), \"Ala. Code \u00a7 35-8A-303\", \"Ala. Code \u00a7 10A-3-2.42\")}).\n\nEvery assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and what happens if it is not paid on time. State the due date, any late charge or interest, and the collection consequences plainly rather than burying them, because these are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget, deliver notices by the method and within the timeframe our {docs_abbrev} requires, and retain proof of what was sent, to whom, and when. Collection efforts fail more often on a defective notice than on the underlying debt.\n\nCalendar the sequence each year: board review of the draft budget, adoption by recorded vote in the minutes, then notice to every owner of record before the new amounts take effect. Before changing the assessment rate or levying a special assessment, confirm the specific approval and notice steps our {docs_abbrev} prescribes, follow them exactly, and document that we did.",
+            "superseded_record_id": "",
+            "recommended_text": "Assessments fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\n{ifThenElse(hasText(assn_type, \"Condominium\"), \"As a condominium, our common expense assessments are governed by the Alabama Uniform Condominium Act, Ala. Code \u00a7 35-8A-315, together with our declaration. Until the association makes its first common expense assessment, the declarant pays all common expenses; after that, assessments must be made at least annually and must be based on a budget the association adopts at least annually. Common expenses are assessed against all units according to the allocations set out in the declaration, and every assessment is also the personal obligation of the unit owner. Where the declaration requires it, costs of maintaining, repairing, or replacing a limited common element are assessed to the units that element serves, an expense benefiting fewer than all units is assessed only against the units benefited, insurance costs are assessed in proportion to risk, and utility costs may be assessed in proportion to usage. Past due assessments bear interest at the rate the association establishes, and no owner may escape liability by abandonment, nonuse, or waiver of the use of a unit or the common elements.\", \"Our assessments are governed by our recorded documents, read together with the Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq., where it applies to us. As a matter of sound practice, we adopt a budget each year, levy from that budget at least annually, follow the allocation formula our declaration prescribes, and treat each assessment as the personal obligation of the owner.\")} Directors who set and levy assessments act in a fiduciary capacity, and the working standard is good faith, ordinary prudence, and the best interests of the association.\n\nEvery assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and what happens if it is not paid on time. State the due date, any late charge or interest, and the collection consequences plainly rather than burying them, because these are the terms most often disputed later.\n\n{ifThen(hasText(assn_type, \"Condominium\"), \"One notice rule is specific: when a common expense is caused by the misconduct of an owner or that owner's invitee, we may charge it exclusively to that unit only after giving the owner notice and an opportunity to be heard. Document both steps before the charge is posted.\n\n\")}Keep the paper trail. Tie each figure to the adopted budget, deliver notices by the method and within the timeframe our {docs_abbrev} requires, and retain proof of what was sent, to whom, and when. Collection efforts fail more often on a defective notice than on the underlying debt.\n\nCalendar the sequence each year: board review of the draft budget, adoption by recorded vote in the minutes, then notice to every owner of record before the new amounts take effect. Before changing the assessment rate or levying a special assessment, confirm the specific approval and notice steps our {docs_abbrev} prescribes, follow them exactly, and document that we did.",
+            "accepted_text": "Assessments fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\n{ifThenElse(hasText(assn_type, \"Condominium\"), \"As a condominium, our common expense assessments are governed by the Alabama Uniform Condominium Act, Ala. Code \u00a7 35-8A-315, together with our declaration. Until the association makes its first common expense assessment, the declarant pays all common expenses; after that, assessments must be made at least annually and must be based on a budget the association adopts at least annually. Common expenses are assessed against all units according to the allocations set out in the declaration, and every assessment is also the personal obligation of the unit owner. Where the declaration requires it, costs of maintaining, repairing, or replacing a limited common element are assessed to the units that element serves, an expense benefiting fewer than all units is assessed only against the units benefited, insurance costs are assessed in proportion to risk, and utility costs may be assessed in proportion to usage. Past due assessments bear interest at the rate the association establishes, and no owner may escape liability by abandonment, nonuse, or waiver of the use of a unit or the common elements.\", \"Our assessments are governed by our recorded documents, read together with the Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq., where it applies to us. As a matter of sound practice, we adopt a budget each year, levy from that budget at least annually, follow the allocation formula our declaration prescribes, and treat each assessment as the personal obligation of the owner.\")} Directors who set and levy assessments act in a fiduciary capacity, and the working standard is good faith, ordinary prudence, and the best interests of the association.\n\nEvery assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and what happens if it is not paid on time. State the due date, any late charge or interest, and the collection consequences plainly rather than burying them, because these are the terms most often disputed later.\n\n{ifThen(hasText(assn_type, \"Condominium\"), \"One notice rule is specific: when a common expense is caused by the misconduct of an owner or that owner's invitee, we may charge it exclusively to that unit only after giving the owner notice and an opportunity to be heard. Document both steps before the charge is posted.\n\n\")}Keep the paper trail. Tie each figure to the adopted budget, deliver notices by the method and within the timeframe our {docs_abbrev} requires, and retain proof of what was sent, to whom, and when. Collection efforts fail more often on a defective notice than on the underlying debt.\n\nCalendar the sequence each year: board review of the draft budget, adoption by recorded vote in the minutes, then notice to every owner of record before the new amounts take effect. Before changing the assessment rate or levying a special assessment, confirm the specific approval and notice steps our {docs_abbrev} prescribes, follow them exactly, and document that we did.",
+            "context_entry_parameters": {
+                "must_include": [
+                    "purpose and required notice"
+                ],
+                "must_avoid": [
+                    "Discussion of limits, which are covered elsewhere."
+                ],
+                "search_terms_reference": [
+                    "assessment liability begins",
+                    "common expense liability allocated",
+                    "statement of assessments due",
+                    "assessments payable in installments",
+                    "surplus funds common expenses",
+                    "delivery of notice to unit owners",
+                    "assessment for common expenses shall be"
+                ],
+                "topic_description_reference": "Assessments purpose and notice requirements"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.6,
+            "ai_self_confidence": 0.82,
+            "ai_self_confidence_reason": "The condominium content tracks \u00a7 35-8A-315 closely; the non-condominium branch and fiduciary-standard language are framed as best practice because the excerpts do not cover them.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 1991, 35-20-1 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-09-18T11:00:23-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_c7a0b4d162642e357699",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-18T11:00:59-07:00",
+            "jurisdiction": "us/al",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "assessments/regular_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/al/assessments/regular_assessment_procedures.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
+                    "consulted_at": "2026-09-18T10:59:49-07:00",
+                    "source_index": 10,
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
+                    "notes": "Alabama's condominium act sets budget-based assessment and notice duties for condominium associations; non-condominium HOAs are governed mainly by the Homeowners' Association Act and the recorded declaration/bylaws, which control assessment amounts, increases, and notice.",
+                    "topic_keys": [
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures"
+                    ]
+                }
+            ],
+            "previous_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports, then allocate the total according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"ondo\"), \"Under the Alabama Uniform Condominium Act, common expenses are assessed against units in accordance with the allocated interests stated in the declaration (Ala. Code \u00a7 35-8A-315), so our \" + docs_abbrev + \" governs how the burden is shared.\", \"Our \" + docs_abbrev + \" governs how the burden is shared, and the Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-17, does not hand the board a substitute formula.\")} The board cannot reallocate that burden informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things: whether our {docs_abbrev} caps it, whether any statute applicable to us caps it, and whether either requires a member vote once the increase crosses a stated threshold. In Alabama, the practical ceiling on regular dues increases usually comes from our own governing documents rather than from statute, so read the assessment article literally \u2014 a percentage cap, a dollar cap, and a member-approval trigger are all common, and some documents measure the cap against last year's assessment rather than the budget total. Where a cap or vote requirement applies and we miss it, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. {ifThenElse(incorporated, \"As directors of a nonprofit corporation, we act under the standard of conduct in Ala. Code \u00a7 10A-3-2.42: good faith, and the care an ordinarily prudent person in a like position would use under similar circumstances.\", \"Directors should act in good faith and with the care an ordinarily prudent person in a like position would use under similar circumstances.\")}{ifThen(hasText(assn_type, \"ondo\"), \" Ala. Code \u00a7 35-8A-303 sets a comparable standard for condominium executive boards.\")} A clear record shows the board acted on information rather than impulse.\n\nFinally, verify the notice period and delivery method required by our {docs_abbrev} and by {state} law before distributing the budget and assessment notice.",
+            "canonical_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports, then allocate the total according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"ondo\"), \"Under the Alabama Uniform Condominium Act, common expenses are assessed against units in accordance with the allocated interests stated in the declaration (Ala. Code \u00a7 35-8A-315), so our \" + docs_abbrev + \" governs how the burden is shared.\", \"Our \" + docs_abbrev + \" governs how the burden is shared, and the Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-17, does not hand the board a substitute formula.\")} The board cannot reallocate that burden informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things: whether our {docs_abbrev} caps it, whether any statute applicable to us caps it, and whether either requires a member vote once the increase crosses a stated threshold. In Alabama, the practical ceiling on regular dues increases usually comes from our own governing documents rather than from statute, so read the assessment article literally \u2014 a percentage cap, a dollar cap, and a member-approval trigger are all common, and some documents measure the cap against last year's assessment rather than the budget total. Where a cap or vote requirement applies and we miss it, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. {ifThenElse(incorporated, \"As directors of a nonprofit corporation, we act under the standard of conduct in Ala. Code \u00a7 10A-3-2.42: good faith, and the care an ordinarily prudent person in a like position would use under similar circumstances.\", \"Directors should act in good faith and with the care an ordinarily prudent person in a like position would use under similar circumstances.\")}{ifThen(hasText(assn_type, \"ondo\"), \" Ala. Code \u00a7 35-8A-303 sets a comparable standard for condominium executive boards.\")} A clear record shows the board acted on information rather than impulse.\n\nFinally, verify the notice period and delivery method required by our {docs_abbrev} and by {state} law before distributing the budget and assessment notice.",
+            "superseded_record_id": "",
+            "recommended_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports, then allocate the total according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"ondo\"), \"Under the Alabama Uniform Condominium Act, once the association has made a common expense assessment, assessments must be made at least annually and must be based on a budget adopted at least annually (Ala. Code \u00a7 35-8A-315(a)), and common expenses must be assessed against all units in accordance with the allocations set forth in the declaration (\u00a7 35-8A-315(b)). To the extent the declaration requires, limited exceptions apply: costs for a limited common element are assessed against the units it serves, expenses benefiting fewer than all units are assessed exclusively against those units, insurance is assessed in proportion to risk, and utilities may be assessed in proportion to usage (\u00a7 35-8A-315(c)). If common expense liabilities are ever reallocated, assessments and installments not yet due are recalculated accordingly (\u00a7 35-8A-315(f)).\", \"Our \" + docs_abbrev + \" governs how the burden is shared, and the Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq., does not hand the board a substitute formula.\")} The board cannot reallocate that burden informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things: whether our {docs_abbrev} caps it, whether any statute applicable to us caps it, and whether either requires a member vote once the increase crosses a stated threshold. In Alabama, the practical ceiling on regular dues increases usually comes from our own governing documents rather than from statute, so read the assessment article literally \u2014 a percentage cap, a dollar cap, and a member-approval trigger are all common, and some documents measure the cap against last year's assessment rather than the budget total. Where a cap or vote requirement applies and we miss it, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. Directors should act in good faith and with the care an ordinarily prudent person in a like position would use under similar circumstances. A clear record shows the board acted on information rather than impulse.\n\n{ifThen(hasText(assn_type, \"ondo\"), \"Note also that past due assessments bear interest at the rate the association establishes, not to exceed 18 percent per year, assessments are the personal obligation of the owner, and no owner is excused by abandonment, nonuse, or waiver of the use of a unit or the common elements (Ala. Code \u00a7 35-8A-315(b), (g), (h)).\n\n\")}Finally, verify the notice period and delivery method required by our {docs_abbrev} and by {state} law before distributing the budget and assessment notice.",
+            "accepted_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports, then allocate the total according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"ondo\"), \"Under the Alabama Uniform Condominium Act, once the association has made a common expense assessment, assessments must be made at least annually and must be based on a budget adopted at least annually (Ala. Code \u00a7 35-8A-315(a)), and common expenses must be assessed against all units in accordance with the allocations set forth in the declaration (\u00a7 35-8A-315(b)). To the extent the declaration requires, limited exceptions apply: costs for a limited common element are assessed against the units it serves, expenses benefiting fewer than all units are assessed exclusively against those units, insurance is assessed in proportion to risk, and utilities may be assessed in proportion to usage (\u00a7 35-8A-315(c)). If common expense liabilities are ever reallocated, assessments and installments not yet due are recalculated accordingly (\u00a7 35-8A-315(f)).\", \"Our \" + docs_abbrev + \" governs how the burden is shared, and the Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq., does not hand the board a substitute formula.\")} The board cannot reallocate that burden informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things: whether our {docs_abbrev} caps it, whether any statute applicable to us caps it, and whether either requires a member vote once the increase crosses a stated threshold. In Alabama, the practical ceiling on regular dues increases usually comes from our own governing documents rather than from statute, so read the assessment article literally \u2014 a percentage cap, a dollar cap, and a member-approval trigger are all common, and some documents measure the cap against last year's assessment rather than the budget total. Where a cap or vote requirement applies and we miss it, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. Directors should act in good faith and with the care an ordinarily prudent person in a like position would use under similar circumstances. A clear record shows the board acted on information rather than impulse.\n\n{ifThen(hasText(assn_type, \"ondo\"), \"Note also that past due assessments bear interest at the rate the association establishes, not to exceed 18 percent per year, assessments are the personal obligation of the owner, and no owner is excused by abandonment, nonuse, or waiver of the use of a unit or the common elements (Ala. Code \u00a7 35-8A-315(b), (g), (h)).\n\n\")}Finally, verify the notice period and delivery method required by our {docs_abbrev} and by {state} law before distributing the budget and assessment notice.",
+            "context_entry_parameters": {
+                "must_include": [
+                    "any regular dues increase limits, considering both statutes and governing documents"
+                ],
+                "must_avoid": [
+                    "material unrelated to regular assessments"
+                ],
+                "search_terms_reference": [
+                    "adopt annual budget",
+                    "summary of the budget",
+                    "budget ratification meeting",
+                    "annual assessment increase limit",
+                    "percentage increase over previous fiscal year",
+                    "fiscal year assessment levied",
+                    "budget rejected by owners",
+                    "reserve study budget"
+                ],
+                "topic_description_reference": "Annual regular assessment authority, process, any dues increase percentage limits and member-vote triggers"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.6,
+            "ai_self_confidence": 0.82,
+            "ai_self_confidence_reason": "Condominium statements track \u00a7 35-8A-315 closely; the non-condominium and cap/notice guidance rests on governing documents and best practice rather than supplied excerpts.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 1991, 35-20-1 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-09-18T11:00:59-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_92ac5511111749467890",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-18T11:01:35-07:00",
+            "jurisdiction": "us/al",
+            "level": "system",
+            "entity": {
+                "type": "context_entry",
+                "topic_key": "assessments/special_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/al/assessments/special_assessment_procedures.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Ala. Code \u00a7 35-20-12 (Alabama Homeowners' Association Act, assessments and liens); see also Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act, assessments for common expenses)",
+                    "consulted_at": "2026-09-18T10:59:49-07:00",
+                    "source_index": 0,
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-12",
+                    "notes": "Alabama's HOA Act (Ala. Code tit. 35, ch. 20, art. 1) governs assessment authority and liens for homeowners associations formed on/after Jan. 1, 2016; condominium associations follow \u00a7 35-8A-315. Specific special assessment procedures, caps, and member-vote triggers are largely left to the declaration and bylaws, so governing documents control.",
+                    "topic_keys": [
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/resale_disclosure"
+                    ]
+                }
+            ],
+            "previous_text": "A special assessment is a significant event for our members, and the board should treat it as one.\n\n*Do the threshold analysis first.* In Alabama, the ceiling on what our board may levy without owner approval comes mainly from our own governing documents. The Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-17, does not impose a percentage cap on special assessments, so the limits in our {docs_abbrev} \u2014 typically a stated percentage of the annual budget, a dollar threshold, or a required member vote \u2014 control, along with any quorum and voting percentages tied to them. {ifThen(hasText(lowerCase(assn_type), \"condo\"), \"For condominiums governed by the Alabama Uniform Condominium Act, Ala. Code \u00a7 35-8A-315 also requires that common expense assessments be made at least annually and be based on a budget adopted at least annually, and that they be allocated according to the allocated interests, subject to the narrow exceptions the statute allows \u2014 such as expenses for limited common elements charged to the units they serve, expenses caused by an owner's misconduct charged to that owner's unit, and insurance premiums allocated by risk. \")}Where statute and our documents both speak, follow whichever is stricter, and confirm the answer before announcing anything.\n\n*Give members a complete notice.* State the purpose, the total amount, how each owner's share was calculated, the payment schedule and any installment option, the specific provision authorizing the levy, and whether a member vote is required and when it will occur.\n\n*Explain why reserves are not covering it.* Members reasonably ask that question, and a clear answer \u2014 an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting \u2014 does more to preserve confidence than procedural correctness alone.\n\n*Keep the supporting file.* Retain bids, engineering reports, insurance correspondence, and minutes reflecting the board's deliberation. {ifThenElse(incorporated, \"As directors of an Alabama nonprofit corporation, we are expected to act in good faith, with the care an ordinarily prudent person would use in similar circumstances, and in what we reasonably believe to be the association's best interests (Ala. Code \u00a7 10A-3-2.42); a well-documented record is how we show it.\", \"That record is how we show the board acted in good faith, with ordinary prudence, and in the association's best interests.\")}\n\nConfirm current notice, approval, and collection requirements in {state} with counsel before proceeding.",
+            "canonical_text": "A special assessment is a significant event for our members, and the board should treat it as one.\n\n*Do the threshold analysis first.* In Alabama, the ceiling on what our board may levy without owner approval comes mainly from our own governing documents. The Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-17, does not impose a percentage cap on special assessments, so the limits in our {docs_abbrev} \u2014 typically a stated percentage of the annual budget, a dollar threshold, or a required member vote \u2014 control, along with any quorum and voting percentages tied to them. {ifThen(hasText(lowerCase(assn_type), \"condo\"), \"For condominiums governed by the Alabama Uniform Condominium Act, Ala. Code \u00a7 35-8A-315 also requires that common expense assessments be made at least annually and be based on a budget adopted at least annually, and that they be allocated according to the allocated interests, subject to the narrow exceptions the statute allows \u2014 such as expenses for limited common elements charged to the units they serve, expenses caused by an owner's misconduct charged to that owner's unit, and insurance premiums allocated by risk. \")}Where statute and our documents both speak, follow whichever is stricter, and confirm the answer before announcing anything.\n\n*Give members a complete notice.* State the purpose, the total amount, how each owner's share was calculated, the payment schedule and any installment option, the specific provision authorizing the levy, and whether a member vote is required and when it will occur.\n\n*Explain why reserves are not covering it.* Members reasonably ask that question, and a clear answer \u2014 an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting \u2014 does more to preserve confidence than procedural correctness alone.\n\n*Keep the supporting file.* Retain bids, engineering reports, insurance correspondence, and minutes reflecting the board's deliberation. {ifThenElse(incorporated, \"As directors of an Alabama nonprofit corporation, we are expected to act in good faith, with the care an ordinarily prudent person would use in similar circumstances, and in what we reasonably believe to be the association's best interests (Ala. Code \u00a7 10A-3-2.42); a well-documented record is how we show it.\", \"That record is how we show the board acted in good faith, with ordinary prudence, and in the association's best interests.\")}\n\nConfirm current notice, approval, and collection requirements in {state} with counsel before proceeding.",
+            "superseded_record_id": "",
+            "recommended_text": "A special assessment is a significant event for our members, and the board should treat it as one.\n\n*Do the threshold analysis first.* In Alabama, the ceiling on what our board may levy without owner approval comes mainly from our own governing documents. The Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq., does not impose a percentage cap on special assessments, so the limits in our {docs_abbrev} \u2014 typically a stated percentage of the annual budget, a dollar threshold, or a required member vote \u2014 control, along with any quorum and voting percentages tied to them. {ifThen(hasText(lowerCase(assn_type), \"condo\"), \"For condominiums governed by the Alabama Uniform Condominium Act, Ala. Code \u00a7 35-8A-315 also requires that common expense assessments be made at least annually based on an annually adopted budget, and that they be allocated according to the allocated interests, subject to the narrow exceptions the statute allows \u2014 such as expenses for limited common elements charged to the units they serve, expenses caused by an owner's misconduct charged to that owner's unit, and insurance premiums allocated by risk. \")}Where statute and our documents both speak, follow whichever is stricter, and confirm the answer before announcing anything.\n\n*Fix the due date on the record.* Under Ala. Code \u00a7 35-20-12(a), except as our declaration or governing documents provide otherwise, the association holds a lien on every lot for unpaid assessments arising from the date the assessment is due as fixed and determined by the board at an annual meeting after notice given as provided in Chapter 3 of Title 10A. So the resolution levying a special assessment should state a definite due date (and definite installment dates), be adopted at a properly noticed meeting, and be captured in the minutes. The same section requires written notice of the assessment and lien to the lot owner by personal delivery or first class U.S. mail, postage prepaid.\n\n*Know the collection path before we levy.* If an owner does not pay, \u00a7 35-20-12 requires at least 30 days' prior written notice by certified mail before recording a statement of lien, and recording of the verified statement in the probate office of the county where the lot sits within 12 months from the date the assessment became due. The statement must describe the lot and identify the association, the owners, the unpaid amounts and their dates, and other interest and costs claimed. Because that 12-month window runs from each due date, our treasurer should calendar deadlines installment by installment.\n\n*Give members a complete notice.* State the purpose, the total amount, how each owner's share was calculated, the payment schedule and any installment option, the specific provision authorizing the levy, and whether a member vote is required and when it will occur.\n\n*Explain why reserves are not covering it.* Members reasonably ask that question, and a clear answer \u2014 an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting \u2014 does more to preserve confidence than procedural correctness alone.\n\n*Keep the supporting file.* Retain bids, engineering reports, insurance correspondence, and minutes reflecting the board's deliberation. {ifThenElse(incorporated, \"As directors of an Alabama nonprofit corporation, we are expected to act in good faith, with the care an ordinarily prudent person would use in similar circumstances, and in what we reasonably believe to be the association's best interests; a well-documented record is how we show it.\", \"That record is how we show the board acted in good faith, with ordinary prudence, and in the association's best interests.\")}\n\nConfirm current notice, approval, and collection requirements in {state} with counsel before proceeding.\n\n-",
+            "accepted_text": "A special assessment is a significant event for our members, and the board should treat it as one.\n\n*Do the threshold analysis first.* In Alabama, the ceiling on what our board may levy without owner approval comes mainly from our own governing documents. The Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq., does not impose a percentage cap on special assessments, so the limits in our {docs_abbrev} \u2014 typically a stated percentage of the annual budget, a dollar threshold, or a required member vote \u2014 control, along with any quorum and voting percentages tied to them. {ifThen(hasText(lowerCase(assn_type), \"condo\"), \"For condominiums governed by the Alabama Uniform Condominium Act, Ala. Code \u00a7 35-8A-315 also requires that common expense assessments be made at least annually based on an annually adopted budget, and that they be allocated according to the allocated interests, subject to the narrow exceptions the statute allows \u2014 such as expenses for limited common elements charged to the units they serve, expenses caused by an owner's misconduct charged to that owner's unit, and insurance premiums allocated by risk. \")}Where statute and our documents both speak, follow whichever is stricter, and confirm the answer before announcing anything.\n\n*Fix the due date on the record.* Under Ala. Code \u00a7 35-20-12(a), except as our declaration or governing documents provide otherwise, the association holds a lien on every lot for unpaid assessments arising from the date the assessment is due as fixed and determined by the board at an annual meeting after notice given as provided in Chapter 3 of Title 10A. So the resolution levying a special assessment should state a definite due date (and definite installment dates), be adopted at a properly noticed meeting, and be captured in the minutes. The same section requires written notice of the assessment and lien to the lot owner by personal delivery or first class U.S. mail, postage prepaid.\n\n*Know the collection path before we levy.* If an owner does not pay, \u00a7 35-20-12 requires at least 30 days' prior written notice by certified mail before recording a statement of lien, and recording of the verified statement in the probate office of the county where the lot sits within 12 months from the date the assessment became due. The statement must describe the lot and identify the association, the owners, the unpaid amounts and their dates, and other interest and costs claimed. Because that 12-month window runs from each due date, our treasurer should calendar deadlines installment by installment.\n\n*Give members a complete notice.* State the purpose, the total amount, how each owner's share was calculated, the payment schedule and any installment option, the specific provision authorizing the levy, and whether a member vote is required and when it will occur.\n\n*Explain why reserves are not covering it.* Members reasonably ask that question, and a clear answer \u2014 an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting \u2014 does more to preserve confidence than procedural correctness alone.\n\n*Keep the supporting file.* Retain bids, engineering reports, insurance correspondence, and minutes reflecting the board's deliberation. {ifThenElse(incorporated, \"As directors of an Alabama nonprofit corporation, we are expected to act in good faith, with the care an ordinarily prudent person would use in similar circumstances, and in what we reasonably believe to be the association's best interests; a well-documented record is how we show it.\", \"That record is how we show the board acted in good faith, with ordinary prudence, and in the association's best interests.\")}\n\nConfirm current notice, approval, and collection requirements in {state} with counsel before proceeding.\n\n-",
+            "context_entry_parameters": {
+                "must_include": [
+                    "any special assessment limits, considering both statutes and governing documents"
+                ],
+                "must_avoid": [
+                    "material unrelated to special assessments"
+                ],
+                "search_terms_reference": [
+                    "capital improvement assessment",
+                    "assessment in excess of",
+                    "emergency special assessment",
+                    "vote of owners required for assessment",
+                    "one-time assessment",
+                    "extraordinary expense assessment",
+                    "special assessment notice and meeting"
+                ],
+                "topic_description_reference": "Special assessment authority, process, limits and member-vote triggers"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.72,
+            "ai_self_confidence_reason": "The lien, notice, and recording statements track the supplied \u00a7 35-20-12 text closely, but the \u00a7 35-8A-315 condominium allocation details and the directors' standard of conduct rest on general knowledge rather than supplied excerpts.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 35-8A-315 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-09-18T11:01:35-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
         }
     ],
     "last_source_index": null,
-    "updated_at": "2026-09-18T10:52:14-07:00"
+    "updated_at": "2026-09-18T11:01:35-07:00"
 }

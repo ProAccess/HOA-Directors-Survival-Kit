@@ -1348,8 +1348,8 @@
             total: 0,
             methodCounts: {},
             failed: 0,
-            insertTotal: 0,
-            insertMethodCounts: {},
+            contextTopicTotal: 0,
+            contextTopicMethodCounts: {},
             legalExistsTotal: 0,
             legalExistsMethodCounts: {},
             legalVersionTotal: 0,
@@ -1357,7 +1357,7 @@
         };
 
         // Accumulator for attorney-readable end-of-report summary.
-        window._insertAttorneySummary = [];
+        window._contextTopicAttorneySummary = [];
 
         // Pre-extract ALL governing-document-customized entries.
         // We extract all available topics rather than scanning for {contextTopic(...)} calls,
@@ -2132,17 +2132,17 @@
                 // Snapshot expression-state before resolution so contextTopic() activity
                 // is visible even when expressions are fully consumed.
                 const preResolveContent = String(processedContent || '');
-                const preInsertMatches = preResolveContent.match(/\{\s*contextTopic\s*\(/gi) || [];
+                const preContextTopicMatches = preResolveContent.match(/\{\s*contextTopic\s*\(/gi) || [];
                 const preLegalExistsMatches = preResolveContent.match(/\{\s*legalExists\s*\(/gi) || [];
                 const preLegalVersionMatches = preResolveContent.match(/\{\s*legalVersion\s*\(/gi) || [];
-                const preInsertTopics = [];
-                const insertTopicRegex = /\{\s*contextTopic\s*\(\s*"([^"]+)"/gi;
-                let insertTopicMatch;
-                while ((insertTopicMatch = insertTopicRegex.exec(preResolveContent)) !== null) {
-                    if (insertTopicMatch[1]) {
-                        preInsertTopics.push(insertTopicMatch[1]);
+                const preContextTopicKeys = [];
+                const contextTopicKeyRegex = /\{\s*contextTopic\s*\(\s*"([^"]+)"/gi;
+                let contextTopicKeyMatch;
+                while ((contextTopicKeyMatch = contextTopicKeyRegex.exec(preResolveContent)) !== null) {
+                    if (contextTopicKeyMatch[1]) {
+                        preContextTopicKeys.push(contextTopicKeyMatch[1]);
                     }
-                    if (preInsertTopics.length >= 40) {
+                    if (preContextTopicKeys.length >= 40) {
                         break;
                     }
                 }
@@ -2150,16 +2150,16 @@
                 passExpressionSummaries.push({
                     pass_number: passNumber,
                     content_length_pre_resolution: preResolveContent.length,
-                    insert_occurrences_pre_resolution: preInsertMatches.length,
+                    context_topic_occurrences_pre_resolution: preContextTopicMatches.length,
                     legal_exists_occurrences_pre_resolution: preLegalExistsMatches.length,
                     legal_version_occurrences_pre_resolution: preLegalVersionMatches.length,
-                    insert_topics_detected_pre_resolution: preInsertTopics,
+                    context_topics_detected_pre_resolution: preContextTopicKeys,
                 });
 
                 // Same topic inserted twice reads as redundancy no rewriting can fix;
                 // it is nearly always a template authoring slip. Checked once, on the
                 // first fully-expanded snapshot.
-                if (!duplicateTopicCheckDone && preInsertMatches.length > 0) {
+                if (!duplicateTopicCheckDone && preContextTopicMatches.length > 0) {
                     duplicateTopicCheckDone = true;
                     const topicCounts = {};
                     const allTopicsRegex = /\{\s*contextTopic\s*\(\s*"([^"]+)"/gi;
@@ -2197,7 +2197,7 @@
                 }
 
                 // Provide eval loop with live status context so it can report
-                // per-insert progress (e.g., jurisdiction insert [n/total]).
+                // per-topic progress (e.g., legal content topic [n/total]).
                 window._genStatusContext = {
                     docWindow: docWindow_param,
                     passNumber,
@@ -2445,20 +2445,20 @@
             try {
                 showProcessingMessage('Finalizing document and transferring to Editor for your examination and editing.');
 
-                const initialInsertCount = (String(template_file_content || '').match(/\{\s*contextTopic\s*\(/gi) || []).length;
+                const initialContextTopicCount = (String(template_file_content || '').match(/\{\s*contextTopic\s*\(/gi) || []).length;
                 const initialLegalExistsCount = (String(template_file_content || '').match(/\{\s*legalExists\s*\(/gi) || []).length;
                 const initialLegalVersionCount = (String(template_file_content || '').match(/\{\s*legalVersion\s*\(/gi) || []).length;
-                const maxInsertPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.insert_occurrences_pre_resolution || 0))) : 0;
+                const maxContextTopicPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.context_topic_occurrences_pre_resolution || 0))) : 0;
                 const maxLegalExistsPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.legal_exists_occurrences_pre_resolution || 0))) : 0;
                 const maxLegalVersionPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.legal_version_occurrences_pre_resolution || 0))) : 0;
-                const unresolvedInsertCount = (String(textMarkup || '').match(/\{\s*contextTopic\s*\(/gi) || []).length;
+                const unresolvedContextTopicCount = (String(textMarkup || '').match(/\{\s*contextTopic\s*\(/gi) || []).length;
                 const unresolvedLegalExistsCount = (String(textMarkup || '').match(/\{\s*legalExists\s*\(/gi) || []).length;
                 const unresolvedLegalVersionCount = (String(textMarkup || '').match(/\{\s*legalVersion\s*\(/gi) || []).length;
 
                 const methodCounts = {};
-                const insertMethodCounts = {};
+                const contextTopicMethodCounts = {};
                 const evalArray = Array.isArray(window.evalExpressionsArray) ? window.evalExpressionsArray : [];
-                let insertExpressionsEvaluated = 0;
+                let contextTopicExpressionsEvaluated = 0;
 
                 evalArray.forEach(expr => {
                     const method = String(expr?.evaluationMethod || 'unknown');
@@ -2466,8 +2466,8 @@
 
                     const inner = String(expr?.innerExpression || '');
                     if (/^\s*contextTopic\s*\(/i.test(inner)) {
-                        insertExpressionsEvaluated++;
-                        insertMethodCounts[method] = (insertMethodCounts[method] || 0) + 1;
+                        contextTopicExpressionsEvaluated++;
+                        contextTopicMethodCounts[method] = (contextTopicMethodCounts[method] || 0) + 1;
                     }
                 });
 
@@ -2484,24 +2484,24 @@
                     pass_count_executed: Math.max(1, passNumber - 1),
                     include_expansions_count: includeExpansionsCount,
                     includes_processed: includesProcessed,
-                    initial_insert_occurrences: initialInsertCount,
+                    initial_context_topic_occurrences: initialContextTopicCount,
                     initial_legal_exists_occurrences: initialLegalExistsCount,
                     initial_legal_version_occurrences: initialLegalVersionCount,
-                    max_insert_occurrences_pre_resolution_by_pass: maxInsertPreResolution,
+                    max_context_topic_occurrences_pre_resolution_by_pass: maxContextTopicPreResolution,
                     max_legal_exists_occurrences_pre_resolution_by_pass: maxLegalExistsPreResolution,
                     max_legal_version_occurrences_pre_resolution_by_pass: maxLegalVersionPreResolution,
-                    unresolved_insert_occurrences_after_resolution: unresolvedInsertCount,
+                    unresolved_context_topic_occurrences_after_resolution: unresolvedContextTopicCount,
                     unresolved_legal_exists_occurrences_after_resolution: unresolvedLegalExistsCount,
                     unresolved_legal_version_occurrences_after_resolution: unresolvedLegalVersionCount,
                     eval_method_counts: methodCounts,
-                    insert_expressions_evaluated: insertExpressionsEvaluated,
-                    insert_eval_method_counts: insertMethodCounts,
+                    context_topic_expressions_evaluated: contextTopicExpressionsEvaluated,
+                    context_topic_eval_method_counts: contextTopicMethodCounts,
                     persistent_eval_stats: {
                         total: Number(persistentStats.total || 0),
                         failed: Number(persistentStats.failed || 0),
                         method_counts: persistentStats.methodCounts || {},
-                        insert_total: Number(persistentStats.insertTotal || 0),
-                        insert_method_counts: persistentStats.insertMethodCounts || {},
+                        context_topic_total: Number(persistentStats.contextTopicTotal || 0),
+                        context_topic_method_counts: persistentStats.contextTopicMethodCounts || {},
                         legal_exists_total: Number(persistentStats.legalExistsTotal || 0),
                         legal_exists_method_counts: persistentStats.legalExistsMethodCounts || {},
                         legal_version_total: Number(persistentStats.legalVersionTotal || 0),
@@ -2527,7 +2527,7 @@
                 });
 
                 // Attorney-readable summary of governing-doc overlay outcomes
-                const summary = Array.isArray(window._insertAttorneySummary) ? window._insertAttorneySummary : [];
+                const summary = Array.isArray(window._contextTopicAttorneySummary) ? window._contextTopicAttorneySummary : [];
                 if (summary.length > 0) {
                     const summaryData = new FormData();
                     summaryData.append('action', 'appendGenerationReportTrace');

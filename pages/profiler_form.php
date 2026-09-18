@@ -7289,8 +7289,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     total: 0,
                     methodCounts: {},
                     failed: 0,
-                    insertTotal: 0,
-                    insertMethodCounts: {},
+                    contextTopicTotal: 0,
+                    contextTopicMethodCounts: {},
                     legalExistsTotal: 0,
                     legalExistsMethodCounts: {},
                     legalVersionTotal: 0,
@@ -7308,9 +7308,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 stats.failed += 1;
             }
 
-            if (/^insert\s*\(/i.test(expr)) {
-                stats.insertTotal += 1;
-                stats.insertMethodCounts[m] = (stats.insertMethodCounts[m] || 0) + 1;
+            // "insert(" is the deprecated predecessor of contextTopic() - matched too in case
+            // any legacy content still calls it.
+            if (/^(?:contextTopic|insert)\s*\(/i.test(expr)) {
+                stats.contextTopicTotal += 1;
+                stats.contextTopicMethodCounts[m] = (stats.contextTopicMethodCounts[m] || 0) + 1;
             }
             if (/^legalExists\s*\(/i.test(expr)) {
                 stats.legalExistsTotal += 1;
@@ -7322,29 +7324,29 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
         }
 
-        async function appendClientInsertTrace(expression, method, success, value, errorMsg = '', serverInsertTrace = null, forceRefreshEffective = null) {
+        async function appendClientContextTopicTrace(expression, method, success, value, errorMsg = '', serverContextTopicTrace = null, forceRefreshEffective = null) {
             try {
                 const expr = String(expression || '').trim();
-                if (!/^insert\s*\(/i.test(expr)) {
+                if (!/^(?:contextTopic|insert)\s*\(/i.test(expr)) {
                     return;
                 }
 
                 const genCtx = (window && window._createDocGenerationContext) ? window._createDocGenerationContext : {};
 
                 // Always feed the attorney summary accumulator regardless of trace verbosity setting.
-                if (serverInsertTrace && typeof serverInsertTrace === 'object') {
-                    if (!Array.isArray(window._insertAttorneySummary)) {
-                        window._insertAttorneySummary = [];
+                if (serverContextTopicTrace && typeof serverContextTopicTrace === 'object') {
+                    if (!Array.isArray(window._contextTopicAttorneySummary)) {
+                        window._contextTopicAttorneySummary = [];
                     }
-                    window._insertAttorneySummary.push({
-                        topic_key: serverInsertTrace.topic_key || expr,
-                        jurisdiction_key: serverInsertTrace.jurisdiction_key || '',
-                        overlay_source: serverInsertTrace.overlay_source || '',
-                        overlay_applied: !!serverInsertTrace.overlay_applied,
-                        changed_output: !!serverInsertTrace.changed_output,
-                        additions_count: Number(serverInsertTrace.additions_count || 0),
-                        conflicts_count: Number(serverInsertTrace.conflicts_count || 0),
-                        skip_reason: serverInsertTrace.skip_reason || ''
+                    window._contextTopicAttorneySummary.push({
+                        topic_key: serverContextTopicTrace.topic_key || expr,
+                        jurisdiction_key: serverContextTopicTrace.jurisdiction_key || '',
+                        overlay_source: serverContextTopicTrace.overlay_source || '',
+                        overlay_applied: !!serverContextTopicTrace.overlay_applied,
+                        changed_output: !!serverContextTopicTrace.changed_output,
+                        additions_count: Number(serverContextTopicTrace.additions_count || 0),
+                        conflicts_count: Number(serverContextTopicTrace.conflicts_count || 0),
+                        skip_reason: serverContextTopicTrace.skip_reason || ''
                     });
                 }
 
@@ -7365,7 +7367,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 traceData.append('generated_doc_folder', folder);
                 traceData.append('generation_run_id', runId);
                 traceData.append('mode', String(genCtx.mode || 'normal_create_document'));
-                traceData.append('trace_stage', 'client_insert_eval');
+                traceData.append('trace_stage', 'client_context_topic_eval');
                 traceData.append('trace_payload', JSON.stringify({
                     expression: expr,
                     method,
@@ -7377,7 +7379,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     force_overlay_refresh: !!genCtx.force_overlay_refresh,
                     force_overlay_refresh_effective: forceRefreshEffective === null ? null : !!forceRefreshEffective,
                     disable_ai_overlay: !!genCtx.disable_ai_overlay,
-                    server_insert_trace: serverInsertTrace || null
+                    server_context_topic_trace: serverContextTopicTrace || null
                 }));
 
                 await fetch("<?php echo $url_path_file_utils ?>", {
@@ -7385,7 +7387,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     body: traceData
                 });
             } catch (traceError) {
-                console.warn('appendClientInsertTrace failed:', traceError);
+                console.warn('appendClientContextTopicTrace failed:', traceError);
             }
         }
 
@@ -7431,7 +7433,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const serverTrace = Array.isArray(symphonyResult.insertTraceBuffer) && symphonyResult.insertTraceBuffer.length > 0 ?
                     symphonyResult.insertTraceBuffer[symphonyResult.insertTraceBuffer.length - 1] :
                     null;
-                appendClientInsertTrace(expression, 'symfony', true, symphonyResult.result, '', serverTrace, !!symphonyResult.forceOverlayRefreshUsed);
+                appendClientContextTopicTrace(expression, 'symfony', true, symphonyResult.result, '', serverTrace, !!symphonyResult.forceOverlayRefreshUsed);
 
                 return {
                     success: true,
@@ -7452,7 +7454,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     const jsResult = evaluateWithJavaScript(expression, templateData);
                     Logger.debug(`✅ JavaScript fallback succeeded for "${expression}"`);
                     recordExpressionEvalStat(expression, 'javascript-fallback', true);
-                    appendClientInsertTrace(expression, 'javascript-fallback', true, jsResult);
+                    appendClientContextTopicTrace(expression, 'javascript-fallback', true, jsResult);
                     return {
                         success: true,
                         value: jsResult,
@@ -7491,7 +7493,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         console.log(`🧹 CLEANED MESSAGE: "${cleanMessage}" from complex: "${symphonyError.authorFriendlyError.substring(0, 100)}..."`);
 
                         recordExpressionEvalStat(expression, 'both-failed', false);
-                        appendClientInsertTrace(expression, 'both-failed', false, null, cleanMessage);
+                        appendClientContextTopicTrace(expression, 'both-failed', false, null, cleanMessage);
 
                         return {
                             success: false,
@@ -7508,7 +7510,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     const translatedError = await translateErrorMessage(rawError, expression);
 
                     recordExpressionEvalStat(expression, 'both-failed', false);
-                    appendClientInsertTrace(expression, 'both-failed', false, null, translatedError);
+                    appendClientContextTopicTrace(expression, 'both-failed', false, null, translatedError);
 
                     return {
                         success: false,
@@ -9408,8 +9410,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const expressionsToProcess = sortedNonLetExpressions.slice(0, MAX_EXPRESSIONS_TO_PROCESS);
             Logger.debug(`🔍 Will process ${expressionsToProcess.length} expressions (limit: ${MAX_EXPRESSIONS_TO_PROCESS})`);
 
-            const totalInsertExpressions = expressionsToProcess.filter(expr => /^\s*insert\s*\(/i.test(String(expr.innerExpression || ''))).length;
-            let processedInsertExpressions = 0;
+            // "insert(" is the deprecated predecessor of contextTopic() - no current template
+            // calls it, but old author drafts or saved output may still contain one, so both
+            // are counted together for progress purposes.
+            const isTrackedTopicExpression = expr => /^\s*(?:contextTopic|insert)\s*\(/i.test(String(expr?.innerExpression || ''));
+            const totalContextTopicExpressions = expressionsToProcess.filter(isTrackedTopicExpression).length;
+            let processedContextTopicExpressions = 0;
 
             if (sortedNonLetExpressions.length > MAX_EXPRESSIONS_TO_PROCESS) {
                 // Not a failure: the uncapped multi-pass stage below resolves the remainder.
@@ -9435,16 +9441,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             for (let i = 0; i < expressionsToProcess.length; i++) {
                 const storedExpr = expressionsToProcess[i]; // From evalExpressionsArray
 
-                const isInsertExpression = /^\s*insert\s*\(/i.test(String(storedExpr.innerExpression || ''));
-                if (isInsertExpression) {
-                    processedInsertExpressions++;
+                const isContextTopicExpression = isTrackedTopicExpression(storedExpr);
+                if (isContextTopicExpression) {
+                    processedContextTopicExpressions++;
                     try {
-                        const statusCtx = window._genStatusContext || null;
-                        const statusText = `Processing jurisdiction insert [${processedInsertExpressions}/${Math.max(1, totalInsertExpressions)}]...`;
+                        const topicKeyMatch = /^\s*(?:contextTopic|insert)\s*\(\s*["']([^"']+)["']/i.exec(String(storedExpr.innerExpression || ''));
+                        const topicSuffix = topicKeyMatch ? `: ${topicKeyMatch[1]}` : '';
+                        const statusText = `Processing legal content topic [${processedContextTopicExpressions}/${Math.max(1, totalContextTopicExpressions)}]${topicSuffix}...`;
                         updateGenerationProgressStatus(statusText);
                     } catch (statusErr) {
                         // Non-fatal: progress UI should never block evaluation.
-                        console.warn('Could not update insert progress status:', statusErr);
+                        console.warn('Could not update context topic progress status:', statusErr);
                     }
                 }
 
