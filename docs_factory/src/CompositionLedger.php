@@ -5,7 +5,7 @@ namespace HOAKit;
 /**
  * CompositionLedger — Phase 1 of the composition tier.
  *
- * contextTopic() resolves to a sentinel comment instead of content while the
+ * adaptiveTopic() resolves to a sentinel comment instead of content while the
  * generation pass loop runs. Once the document settles, every sentinel sits in
  * its true final position, which is the only point where entry adjacency can be
  * measured. This class owns that run-scoped store, the prescan artifact, and the

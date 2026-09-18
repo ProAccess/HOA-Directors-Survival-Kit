@@ -24604,25 +24604,25 @@ You can test various expressions:
 
             <!-- Tabs -->
             <div id="legalPkgTabs">
-                <button class="lpkg-tab active" onclick="switchLegalTab('snippets',this)">Context Entries</button>
+                <button class="lpkg-tab active" onclick="switchLegalTab('snippets',this)">Adaptive Topics</button>
                 <button class="lpkg-tab" onclick="switchLegalTab('ai_zones',this)">AI Zones</button>
                 <button class="lpkg-tab" onclick="switchLegalTab('tools',this)">Tools</button>
             </div>
 
-            <!-- "+ New" action bar — shown only on Context Entries tab -->
+            <!-- "+ New" action bar — shown only on Adaptive Topics tab -->
             <div id="lpkg-new-bar" style="padding:5px 10px;border-bottom:1px solid #e0e0e0;background:#f8f9fa;display:flex;gap:8px">
                 <button id="lpkg-new-snippet-btn" class="btn btn-sm btn-outline-success" onclick="lpkgCreateNew('snippet')">
-                    + New context entry for this jurisdiction
+                    + New adaptive topic for this jurisdiction
                 </button>
             </div>
 
             <!-- Tab content area -->
             <div id="legalPkgBody">
 
-                <!-- ── CONTEXT ENTRIES TAB ────────────────────────────────────── -->
+                <!-- ── ADAPTIVE TOPICS TAB ────────────────────────────────────── -->
                 <div id="lpkg-tab-snippets" class="lpkg-tabpane">
                     <div id="lpkg-snippets-list">
-                        <div class="lpkg-loading">Loading context entries…</div>
+                        <div class="lpkg-loading">Loading adaptive topics…</div>
                     </div>
                 </div>
 
@@ -25257,7 +25257,7 @@ May span multiple paragraphs.
     }
 
     function lpkgFormatHoverHtml(topicKey, type, sourceLabel, content) {
-        const displayType = type === 'section' ? 'context entry (legacy full)' : 'context entry';
+        const displayType = type === 'section' ? 'adaptive topic (legacy full)' : 'adaptive topic';
         const title = `${topicKey} (${displayType})`;
         const safeTitle = lpkgEscapeHtml(title);
         const safeSource = lpkgEscapeHtml(sourceLabel);
@@ -25579,7 +25579,7 @@ May span multiple paragraphs.
     // ── Tab switching ─────────────────────────────────────────────────────────
 
     window.switchLegalTab = function(tab, btn) {
-        // Legacy compatibility: collapsed Full into Context Entries.
+        // Legacy compatibility: collapsed Full into Adaptive Topics.
         if (tab === 'sections') tab = 'snippets';
         document.querySelectorAll('.lpkg-tab').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.lpkg-tabpane').forEach(p => p.style.display = 'none');
@@ -25726,7 +25726,7 @@ May span multiple paragraphs.
                     <span class="lpkg-key" title="${item.description}">${item.sub_key}</span>
                     ${tierLabel ? `<span class="lpkg-tier-badge ${tierClass}">${tierLabel}</span>` : ''}
                     <div class="lpkg-actions">
-                        <button class="btn btn-xs btn-outline-info" title="Insert at cursor as {contextTopic(\"topic/subtopic\")}."
+                        <button class="btn btn-xs btn-outline-info" title="Insert at cursor as {adaptiveTopic(\"topic/subtopic\")}."
                                 onmouseenter="lpkgShowHoverPreview(event,this,'${item.topic_key}','${type}')"
                                 onmousemove="lpkgMoveHoverPreview(event)"
                                 onmouseleave="lpkgHideHoverPreview()"
@@ -25784,7 +25784,7 @@ May span multiple paragraphs.
 
     window.lpkgInsertAtCursor = async function(topicKey, type) {
         if (!window.theEditor || !window.theEditor.codemirror) return;
-        const str = '{contextTopic("' + topicKey + '")}';
+        const str = '{adaptiveTopic("' + topicKey + '")}';
         const cm  = window.theEditor.codemirror;
         cm.replaceSelection(str);
         cm.focus();
@@ -25853,7 +25853,7 @@ May span multiple paragraphs.
         const titleEl   = document.getElementById('legalPkgEditorTitle');
         const readonlyNote = document.getElementById('legalPkgEditorReadonlyNote');
 
-        const displayType = type === 'section' ? 'context entry (legacy full)' : 'context entry';
+        const displayType = type === 'section' ? 'adaptive topic (legacy full)' : 'adaptive topic';
         titleEl.textContent = layer + ' › ' + topicKey + ' (' + displayType + ')';
 
         // System-layer edits: show note + create in author layer automatically

@@ -245,8 +245,8 @@ $ai_default_schedule = "annual_jan_1";
 
 // Governing insert overlay refresh budget:
 // 0  => cache-first (default, fastest)
-// >0 => live-refresh first N contextTopic() evaluations per run
-// -1 => live-refresh all contextTopic() evaluations per run
+// >0 => live-refresh first N adaptiveTopic() evaluations per run
+// -1 => live-refresh all adaptiveTopic() evaluations per run
 $overlay_refresh_budget_default = (int)(getenv('OVERLAY_REFRESH_BUDGET_DEFAULT') ?: 0);
 if ($overlay_refresh_budget_default < -1) {
     $overlay_refresh_budget_default = -1;
@@ -500,10 +500,10 @@ if ($legal_alias_mode !== 'warn' && $legal_alias_mode !== 'error') {
 }
 
 // -----------------------------------------------------------------------------
-// Composition tier — adjacency analysis for contextTopic() entries
+// Composition tier — adjacency analysis for adaptiveTopic() entries
 // -----------------------------------------------------------------------------
 // WHAT THIS DOES
-//   Library Context Entries are written to stand alone, so when several land close
+//   Library Adaptive Topics are written to stand alone, so when several land close
 //   together in one document they can restate the same rule or cite the same statute
 //   twice. The composition tier records where every entry actually landed
 //   ("prescan"), groups near-neighbours into "windows", then scores each window for

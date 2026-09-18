@@ -31,7 +31,7 @@ At a high level, the subsystem spans four concerns:
 
 ### Canonical Content Units
 
-The subsystem uses one canonical content unit: Context Entry.
+The subsystem uses one canonical content unit: Adaptive Topic.
 
 Legacy brief/full labels are compatibility aliases and must not be treated as separate canonical architecture concepts in new work.
 
@@ -138,7 +138,7 @@ For maintainability, keep naming, layering, and state transitions explicit and c
 
 ## Chapter 2: Resolver Chain And Layer Resolution Behavior
 
-This chapter explains how runtime retrieval should behave when templates request Context Entry content. It focuses on resolution order, layer precedence, and safe expectations when jurisdiction-local content is missing.
+This chapter explains how runtime retrieval should behave when templates request Adaptive Topic content. It focuses on resolution order, layer precedence, and safe expectations when jurisdiction-local content is missing.
 
 ### 2.1 Resolver Inputs
 
@@ -153,7 +153,7 @@ These inputs must be treated as a coherent set. Partial assumptions, such as res
 
 ### 2.2 Resolution Order
 
-The expected order for Context Entry resolution is:
+The expected order for Adaptive Topic resolution is:
 
 1. association governing-document override (`Govdoc_Modified/`), when present
 2. specific jurisdiction content
@@ -210,7 +210,7 @@ Each topic can exist as two distinct files:
 | Base entry           | `gendocs/legal_packages/jurisdictions/[jurisdiction]/[topic].md` | Yes, Topics tab         |
 | Association override | `userfiles/[assn_id]/Govdoc_Modified/[topic].md`                 | No                      |
 
-When an override exists, `contextTopic()` returns it and never reaches the base entry.
+When an override exists, `adaptiveTopic()` returns it and never reaches the base entry.
 
 This asymmetry is the single most important fact for diagnosis. The operator UI displays base entries only, so a corrupted override publishes defective content while the Topics tab still shows correct, complete text. Any investigation of wrong or missing legal content must compare the override against its base rather than inspecting the base alone.
 
@@ -294,7 +294,7 @@ Even if a file can be placed manually, keys outside manifest are not first-class
 
 ## Chapter 4: Template Integration Contract
 
-This chapter defines the contract for using Context Entries in any template, not only Directors Handbook.
+This chapter defines the contract for using Adaptive Topics in any template, not only Directors Handbook.
 
 ### 4.1 Required Call Pattern
 
@@ -353,7 +353,7 @@ Use this rule before creating a new topic key. The goal is to keep the taxonomy 
 1. The issue is only a jurisdiction-specific variation of an existing topic.
 2. The issue is just a stronger or weaker source under an existing topic.
 3. The issue is a wording preference rather than a distinct governance/legal concept.
-4. The issue can be handled with a source update, Context Entry parameter adjustment, or local override under an existing key.
+4. The issue can be handled with a source update, Adaptive Topic parameter adjustment, or local override under an existing key.
 
 #### Required review questions before admission
 
@@ -374,7 +374,7 @@ At minimum, record:
 #### Implementation sequence after approval
 
 1. Add the key to manifest taxonomy.
-2. Add its composition defaults to [docs_factory/gendocs/legal_packages/context_entry_catalog.json](../../gendocs/legal_packages/context_entry_catalog.json).
+2. Add its composition defaults to [docs_factory/gendocs/legal_packages/adaptive_topic_catalog.json](../../gendocs/legal_packages/adaptive_topic_catalog.json).
 3. Regenerate queue and rollout artifacts.
 4. Add baseline `global/default` content if appropriate.
 5. Add `us/default` content only when genuine US-wide treatment is justified.
@@ -387,7 +387,7 @@ At minimum, record:
 3. Leave non-critical keys to fallback until authority and drafting are complete.
 4. Run source verification and review/apply workflow before promoting changes.
 
-### 5.3 Enable Context Entries In A New Template
+### 5.3 Enable Adaptive Topics In A New Template
 
 1. Identify legal-sensitive sections in the template.
 2. Map sections to existing manifest topic keys.
@@ -451,7 +451,7 @@ Before committing a change:
 **What happens under the hood**:
 
 * Reads `manifest.json` for topic taxonomy.
-* Reads `context_entry_catalog.json` for composition guidance.
+* Reads `adaptive_topic_catalog.json` for composition guidance.
 * Reads `registry.json` for jurisdiction scope.
 * Generates `jurisdiction_research_scope.csv` with all in-scope jurisdictions and fallback policies.
 * Generates `ai_research_queue.csv` with all topic × jurisdiction work items, enriched with composition parameters.
@@ -546,7 +546,7 @@ Earlier behavior attempted to recover content from truncated JSON. That path was
 
 The downstream failure was severe. When truncation landed inside a `[expression` , the dangling brace caused the document expression scanner to treat the remainder of the document as one unterminated expression. This surfaced as an unclosed-expression error plus large numbers of phantom errors in unrelated files, including markdown image options and headings swallowed into the match.
 
-`TemplateExpressionHandler::emitContextTopicContent()` retains a brace-balance guard as a final defense, because it is the single funnel through which every `contextTopic()` tier emits content.
+`TemplateExpressionHandler::emitAdaptiveTopicContent()` retains a brace-balance guard as a final defense, because it is the single funnel through which every `adaptiveTopic()` tier emits content.
 
 ### 10.3 Output Budget And Retry Policy
 

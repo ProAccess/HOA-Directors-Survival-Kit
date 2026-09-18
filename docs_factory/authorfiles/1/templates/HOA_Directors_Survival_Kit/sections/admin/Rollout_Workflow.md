@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Use the same AI-assisted process used during development to scale Context Entry population across:
+Use the same AI-assisted process used during development to scale Adaptive Topic population across:
 * local jurisdictions
 * us/default
 * global/default
@@ -21,7 +21,7 @@ If a local or us/default topic has no valid authority, leave it blank and rely o
 
 Use the following naming convention in rollout materials and tooltips:
 1. **Jurisdiction Context Engine** - system name.
-2. **Context Entry** - individual topic/subtopic content unit.
+2. **Adaptive Topic** - individual topic/subtopic content unit.
 3. **insert** - implementation detail for file/function compatibility where needed.
 
 ## End-to-End Process
@@ -117,13 +117,13 @@ Use AI to rank candidate sources:
 ## Step 4: AI Insert Generation Prompt (Starter)
 
 Inputs:
-* current Context Entry text (if any)
+* current Adaptive Topic text (if any)
 * selected source citation + excerpt
 * jurisdiction and layer target
 * voice constraints (plain English, practical board guidance)
 
 Output:
-* revised Context Entry only
+* revised Adaptive Topic only
 * no headings unless target file convention requires
 * retain legal caution language without giving legal advice
 

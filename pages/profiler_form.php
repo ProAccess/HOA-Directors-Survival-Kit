@@ -7289,8 +7289,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     total: 0,
                     methodCounts: {},
                     failed: 0,
-                    contextTopicTotal: 0,
-                    contextTopicMethodCounts: {},
+                    adaptiveTopicTotal: 0,
+                    adaptiveTopicMethodCounts: {},
                     legalExistsTotal: 0,
                     legalExistsMethodCounts: {},
                     legalVersionTotal: 0,
@@ -7308,11 +7308,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 stats.failed += 1;
             }
 
-            // "insert(" is the deprecated predecessor of contextTopic() - matched too in case
+            // "insert(" is the deprecated predecessor of adaptiveTopic() - matched too in case
             // any legacy content still calls it.
-            if (/^(?:contextTopic|insert)\s*\(/i.test(expr)) {
-                stats.contextTopicTotal += 1;
-                stats.contextTopicMethodCounts[m] = (stats.contextTopicMethodCounts[m] || 0) + 1;
+            if (/^(?:adaptiveTopic|insert)\s*\(/i.test(expr)) {
+                stats.adaptiveTopicTotal += 1;
+                stats.adaptiveTopicMethodCounts[m] = (stats.adaptiveTopicMethodCounts[m] || 0) + 1;
             }
             if (/^legalExists\s*\(/i.test(expr)) {
                 stats.legalExistsTotal += 1;
@@ -7324,29 +7324,29 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
         }
 
-        async function appendClientContextTopicTrace(expression, method, success, value, errorMsg = '', serverContextTopicTrace = null, forceRefreshEffective = null) {
+        async function appendClientAdaptiveTopicTrace(expression, method, success, value, errorMsg = '', serverAdaptiveTopicTrace = null, forceRefreshEffective = null) {
             try {
                 const expr = String(expression || '').trim();
-                if (!/^(?:contextTopic|insert)\s*\(/i.test(expr)) {
+                if (!/^(?:adaptiveTopic|insert)\s*\(/i.test(expr)) {
                     return;
                 }
 
                 const genCtx = (window && window._createDocGenerationContext) ? window._createDocGenerationContext : {};
 
                 // Always feed the attorney summary accumulator regardless of trace verbosity setting.
-                if (serverContextTopicTrace && typeof serverContextTopicTrace === 'object') {
-                    if (!Array.isArray(window._contextTopicAttorneySummary)) {
-                        window._contextTopicAttorneySummary = [];
+                if (serverAdaptiveTopicTrace && typeof serverAdaptiveTopicTrace === 'object') {
+                    if (!Array.isArray(window._adaptiveTopicAttorneySummary)) {
+                        window._adaptiveTopicAttorneySummary = [];
                     }
-                    window._contextTopicAttorneySummary.push({
-                        topic_key: serverContextTopicTrace.topic_key || expr,
-                        jurisdiction_key: serverContextTopicTrace.jurisdiction_key || '',
-                        overlay_source: serverContextTopicTrace.overlay_source || '',
-                        overlay_applied: !!serverContextTopicTrace.overlay_applied,
-                        changed_output: !!serverContextTopicTrace.changed_output,
-                        additions_count: Number(serverContextTopicTrace.additions_count || 0),
-                        conflicts_count: Number(serverContextTopicTrace.conflicts_count || 0),
-                        skip_reason: serverContextTopicTrace.skip_reason || ''
+                    window._adaptiveTopicAttorneySummary.push({
+                        topic_key: serverAdaptiveTopicTrace.topic_key || expr,
+                        jurisdiction_key: serverAdaptiveTopicTrace.jurisdiction_key || '',
+                        overlay_source: serverAdaptiveTopicTrace.overlay_source || '',
+                        overlay_applied: !!serverAdaptiveTopicTrace.overlay_applied,
+                        changed_output: !!serverAdaptiveTopicTrace.changed_output,
+                        additions_count: Number(serverAdaptiveTopicTrace.additions_count || 0),
+                        conflicts_count: Number(serverAdaptiveTopicTrace.conflicts_count || 0),
+                        skip_reason: serverAdaptiveTopicTrace.skip_reason || ''
                     });
                 }
 
@@ -7379,7 +7379,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     force_overlay_refresh: !!genCtx.force_overlay_refresh,
                     force_overlay_refresh_effective: forceRefreshEffective === null ? null : !!forceRefreshEffective,
                     disable_ai_overlay: !!genCtx.disable_ai_overlay,
-                    server_context_topic_trace: serverContextTopicTrace || null
+                    server_context_topic_trace: serverAdaptiveTopicTrace || null
                 }));
 
                 await fetch("<?php echo $url_path_file_utils ?>", {
@@ -7387,7 +7387,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     body: traceData
                 });
             } catch (traceError) {
-                console.warn('appendClientContextTopicTrace failed:', traceError);
+                console.warn('appendClientAdaptiveTopicTrace failed:', traceError);
             }
         }
 
@@ -7433,7 +7433,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const serverTrace = Array.isArray(symphonyResult.insertTraceBuffer) && symphonyResult.insertTraceBuffer.length > 0 ?
                     symphonyResult.insertTraceBuffer[symphonyResult.insertTraceBuffer.length - 1] :
                     null;
-                appendClientContextTopicTrace(expression, 'symfony', true, symphonyResult.result, '', serverTrace, !!symphonyResult.forceOverlayRefreshUsed);
+                appendClientAdaptiveTopicTrace(expression, 'symfony', true, symphonyResult.result, '', serverTrace, !!symphonyResult.forceOverlayRefreshUsed);
 
                 return {
                     success: true,
@@ -7454,7 +7454,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     const jsResult = evaluateWithJavaScript(expression, templateData);
                     Logger.debug(`✅ JavaScript fallback succeeded for "${expression}"`);
                     recordExpressionEvalStat(expression, 'javascript-fallback', true);
-                    appendClientContextTopicTrace(expression, 'javascript-fallback', true, jsResult);
+                    appendClientAdaptiveTopicTrace(expression, 'javascript-fallback', true, jsResult);
                     return {
                         success: true,
                         value: jsResult,
@@ -7493,7 +7493,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         console.log(`🧹 CLEANED MESSAGE: "${cleanMessage}" from complex: "${symphonyError.authorFriendlyError.substring(0, 100)}..."`);
 
                         recordExpressionEvalStat(expression, 'both-failed', false);
-                        appendClientContextTopicTrace(expression, 'both-failed', false, null, cleanMessage);
+                        appendClientAdaptiveTopicTrace(expression, 'both-failed', false, null, cleanMessage);
 
                         return {
                             success: false,
@@ -7510,7 +7510,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     const translatedError = await translateErrorMessage(rawError, expression);
 
                     recordExpressionEvalStat(expression, 'both-failed', false);
-                    appendClientContextTopicTrace(expression, 'both-failed', false, null, translatedError);
+                    appendClientAdaptiveTopicTrace(expression, 'both-failed', false, null, translatedError);
 
                     return {
                         success: false,
@@ -7675,10 +7675,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const generatedFolderFallback = (typeof window.sel_pub_generated_folder !== 'undefined' && window.sel_pub_generated_folder) ?
                     String(window.sel_pub_generated_folder) :
                     '';
-                // Controlled live refresh budget: only first N contextTopic() calls in a run
+                // Controlled live refresh budget: only first N adaptiveTopic() calls in a run
                 // bypass cache to keep UI responsive while refreshing stale entries.
                 const exprTrimmed = String(expression || '').trim();
-                const isInsertExpr = /^contextTopic\s*\(/i.test(exprTrimmed);
+                const isInsertExpr = /^adaptiveTopic\s*\(/i.test(exprTrimmed);
                 if (window._overlayRefreshRemaining === undefined || window._overlayRefreshRemaining === null) {
                     const rawBudget = Number(generationContext.overlay_refresh_budget || 0);
                     window._overlayRefreshRemaining = rawBudget < 0 ? Number.POSITIVE_INFINITY : rawBudget;
@@ -7865,7 +7865,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             if (!text || storedExpr.hasSyntaxError || storedExpr.isLetExpression) {
                 return false;
             }
-            if (/^(let|contextTopic|insert|include|includeOnce|require|requireOnce)\s*\(/i.test(text)) {
+            if (/^(let|adaptiveTopic|insert|include|includeOnce|require|requireOnce)\s*\(/i.test(text)) {
                 return false;
             }
             // The PHP matcher stops at the first closing brace, so nested braces stay unbatched.
@@ -8121,7 +8121,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                     // Synchronous XHR to the already-wired Symfony processor.
                     // Sends a minimal single-expression template such as:
-                    // {contextTopic("topic/key")}
+                    // {adaptiveTopic("topic/key")}
                     try {
                         const xhr = new XMLHttpRequest();
                         xhr.open('POST', '<?php echo $url_symfony_processor; ?>', false); // false = synchronous
@@ -8163,8 +8163,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return '';
                 }
 
-                function contextTopic(topicKey) {
-                    return _resolveLegal('contextTopic', topicKey);
+                function adaptiveTopic(topicKey) {
+                    return _resolveLegal('adaptiveTopic', topicKey);
                 }
 
                 function legalExists(topicKey) {
@@ -8394,7 +8394,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         // Depth (1-6) of the nearest ATX heading before offset in fullText, or 0 if none.
-        // contextTopic() is always evaluated as an isolated single-expression server call (see
+        // adaptiveTopic() is always evaluated as an isolated single-expression server call (see
         // callSymfonyProcessor), so this must be computed here and sent as context.heading_level_in_effect;
         // the server has no surrounding document text to detect it from. Mirrors PHP's
         // TemplateExpressionHandler::headingLevelBeforeOffset().
@@ -9410,12 +9410,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const expressionsToProcess = sortedNonLetExpressions.slice(0, MAX_EXPRESSIONS_TO_PROCESS);
             Logger.debug(`🔍 Will process ${expressionsToProcess.length} expressions (limit: ${MAX_EXPRESSIONS_TO_PROCESS})`);
 
-            // "insert(" is the deprecated predecessor of contextTopic() - no current template
+            // "insert(" is the deprecated predecessor of adaptiveTopic() - no current template
             // calls it, but old author drafts or saved output may still contain one, so both
             // are counted together for progress purposes.
-            const isTrackedTopicExpression = expr => /^\s*(?:contextTopic|insert)\s*\(/i.test(String(expr?.innerExpression || ''));
-            const totalContextTopicExpressions = expressionsToProcess.filter(isTrackedTopicExpression).length;
-            let processedContextTopicExpressions = 0;
+            const isTrackedTopicExpression = expr => /^\s*(?:adaptiveTopic|insert)\s*\(/i.test(String(expr?.innerExpression || ''));
+            const totalAdaptiveTopicExpressions = expressionsToProcess.filter(isTrackedTopicExpression).length;
+            let processedAdaptiveTopicExpressions = 0;
 
             if (sortedNonLetExpressions.length > MAX_EXPRESSIONS_TO_PROCESS) {
                 // Not a failure: the uncapped multi-pass stage below resolves the remainder.
@@ -9441,13 +9441,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             for (let i = 0; i < expressionsToProcess.length; i++) {
                 const storedExpr = expressionsToProcess[i]; // From evalExpressionsArray
 
-                const isContextTopicExpression = isTrackedTopicExpression(storedExpr);
-                if (isContextTopicExpression) {
-                    processedContextTopicExpressions++;
+                const isAdaptiveTopicExpression = isTrackedTopicExpression(storedExpr);
+                if (isAdaptiveTopicExpression) {
+                    processedAdaptiveTopicExpressions++;
                     try {
-                        const topicKeyMatch = /^\s*(?:contextTopic|insert)\s*\(\s*["']([^"']+)["']/i.exec(String(storedExpr.innerExpression || ''));
+                        const topicKeyMatch = /^\s*(?:adaptiveTopic|insert)\s*\(\s*["']([^"']+)["']/i.exec(String(storedExpr.innerExpression || ''));
                         const topicSuffix = topicKeyMatch ? `: ${topicKeyMatch[1]}` : '';
-                        const statusText = `Processing legal content topic [${processedContextTopicExpressions}/${Math.max(1, totalContextTopicExpressions)}]${topicSuffix}...`;
+                        const statusText = `Processing legal content topic [${processedAdaptiveTopicExpressions}/${Math.max(1, totalAdaptiveTopicExpressions)}]${topicSuffix}...`;
                         updateGenerationProgressStatus(statusText);
                     } catch (statusErr) {
                         // Non-fatal: progress UI should never block evaluation.
@@ -9513,7 +9513,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     const evalContext = {
                         templateDir
                     };
-                    if (/^\s*contextTopic\s*\(/i.test(String(storedExpr.innerExpression || ''))) {
+                    if (/^\s*adaptiveTopic\s*\(/i.test(String(storedExpr.innerExpression || ''))) {
                         evalContext.heading_level_in_effect = headingLevelBeforeOffset(text, storedExpr.startIndex);
                     }
 
@@ -11886,7 +11886,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ['{includeOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Silent if file not found. Useful for shared value definitions. E.g., includeOnce("shared_values.md")'],
             ['{require("filename")}', 'Includes the contents of a file at this location. Always includes even if duplicate. Shows ERROR if file not found. E.g., require("required_section.md")'],
             ['{requireOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Shows ERROR if file not found. Best for critical dependencies. E.g., requireOnce("essential_values.md")'],
-            ['{contextTopic("topic/subtopic")}', 'Inserts a legal Context Entry resolved by topic/subtopic. Single parameter only. E.g., {contextTopic("disclosures/annual_disclosure")}.'],
+            ['{adaptiveTopic("topic/subtopic")}', 'Inserts a legal Adaptive Topic resolved by topic/subtopic. Single parameter only. E.g., {adaptiveTopic("disclosures/annual_disclosure")}.'],
             ['{let("variable_name", value)}', 'Creates a runtime variable for use in subsequent expressions. Returns empty string (no inline output). E.g., {let("total_dues_income", num_homes * dues_monthly * 12)} creates variable for use as {total_dues_income}.'],
             ['{requireFieldLength(fieldname, minimum_length, "error message")}', 'Validation function that returns an error message if the field value is shorter than the minimum length. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldLength(city, 2, "Please enter the city name.")}'],
             ['{requireFieldMin(fieldname, minimum_value, "error message")}', 'Validation function that returns an error message if the numeric field value is below the minimum. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldMin(num_directors, 3, "A minimum of 3 directors is required.")}'],

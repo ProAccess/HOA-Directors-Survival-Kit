@@ -22,7 +22,7 @@ if ($repoRoot === false) {
 
 $registryPath = $repoRoot . '/jurisdictions/registry.json';
 $manifestPath = $repoRoot . '/gendocs/legal_packages/manifest.json';
-$catalogPath = $repoRoot . '/gendocs/legal_packages/context_entry_catalog.json';
+$catalogPath = $repoRoot . '/gendocs/legal_packages/adaptive_topic_catalog.json';
 $docDir = $repoRoot . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
 $scopePath = $docDir . '/jurisdiction_research_scope.csv';
 $queuePath = $docDir . '/ai_research_queue.csv';
@@ -237,7 +237,7 @@ $queueHeader = [
     'source_citation',
     'source_url',
     'source_notes',
-    'draft_context_entry_status',
+    'draft_adaptive_topic_status',
     'target_layer',
     'fallback_policy',
     'review_status',

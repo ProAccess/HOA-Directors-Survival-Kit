@@ -484,7 +484,7 @@ try {
             error_log("📁 Template directory set for include() resolution: " . $context['templateDir']);
         }
 
-        // Generation context is used by optional contextTopic() overlays that may
+        // Generation context is used by optional adaptiveTopic() overlays that may
         // consult uploaded governing docs.
         if (!is_array($context)) {
             $context = [];
@@ -520,10 +520,10 @@ try {
 
         // Development bootstrap: ensure a report file exists for this generation
         // run when Create-page AIEnhance overlay is enabled. This guarantees the
-        // report artifact is visible even if no contextTopic() expressions execute.
+        // report artifact is visible even if no adaptiveTopic() expressions execute.
         ensureGoverningReportStub($context);
 
-        // Wire up legal package resolver so contextTopic/legalExists/legalVersion
+        // Wire up legal package resolver so adaptiveTopic/legalExists/legalVersion
         // work in Test & Debug (same resolver as the publish path in convert_md.php).
         $authorIdForLegal = $_SESSION['author_id'] ?? ($_SESSION['user_id'] ?? null);
         $authorLegalBase  = $authorIdForLegal
@@ -562,8 +562,8 @@ try {
         $result = $handler->processTemplate($symfonyContent, $variables);
         $insertTraceBuffer = $handler->consumeInsertTraceBuffer();
 
-        $hasLegalFunctionCall = preg_match('/\b(contextTopic|legalExists|legalVersion)\s*\(/i', (string)$content) === 1;
-        $insertOccurrences = preg_match_all('/\bcontextTopic\s*\(/i', (string)$content, $dummyMatch);
+        $hasLegalFunctionCall = preg_match('/\b(adaptiveTopic|legalExists|legalVersion)\s*\(/i', (string)$content) === 1;
+        $insertOccurrences = preg_match_all('/\badaptiveTopic\s*\(/i', (string)$content, $dummyMatch);
 
         appendGoverningExpressionTrace($context, [
             'phase' => 'symfony_process_template',
@@ -684,7 +684,7 @@ try {
         set_time_limit(0);
         ignore_user_abort(true);
 
-        // Replaces contextTopic() sentinels in the settled document, then writes the
+        // Replaces adaptiveTopic() sentinels in the settled document, then writes the
         // Phase 1 prescan and Phase 2 screening artifacts for that run.
         $markdown = (string)($_POST['markdown'] ?? '');
         $assnId = trim((string)($_POST['assn_id'] ?? ''));
@@ -1170,7 +1170,7 @@ function ensureGoverningReportStub(array $context): void
     $bootstrap = "## Development bootstrap\n\n" .
         $stubMarker . "\n" .
         '- AIEnhance gate: enabled\n' .
-        '- Report file created before contextTopic() overlay processing for visibility.\n\n';
+        '- Report file created before adaptiveTopic() overlay processing for visibility.\n\n';
 
     if (!is_file($reportFile)) {
         @file_put_contents($reportFile, $header . $bootstrap);

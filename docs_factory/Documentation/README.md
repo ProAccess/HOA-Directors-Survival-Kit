@@ -36,12 +36,12 @@ numbered**, and the same chapter file can be required in a different position �
 other guide — without renaming anything.
 
 * **sections/admin/** — Administrators Guide chapters (the canonical home for anything
-  jurisdiction-aware — the Jurisdiction Context Engine / Context Entries):
+  jurisdiction-aware — the Jurisdiction Context Engine / Adaptive Topics):
   + `Jurisdiction_Context_Orientation.md` — Plain-language start-here chapter: what the Jurisdiction Context Engine is, the vocabulary it uses, and how legal content flows from research to a generated document. Read this first if you are new to the system.
   + `Technical_Guide.md` — Architecture and maintenance reference. Start here if you maintain the subsystem.
-  + `Context_Entries_User_Guide.md` — Operator workflow chapter, shared with the Authors Guide.
+  + `Adaptive_Topics_User_Guide.md` — Operator workflow chapter, shared with the Authors Guide.
   + `Rollout_Workflow.md`,  `Utility_Inventory.md`,  `Cross_Jurisdiction_Access_Strategy.md` — How to populate and expand jurisdiction coverage, and the CLI utilities that support it.
-  + `Topic_Subtopic_Taxonomy_Guide.md`,  `Verify_Source_Process_Guide.md`,  `Composition_Tier_Implementation_Guide.md` — Deep-dive companions to the Technical Guide and Context Entries User Guide.
+  + `Topic_Subtopic_Taxonomy_Guide.md`,  `Verify_Source_Process_Guide.md`,  `Composition_Tier_Implementation_Guide.md` — Deep-dive companions to the Technical Guide and Adaptive Topics User Guide.
   + `Architecture_Diagrams.md` — Rendered illustrations for the Technical Guide and Composition Tier Implementation Guide.
   + `Server_Deployment_Guide.md` — Cookbook-style production deployment/ops guide for administrators without a technical background.
   + `Server_Deployment_Technical_Reference.md` — Engineering companion to the above: architecture decisions, TLS setup, database migrations, troubleshooting. Update both together when the deployment process changes.
@@ -49,7 +49,7 @@ other guide — without renaming anything.
   + `App_User_Guide.md` — The main manual for operating the app.
   + `AI_Phase0_Operator_Runbook.md` — Checklist for verifying AI Phase 0 configuration and connectivity.
   + `Cover_Normal_Mode.md`,  `Cover_Author_Mode.md`,  `Cover_System_Internal_Reference.md` — Cover subsystem: end-user guides for both modes, plus an internal troubleshooting reference.
-  + `Context_Entries_User_Guide.md` — Stored in `sections/admin/` and required from here too; shared with the Administrators Guide, single canonical copy.
+  + `Adaptive_Topics_User_Guide.md` — Stored in `sections/admin/` and required from here too; shared with the Administrators Guide, single canonical copy.
   + `Jurisdiction_Author_System_Layers.md` — Visual map of legal authority layers and author/system workflow layers, for new contributors.
 * **appendices/** — Currently empty of active chapters (the deployment cookbook moved to
   `sections/admin/` — see above).
@@ -63,7 +63,7 @@ other guide — without renaming anything.
 * **images-md/** — Rendered images (including the diagram PNGs) and cover artwork used by published chapters, referenced as `images-md/<file>` from any chapter.
 
 Either guide's master file may `{requireOnce(...)}` a chapter from either folder. That is how
-a shared chapter — the Technical Guide excerpt and the Context Entries User Guide — is stored
+a shared chapter — the Technical Guide excerpt and the Adaptive Topics User Guide — is stored
 once and published in both guides, with no duplicate copy to drift.
 
 To add a chapter, create the file in `sections/admin/` or `sections/author/` and add a
@@ -96,8 +96,8 @@ when there is only one copy.
 ## Key Files (this folder)
 
 * **docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Jurisdiction_Context_Orientation.md**
-* Purpose: Plain-language orientation to the Jurisdiction Context Engine for readers with no prior exposure to this system, including a glossary of its unusual vocabulary (Context Entry, jurisdiction fallback chain, system vs author layer).
-* Scope: Read before the Technical Guide or the Context Entries User Guide.
+* Purpose: Plain-language orientation to the Jurisdiction Context Engine for readers with no prior exposure to this system, including a glossary of its unusual vocabulary (Adaptive Topic, jurisdiction fallback chain, system vs author layer).
+* Scope: Read before the Technical Guide or the Adaptive Topics User Guide.
 * Notes: Keep this in sync if core vocabulary or the resolution flow changes; it is intentionally simpler prose than the Technical Guide.
 * **docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Technical_Guide.md**
 * Purpose: Canonical maintainer entry point for the Jurisdiction Context Engine — architecture, resolver behavior, taxonomy, and safe-change playbooks.

@@ -5,7 +5,7 @@ namespace HOAKit;
 /**
  * CompositionScreener — Phase 2 of the composition tier.
  *
- * Groups adjacent contextTopic() occurrences into windows and scores each window
+ * Groups adjacent adaptiveTopic() occurrences into windows and scores each window
  * for overlap using three cheap signals: block similarity, near-duplicate
  * sentences, and repeated statute citations. No AI calls; this stage exists to
  * tune thresholds against real documents before any rewriting is considered.

@@ -50,7 +50,7 @@ class TemplateExpressionHandler
     private array $insertTraceBuffer = [];
     private ?GovdocModifiedService $govdocModifiedService = null;
     private ?CompositionLedger $compositionLedger = null;
-    private int $currentContextTopicHeadingLevel = 0; // Heading depth in effect immediately before the expression now being evaluated
+    private int $currentAdaptiveTopicHeadingLevel = 0; // Heading depth in effect immediately before the expression now being evaluated
     private ?int $explicitHeadingLevelInEffect = null; // Caller-supplied override; wins over offset-based detection (see setGenerationContext)
 
     public function __construct()
@@ -613,7 +613,7 @@ class TemplateExpressionHandler
         // Returns "" gracefully when no resolver is configured (e.g. in tests).
         // =====================================================================
 
-        $resolveContextTopic = function ($topicKey) {
+        $resolveAdaptiveTopic = function ($topicKey) {
             $this->insertInvocationCounter++;
 
             $country   = (string)($this->availableVariables['country']    ?? '');
@@ -633,7 +633,7 @@ class TemplateExpressionHandler
                         'source'            => 'Govdoc_Modified',
                         'final_length'      => strlen($modified),
                     ]);
-                    return $this->emitContextTopicContent((string)$topicKey, $jKey, 'govdoc_modified', $modified);
+                    return $this->emitAdaptiveTopicContent((string)$topicKey, $jKey, 'govdoc_modified', $modified);
                 }
             }
 
@@ -655,7 +655,7 @@ class TemplateExpressionHandler
                     'topic_key' => (string)$topicKey,
                     'jurisdiction_key' => $jKey,
                     'status' => 'resolved_empty',
-                    'skip_reason' => 'No statute/context-entry content resolved for topic.',
+                    'skip_reason' => 'No statute/adaptive-topic content resolved for topic.',
                     'base_length' => 0,
                     'final_length' => 0,
                     'overlay_enabled' => $this->shouldApplyGoverningOverlay(),
@@ -664,20 +664,20 @@ class TemplateExpressionHandler
             }
 
             $final = $this->applyGoverningInsertOverlay((string)$topicKey, $jKey, (string)$base, $this->insertInvocationCounter);
-            return $this->emitContextTopicContent((string)$topicKey, $jKey, 'system_jurisdiction', (string)$final);
+            return $this->emitAdaptiveTopicContent((string)$topicKey, $jKey, 'system_jurisdiction', (string)$final);
         };
 
-        // contextTopic — canonical legal package function.
+        // adaptiveTopic — canonical legal package function.
         $this->expressionLanguage->register(
-            'contextTopic',
+            'adaptiveTopic',
             function ($topicKey) {
-                return sprintf('contextTopic(%s)', $topicKey);
+                return sprintf('adaptiveTopic(%s)', $topicKey);
             },
-            function ($arguments, $topicKey) use ($resolveContextTopic) {
-                return $resolveContextTopic($topicKey);
+            function ($arguments, $topicKey) use ($resolveAdaptiveTopic) {
+                return $resolveAdaptiveTopic($topicKey);
             }
         );
-        $this->availableFunctions[] = 'contextTopic';
+        $this->availableFunctions[] = 'adaptiveTopic';
 
         // legalExists — returns true if any tier has content for this topic+jurisdiction
         $this->expressionLanguage->register(
@@ -766,8 +766,8 @@ class TemplateExpressionHandler
             $context['assn_id'] = (string)$context['assn_ID'];
         }
 
-        // Explicit override for contextTopic() heading inheritance. Needed because the primary
-        // client (profiler_form.php) always evaluates contextTopic() as an isolated single-expression
+        // Explicit override for adaptiveTopic() heading inheritance. Needed because the primary
+        // client (profiler_form.php) always evaluates adaptiveTopic() as an isolated single-expression
         // call with no surrounding document text, so offset-based detection in processTemplate()
         // never has anything to detect. The caller computes this from the real document instead.
         $this->explicitHeadingLevelInEffect = (isset($context['heading_level_in_effect']) && $context['heading_level_in_effect'] !== '')
@@ -794,10 +794,10 @@ class TemplateExpressionHandler
         return $ledger->isUsable() ? $ledger : null;
     }
 
-    private function emitContextTopicContent(string $topicKey, string $jKey, string $tier, string $content): string
+    private function emitAdaptiveTopicContent(string $topicKey, string $jKey, string $tier, string $content): string
     {
         $content = $this->dropDanglingExpressionBraces($topicKey, $content);
-        $headingShift = $this->explicitHeadingLevelInEffect ?? $this->currentContextTopicHeadingLevel;
+        $headingShift = $this->explicitHeadingLevelInEffect ?? $this->currentAdaptiveTopicHeadingLevel;
         $content = $this->shiftHeadingLevels($content, $headingShift);
 
         if ($this->compositionLedger === null || trim($content) === '') {
@@ -842,7 +842,7 @@ class TemplateExpressionHandler
 
     /**
      * Adds $shift to the depth of every ATX heading line in $content (capped at 6 #'s),
-     * so a Context Entry authored starting at "#" nests correctly under the heading level
+     * so a Adaptive Topic authored starting at "#" nests correctly under the heading level
      * in effect at its insertion point. Headings inside fenced code blocks are left alone.
      */
     private function shiftHeadingLevels(string $content, int $shift): string
@@ -900,7 +900,7 @@ class TemplateExpressionHandler
 
         $cutAt = (int)$openOffsets[0];
         error_log(sprintf(
-            'TemplateExpressionHandler: contextTopic("%s") returned %d unclosed brace(s); truncating at offset %d to protect document parsing.',
+            'TemplateExpressionHandler: adaptiveTopic("%s") returned %d unclosed brace(s); truncating at offset %d to protect document parsing.',
             $topicKey,
             count($openOffsets),
             $cutAt
@@ -1300,8 +1300,8 @@ class TemplateExpressionHandler
                     error_log("INFO PROCESS TEMPLATE: Skipping facelift style marker: " . substr($expressionText, 0, 80));
                     continue;
                 }
-                // Context Entries with markdown headings are nested under whatever heading is in effect here.
-                $this->currentContextTopicHeadingLevel = $this->headingLevelBeforeOffset($content, $position);
+                // Adaptive Topics with markdown headings are nested under whatever heading is in effect here.
+                $this->currentAdaptiveTopicHeadingLevel = $this->headingLevelBeforeOffset($content, $position);
                 $result = $this->evaluate($expressionText, $this->availableVariables);
 
                 if ($result['success']) {

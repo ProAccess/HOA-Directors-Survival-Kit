@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Snapshots a jurisdiction's context entries and rules, and compares a snapshot against the
+ * Snapshots a jurisdiction's adaptive topics and rules, and compares a snapshot against the
  * current live state.
  *
- * Purpose: before/after comparison across a rebuild. Context entries are authored output and
+ * Purpose: before/after comparison across a rebuild. Adaptive topics are authored output and
  * the sources they were drawn from are about to change, so the only way to judge whether a
  * rebuild improved anything is to hold the previous state still and diff against it.
  *
@@ -23,7 +23,7 @@ function snapshotRoot(): string
     return systemBase() . '/snapshots';
 }
 
-/** Context entries plus the rules file, relative to the jurisdiction directory. */
+/** Adaptive topics plus the rules file, relative to the jurisdiction directory. */
 function snapshotCollectFiles(string $jKey): array
 {
     $dir = systemBase() . '/jurisdictions/' . $jKey;
@@ -173,6 +173,6 @@ printf("Snapshot written: %s\n", $targetDir);
 printf("  %d file(s), %d words total\n\n", count($files), $totalWords);
 
 $entries = array_values(array_filter($files, static fn($f) => str_ends_with($f, '.md')));
-printf("  context entries : %d\n", count($entries));
+printf("  adaptive topics : %d\n", count($entries));
 printf("  data files      : %d\n", count($files) - count($entries));
 printf("\nCompare later with:\n  php docs_factory/utilities/snapshot_jurisdiction.php --compare=%s/%s\n", $jKey, $stamp);

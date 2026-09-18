@@ -1,15 +1,15 @@
-# Context Entry Generation and Modification Lessons
+# Adaptive Topic Generation and Modification Lessons
 
 Date: 2026-08-22
-Scope: Jurisdiction Context Engine (Context Entry synthesis and revision)
+Scope: Jurisdiction Context Engine (Adaptive Topic synthesis and revision)
 
 ## Purpose
 
-Capture the writing-quality lessons that materially improved Context Entries during recent California and multi-jurisdiction refinement work, and translate them into durable instruction for future AI-assisted generation and modification.
+Capture the writing-quality lessons that materially improved Adaptive Topics during recent California and multi-jurisdiction refinement work, and translate them into durable instruction for future AI-assisted generation and modification.
 
 ## Material Lessons (Now Mandatory)
 
-1. Write Context Entries as operational governance guidance, not as educational tutorials.
+1. Write Adaptive Topics as operational governance guidance, not as educational tutorials.
 
 * Do not explain HOA types at length unless the distinction is legally necessary for the topic.
 * Favor what the board should do, verify, document, and communicate.
@@ -46,7 +46,7 @@ Capture the writing-quality lessons that materially improved Context Entries dur
 
 ## Operational Quality Gate
 
-Before accepting a generated or revised Context Entry, confirm:
+Before accepting a generated or revised Adaptive Topic, confirm:
 
 * The entry reads like board-facing manual language, not a legal explainer.
 * Every legal claim is traceable to provided authority or clearly framed as best practice.
@@ -59,6 +59,6 @@ Before accepting a generated or revised Context Entry, confirm:
 These lessons should be encoded in:
 
 * AI recommendation prompt rules in docs_factory/src/AI/AbstractAiClient.php
-* Context Entry guidance defaults in docs_factory/gendocs/legal_packages/context_entry_catalog.json
+* Adaptive Topic guidance defaults in docs_factory/gendocs/legal_packages/adaptive_topic_catalog.json
 * Maintainer prompt pack in docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/AI_Research_Prompt_Pack.md
 * Agent-level project instructions in .github/copilot-instructions.md

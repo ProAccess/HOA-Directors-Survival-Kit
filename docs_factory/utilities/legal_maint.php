@@ -10,7 +10,7 @@
  *
  * Supported actions (POST JSON body: { "action": "...", ... }):
  *   listContent       – inventory of all topic keys for a jurisdiction
- *   getFile           – read a Context Entry file
+ *   getFile           – read a Adaptive Topic file
  *   saveFile          – write to author layer (or system base if permitted)
  *   deleteFile        – delete from author layer (or system base)
  *   getRulesJson      – read rules.json for a jurisdiction
@@ -20,9 +20,9 @@
  *   clearCache        – delete AI cache entries
  *   syncManifest      – compare manifest.json to disk; return delta
  *   getManifest       – return full manifest.json
- *   getContextEntryCatalogGuidance – return defaults/category-default guidance catalog (editable fields only)
- *   saveContextEntryCatalogDefaults – save global guidance defaults (editable fields only)
- *   saveContextEntryCatalogCategoryDefaults – save one category guidance defaults entry
+ *   getAdaptiveTopicCatalogGuidance – return defaults/category-default guidance catalog (editable fields only)
+ *   saveAdaptiveTopicCatalogDefaults – save global guidance defaults (editable fields only)
+ *   saveAdaptiveTopicCatalogCategoryDefaults – save one category guidance defaults entry
  *   getDependencyIndex – bidirectional mapping: document->resources and resource->documents
  *   getTemplateReferencePreview – read-only contextual preview lines for a template file/line
  *   createJurisdiction      – create a new jurisdiction (optionally seeded from another)
@@ -30,7 +30,7 @@
  *
  *   --- Admin dashboard (Phase 1) ---
  *   getReviewStatus         – per-jurisdiction last_verified / next_review_due summary
- *   getCoverageMatrix       – topic_key × jurisdiction matrix of Context Entry presence
+ *   getCoverageMatrix       – topic_key × jurisdiction matrix of Adaptive Topic presence
  *   markSourceVerified      – stamp one source's last_verified date
  *   markJurisdictionVerified – stamp top-level last_verified, bump version
  *   recordAttorneyReview    – append attorney-review event to audit log
@@ -46,7 +46,7 @@
  *   getCheckResults         – fetch persisted check run records for a jurisdiction
  *   dismissCheckResult      – mark one record as dismissed (decision=rejected)
  *   updateCheckResultDecision – save operator review decision/text for one check record
- *   saveContextEntryParameters – save optional generation-parameter overrides for one topic/subtopic
+ *   saveAdaptiveTopicParameters – save optional generation-parameter overrides for one topic/subtopic
  *
  *   --- Rollout maintenance (Phase 2) ---
  *   regenerateRolloutArtifacts – rebuild jurisdiction_research_scope.csv, ai_research_queue.csv, ai_research_batch_manifest.csv
@@ -158,7 +158,7 @@ function safePath(string $base, string $relative): string|false
     $relative = ltrim($relative, '/');
     $full = $base . '/' . $relative;
     $real = realpath($full);
-    // For files whose directory tree doesn't exist yet (e.g. first Context Entry ever
+    // For files whose directory tree doesn't exist yet (e.g. first Adaptive Topic ever
     // written for a jurisdiction/category pair), walk up to the nearest existing ancestor
     // instead of requiring the immediate parent to already exist.
     if ($real === false) {
@@ -202,7 +202,7 @@ function saveManifest(array $manifest): bool
 
 function ensureCatalogCategoryDefaults(string $categoryKey, string $categoryDescription = '', string $seedCategoryKey = ''): bool
 {
-    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/adaptive_topic_catalog.json';
     $raw = @file_get_contents($catalogPath);
     $catalog = is_string($raw) ? json_decode($raw, true) : null;
     if (!is_array($catalog)) {
@@ -242,7 +242,7 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
     $docsFactoryBase = realpath(__DIR__ . '/..') ?: '';
     $registryPath = $base . '/jurisdictions/registry.json';
     $manifestPath = $base . '/manifest.json';
-    $catalogPath = $base . '/context_entry_catalog.json';
+    $catalogPath = $base . '/adaptive_topic_catalog.json';
     $docDir = $docsFactoryBase . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
     $scopePath = $docDir . '/jurisdiction_research_scope.csv';
     $queuePath = $docDir . '/ai_research_queue.csv';
@@ -379,7 +379,7 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
     $manifest = is_string($manifestRaw) ? json_decode($manifestRaw, true) : null;
     $topicCategories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
 
-    // Ensure every Topic/Subtopic has at least one canonical Context Entry file.
+    // Ensure every Topic/Subtopic has at least one canonical Adaptive Topic file.
     // If a topic key has no canonical "sub.md" file anywhere in system jurisdictions,
     // create an empty scaffold at system global/default so synthesis has a resolvable
     // file target and operators can review generated language.
@@ -431,7 +431,7 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
                 continue;
             }
 
-            $stub = "<!-- Context Entry scaffold created by Update System Records\n"
+            $stub = "<!-- Adaptive Topic scaffold created by Update System Records\n"
                 . "Topic/Subtopic: " . $topicKey . "\n"
                 . "Created: " . date('Y-m-d') . "\n"
                 . "Replace this placeholder with finalized language.\n"
@@ -533,7 +533,7 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
         'source_citation',
         'source_url',
         'source_notes',
-        'draft_context_entry_status',
+        'draft_adaptive_topic_status',
         'target_layer',
         'fallback_policy',
         'review_status',
@@ -1537,7 +1537,7 @@ function jurisdictionSearchDomains(string $jKey, array $rules): array
 }
 
 /**
- * Search terms for a topic. Authors tune these per subtopic in the Context Entry
+ * Search terms for a topic. Authors tune these per subtopic in the Adaptive Topic
  * guidance catalog (`search_terms`); the fallback derives readable terms from the
  * topic key and its manifest description so an untuned topic still searches sensibly.
  */
@@ -1559,7 +1559,7 @@ function jurisdictionSearchDomains(string $jKey, array $rules): array
  */
 function sourceDiscoverySearchTerms(string $topicKey, string $description = ''): array
 {
-    $catalog = loadContextEntryCatalog();
+    $catalog = loadAdaptiveTopicCatalog();
     $overrides = $catalog['topic_overrides'][$topicKey] ?? null;
     $terms = [];
 
@@ -1602,7 +1602,7 @@ const DEFAULT_STATUTORY_FRAMING = 'homeowners association common interest commun
  */
 function resolveStatutoryFraming(string $jurisdictionKey, string $topicKey, string $category): string
 {
-    $catalog = loadContextEntryCatalog();
+    $catalog = loadAdaptiveTopicCatalog();
     $map = is_array($catalog['jurisdiction_framing'] ?? null) ? $catalog['jurisdiction_framing'] : [];
 
     $jKey = strtolower(trim($jurisdictionKey));
@@ -1619,7 +1619,7 @@ function resolveStatutoryFraming(string $jurisdictionKey, string $topicKey, stri
         }
     }
 
-    $resolved = resolveContextEntryParameters($topicKey, $category);
+    $resolved = resolveAdaptiveTopicParameters($topicKey, $category);
     $framing = trim((string)($resolved['statutory_framing'] ?? ''));
 
     return $framing !== '' ? $framing : DEFAULT_STATUTORY_FRAMING;
@@ -1650,7 +1650,7 @@ function resolveStatutoryFraming(string $jurisdictionKey, string $topicKey, stri
  */
 function resolveTopicVariantAxis(string $jurisdictionKey, string $topicKey): array
 {
-    $catalog = loadContextEntryCatalog();
+    $catalog = loadAdaptiveTopicCatalog();
     $map = is_array($catalog['jurisdiction_framing'] ?? null) ? $catalog['jurisdiction_framing'] : [];
 
     $jKey = strtolower(trim($jurisdictionKey));
@@ -3595,7 +3595,7 @@ function buildContentInventory(string $jKey, bool $includeFallback = true): arra
         ];
     }
 
-    // Context Entry storage is canonical {sub_key}.md.
+    // Adaptive Topic storage is canonical {sub_key}.md.
     $inventory = [];
     foreach ($categories as $cat => $catData) {
         $keys = array_keys($catData['topic_keys'] ?? []);
@@ -3649,7 +3649,7 @@ function manifestTopicKeys(): array
  * not a defect to fix.
  *
  * 'Readiness' buckets each manifest topic into exactly one state:
- *   green  = this jurisdiction's own Context Entry file exists and is not older
+ *   green  = this jurisdiction's own Adaptive Topic file exists and is not older
  *            than the newest source verification (or overall last_verified) -
  *            i.e. generated, activated (written to disk), and current.
  *   amber  = file exists but predates the newest source verification AND the
@@ -3799,7 +3799,7 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
 }
 
 /**
- * Build exactly one canonical Context Entry per topic key for a jurisdiction.
+ * Build exactly one canonical Adaptive Topic per topic key for a jurisdiction.
  */
 function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = true): array
 {
@@ -3851,7 +3851,7 @@ function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = tr
                 'found'       => $found !== null,
                 'tier'        => $tier,
                 'full_path'   => $found,
-                'type'        => $found !== null ? 'context_entry' : null,
+                'type'        => $found !== null ? 'adaptive_topic' : null,
                 'has_author'  => file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $sub . '.md'),
             ];
         }
@@ -3861,7 +3861,7 @@ function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = tr
 
 function legalCanonicalFilename(string $sub, string $contextKey = ''): string
 {
-    // Canonical current model: single Context Entry file per topic key.
+    // Canonical current model: single Adaptive Topic file per topic key.
     return $sub . '.md';
 }
 
@@ -3911,7 +3911,7 @@ function parseLegalReferences(string $content): array
     $lines = preg_split('/\r\n|\n|\r/', $content);
     foreach ($lines as $idx => $line) {
         // Context-topic references.
-        if (preg_match_all('/\{contextTopic\("([^"]+)"\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
+        if (preg_match_all('/\{adaptiveTopic\("([^"]+)"\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
             foreach ($mInsert as $hit) {
                 $refs[] = [
                     // Keep stable field names used by reporting records.
@@ -3932,7 +3932,7 @@ function parseLegalReferences(string $content): array
 function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = ''): array
 {
     $refs = [];
-    if (preg_match_all('/\{contextTopic\("([^"]+)"\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
+    if (preg_match_all('/\{adaptiveTopic\("([^"]+)"\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
         foreach ($mInsert as $hit) {
             $hitTopic = (string)($hit[1] ?? '');
             if ($topicKeyFilter !== '' && $hitTopic !== $topicKeyFilter) {
@@ -4481,7 +4481,7 @@ function getTemplateReferencePreview(string $scope, string $relPath, int $line, 
         $hasTopicRef = false;
         if ($topicKey !== '') {
             $hasTopicRef = (bool)preg_match(
-                '/\{(?:legal(?:Snippet|Section)\("' . preg_quote($topicKey, '/') . '"\)|contextTopic\("' . preg_quote($topicKey, '/') . '"(?:\s*,\s*"[^"]+")?(?:\s*,\s*"[^"]+")?\))\}/',
+                '/\{(?:legal(?:Snippet|Section)\("' . preg_quote($topicKey, '/') . '"\)|adaptiveTopic\("' . preg_quote($topicKey, '/') . '"(?:\s*,\s*"[^"]+")?(?:\s*,\s*"[^"]+")?\))\}/',
                 $text
             );
         }
@@ -4533,7 +4533,7 @@ function aiChecksFile(string $jKey, string $layer): string
 // ============================================================================
 // LAST-SAVED TIMESTAMP TRACKING
 //
-// Tracks when a Context Entry file was last written, by ANY means (a direct
+// Tracks when a Adaptive Topic file was last written, by ANY means (a direct
 // manual Save in the editor, or Accepted/Accepted with Edits in the Review
 // dialog) — clicking Save in either place is, in effect, approving that text,
 // so there is one single "last saved" fact per topic/jurisdiction/layer/
@@ -4929,7 +4929,7 @@ function clearOccurrenceCacheRecords(array $filters = [], bool $dryRun = false):
 
 /**
  * Collapse check records to at most one per topic key (+ source index) under
- * the unified Context Entry model. Legacy runs generated before this model
+ * the unified Adaptive Topic model. Legacy runs generated before this model
  * (when 'snippet' and 'section' variants were tracked as separate records)
  * may still contain duplicates for the same topic key; this keeps only the
  * most recently reviewed/checked record for each, so the review UI always
@@ -6327,14 +6327,14 @@ function topicContextFieldMap(): array
     ];
 }
 
-function loadContextEntryCatalog(): array
+function loadAdaptiveTopicCatalog(): array
 {
     static $catalog = null;
     if ($catalog !== null) {
         return $catalog;
     }
 
-    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/adaptive_topic_catalog.json';
     if (!is_file($catalogPath)) {
         $catalog = [];
         return $catalog;
@@ -6381,7 +6381,7 @@ function loadContextKeyCatalog(): array
     return $out;
 }
 
-function mergeContextEntryParams(array $base, array $overlay): array
+function mergeAdaptiveTopicParams(array $base, array $overlay): array
 {
     foreach ($overlay as $k => $v) {
         $base[$k] = $v;
@@ -6389,15 +6389,15 @@ function mergeContextEntryParams(array $base, array $overlay): array
     return $base;
 }
 
-function resolveContextEntryParameters(string $topicKey, string $category): array
+function resolveAdaptiveTopicParameters(string $topicKey, string $category): array
 {
-    $catalog = loadContextEntryCatalog();
+    $catalog = loadAdaptiveTopicCatalog();
     $defaults = is_array($catalog['defaults'] ?? null) ? $catalog['defaults'] : [];
     $categoryDefaults = is_array($catalog['category_defaults'][$category] ?? null) ? $catalog['category_defaults'][$category] : [];
     $topicOverrides = is_array($catalog['topic_overrides'][$topicKey] ?? null) ? $catalog['topic_overrides'][$topicKey] : [];
 
-    $resolved = mergeContextEntryParams($defaults, $categoryDefaults);
-    $resolved = mergeContextEntryParams($resolved, $topicOverrides);
+    $resolved = mergeAdaptiveTopicParams($defaults, $categoryDefaults);
+    $resolved = mergeAdaptiveTopicParams($resolved, $topicOverrides);
 
     // Normalize expected field types for downstream UI/editor behavior.
     $resolved['entry_purpose'] = trim((string)($resolved['entry_purpose'] ?? ''));
@@ -6439,7 +6439,7 @@ function resolveContextEntryParameters(string $topicKey, string $category): arra
  * (see resolveStatutoryFraming), so editing it here would silently retune every
  * jurisdiction at once — display it for diagnosis, but do not invite edits.
  */
-function protectedContextEntryParamKeys(): array
+function protectedAdaptiveTopicParamKeys(): array
 {
     return ['search_terms_reference', 'statutory_framing', 'topic_description_reference'];
 }
@@ -6451,7 +6451,7 @@ function protectedContextEntryParamKeys(): array
  * manifest.json's topic_description is normally required and edited in place, but a
  * topic added or edited outside the admin form (direct manifest edit, merge conflict,
  * partial write) can leave it blank. topic_description_reference is a protected
- * snapshot in context_entry_catalog.json's topic_overrides — never touched by the
+ * snapshot in adaptive_topic_catalog.json's topic_overrides — never touched by the
  * manifest-editing save action — so it survives exactly the kind of accidental loss
  * this guards against.
  */
@@ -6462,7 +6462,7 @@ function topicDescriptionWithFallback(string $topicKey, string $manifestDescript
         return $manifestDescription;
     }
 
-    $catalog = loadContextEntryCatalog();
+    $catalog = loadAdaptiveTopicCatalog();
     $override = is_array($catalog['topic_overrides'][$topicKey] ?? null) ? $catalog['topic_overrides'][$topicKey] : [];
 
     return trim((string)($override['topic_description_reference'] ?? ''));
@@ -6471,14 +6471,14 @@ function topicDescriptionWithFallback(string $topicKey, string $manifestDescript
 /**
  * Resolved parameters for display alongside a specific jurisdiction.
  *
- * resolveContextEntryParameters() has no jurisdiction scope, so on its own it
+ * resolveAdaptiveTopicParameters() has no jurisdiction scope, so on its own it
  * would show a category-level framing while discovery actually searched a
  * jurisdiction-specific one — wrong precisely when an operator is checking why a
  * topic found nothing.
  */
-function resolveContextEntryParametersForJurisdiction(string $topicKey, string $category, string $jurisdictionKey): array
+function resolveAdaptiveTopicParametersForJurisdiction(string $topicKey, string $category, string $jurisdictionKey): array
 {
-    $resolved = resolveContextEntryParameters($topicKey, $category);
+    $resolved = resolveAdaptiveTopicParameters($topicKey, $category);
     $resolved['statutory_framing'] = resolveStatutoryFraming($jurisdictionKey, $topicKey, $category);
 
     return $resolved;
@@ -6490,7 +6490,7 @@ function resolveContextEntryParametersForJurisdiction(string $topicKey, string $
  * excluded: they are internal AI safety guardrails, not user-facing authoring
  * decisions, so the UI never collects or overwrites them.
  */
-function userEditableContextEntryParamKeys(): array
+function userEditableAdaptiveTopicParamKeys(): array
 {
     return [
         'entry_purpose',
@@ -6505,10 +6505,10 @@ function userEditableContextEntryParamKeys(): array
     ];
 }
 
-function filterUserEditableContextEntryParams(array $params): array
+function filterUserEditableAdaptiveTopicParams(array $params): array
 {
     $out = [];
-    foreach (userEditableContextEntryParamKeys() as $key) {
+    foreach (userEditableAdaptiveTopicParamKeys() as $key) {
         if (!array_key_exists($key, $params)) continue;
         $out[$key] = $params[$key];
     }
@@ -6546,9 +6546,9 @@ function filterUserEditableContextEntryParams(array $params): array
  * Keeping this logic here gives Add Topic/Subtopic creation and later topic
  * override editing a single source of truth for what counts as a real value.
  */
-function sparseUserEditableContextEntryParams(array $params): array
+function sparseUserEditableAdaptiveTopicParams(array $params): array
 {
-    $out = filterUserEditableContextEntryParams($params);
+    $out = filterUserEditableAdaptiveTopicParams($params);
 
     foreach (['entry_purpose', 'placement_mode', 'structure_hint'] as $textKey) {
         if (isset($out[$textKey]) && trim((string)$out[$textKey]) === '') {
@@ -6574,7 +6574,7 @@ function sparseUserEditableContextEntryParams(array $params): array
 function validateAndNormalizeCatalogGuidanceParams(array $params, ?string &$error = null): array
 {
     $error = null;
-    $editable = sparseUserEditableContextEntryParams($params);
+    $editable = sparseUserEditableAdaptiveTopicParams($params);
 
     if (isset($editable['placement_mode'])) {
         $allowedPlacement = ['inline', 'standalone', 'flexible'];
@@ -6625,7 +6625,7 @@ function validateAndNormalizeCatalogGuidanceParams(array $params, ?string &$erro
     return $editable;
 }
 
-function normalizeContextEntryParametersForStorage(array $params): array
+function normalizeAdaptiveTopicParametersForStorage(array $params): array
 {
     return [
         'entry_purpose' => trim((string)($params['entry_purpose'] ?? '')),
@@ -6667,9 +6667,9 @@ function normalizeContextEntryParametersForStorage(array $params): array
  * to resolve from category/global defaults (or whatever an architect has set
  * directly in the catalog file) regardless of what the review UI submits.
  */
-function saveContextEntryCatalogTopicOverride(string $topicKey, array $editableParams): bool
+function saveAdaptiveTopicCatalogTopicOverride(string $topicKey, array $editableParams): bool
 {
-    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/adaptive_topic_catalog.json';
     $raw = @file_get_contents($catalogPath);
     $catalog = is_string($raw) ? json_decode($raw, true) : null;
     if (!is_array($catalog)) {
@@ -6689,12 +6689,12 @@ function saveContextEntryCatalogTopicOverride(string $topicKey, array $editableP
     // complete override state for a topic, so a field the operator leaves
     // blank/unset means "no override for this field" and must actually be
     // removed here, not silently preserved from a prior save.
-    $editable = sparseUserEditableContextEntryParams($editableParams);
+    $editable = sparseUserEditableAdaptiveTopicParams($editableParams);
 
     // Protected keys are exempt from that replace: they are never presented as
     // editable, so a submit that omits them means "unchanged", not "cleared".
     $existing = is_array($catalog['topic_overrides'][$topicKey] ?? null) ? $catalog['topic_overrides'][$topicKey] : [];
-    foreach (protectedContextEntryParamKeys() as $protectedKey) {
+    foreach (protectedAdaptiveTopicParamKeys() as $protectedKey) {
         if (array_key_exists($protectedKey, $existing)) {
             $editable[$protectedKey] = $existing[$protectedKey];
         }
@@ -6709,9 +6709,9 @@ function saveContextEntryCatalogTopicOverride(string $topicKey, array $editableP
     return @file_put_contents($catalogPath, $encoded . "\n") !== false;
 }
 
-function saveContextEntryCatalog(array $catalog): bool
+function saveAdaptiveTopicCatalog(array $catalog): bool
 {
-    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/adaptive_topic_catalog.json';
     $encoded = json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
     if (!is_string($encoded) || $encoded === '') {
         return false;
@@ -6737,20 +6737,20 @@ function buildRecommendationContext(array $item, array $rules, string $jKey, str
 {
     $category = (string)($item['category'] ?? '');
     $topicKey = (string)($item['topic_key'] ?? '');
-    $resolvedParameters = resolveContextEntryParameters($topicKey, $category);
+    $resolvedParameters = resolveAdaptiveTopicParameters($topicKey, $category);
 
     // AI-facing parameters are intentionally NOT the fully-resolved
     // defaults/category_defaults/topic_overrides merge. The AI client's
-    // system prompt treats a non-empty "Context Entry Parameters" block as an
+    // system prompt treats a non-empty "Adaptive Topic Parameters" block as an
     // overriding instruction that supersedes its own general length/style
     // guidance (instruction 1). If we always sent the resolved merge, the
     // catalog's global defaults or category defaults would silently override
     // that guidance for every topic, even ones with no explicit operator
     // override. So only forward the raw, explicit topic_overrides entry (if
     // any) to the AI. defaults/category_defaults remain available via
-    // resolveContextEntryParameters() for review-UI display and queue
+    // resolveAdaptiveTopicParameters() for review-UI display and queue
     // generation, but are not sent to the model as overrides.
-    $entryCatalog = loadContextEntryCatalog();
+    $entryCatalog = loadAdaptiveTopicCatalog();
     $topicOverridesMap = is_array($entryCatalog['topic_overrides'] ?? null) ? $entryCatalog['topic_overrides'] : [];
     $explicitOverride = is_array($topicOverridesMap[$topicKey] ?? null) ? $topicOverridesMap[$topicKey] : [];
 
@@ -6792,19 +6792,19 @@ function buildRecommendationContext(array $item, array $rules, string $jKey, str
         'ignore_sections' => ['setup'],
         'rules_effective_date' => (string)($rules['effective_date'] ?? ''),
         'topic_description' => (string)($item['description'] ?? ''),
-        'context_entry_parameters' => $explicitOverride,
+        'adaptive_topic_parameters' => $explicitOverride,
     ];
 }
 
 function stripAuthorityUpdateGuidanceNotesFromEntry(string $content): string
 {
     $text = str_replace(["\r\n", "\r"], "\n", (string)$content);
-    $text = preg_replace('/^\s*_?Suggested authority update for this\s+(?:context_entry|snippet):\s*review against[^\n]*\._?\s*$/imu', '', $text);
+    $text = preg_replace('/^\s*_?Suggested authority update for this\s+(?:adaptive_topic|snippet):\s*review against[^\n]*\._?\s*$/imu', '', $text);
     $text = preg_replace('/\n{3,}/', "\n\n", (string)$text);
     return trim((string)$text);
 }
 
-function normalizeContextEntryTextForSimilarity(string $text): string
+function normalizeAdaptiveTopicTextForSimilarity(string $text): string
 {
     $text = stripAuthorityUpdateGuidanceNotesFromEntry($text);
     $text = function_exists('mb_strtolower') ? mb_strtolower($text, 'UTF-8') : strtolower($text);
@@ -6813,7 +6813,7 @@ function normalizeContextEntryTextForSimilarity(string $text): string
     return trim((string)$text);
 }
 
-function contextEntryTextMeetsDeterministicParameters(string $text, array $params): bool
+function adaptiveTopicTextMeetsDeterministicParameters(string $text, array $params): bool
 {
     global $legal_check_cache_policy;
 
@@ -6836,15 +6836,15 @@ function contextEntryTextMeetsDeterministicParameters(string $text, array $param
         return false;
     }
 
-    $normalized = normalizeContextEntryTextForSimilarity($trimmed);
+    $normalized = normalizeAdaptiveTopicTextForSimilarity($trimmed);
     foreach (array_values(is_array($params['must_include'] ?? null) ? $params['must_include'] : []) as $term) {
-        $needle = normalizeContextEntryTextForSimilarity((string)$term);
+        $needle = normalizeAdaptiveTopicTextForSimilarity((string)$term);
         if ($needle !== '' && strpos($normalized, $needle) === false) {
             return false;
         }
     }
     foreach (array_values(is_array($params['must_avoid'] ?? null) ? $params['must_avoid'] : []) as $term) {
-        $needle = normalizeContextEntryTextForSimilarity((string)$term);
+        $needle = normalizeAdaptiveTopicTextForSimilarity((string)$term);
         if ($needle !== '' && strpos($normalized, $needle) !== false) {
             return false;
         }
@@ -6853,15 +6853,15 @@ function contextEntryTextMeetsDeterministicParameters(string $text, array $param
     return true;
 }
 
-function contextEntryTextIsMinorEditOf(string $current, string $baseline, array $params): bool
+function adaptiveTopicTextIsMinorEditOf(string $current, string $baseline, array $params): bool
 {
     global $legal_check_cache_policy;
 
-    if (!contextEntryTextMeetsDeterministicParameters($current, $params)) {
+    if (!adaptiveTopicTextMeetsDeterministicParameters($current, $params)) {
         return false;
     }
-    $currentNorm = normalizeContextEntryTextForSimilarity($current);
-    $baselineNorm = normalizeContextEntryTextForSimilarity($baseline);
+    $currentNorm = normalizeAdaptiveTopicTextForSimilarity($current);
+    $baselineNorm = normalizeAdaptiveTopicTextForSimilarity($baseline);
     if ($currentNorm === '' || $baselineNorm === '') {
         return false;
     }
@@ -7162,7 +7162,7 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
 }
 
 /**
- * A completed run may be replayed while the Context Entry still matches either the
+ * A completed run may be replayed while the Adaptive Topic still matches either the
  * source text reviewed by the run, the accepted text that run already activated,
  * or a minor editorial variation that still satisfies deterministic catalog guardrails.
  */
@@ -7188,9 +7188,9 @@ function checkRunMatchesCurrentEntryText(array $run, string $topicKeyFilter = ''
         $acceptedApplied = !empty($record['auto_applied'])
             && in_array((string)($record['decision'] ?? ''), ['accepted', 'accepted_with_edits'], true)
             && $acceptedText !== '';
-        $params = is_array($record['context_entry_parameters'] ?? null) ? $record['context_entry_parameters'] : [];
-        $matchesCanonical = $current === $canonicalText || contextEntryTextIsMinorEditOf($current, $canonicalText, $params);
-        $matchesAccepted = $acceptedApplied && ($current === $acceptedText || contextEntryTextIsMinorEditOf($current, $acceptedText, $params));
+        $params = is_array($record['adaptive_topic_parameters'] ?? null) ? $record['adaptive_topic_parameters'] : [];
+        $matchesCanonical = $current === $canonicalText || adaptiveTopicTextIsMinorEditOf($current, $canonicalText, $params);
+        $matchesAccepted = $acceptedApplied && ($current === $acceptedText || adaptiveTopicTextIsMinorEditOf($current, $acceptedText, $params));
         $checkedAny = true;
         if (!$matchesCanonical && !$matchesAccepted) {
             return false;
@@ -7281,7 +7281,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $modelForLegal = (string)$ai_model;
     }
 
-    // Unified Context Entry model: exactly one record per topic key per
+    // Unified Adaptive Topic model: exactly one record per topic key per
     // jurisdiction.
     $inv = buildUnifiedCanonicalInventory($jKey);
 
@@ -7396,7 +7396,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         }
 
         $fullPath = (string)$item['full_path'];
-        $type = 'context_entry';
+        $type = 'adaptive_topic';
         // Keep explicit occurrence-scoped mode on records. Canonical file writes are
         // blocked for occurrence-scoped results at apply time.
         $effectiveContextKey = $occurrenceContext
@@ -7485,7 +7485,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
                     'previous_text' => $previousText,
                     'recommended_text' => $previousText,
                     'accepted_text' => $previousText,
-                    'context_entry_parameters' => [],
+                    'adaptive_topic_parameters' => [],
                     'risk_classification' => 'low_risk',
                     'confidence' => $isRelevant ? 0.9 : 0.3,
                     'decision' => 'deferred',
@@ -7620,7 +7620,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             'superseded_record_id' => is_array($supersededRecord) ? (string)($supersededRecord['record_id'] ?? '') : '',
             'recommended_text' => $recommendedTextClean,
             'accepted_text' => $recommendedTextClean,
-            'context_entry_parameters' => (array)($recommendationContext['context_entry_parameters'] ?? []),
+            'adaptive_topic_parameters' => (array)($recommendationContext['adaptive_topic_parameters'] ?? []),
             'risk_classification' => $recommendation['risk'],
             'confidence' => $recommendation['confidence'],
             'ai_self_confidence' => $recommendation['ai_self_confidence'] ?? null,
@@ -8126,7 +8126,7 @@ function tkmPreviewMutation(array $params, string $operation): array
         $newExists = isset($topicCategories[$toCategory['category']]);
     }
 
-    $catalog = loadContextEntryCatalog();
+    $catalog = loadAdaptiveTopicCatalog();
     $topicOverrides = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
     $catalogCollision = $operation === 'rename' && $scope === 'subtopic' && $to !== null && isset($topicOverrides[$to['topic_key']]) && isset($topicOverrides[$from['topic_key']]) && !$allowCatalog;
     if ($operation === 'rename' && $scope === 'topic' && $toCategory !== null && isset($topicOverrides[$toCategory['topic_key']]) && isset($topicOverrides[$from['category'] . '/' . $from['sub_key']]) && !$allowCatalog) {
@@ -8312,8 +8312,8 @@ function tkmApplyMutation(array $params, string $operation): array
         return ['ok' => false, 'error' => 'Failed to save manifest.json'];
     }
 
-    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
-    $catalog = loadContextEntryCatalog();
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/adaptive_topic_catalog.json';
+    $catalog = loadAdaptiveTopicCatalog();
     if (!is_array($catalog)) {
         $catalog = ['schema_version' => '1.0', 'defaults' => [], 'category_defaults' => [], 'topic_overrides' => []];
     }
@@ -8359,7 +8359,7 @@ function tkmApplyMutation(array $params, string $operation): array
 
     $encodedCatalog = json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
     if (!is_string($encodedCatalog) || $encodedCatalog === '' || @file_put_contents($catalogPath, $encodedCatalog . "\n") === false) {
-        return ['ok' => false, 'error' => 'Failed to save context_entry_catalog.json'];
+        return ['ok' => false, 'error' => 'Failed to save adaptive_topic_catalog.json'];
     }
 
     $layerInfo = tkmLayerBases((string)($params['layer'] ?? 'author'));
@@ -8510,21 +8510,21 @@ switch ($action) {
         requireLegalMaint();
         jsonExit(['manifest' => loadManifest()]);
 
-    case 'getContextEntryCatalogGuidance': {
+    case 'getAdaptiveTopicCatalogGuidance': {
             requireLegalMaint();
 
-            $catalog = loadContextEntryCatalog();
+            $catalog = loadAdaptiveTopicCatalog();
             if (!is_array($catalog)) {
                 $catalog = [];
             }
 
-            $defaults = filterUserEditableContextEntryParams(is_array($catalog['defaults'] ?? null) ? $catalog['defaults'] : []);
+            $defaults = filterUserEditableAdaptiveTopicParams(is_array($catalog['defaults'] ?? null) ? $catalog['defaults'] : []);
             $categoryDefaultsRaw = is_array($catalog['category_defaults'] ?? null) ? $catalog['category_defaults'] : [];
             $categoryDefaults = [];
             foreach ($categoryDefaultsRaw as $categoryKey => $params) {
                 if (!preg_match('/^[a-z0-9_\-]+$/', (string)$categoryKey)) continue;
                 if (!is_array($params)) continue;
-                $categoryDefaults[(string)$categoryKey] = filterUserEditableContextEntryParams($params);
+                $categoryDefaults[(string)$categoryKey] = filterUserEditableAdaptiveTopicParams($params);
             }
             ksort($categoryDefaults);
 
@@ -8534,9 +8534,9 @@ switch ($action) {
             foreach ($topicOverridesRaw as $topicKey => $params) {
                 if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', (string)$topicKey)) continue;
                 if (!is_array($params)) continue;
-                $topicOverrides[(string)$topicKey] = filterUserEditableContextEntryParams($params);
+                $topicOverrides[(string)$topicKey] = filterUserEditableAdaptiveTopicParams($params);
                 $reference = [];
-                foreach (protectedContextEntryParamKeys() as $protectedKey) {
+                foreach (protectedAdaptiveTopicParamKeys() as $protectedKey) {
                     if (array_key_exists($protectedKey, $params)) {
                         $reference[$protectedKey] = $params[$protectedKey];
                     }
@@ -8561,8 +8561,8 @@ switch ($action) {
                 'topic_overrides' => $topicOverrides,
                 'topic_references' => $topicReferences,
                 'manifest_categories' => $manifestCategories,
-                'user_editable_keys' => userEditableContextEntryParamKeys(),
-                'protected_keys' => protectedContextEntryParamKeys(),
+                'user_editable_keys' => userEditableAdaptiveTopicParamKeys(),
+                'protected_keys' => protectedAdaptiveTopicParamKeys(),
             ]);
         }
 
@@ -9025,12 +9025,12 @@ switch ($action) {
                 $record['context_key'] = normalizeContextKey((string)($record['context_key'] ?? ''));
                 $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
                 $record['record_stage'] = ($recordStage === 'evidence') ? 'evidence' : 'synthesis';
-                $hasParams = is_array($record['context_entry_parameters'] ?? null) && !empty($record['context_entry_parameters']);
+                $hasParams = is_array($record['adaptive_topic_parameters'] ?? null) && !empty($record['adaptive_topic_parameters']);
                 if ($hasParams) continue;
                 $topicKey = (string)($record['entity']['topic_key'] ?? '');
                 if ($topicKey === '' || !str_contains($topicKey, '/')) continue;
                 $categoryFromTopic = explode('/', $topicKey, 2)[0];
-                $record['context_entry_parameters'] = resolveContextEntryParametersForJurisdiction($topicKey, $categoryFromTopic, $jKey);
+                $record['adaptive_topic_parameters'] = resolveAdaptiveTopicParametersForJurisdiction($topicKey, $categoryFromTopic, $jKey);
             }
             unset($record);
 
@@ -9198,7 +9198,7 @@ switch ($action) {
             $decision = trim((string)($params['decision'] ?? ''));
             $acceptedText = (string)($params['accepted_text'] ?? '');
             $decisionNotes = trim((string)($params['decision_notes'] ?? ''));
-            $contextEntryParams = $params['context_entry_parameters'] ?? null;
+            $adaptiveTopicParams = $params['adaptive_topic_parameters'] ?? null;
             $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
 
             if ($layer === 'system') requireSystemLegalMaint();
@@ -9254,7 +9254,7 @@ switch ($action) {
                 if (($decision === 'rejected' || $decision === 'deferred')) {
                     $record['auto_applied'] = false;
                 }
-                if (is_array($contextEntryParams)) {
+                if (is_array($adaptiveTopicParams)) {
                     // The review UI only submits user-editable fields (purpose,
                     // placement, length, structure, must-include/avoid, variable
                     // focus). Internal AI safety guardrails (allow_conditionals,
@@ -9266,12 +9266,12 @@ switch ($action) {
                     $categoryForOverride = ($topicForOverride !== '' && str_contains($topicForOverride, '/'))
                         ? explode('/', $topicForOverride, 2)[0]
                         : '';
-                    $baseline = resolveContextEntryParameters($topicForOverride, $categoryForOverride);
-                    $editable = filterUserEditableContextEntryParams($contextEntryParams);
+                    $baseline = resolveAdaptiveTopicParameters($topicForOverride, $categoryForOverride);
+                    $editable = filterUserEditableAdaptiveTopicParams($adaptiveTopicParams);
                     $merged = array_merge($baseline, $editable);
-                    $record['context_entry_parameters'] = normalizeContextEntryParametersForStorage($merged);
+                    $record['adaptive_topic_parameters'] = normalizeAdaptiveTopicParametersForStorage($merged);
                     if ($topicForOverride !== '') {
-                        saveContextEntryCatalogTopicOverride($topicForOverride, $editable);
+                        saveAdaptiveTopicCatalogTopicOverride($topicForOverride, $editable);
                     }
                 }
                 $record['reviewed_by'] = [
@@ -9329,32 +9329,32 @@ switch ($action) {
             jsonExit(['ok' => true, 'record_id' => $recordId, 'decision' => $decision]);
         }
 
-    case 'saveContextEntryParameters': {
+    case 'saveAdaptiveTopicParameters': {
             requireLegalMaint();
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
             $topicKey = trim((string)($params['topic_key'] ?? ''));
             $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
-            $contextEntryParams = $params['context_entry_parameters'] ?? null;
+            $adaptiveTopicParams = $params['adaptive_topic_parameters'] ?? null;
 
             if ($layer === 'system') requireSystemLegalMaint();
             if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
             if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', $topicKey)) {
                 jsonExit(['error' => 'Invalid topic_key format. Expected category/subtopic.'], 400);
             }
-            if (!is_array($contextEntryParams)) {
-                jsonExit(['error' => 'context_entry_parameters must be an object.'], 400);
+            if (!is_array($adaptiveTopicParams)) {
+                jsonExit(['error' => 'adaptive_topic_parameters must be an object.'], 400);
             }
 
-            $editable = filterUserEditableContextEntryParams($contextEntryParams);
-            if (!saveContextEntryCatalogTopicOverride($topicKey, $editable)) {
-                jsonExit(['error' => 'Failed to save context entry parameters.'], 500);
+            $editable = filterUserEditableAdaptiveTopicParams($adaptiveTopicParams);
+            if (!saveAdaptiveTopicCatalogTopicOverride($topicKey, $editable)) {
+                jsonExit(['error' => 'Failed to save adaptive topic parameters.'], 500);
             }
 
             [$category] = explode('/', $topicKey, 2);
-            $resolved = resolveContextEntryParametersForJurisdiction($topicKey, $category, $jKey);
+            $resolved = resolveAdaptiveTopicParametersForJurisdiction($topicKey, $category, $jKey);
 
-            appendAuditLog('saveContextEntryParameters', [
+            appendAuditLog('saveAdaptiveTopicParameters', [
                 'jurisdiction' => $jKey,
                 'layer' => $layer,
                 'topic_key' => $topicKey,
@@ -9365,11 +9365,11 @@ switch ($action) {
                 'ok' => true,
                 'topic_key' => $topicKey,
                 'context_key' => $contextKey,
-                'context_entry_parameters' => $resolved,
+                'adaptive_topic_parameters' => $resolved,
             ]);
         }
 
-    case 'saveContextEntryCatalogDefaults': {
+    case 'saveAdaptiveTopicCatalogDefaults': {
             requireSystemLegalMaint();
 
             $defaults = $params['defaults'] ?? null;
@@ -9383,7 +9383,7 @@ switch ($action) {
                 jsonExit(['error' => $error], 400);
             }
 
-            $catalog = loadContextEntryCatalog();
+            $catalog = loadAdaptiveTopicCatalog();
             if (!is_array($catalog)) {
                 $catalog = [
                     'schema_version' => '1.0',
@@ -9400,11 +9400,11 @@ switch ($action) {
             }
 
             $catalog['defaults'] = $normalized;
-            if (!saveContextEntryCatalog($catalog)) {
-                jsonExit(['error' => 'Failed to save context_entry_catalog defaults.'], 500);
+            if (!saveAdaptiveTopicCatalog($catalog)) {
+                jsonExit(['error' => 'Failed to save adaptive_topic_catalog defaults.'], 500);
             }
 
-            appendAuditLog('saveContextEntryCatalogDefaults', [
+            appendAuditLog('saveAdaptiveTopicCatalogDefaults', [
                 'updated_fields' => array_values(array_keys($normalized)),
             ]);
 
@@ -9414,7 +9414,7 @@ switch ($action) {
             ]);
         }
 
-    case 'saveContextEntryCatalogCategoryDefaults': {
+    case 'saveAdaptiveTopicCatalogCategoryDefaults': {
             requireSystemLegalMaint();
 
             $categoryKey = strtolower(trim((string)($params['category_key'] ?? '')));
@@ -9439,7 +9439,7 @@ switch ($action) {
                 jsonExit(['error' => $error], 400);
             }
 
-            $catalog = loadContextEntryCatalog();
+            $catalog = loadAdaptiveTopicCatalog();
             if (!is_array($catalog)) {
                 $catalog = [
                     'schema_version' => '1.0',
@@ -9461,11 +9461,11 @@ switch ($action) {
             $catalog['category_defaults'][$categoryKey] = $normalized;
             ksort($catalog['category_defaults']);
 
-            if (!saveContextEntryCatalog($catalog)) {
-                jsonExit(['error' => 'Failed to save context_entry_catalog category defaults.'], 500);
+            if (!saveAdaptiveTopicCatalog($catalog)) {
+                jsonExit(['error' => 'Failed to save adaptive_topic_catalog category defaults.'], 500);
             }
 
-            appendAuditLog('saveContextEntryCatalogCategoryDefaults', [
+            appendAuditLog('saveAdaptiveTopicCatalogCategoryDefaults', [
                 'category_key' => $categoryKey,
                 'updated_fields' => array_values(array_keys($normalized)),
             ]);
@@ -9477,7 +9477,7 @@ switch ($action) {
             ]);
         }
 
-    case 'getContextEntryParameters': {
+    case 'getAdaptiveTopicParameters': {
             requireLegalMaint();
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
@@ -9492,8 +9492,8 @@ switch ($action) {
 
             [$category] = explode('/', $topicKey, 2);
             [, $subKey] = explode('/', $topicKey, 2);
-            $resolved = resolveContextEntryParametersForJurisdiction($topicKey, $category, $jKey);
-            $catalog = loadContextEntryCatalog();
+            $resolved = resolveAdaptiveTopicParametersForJurisdiction($topicKey, $category, $jKey);
+            $catalog = loadAdaptiveTopicCatalog();
             $topicOverrides = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
             $explicitOverride = is_array($topicOverrides[$topicKey] ?? null) ? $topicOverrides[$topicKey] : [];
 
@@ -9521,7 +9521,7 @@ switch ($action) {
                 'context_key' => $contextKey,
                 'topic_description' => $topicDescription,
                 'category_description' => $categoryDescription,
-                'context_entry_parameters' => $resolved,
+                'adaptive_topic_parameters' => $resolved,
                 'topic_override' => $explicitOverride,
                 'has_topic_override_values' => !empty($explicitOverride),
                 'curated_search_terms' => $curatedSearchTerms,
@@ -9612,7 +9612,7 @@ switch ($action) {
                 }
 
                 // Phase 1 architecture rule: do not persist occurrence-scoped
-                // output into canonical context entry files by default.
+                // output into canonical adaptive topic files by default.
                 if ($contextKey === 'occurrence') {
                     $skipped[] = [
                         'topic_key' => $topicKey,
@@ -10471,10 +10471,10 @@ switch ($action) {
             }
 
             $topicKey = $categoryKey . '/' . $subKey;
-            $topicOverride = sparseUserEditableContextEntryParams($params);
+            $topicOverride = sparseUserEditableAdaptiveTopicParams($params);
 
             if (!empty($topicOverride)) {
-                if (!saveContextEntryCatalogTopicOverride($topicKey, $topicOverride)) {
+                if (!saveAdaptiveTopicCatalogTopicOverride($topicKey, $topicOverride)) {
                     jsonExit(['error' => 'Topic was added to manifest, but topic override update failed.'], 500);
                 }
             }
@@ -10934,7 +10934,7 @@ switch ($action) {
 
     case 'getCoverageMatrix': {
             requireLegalMaint();
-            // Build a topic_key × jurisdiction matrix showing Context Entry presence.
+            // Build a topic_key × jurisdiction matrix showing Adaptive Topic presence.
             $manifest   = loadManifest();
             $categories = $manifest['topic_categories'] ?? [];
             $topicKeys  = [];
@@ -11500,7 +11500,7 @@ switch ($action) {
                 if (!is_array($rec)) continue;
                 if (($rec['country_code'] ?? '') !== 'us') continue;
 
-                $rec['draft_context_entry_status'] = 'pending';
+                $rec['draft_adaptive_topic_status'] = 'pending';
                 $rec['review_status'] = 'pending_human_review';
                 $rec['ai_research_status'] = 'ready_for_ai_research';
                 $rows[] = $rec;

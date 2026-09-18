@@ -5,7 +5,7 @@ namespace HOAKit;
 /**
  * GoverningInsertOverlayService
  *
- * Optional AI overlay for contextTopic(topic/subtopic) output. It reads association
+ * Optional AI overlay for adaptiveTopic(topic/subtopic) output. It reads association
  * governing docs (CC&Rs/Bylaws), asks AI for relevant non-conflicting additions,
  * and records conflicts for attorney review.
  */
@@ -17,7 +17,7 @@ class GoverningInsertOverlayService
     /**
      * @param string $topicKey Topic/subtopic key being inserted.
      * @param string $jurisdictionKey Jurisdiction key (e.g., us/ca).
-     * @param string $baseContent Statute/context-entry content from LegalPackageResolver.
+     * @param string $baseContent Statute/adaptive-topic content from LegalPackageResolver.
      * @param array $context Generation context from Symfony processor.
      * @return array{content:string, conflicts:array, cache_hit:bool, additions_count:int, conflicts_count:int, overlay_source:string, overlay_applied:bool, skip_reason:string, ai_status:string, ai_response_chars:int, ai_response_preview:string}
      */
@@ -245,7 +245,7 @@ class GoverningInsertOverlayService
             }
 
             if ($reason === '') {
-                $reason = 'Conflicts with statute context entry; omitted from generated text.';
+                $reason = 'Conflicts with statute adaptive topic; omitted from generated text.';
             }
 
             $fingerprint = hash('sha256', strtolower($source . '|' . $text . '|' . $reason));
@@ -315,7 +315,7 @@ class GoverningInsertOverlayService
         }
 
         $system = implode("\n", [
-            'You compare HOA governing documents to a statute-derived jurisdiction context entry.',
+            'You compare HOA governing documents to a statute-derived jurisdiction adaptive topic.',
             'Return ONLY JSON with this shape:',
             '{"additions":[{"text":"...","source":"CC&Rs Article 8"}],"conflicts":[{"source":"Bylaws Section 3.2","text":"...","reason":"..."}]}',
             'Rules:',
@@ -329,7 +329,7 @@ class GoverningInsertOverlayService
         $user = [
             'topic_key' => $topicKey,
             'jurisdiction_key' => $jurisdictionKey,
-            'statute_context_entry' => $baseContent,
+            'statute_adaptive_topic' => $baseContent,
             'governing_documents' => $docDigest,
         ];
 
@@ -629,7 +629,7 @@ class GoverningInsertOverlayService
         }
 
         $chunk = "## Topic: " . $topicKey . "\n\n";
-        $chunk .= "### Statute Context Entry (excerpt)\n\n";
+        $chunk .= "### Statute Adaptive Topic (excerpt)\n\n";
         $chunk .= "```\n" . mb_substr($baseContent, 0, 800) . "\n```\n\n";
 
         // Additions from governing documents (content that enriched the insert)
@@ -675,7 +675,7 @@ class GoverningInsertOverlayService
 
             $source = trim((string)($conflict['source'] ?? 'Unknown source'));
             $text = trim((string)($conflict['text'] ?? ''));
-            $reason = trim((string)($conflict['reason'] ?? 'Conflicts with statute context entry; omitted from generated text.'));
+            $reason = trim((string)($conflict['reason'] ?? 'Conflicts with statute adaptive topic; omitted from generated text.'));
 
             $chunk .= $marker . "\n";
             $chunk .= '- Source: ' . $source . "\n";

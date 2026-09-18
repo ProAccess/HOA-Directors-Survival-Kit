@@ -257,8 +257,8 @@ abstract class AbstractAiClient implements AiClientInterface
             ];
         }
 
-        $entryParams = is_array($recommendationContext['context_entry_parameters'] ?? null)
-            ? array_filter($recommendationContext['context_entry_parameters'], static function ($v) {
+        $entryParams = is_array($recommendationContext['adaptive_topic_parameters'] ?? null)
+            ? array_filter($recommendationContext['adaptive_topic_parameters'], static function ($v) {
                 return is_array($v) ? !empty($v) : trim((string)$v) !== '';
             })
             : [];
@@ -269,7 +269,7 @@ abstract class AbstractAiClient implements AiClientInterface
         if (empty($normalizedSources) && empty($entryParams)) {
             return [
                 'ok' => false,
-                'error' => 'Insufficient context for recommendation generation (no consulted sources and no context entry parameters).',
+                'error' => 'Insufficient context for recommendation generation (no consulted sources and no adaptive topic parameters).',
                 'suggested_text' => $previousText,
                 'confidence' => 0.0,
             ];
@@ -281,12 +281,12 @@ abstract class AbstractAiClient implements AiClientInterface
             '',
             'PRIMARY OBJECTIVE',
             $isNewEntry
-                ? ('No ' . $topicType . ' text exists for this topic yet. Author a new ' . $topicType . ' entry from scratch that satisfies the Context Entry Parameters supplied below and accurately reflects any cited authority(s).')
+                ? ('No ' . $topicType . ' text exists for this topic yet. Author a new ' . $topicType . ' entry from scratch that satisfies the Adaptive Topic Parameters supplied below and accurately reflects any cited authority(s).')
                 : ('Review the provided ' . $topicType . ' against the cited authority(s) and, if you see inconsistency with that authority(s) or identify another significant improvement opportunity, suggest an improved version that accurately reflects the authority(s) text.'),
             '',
             'CONTENT RULES',
-            '1. When no target_length_words_max is supplied in Context Entry Parameters, text returned usually will range between 100-500 words with no hard minimum or maximum; complex topics may require more. Include essential information, with example(s) only when genuinely helpful. Keep concise. Avoid bloat.',
-            '2. When the customization context includes explicit Context Entry Parameters, treat them as overriding instructions for this topic that supersede every other length or style guideline here. Follow any provided entry_purpose, placement_mode, structure_hint, must_include, must_avoid, variable_focus, and target_length_words_min/max values. Treat word-count targets as satisfied when within roughly 10% of the requested minimum/maximum. If the current text is materially outside that tolerance, adjusting it to fit is itself a required improvement — preserve the authority-grounded substance and board-action guidance, and cut repetition, preamble, tutorial detail, and hedging when reducing length. Report the change rather than returning materially out-of-range text unchanged.',
+            '1. When no target_length_words_max is supplied in Adaptive Topic Parameters, text returned usually will range between 100-500 words with no hard minimum or maximum; complex topics may require more. Include essential information, with example(s) only when genuinely helpful. Keep concise. Avoid bloat.',
+            '2. When the customization context includes explicit Adaptive Topic Parameters, treat them as overriding instructions for this topic that supersede every other length or style guideline here. Follow any provided entry_purpose, placement_mode, structure_hint, must_include, must_avoid, variable_focus, and target_length_words_min/max values. Treat word-count targets as satisfied when within roughly 10% of the requested minimum/maximum. If the current text is materially outside that tolerance, adjusting it to fit is itself a required improvement — preserve the authority-grounded substance and board-action guidance, and cut repetition, preamble, tutorial detail, and hedging when reducing length. Report the change rather than returning materially out-of-range text unchanged.',
             '3. Keep revisions minimal, publication-ready, and practical.',
             $isNewEntry
                 ? '4. Ground every statement in the supplied authority excerpts where they exist; where no authority covers a point, frame it as governance best practice. Never return unchanged or empty text — this topic has no text yet, so a complete new entry is required.'
@@ -330,7 +330,7 @@ abstract class AbstractAiClient implements AiClientInterface
         ]);
 
         $userPrompt = $isNewEntry
-            ? ('There is no existing ' . $topicType . " for this topic. Write it from scratch using the Context Entry Parameters and authorities below.")
+            ? ('There is no existing ' . $topicType . " for this topic. Write it from scratch using the Adaptive Topic Parameters and authorities below.")
             : ('Current ' . $topicType . ":\n\n" . $previousText);
 
         $sourceLines = [];
@@ -577,7 +577,7 @@ abstract class AbstractAiClient implements AiClientInterface
             $parts[] = "[Meta]\n- " . implode("\n- ", $meta);
         }
 
-        $entryParams = is_array($context['context_entry_parameters'] ?? null) ? $context['context_entry_parameters'] : [];
+        $entryParams = is_array($context['adaptive_topic_parameters'] ?? null) ? $context['adaptive_topic_parameters'] : [];
         if (!empty($entryParams)) {
             $lines = [];
             foreach ($entryParams as $k => $v) {
@@ -594,7 +594,7 @@ abstract class AbstractAiClient implements AiClientInterface
                 $lines[] = $k . ': ' . $val;
             }
             if (!empty($lines)) {
-                $parts[] = "[Context Entry Parameters]\n- " . implode("\n- ", $lines);
+                $parts[] = "[Adaptive Topic Parameters]\n- " . implode("\n- ", $lines);
             }
         }
 

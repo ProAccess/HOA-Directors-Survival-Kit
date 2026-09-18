@@ -1263,7 +1263,7 @@
         const requireDocWindow = (window?.HOA_CONFIG?.debug === true);
 
         // Provide generation context to expression evaluation/Symfony processing.
-        // This is consumed by contextTopic() overlay logic when enabled.
+        // This is consumed by adaptiveTopic() overlay logic when enabled.
         const testProfileAssnId = (() => {
             if (!isAuthorModeTestPublish || !selectedProfile?.filename) return '';
             const match = String(selectedProfile.filename).match(/Profile_([^.\/]+)\.json$/i);
@@ -1304,7 +1304,7 @@
             overlay_refresh_budget: Number(window?.HOA_CONFIG?.overlayRefreshBudget ?? <?php echo (int)$overlay_refresh_budget_default; ?>),
             // Centralized switch for detailed report traces.
             report_trace: <?php echo $generation_report_detailed_trace_enabled ? 'true' : 'false'; ?>,
-            // Sentinel mode: contextTopic() defers content until the document settles.
+            // Sentinel mode: adaptiveTopic() defers content until the document settles.
             composition_prescan_enabled: <?php echo !empty($composition_tuning['prescan_enabled']) ? 'true' : 'false'; ?> && !!assnIdForGeneration && !!generatedFolderForRun,
             composition_deferred_ai_optimization: false,
             composition_save_preoptimized_debug: <?php echo !empty($composition_save_preoptimized_debug) ? 'true' : 'false'; ?>,
@@ -1348,8 +1348,8 @@
             total: 0,
             methodCounts: {},
             failed: 0,
-            contextTopicTotal: 0,
-            contextTopicMethodCounts: {},
+            adaptiveTopicTotal: 0,
+            adaptiveTopicMethodCounts: {},
             legalExistsTotal: 0,
             legalExistsMethodCounts: {},
             legalVersionTotal: 0,
@@ -1357,11 +1357,11 @@
         };
 
         // Accumulator for attorney-readable end-of-report summary.
-        window._contextTopicAttorneySummary = [];
+        window._adaptiveTopicAttorneySummary = [];
 
         // Pre-extract ALL governing-document-customized entries.
-        // We extract all available topics rather than scanning for {contextTopic(...)} calls,
-        // because contextTopic() calls may be inside included files which haven't been resolved yet.
+        // We extract all available topics rather than scanning for {adaptiveTopic(...)} calls,
+        // because adaptiveTopic() calls may be inside included files which haven't been resolved yet.
         if (governingOverlayActive && assnIdForGeneration) {
             const renderExtractionStatus = (message) => {
                 const btn = `<button type="button" class="btn btn-sm btn-outline-secondary" style="margin-left: 10px; padding: 2px 8px; font-size: 12px;" onclick="window.cancelGovdocExtraction && window.cancelGovdocExtraction()">Skip AI extraction</button>`;
@@ -1569,7 +1569,7 @@
         }
 
         // Guarantee report artifact visibility for this run, even when no
-        // contextTopic() overlays execute.
+        // adaptiveTopic() overlays execute.
         if (governingOverlayActive && assnIdForGeneration && generatedFolderForRun) {
             try {
                 const stubData = new FormData();
@@ -1716,8 +1716,8 @@
                 docWindow_param.document.getElementById('genStatus').innerHTML = templateTestMode ? "Testing template..." : "Template loaded...";
                 if (!templateTestMode) {
                     const overlayMsg = governingOverlayActive ?
-                        'AI Enhance is ON: checking your governing documents for conflicts and tailoring context entries.' :
-                        'AI Enhance is OFF for this run: using standard context entry output.';
+                        'AI Enhance is ON: checking your governing documents for conflicts and tailoring adaptive topics.' :
+                        'AI Enhance is OFF for this run: using standard adaptive topic output.';
                     docWindow_param.document.getElementById('genStatus').innerHTML += `<br><span style="color:#555; font-size:0.95em;">${overlayMsg}</span>`;
 
                     if (governingOverlayActive) {
@@ -1961,7 +1961,7 @@
 
             if ((finalizeResult.unresolved || []).length > 0) {
                 console.warn('⚠️ Composition: unresolved sentinels', finalizeResult.unresolved);
-                genErrors.push(`Composition could not restore ${finalizeResult.unresolved.length} Context Entry placeholder(s).`);
+                genErrors.push(`Composition could not restore ${finalizeResult.unresolved.length} Adaptive Topic placeholder(s).`);
                 genErrNum++;
             }
         };
@@ -2129,20 +2129,20 @@
                     throw new Error("Document window closed before resolving expressions.");
                 }
 
-                // Snapshot expression-state before resolution so contextTopic() activity
+                // Snapshot expression-state before resolution so adaptiveTopic() activity
                 // is visible even when expressions are fully consumed.
                 const preResolveContent = String(processedContent || '');
-                const preContextTopicMatches = preResolveContent.match(/\{\s*contextTopic\s*\(/gi) || [];
+                const preAdaptiveTopicMatches = preResolveContent.match(/\{\s*adaptiveTopic\s*\(/gi) || [];
                 const preLegalExistsMatches = preResolveContent.match(/\{\s*legalExists\s*\(/gi) || [];
                 const preLegalVersionMatches = preResolveContent.match(/\{\s*legalVersion\s*\(/gi) || [];
-                const preContextTopicKeys = [];
-                const contextTopicKeyRegex = /\{\s*contextTopic\s*\(\s*"([^"]+)"/gi;
-                let contextTopicKeyMatch;
-                while ((contextTopicKeyMatch = contextTopicKeyRegex.exec(preResolveContent)) !== null) {
-                    if (contextTopicKeyMatch[1]) {
-                        preContextTopicKeys.push(contextTopicKeyMatch[1]);
+                const preAdaptiveTopicKeys = [];
+                const adaptiveTopicKeyRegex = /\{\s*adaptiveTopic\s*\(\s*"([^"]+)"/gi;
+                let adaptiveTopicKeyMatch;
+                while ((adaptiveTopicKeyMatch = adaptiveTopicKeyRegex.exec(preResolveContent)) !== null) {
+                    if (adaptiveTopicKeyMatch[1]) {
+                        preAdaptiveTopicKeys.push(adaptiveTopicKeyMatch[1]);
                     }
-                    if (preContextTopicKeys.length >= 40) {
+                    if (preAdaptiveTopicKeys.length >= 40) {
                         break;
                     }
                 }
@@ -2150,19 +2150,19 @@
                 passExpressionSummaries.push({
                     pass_number: passNumber,
                     content_length_pre_resolution: preResolveContent.length,
-                    context_topic_occurrences_pre_resolution: preContextTopicMatches.length,
+                    context_topic_occurrences_pre_resolution: preAdaptiveTopicMatches.length,
                     legal_exists_occurrences_pre_resolution: preLegalExistsMatches.length,
                     legal_version_occurrences_pre_resolution: preLegalVersionMatches.length,
-                    context_topics_detected_pre_resolution: preContextTopicKeys,
+                    context_topics_detected_pre_resolution: preAdaptiveTopicKeys,
                 });
 
                 // Same topic inserted twice reads as redundancy no rewriting can fix;
                 // it is nearly always a template authoring slip. Checked once, on the
                 // first fully-expanded snapshot.
-                if (!duplicateTopicCheckDone && preContextTopicMatches.length > 0) {
+                if (!duplicateTopicCheckDone && preAdaptiveTopicMatches.length > 0) {
                     duplicateTopicCheckDone = true;
                     const topicCounts = {};
-                    const allTopicsRegex = /\{\s*contextTopic\s*\(\s*"([^"]+)"/gi;
+                    const allTopicsRegex = /\{\s*adaptiveTopic\s*\(\s*"([^"]+)"/gi;
                     let topicCountMatch;
                     while ((topicCountMatch = allTopicsRegex.exec(preResolveContent)) !== null) {
                         const key = topicCountMatch[1];
@@ -2176,14 +2176,14 @@
                             count: topicCounts[key]
                         }));
 
-                    window._duplicateContextTopics = duplicatedTopics;
+                    window._duplicateAdaptiveTopics = duplicatedTopics;
 
                     if (duplicatedTopics.length > 0) {
                         const detail = duplicatedTopics.map(d => `${d.topic_key} (x${d.count})`).join(', ');
-                        console.warn(`⚠️ Template inserts the same Context Entry topic more than once: ${detail}`);
+                        console.warn(`⚠️ Template inserts the same Adaptive Topic topic more than once: ${detail}`);
                         if (!isAuthorModeTestPublish && docWindow_param && !docWindow_param.closed) {
                             docWindow_param.document.getElementById('genStatus').innerHTML +=
-                                `<br><span style="color:#8a6d3b; font-size:0.9em;">Duplicate Context Entry topic(s): ${detail}</span>`;
+                                `<br><span style="color:#8a6d3b; font-size:0.9em;">Duplicate Adaptive Topic topic(s): ${detail}</span>`;
                         }
                     }
                 }
@@ -2307,8 +2307,8 @@
                 const remainingDetails = sentinelLocations.join('; ');
                 console.error(`❌ Composition: ${leftoverSentinels} sentinel(s) remain in the document`, sentinelLocations);
                 genErrors.push(
-                    `${leftoverSentinels} Context Entry placeholder(s) remain unresolved in the generated document (${remainingDetails}). ` +
-                    'For a documentation example, escape the opening < as &lt;. For a real Context Entry, use {contextTopic("topic/subtopic")} and verify that the topic resolves.'
+                    `${leftoverSentinels} Adaptive Topic placeholder(s) remain unresolved in the generated document (${remainingDetails}). ` +
+                    'For a documentation example, escape the opening < as &lt;. For a real Adaptive Topic, use {adaptiveTopic("topic/subtopic")} and verify that the topic resolves.'
                 );
                 genErrNum++;
             }
@@ -2445,29 +2445,29 @@
             try {
                 showProcessingMessage('Finalizing document and transferring to Editor for your examination and editing.');
 
-                const initialContextTopicCount = (String(template_file_content || '').match(/\{\s*contextTopic\s*\(/gi) || []).length;
+                const initialAdaptiveTopicCount = (String(template_file_content || '').match(/\{\s*adaptiveTopic\s*\(/gi) || []).length;
                 const initialLegalExistsCount = (String(template_file_content || '').match(/\{\s*legalExists\s*\(/gi) || []).length;
                 const initialLegalVersionCount = (String(template_file_content || '').match(/\{\s*legalVersion\s*\(/gi) || []).length;
-                const maxContextTopicPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.context_topic_occurrences_pre_resolution || 0))) : 0;
+                const maxAdaptiveTopicPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.context_topic_occurrences_pre_resolution || 0))) : 0;
                 const maxLegalExistsPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.legal_exists_occurrences_pre_resolution || 0))) : 0;
                 const maxLegalVersionPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.legal_version_occurrences_pre_resolution || 0))) : 0;
-                const unresolvedContextTopicCount = (String(textMarkup || '').match(/\{\s*contextTopic\s*\(/gi) || []).length;
+                const unresolvedAdaptiveTopicCount = (String(textMarkup || '').match(/\{\s*adaptiveTopic\s*\(/gi) || []).length;
                 const unresolvedLegalExistsCount = (String(textMarkup || '').match(/\{\s*legalExists\s*\(/gi) || []).length;
                 const unresolvedLegalVersionCount = (String(textMarkup || '').match(/\{\s*legalVersion\s*\(/gi) || []).length;
 
                 const methodCounts = {};
-                const contextTopicMethodCounts = {};
+                const adaptiveTopicMethodCounts = {};
                 const evalArray = Array.isArray(window.evalExpressionsArray) ? window.evalExpressionsArray : [];
-                let contextTopicExpressionsEvaluated = 0;
+                let adaptiveTopicExpressionsEvaluated = 0;
 
                 evalArray.forEach(expr => {
                     const method = String(expr?.evaluationMethod || 'unknown');
                     methodCounts[method] = (methodCounts[method] || 0) + 1;
 
                     const inner = String(expr?.innerExpression || '');
-                    if (/^\s*contextTopic\s*\(/i.test(inner)) {
-                        contextTopicExpressionsEvaluated++;
-                        contextTopicMethodCounts[method] = (contextTopicMethodCounts[method] || 0) + 1;
+                    if (/^\s*adaptiveTopic\s*\(/i.test(inner)) {
+                        adaptiveTopicExpressionsEvaluated++;
+                        adaptiveTopicMethodCounts[method] = (adaptiveTopicMethodCounts[method] || 0) + 1;
                     }
                 });
 
@@ -2484,24 +2484,24 @@
                     pass_count_executed: Math.max(1, passNumber - 1),
                     include_expansions_count: includeExpansionsCount,
                     includes_processed: includesProcessed,
-                    initial_context_topic_occurrences: initialContextTopicCount,
+                    initial_context_topic_occurrences: initialAdaptiveTopicCount,
                     initial_legal_exists_occurrences: initialLegalExistsCount,
                     initial_legal_version_occurrences: initialLegalVersionCount,
-                    max_context_topic_occurrences_pre_resolution_by_pass: maxContextTopicPreResolution,
+                    max_context_topic_occurrences_pre_resolution_by_pass: maxAdaptiveTopicPreResolution,
                     max_legal_exists_occurrences_pre_resolution_by_pass: maxLegalExistsPreResolution,
                     max_legal_version_occurrences_pre_resolution_by_pass: maxLegalVersionPreResolution,
-                    unresolved_context_topic_occurrences_after_resolution: unresolvedContextTopicCount,
+                    unresolved_context_topic_occurrences_after_resolution: unresolvedAdaptiveTopicCount,
                     unresolved_legal_exists_occurrences_after_resolution: unresolvedLegalExistsCount,
                     unresolved_legal_version_occurrences_after_resolution: unresolvedLegalVersionCount,
                     eval_method_counts: methodCounts,
-                    context_topic_expressions_evaluated: contextTopicExpressionsEvaluated,
-                    context_topic_eval_method_counts: contextTopicMethodCounts,
+                    context_topic_expressions_evaluated: adaptiveTopicExpressionsEvaluated,
+                    context_topic_eval_method_counts: adaptiveTopicMethodCounts,
                     persistent_eval_stats: {
                         total: Number(persistentStats.total || 0),
                         failed: Number(persistentStats.failed || 0),
                         method_counts: persistentStats.methodCounts || {},
-                        context_topic_total: Number(persistentStats.contextTopicTotal || 0),
-                        context_topic_method_counts: persistentStats.contextTopicMethodCounts || {},
+                        context_topic_total: Number(persistentStats.adaptiveTopicTotal || 0),
+                        context_topic_method_counts: persistentStats.adaptiveTopicMethodCounts || {},
                         legal_exists_total: Number(persistentStats.legalExistsTotal || 0),
                         legal_exists_method_counts: persistentStats.legalExistsMethodCounts || {},
                         legal_version_total: Number(persistentStats.legalVersionTotal || 0),
@@ -2527,7 +2527,7 @@
                 });
 
                 // Attorney-readable summary of governing-doc overlay outcomes
-                const summary = Array.isArray(window._contextTopicAttorneySummary) ? window._contextTopicAttorneySummary : [];
+                const summary = Array.isArray(window._adaptiveTopicAttorneySummary) ? window._adaptiveTopicAttorneySummary : [];
                 if (summary.length > 0) {
                     const summaryData = new FormData();
                     summaryData.append('action', 'appendGenerationReportTrace');

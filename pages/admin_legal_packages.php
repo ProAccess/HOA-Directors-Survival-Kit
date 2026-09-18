@@ -384,7 +384,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             border: 1px solid #dee2e6;
         }
 
-        /* Readiness = per-topic Context Entry lifecycle, shown as counts so the states
+        /* Readiness = per-topic Adaptive Topic lifecycle, shown as counts so the states
            that need action stay legible. A 60px stacked bar could not render one topic
            out of 35 (1.71px), which is exactly the case an operator must act on. */
         .lp-readiness-wrap {
@@ -462,7 +462,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             outline-offset: 2px;
         }
 
-        /* Flags an existing Context Entry whose topic has no AI/manually confirmed source. */
+        /* Flags an existing Adaptive Topic whose topic has no AI/manually confirmed source. */
         .lp-cell-button.no-source-confirmed::after {
             content: '';
             position: absolute;
@@ -1680,14 +1680,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-edit-content" role="tab"
-                    title="Open legal topic content by jurisdiction tier and edit or create Context Entry content directly.">
+                    title="Open legal topic content by jurisdiction tier and edit or create Adaptive Topic content directly.">
                     <i class="fa fa-edit"></i> Topics
                 </a>
             </li>
             <?php if ($show_coverage_matrix_tab): ?>
                 <li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#tab-coverage" role="tab"
-                        title="Compare which Context Entry files exist across jurisdictions so you can spot missing coverage and author overrides.">
+                        title="Compare which Adaptive Topic files exist across jurisdictions so you can spot missing coverage and author overrides.">
                         <i class="fa fa-th"></i> Coverage Matrix
                     </a>
                 </li>
@@ -2102,7 +2102,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div class="d-flex flex-wrap align-items-center p-2" style="gap:10px;cursor:pointer" onclick="_ecToggleLangSynthesisCollapse()">
                         <i class="fa fa-caret-right" id="ecLangSynthesisCaret" style="font-size:1.4em;width:1em;text-align:center;color:#8b5e3c"></i>
                         <strong><i class="fa fa-magic"></i> Language Synthesis</strong>
-                        <small class="text-muted">Generate AI-drafted Context Entry text for a jurisdiction's topics using verified, currently configured sources, then review and approve results.</small>
+                        <small class="text-muted">Generate AI-drafted Adaptive Topic text for a jurisdiction's topics using verified, currently configured sources, then review and approve results.</small>
                     </div>
                     <div id="ecLangSynthesisBody" style="display:none;padding:0 8px 8px 8px">
                         <div class="d-flex flex-wrap align-items-center justify-content-end" style="gap:12px">
@@ -2306,7 +2306,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <i class="fa fa-trash"></i> Clear All Cache Entries
                     </button>
                     <span class="text-muted ml-2" style="font-size:0.85em">
-                        Removes AI zone cache only. Context Entry files are not affected.
+                        Removes AI zone cache only. Adaptive Topic files are not affected.
                     </span>
                 </div>
 
@@ -2465,7 +2465,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div class="modal-body">
                     <small class="text-muted d-block mb-2">
                         Adds a new Topic/Subtopic identifier to <code>manifest.json</code> and optional
-                        composition guidance to <code>context_entry_catalog.json</code>.
+                        composition guidance to <code>adaptive_topic_catalog.json</code>.
                     </small>
                     <div class="form-row">
                         <div class="form-group col-6">
@@ -2803,7 +2803,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <option value="global/default">global/default (generic principles)</option>
                         </select>
                         <small class="form-text text-muted">
-                            If selected, copies all Context Entry files from the chosen jurisdiction
+                            If selected, copies all Adaptive Topic files from the chosen jurisdiction
                             as a starting point for the new one. Edit them to add jurisdiction-specific
                             statute citations.
                         </small>
@@ -2935,14 +2935,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
     </div>
 
     <!-- ============ OPTIONAL GENERATED LANGUAGE PARAMETERS MODAL ============ -->
-    <div class="modal fade" id="contextEntryParamsModal" tabindex="-1" role="dialog">
+    <div class="modal fade" id="adaptiveTopicParamsModal" tabindex="-1" role="dialog">
         <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document" style="max-width:min(1150px, 96vw)">
             <div class="modal-content">
                 <div class="modal-header flex-wrap" style="row-gap:6px">
                     <h5 class="modal-title">Topic — Language Synthesis Guidance</h5>
                     <div class="d-flex flex-wrap align-items-center" style="gap:6px;margin-left:auto;margin-right:12px">
                         <button class="btn btn-sm btn-secondary" data-dismiss="modal">Done</button>
-                        <button class="btn btn-sm btn-primary" id="btnSaveContextEntryParamsHeader" disabled>Save Parameters</button>
+                        <button class="btn btn-sm btn-primary" id="btnSaveAdaptiveTopicParamsHeader" disabled>Save Parameters</button>
                     </div>
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                     <div class="d-flex flex-wrap align-items-center justify-content-between w-100" style="gap:8px">
@@ -3120,7 +3120,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <hr class="my-3">
 
                     <div class="border rounded p-2" style="background:#fff">
-                        <div class="mb-2"><strong>Current Context Entry Text by Jurisdiction Level</strong></div>
+                        <div class="mb-2"><strong>Current Adaptive Topic Text by Jurisdiction Level</strong></div>
                         <div id="cepLevelButtonsWrap" class="d-flex flex-wrap mb-2" style="gap:6px"></div>
                         <textarea id="cepLevelText" class="form-control" rows="8" readonly style="font-family:monospace;white-space:pre-wrap;background:#fafafa;overflow-y:hidden;resize:none"></textarea>
                         <div class="text-muted mt-1" style="font-size:0.85em"><span id="cepLevelCounts"></span></div>
@@ -3130,7 +3130,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div class="text-muted" style="font-size:0.85em">Parameters are saved per topic/subtopic override for future generation runs.</div>
                     <div class="d-flex flex-wrap" style="gap:6px">
                         <button class="btn btn-secondary" data-dismiss="modal">Done</button>
-                        <button class="btn btn-primary" id="btnSaveContextEntryParams" disabled>Save Parameters</button>
+                        <button class="btn btn-primary" id="btnSaveAdaptiveTopicParams" disabled>Save Parameters</button>
                     </div>
                 </div>
             </div>
@@ -3158,7 +3158,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         let _activeReferencePreview = null;
         let _activeDependencyLinkKey = '';
         let _previewJurisdiction = '';
-        let _activeContextEntryParamsEditor = null;
+        let _activeAdaptiveTopicParamsEditor = null;
         const _previewLevelExistsCache = new Map();
         const PREVIEW_LEVEL_EXISTS_TTL_MS = 5000;
         let _pendingPreviewReturnAfterSourceReview = null;
@@ -3344,7 +3344,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             btnExportDepsResCsv: 'Download the current Resource → Documents dependency table as a CSV file for review or spreadsheet analysis.',
             btnRefCancel: 'Close the reference preview and return to the dependency tables without opening any editor or changing tabs.',
             btnRefCopyLocator: 'Copy the current file-and-line locator so you can paste it into notes, chat, or another review workflow.',
-            btnRefEditLegal: 'Open the matching Context Entry in Edit by Topic so you can modify the resolved legal content behind this reference.',
+            btnRefEditLegal: 'Open the matching Adaptive Topic in Edit by Topic so you can modify the resolved legal content behind this reference.',
             btnRefOpenEditor: 'Open the referenced template file in the editor at the relevant location so you can inspect or edit the calling template.',
             btnRefPreviewClose: 'Close the side preview pane and return to the dependency view without navigating away from this page.',
             newJCountrySelect: 'Choose an existing country or start adding a new one.',
@@ -3861,8 +3861,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '">' + pct + '%</span>';
             }
 
-            // Readiness: per-topic Context Entry lifecycle as a stacked bar, so proportion
-            // Readiness: per-topic Context Entry lifecycle as counts rather than a bar.
+            // Readiness: per-topic Adaptive Topic lifecycle as a stacked bar, so proportion
+            // Readiness: per-topic Adaptive Topic lifecycle as counts rather than a bar.
             // A stacked bar gave 35 topics 1.71px each, so the two states that need action -
             // accepted-but-not-applied and stale - were literally sub-pixel, and a green-only
             // percentage read identically for "3 waiting to apply" and "nothing pending".
@@ -3908,7 +3908,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<tr>' +
                 '<th>Jurisdiction</th><th>Layer</th><th>Version</th><th>Last verified</th>' +
                 '<th>Next review</th><th>Days</th><th style="text-align:center">Review <i class="fa fa-info-circle text-muted" title="Review may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th>' +
-                '<th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with a source matched to them. Matching is automatic and not yet reviewed by a person. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Context Entry status, shown as written-here/total. A green check means every topic has text written for this jurisdiction. Inherited topics are complete too: the nation or global guidance already serves them, and writing a local copy would permanently shadow that guidance. Tags show topics that need action: stale (only flagged once Review is Overdue), accepted but not yet written to file, and not generated at any level.">Topics</th>' +
+                '<th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with a source matched to them. Matching is automatic and not yet reviewed by a person. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Adaptive Topic status, shown as written-here/total. A green check means every topic has text written for this jurisdiction. Inherited topics are complete too: the nation or global guidance already serves them, and writing a local copy would permanently shadow that guidance. Tags show topics that need action: stale (only flagged once Review is Overdue), accepted but not yet written to file, and not generated at any level.">Topics</th>' +
                 '<th style="text-align:center">Health <i class="fa fa-info-circle text-muted" title="Health reports problems already found among this jurisdiction\'s saved sources: broken or unreachable links, un-screened pages, source relevance never verified, or citations spanning more than one governing act. The number is how many sources are affected by the most serious problem found, not how many kinds of problem exist; a + means other, less serious problems exist too (hover the pill for all of them). A checkmark means checked with nothing wrong; a dash means no sources are on file yet, which is not the same thing. It is a snapshot of what the source checks have already recorded, not a live check — use the checker above the table, or the Sources tab, to run them."></i></th>' +
                 '<th style="text-align:center" title="Most recent date \'Check saved sources for problems\' or one of its sub-checks (Screen source pages, Verify All Source Relevance) actually ran for this jurisdiction.">Health Check</th>' +
                 '<th colspan="2" style="text-align:center">Verified By&hellip;</th></tr></thead><tbody>';
@@ -4208,7 +4208,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             };
         }
 
-        function _coverageHasAnyContextEntry(cellPayload) {
+        function _coverageHasAnyAdaptiveTopic(cellPayload) {
             return !!(cellPayload && cellPayload.tier);
         }
 
@@ -4223,7 +4223,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const cellPayload = row.cells[j.key] || {
                         tier: null
                     };
-                    if (!_coverageHasAnyContextEntry(cellPayload)) missingEntries++;
+                    if (!_coverageHasAnyAdaptiveTopic(cellPayload)) missingEntries++;
                 }
             }
 
@@ -4232,7 +4232,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             summary.innerHTML =
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Jurisdictions:</strong> ' + jurisdictions.length + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Topics:</strong> ' + matrix.length + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Context Entries:</strong> ' + missingEntries + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Adaptive Topics:</strong> ' + missingEntries + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Total cells:</strong> ' + totalCells + '</div>';
         }
 
@@ -4282,7 +4282,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const cellPayload = row.cells[j.key] || {
                         tier: null
                     };
-                    const hasContent = _coverageHasAnyContextEntry(cellPayload);
+                    const hasContent = _coverageHasAnyAdaptiveTopic(cellPayload);
                     const tierClass = (() => {
                         const key = String(j.key || '').toLowerCase().trim();
                         if (key === 'global/default') return 'level-global-default';
@@ -4291,7 +4291,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     })();
 
                     h += '<td class="sub-col' + (i < jurisdictions.length - 1 ? ' group-end' : '') + '">' +
-                        '<span class="lp-cell ' + (hasContent ? tierClass : 'empty') + '" title="' + escapeHtml(j.label + ' ' + (hasContent ? 'Context Entry exists for this topic.' : 'has no Context Entry for this topic.')) + '"></span>' +
+                        '<span class="lp-cell ' + (hasContent ? tierClass : 'empty') + '" title="' + escapeHtml(j.label + ' ' + (hasContent ? 'Adaptive Topic exists for this topic.' : 'has no Adaptive Topic for this topic.')) + '"></span>' +
                         '</td>';
                 }
                 h += '</tr>';
@@ -4752,7 +4752,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     (' ' + existingCount + ' existing evidence record' + (existingCount === 1 ? '' : 's') + ' for this source will be recomputed with current data.') : '';
                 return _showVerificationWarningDialog({
                     title: 'Verify Source',
-                    message: 'This checks how this source relates to each topic (fast, no AI, no generated text).' + refreshNote + ' Use "Generate Jurisdiction-aligned Language" afterward to synthesize Context Entry text with AI.',
+                    message: 'This checks how this source relates to each topic (fast, no AI, no generated text).' + refreshNote + ' Use "Generate Jurisdiction-aligned Language" afterward to synthesize Adaptive Topic text with AI.',
                     showCheckbox: true,
                     checkboxLabel: "Don't show in the future.",
                     suppressKey: 'lp_verify_source_warning_suppress',
@@ -4764,7 +4764,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 (' ' + existingCount + ' existing evidence record' + (existingCount === 1 ? '' : 's') + ' will be recomputed with current data.') : '';
             return _showVerificationWarningDialog({
                 title: 'Verify All Sources',
-                message: 'This checks how each source relates to every topic (fast, no AI, no generated text).' + refreshNote + ' Use "Generate Jurisdiction-aligned Language" afterward to synthesize Context Entry text with AI.',
+                message: 'This checks how each source relates to every topic (fast, no AI, no generated text).' + refreshNote + ' Use "Generate Jurisdiction-aligned Language" afterward to synthesize Adaptive Topic text with AI.',
                 showCheckbox: false,
             });
         }
@@ -5478,7 +5478,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 'No sources are configured for this jurisdiction in the selected level. Add a source first.';
             const canResumeLinkCheck = !isLinkChecking && Number.isInteger(state.linkCheckPausedAt) && state.linkCheckPausedAt > 0 && state.linkCheckPausedAt < sources.length;
             const verifyAllTitle = canVerifyAll ?
-                'Run a fast, no-AI relevance check for every source under this level, matching each source to the topics it likely applies to. This does not generate any Context Entry text or approval decision. Review and approval begins under the Topics tab, where you can generate jurisdiction-aligned language and then accept or reject the recommendations.' :
+                'Run a fast, no-AI relevance check for every source under this level, matching each source to the topics it likely applies to. This does not generate any Adaptive Topic text or approval decision. Review and approval begins under the Topics tab, where you can generate jurisdiction-aligned language and then accept or reject the recommendations.' :
                 'No sources are configured for this jurisdiction in the selected level. Add a source first.';
 
             // Problems in the stored records themselves are free to find — no page fetches and no
@@ -6551,7 +6551,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div>' +
                 evidenceTruncatedNote +
                 '<div id="evidence-' + safeId + '" style="display:none;margin-top:8px">' +
-                '<div class="text-muted" style="font-size:0.82em;margin-bottom:6px">Source relevance records are read-only evidence traces. For each topic, each source was checked for relevance. They are not written back to Context Entry files.</div>';
+                '<div class="text-muted" style="font-size:0.82em;margin-bottom:6px">Source relevance records are read-only evidence traces. For each topic, each source was checked for relevance. They are not written back to Adaptive Topic files.</div>';
 
             if (relevantEvidenceRecords.length === 0) {
                 h += '<div class="text-muted" style="font-size:0.85em">No relevant evidence records in this view.</div>';
@@ -6738,7 +6738,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     return stage !== 'evidence' && !r?.auto_applied && (dec === 'accepted' || dec === 'accepted_with_edits');
                 });
                 const applyBtnTitle = hasApprovedLanguage ?
-                    'Write accepted text back to canonical Context Entry files, bump the package version, and mark applied records in this check run.' :
+                    'Write accepted text back to canonical Adaptive Topic files, bump the package version, and mark applied records in this check run.' :
                     'No approved (accepted) language is ready to activate yet.';
                 h += '<div class="border rounded p-2 mt-2 d-flex align-items-center justify-content-end flex-wrap" style="background:#f9f9f9;gap:12px">' +
                     '<span id="synthesis-status-' + safeId + '" style="font-size:0.82em;text-align:right"></span>' +
@@ -6985,7 +6985,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (preview.skipped_count > 0) {
                 msg += '\n' + preview.skipped_count + ' record(s) will be skipped (already current or missing text).';
             }
-            msg += '\n\nThis will overwrite the canonical Context Entry files on disk and bump the version in rules.json.';
+            msg += '\n\nThis will overwrite the canonical Adaptive Topic files on disk and bump the version in rules.json.';
 
             if (!confirm(msg)) return;
 
@@ -7014,7 +7014,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             // Reload check results and jurisdiction body to reflect version bump, and refresh
-            // the Jurisdiction Context Entries grid so the newly-activated file's content
+            // the Jurisdiction Adaptive Topics grid so the newly-activated file's content
             // indicator appears without requiring a manual reload of the Topics tab.
             // Keep this separate so a refresh issue does not masquerade as apply failure.
             try {
@@ -7059,7 +7059,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 mustAvoid: 'newTopicMustAvoid',
                 variableFocus: 'newTopicVariableFocus',
             }),
-            contextEntry: Object.freeze({
+            adaptiveTopic: Object.freeze({
                 purpose: 'cepParamPurpose',
                 placement: 'cepParamPlacement',
                 minWords: 'cepParamMinWords',
@@ -7069,7 +7069,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 mustAvoid: 'cepParamMustAvoid',
                 variableFocus: 'cepParamVariableFocus',
             }),
-            contextEntryEffective: Object.freeze({
+            adaptiveTopicEffective: Object.freeze({
                 purpose: 'cepEffectivePurpose',
                 placement: 'cepEffectivePlacement',
                 minWords: 'cepEffectiveMinWords',
@@ -7083,7 +7083,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _setTopicGuidanceParamsInForm(params, fieldIds) {
             const p = params || {};
-            const ids = fieldIds || _topicGuidanceFieldIds.contextEntry;
+            const ids = fieldIds || _topicGuidanceFieldIds.adaptiveTopic;
             const setValue = (id, value) => {
                 const el = document.getElementById(id);
                 if (!el) return;
@@ -7105,7 +7105,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _getTopicGuidanceParamsFromForm(fieldIds) {
-            const ids = fieldIds || _topicGuidanceFieldIds.contextEntry;
+            const ids = fieldIds || _topicGuidanceFieldIds.adaptiveTopic;
             const out = {};
             const getEl = id => document.getElementById(id);
             const getTrimmed = id => {
@@ -7145,19 +7145,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return out;
         }
 
-        function _setContextEntryParamsInForm(params) {
-            _setTopicGuidanceParamsInForm(params, _topicGuidanceFieldIds.contextEntry);
+        function _setAdaptiveTopicParamsInForm(params) {
+            _setTopicGuidanceParamsInForm(params, _topicGuidanceFieldIds.adaptiveTopic);
         }
 
-        function _setContextEntryEffectiveInForm(effective) {
-            _setTopicGuidanceParamsInForm(effective || {}, _topicGuidanceFieldIds.contextEntryEffective);
+        function _setAdaptiveTopicEffectiveInForm(effective) {
+            _setTopicGuidanceParamsInForm(effective || {}, _topicGuidanceFieldIds.adaptiveTopicEffective);
         }
 
         // Note: allow_conditionals, conditional_max_per_entry, and
         // require_branch_self_check are internal AI safety guardrails, not
         // user-facing authoring decisions. They are intentionally not
         // collected here; the server resolves them from the catalog baseline
-        // (context_entry_catalog.json) and preserves them regardless of what
+        // (adaptive_topic_catalog.json) and preserves them regardless of what
         // this form submits.
         // Build a sparse override object containing only fields the operator
         // actually set. Empty/unset fields are omitted entirely rather than
@@ -7166,11 +7166,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // override values. The save handler replaces (not merges) the stored
         // override with exactly this object, so clearing a field and saving
         // again truly removes that override.
-        function _getContextEntryParamsFromForm() {
-            return _getTopicGuidanceParamsFromForm(_topicGuidanceFieldIds.contextEntry);
+        function _getAdaptiveTopicParamsFromForm() {
+            return _getTopicGuidanceParamsFromForm(_topicGuidanceFieldIds.adaptiveTopic);
         }
 
-        let _contextEntryParamsBaselineSig = '';
+        let _adaptiveTopicParamsBaselineSig = '';
 
         function _stableSerialize(value) {
             if (Array.isArray(value)) {
@@ -7186,31 +7186,31 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return value;
         }
 
-        function _contextEntryParamsSignature() {
-            const current = _getContextEntryParamsFromForm();
+        function _adaptiveTopicParamsSignature() {
+            const current = _getAdaptiveTopicParamsFromForm();
             return JSON.stringify(_stableSerialize(current || {}));
         }
 
-        function _contextEntryParamsChanged() {
-            if (_contextEntryParamsBaselineSig === '') return false;
-            return _contextEntryParamsSignature() !== _contextEntryParamsBaselineSig;
+        function _adaptiveTopicParamsChanged() {
+            if (_adaptiveTopicParamsBaselineSig === '') return false;
+            return _adaptiveTopicParamsSignature() !== _adaptiveTopicParamsBaselineSig;
         }
 
-        function _setContextEntryParamsBaseline() {
-            _contextEntryParamsBaselineSig = _contextEntryParamsSignature();
+        function _setAdaptiveTopicParamsBaseline() {
+            _adaptiveTopicParamsBaselineSig = _adaptiveTopicParamsSignature();
         }
 
-        function _updateContextEntryParamsSaveButtonState() {
-            const btn = document.getElementById('btnSaveContextEntryParams');
-            const headerBtn = document.getElementById('btnSaveContextEntryParamsHeader');
-            const paramsChanged = _contextEntryParamsChanged();
+        function _updateAdaptiveTopicParamsSaveButtonState() {
+            const btn = document.getElementById('btnSaveAdaptiveTopicParams');
+            const headerBtn = document.getElementById('btnSaveAdaptiveTopicParamsHeader');
+            const paramsChanged = _adaptiveTopicParamsChanged();
             const descriptionsChanged = _topicCategoryDescriptionsChanged();
             const disabled = !(paramsChanged || descriptionsChanged);
             if (btn) btn.disabled = disabled;
             if (headerBtn) headerBtn.disabled = disabled;
         }
 
-        function _contextEntryDialogTopics() {
+        function _adaptiveTopicDialogTopics() {
             const rows = _ecSortRowsForDisplay(_ecFilteredRows());
             const keys = [];
             const seen = new Set();
@@ -7223,20 +7223,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return keys;
         }
 
-        function _updateContextEntryNavButtons() {
+        function _updateAdaptiveTopicNavButtons() {
             const prevBtn = document.getElementById('btnCepPrev');
             const nextBtn = document.getElementById('btnCepNext');
             if (!prevBtn || !nextBtn) return;
             const topicKey = String(document.getElementById('cepTopicKey')?.value || '').trim();
-            const list = _contextEntryDialogTopics();
+            const list = _adaptiveTopicDialogTopics();
             const idx = list.indexOf(topicKey);
             prevBtn.disabled = (idx <= 0);
             nextBtn.disabled = (idx < 0 || idx >= (list.length - 1));
         }
 
-        function _showContextEntryNavigateConfirmDialog() {
+        function _showAdaptiveTopicNavigateConfirmDialog() {
             return new Promise(resolve => {
-                const modalId = 'lpContextEntryNavigateModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+                const modalId = 'lpAdaptiveTopicNavigateModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
                 const html =
                     '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true">' +
                     '<div class="modal-dialog modal-dialog-centered" role="document">' +
@@ -7285,33 +7285,33 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
         }
 
-        async function _contextEntryNavigate(offset) {
+        async function _adaptiveTopicNavigate(offset) {
             const topicKey = String(document.getElementById('cepTopicKey')?.value || '').trim();
             if (!topicKey) return;
-            const list = _contextEntryDialogTopics();
+            const list = _adaptiveTopicDialogTopics();
             const idx = list.indexOf(topicKey);
             if (idx < 0) return;
             const nextIdx = idx + Number(offset || 0);
             if (nextIdx < 0 || nextIdx >= list.length) return;
 
-            const hasUnsavedChanges = _contextEntryParamsChanged() || _topicCategoryDescriptionsChanged();
+            const hasUnsavedChanges = _adaptiveTopicParamsChanged() || _topicCategoryDescriptionsChanged();
             if (hasUnsavedChanges) {
-                const navChoice = await _showContextEntryNavigateConfirmDialog();
+                const navChoice = await _showAdaptiveTopicNavigateConfirmDialog();
                 if (navChoice === 'cancel') return;
                 if (navChoice === 'save') {
-                    await _saveContextEntryParamsFromDialog();
-                    if (_contextEntryParamsChanged() || _topicCategoryDescriptionsChanged()) {
+                    await _saveAdaptiveTopicParamsFromDialog();
+                    if (_adaptiveTopicParamsChanged() || _topicCategoryDescriptionsChanged()) {
                         return;
                     }
                 }
             }
 
-            await _openContextEntryParamsForTopic(list[nextIdx], '');
+            await _openAdaptiveTopicParamsForTopic(list[nextIdx], '');
         }
 
         function _topicCategoryDescriptionsChanged() {
-            const baselineTopic = String(_activeContextEntryParamsEditor?.topicDescriptionBaseline || '').trim();
-            const baselineCategory = String(_activeContextEntryParamsEditor?.categoryDescriptionBaseline || '').trim();
+            const baselineTopic = String(_activeAdaptiveTopicParamsEditor?.topicDescriptionBaseline || '').trim();
+            const baselineCategory = String(_activeAdaptiveTopicParamsEditor?.categoryDescriptionBaseline || '').trim();
             const topicNow = String(document.getElementById('cepEditTopicDescription')?.value || '').trim();
             const categoryNow = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
             return topicNow !== baselineTopic || categoryNow !== baselineCategory;
@@ -7322,7 +7322,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!btn) return;
             btn.disabled = !_topicCategoryDescriptionsChanged();
 
-            const baselineCategory = String(_activeContextEntryParamsEditor?.categoryDescriptionBaseline || '').trim();
+            const baselineCategory = String(_activeAdaptiveTopicParamsEditor?.categoryDescriptionBaseline || '').trim();
             const categoryNow = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
             const topicChanged = categoryNow !== baselineCategory;
             const warningEl = document.getElementById('cepTopicImpactWarning');
@@ -7331,9 +7331,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        function _openContextEntryParamsDialog(jKey, topicKey, contextKey, payload) {
+        function _openAdaptiveTopicParamsDialog(jKey, topicKey, contextKey, payload) {
             const layer = document.getElementById('sourcesLayer').value;
-            _activeContextEntryParamsEditor = {
+            _activeAdaptiveTopicParamsEditor = {
                 jurisdiction: jKey,
                 layer,
                 topicKey,
@@ -7350,9 +7350,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             document.getElementById('cepJurisdiction').value = jKey;
             document.getElementById('cepLayer').value = layer;
             document.getElementById('cepTopicKey').value = String(topicKey || '');
-            document.getElementById('cepContextKey').value = _activeContextEntryParamsEditor.contextKey;
+            document.getElementById('cepContextKey').value = _activeAdaptiveTopicParamsEditor.contextKey;
             document.getElementById('cepTopicDisplay').textContent = String(topicKey || '(unknown topic)') +
-                (_activeContextEntryParamsEditor.contextKey ? ('  [context: ' + _activeContextEntryParamsEditor.contextKey + ']') : '');
+                (_activeAdaptiveTopicParamsEditor.contextKey ? ('  [context: ' + _activeAdaptiveTopicParamsEditor.contextKey + ']') : '');
 
             const topicDescEl = document.getElementById('cepEffectiveTopicDescription');
             if (topicDescEl) topicDescEl.value = topicDescription;
@@ -7369,18 +7369,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (searchTermsRefEl) searchTermsRefEl.value = searchTermsStr;
             if (searchTermsEditEl) searchTermsEditEl.value = searchTermsStr;
 
-            _activeContextEntryParamsEditor.topicDescriptionBaseline = topicDescription;
-            _activeContextEntryParamsEditor.categoryDescriptionBaseline = categoryDescription;
-            _activeContextEntryParamsEditor.searchTermsBaseline = searchTermsStr;
+            _activeAdaptiveTopicParamsEditor.topicDescriptionBaseline = topicDescription;
+            _activeAdaptiveTopicParamsEditor.categoryDescriptionBaseline = categoryDescription;
+            _activeAdaptiveTopicParamsEditor.searchTermsBaseline = searchTermsStr;
 
-            _setContextEntryEffectiveInForm(effectiveParams);
-            _setContextEntryParamsInForm(overrideParams);
+            _setAdaptiveTopicEffectiveInForm(effectiveParams);
+            _setAdaptiveTopicParamsInForm(overrideParams);
             _updateTopicCategorySaveButtonState();
-            _setContextEntryParamsBaseline();
-            _updateContextEntryParamsSaveButtonState();
-            _updateContextEntryNavButtons();
+            _setAdaptiveTopicParamsBaseline();
+            _updateAdaptiveTopicParamsSaveButtonState();
+            _updateAdaptiveTopicNavButtons();
             _cepRenderLevelPreview(jKey, String(topicKey || ''), layer);
-            $('#contextEntryParamsModal').modal('show');
+            $('#adaptiveTopicParamsModal').modal('show');
         }
 
         async function _saveTopicCategoryDescriptionsFromDialog() {
@@ -7432,9 +7432,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const categoryEffectiveEl = document.getElementById('cepEffectiveCategoryDescription');
                 if (categoryEffectiveEl) categoryEffectiveEl.value = nextCategoryDescription;
 
-                if (_activeContextEntryParamsEditor) {
-                    _activeContextEntryParamsEditor.topicDescriptionBaseline = nextTopicDescription;
-                    _activeContextEntryParamsEditor.categoryDescriptionBaseline = nextCategoryDescription;
+                if (_activeAdaptiveTopicParamsEditor) {
+                    _activeAdaptiveTopicParamsEditor.topicDescriptionBaseline = nextTopicDescription;
+                    _activeAdaptiveTopicParamsEditor.categoryDescriptionBaseline = nextCategoryDescription;
                 }
 
                 ecLoadContentGrid(_ecState.jurisdiction || _previewJurisdiction || '');
@@ -7446,12 +7446,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     btn.innerHTML = prev || '<i class="fa fa-save"></i> Save Topic/Subtopic Descriptions';
                 }
                 _updateTopicCategorySaveButtonState();
-                _updateContextEntryParamsSaveButtonState();
+                _updateAdaptiveTopicParamsSaveButtonState();
             }
         }
 
-        async function _saveContextEntryParamsFromDialog() {
-            if (!_activeContextEntryParamsEditor) return;
+        async function _saveAdaptiveTopicParamsFromDialog() {
+            if (!_activeAdaptiveTopicParamsEditor) return;
             const jKey = String(document.getElementById('cepJurisdiction').value || '').trim();
             const layer = String(document.getElementById('cepLayer').value || document.getElementById('sourcesLayer').value || 'system').trim();
             const topicKey = String(document.getElementById('cepTopicKey').value || '').trim();
@@ -7461,14 +7461,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
 
-            const paramsChanged = _contextEntryParamsChanged();
+            const paramsChanged = _adaptiveTopicParamsChanged();
             const descriptionsChanged = _topicCategoryDescriptionsChanged();
             if (!paramsChanged && !descriptionsChanged) {
-                _updateContextEntryParamsSaveButtonState();
+                _updateAdaptiveTopicParamsSaveButtonState();
                 return;
             }
 
-            const contextEntryParams = _getContextEntryParamsFromForm();
+            const adaptiveTopicParams = _getAdaptiveTopicParamsFromForm();
             try {
                 if (descriptionsChanged) {
                     let topicDescription = String(document.getElementById('cepEditTopicDescription')?.value || '').trim();
@@ -7500,24 +7500,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const categoryEffectiveEl = document.getElementById('cepEffectiveCategoryDescription');
                     if (categoryEffectiveEl) categoryEffectiveEl.value = nextCategoryDescription;
 
-                    if (_activeContextEntryParamsEditor) {
-                        _activeContextEntryParamsEditor.topicDescriptionBaseline = nextTopicDescription;
-                        _activeContextEntryParamsEditor.categoryDescriptionBaseline = nextCategoryDescription;
+                    if (_activeAdaptiveTopicParamsEditor) {
+                        _activeAdaptiveTopicParamsEditor.topicDescriptionBaseline = nextTopicDescription;
+                        _activeAdaptiveTopicParamsEditor.categoryDescriptionBaseline = nextCategoryDescription;
                     }
                 }
 
                 let result = {};
                 if (paramsChanged) {
-                    result = await call('saveContextEntryParameters', {
+                    result = await call('saveAdaptiveTopicParameters', {
                         jurisdiction: jKey,
                         layer,
                         topic_key: topicKey,
                         context_key: contextKey,
-                        context_entry_parameters: contextEntryParams,
+                        adaptive_topic_parameters: adaptiveTopicParams,
                     });
                 }
 
-                const updated = result.context_entry_parameters || contextEntryParams;
+                const updated = result.adaptive_topic_parameters || adaptiveTopicParams;
                 const state = _srcAccordionState[jKey] || {};
                 const targetContext = _normalizeContextKey(contextKey);
                 const updateRecords = (records) => {
@@ -7527,7 +7527,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         const rc = _normalizeContextKey(String(r?.context_key || ''));
                         if (rk === topicKey && rc === targetContext) {
                             if (paramsChanged) {
-                                r.context_entry_parameters = updated;
+                                r.adaptive_topic_parameters = updated;
                             }
                         }
                     });
@@ -7535,13 +7535,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 updateRecords(state.checkRun && state.checkRun.records);
                 updateRecords(state.checkPanelRecords);
 
-                _setContextEntryParamsBaseline();
-                _updateContextEntryParamsSaveButtonState();
+                _setAdaptiveTopicParamsBaseline();
+                _updateAdaptiveTopicParamsSaveButtonState();
                 _updateTopicCategorySaveButtonState();
 
                 ecLoadContentGrid(_ecState.jurisdiction || jKey);
             } catch (e) {
-                alert(_friendlyActionError('save_context_entry_params', e.message));
+                alert(_friendlyActionError('save_adaptive_topic_params', e.message));
             }
         }
 
@@ -7656,7 +7656,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // Statutory Framing is resolved per jurisdiction+topic (see resolveStatutoryFraming()
         // in legal_maint.php) — the body of law AI source discovery searches for this topic in
         // this jurisdiction, e.g. Davis-Stirling for CA vs. the nonprofit corporation code
-        // elsewhere. Shown read-only in the Context Entry editor so an operator can see why a
+        // elsewhere. Shown read-only in the Adaptive Topic editor so an operator can see why a
         // topic's sources landed where they did without leaving this dialog.
         //
         // Where the jurisdiction declares a variant axis, no single framing is the answer: the
@@ -7712,12 +7712,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!el) return;
             el.textContent = '…';
             try {
-                const result = await call('getContextEntryParameters', {
+                const result = await call('getAdaptiveTopicParameters', {
                     jurisdiction: jKey,
                     layer: layer || 'system',
                     topic_key: topicKey,
                 });
-                const framing = String(result?.context_entry_parameters?.statutory_framing || '').trim();
+                const framing = String(result?.adaptive_topic_parameters?.statutory_framing || '').trim();
                 const axis = String(result?.variant_axis || '').trim();
                 const variants = (result && typeof result.variants === 'object' && result.variants) ? result.variants : {};
                 const currentEl = document.getElementById('ecEditorFramingLabel');
@@ -7778,7 +7778,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             body.innerHTML = '<div class="lp-loading">Loading guidance…</div>';
             try {
-                const result = await call('getContextEntryParameters', {
+                const result = await call('getAdaptiveTopicParameters', {
                     jurisdiction: jKey,
                     layer: _crGuidanceLayer(),
                     topic_key: topicKey,
@@ -7798,16 +7798,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!jKey || !topicKey) return;
 
             try {
-                const result = await call('getContextEntryParameters', {
+                const result = await call('getAdaptiveTopicParameters', {
                     jurisdiction: jKey,
                     layer: _crGuidanceLayer(),
                     topic_key: topicKey,
                     context_key: '',
                 });
                 _cepOpenedFromReview = true;
-                _openContextEntryParamsDialog(jKey, topicKey, '', {
+                _openAdaptiveTopicParamsDialog(jKey, topicKey, '', {
                     topicOverride: (result && result.topic_override) || {},
-                    effectiveParams: (result && result.context_entry_parameters) || {},
+                    effectiveParams: (result && result.adaptive_topic_parameters) || {},
                     topicDescription: String(result && result.topic_description ? result.topic_description : ''),
                     categoryDescription: String(result && result.category_description ? result.category_description : ''),
                 });
@@ -7818,12 +7818,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
             } catch (e) {
                 _cepOpenedFromReview = false;
-                alert(_friendlyActionError('load_context_entry_params', e.message));
+                alert(_friendlyActionError('load_adaptive_topic_params', e.message));
             }
         }
 
         function _crRenderGuidance(result) {
-            const effective = (result && typeof result.context_entry_parameters === 'object' && result.context_entry_parameters) ? result.context_entry_parameters : {};
+            const effective = (result && typeof result.adaptive_topic_parameters === 'object' && result.adaptive_topic_parameters) ? result.adaptive_topic_parameters : {};
             const override = (result && typeof result.topic_override === 'object' && result.topic_override) ? result.topic_override : {};
 
             const empty = '<span class="cr-guidance-empty">(not set)</span>';
@@ -7941,7 +7941,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             $('#checkReviewModal').modal('show');
         }
 
-        async function _openContextEntryParamsForTopic(topicKey, subKey) {
+        async function _openAdaptiveTopicParamsForTopic(topicKey, subKey) {
             const topic = String(topicKey || '').trim();
             if (!topic) return;
             _ecState.selectedTopicKey = topic;
@@ -7951,7 +7951,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const contextKey = '';
 
             try {
-                const result = await call('getContextEntryParameters', {
+                const result = await call('getAdaptiveTopicParameters', {
                     jurisdiction: jKey,
                     layer,
                     topic_key: topic,
@@ -7959,10 +7959,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
                 const explicitOverride = (result && typeof result === 'object' && result.topic_override && typeof result.topic_override === 'object') ?
                     result.topic_override : {};
-                const effectiveParams = (result && typeof result === 'object' && result.context_entry_parameters && typeof result.context_entry_parameters === 'object') ?
-                    result.context_entry_parameters : {};
+                const effectiveParams = (result && typeof result === 'object' && result.adaptive_topic_parameters && typeof result.adaptive_topic_parameters === 'object') ?
+                    result.adaptive_topic_parameters : {};
                 const curatedSearchTerms = Array.isArray(result && result.curated_search_terms) ? result.curated_search_terms : [];
-                _openContextEntryParamsDialog(jKey, topic, contextKey, {
+                _openAdaptiveTopicParamsDialog(jKey, topic, contextKey, {
                     topicOverride: explicitOverride,
                     effectiveParams,
                     topicDescription: String(result && result.topic_description ? result.topic_description : ''),
@@ -7974,7 +7974,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     display.textContent = topic;
                 }
             } catch (e) {
-                alert(_friendlyActionError('load_context_entry_params', e.message));
+                alert(_friendlyActionError('load_adaptive_topic_params', e.message));
             }
         }
 
@@ -9078,7 +9078,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 // Source verification is a distinct concern from language
                 // synthesis: this checks source relevance only (fast, no AI
                 // calls, no generated text). Use "Generate Jurisdiction-aligned
-                // Language" to synthesize Context Entry text once relevance has
+                // Language" to synthesize Adaptive Topic text once relevance has
                 // been checked.
                 const r = await call('runSourceValidityCheck', {
                     jurisdiction: jKey,
@@ -9369,14 +9369,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
 
                 // One-time operator note: if an update recently scaffolded missing
-                // Context Entry files, surface that here so users understand why
+                // Adaptive Topic files, surface that here so users understand why
                 // a rerun may now succeed for previously missing topic keys.
                 if (_lastSystemRecordsUpdateSummary && !_lastSystemRecordsUpdateSummary.notedInSynthesisAlert) {
                     const stamp = String(_lastSystemRecordsUpdateSummary.completed_at || '').trim();
                     const stampText = stamp ? (' at ' + stamp) : '';
                     const created = Number(_lastSystemRecordsUpdateSummary.scaffold_created || 0);
                     postRunMessage += '\n\nUpdate note: Update System Records completed' + stampText +
-                        ' and created ' + created + ' Context Entry scaffold file(s).';
+                        ' and created ' + created + ' Adaptive Topic scaffold file(s).';
                     _lastSystemRecordsUpdateSummary.notedInSynthesisAlert = true;
                 }
             } catch (e) {
@@ -9630,18 +9630,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('btnCRAcceptEdits').addEventListener('click', () => _saveCheckReview('accepted_with_edits'));
         document.getElementById('btnCRReject').addEventListener('click', () => _saveCheckReview('rejected'));
         document.getElementById('btnCRDefer').addEventListener('click', () => _saveCheckReview('deferred'));
-        document.getElementById('btnSaveContextEntryParams').addEventListener('click', _saveContextEntryParamsFromDialog);
-        document.getElementById('btnSaveContextEntryParamsHeader').addEventListener('click', _saveContextEntryParamsFromDialog);
-        document.getElementById('btnCepPrev').addEventListener('click', () => _contextEntryNavigate(-1));
-        document.getElementById('btnCepNext').addEventListener('click', () => _contextEntryNavigate(1));
+        document.getElementById('btnSaveAdaptiveTopicParams').addEventListener('click', _saveAdaptiveTopicParamsFromDialog);
+        document.getElementById('btnSaveAdaptiveTopicParamsHeader').addEventListener('click', _saveAdaptiveTopicParamsFromDialog);
+        document.getElementById('btnCepPrev').addEventListener('click', () => _adaptiveTopicNavigate(-1));
+        document.getElementById('btnCepNext').addEventListener('click', () => _adaptiveTopicNavigate(1));
         document.getElementById('btnSaveTopicCategoryDescriptions').addEventListener('click', _saveTopicCategoryDescriptionsFromDialog);
         document.getElementById('cepEditTopicDescription').addEventListener('input', () => {
             _updateTopicCategorySaveButtonState();
-            _updateContextEntryParamsSaveButtonState();
+            _updateAdaptiveTopicParamsSaveButtonState();
         });
         document.getElementById('cepEditCategoryDescription').addEventListener('input', () => {
             _updateTopicCategorySaveButtonState();
-            _updateContextEntryParamsSaveButtonState();
+            _updateAdaptiveTopicParamsSaveButtonState();
         });
         // Wire reset buttons in Topic Baseline Context section (copy reference to edit fields)
         document.querySelectorAll('.cepResetBtn').forEach(btn => {
@@ -9672,8 +9672,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         ].forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
-            el.addEventListener('input', _updateContextEntryParamsSaveButtonState);
-            el.addEventListener('change', _updateContextEntryParamsSaveButtonState);
+            el.addEventListener('input', _updateAdaptiveTopicParamsSaveButtonState);
+            el.addEventListener('change', _updateAdaptiveTopicParamsSaveButtonState);
         });
 
         _crWireGuidancePanel();
@@ -9697,7 +9697,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         });
 
         // Guidance editor can open on top of the review modal; Bootstrap 4 does not stack z-indexes itself.
-        $('#contextEntryParamsModal').on('shown.bs.modal', function() {
+        $('#adaptiveTopicParamsModal').on('shown.bs.modal', function() {
             // scrollHeight is unreliable while the modal is display:none, so the level-text
             // textarea can only be auto-sized correctly once it is actually visible.
             const levelText = document.getElementById('cepLevelText');
@@ -9714,10 +9714,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (last) last.style.zIndex = '1055';
         });
 
-        $('#contextEntryParamsModal').on('hidden.bs.modal', function() {
-            _activeContextEntryParamsEditor = null;
-            _contextEntryParamsBaselineSig = '';
-            _updateContextEntryParamsSaveButtonState();
+        $('#adaptiveTopicParamsModal').on('hidden.bs.modal', function() {
+            _activeAdaptiveTopicParamsEditor = null;
+            _adaptiveTopicParamsBaselineSig = '';
+            _updateAdaptiveTopicParamsSaveButtonState();
             _updateTopicCategorySaveButtonState();
 
             if (!_cepOpenedFromReview) return;
@@ -9756,7 +9756,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         document.getElementById('btnClearCache').addEventListener('click', async () => {
-            if (!confirm('Clear ALL AI zone cache entries? Context Entry files are NOT affected.')) return;
+            if (!confirm('Clear ALL AI zone cache entries? Adaptive Topic files are NOT affected.')) return;
             try {
                 const r = await call('clearCache');
                 alert('Cleared ' + r.deleted_files + ' cache file(s).');
@@ -12771,7 +12771,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _parseLegalRefsInLine(text, topicKeyFilter = '') {
             const refs = [];
             const line = String(text || '');
-            const regex = /\{contextTopic\("([^"]+)"\)\}/g;
+            const regex = /\{adaptiveTopic\("([^"]+)"\)\}/g;
             let m;
             while ((m = regex.exec(line)) !== null) {
                 const topicKey = String(m[1] || '');
@@ -12837,8 +12837,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             btn.disabled = false;
-            btn.textContent = 'Edit Context Entry';
-            const kindLabel = 'Context Entry';
+            btn.textContent = 'Edit Adaptive Topic';
+            const kindLabel = 'Adaptive Topic';
             btn.title = 'Open ' + kindLabel + ' editor for ' + ref.topic_key;
         }
 
@@ -13081,7 +13081,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     let resolvedHtml = '';
                     for (const ref of items) {
                         const resolved = !!ref.resolved;
-                        const kindLabel = 'Context Entry';
+                        const kindLabel = 'Adaptive Topic';
                         const classes = ['lp-ref-resolved'];
                         if (!resolved) classes.push('missing');
                         const version = String(ref.version || '').trim();
@@ -13138,9 +13138,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             return '<div class="lp-ref-level-card ' + escapeHtml(level.cardClass) + (isActiveLevel ? ' active-level' : '') + '">' +
                                 '<div class="title">' + escapeHtml(level.title) + '</div>' +
                                 '<div class="actions">' +
-                                '<button type="button" class="' + showClass + '" title="' + escapeHtml(anchorMissing ? 'Reference is stale. Re-open from a valid insert line.' : (exists ? ('Show the ' + level.title + ' preview for this topic.') : ('No ' + level.title + ' Context Entry exists for this topic.'))) + '"' + showDisabled + ' onclick=\'' + showHandler + '\'>Show</button>' +
+                                '<button type="button" class="' + showClass + '" title="' + escapeHtml(anchorMissing ? 'Reference is stale. Re-open from a valid insert line.' : (exists ? ('Show the ' + level.title + ' preview for this topic.') : ('No ' + level.title + ' Adaptive Topic exists for this topic.'))) + '"' + showDisabled + ' onclick=\'' + showHandler + '\'>Show</button>' +
                                 '<button type="button" class="' + sourceClass + '" title="' + escapeHtml(anchorMissing ? 'Reference is stale. Re-open from a valid insert line.' : ('Open Sources review for this topic at ' + level.key + '.')) + '"' + sourceDisabled + ' onclick=\'' + sourceHandler + '\'>Source</button>' +
-                                '<button type="button" class="' + editClass + '" title="' + escapeHtml(anchorMissing ? 'Reference is stale. Re-open from a valid insert line.' : (exists ? ('Edit the ' + level.title + ' Context Entry for this topic.') : ('No ' + level.title + ' Context Entry exists. Click to create one for this level.'))) + '"' + editDisabled + ' onclick=\'' + editHandler + '\'>Edit</button>' +
+                                '<button type="button" class="' + editClass + '" title="' + escapeHtml(anchorMissing ? 'Reference is stale. Re-open from a valid insert line.' : (exists ? ('Edit the ' + level.title + ' Adaptive Topic for this topic.') : ('No ' + level.title + ' Adaptive Topic exists. Click to create one for this level.'))) + '"' + editDisabled + ' onclick=\'' + editHandler + '\'>Edit</button>' +
                                 '</div>' +
                                 '</div>';
                         }).join('');
@@ -13359,7 +13359,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 };
 
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Document</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Context Entries</th><th>Topics (with lines)</th></tr></thead><tbody>';
+                    '<th>Document</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Adaptive Topics</th><th>Topics (with lines)</th></tr></thead><tbody>';
                 for (const d of docs) {
                     const topicLinesHtml = sortByTopic ?
                         (d.topics_summary || []).map(t => {
@@ -13396,7 +13396,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 resWrap.innerHTML = '<p class="text-muted">No matching resources.</p>';
             } else {
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Topic/Subtopic</th><th class="dep-metric-col">Docs</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Context Entries</th><th>Documents</th></tr></thead><tbody>';
+                    '<th>Topic/Subtopic</th><th class="dep-metric-col">Docs</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Adaptive Topics</th><th>Documents</th></tr></thead><tbody>';
                 let lastCategory = null;
                 for (const r of displayResources) {
                     const topicKey = String(r.topic_key || '');
@@ -13502,7 +13502,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 (d.topics_summary || []).map(t => t.topic_key + '@L' + (t.lines || []).join('|')).join('; '),
             ]);
             _downloadCsv('dependency_document_to_resources.csv', [
-                'document_id', 'scope', 'path', 'reference_count', 'context_entry_refs', 'unique_topics_count', 'topics_with_lines'
+                'document_id', 'scope', 'path', 'reference_count', 'adaptive_topic_refs', 'unique_topics_count', 'topics_with_lines'
             ], rows);
         });
         document.getElementById('btnExportDepsResCsv').addEventListener('click', () => {
@@ -13521,7 +13521,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 (r.documents || []).map(d => (d.document_id || '') + '@L' + (d.lines || []).join('|')).join('; '),
             ]);
             _downloadCsv('dependency_resource_to_documents.csv', [
-                'topic_key', 'docs_count', 'ref_count', 'context_entry_refs', 'documents_with_lines'
+                'topic_key', 'docs_count', 'ref_count', 'adaptive_topic_refs', 'documents_with_lines'
             ], rows);
         });
 
@@ -14220,7 +14220,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const topicKey = `${categoryKey}/${subKey}`;
             const ok = confirm(
                 `Create new Topic/Subtopic ${topicKey}?\n\n` +
-                `This updates manifest taxonomy (system-wide) and may update context entry catalog guidance.`
+                `This updates manifest taxonomy (system-wide) and may update adaptive topic catalog guidance.`
             );
             if (!ok) return;
 
@@ -14578,7 +14578,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         // -- Language Synthesis (Topics tab) ---------------------------------------
-        // Generating AI-drafted Context Entry text and reviewing/approving it are
+        // Generating AI-drafted Adaptive Topic text and reviewing/approving it are
         // distinct concerns from checking source relevance (Sources tab, fast,
         // no AI). This section wires the Topics tab's "Generate Jurisdiction-
         // aligned Language" / "View Language Review" controls to the existing,
@@ -14634,11 +14634,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const subject = source === 'generate' ?
                     ('Showing results for ' + levels.length + ' selected jurisdiction level' + (levels.length === 1 ? '' : 's') + '.') :
                     ('Reviewing all ' + levels.length + ' jurisdiction levels, most local first.');
-                noteEl.textContent = subject + ' Each section below is a separate record set; accepting a draft writes to that level\u2019s Context Entry file. ' +
+                noteEl.textContent = subject + ' Each section below is a separate record set; accepting a draft writes to that level\u2019s Adaptive Topic file. ' +
                     'Sections needing action open automatically; click a heading to expand or collapse it.';
             }
 
-            // Same tier names and colors as the Coverage legend and the Context Entry level
+            // Same tier names and colors as the Coverage legend and the Adaptive Topic level
             // preview buttons, so a stacked section is identifiable at a glance.
             const tierNameById = {
                 specific: 'Local jurisdiction',
@@ -14745,10 +14745,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!outcome) return '';
             const code = String(outcome.reasonCode || 'unknown');
             if (code === 'no_records_created') {
-                return 'The server completed the run but created no Language Review record for this level. Most often this means there is no resolvable Context Entry file for the selected scope, or the selected topic was filtered out before synthesis.';
+                return 'The server completed the run but created no Language Review record for this level. Most often this means there is no resolvable Adaptive Topic file for the selected scope, or the selected topic was filtered out before synthesis.';
             }
             if (code === 'cached_result') {
-                return 'The app reused an existing result for this level because the current Context Entry still matches the text reviewed or activated by that run. Use Force regenerate if you need a fresh draft from the current sources and guidance.';
+                return 'The app reused an existing result for this level because the current Adaptive Topic still matches the text reviewed or activated by that run. Use Force regenerate if you need a fresh draft from the current sources and guidance.';
             }
             return String(outcome.message || '').trim();
         }
@@ -14765,7 +14765,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!outcome && !hasRecords) {
                 outcomeEl.innerHTML = '<div class="ec-review-level-outcome">' +
                     '<strong>No review records found for this level.</strong><br>' +
-                    'Run Generate Jurisdiction-aligned Language for this scope, or check that the level has configured sources and a resolvable Context Entry file.' +
+                    'Run Generate Jurisdiction-aligned Language for this scope, or check that the level has configured sources and a resolvable Adaptive Topic file.' +
                     '</div>';
                 return;
             }
@@ -15366,8 +15366,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _ecCellTitle(cell, levelDef) {
-            if (!cell || !cell.found) return 'No Context Entry found';
-            return String(levelDef?.label || levelDef?.key || 'Jurisdiction') + ' Context Entry';
+            if (!cell || !cell.found) return 'No Adaptive Topic found';
+            return String(levelDef?.label || levelDef?.key || 'Jurisdiction') + ' Adaptive Topic';
         }
 
         function _ecCurrentLayer() {
@@ -15569,7 +15569,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         // Labels/defaults for the "which jurisdiction level(s) to generate for" checkboxes in
-        // the Language Synthesis panel — same labels and N/A logic as the Current Context Entry
+        // the Language Synthesis panel — same labels and N/A logic as the Current Adaptive Topic
         // Text by Jurisdiction Level buttons (_cepRenderLevelPreview), so a level that's not
         // applicable (resolves to the same jurisdiction as another level) is unchecked/disabled.
         function _ecSyncSynthesisLevelCheckboxes(selectedJKey) {
@@ -16003,7 +16003,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         // Renders the 3 jurisdiction-level buttons in the Language Synthesis Guidance dialog
-        // and shows the current Context Entry text + word/char count for whichever is active.
+        // and shows the current Adaptive Topic text + word/char count for whichever is active.
         // Default selection is the most local applicable level (leftmost non-N/A button).
         async function _cepRenderLevelPreview(jKey, topicKey, layer) {
             const wrap = document.getElementById('cepLevelButtonsWrap');
@@ -16040,7 +16040,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 autoSizeTextarea();
                 try {
                     const loaded = await _ecLoadCellFile(topicKey, layer, level.key);
-                    textArea.value = loaded.exists ? loaded.content : '(no Context Entry found at this jurisdiction level)';
+                    textArea.value = loaded.exists ? loaded.content : '(no Adaptive Topic found at this jurisdiction level)';
                     const trimmed = loaded.content.trim();
                     const words = trimmed ? trimmed.split(/\s+/).length : 0;
                     const savedLine = _lastSavedText(loaded.lastSavedAt);
@@ -16123,15 +16123,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             normalized_path: normalizedPath,
                             line,
                             resolved_jurisdiction: resolvedJ,
-                            has_context_entry: marker,
+                            has_adaptive_topic: marker,
                         });
                         return;
                     }
 
                     // Merge duplicate path+line entries from different source variants.
                     // Prefer author scope, non-empty resolved jurisdiction, and keep
-                    // Context Entry marker if any duplicate has it.
-                    existing.has_context_entry = !!(existing.has_context_entry || marker);
+                    // Adaptive Topic marker if any duplicate has it.
+                    existing.has_adaptive_topic = !!(existing.has_adaptive_topic || marker);
                     if (!existing.resolved_jurisdiction && resolvedJ) {
                         existing.resolved_jurisdiction = resolvedJ;
                     }
@@ -16155,12 +16155,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _ecDependencyMetrics(topicKey) {
             const entries = _ecDependencyEntriesForTopic(topicKey);
             const docSet = new Set(entries.map(e => _ecNormalizeTemplatePath(e.path || '')));
-            const contextEntryRefs = entries.filter(e => !!e.has_context_entry).length;
+            const adaptiveTopicRefs = entries.filter(e => !!e.has_adaptive_topic).length;
             return {
                 entries,
                 docs_count: docSet.size,
                 ref_count: entries.length,
-                context_entry_refs: contextEntryRefs,
+                adaptive_topic_refs: adaptiveTopicRefs,
             };
         }
 
@@ -16180,7 +16180,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 );
                 const depKey = _depRefKey(item.scope || 'author', item.path || '', item.line, topicKey || '');
                 const activeClass = (depKey && _activeDependencyLinkKey && _activeDependencyLinkKey === depKey) ? ' dep-entry-active' : '';
-                const marker = item.has_context_entry ? '<span class="badge badge-light border mr-1">Context Entry</span> ' : '';
+                const marker = item.has_adaptive_topic ? '<span class="badge badge-light border mr-1">Adaptive Topic</span> ' : '';
 
                 return '<div class="dep-entry-line' + activeClass + '" data-dep-row-key="' + depKey + '" style="margin:1px 0">' +
                     escapeHtml(item.path || '') + ' ' + marker + '@' + (link || escapeHtml('L' + item.line)) +
@@ -16322,7 +16322,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 {
                     label: 'Includes',
                     options: [
-                        fn('{contextTopic("' + tk + '")}', 'Insert a Context Entry resolved by topic/subtopic. Single parameter only.', 'Example: {contextTopic("' + tk + '")}'),
+                        fn('{adaptiveTopic("' + tk + '")}', 'Insert a Adaptive Topic resolved by topic/subtopic. Single parameter only.', 'Example: {adaptiveTopic("' + tk + '")}'),
                         fn('{include("path/to/file.md")}', 'Include file contents by relative path.', 'Example: {include("shared/disclaimer.md")}'),
                         fn('{includeOnce("path/to/file.md")}', 'Include once; silently skip duplicates/missing.', 'Example: {includeOnce("shared/definitions.md")}'),
                         fn('{require("path/to/file.md")}', 'Include file; treat missing file as error.', 'Example: {require("shared/required_clause.md")}'),
@@ -16404,9 +16404,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const example = String(opt.getAttribute('data-example') || '').trim();
             let html = '<div><strong>' + _ecEscapeHtml(value) + '</strong></div>';
             if (desc) html += '<div class="text-muted">' + _ecEscapeHtml(desc) + '</div>';
-            if (value.startsWith('{contextTopic(')) {
+            if (value.startsWith('{adaptiveTopic(')) {
                 html += '<div style="margin-top:6px"><strong>Parameter meanings:</strong></div>';
-                html += '<div class="text-muted">1) <code>topic/subtopic</code> = the Context Entry key to resolve.</div>';
+                html += '<div class="text-muted">1) <code>topic/subtopic</code> = the Adaptive Topic key to resolve.</div>';
             }
             if (example) html += '<div style="margin-top:4px"><span class="text-muted">Example:</span> <code>' + _ecEscapeHtml(example) + '</code></div>';
             helpEl.innerHTML = html;
@@ -16488,7 +16488,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const levels = Array.isArray(selectedLevels) ? selectedLevels : [];
             const topicRows = Array.isArray(rows) ? rows : [];
 
-            let missingContextEntry = 0;
+            let missingAdaptiveTopic = 0;
             let authorOverrides = 0;
 
             for (const row of topicRows) {
@@ -16506,8 +16506,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         tier: ''
                     };
 
-                    const hasContextEntry = !!entry.found;
-                    if (!hasContextEntry) missingContextEntry++;
+                    const hasAdaptiveTopic = !!entry.found;
+                    if (!hasAdaptiveTopic) missingAdaptiveTopic++;
 
                     const hasAuthorOverride = entry.found && String(entry.tier || '').indexOf('author:') === 0;
                     if (hasAuthorOverride) authorOverrides++;
@@ -16519,7 +16519,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             summary.innerHTML =
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Jurisdiction levels:</strong> ' + levels.length + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:150px"><strong>Topics:</strong> ' + topicRows.length + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Context Entry:</strong> ' + missingContextEntry + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Adaptive Topic:</strong> ' + missingAdaptiveTopic + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Total cells:</strong> ' + totalCells + '</div>';
         }
@@ -16568,8 +16568,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             let h = '<div class="table-responsive"><table class="table table-sm lp-coverage-table"><thead class="thead-light"><tr>' +
                 '<th class="topic-cell" rowspan="2">Topic</th>' +
-                '<th class="ec-metric-col" rowspan="2">Docs</th><th class="ec-metric-col" rowspan="2">Refs</th><th class="ec-metric-col" rowspan="2">Context Entries</th><th rowspan="2">' + escapeHtml(templateColumnLabel) + '</th>';
-            h += '<th class="jurisdiction-col ec-jurisdiction-group-head" colspan="' + String(selectedLevels.length) + '">Jurisdiction Context Entries</th>';
+                '<th class="ec-metric-col" rowspan="2">Docs</th><th class="ec-metric-col" rowspan="2">Refs</th><th class="ec-metric-col" rowspan="2">Adaptive Topics</th><th rowspan="2">' + escapeHtml(templateColumnLabel) + '</th>';
+            h += '<th class="jurisdiction-col ec-jurisdiction-group-head" colspan="' + String(selectedLevels.length) + '">Jurisdiction Adaptive Topics</th>';
             h += '</tr><tr>';
             selectedLevels.forEach((level, idx) => {
                 const dividerClass = idx < selectedLevels.length - 1 ? ' jurisdiction-divider' : '';
@@ -16589,8 +16589,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const depMetrics = _ecDependencyMetrics(row.topic_key);
                 const depDocs = depMetrics.docs_count || 0;
                 const depRefs = depMetrics.ref_count || 0;
-                const depContextEntry = depMetrics.context_entry_refs || 0;
-                const subtopicClick = ' onclick="_openContextEntryParamsForTopic(\'' + escapeHtml(row.topic_key).replace(/'/g, "\\'") + '\',\'' + escapeHtml(row.sub_key || '').replace(/'/g, "\\'") + '\')"';
+                const depAdaptiveTopic = depMetrics.adaptive_topic_refs || 0;
+                const subtopicClick = ' onclick="_openAdaptiveTopicParamsForTopic(\'' + escapeHtml(row.topic_key).replace(/'/g, "\\'") + '\',\'' + escapeHtml(row.sub_key || '').replace(/'/g, "\\'") + '\')"';
                 const activeRowClass = _ecState.selectedTopicKey === row.topic_key ? ' ec-topic-row-active' : '';
                 const notInTemplate = !!currentTemplatePath && !templateTopicSet.has(row.topic_key);
 
@@ -16600,7 +16600,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</td>' +
                     '<td class="ec-metric-col">' + escapeHtml(String(depDocs)) + '</td>' +
                     '<td class="ec-metric-col">' + escapeHtml(String(depRefs)) + '</td>' +
-                    '<td class="ec-metric-col">' + escapeHtml(String(depContextEntry)) + '</td>' +
+                    '<td class="ec-metric-col">' + escapeHtml(String(depAdaptiveTopic)) + '</td>' +
                     '<td style="font-size:0.85em">' + _ecDependencyDocsHtml(row.topic_key) + '</td>';
 
                 selectedLevels.forEach((level, idx) => {
@@ -16625,7 +16625,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const authorityStatus = _topicSourceConfirmed(level.key, row.topic_key);
                     const authorityStatusText = _authorityStatusText(authorityStatus);
                     const noSourceClass = (isExisting && authorityStatus === false) ? ' no-source-confirmed' : '';
-                    const label = isExisting ? 'Edit Context Entry' : 'Create Context Entry';
+                    const label = isExisting ? 'Edit Adaptive Topic' : 'Create Adaptive Topic';
                     const isNotApplicableLevel = level.key === 'none/none';
                     const handler = '_ecOpenCell(' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(level.key) + ')';
                     const cellTitle = label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key) + (authorityStatusText ? ' · ' + authorityStatusText : '');
@@ -16665,7 +16665,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _renderEcGrid();
             const jKey = targetJKey || _ecState.jurisdiction;
             const layer = _ecCurrentLayer();
-            const label = 'Context Entry';
+            const label = 'Adaptive Topic';
 
             const fallbackTargets = (() => {
                 const parts = String(jKey || '').split('/');
@@ -16793,7 +16793,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _ecLaunchEditor(ctx) {
             _ecState.editor = ctx;
-            const label = 'Context Entry';
+            const label = 'Adaptive Topic';
             const title = (ctx.isNew ? 'Create ' : 'Edit ') + label + ' Insert • ' + ctx.topicKey;
             const levels = _ecAllLevelDefs(_ecState.jurisdiction).filter(level => level.key !== 'none/none');
             const levelOptions = levels.map(level => {
@@ -16873,7 +16873,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         _renderAuthorityBadge('ecAuthorityBadge', String(ctx.jurisdiction || _ecState.jurisdiction || ''), ctx.topicKey);
                         _ecRenderEditorFraming(String(ctx.jurisdiction || _ecState.jurisdiction || ''), ctx.topicKey, ctx.layer);
                         if (status) {
-                            status.textContent = exists ? '' : 'No existing Context Entry at this level; saving will create one.';
+                            status.textContent = exists ? '' : 'No existing Adaptive Topic at this level; saving will create one.';
                         }
                     };
 

@@ -1,4 +1,4 @@
-# Context Entries User Guide Chapter Draft
+# Adaptive Topics User Guide Chapter Draft
 
 > New to this system? Read [Start Here: How Jurisdiction Customization Works](Jurisdiction_Context_Orientation.md) first for plain-language orientation and a glossary of terms used below.
 
@@ -8,13 +8,13 @@ This document is chapter-draft content intended for inclusion in the overall app
 
 * [Directors' Survival Kit App User Guide](../author/App_User_Guide.md)
 
-It remains here temporarily so Context Entries material can be iterated without blocking app-wide guide assembly.
+It remains here temporarily so Adaptive Topics material can be iterated without blocking app-wide guide assembly.
 
 ## Purpose
 
-This chapter is for people who operate Jurisdiction Context Engine workflows in the app. That includes authors, legal editors, and system operators who maintain sources, run verification, review suggested changes, and apply approved Context Entry updates.
+This chapter is for people who operate Jurisdiction Context Engine workflows in the app. That includes authors, legal editors, and system operators who maintain sources, run verification, review suggested changes, and apply approved Adaptive Topic updates.
 
-The goal is not to teach code. The goal is to help you make good decisions, understand what the system is doing, and move confidently from source review to approved Context Entry content.
+The goal is not to teach code. The goal is to help you make good decisions, understand what the system is doing, and move confidently from source review to approved Adaptive Topic content.
 
 ## What The System Does
 
@@ -29,11 +29,11 @@ In plain terms, the system helps you do four things well:
 
 ## Core Concepts
 
-### Context Entry
+### Adaptive Topic
 
-A Context Entry is the canonical legal content unit used by the Jurisdiction Context Engine.
+A Adaptive Topic is the canonical legal content unit used by the Jurisdiction Context Engine.
 
-Each Context Entry should be publication-ready and practical for volunteer directors. Keep language concise when possible, but include additional detail when clarity or compliance context requires it.
+Each Adaptive Topic should be publication-ready and practical for volunteer directors. Keep language concise when possible, but include additional detail when clarity or compliance context requires it.
 
 ### Jurisdiction Layers
 
@@ -43,18 +43,18 @@ The system resolves legal content through a hierarchy.
 2. `us/default`
 3. `global/default`
 
-That means a state- or province-specific Context Entry can override broader fallback guidance, while still allowing the system to produce useful output when a local Context Entry has not yet been written.
+That means a state- or province-specific Adaptive Topic can override broader fallback guidance, while still allowing the system to produce useful output when a local Adaptive Topic has not yet been written.
 
 ### Source Verification
 
-Every jurisdiction package can hold multiple sources. Those sources should reflect the authority or best-practice basis for the Context Entry content in that jurisdiction.
+Every jurisdiction package can hold multiple sources. Those sources should reflect the authority or best-practice basis for the Adaptive Topic content in that jurisdiction.
 
 The Sources tab lets you:
 
 1. add and edit source entries
 2. mark a source as manually verified
 3. run source-by-source or jurisdiction-wide verification
-4. review suggested Context Entry updates generated from verification findings
+4. review suggested Adaptive Topic updates generated from verification findings
 
 Important status behavior:
 
@@ -95,7 +95,7 @@ Use this workflow when you are reviewing a jurisdiction package as part of norma
 5. Open the review results.
 6. Review each recommended change carefully.
 7. Accept, reject, or defer each recommendation.
-8. Apply accepted changes back to Context Entry files.
+8. Apply accepted changes back to Adaptive Topic files.
 9. Confirm timestamps, source review status, and audit entries.
 
 ### Fast Triage Workflow
@@ -116,11 +116,11 @@ This means the system believes the insert should be updated. It does not mean th
 
 ### Change Accepted
 
-This means a human reviewer accepted the recommendation. The Context Entry file may still need to be updated through the apply step if it has not already been written back to disk.
+This means a human reviewer accepted the recommendation. The Adaptive Topic file may still need to be updated through the apply step if it has not already been written back to disk.
 
 ### Verified
 
-In the Sources workflow, verified means the source has been reviewed and its verification timestamp has been updated. It does not automatically mean every related Context Entry file changed.
+In the Sources workflow, verified means the source has been reviewed and its verification timestamp has been updated. It does not automatically mean every related Adaptive Topic file changed.
 
 Also note:
 
@@ -215,7 +215,7 @@ The remaining sections of this chapter should be drafted next in this order:
 
 1. Reviewing Suggested Changes
 2. Applying Accepted Changes Safely
-3. Context Entry Authoring Guidelines
+3. Adaptive Topic Authoring Guidelines
 4. Understanding Fallback Content
 5. Glossary Of Terms Used In The UI
 

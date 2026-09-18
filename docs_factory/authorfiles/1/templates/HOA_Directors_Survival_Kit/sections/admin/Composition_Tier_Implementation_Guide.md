@@ -2,11 +2,11 @@
 
 ## Purpose
 
-The Context Entry library is intentionally written so each entry can stand alone. When several entries land near each other in one generated publication, they may repeat the same idea or cite the same statute in adjacent sections.
+The Adaptive Topic library is intentionally written so each entry can stand alone. When several entries land near each other in one generated publication, they may repeat the same idea or cite the same statute in adjacent sections.
 
 The Composition Tier solves this without rewriting text.
 
-* Phase 1 records where each `contextTopic()` entry actually landed in the settled document.
+* Phase 1 records where each `adaptiveTopic()` entry actually landed in the settled document.
 * Phase 2 groups nearby entries into windows and scores overlap signals.
 * Output is diagnostic only: JSON artifacts plus a readable report.
 
@@ -15,7 +15,7 @@ No AI rewriting is performed in this implementation.
 ## Architecture
 
 ### Phase 1: Sentinel and Prescan
-`contextTopic()` can run in two modes:
+`adaptiveTopic()` can run in two modes:
 
 * Normal mode: returns entry content directly.
 * Prescan mode: records entry content to a run store and returns a sentinel token.
@@ -186,7 +186,7 @@ Server actions: `compositionFinalize` and `compositionOptimize` in `docs_factory
 
 High-level sequence:
 
-1. `contextTopic()` in prescan mode emits sentinels and stores content.
+1. `adaptiveTopic()` in prescan mode emits sentinels and stores content.
 2. Generate loop settles includes/expressions.
 3. Finalize action builds prescan.
 4. Finalize action runs screening.
@@ -236,7 +236,7 @@ The script:
 
 Yes, it is still valid.
 
-In this implementation, an occurrence record means one concrete `contextTopic()` placement in the final settled document, identified by:
+In this implementation, an occurrence record means one concrete `adaptiveTopic()` placement in the final settled document, identified by:
 
 * document order (`occurrence_index`)
 * topic key

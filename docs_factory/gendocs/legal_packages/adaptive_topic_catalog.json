@@ -1,6 +1,6 @@
 {
     "schema_version": "1.0",
-    "description": "Canonical Context Entry guidance catalog used by queue generation, AI recommendation context, and review UI parameter display. allow_conditionals, conditional_max_per_entry, and require_branch_self_check are internal AI safety guardrails only — they are not exposed for editing in the review UI, and the AI should otherwise use conditionals whenever they improve accuracy.",
+    "description": "Canonical Adaptive Topic guidance catalog used by queue generation, AI recommendation context, and review UI parameter display. allow_conditionals, conditional_max_per_entry, and require_branch_self_check are internal AI safety guardrails only — they are not exposed for editing in the review UI, and the AI should otherwise use conditionals whenever they improve accuracy.",
     "defaults": {
         "entry_purpose": "Provide jurisdiction-grounded HOA governance guidance that is publication-ready for volunteer directors.",
         "placement_mode": "flexible",

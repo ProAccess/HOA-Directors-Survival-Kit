@@ -16,7 +16,7 @@ Full two-tier hierarchy, jurisdiction fallback chain, registry, admin tools, and
 
 ## Composition Tier: Process Flow
 
-How `contextTopic()` resolves through prescan and screening during document generation. See [Composition Tier Implementation Guide](Composition_Tier_Implementation_Guide.md) for the full explanation.
+How `adaptiveTopic()` resolves through prescan and screening during document generation. See [Composition Tier Implementation Guide](Composition_Tier_Implementation_Guide.md) for the full explanation.
 
 ![Composition Tier process flow diagram](images-md/composition_process_flow.png)
 

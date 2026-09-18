@@ -2,7 +2,7 @@
 
 ## Objective
 
-Use AI to perform jurisdiction-specific legal source research and then synthesize Context Entries by topic_key.
+Use AI to perform jurisdiction-specific legal source research and then synthesize Adaptive Topics by topic_key.
 
 ## Prompt 1: Source Discovery and Ranking
 
@@ -34,13 +34,13 @@ Required output fields:
 * confidence: high|medium|low
 * fallback_recommendation
 
-## Prompt 2: Context Entry Synthesis
+## Prompt 2: Adaptive Topic Synthesis
 
 Only run when source_found=yes (or for approved best-practice sources in global/default).
 
 Input:
 
-* current Context Entry text (if any)
+* current Adaptive Topic text (if any)
 * selected source citation + source excerpt
 * jurisdiction_key
 * topic_key + topic description
@@ -48,7 +48,7 @@ Input:
 
 Instructions:
 
-1. Produce one publication-ready Context Entry aligned to the selected authority.
+1. Produce one publication-ready Adaptive Topic aligned to the selected authority.
 2. Keep language practical for volunteer directors.
 3. Avoid legal advice phrasing; present compliance-oriented governance guidance.
 4. If source does not support claim, do not invent.
@@ -58,7 +58,7 @@ Instructions:
 8. Avoid branchy narrative prose ("if X, then... if Y, then..."). Use expression-compatible branch-safe wording when profile variability is required.
 9. Keep every conditional branch grammatically complete and semantically valid.
 
-Quality gate before returning draft_context_entry:
+Quality gate before returning draft_adaptive_topic:
 
 * No fabricated citation details, legal obligations, or effective-date claims.
 * No dangling clauses, punctuation fragments, or incomplete branch outcomes.
@@ -67,7 +67,7 @@ Quality gate before returning draft_context_entry:
 
 Required output:
 
-* draft_context_entry
+* draft_adaptive_topic
 * synthesis_notes
 * confidence
 
@@ -96,7 +96,7 @@ Update per-row columns:
 * source_citation
 * source_url
 * source_notes
-* draft_context_entry_status
+* draft_adaptive_topic_status
 * review_status
 * last_updated
 

@@ -49,8 +49,8 @@ Apply this mode automatically when drafting or revising prose intended for handb
 - Return publication-ready prose suitable for direct insertion into the handbook.
 - Use headings/subheadings when useful.
 
-## Context Entry Drafting Mode (Permanent)
-Apply this mode automatically when generating or revising Jurisdiction Context Engine Context Entries.
+## Adaptive Topic Drafting Mode (Permanent)
+Apply this mode automatically when generating or revising Jurisdiction Context Engine Adaptive Topics.
 
 **Drafting Objective**
 - Produce direct insert-ready board-governance guidance, not legal analysis notes.

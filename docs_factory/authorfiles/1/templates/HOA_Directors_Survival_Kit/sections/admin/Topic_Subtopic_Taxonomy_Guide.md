@@ -42,7 +42,7 @@ For maintainer context, "maintainer" in this subsystem refers to the person who 
 
 ### 2. Inventory Builders Use Manifest Topics
 
-Backend inventory functions iterate manifest categories/subtopics to build canonical Context Entry coverage sets.
+Backend inventory functions iterate manifest categories/subtopics to build canonical Adaptive Topic coverage sets.
 
 ### 3. Verify Source Uses This Taxonomy
 
@@ -62,16 +62,16 @@ That workflow:
 4. Adds new subtopic key and description.
 5. Sorts categories/topic_keys deterministically for stable diffs.
 6. Saves manifest back to disk.
-7. Ensures corresponding defaults exist in context entry catalog.
+7. Ensures corresponding defaults exist in adaptive topic catalog.
 8. Optionally writes topic-level override guidance.
 9. Appends audit log event.
 
-## Relationship To Context Entry Catalog
+## Relationship To Adaptive Topic Catalog
 
 Taxonomy and writing guidance are separate concerns:
 
 * Taxonomy (what exists): `manifest.json`
-* Parameter defaults/authoring guidance (how entries should be synthesized): `context_entry_catalog.json`
+* Parameter defaults/authoring guidance (how entries should be synthesized): `adaptive_topic_catalog.json`
 
 When topics are added, catalog defaults and optional topic overrides are updated so AI recommendation flows have guidance for the new key.
 
@@ -95,7 +95,7 @@ So overlap across sources is expected, while taxonomy itself remains centrally g
 ## Key Files
 
 * `docs_factory/gendocs/legal_packages/manifest.json`
-* `docs_factory/gendocs/legal_packages/context_entry_catalog.json`
+* `docs_factory/gendocs/legal_packages/adaptive_topic_catalog.json`
 
 * `docs_factory/utilities/legal_maint.php`
 * [Technical Guide](Technical_Guide.md)

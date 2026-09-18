@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Drafts the read-only "Search Terms — Reference" list for context entry topics.
+ * Drafts the read-only "Search Terms — Reference" list for adaptive topic topics.
  *
  * Why this exists:
  *   Discovery builds its query as jurisdiction + statutory framing + search terms.
@@ -134,7 +134,7 @@ function seedFramingWarnings(array $terms): array
     return $warnings;
 }
 
-$catalog = loadContextEntryCatalog();
+$catalog = loadAdaptiveTopicCatalog();
 $allTopics = sourceDiscoveryTopicDefinitions([]);
 
 $byCategory = [];
@@ -259,7 +259,7 @@ foreach ($targets as $category => $topicKeys) {
 }
 
 if ($opt['apply'] && $applied > 0) {
-    if (!saveContextEntryCatalog($catalog)) {
+    if (!saveAdaptiveTopicCatalog($catalog)) {
         fwrite(STDERR, "\nFailed to write the catalog. Nothing was saved.\n");
         exit(1);
     }

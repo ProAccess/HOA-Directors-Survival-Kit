@@ -5,7 +5,7 @@ namespace HOAKit;
 /**
  * LegalPackageResolver
  *
- * Resolves jurisdiction-specific legal content (Context Entries) from a
+ * Resolves jurisdiction-specific legal content (Adaptive Topics) from a
  * two-tier package hierarchy:
  *
  *   Tier 1 (author layer)  - docs_factory/authorfiles/{user_ID}/legal_packages/
@@ -21,7 +21,7 @@ namespace HOAKit;
  * Topic key format: "category/sub_key"
  *   e.g. "meetings/notice_requirement", "corp_structure/quasi_government"
  *
- * Context Entry files may contain HOA Kit template expressions ({variables}, {ifThen(...)}, etc.)
+ * Adaptive Topic files may contain HOA Kit template expressions ({variables}, {ifThen(...)}, etc.)
  * which are evaluated in context at the time the surrounding template is processed.
  *
  * Annual review cadence: January 1 (typical US statute effective date).
@@ -83,7 +83,7 @@ class LegalPackageResolver
     }
 
     /**
-     * Return true if any tier has a Context Entry for this topic+jurisdiction.
+     * Return true if any tier has a Adaptive Topic for this topic+jurisdiction.
      *
      * @param string $topicKey  e.g. "meetings/executive_session"
      * @param string $jKey      Jurisdiction key e.g. "us/ca"

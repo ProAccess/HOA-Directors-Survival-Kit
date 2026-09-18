@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide explains how the Sources tab `Verify Source` action builds its topic list, why topic overlap across sources is expected, what the discovery outcomes mean, and what steps are required to make accepted updates live for template `contextTopic()` resolution.
+This guide explains how the Sources tab `Verify Source` action builds its topic list, why topic overlap across sources is expected, what the discovery outcomes mean, and what steps are required to make accepted updates live for template `adaptiveTopic()` resolution.
 
 This document is part of the Jurisdiction Context Engine documentation set. For the qualification model behind the outcomes described below, see [Technical Guide, Chapter 11](Technical_Guide.md).
 
@@ -20,7 +20,7 @@ At a high level, the pipeline is:
 
 1. Load jurisdiction rules and normalize sources
 2. Determine run scope (single source, specific topic, category, or verify-all)
-3. Build candidate topic inventory (canonical unified Context Entry model)
+3. Build candidate topic inventory (canonical unified Adaptive Topic model)
 4. Filter candidate topics by source signal
 5. Build or refresh check records for matched topics
 6. Save run records with decision state `deferred` (Pending)
@@ -121,7 +121,7 @@ A source can also become **Rejected** without a reviewer clicking anything. The 
 
 ## Critical Step: Making Accepted Changes Live
 
-Accepting in the Review modal does not by itself update the file used by `contextTopic()` .
+Accepting in the Review modal does not by itself update the file used by `adaptiveTopic()` .
 
 You must click:
 
@@ -129,7 +129,7 @@ You must click:
 
 in the results panel.
 
-That action writes accepted text to canonical Context Entry files ( `.md` ) under the selected layer and jurisdiction, then bumps package metadata.
+That action writes accepted text to canonical Adaptive Topic files ( `.md` ) under the selected layer and jurisdiction, then bumps package metadata.
 
 Without this apply step, template preview may continue showing previous file content.
 
@@ -150,7 +150,7 @@ If a topic appears unchanged after review:
 2. Confirm apply summary reported updated files (not only skipped records).
 3. Confirm the same jurisdiction and layer were used in Sources and preview.
 4. Reopen preview (or reload dependency index) to avoid stale anchors.
-5. Verify the topic key is exactly the one used in `contextTopic("...")`.
+5. Verify the topic key is exactly the one used in `adaptiveTopic("...")`.
 
 ## Notes On Current Design
 

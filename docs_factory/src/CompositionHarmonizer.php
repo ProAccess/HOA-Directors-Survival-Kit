@@ -5,7 +5,7 @@ namespace HOAKit;
 /**
  * CompositionHarmonizer — Phase 3 of the composition tier.
  *
- * Library Context Entries are authored to stand alone, so each one restates its
+ * Library Adaptive Topics are authored to stand alone, so each one restates its
  * own setup. When several land next to each other in a generated document, the
  * reader meets the same rule, the same citation, or the same lead-in twice, and
  * the seams between entries read as abrupt. Phase 2 detects those windows; this
@@ -196,7 +196,7 @@ class CompositionHarmonizer
             'Your output will be consumed by an automated JSON parser. Return strict JSON only.',
             '',
             'THE PROBLEM YOU ARE SOLVING',
-            'The passage below is assembled from separate Context Entries, each written to stand alone without knowing what would precede or follow it. Placed next to each other, they read poorly: the same rule gets stated twice, the same statute gets cited again a paragraph later, each entry restates context the reader just finished reading, and the transitions between entries are abrupt or repetitive.',
+            'The passage below is assembled from separate Adaptive Topics, each written to stand alone without knowing what would precede or follow it. Placed next to each other, they read poorly: the same rule gets stated twice, the same statute gets cited again a paragraph later, each entry restates context the reader just finished reading, and the transitions between entries are abrupt or repetitive.',
             'Your job is to harmonize them — to recompose the group so it reads as one continuous, well-edited passage written by a single author who knew the whole sequence in advance.',
             '',
             'WHAT TO FIX',

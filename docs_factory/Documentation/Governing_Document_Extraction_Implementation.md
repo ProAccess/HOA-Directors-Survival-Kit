@@ -28,7 +28,7 @@ The Governing Document Extraction system enables users to upload their associati
      * Save to Govdoc_Modified/[category]/[topic].md
      * Track in extraction_metadata.json
    ↓
-6. contextTopic() calls use Govdoc_Modified as HIGHEST priority source
+6. adaptiveTopic() calls use Govdoc_Modified as HIGHEST priority source
 ```
 
 ### Storage Location
@@ -120,7 +120,7 @@ If fingerprints change, extraction is invalidated and re-run on next generation.
 
 ### 4. **Fallback Resolution Hierarchy**
 
-When `contextTopic(topic)` is called, content is resolved in this priority order:
+When `adaptiveTopic(topic)` is called, content is resolved in this priority order:
 
 1. **Govdoc_Modified** - AI-extracted jurisdiction-customized content (HIGHEST)
 2. **Author legal packages** - Author-curated templates (if author mode)
@@ -201,7 +201,7 @@ Primary prompt instructions are in **[docs_factory/src/GovdocModifiedService.php
 * **System instructions block**: `$system = implode("\\n", [...])`
     - Contains extraction rules, conflict formatting, scope discipline, and the assessment-disclosure scope example.
 * **User prompt assembly**: `$user = "TOPIC: {$topicKey} ..."`
-    - Injects topic key, jurisdiction, base context entry, and governing document text.
+    - Injects topic key, jurisdiction, base adaptive topic, and governing document text.
 
 Related parsing/behavior points in the same file:
 

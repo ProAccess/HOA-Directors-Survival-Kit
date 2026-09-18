@@ -7,7 +7,7 @@ namespace HOAKit;
  *
  * Manages user-specific, governing-document-customized jurisdiction entries.
  * Per-topic .md files are extracted once and cached in the association's
- * Govdoc_Modified/ folder, then used by contextTopic() as the highest-priority tier.
+ * Govdoc_Modified/ folder, then used by adaptiveTopic() as the highest-priority tier.
  *
  * Storage: userfiles/[assn_id]/Govdoc_Modified/[topic/subtopic].md
  * Metadata: userfiles/[assn_id]/Govdoc_Modified/extraction_metadata.json
@@ -455,7 +455,7 @@ class GovdocModifiedService
         ]);
 
         $user = "TOPIC: {$topicKey} (Jurisdiction: {$jurisdictionKey})\n\n"
-            . "---\n\nJURISDICTION CONTEXT ENTRY (base — preserve this):\n\n"
+            . "---\n\nJURISDICTION ADAPTIVE TOPIC (base — preserve this):\n\n"
             . $baseContent
             . "\n\n---\n\nGOVERNING DOCUMENTS:\n\n"
             . $govdocBlock;
@@ -476,7 +476,7 @@ class GovdocModifiedService
                 // One retry on timeout with smaller context and lower output budget.
                 if ($this->isTimeoutLikeError($error)) {
                     $retryUser = "TOPIC: {$topicKey} (Jurisdiction: {$jurisdictionKey})\n\n"
-                        . "---\n\nJURISDICTION CONTEXT ENTRY (base — preserve this):\n\n"
+                        . "---\n\nJURISDICTION ADAPTIVE TOPIC (base — preserve this):\n\n"
                         . $baseContent
                         . "\n\n---\n\nGOVERNING DOCUMENTS (compact context):\n\n"
                         . $this->buildFocusedGovdocBlock($topicKey, $govdocTexts, 12000);
@@ -535,7 +535,7 @@ class GovdocModifiedService
             if ($raw === '') {
                 // One retry on empty response with compact context.
                 $retryUser = "TOPIC: {$topicKey} (Jurisdiction: {$jurisdictionKey})\n\n"
-                    . "---\n\nJURISDICTION CONTEXT ENTRY (base — preserve this):\n\n"
+                    . "---\n\nJURISDICTION ADAPTIVE TOPIC (base — preserve this):\n\n"
                     . $baseContent
                     . "\n\n---\n\nGOVERNING DOCUMENTS (compact context):\n\n"
                     . $this->buildFocusedGovdocBlock($topicKey, $govdocTexts, 12000);
@@ -582,7 +582,7 @@ class GovdocModifiedService
             if (empty($parsed['ok'])) {
                 // Retry once with compact context if parsing fails.
                 $retryUser = "TOPIC: {$topicKey} (Jurisdiction: {$jurisdictionKey})\n\n"
-                    . "---\n\nJURISDICTION CONTEXT ENTRY (base — preserve this):\n\n"
+                    . "---\n\nJURISDICTION ADAPTIVE TOPIC (base — preserve this):\n\n"
                     . $baseContent
                     . "\n\n---\n\nGOVERNING DOCUMENTS (compact context):\n\n"
                     . $this->buildFocusedGovdocBlock($topicKey, $govdocTexts, 12000);
@@ -1424,8 +1424,8 @@ class GovdocModifiedService
         $text = (string)$content;
 
         // Remove AI-review authority update notes that are guidance artifacts,
-        // not publication-ready context-entry content.
-        $text = preg_replace('/^\s*_?Suggested authority update for this\s+(?:context_entry|snippet):\s*review against[^\n]*\._?\s*$/imu', '', $text);
+        // not publication-ready adaptive-topic content.
+        $text = preg_replace('/^\s*_?Suggested authority update for this\s+(?:adaptive_topic|snippet):\s*review against[^\n]*\._?\s*$/imu', '', $text);
 
         // Collapse excess blank lines created by note removal.
         $text = preg_replace('/\n{3,}/', "\n\n", (string)$text);

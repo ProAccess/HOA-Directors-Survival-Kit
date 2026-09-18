@@ -41,7 +41,7 @@ topic + jurisdiction
    -> verifyCandidateContainsSection()   <-- "is the cited section actually displayed?"
    -> admitted into rules.json  (sources[])
    -> evidence/relevance pass maps source -> topics   (deterministic, no AI)
-   -> synthesis generates Context Entry text          (AI, the expensive stage)
+   -> synthesis generates Adaptive Topic text          (AI, the expensive stage)
 ```
 
 Two things are worth internalising about this chain:

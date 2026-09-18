@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Audits whether each jurisdiction's Context Entry files are genuinely grounded in that
+ * Audits whether each jurisdiction's Adaptive Topic files are genuinely grounded in that
  * jurisdiction's own legal sources, or are paraphrases of the parent-tier fallback text.
  *
  * Why this matters: LegalPackageResolver returns the FIRST tier that has a file, so the
@@ -15,12 +15,12 @@
  * nothing unless BOTH --remove-shadows and --apply are given.
  *
  * Usage:
- *   php docs_factory/utilities/audit_context_entry_grounding.php
- *   php docs_factory/utilities/audit_context_entry_grounding.php --jurisdictions=us/al,us/ca
- *   php docs_factory/utilities/audit_context_entry_grounding.php --details
- *   php docs_factory/utilities/audit_context_entry_grounding.php --json=/tmp/grounding.json
- *   php docs_factory/utilities/audit_context_entry_grounding.php --remove-shadows
- *   php docs_factory/utilities/audit_context_entry_grounding.php --remove-shadows --apply
+ *   php docs_factory/utilities/audit_adaptive_topic_grounding.php
+ *   php docs_factory/utilities/audit_adaptive_topic_grounding.php --jurisdictions=us/al,us/ca
+ *   php docs_factory/utilities/audit_adaptive_topic_grounding.php --details
+ *   php docs_factory/utilities/audit_adaptive_topic_grounding.php --json=/tmp/grounding.json
+ *   php docs_factory/utilities/audit_adaptive_topic_grounding.php --remove-shadows
+ *   php docs_factory/utilities/audit_adaptive_topic_grounding.php --remove-shadows --apply
  */
 
 require_once __DIR__ . '/legal_maint.php';

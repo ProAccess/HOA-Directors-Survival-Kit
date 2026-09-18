@@ -32,9 +32,9 @@ Most users experience the app as a sequence of activities across tabs and pages.
 At a practical level, the app supports two operational tracks:
 
 01. Normal mode track: create profile, choose documents, edit, publish
-02. Author mode track: create templates, test content, maintain Context Entries, and package publishing-ready template assets
+02. Author mode track: create templates, test content, maintain Adaptive Topics, and package publishing-ready template assets
 
-The same person may move between both tracks depending on assignment. A board member may operate in Normal mode for document production, while the same person or an attorney may use Author mode for template and Context Entry maintenance.
+The same person may move between both tracks depending on assignment. A board member may operate in Normal mode for document production, while the same person or an attorney may use Author mode for template and Adaptive Topic maintenance.
 
 ### Activities At A Glance
 
@@ -43,23 +43,23 @@ The same person may move between both tracks depending on assignment. A board me
 02. Create Document Or Template
    Users select a publication/template or create new template content depending on mode.
 03. Edit
-   Users edit markdown content and expression-driven content. In author workflows, this includes Context Entry-aware authoring.
+   Users edit markdown content and expression-driven content. In author workflows, this includes Adaptive Topic-aware authoring.
 04. Publish
    Users produce deliverables in target formats.
-05. Context Entry Operations
-   Authors/operators maintain source citations, run verification checks, review suggested updates, and apply accepted Context Entry changes.
+05. Adaptive Topic Operations
+   Authors/operators maintain source citations, run verification checks, review suggested updates, and apply accepted Adaptive Topic changes.
 
-### Why Context Entries Belong In This User Guide
+### Why Adaptive Topics Belong In This User Guide
 
-Context Entry work is not an isolated side system. It is part of real template-authoring and document-quality workflows. Authors and attorneys often need to combine three tasks in one session:
+Adaptive Topic work is not an isolated side system. It is part of real template-authoring and document-quality workflows. Authors and attorneys often need to combine three tasks in one session:
 
 01. edit template structure
 02. adjust variables/functions and expression behavior
-03. maintain Context Entry content and source validity
+03. maintain Adaptive Topic content and source validity
 
 Because these tasks overlap in audience and execution, Jurisdiction Context Engine workflows are integrated as chapters in this overall guide rather than maintained as a disconnected user manual.
 
-If this is your first time touching jurisdiction-aware content, read [Start Here: How Jurisdiction Customization Works](../admin/Jurisdiction_Context_Orientation.md) before the Context Entries chapter below — it explains the vocabulary (Context Entry, jurisdiction fallback, system/author layer) in plain language.
+If this is your first time touching jurisdiction-aware content, read [Start Here: How Jurisdiction Customization Works](../admin/Jurisdiction_Context_Orientation.md) before the Adaptive Topics chapter below — it explains the vocabulary (Adaptive Topic, jurisdiction fallback, system/author layer) in plain language.
 
 ## Chapter 2: Modes And Permissions
 
@@ -71,7 +71,7 @@ Normal mode is intended for day-to-day document creation, editing, and publishin
 
 ### Author Mode
 
-Author mode enables advanced workflows such as template development, Context Entry operations, and other maintenance-oriented tooling.
+Author mode enables advanced workflows such as template development, Adaptive Topic operations, and other maintenance-oriented tooling.
 
 Author mode is not just a visual preference. It changes available actions and expectations. For example, users may have access to legal insert maintenance interfaces and advanced content workflows that are hidden in Normal mode.
 
@@ -120,13 +120,13 @@ Use a simple maintenance cadence:
 
 This keeps template output dependable and reduces last-minute publish failures.
 
-## Context Entries Chapter Material
+## Adaptive Topics Chapter Material
 
-Context Entries should be integrated as a chapter in this overall user guide, not maintained as an isolated standalone user manual.
+Adaptive Topics should be integrated as a chapter in this overall user guide, not maintained as an isolated standalone user manual.
 
 Current chapter draft content is maintained at:
 
-* [Context Entries User Guide Chapter Draft](../admin/Context_Entries_User_Guide.md)
+* [Adaptive Topics User Guide Chapter Draft](../admin/Adaptive_Topics_User_Guide.md)
 
 That chapter should be merged into this guide once the app-wide chapter sequence is finalized.
 
@@ -311,7 +311,7 @@ Consolidate user-facing issue diagnosis, safe reset steps, and escalation guidan
 
 ### Chapter 11: Glossary
 
-A plain-language glossary of Jurisdiction Context Engine terms (Context Entry, fallback, author layer, system layer, pending, accepted, applied) already exists in [Start Here: How Jurisdiction Customization Works](../admin/Jurisdiction_Context_Orientation.md#glossary). Link to it here rather than duplicating definitions.
+A plain-language glossary of Jurisdiction Context Engine terms (Adaptive Topic, fallback, author layer, system layer, pending, accepted, applied) already exists in [Start Here: How Jurisdiction Customization Works](../admin/Jurisdiction_Context_Orientation.md#glossary). Link to it here rather than duplicating definitions.
 
 ## Relationship To Technical Documentation
 
