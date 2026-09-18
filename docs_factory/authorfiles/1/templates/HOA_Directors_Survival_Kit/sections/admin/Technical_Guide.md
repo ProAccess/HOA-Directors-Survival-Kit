@@ -403,9 +403,9 @@ Before committing a change:
 3. Confirm author-layer vs system-layer write intent.
 4. Confirm operator workflow impact in Sources and Review UI.
 
-### 5.5 Admin UI Workflow: Regenerate Rollout Artifacts
+### 5.5 Admin UI Workflow: Refresh Setup Lists / Prepare Research Worksheets
 
-**Location**: [pages/admin_legal_packages.php](../../../pages/admin_legal_packages.php) — Sources tab → Rollout Artifacts Management section.
+**Location**: [pages/admin_legal_packages.php](../../../pages/admin_legal_packages.php) — Sources tab → **Setup** section (click "Show Setup" if collapsed) → select the **manual** research-path radio to reveal the advanced panel.
 
 **When to use**:
 
@@ -415,28 +415,25 @@ Before committing a change:
 
 **Operator workflow**:
 
-1. **Navigate to Rollout Artifacts Management**
+1. **Choose worksheet group size**
 
-- Open admin → Sources tab.
-- Find the "Rollout Artifacts Management" card at the top (blue background).
-
-2. **Choose batch size**
-
-- Select a profile: **Compact** (75) for detailed review, **Standard** (150) for balanced processing, **Large** (250) for fast throughput.
+- Under Step 1, select a profile: **Small** (75 items/group) for easier review, **Standard** (150 items/group) for balanced processing, **Large** (250 items/group) for faster processing.
 - OR enter a custom size (25–5000) in the custom field. This overrides any selected profile.
 
-3. **Regenerate Rollout Artifacts**
+2. **Refresh Setup Lists** (required first — later steps read the files this step writes)
 
-- Click **"Regenerate Rollout"** button.
+- Click **"Refresh Setup Lists"** (Step 1).
 - Wait for completion (typically seconds to ~30 seconds depending on scope).
 - Result shows: batch size, topic count, jurisdiction count, estimated queue rows and batches.
-- Green success banner confirms regeneration completed.
+- Status line confirms completion.
+- This is also reachable from the Topics tab (same button, same action, for convenience after a taxonomy edit there).
 
-4. **Build Source Research Batches (optional, US-focused)**
+3. **Prepare Research Worksheets (optional, US-focused)**
 
-- After regeneration, optionally click **"Build Source Batches"**.
+- After Step 1, optionally click **"Prepare Research Worksheets"** (Step 2).
 - This creates `us_source_research_queue.csv` and batch slice files for iterative US source research.
 - Result shows: batch size, US row count, number of batches generated.
+- Note: this step does not prune worksheet files from a previous run with a larger scope — stale `us_source_research_batch_0NN.csv` files beyond the current batch count should be deleted manually.
 
 **Output artifacts** (regenerated in `docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/` ):
 
