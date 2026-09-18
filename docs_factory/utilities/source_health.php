@@ -28,11 +28,12 @@ function sourceHealthSummary(string $jKey, string $layer = 'system'): array
     $rules = loadRulesJson($jKey, $layer);
     $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
 
-    $integrity = ['blocking' => 0, 'review' => 0, 'info' => 0];
-    foreach (sourceIntegrityFindings($jKey, $layer) as $f) {
-        $severity = (string)$f['severity'];
-        $integrity[$severity] = ($integrity[$severity] ?? 0) + 1;
-    }
+    // Must use the same grouped/deferred report the Sources tab's own check uses - a raw
+    // per-finding tally of sourceIntegrityFindings() double-counts findings blocked on an
+    // acts-confirmation search that already ran and failed, which the Sources tab correctly
+    // excludes as "not actionable right now". Confirmed on us/al: a raw tally reported 3
+    // "review" problems the Sources tab's own check reported as Healthy.
+    $integrity = sourceIntegrityGroupedReport($jKey, $layer)['counts'];
 
     $links = ['ok' => 0, 'bad' => 0, 'unchecked' => 0, 'total' => count($sources)];
     foreach ($sources as $source) {
@@ -70,14 +71,9 @@ function sourceHealthSummary(string $jKey, string $layer = 'system'): array
             'action' => 'Open Sources and use "Check saved sources for problems" to review them.',
         ];
     }
-    if ($links['bad'] > 0) {
-        $problems[] = [
-            'severity' => 'blocking',
-            'count' => $links['bad'],
-            'text' => $links['bad'] . ' source page(s) failed their last link check.',
-            'action' => 'Open Sources and use "Screen source pages" to see which, and replace or repair them.',
-        ];
-    }
+    // A failed link check is now one of the findings sourceIntegrityGroupedReport() itself
+    // reports (code link_check_failed), and is already inside $integrity['blocking'] above -
+    // a separate entry here double-counted the same sources under the same severity.
     if ($links['unchecked'] > 0 && $links['total'] > 0) {
         $problems[] = [
             'severity' => 'info',
@@ -119,5 +115,9 @@ function sourceHealthSummary(string $jKey, string $layer = 'system'): array
         'relevance' => $relevance,
         'problems' => $problems,
         'worst' => $worst,
+        // Feeds the Review table's Health Check column, refreshed by the same call that
+        // refreshes the Health pill - without this, that column only ever reflected
+        // whatever was on file at the last full table load, not a check just run.
+        'last_health_check_at' => jurisdictionLastHealthCheckAt($jKey, $layer, $rules),
     ];
 }

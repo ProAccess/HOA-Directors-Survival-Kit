@@ -619,13 +619,13 @@ Stating the association's attributes removes the ambiguity entirely. Measured wi
 
 Five attributes have been measured as changing the governing authority. They are structurally different from one another and must not be modelled the same way.
 
-| Axis | Effect on the answer | Evidence |
-| --- | --- | --- |
-| Association type | Selects a different **act** | Oregon ORS 94 vs 100; Florida 720 vs 718 vs 719 |
-| Adoption vintage | Selects a different **act** | Washington RCW 64.90 vs 64.38 |
-| Incorporation | Adds an **overlay act**, additively | ORS 94.640 expressly adopts the ORS 65.357 standard of care |
-| Number of homes | Adds an **applicability/classification section** that gates whether the substantive section reaches the association at all | Oregon: an 8-lot association returned ORS 94.570 and 94.550(3), which 30-lot and 400-lot associations did not |
-| Annual budget | Selects a different **subsection tier** of one section | Florida: $90,000 revenue returned 720.303(7)(b); $2,400,000 returned 720.303(7)(a) |
+| Axis             | Effect on the answer                                                                                                            | Evidence                                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Association type | Selects a different**act**                                                                                                | Oregon ORS 94 vs 100; Florida 720 vs 718 vs 719                                                               |
+| Adoption vintage | Selects a different**act**                                                                                                | Washington RCW 64.90 vs 64.38                                                                                 |
+| Incorporation    | Adds an**overlay act**, additively                                                                                        | ORS 94.640 expressly adopts the ORS 65.357 standard of care                                                   |
+| Number of homes  | Adds an**applicability/classification section** that gates whether the substantive section reaches the association at all | Oregon: an 8-lot association returned ORS 94.570 and 94.550(3), which 30-lot and 400-lot associations did not |
+| Annual budget    | Selects a different**subsection tier** of one section                                                                     | Florida: $90,000 revenue returned 720.303(7)(b); $2,400,000 returned 720.303(7)(a)                            |
 
 Three consequences follow directly:
 
@@ -645,11 +645,11 @@ Discovery previously had no way to express this, so it returned the closest rela
 
 The retrieval prompt therefore carries an explicit `governs_topic` field, valued `yes`, `no`, or `partial`, and stated to the model as a separate judgement from confidence. Admission behaviour:
 
-| `governs_topic` | Outcome | Recorded as |
-| --- | --- | --- |
-| `yes` | Admitted normally | `coverage: full` |
-| `partial` | Admitted, flagged for review | `coverage: partial` plus an explicit review reason |
-| `no` | **Not admitted** | `reason_code: topic_not_governed`, with the closest citation kept for the record |
+| `governs_topic` | Outcome                      | Recorded as                                                                        |
+| ----------------- | ---------------------------- | ---------------------------------------------------------------------------------- |
+| `yes`           | Admitted normally            | `coverage: full`                                                                 |
+| `partial`       | Admitted, flagged for review | `coverage: partial` plus an explicit review reason                               |
+| `no`            | **Not admitted**       | `reason_code: topic_not_governed`, with the closest citation kept for the record |
 
 A `no` outcome returns before the candidate verification loop, so no page fetches are paid for on a topic that is about to be rejected. It is recorded rather than discarded for two reasons: "this state imposes no such requirement" is itself useful guidance for a board, and recording it applies the 365-day retry backoff so the topic is not re-searched at cost on every future sweep. The operator UI reports this as **Not required here**, deliberately distinct from "Use fallback", which would misdescribe a settled finding as a gap to be filled.
 
@@ -786,12 +786,12 @@ Two details matter when reading a result:
 
 Admission is decided by two hard rules and one preference. There is no confidence threshold at all.
 
-| Rule | Status | Where |
-| --- | --- | --- |
+| Rule                                        | Status                             | Where                                                      |
+| ------------------------------------------- | ---------------------------------- | ---------------------------------------------------------- |
 | Cited section present on the retrieved page | **Hard gate, unconditional** | `verifyCandidateContainsSection()` in the candidate loop |
-| HTTPS | **Hard gate** | `require_https_url` |
-| Official versus secondary authority | Ordering preference, not a gate | `jurisdictionAuthorityPreference()` |
-| Topic match against retrieved text | Flags for review, never rejects | `verify_topic_match`, section 11.11 |
+| HTTPS                                       | **Hard gate**                | `require_https_url`                                      |
+| Official versus secondary authority         | Ordering preference, not a gate    | `jurisdictionAuthorityPreference()`                      |
+| Topic match against retrieved text          | Flags for review, never rejects    | `verify_topic_match`, section 11.11                      |
 
 The containment rule has deliberately **no switch**. A candidate that fails it is skipped and the next candidate is tried; when all are exhausted the topic returns `no_verifiable_page`. It also subsumes reachability, since a page that cannot be fetched cannot be shown to contain the section, and it rejects bills and session laws, which are changes to the law rather than the law of record.
 
@@ -867,11 +867,11 @@ This chapter covers the passive health snapshot surfaced in the Review table, th
 
 Three per-source operations exist and must not be conflated, because they differ in cost and in what they prove:
 
-| Operation | Cost | What it proves |
-| --- | --- | --- |
-| Integrity check (`sourceIntegrityFindings()`) | Free, offline | Structural defects already visible in stored data: bad URLs, act-spanning or act-unrecorded citations, unmatched citations |
-| Link screening (`checkSourceLinks`) | Free, but fetches every page | Whether the cited section is still displayed today |
-| Relevance verification | Free, deterministic (section 11.12) | Whether a source is tagged or scored against a topic |
+| Operation                                       | Cost                                | What it proves                                                                                                             |
+| ----------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Integrity check (`sourceIntegrityFindings()`) | Free, offline                       | Structural defects already visible in stored data: bad URLs, act-spanning or act-unrecorded citations, unmatched citations |
+| Link screening (`checkSourceLinks`)           | Free, but fetches every page        | Whether the cited section is still displayed today                                                                         |
+| Relevance verification                          | Free, deterministic (section 11.12) | Whether a source is tagged or scored against a topic                                                                       |
 
 `sourceHealthSummary()` (`docs_factory/utilities/source_health.php`) does none of these itself. It reads whatever the three checks have already recorded — `link_status` on each source, the last relevance run's header, and a fresh (free) integrity pass — and reports it as a single per-jurisdiction rollup for the Review table's Health column. Running it never changes anything on disk; it can go stale the moment a source is added or a page changes, and its only guarantee is that it reflects the most recent check of each kind that was actually run.
 
@@ -890,10 +890,10 @@ This tier gates two things:
 
 `sourceIntegrityRepairableCodes()` and `sourceIntegrityFreeRepairableCodes()` in `docs_factory/utilities/source_integrity.php` gate two mechanisms that must not be merged:
 
-| Mechanism | Codes | Gate | Cost |
-| --- | --- | --- | --- |
-| `sourceIntegrityRepairTopic()` — AI search, once per governing act | `uncodified_url`, `insecure_url`, `act_not_recorded`, `citation_unmatched` | Requires the jurisdiction's regime entry `verified` | Paid |
-| `sourceIntegrityRebuildContentsPageLinks()` — deterministic URL rewrite from the citation | `url_is_contents_page` | None | Free |
+| Mechanism                                                                                    | Codes                                                                              | Gate                                                 | Cost |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------- | ---- |
+| `sourceIntegrityRepairTopic()` — AI search, once per governing act                        | `uncodified_url`, `insecure_url`, `act_not_recorded`, `citation_unmatched` | Requires the jurisdiction's regime entry`verified` | Paid |
+| `sourceIntegrityRebuildContentsPageLinks()` — deterministic URL rewrite from the citation | `url_is_contents_page`                                                           | None                                                 | Free |
 
 `url_is_contents_page` was originally placed in the AI-search list. That was wrong in a way that produced a visibly wrong instruction: every group's "what to do" text is overridden to "Confirm this state's governing acts first" whenever a code sits in the AI-search list and the acts are not yet confirmed, regardless of whether *that* code's own repair depends on the acts at all. A landing-page link has nothing to do with which act governs a topic, and rebuilding it needs no act confirmation — so an unconfirmed jurisdiction was telling operators to solve a link-quality problem by confirming legal authority, which does nothing for it. The fix was to give the free mechanism its own list, checked independently by the frontend before the AI-repair gate is even considered.
 

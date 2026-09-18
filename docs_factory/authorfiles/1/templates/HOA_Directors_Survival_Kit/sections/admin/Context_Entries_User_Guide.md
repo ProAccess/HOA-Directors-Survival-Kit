@@ -6,7 +6,7 @@
 
 This document is chapter-draft content intended for inclusion in the overall app user guide:
 
-* [Directors' Survival Kit App User Guide](../author_guide/App_User_Guide.md)
+* [Directors' Survival Kit App User Guide](../author/App_User_Guide.md)
 
 It remains here temporarily so Context Entries material can be iterated without blocking app-wide guide assembly.
 
@@ -133,21 +133,96 @@ Also note:
 
 Pending means the recommendation still needs a decision. It remains part of the active review queue.
 
+## Working In The Sources Tab
+
+This section walks through the two situations you will actually face at the keyboard: setting up a jurisdiction that has nothing in it yet, and keeping an existing jurisdiction's sources healthy over time. Both happen in the Sources tab.
+
+### Setting Up A New Jurisdiction
+
+Almost every jurisdiction you will ever need is already registered — the country and state/province list already covers the standard set. **Add Jurisdiction** exists only for the rare case where the jurisdiction genuinely is not in that list yet. If yours is already there, skip step 1 and start at step 2, in the **Setup** section of the Sources tab.
+
+1. **Add the jurisdiction — only if it is not already registered.** Click **Add Jurisdiction** at the top right of the tab bar. Pick the country, then the state/province, or use the inline **+ Add new country** / **+ Add new region** fields if it genuinely does not exist in the list yet. This step only registers the jurisdiction; it adds no legal content.
+2. **Open the Sources tab and expand the jurisdiction.** A jurisdiction with no sources yet opens with an empty source list and a **Setup** section above it.
+3. **Choose your scope.** In the Setup section, click **Select Jurisdictions…** and **Select Topic/Subtopics…** to pick which state(s) and which subjects you want sources for. Leaving topics blank means all of them.
+4. **Click "New Search for Official Sources."** This asks AI to find an official statute, regulation, or court decision for each selected subject. It costs money and can take several minutes for a full jurisdiction — the panel shows a running count and, for a longer run, an estimate before you commit.
+5. **Read the results.** Each row lands in one of a few states:
+   * **Added** — a citation was found and its cited section was confirmed to actually appear on the linked page. Nothing more to do.
+   * **Needs review** — a plausible source was found but a person should look at it before it counts as authority. Click **Review** to accept, edit, or reject it.
+   * **Cannot use** — the attempt failed for a technical reason (bad link, no citation returned). Safe to try again later.
+   * **Not required here** — the state genuinely imposes no requirement of this kind. This is a finding, not a gap; nothing needs to be added.
+   * **Already listed** — this subject already has a source, so nothing new was searched for it. If it reads **Listed (unverified origin)** instead, the existing source predates this app's provenance tracking and has not been re-verified — treat it as worth a closer look, not as settled.
+6. **For anything you already have a citation for by hand**, use **+ Add Source** instead of the AI search. Fill in the citation, the web address, and which Topic/Subtopics it covers; save it directly.
+7. **Repeat for other topics or jurisdictions** using the same Setup section — the jurisdiction and topic pickers persist your last selection.
+
+None of this searching removes or overwrites an existing source. A fresh search that finds nothing better always leaves what you already had in place.
+
+### Maintaining Sources You Already Have
+
+Once a jurisdiction has sources, three free checks keep them honest over time. All three live in the same jurisdiction's Sources accordion, and all three can also be run across many jurisdictions at once from the panel above the jurisdiction table on the Review Status tab — see "Checking Many Jurisdictions At Once" below.
+
+1. **Check saved sources for problems.** Instant, and makes no network requests. Looks for structural issues already visible in what is on file: a link that turns out to be a table of contents rather than the actual section, a citation that does not match any act this state is known to have, and similar. See "Interpreting An Integrity Report" below for what to do with each kind of result.
+2. **Screen source pages.** Fetches every saved source's actual web page and confirms the cited section is still displayed there. This is the check that catches a link going stale after the fact — a site redesign, a renumbered section, a dead page.
+3. **Verify All Source Relevance.** A fast, deterministic keyword/citation match between each source and each topic — not an AI reading of the page. It tells you which subjects a source is currently matched to; it does not judge whether the source is legally correct.
+
+Run them roughly in that order: the integrity check is instant and free, so there is no reason not to run it first; link screening is the next cheapest; relevance verification is the slowest of the three.
+
+## Troubleshooting Common Operator Problems
+
+### Interpreting An Integrity Report
+
+"Check saved sources for problems" groups whatever it finds into a small number of categories, each with its own **What to do** line. Read the category label before deciding how urgent something is:
+
+* **A colored pill with a count** ("Do not rely on this yet" / "Someone should look at this") is a real, currently actionable finding — a button is usually offered right there to fix it.
+* **"For information"** is not a defect. It is a true fact the check thought worth surfacing (for example, a citation naming more than one governing act, which is often the correct, fuller answer rather than a mistake).
+* **A collapsed "N other finding(s) — not actionable right now"** section holds findings that genuinely have no automated next step at the moment — most often because the state's governing acts could not be confirmed even after a real search was already tried. These are not urgent and are not hidden from you; they are just not asking you to do anything today.
+
+When a fix is offered, it is one of two kinds, and the difference matters for planning:
+
+* **A free rebuild** (for example, "Rebuild these links from the citations") costs nothing and runs instantly. Always safe to try.
+* **An AI-assisted repair** ("Repair using AI") spends money and searches again. If it finds nothing that verifies, the source is not silently left broken — it is marked **Rejected**, with the reason recorded, and general guidance is used for that subject in the meantime. A rejected source is never deleted; it can be restored in one click if a reviewer disagrees.
+
+### Reading The Review Status Table's Health Column
+
+The Health column on the main jurisdiction table is a snapshot of what the checks above have already found — it does not run anything itself, and clicking on it does nothing. Three readings:
+
+* **A green check** — checked, nothing wrong.
+* **A colored number** — the count of sources affected by the worst problem found; a trailing **+** means other, lesser findings also exist (hover for the full list).
+* **A grey dash** — this jurisdiction has no sources on file yet. This is not the same as "OK." It means nothing has been checked because there is nothing to check.
+
+### "This State's Governing Acts Have Not Been Confirmed"
+
+Some findings can only be repaired once the app knows which act(s) actually govern associations in a state. **Confirm this state's governing acts** re-reads whatever proof is already on file, for free. If nothing is on file, it offers a paid search for the missing proof, with the cost and expected search count shown before you commit.
+
+If that search has already been run and still could not confirm the acts, the panel says so plainly and does not invite you to spend money running the identical search again. At that point there is no further button to click — the honest state is that automated methods have been exhausted for now, and the affected findings sit in the "not actionable right now" section described above rather than in the active problem list.
+
+### Checking Many Jurisdictions At Once
+
+Rather than opening jurisdictions one at a time, the panel above the jurisdiction table on the Review Status tab lets you pick a set of jurisdictions (using the same Select Jurisdictions… picker from Setup) and run the checks above across all of them in one pass. It shows an estimate of how many jurisdictions and how much time before you start, confirms plainly that none of the three checks use AI, and can be paused or stopped mid-run without losing anything already found. Each jurisdiction's Health cell updates live as its turn finishes, so the table itself becomes the progress display.
+
+### Quick Reference: Symptom To Likely Cause
+
+| You see | Likely cause | What to do |
+| --- | --- | --- |
+| Health shows a grey dash | No sources on file for this jurisdiction yet | Set it up — see "Setting Up A New Jurisdiction" above |
+| A source reads "Listed (unverified origin)" | The source predates this app's provenance tracking | Not urgent by itself, but it will be re-searched rather than skipped if you run a fresh search over that subject |
+| "For information" pill you were not expecting | The check found a true, harmless fact, not a defect | No action needed unless the detail text says otherwise |
+| A finding sits in "not actionable right now" | Acts confirmation already failed for this state | Nothing to click today; revisit if the underlying law changes or new evidence becomes available |
+| A source is marked Rejected | An AI repair was attempted and confirmed no replacement | Review the recorded reason; restore it in one click if you disagree |
+
 ## Chapter Draft Outline
 
 The remaining sections of this chapter should be drafted next in this order:
 
-1. Working In The Sources Tab
-2. Reviewing Suggested Changes
-3. Applying Accepted Changes Safely
-4. Context Entry Authoring Guidelines
-5. Understanding Fallback Content
-6. Troubleshooting Common Operator Problems
-7. Glossary Of Terms Used In The UI
+1. Reviewing Suggested Changes
+2. Applying Accepted Changes Safely
+3. Context Entry Authoring Guidelines
+4. Understanding Fallback Content
+5. Glossary Of Terms Used In The UI
 
 ## Companion References
 
-* [AI Phase 0 Operator Runbook](../author_guide/AI_Phase0_Operator_Runbook.md)
-* [Jurisdiction Author/System Layers Diagram](../author_guide/appendices/Jurisdiction_Author_System_Layers.md)
+* [AI Phase 0 Operator Runbook](../author/AI_Phase0_Operator_Runbook.md)
+* [Jurisdiction Author/System Layers Diagram](../author/Jurisdiction_Author_System_Layers.md)
 * [Verify Source Process Guide](Verify_Source_Process_Guide.md)
 * [Rollout Workflow](Rollout_Workflow.md)
+* [Technical Guide, Chapter 12](Technical_Guide.md) — the underlying mechanics behind the health checks, repair, and rejection behavior described above.

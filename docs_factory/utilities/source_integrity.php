@@ -108,6 +108,23 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
             );
         }
 
+        // The last actual page fetch already found this source could not be relied on - a
+        // stronger signal than any URL pattern this function can guess at, and one this
+        // function previously ignored entirely. Without this, a source screening just flagged
+        // (visible as a red "needs attention" card the operator is looking straight at) could
+        // still be reported "Healthy" by this same check, because pattern-matching found
+        // nothing wrong with the URL itself.
+        $linkStatus = trim((string)($source['link_status'] ?? ''));
+        if ($linkStatus !== '' && $linkStatus !== 'ok') {
+            $add(
+                'blocking',
+                'link_check_failed',
+                implode(', ', $topicKeys),
+                'The last time this source\'s page was screened, it failed: ' . (string)($source['link_status_detail'] ?? $linkStatus) . '.',
+                'Screen this source\'s page again to confirm. If it still fails, search again for a replacement or edit/remove this source.'
+            );
+        }
+
         // Unrelated to the act-spanning note below, despite sitting next to it: this reads the
         // URL, that reads the citation text, and neither depends on the other. Confirmed
         // 2026-09-15 - us/al sources with an already-rebuilt, section-specific deep link
@@ -207,6 +224,122 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
     }
 
     return $findings;
+}
+
+/**
+ * Groups sourceIntegrityFindings() the same way the Sources tab presents them: findings
+ * currently blocked on acts confirmation that a real search already exhausted are moved into
+ * a "not actionable right now" bucket and excluded from $counts, exactly like the deferred
+ * bucket the operator sees. Every caller that needs a health verdict for a jurisdiction —
+ * the Sources tab's own check and the Review table's Health pill (sourceHealthSummary()) —
+ * must call this rather than re-tallying sourceIntegrityFindings() itself, or the two will
+ * disagree the moment a jurisdiction has an acts-confirmation dead end (confirmed on us/al:
+ * the pill counted 3 "review" findings the Sources tab correctly excluded as not actionable).
+ *
+ * @return array{
+ *   counts: array{blocking:int,review:int,info:int},
+ *   total: int,
+ *   acts_confirmed: bool,
+ *   acts_last_search: ?string,
+ *   groups: array<int,array>,
+ *   deferred_groups: array<int,array>,
+ * }
+ */
+function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): array
+{
+    $findings = sourceIntegrityFindings($jKey, $layer);
+
+    // Repair searches one act at a time using the recorded act names, which is only
+    // allowed once those names have been confirmed. Offering the button anyway would
+    // promise an action that refuses every time it is pressed.
+    $canRepair = !empty(loadRegimeRegistry()[$jKey]['verified']);
+
+    // A finding blocked on acts confirmation is only a live "problem" while confirming
+    // the acts is itself a real next step. Once a real search has already been tried
+    // and failed, repeating that instruction is asking the operator to fix a stuck
+    // finding using a step already proven not to work - noise, not a problem report.
+    // Such findings are moved out of the counted, headline "problems" list below into
+    // a separate, quieter bucket that still shows the citation but does not claim
+    // urgency the app cannot back up.
+    $actsExhausted = !$canRepair && !empty(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? '');
+
+    // Grouped by problem so the operator reads one explanation rather than the same
+    // sentence repeated once per affected source.
+    $groups = [];
+    $deferredGroups = [];
+    $counts = ['blocking' => 0, 'review' => 0, 'info' => 0];
+    foreach ($findings as $f) {
+        $code = (string)$f['code'];
+        // Only findings a search could actually repair get the confirm-acts
+        // instruction. Applying it to the rest told the operator to go and confirm
+        // the acts in order to fix something confirming the acts would not fix.
+        $blockedOnActs = !$canRepair && in_array($code, sourceIntegrityRepairableCodes(), true);
+        $deferred = $blockedOnActs && $actsExhausted;
+
+        if ($deferred) {
+            if (!isset($deferredGroups[$code])) {
+                $deferredGroups[$code] = [
+                    'code' => $code,
+                    'severity' => (string)$f['severity'],
+                    'label' => sourceIntegritySeverityLabel((string)$f['severity']),
+                    'detail' => (string)$f['detail'],
+                    'repair' => 'This state\'s governing acts could not be confirmed, even after searching official sources. There is currently no automated next step for this finding.',
+                    'repairable' => false,
+                    'topics' => [],
+                    'count' => 0,
+                    'examples' => [],
+                ];
+            }
+            $bucket = &$deferredGroups[$code];
+        } else {
+            if (!isset($groups[$code])) {
+                $groups[$code] = [
+                    'code' => $code,
+                    'severity' => (string)$f['severity'],
+                    'label' => sourceIntegritySeverityLabel((string)$f['severity']),
+                    'detail' => (string)$f['detail'],
+                    'repair' => $blockedOnActs
+                        ? 'Confirm this state\'s governing acts first, using the button above. Until then a fresh search cannot tell the acts apart.'
+                        : (string)$f['repair'],
+                    'repairable' => $canRepair && in_array($code, sourceIntegrityRepairableCodes(), true),
+                    'topics' => [],
+                    'count' => 0,
+                    'examples' => [],
+                ];
+            }
+            $bucket = &$groups[$code];
+        }
+
+        foreach (array_filter(array_map('trim', explode(',', (string)$f['topic_key']))) as $t) {
+            if (!in_array($t, $bucket['topics'], true)) $bucket['topics'][] = $t;
+        }
+        $bucket['count']++;
+        if (count($bucket['examples']) < 5) {
+            $example = (string)($f['citation'] !== '' ? $f['citation'] : $f['url']);
+            if (!empty($f['acts'])) $example .= '  (' . implode(' and ', (array)$f['acts']) . ')';
+            $bucket['examples'][] = [
+                'text' => $example,
+                'source_index' => (int)($f['source_index'] ?? -1),
+            ];
+        }
+        // Deferred findings do not count toward the headline severity tally - they
+        // are not being presented as something needing attention right now.
+        if (!$deferred) $counts[(string)$f['severity']] = ($counts[(string)$f['severity']] ?? 0) + 1;
+        unset($bucket);
+    }
+
+    return [
+        'counts' => $counts,
+        'total' => count($findings),
+        'acts_confirmed' => $canRepair,
+        // Without this, an operator can see "search official sources" as a fresh,
+        // untried option immediately after that exact search already ran and failed -
+        // measured on us/al, where a search from earlier the same day is still on
+        // record but the panel gave no sign of it.
+        'acts_last_search' => $canRepair ? null : (string)(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? ''),
+        'groups' => array_values($groups),
+        'deferred_groups' => array_values($deferredGroups),
+    ];
 }
 
 /** Operator-facing wording for each severity. */

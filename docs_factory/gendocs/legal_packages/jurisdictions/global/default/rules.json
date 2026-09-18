@@ -5,25 +5,33 @@
     "version": "1.23",
     "effective_date": "2025-01-01",
     "last_verified": "2026-08-29",
-    "next_review_due": "2026-12-01",
+    "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "Community Associations Institute (CAI) best practices",
             "url": "",
-            "last_verified": "2026-08-29T13:15:28-07:00",
-            "last_change_check": "2026-08-29T13:15:28-07:00",
+            "last_change_check": "2026-09-17T14:28:15-07:00",
             "content_hash": "",
             "notes": "",
-            "topic_keys": []
+            "topic_keys": [],
+            "link_status": "no_url",
+            "link_status_detail": "No web address recorded, so nothing can be screened.",
+            "link_checked_at": "2026-09-17T14:28:14-07:00",
+            "last_verified": "2026-09-17T14:28:15-07:00",
+            "last_verified_method": "ai"
         },
         {
             "citation": "General US nonprofit corporate governance principles",
             "url": "",
-            "last_verified": "2026-08-29T13:15:28-07:00",
-            "last_change_check": "2026-08-29T13:15:28-07:00",
+            "last_change_check": "2026-09-17T14:28:15-07:00",
             "content_hash": "",
             "notes": "",
-            "topic_keys": []
+            "topic_keys": [],
+            "link_status": "no_url",
+            "link_status_detail": "No web address recorded, so nothing can be screened.",
+            "link_checked_at": "2026-09-17T14:28:14-07:00",
+            "last_verified": "2026-09-17T14:28:15-07:00",
+            "last_verified_method": "ai"
         }
     ],
     "notes": "Content in this jurisdiction should be neutral enough to apply in any US state and, where possible, internationally. Avoid citing specific statutes. Use this tier only for universal concepts."

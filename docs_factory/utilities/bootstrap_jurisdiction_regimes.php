@@ -748,10 +748,29 @@ if ($existingRegimes && empty($options['forceStructure'])) {
         }
     }
 
+    // Same wholesale-replace bug the regimes merge above was already fixed for, just not
+    // caught here yet: a scoped run (--types=corporate_import) wrote ONLY this run's findings,
+    // discarding every previously recorded finding for every OTHER type. Confirmed 2026-09-17
+    // on us/ca: a corporate_import-only run silently deleted its condominium,
+    // planned_community and cooperative findings. Merge by type instead - a type this run
+    // didn't examine keeps its prior finding(s); a type it did examine gets this run's answer.
+    $existingFindings = is_array($existingEntry['bootstrap']['findings'] ?? null) ? $existingEntry['bootstrap']['findings'] : [];
+    $probedTypes = array_values(array_unique(array_map(static fn($f) => (string)($f['type'] ?? ''), $findings)));
+    $mergedFindings = array_values(array_filter(
+        $existingFindings,
+        static fn($f) => !in_array((string)($f['type'] ?? ''), $probedTypes, true)
+    ));
+    foreach ($findings as $f) $mergedFindings[] = $f;
+
     $document['jurisdictions'][$jKey] = array_merge($existingEntry, [
-        'verified' => false,
+        // A prior verification of the DECLARED regimes is a separate fact from whether
+        // today's probes came back confident, and this run's findings do not retroactively
+        // un-verify a regime nothing here touched. Confirmed 2026-09-17: a
+        // --types=corporate_import run forced an already-verified us/ca back to unverified
+        // for a reason unconnected to what was actually probed.
+        'verified' => (bool)($existingEntry['verified'] ?? false),
         'regimes' => $existingRegimes,
-        'bootstrap' => ['generated_on' => date('c'), 'findings' => $findings],
+        'bootstrap' => ['generated_on' => date('c'), 'findings' => $mergedFindings],
     ], $existingOverlays ? ['overlays' => $existingOverlays] : []);
 
     file_put_contents($registryPath, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));

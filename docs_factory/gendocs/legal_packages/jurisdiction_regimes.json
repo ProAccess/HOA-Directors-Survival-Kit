@@ -573,7 +573,17 @@
                         ]
                     },
                     "applies_when": "All common-interest communities, regardless of whether condominium or planned community.",
-                    "qualifier": "This association is a Nevada common-interest community governed by NRS chapter 116."
+                    "qualifier": "This association is a Nevada common-interest community governed by NRS chapter 116.",
+                    "evidence": [
+                        {
+                            "claim": "Housing cooperatives",
+                            "authority": "NRS 116.1201 (Applicability; regulations)",
+                            "url": "https://www.leg.state.nv.us/nrs/nrs-116.html",
+                            "quote": "this chapter applies to all common-interest communities created within this State",
+                            "checked_on": "2026-09-17",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                        }
+                    ]
                 },
                 {
                     "key": "condo_hotel",
@@ -601,7 +611,109 @@
                 }
             ],
             "known_thresholds": "NRS 116.1201 exempts certain small associations from parts of chapter 116. Confirm the thresholds and which topics they reach.",
-            "notes": "Marked unified deliberately: 45 of 46 stored sources are single-regime because NRS 116 genuinely covers all association types, NOT because coverage is missing. Do NOT multiply discovery here."
+            "notes": "Marked unified deliberately: 45 of 46 stored sources are single-regime because NRS 116 genuinely covers all association types, NOT because coverage is missing. Do NOT multiply discovery here.",
+            "bootstrap": {
+                "generated_on": "2026-09-17T15:54:16-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Common-Interest Ownership (Uniform Act) — NRS Chapter 116",
+                        "citation_range": "NRS 116.001–116.795 (approximate; chapter spans NRS 116.001 through the 116.7xx range)",
+                        "scope_section": "NRS 116.1201 (Applicability; regulations)",
+                        "scope_url": "https://www.leg.state.nv.us/nrs/nrs-116.html",
+                        "claimed_quote": "Except as otherwise provided in this section and NRS 116.1203, this chapter applies to all common-interest communities created within this State.",
+                        "effective_date_note": "Chapter 116 generally applies to common-interest communities (including condominiums) created after enactment of the Uniform Act; older condominiums created under the pre-1992 regime may instead be covered by NRS Chapter 117 (Condominiums), and NRS 116.12075/116.12077 contain special applicability rules for nonresidential condominiums/planned communities.",
+                        "confidence": 0.85,
+                        "notes": "NRS 116 is Nevada's general Common-Interest Ownership Act and is the statute that currently governs condominium unit-owners' associations (condominiums fall within the Act's defined 'common-interest community'). The older NRS Chapter 117 ('Condominiums') still exists for older/preexisting condominium projects but NRS 116 is the primary, currently operative act; the leg.state.nv.us site publishes each chapter as a single continuous page (no separate per-section URL), so the scope_url points to the full chapter page where NRS 116.1201 appears.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "NRS 116.1201 (Applicability; regulations)",
+                            "url": "https://www.leg.state.nv.us/nrs/nrs-116.html",
+                            "quote": "Except as otherwise provided in this section and NRS 116.1203, this chapter applies to all common-interest communities created within this State.",
+                            "checked_on": "2026-09-17",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "yes",
+                        "act_name": "Common-Interest Ownership (Uniform Act) — NRS Chapter 116",
+                        "citation_range": "NRS 116.001–116.795 (approximate; full page not exhaustively reviewed to confirm exact final section)",
+                        "scope_section": "NRS 116.1201 (Applicability; regulations)",
+                        "scope_url": "https://www.leg.state.nv.us/nrs/nrs-116.html",
+                        "claimed_quote": "this chapter applies to all common-interest communities created within this State",
+                        "effective_date_note": "Chapter 116 applies to common-interest communities created within Nevada; separate provisions (e.g., NRS 116.1203 small-planned-community exception, NRS 116.12077 nonresidential planned communities) modify applicability for certain planned communities, but no single blanket creation-date cutoff was found in the retrieved text.",
+                        "confidence": 0.85,
+                        "notes": "Nevada does NOT have a separate 'planned community'/HOA act distinct from its condominium act — NRS Chapter 116 (the Uniform Common-Interest Ownership Act) governs both condominiums and planned communities (lot-based HOAs) under the single definition of 'common-interest community,' as shown by definitions like 'planned community' (NRS 116.075) embedded within the same chapter. A separate chapter, NRS 116B, governs only condominium hotels, a distinct product type, not plain planned communities.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "NRS 116.1201 (Applicability; regulations)",
+                            "url": "https://www.leg.state.nv.us/nrs/nrs-116.html",
+                            "quote": "this chapter applies to all common-interest communities created within this State",
+                            "checked_on": "2026-09-17",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                        }
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "yes",
+                        "act_name": "Common-Interest Ownership Act (Nevada Revised Statutes Chapter 116 — Common-Interest Ownership (Uniform Act))",
+                        "citation_range": "NRS 116.001 to NRS 116.795 (approximate; chapter includes definitional, creation, management, and enforcement provisions)",
+                        "scope_section": "NRS 116.1201 (Applicability; regulations)",
+                        "scope_url": "https://www.leg.state.nv.us/nrs/nrs-116.html",
+                        "claimed_quote": "this chapter applies to all common-interest communities created within this State",
+                        "effective_date_note": "Chapter 116 applies to common-interest communities created within Nevada, with certain exceptions stated in NRS 116.1201 and NRS 116.1203 (e.g., small planned communities); some provisions have been substituted/renumbered over time (e.g., original 1991 enactment amended in 2011).",
+                        "confidence": 0.85,
+                        "notes": "Nevada does NOT have a separate 'housing cooperative act' — cooperatives (defined at NRS 116.031 as an association-owned common-interest community where members hold exclusive possession by virtue of ownership interest in the association) are governed by the SAME statute, NRS Chapter 116, that governs condominiums and planned communities. Condominium hotels are instead separately governed by NRS Chapter 116B, which is a distinct act not covering standard housing cooperatives.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "NRS 116.1201 (Applicability; regulations)",
+                            "url": "https://www.leg.state.nv.us/nrs/nrs-116.html",
+                            "quote": "this chapter applies to all common-interest communities created within this State",
+                            "checked_on": "2026-09-17",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "uncertain",
+                        "act_name": "Nevada Common-Interest Ownership Act (NRS Chapter 116)",
+                        "citation_range": "NRS 116.001 to 116.795 (approx.)",
+                        "scope_section": "NRS 116.3103",
+                        "scope_url": "https://www.leg.state.nv.us/nrs/nrs-116.html",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.3,
+                        "notes": "I located the section title for NRS 116.3103 ('Power of executive board to act on behalf of association; members and officers are fiduciaries; duty of care...') but could not retrieve the full statutory text of that section to verify or quote the exact 'regardless of whether incorporated' language, so scope_quote could not be sourced from a page I actually retrieved. A follow-up direct retrieval of the full NRS 116.3103 text is needed to confirm whether the 'whether or not incorporated' clause appears there.",
+                        "official_host": true,
+                        "detail": "the cited section states no scope for the act, and no scope provision was found in the act's opening sections; the act itself may be wrong",
+                        "verification": {
+                            "status": "incomplete",
+                            "detail": "evidence record needs both url and quote"
+                        },
+                        "status": "unverified_incomplete"
+                    }
+                ]
+            }
         },
         "us/az": {
             "label": "Arizona",
@@ -700,7 +812,68 @@
                     "applies_when": "Association is incorporated as a nonprofit corporation."
                 }
             ],
-            "notes": "CCIOA reaches pre-1992 communities for some provisions and not others; confirm how that partial retroactivity should be expressed, since it is a vintage axis that does not cleanly partition."
+            "notes": "CCIOA reaches pre-1992 communities for some provisions and not others; confirm how that partial retroactivity should be expressed, since it is a vintage axis that does not cleanly partition.",
+            "bootstrap": {
+                "generated_on": "2026-09-17T12:15:35-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "uncertain",
+                        "act_name": "Colorado Common Interest Ownership Act",
+                        "citation_range": "C.R.S. 38-33.3-101 to 38-33.3-124 (creation/definitions), 38-33.3-201 et seq., through at least 38-33.3-401 (based on retrieved table of contents; exact final section not confirmed)",
+                        "scope_section": "38-33.3-117 (Applicability to preexisting common interest communities) / 38-33.3-102 (Legislative declaration)",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "CCIOA generally applies to common interest communities, including condominiums, created in Colorado on or after July 1, 1992; condominiums created before that date remain governed by the older Colorado Condominium Ownership Act (Title 38, Article 33) unless they elect treatment under CCIOA via the procedure in 38-33.3-118.",
+                        "confidence": 0.55,
+                        "notes": "I confirmed via colorado.public.law's table of contents that Article 33.3 (CCIOA) contains a section titled '38-33.3-117 Applicability to preexisting common interest communities' and a short-title section confirming the act's name, but I was not able to retrieve the actual text/quote of the applicability section itself, so scope_url and scope_quote could not be verified. Colorado also has a separate older 'Condominium Ownership Act' (C.R.S. Title 38, Article 33, sections 38-33-101 to 38-33-113) that governs condominiums created before CCIOA's effective date, per '38–33–102 Condominium ownership recognized' in the retrieved TOC.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "uncertain",
+                        "act_name": "Colorado Common Interest Ownership Act",
+                        "citation_range": "C.R.S. 38-33.3-101 et seq.",
+                        "scope_section": "38-33.3-102",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "Act generally applies to common interest communities created on or after July 1, 1992, with limited sections (e.g., 38-33.3-105 to -107) applying to pre-1992 communities and an elective procedure (38-33.3-118) for older communities to opt in.",
+                        "confidence": 0.55,
+                        "notes": "The Colorado Common Interest Ownership Act (C.R.S. Title 38, Art. 33.3) governs BOTH condominiums and planned communities (detached-lot HOAs) under the same single act — there is no separate detached-lot statute in Colorado; multiple retrieved sections (e.g., 38-33.3-302, -307, -106) repeatedly refer to 'condominium or planned community' as parallel forms covered by the same article. I was unable to retrieve the full verbatim text of the applicability/legislative-declaration section (38-33.3-102) itself — only its table-of-contents listing appeared in search results — so scope_url and scope_quote could not be populated from a page actually retrieved; a direct fetch of https://colorado.public.law/statutes/crs_38-33.3-102 would be needed to complete this.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "uncertain",
+                        "act_name": "Colorado Common Interest Ownership Act",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "The act's cooperative provisions distinguish organizations created before/after July 1, 1992 and July 1, 1998 (e.g., small-cooperative exceptions in 38-33.3-116), but a general vintage cutoff for the act's applicability to cooperatives could not be confirmed from a retrieved scope section.",
+                        "confidence": 0.55,
+                        "notes": "Colorado does NOT have a separate stock-cooperative statute: housing cooperatives are treated as one of the three community types (condominium, cooperative, planned community) regulated under the same Colorado Common Interest Ownership Act (C.R.S. Title 38, Article 33.3) that governs condominiums and planned communities. Retrieved pages (e.g., C.R.S. 38-33.3-201, which states that a common interest community is created 'in a cooperative, by conveying the real estate subject to that declaration to the association,' and 38-33.3-116/38-33.3-302, which expressly reference 'cooperative' units and associations) confirm cooperatives fall within the Act's scope, but I could not retrieve the actual text of a dedicated applicability/scope section (e.g., 38-33.3-102 or -117) or verify the article's final section number within my search budget, so scope_section, scope_url, scope_quote, and citation_range are left blank rather than guessed.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "uncertain",
+                        "act_name": "Colorado Common Interest Ownership Act (C.R.S. Title 38, Article 33.3)",
+                        "citation_range": "C.R.S. §§ 38-33.3-101 to 38-33.3-403",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.2,
+                        "notes": "I located the Act and identified §38-33.3-303 (Executive board members and officers) as the likely provision addressing director/officer duties, but my searches (search limit reached) only returned tables of contents and adjacent sections (e.g., 38-33.3-302, -316, -317, -118), not the actual text of §38-33.3-303 itself, so I cannot supply a verified verbatim scope_quote from a retrieved page. Because I could not confirm the exact 'regardless of whether incorporated' language on a page I actually retrieved, scope_section/url/quote are left empty per instructions.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    }
+                ]
+            }
         },
         "us/nc": {
             "label": "North Carolina",
@@ -1177,6 +1350,20 @@
                         "notes": "I was unable to locate, within the pages actually retrieved, a specific Davis-Stirling Act section that expressly applies nonprofit-corporation DIRECTOR DUTIES (e.g., fiduciary/business-judgment-rule duties under the Corporations Code) to associations regardless of incorporation status. I did find analogous 'regardless of incorporation' language, but it governs a different topic: Civil Code Section 5100(c), in the elections article, states that 'the provisions of this article apply to both incorporated and unincorporated associations, notwithstanding any contrary provision of the governing documents' — but Section 5100 concerns board-member/assessment elections, not director duties. A bill-analysis summary (AB-1921) also notes that 'a common interest development that is incorporated is also regulated by certain provisions of law applicable to nonprofit corporations,' implying unincorporated associations are NOT automatically subject to those nonprofit-corporation provisions, which cuts against the existence of a blanket 'regardless of incorporation' director-duties clause. Because my search budget was exhausted before I could pull the specific fiduciary-duty section (e.g., Civil Code §5260 business-judgment-rule area or Corporations Code cross-reference provisions) and verify its exact scope language, I am reporting 'uncertain' rather than a definitive yes/no. A follow-up direct lookup of Civil Code Sections 5260–5265 and 4280s on leginfo.legislature.ca.gov would be needed to confirm or refute the existence of such express language.",
                         "official_host": false,
                         "status": "incomplete"
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "uncertain",
+                        "act_name": "Davis-Stirling Common Interest Development Act",
+                        "citation_range": "Civil Code Section 4000 et seq.",
+                        "scope_section": "Civil Code Section 5800",
+                        "scope_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5800.",
+                        "claimed_quote": "",
+                        "effective_date_note": "unknown from retrieved pages",
+                        "confidence": 0.35,
+                        "notes": "SECOND ATTEMPT, 2026-09-17. Proposed Civil Code Section 5800 as the mechanism, but this is WRONG - confirmed by directly fetching the page. Section 5800 is a volunteer officer/director tort-liability immunity provision (Chapter 9, \"Insurance and Liability\") conditioned on good faith/non-gross-negligence, not a duty-of-care import; its own subsection (f)(2) explicitly disclaims defining or expanding fiduciary duty. Do not reuse this candidate. See the nonprofit_corp_general_duties overlay below for the reasoning actually adopted instead.",
+                        "official_host": true,
+                        "status": "unverified_incomplete"
                     }
                 ]
             },
@@ -1205,6 +1392,18 @@
                         }
                     ],
                     "note": "CONFIRMED FROM STATUTE 2026-09-13. Civ. Code 5350(a) reads: \"Notwithstanding any other law, and regardless of whether an association is incorporated or unincorporated, the provisions of Sections 7233 and 7234 of the Corporations Code shall apply to any contract or other transaction authorized, approved, or ratified by the board or a committee of the board.\" This is the same unconditional-import mechanism as Oregon ORS 94.640, but NARROWER: Oregon imports the general director duties including the standard of care, whereas California imports only the interested-director/self-dealing provisions and only for board-authorized transactions. Do not treat the two as equivalent. The mechanism is present in us/or and us/ca and absent in us/nv, us/wa and us/va, so it must be checked per jurisdiction."
+                },
+                {
+                    "key": "nonprofit_corp_general_duties",
+                    "label": "Corporations Code general director standard of care (Section 7231) for incorporated associations",
+                    "match": {
+                        "section_prefixes": [
+                            "7231"
+                        ]
+                    },
+                    "applies_when": "Applies when the association is organized as a nonprofit mutual benefit corporation, which is the great majority of California common interest developments. Unlike the nonprofit_corp overlay above (Sections 7233-7234, which apply regardless of incorporation via Civ. Code Section 5350), this is not a special import from the Davis-Stirling Act - it applies as ordinary corporate law because the association is itself a corporation formed under the Corporations Code. It does not apply to an association confirmed to be genuinely unincorporated.",
+                    "bootstrap_status": "reasoned_not_verified",
+                    "note": "Added 2026-09-17. Two paid bootstrap searches failed to confirm any Civil Code cross-reference importing Section 7231's duty-of-care standard 'regardless of incorporation' - the one candidate found, Civil Code Section 5800, is a volunteer-officer/director tort-liability shield (Chapter 9, \"Insurance and Liability\"), not a duty-of-care import, and its own subsection (f)(2) explicitly disclaims defining or expanding fiduciary duty (\"It is not the intent of the Legislature that these clarifications be construed to expand, or limit, the fiduciary duties owed by the directors or officers.\"), confirmed by directly reading the retrieved section text. Recorded here instead on the more basic ground that an incorporated nonprofit mutual benefit corporation is directly subject to Corporations Code Part 3 (commencing at Section 7110) as its own governing corporate law, independent of Davis-Stirling. This entry has NOT been verified against a source stating that basic proposition explicitly for common interest developments specifically - treat bootstrap_status accordingly and do not upgrade to 'verified' without doing so."
                 }
             ],
             "verified_by": "auto:corroborated",

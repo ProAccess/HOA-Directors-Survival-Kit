@@ -47,7 +47,7 @@ Shared vocabulary is not the only reason a topic appears under several sources. 
 
 This matters when reading a topic list:
 
-1. A source whose citation spans several acts is relevant to the topic for **some** associations, not all of them. It cannot be attributed to a single act, and is reported as ambiguous by the regime coverage report.
+1. A source whose citation spans several acts is relevant to the topic for **some** associations, not all of them, in a jurisdiction that genuinely declares several parallel acts. It is reported as ambiguous by the regime coverage report in that case. It is not automatically a defect, though: a single act can legitimately cover several association types at once (California's Davis-Stirling Act covers condominiums, planned developments, and cooperatives together), so a citation spanning acts is not evidence of a mistake by itself. The free "Check saved sources for problems" check in the Sources tab reports this as an informational note for exactly that reason — see [Technical Guide, section 12.5](Technical_Guide.md).
 2. A citation naming both an association act and the nonprofit corporation act is usually **correct law rather than an error**. Several association acts expressly adopt the corporate standard of care by cross-reference, so the corporate act applies in addition to, not instead of, the association act.
 3. A source can look clean and still be wrong for half the associations in the state, because an unqualified search may silently pick one act without saying so.
 
@@ -117,6 +117,8 @@ Automated source discovery reports one of several outcomes. Three of them need i
 
 A source may also be admitted but marked **partial coverage**, meaning the provision addresses only part of the topic. Such a record carries an explicit review reason and should not be relied on as a complete statement of the duty without a reviewer confirming what it leaves out.
 
+A source can also become **Rejected** without a reviewer clicking anything. The free "Check saved sources for problems" check (a different, separate check from the discovery run described above) can find that a source's own citation is defective — the wrong body of law, or an unsecure or uncodified link. If an AI-search repair is then attempted and confirms no replacement, the source is rejected automatically: it stays on file with its reason recorded, marked Rejected, and can be restored in one click, exactly like a reviewer's own manual reject. See [Technical Guide, section 12.4](Technical_Guide.md) for the full model and why this is not the same as deleting a source.
+
 ## Critical Step: Making Accepted Changes Live
 
 Accepting in the Review modal does not by itself update the file used by `contextTopic()` .
@@ -160,7 +162,7 @@ If desired in the future, stricter source-to-topic constraints can be implemente
 
 Two limits are worth holding in mind when judging a verified source.
 
-1. **Verification proves display, not relevance.** The check answers "is this section actually on this page?" It has never answered "does this section govern this topic?" A real, displayed, correctly cited section can still be the wrong authority for the topic.
+1. **Verification proves display, not relevance, on its own.** The core check answers "is this section actually on this page?" and never answered "does this section govern this topic?" by itself. A newly admitted source now also gets a separate, deterministic reading of the fetched text against the topic (`verify_topic_match` — see [Technical Guide, section 11.11](Technical_Guide.md)), which can downgrade a source to partial coverage when the text plainly does not address the topic. It flags rather than rejects, and it runs only at admission, so a source admitted before it existed carries no verdict either way — absence of the field is not a passing result.
 2. **A passing check may be a partial check.** Verification passes when *any* cited section is found on the page, not all of them. For a citation naming several acts, a pass confirms only one of them. Treat `ok` as "at least one cited section is displayed," not "this citation is fully correct."
 
 The `governs_topic` judgement described above is the gate that addresses the first limit at admission time. It is deliberately separate from the confidence score, which grades whether the citation is correct rather than whether the duty exists; measured on live results, confidence alone caught none of the proposals the model itself reported as non-governing.

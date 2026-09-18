@@ -226,11 +226,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         .lp-status-pill {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 22px;
             padding: 2px 8px;
             border-radius: 10px;
             font-size: 0.78em;
             font-weight: 600;
+            line-height: 1;
+            vertical-align: middle;
             text-transform: uppercase;
         }
 
@@ -286,11 +291,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             align-items: center;
             justify-content: center;
             gap: 4px;
-            min-width: 58px;
-            padding: 2px 8px;
+            min-width: 40px;
+            height: 22px;
+            padding: 2px 6px;
             border-radius: 10px;
             font-size: 0.78em;
             font-weight: 600;
+            line-height: 1;
+            vertical-align: middle;
         }
 
         .lp-health-pill-blocking {
@@ -320,17 +328,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             border: 1px solid #e9ecef;
         }
 
-
-        align-items: center;
-        justify-content: center;
-        min-width: 34px;
-        height: 22px;
-        padding: 2px 8px;
-        border-radius: 999px;
-        color: #fff;
-        font-size: 0.82em;
-        font-weight: 700;
-        line-height: 1;
+        .lp-alignment-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 22px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            color: #fff;
+            font-size: 0.82em;
+            font-weight: 700;
+            line-height: 1;
+            vertical-align: middle;
         }
 
         .lp-alignment-green {
@@ -359,11 +369,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
            Deliberately neutral/muted - a low share is expected for jurisdictions that
            lean on nation/global fallback text, not a defect. */
         .lp-authority-pill {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 22px;
             padding: 2px 7px;
             border-radius: 999px;
             font-size: 0.82em;
             font-weight: 600;
+            line-height: 1;
+            vertical-align: middle;
             background: #eef1f3;
             color: #495057;
             border: 1px solid #dee2e6;
@@ -3542,6 +3557,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<i class="fa ' + icon + '"></i> ' + primaryCount + (hasMore ? '+' : '') + '</span>';
         }
 
+        // Prefers the live health snapshot's date over the row's original load-time value, so
+        // this cell updates the same way the Health pill does the moment a check finishes -
+        // without this, the column only ever reflected what was on file at the last full table
+        // load, never a check just run from the Sources tab.
+        function healthCheckDateHtml(rowDate, health) {
+            const at = (health && health.last_health_check_at) ? health.last_health_check_at : rowDate;
+            return at ? fmtDate(at) : '<span class="text-muted">—</span>';
+        }
+
         // Fetches the passive health snapshot for every row currently on screen, then patches
         // each Health cell in place — never a full table re-render, so an in-progress filter,
         // scroll position, or open tooltip is undone by a slow or failed fetch.
@@ -3562,6 +3586,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             for (const jKey of jurisdictions) {
                 const cell = document.getElementById('health-cell-' + _safeId(jKey) + '-' + layer);
                 if (cell) cell.innerHTML = healthPillHtml(_reviewHealth[jKey]);
+                const checkCell = document.getElementById('healthcheck-cell-' + _safeId(jKey) + '-' + layer);
+                if (checkCell) checkCell.innerHTML = healthCheckDateHtml('', _reviewHealth[jKey]);
             }
         }
 
@@ -3878,11 +3904,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     lead + parts.join('') + '</span>';
             }
 
-            let h = '<table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
+            let h = '<table class="table table-sm table-hover lp-admin-table"><thead class="thead-light">' +
+                '<tr>' +
                 '<th>Jurisdiction</th><th>Layer</th><th>Version</th><th>Last verified</th>' +
                 '<th>Next review</th><th>Days</th><th style="text-align:center">Review <i class="fa fa-info-circle text-muted" title="Review may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th>' +
+                '<th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with a source matched to them. Matching is automatic and not yet reviewed by a person. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Context Entry status, shown as written-here/total. A green check means every topic has text written for this jurisdiction. Inherited topics are complete too: the nation or global guidance already serves them, and writing a local copy would permanently shadow that guidance. Tags show topics that need action: stale (only flagged once Review is Overdue), accepted but not yet written to file, and not generated at any level.">Topics</th>' +
                 '<th style="text-align:center">Health <i class="fa fa-info-circle text-muted" title="Health reports problems already found among this jurisdiction\'s saved sources: broken or unreachable links, un-screened pages, source relevance never verified, or citations spanning more than one governing act. The number is how many sources are affected by the most serious problem found, not how many kinds of problem exist; a + means other, less serious problems exist too (hover the pill for all of them). A checkmark means checked with nothing wrong; a dash means no sources are on file yet, which is not the same thing. It is a snapshot of what the source checks have already recorded, not a live check — use the checker above the table, or the Sources tab, to run them."></i></th>' +
-                '<th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with a source matched to them. Matching is automatic and not yet reviewed by a person. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Context Entry status, shown as written-here/total. A green check means every topic has text written for this jurisdiction. Inherited topics are complete too: the nation or global guidance already serves them, and writing a local copy would permanently shadow that guidance. Tags show topics that need action: stale (only flagged once Review is Overdue), accepted but not yet written to file, and not generated at any level.">Topics</th><th></th></tr></thead><tbody>';
+                '<th style="text-align:center" title="Most recent date \'Check saved sources for problems\' or one of its sub-checks (Screen source pages, Verify All Source Relevance) actually ran for this jurisdiction.">Health Check</th>' +
+                '<th colspan="2" style="text-align:center">Verified By&hellip;</th></tr></thead><tbody>';
             for (const r of filteredRows) {
                 const rowAuthorUid = Number.isFinite(parseInt(r.author_uid, 10)) ? parseInt(r.author_uid, 10) : null;
                 const nonSelfAuthorRow = r.layer === 'author' && rowAuthorUid !== null && rowAuthorUid !== CURRENT_ADMIN_UID;
@@ -3905,15 +3934,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<td>' + (r.days_until_due === null ? '—' : r.days_until_due) + '</td>' +
                     '<td style="text-align:center"><span class="lp-status-pill lp-status-' + r.status + '">' +
                     r.status.replace('_', ' ') + '</span></td>' +
-                    '<td style="text-align:center" id="health-cell-' + _safeId(r.jurisdiction) + '-' + escapeHtml(r.layer) + '">' + healthPillHtml(_reviewHealth[r.jurisdiction]) + '</td>' +
                     '<td style="text-align:center">' + alignmentIndicatorHtml(r) + '</td>' +
                     '<td style="text-align:center">' + authorityIndicatorHtml(r) + '</td>' +
                     '<td>' + readinessIndicatorHtml(r) + '</td>' +
+                    '<td style="text-align:center" id="health-cell-' + _safeId(r.jurisdiction) + '-' + escapeHtml(r.layer) + '">' + healthPillHtml(_reviewHealth[r.jurisdiction]) + '</td>' +
+                    '<td style="text-align:center" id="healthcheck-cell-' + _safeId(r.jurisdiction) + '-' + escapeHtml(r.layer) + '">' + healthCheckDateHtml(r.last_health_check_at, _reviewHealth[r.jurisdiction]) + '</td>' +
                     '<td style="white-space:nowrap">' +
-                    '<button class="btn btn-sm btn-outline-success mr-1" ' +
+                    '<button class="btn btn-sm btn-outline-success" ' +
                     'title="' + escapeHtml(actionTitle) + '" ' + disabledAttr + ' ' +
                     'onclick="markVerified(\'' + r.jurisdiction + '\',\'' + r.layer + '\')">' +
-                    '<i class="fa fa-stamp"></i> Author</button>' +
+                    '<i class="fa fa-stamp"></i> Author</button></td>' +
+                    '<td style="white-space:nowrap">' +
                     '<button class="btn btn-sm btn-outline-primary" ' +
                     'title="' + escapeHtml(nonSelfAuthorRow ? ('Read-only while viewing author ' + rowAuthorUid + ' overrides.') : 'Record an attorney review event in the audit log without changing package files or bumping the package version.') + '" ' + disabledAttr + ' ' +
                     'onclick="openAttorneyReview(\'' + r.jurisdiction + '\',\'' + r.layer +
@@ -5454,19 +5485,49 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // AI — so this sits above the screening steps, which cost time and network.
             const integrityResult = state.integrityResult || null;
             const integrityRunning = !!state.integrityRunning;
+            const integrityCounts = (integrityResult && integrityResult.counts) || {};
+            // Only blocking/review findings make this "Not Healthy" — info-only findings (an
+            // acceptable multi-act citation, etc.) never do, so they can't masquerade as a
+            // problem just by existing. They're still reachable via Details, never hidden.
+            const integrityActionable = Number(integrityCounts.blocking || 0) + Number(integrityCounts.review || 0);
+            const integrityHasDetail = !!integrityResult;
+            const integrityOpenByDefault = integrityActionable > 0;
+            const fullCheckRunning = !!state.fullCheckRunning;
+            // Inferred from whichever sub-check is actually in flight rather than a separately
+            // tracked counter, so the label can't drift out of sync with what is really running.
+            const fullCheckStepLabel = isLinkChecking ? 'Step 1 of 3: screening source pages…' :
+                isRunningAll ? 'Step 2 of 3: verifying source relevance…' :
+                integrityRunning ? 'Step 3 of 3: checking stored records…' :
+                'Starting…';
             h += '<div class="border rounded p-2 mb-2" style="background:#fbf9f4">' +
                 '<div class="d-flex align-items-center flex-wrap" style="gap:8px">' +
-                '<button class="btn btn-sm btn-outline-dark" id="integrity-check-' + safeId + '" ' + (integrityRunning ? 'disabled ' : '') +
-                'title="Look for problems in the source records that are already saved — for example a citation that covers two different acts at once, or a link to a bill rather than the law in force. Reads only what is stored: no searching, no cost, and nothing is changed." ' +
-                'onclick="_runSourceIntegrityCheck(\'' + jKey + '\')">' +
-                (integrityRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Checking…' : '<i class="fa fa-clipboard-list"></i> Check saved sources for problems') + '</button>' +
+                '<button class="btn btn-sm btn-outline-dark" id="integrity-check-' + safeId + '" ' + (fullCheckRunning ? 'disabled ' : '') +
+                'title="Runs all three free checks in sequence — screens each source\'s live page, verifies topic relevance, then checks the stored records for structural problems — and ends with one clear result. No cost, no AI, nothing changed." ' +
+                'onclick="_runFullSourceHealthCheck(\'' + jKey + '\')">' +
+                (fullCheckRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> ' + escapeHtml(fullCheckStepLabel) : '<i class="fa fa-clipboard-list"></i> Check saved sources for problems') + '</button>' +
+                (!fullCheckRunning ? '<span style="font-size:0.82em">' + (integrityResult ? _srcHealthBadge(integrityActionable === 0) : '<span class="text-muted">not checked yet</span>') + '</span>' : '') +
+                (!fullCheckRunning && integrityHasDetail ? _srcDetailToggleLink('integrity-result-' + safeId, integrityOpenByDefault) : '') +
                 '<span class="text-muted" style="font-size:0.82em">Free to run. Nothing is changed or deleted.</span>' +
                 '</div>' +
-                '<div id="integrity-result-' + safeId + '">' + _srcIntegrityHtml(integrityResult, jKey, safeId) + '</div>' +
+                '<div id="full-check-status-' + safeId + '" style="font-size:0.82em;margin-top:4px"></div>' +
+                '<div id="integrity-result-' + safeId + '" style="display:' + (integrityOpenByDefault || !integrityHasDetail ? '' : 'none') + '">' + _srcIntegrityHtml(integrityResult, jKey, safeId) + '</div>' +
                 '</div>';
 
-            h += '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
-                '<div class="text-muted mb-2" style="font-size:0.82em">Screening comes first: relevance is judged from each source page\'s text, so a source whose page no longer shows its cited section produces unreliable topic matches.</div>' +
+            h += '<div class="mb-2">' +
+                '<a href="javascript:void(0)" style="font-size:0.85em" onclick="_srcToggleDetail(\'advanced-checks-' + safeId + '\')">' +
+                '<i class="fa fa-caret-down" id="advanced-checks-' + safeId + '-caret"></i> Run individual checks</a>' +
+                '</div>' +
+                '<div id="advanced-checks-' + safeId + '" style="display:none">' +
+                '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
+                '<div class="text-muted mb-2" style="font-size:0.82em">Surgical re-runs of a single step. "Check saved sources for problems" above already runs all three, in the right order, and reports one result — use these only when you want to redo just one step (for example, re-screening after fixing a flagged link).</div>' +
+
+                // Step 0 — structural check alone.
+                '<div class="d-flex align-items-center flex-wrap" style="gap:8px;margin-bottom:10px">' +
+                '<span class="badge badge-secondary">&#8226;</span>' +
+                '<button class="btn btn-sm btn-outline-dark" title="Just the free, offline structural read — no page fetches. Same result shown above." ' +
+                (integrityRunning ? 'disabled ' : '') + 'onclick="_runSourceIntegrityCheck(\'' + jKey + '\')">' +
+                (integrityRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Checking…' : '<i class="fa fa-clipboard-list"></i> Check saved sources for problems (structural only)') + '</button>' +
+                '</div>' +
 
                 // Step 1 — integrity.
                 '<div class="d-flex align-items-center flex-wrap" style="gap:8px">' +
@@ -5480,13 +5541,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<button class="btn btn-sm btn-outline-danger" id="link-check-stop-' + safeId + '" title="Stop immediately, without waiting for the source currently being checked. You can resume from here later." ' +
                 'style="display:' + (isLinkChecking ? '' : 'none') + '" onclick="_stopCheckSourceLinks(\'' + jKey + '\')"><i class="fa fa-stop"></i> Stop</button>' +
                 (canResumeLinkCheck ? '<button class="btn btn-sm btn-link p-0" style="font-size:0.82em" title="Discard the resume point and screen all sources from the start." onclick="_srcRestartLinkCheck(\'' + jKey + '\')">Start over</button>' : '') +
-                '<span class="text-muted" style="font-size:0.82em">' +
-                (lastScreened ?
-                    (flaggedCount ?
-                        '<span class="text-danger"><strong>✕</strong> ' + flaggedCount + ' failed screening</span> &middot; last screened ' + escapeHtml(fmtDateText(lastScreened) || '') :
-                        '<span class="text-success"><strong>✓</strong> all sources confirmed</span> &middot; last screened ' + escapeHtml(fmtDateText(lastScreened) || '')) :
-                    'not screened yet') +
-                '</span>' +
+                '<span style="font-size:0.82em">' + (lastScreened ? _srcHealthBadge(flaggedCount === 0) : '<span class="text-muted">not screened yet</span>') + '</span>' +
+                (lastScreened ? '<span class="text-muted" style="font-size:0.82em">' +
+                    (flaggedCount ? flaggedCount + ' failed screening &middot; ' : '') +
+                    'last screened ' + escapeHtml(fmtDateText(lastScreened) || '') +
+                    '</span>' : '') +
                 '</div>' +
                 '<div id="link-check-status-' + safeId + '" style="font-size:0.82em;margin-top:4px">' +
                 (canResumeLinkCheck ? '<span class="text-warning"><i class="fa fa-pause-circle"></i> Paused after ' + state.linkCheckPausedAt + ' of ' + sources.length + '. Resume to continue from here.</span>' : '') +
@@ -5500,19 +5559,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<span id="verify-all-status-pane-' + safeId + '" style="font-size:0.82em;text-align:left">' +
                 (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Starting…</span>' : '') +
                 '</span>' +
-                '<span class="text-muted" style="font-size:0.82em">' +
-                (checkedAt ? ('last run ' + fmtDate(checkedAt)) : 'no run yet') +
-                (runStatus ? (' &middot; status: ' + escapeHtml(runStatus)) : '') +
-                (matchedCategory ? (' &middot; matched category: ' + escapeHtml(matchedCategory)) : '') +
-                (totalCount ? (' &middot; ' + pendingCount + ' pending of ' + totalCount) : '') +
-                resumableHint +
-                '</span>' +
+                '<span style="font-size:0.82em">' + (checkedAt ? _srcHealthBadge(flaggedCount === 0) : '<span class="text-muted">no run yet</span>') + '</span>' +
+                (checkedAt ? '<span class="text-muted" style="font-size:0.82em">' +
+                    (flaggedCount ? flaggedCount + ' failed screening — resolve before relying on this &middot; ' : '') +
+                    'last run ' + fmtDate(checkedAt) +
+                    (runStatus ? (' &middot; status: ' + escapeHtml(runStatus)) : '') +
+                    (matchedCategory ? (' &middot; matched category: ' + escapeHtml(matchedCategory)) : '') +
+                    (totalCount ? (' &middot; ' + pendingCount + ' pending of ' + totalCount) : '') +
+                    resumableHint +
+                    '</span>' : '') +
                 '</div>' +
 
-                (flaggedCount ? '<div class="text-danger mt-2" style="font-size:0.82em;font-weight:600">' + flaggedCount + ' source' + (flaggedCount === 1 ? '' : 's') + ' failed screening. Resolve or remove them below before relying on a relevance run.</div>' : '') +
                 '<div class="text-muted" style="font-size:0.82em;margin-top:6px">Reviewing and approving AI-generated language now happens in the <strong>Topics</strong> tab. Use "Generate Jurisdiction-aligned Language" there once relevant sources are identified here.</div>' +
                 '</div>' +
-                '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Verification in progress…</span>' : '') + '</div>';
+                '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Verification in progress…</span>' : '') + '</div>' +
+                '</div>';
 
             // Derived live from current sources, not a frozen snapshot from when screening
             // finished — otherwise deleting or editing a flagged source afterward leaves this
@@ -6058,6 +6119,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             await _srcPersist(proposal.jurisdiction);
             _returnFromSourceReview();
             return false;
+        }
+
+        // Same one-click restore as _restoreAcceptedSource(), reachable from the "Check saved
+        // sources for problems" panel directly instead of requiring the operator to already
+        // know that opening Review on that specific source card reveals a Restore button.
+        async function _srcRestoreRejected(jKey, index) {
+            const state = _srcAccordionState[jKey];
+            const source = state && Array.isArray(state.sources) ? state.sources[index] : null;
+            if (!source) return;
+            source.admission_status = 'admitted';
+            await _srcPersist(jKey);
         }
 
         async function _saveAcceptedSourceReview() {
@@ -8199,6 +8271,34 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // rather than going silent for a whole batch at a time. Pause finishes the in-flight
         // request then stops (graceful checkpoint); Stop aborts it immediately. Both leave
         // linkCheckPausedAt set so the same "Resume" affordance covers either case.
+        // Single, unambiguous answer every health-check button gives immediately: green
+        // "Healthy" or red "Not Healthy". Informational notes that don't require action (an
+        // acceptable citation spanning two acts, a run's timestamp, etc.) are never allowed to
+        // compete with that answer — they live behind the "Details" toggle below instead.
+        function _srcHealthBadge(healthy) {
+            return healthy ?
+                '<span class="text-success"><strong>&#10003;</strong> Healthy</span>' :
+                '<span class="text-danger"><strong>&#10007;</strong> Not Healthy</span>';
+        }
+
+        // Shows/hides a details region and flips its caret. Used by every check button so
+        // "how do I see more" works the same way everywhere.
+        function _srcToggleDetail(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const caret = document.getElementById(id + '-caret');
+            const showing = el.style.display === 'none';
+            el.style.display = showing ? '' : 'none';
+            if (caret) caret.className = 'fa ' + (showing ? 'fa-caret-up' : 'fa-caret-down');
+        }
+
+        // A link/caret next to the badge that reveals further-detail markup already rendered
+        // (but hidden) in the page — nothing is fetched on click.
+        function _srcDetailToggleLink(targetId, openByDefault) {
+            return '<a href="javascript:void(0)" style="font-size:0.82em" onclick="_srcToggleDetail(\'' + targetId + '\')">' +
+                '<i class="fa ' + (openByDefault ? 'fa-caret-up' : 'fa-caret-down') + '" id="' + targetId + '-caret"></i> Details</a>';
+        }
+
         // Renders the saved-source problem report. Kept separate from the button markup so the
         // result pane can be refreshed on its own without re-rendering the whole jurisdiction.
         function _srcIntegrityHtml(result, jKey, safeId) {
@@ -8206,8 +8306,26 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const counts = result.counts || {};
             const groups = result.groups || [];
             const deferredGroups = result.deferred_groups || [];
+            // A rejected source is a resolved decision, not a live integrity finding, so it
+            // never appears in groups/deferredGroups above - but that also meant there was no
+            // way to see or undo one from this panel at all. "You can restore it at any time"
+            // (below) was true only if the operator already knew to open Review on that exact
+            // source card; this makes it reachable from the button that surfaced the problem.
+            const rejectedEntries = (((_srcAccordionState[jKey] || {}).sources) || [])
+                .map((s, i) => ({
+                    s,
+                    i
+                }))
+                .filter(x => String((x.s || {}).admission_status || '') === 'rejected');
+            const rejectedHtml = rejectedEntries.length ? ('<div class="mt-2 mb-1">' +
+                '<span class="badge badge-danger">Rejected</span> <strong>' + rejectedEntries.length + ' source(s)</strong> currently rejected - not used as authority, kept on file, restorable in one click.' +
+                rejectedEntries.map(x => '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(_srcTruncate(String(x.s.citation || ''), 90)) +
+                    ' <button type="button" class="btn btn-link p-0 align-baseline" style="font-size:1em" onclick="_srcJumpToSource(\'' + jKey + '\', ' + x.i + ')">Show me</button>' +
+                    ' <button type="button" class="btn btn-sm btn-outline-success py-0 px-1 ml-1" style="font-size:0.85em" onclick="_srcRestoreRejected(\'' + jKey + '\', ' + x.i + ')"><i class="fa fa-undo"></i> Restore</button>' +
+                    '</div>').join('') +
+                '</div>') : '';
             if (!groups.length && !deferredGroups.length) {
-                return '<div class="mt-2 text-success" style="font-size:0.85em"><strong>✓</strong> No problems found in the saved sources.</div>';
+                return '<div class="mt-2 text-success" style="font-size:0.85em"><strong>✓</strong> No problems found in the saved sources.</div>' + rejectedHtml;
             }
 
             let out = '<div class="mt-2" style="font-size:0.85em">';
@@ -8221,17 +8339,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ((counts.blocking || 0) > 0 ? '<span class="text-danger">' + counts.blocking + ' should not be relied on yet.</span> ' : '') +
                 ((counts.review || 0) > 0 ? '<span class="text-warning">' + counts.review + ' need a look.</span> ' : '') +
                 ((counts.info || 0) > 0 ? '<span class="text-muted">' + counts.info + ' noted for information.</span>' : '') +
-                '</div>';
+                '</div>' + rejectedHtml;
 
             // An unconfirmed state can repair nothing, so the report would otherwise be a list
             // of problems with no action attached to any of them.
             if (result.acts_confirmed === false && jKey) {
+                // Whether this is worth flagging as unhealthy depends entirely on whether
+                // anything currently on file is actually blocked by it. If every finding that
+                // would need it is already in the deferred bucket below (or none exist), telling
+                // the operator "Not Healthy" here would contradict the "Healthy" verdict this
+                // same report just gave above it.
+                const actsActionable = problemKinds > 0;
                 // Without this, the panel invites the same paid search again immediately after
                 // it already ran and failed - measured on us/al, where the last attempt is on
                 // record from earlier the same day but nothing here disclosed it.
                 const lastSearch = result.acts_last_search ? fmtDateText(result.acts_last_search) : '';
-                out += '<div class="border-left pl-2 mb-2" style="border-left-width:3px !important;border-left-color:#999 !important">' +
-                    '<div><strong>This state\'s governing acts have not been confirmed.</strong></div>' +
+                out += '<div class="border-left pl-2 mb-2" style="border-left-width:3px !important;border-left-color:' + (actsActionable ? '#dc3545' : '#999') + ' !important">' +
+                    '<div>' + (actsActionable ? _srcHealthBadge(false) : '<span class="badge badge-secondary">For information</span>') + ' <strong>This state\'s governing acts have not been confirmed.</strong></div>' +
                     '<div class="text-muted">Until they are, a search cannot tell one act from another, so the repairs below stay unavailable.</div>' +
                     (lastSearch ?
                         '<div class="text-muted" style="font-size:0.95em">A search already ran on ' + escapeHtml(lastSearch) + ' and could not confirm the acts. Running it again is unlikely to find something new unless the source material has changed.</div>' : '') +
@@ -8363,14 +8487,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // Repairs one subject per request: a group can be dozens of paid searches, and a single
         // long request would risk timing out with no feedback and no record of what was done.
-        async function _runSourceIntegrityRepair(jKey, groupIndex) {            const layer = document.getElementById('sourcesLayer').value;
+        async function _runSourceIntegrityRepair(jKey, groupIndex) {
+            const layer = document.getElementById('sourcesLayer').value;
             const safeId = _safeId(jKey);
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             const group = ((state.integrityResult || {}).groups || [])[groupIndex];
-            if (!group || state.integrityRepairRunning) return;
+            const status = document.getElementById('integrity-repair-status-' + safeId + '-' + groupIndex);
+            // A lookup miss previously returned here with zero feedback - indistinguishable
+            // from the button doing nothing at all. Report it instead of failing silently.
+            if (!group || !Array.isArray(group.topics) || !group.topics.length) {
+                if (status) status.innerHTML = '<span class="text-danger">This group is no longer current - run "Check saved sources for problems" again and retry from the fresh result.</span>';
+                return;
+            }
+            if (state.integrityRepairRunning) return;
 
-            const topics = Array.isArray(group.topics) ? group.topics : [];
-            if (!topics.length) return;
+            const topics = group.topics;
 
             // The number that matters is searches, not subjects: each subject is searched once
             // per governing act, so a modest-looking list can be three times the spend.
@@ -8380,15 +8511,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 'once for each of the ' + passes + ' acts governing ' + place + ' — about ' + (topics.length * passes) + ' searches' :
                 'about ' + topics.length + ' searches';
 
-            if (!confirm('Repair ' + topics.length + ' subject(s) for ' + place + ' using AI?\n\n' +
-                    'AI will search official sources again for each subject, ' + scale + '. They are paid searches and this takes a while.\n\n' +
+            // A native confirm() here previously failed silently in embedded/webview browser
+            // contexts that block synchronous dialogs - exactly the app's own custom modal
+            // (already used by Verify All Sources) exists to avoid.
+            const proceed = await _showVerificationWarningDialog({
+                title: 'Repair ' + topics.length + ' Subject(s) Using AI',
+                message: 'AI will search official sources again for each subject for ' + place + ', ' + scale + '. They are paid searches and this takes a while.\n\n' +
                     'If a replacement is confirmed on an official page, it is added. If nothing is confirmed and a source\'s own citation could not be validated, that source is rejected rather than left standing as authority.\n\n' +
-                    'Nothing is deleted: a rejected source stays on file, marked Rejected, and can be restored.\n\n' +
-                    'Continue?')) return;
+                    'Nothing is deleted: a rejected source stays on file, marked Rejected, and can be restored.',
+            });
+            if (!proceed) return;
 
             state.integrityRepairRunning = true;
             const btn = document.getElementById('integrity-repair-' + safeId + '-' + groupIndex);
-            const status = document.getElementById('integrity-repair-status-' + safeId + '-' + groupIndex);
             if (btn) btn.disabled = true;
 
             let replaced = 0;
@@ -8478,8 +8613,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     search: withSearch ? 1 : 0,
                     progress_id: progressId
                 });
-                let html = '<div class="' + (r && r.confirmed ? 'text-success' : 'text-muted') + '">' +
-                    escapeHtml(String((r && r.message) || '')) + '</div>';
+                const confirmed = !!(r && r.confirmed);
+                // Mirrors the same report's own top-level verdict: if nothing on file is
+                // actually blocked on acts confirmation right now (everything blocked is
+                // already in the deferred bucket, or nothing is blocked at all), telling the
+                // operator "Not Healthy" here would contradict the "Healthy" badge they just
+                // saw above — so this only turns red when it is genuinely consequential.
+                const priorCounts = (state.integrityResult && state.integrityResult.counts) || {};
+                const actsActionable = Number(priorCounts.blocking || 0) + Number(priorCounts.review || 0) > 0;
+                const statusBadge = confirmed ? _srcHealthBadge(true) : (actsActionable ? _srcHealthBadge(false) : '<span class="badge badge-secondary">For information</span>');
+                let html = '<div>' + statusBadge + ' ' + escapeHtml(String((r && r.message) || '')) + '</div>';
                 ((r && r.reasons) || []).forEach(function(reason) {
                     html += '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(String(reason)) + '</div>';
                 });
@@ -8490,16 +8633,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<pre style="white-space:pre-wrap;font-size:0.82em;background:#f8f9fa;border:1px solid #e2e2e2;border-radius:4px;padding:8px;margin-top:4px;max-height:320px;overflow:auto">' +
                         escapeHtml(String(r.search_log)) + '</pre></details>';
                 }
-                if (r && !r.confirmed && !withSearch) {
+                if (!confirmed && !withSearch) {
                     html += '<div class="mt-1"><button type="button" class="btn btn-sm btn-outline-primary" ' +
                         'onclick="_runConfirmJurisdictionActs(\'' + jKey + '\', true)">' +
                         '<i class="fa fa-search"></i> Search official sources for the missing proof</button></div>';
+                } else if (!confirmed && withSearch) {
+                    // The honest answer is "nothing left to click," not silence — silence reads
+                    // as a bug, an explicit dead end reads as a completed diagnosis.
+                    html += '<div class="text-muted mt-1" style="font-size:0.95em">No further automated step is available right now. This will only change if the underlying source material changes — revisit later if the law is amended.</div>';
                 }
                 if (status) status.innerHTML = html;
                 if (r && r.confirmed) _runSourceIntegrityCheck(jKey);
             } catch (e) {
                 if (status) {
-                    status.innerHTML = '<div class="text-danger">The acts could not be confirmed: ' +
+                    status.innerHTML = '<div>' + _srcHealthBadge(false) + ' The acts could not be confirmed: ' +
                         escapeHtml(String((e && e.message) || e)) + '</div>';
                 }
             } finally {
@@ -8539,8 +8686,79 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     btn.disabled = false;
                     btn.innerHTML = '<i class="fa fa-clipboard-list"></i> Check saved sources for problems';
                 }
+                // Without this, the Review Status table's Health pill for this jurisdiction
+                // keeps showing whatever it said before this check ran, since that table is a
+                // separate view with its own cached snapshot — it never watches this accordion.
+                _loadJurisdictionHealth([{
+                    jurisdiction: jKey
+                }]);
             }
         }
+
+        // The single "Check saved sources for problems" button an admin actually clicks: runs
+        // all three free checks in the order each one needs fresh data from the last (screen
+        // pages, then judge relevance from that page text, then read the stored records last so
+        // its report reflects what the first two steps just found) and ends in one verdict,
+        // instead of three separately-timestamped partial answers.
+        async function _runFullSourceHealthCheck(jKey) {
+            const safeId = _safeId(jKey);
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            if (state.fullCheckRunning) return;
+            if (!Array.isArray(state.sources) || !state.sources.length) {
+                await _loadJurisdictionSources(jKey);
+            }
+            if (!Array.isArray(state.sources) || !state.sources.length) {
+                alert('No sources are configured for ' + jKey + ' in this level. Add at least one source before running a health check.');
+                return;
+            }
+            state.fullCheckRunning = true;
+            _renderJurisdictionBody(jKey);
+
+            // The three sub-checks already write their own rich, live progress into their
+            // (now-collapsed) advanced-section status elements — mirroring that text here
+            // instead of recomputing it keeps this line accurate for free and avoids two
+            // progress-reporting code paths drifting apart.
+            const mirrorStatus = () => {
+                const target = document.getElementById('full-check-status-' + safeId);
+                if (!target) return;
+                if (state.linkCheckRunning) {
+                    const src = document.getElementById('link-check-status-' + safeId);
+                    target.innerHTML = (src && src.innerHTML.trim()) ? src.innerHTML :
+                        '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Screening source pages…</span>';
+                } else if (_isCheckRunningAll(jKey)) {
+                    const src = document.getElementById('verify-status-' + safeId) || document.getElementById('verify-all-status-pane-' + safeId);
+                    target.innerHTML = (src && src.innerHTML.trim()) ? src.innerHTML :
+                        '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Verifying source relevance…</span>';
+                } else if (state.integrityRunning) {
+                    target.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Reading the stored records…</span>';
+                } else {
+                    target.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Starting…</span>';
+                }
+            };
+            mirrorStatus();
+            const mirrorTimer = setInterval(mirrorStatus, 400);
+
+            try {
+                await _runCheckSourceLinks(jKey);
+                await _runJurisdictionCheck(jKey, {
+                    skipConfirm: true,
+                    suppressAlert: true
+                });
+                await _runSourceIntegrityCheck(jKey);
+            } catch (e) {
+                const btn = document.getElementById('integrity-check-' + safeId);
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa fa-clipboard-list"></i> Check saved sources for problems';
+                }
+                alert('The combined health check could not finish: ' + escapeHtml(String((e && e.message) || e)));
+            } finally {
+                clearInterval(mirrorTimer);
+                state.fullCheckRunning = false;
+                _renderJurisdictionBody(jKey);
+            }
+        }
+
 
         async function _runCheckSourceLinks(jKey, options = {}) {
             const layer = document.getElementById('sourcesLayer').value;
@@ -8668,6 +8886,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 state.linkCheckPauseRequested = false;
                 delete _linkCheckAbortControllers[jKey];
                 _renderJurisdictionBody(jKey);
+                _loadJurisdictionHealth([{
+                    jurisdiction: jKey
+                }]);
             }
         }
 
@@ -8906,6 +9127,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 clearInterval(progressWatchdogId);
                 delete _checkAbortControllers[jKey];
                 _setCheckRunning(jKey, false);
+                _loadJurisdictionHealth([{
+                    jurisdiction: jKey
+                }]);
                 if (postRunMessage && !suppressAlert) {
                     alert(postRunMessage);
                 }
@@ -9097,13 +9321,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const r = await call('runSourceValidityCheck', payload, {
                     signal: controller.signal
                 });
-                // processed_count is the scoped count of distinct synthesized topics for THIS
-                // request (see countDistinctSynthesizedTopics scope filters server-side);
-                // record_count is the run's total record count including preserved evidence-stage
-                // records from other scopes/passes, which would misreport "N synthesis records"
-                // when N is actually mostly or entirely leftover evidence.
+                // processed_count is the run's total record count, including preserved
+                // evidence/synthesis records carried over from OTHER scopes/passes - it is
+                // NOT how many records this request actually produced. distinct_topic_count is
+                // the scoped count for THIS request's category/topic_key filter and is the only
+                // one safe to show. Using `||` here previously treated a real "0 generated" as
+                // falsy and silently substituted the unrelated total (once producing a message
+                // claiming "560 ready for review" for a request that generated nothing) -
+                // checking for undefined/null instead lets 0 mean exactly what it says.
                 const rawCount = Number(r && r.processed_count || 0);
-                const distinctCount = Number(r && r.distinct_topic_count || rawCount);
+                const hasScopedCount = !!(r && r.distinct_topic_count !== undefined && r.distinct_topic_count !== null);
+                const distinctCount = hasScopedCount ? Number(r.distinct_topic_count) : rawCount;
                 const count = distinctCount;
                 console.log('[synthesis] response for', jKey, '-> processed_count:', rawCount, 'distinct_topic_count:', distinctCount, 'raw:', r);
                 const safeId = _safeId(jKey);
@@ -9113,9 +9341,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     _loadJurisdictionSources(jKey).then(() => _loadCheckResults(jKey, false)),
                 ]);
                 if (statusEl) statusEl.innerHTML = '';
-                postRunMessage = 'Synthesis pass complete for ' + scopeSummary + '. ' + count + ' topic-level synthesis record(s) ready for review.';
+                const skippedTopics = Array.isArray(r && r.skipped_topics) ? r.skipped_topics : [];
+                const noAuthorityTopics = skippedTopics.filter(t => t && (t.reason_code === 'no_authority_found' || t.reason_code === 'topic_not_governed'));
+                const noSourceTopics = skippedTopics.filter(t => t && t.reason_code === 'no_local_source');
+                if (count > 0) {
+                    postRunMessage = 'Synthesis pass complete for ' + scopeSummary + '. ' + count + ' topic-level synthesis record(s) ready for review.';
+                } else if (noAuthorityTopics.length > 0 || noSourceTopics.length > 0) {
+                    const parts = [];
+                    if (noAuthorityTopics.length > 0) {
+                        parts.push('No synthesis record(s) were generated for the following ' + noAuthorityTopics.length + ' topic(s) because no state-level law on this for ' + jKey + ' was found: ' +
+                            noAuthorityTopics.map(t => t.topic_key).join(', ') + '. General/default guidance for these topics will be used instead.');
+                    }
+                    if (noSourceTopics.length > 0) {
+                        parts.push('No synthesis record(s) were generated for the following ' + noSourceTopics.length + ' topic(s) because no source has been registered yet: ' +
+                            noSourceTopics.map(t => t.topic_key).join(', ') + '. Run "Search for Official Sources" for these topics, then generate again.');
+                    }
+                    postRunMessage = parts.join('\n\n');
+                } else {
+                    postRunMessage = 'Synthesis pass finished for ' + scopeSummary + ', but created no synthesis record(s) - nothing was generated. Open "View Language Review" or the Audit Log for this jurisdiction to see why (for example: text already meets guidance, or a source is missing or unverified for this topic).';
+                }
                 _ecSetSynthesisOutcome(jKey, {
-                    ok: true,
+                    ok: count > 0,
                     generatedCount: count,
                     reasonCode: r && r.cached ? 'cached_result' : (count === 0 ? 'no_records_created' : 'generated'),
                     severity: count === 0 ? 'warning' : 'info',
@@ -9132,19 +9378,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     postRunMessage += '\n\nUpdate note: Update System Records completed' + stampText +
                         ' and created ' + created + ' Context Entry scaffold file(s).';
                     _lastSystemRecordsUpdateSummary.notedInSynthesisAlert = true;
-                }
-
-                if (count === 0) {
-                    postRunMessage += '\n\nNo synthesis records were created for this scope. ' +
-                        'Most often this means there is still no resolvable Context Entry file at this level/fallback chain, ' +
-                        'or no sources are configured for this jurisdiction and layer.';
-                    _ecSetSynthesisOutcome(jKey, {
-                        ok: false,
-                        generatedCount: 0,
-                        reasonCode: 'no_records_created',
-                        severity: 'warning',
-                        message: postRunMessage,
-                    });
                 }
             } catch (e) {
                 if (String(e && e.name || '') === 'AbortError') {

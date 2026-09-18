@@ -808,6 +808,16 @@ function sourceExtractPrimarySectionToken(string $citation): string
     if (preg_match('/§\s*([0-9][0-9A-Za-z.\-]*)/u', $primary, $m)) {
         return trim($m[1]);
     }
+    // Not every jurisdiction marks its section number with "§" - Alaska Statutes citations
+    // read "AS 34.08.470", no section sign at all. Confirmed 2026-09-17: a citation whose
+    // *second* clause used "see also" fetched correctly, but its sibling using a plain ";"
+    // separator and no "§" returned '' here and fell straight to the generic scrape, which
+    // Alaska's client-rendered page can never satisfy (see sourceContentFetchers()). Same
+    // numeric pattern extractCitedSectionTokens() already uses, so both agree on what a
+    // "section number" looks like.
+    if (preg_match('/\b\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+\b|\b\d{3,6}[A-Za-z]?\b/', $primary, $m)) {
+        return trim($m[0]);
+    }
     return '';
 }
 
@@ -4694,6 +4704,26 @@ function loadCheckRun(string $jKey, string $layer): array
     return $data;
 }
 
+// Most recent date any of the free source checks actually ran for this jurisdiction:
+// per-source screening (link_checked_at) and the relevance run (checkRun.checked_at). The
+// structural check ("Check saved sources for problems") has no run date of its own to
+// include - it is stateless, recomputed fresh from what is on file every time - so this is
+// the most recent of its two sub-checks, which is what the Review table's "Health Check"
+// column actually shows.
+function jurisdictionLastHealthCheckAt(string $jKey, string $layer, array $rules): string
+{
+    $dates = [];
+    foreach ((array)($rules['sources'] ?? []) as $source) {
+        $at = trim((string)($source['link_checked_at'] ?? ''));
+        if ($at !== '') $dates[] = $at;
+    }
+    $checkedAt = trim((string)(loadCheckRun($jKey, $layer)['checked_at'] ?? ''));
+    if ($checkedAt !== '') $dates[] = $checkedAt;
+    if (!$dates) return '';
+    sort($dates);
+    return (string)end($dates);
+}
+
 function saveCheckRun(string $jKey, string $layer, array $run): void
 {
     $path = aiChecksFile($jKey, $layer);
@@ -5480,10 +5510,11 @@ function effectiveRulesLastVerified(array $rules): string
 // Add one entry per site here whenever this is discovered — do NOT scatter one-off
 // host checks elsewhere in this file.
 //
-// Each entry matches by exact host + path (case-sensitive path, no existing query
-// string on the source's URL), and `fetch($citation): string` must return the
+// Each entry matches by host + path prefix (case-sensitive path, no existing query
+// string on the source's URL), and `fetch($citation, $url): string` must return the
 // section's plain-text content, or '' if it cannot (falls back to the generic
-// HTML-scrape-and-anchor path unchanged).
+// HTML-scrape-and-anchor path unchanged). $url is the original stored URL, for a
+// fetcher (like Texas's) that needs to rewrite it rather than build a fixed API call.
 //
 // CAVEAT: like URL specializers, these are tied to a specific site's current API
 // shape (endpoint, query, field names) and can go stale if the site redeploys with a
@@ -5501,9 +5532,42 @@ function sourceContentFetchers(): array
             'jurisdiction' => 'us/al',
             'host' => 'alison.legislature.state.al.us',
             'path' => '/code-of-alabama',
-            'fetch' => static function (string $citation): string {
+            'fetch' => static function (string $citation, string $url = ''): string {
                 $section = sourceExtractPrimarySectionToken($citation);
                 return $section !== '' ? fetchAlabamaCodeOfAlabamaSectionText($section) : '';
+            },
+        ],
+        // Alaska — akleg.gov statutes viewer. Added 2026-09-17: the citation-facing URL
+        // uses a URL FRAGMENT ("statutes.asp#34.08.590"), which is never sent to the
+        // server at all, so a plain fetch of that URL always returns the same empty
+        // #content shell regardless of which section was cited - confirmed false
+        // "section missing" screening failures on genuinely correct citations. The
+        // page's own /scripts/statutes.js populates #content client-side via
+        // statutes.asp?type=xRef&sec=<section>, which returns the section's HTML
+        // directly over a plain GET; found by reading that script.
+        [
+            'jurisdiction' => 'us/ak',
+            'host' => 'www.akleg.gov',
+            'path' => '/basis/statutes.asp',
+            'fetch' => static function (string $citation, string $url = ''): string {
+                $section = sourceExtractPrimarySectionToken($citation);
+                return $section !== '' ? fetchAlaskaStatutesSectionText($section) : '';
+            },
+        ],
+        // Texas — statutes.capitol.texas.gov. Added 2026-09-17: the site was rebuilt as a
+        // client-side Angular app; every /Docs/... citation URL now returns the same empty
+        // app shell to a plain fetch regardless of chapter, confirmed false "unreachable"
+        // screening failures on genuinely correct citations. Found by recording the app's own
+        // network calls in a real browser: it resolves the visible URL via
+        // tcss.legis.texas.gov/api/QuickSearch/GetDocLink/..., then fetches the raw legacy
+        // chapter HTML from tcss.legis.texas.gov/resources/{same path}, a separate
+        // non-Angular host that answers a plain GET with the real statute text.
+        [
+            'jurisdiction' => 'us/tx',
+            'host' => 'statutes.capitol.texas.gov',
+            'path' => '/Docs/',
+            'fetch' => static function (string $citation, string $url = ''): string {
+                return fetchTexasStatutesSectionText($url, $citation);
             },
         ],
     ];
@@ -5526,7 +5590,11 @@ function sourceUrlUsesSpecializedContentFetcher(string $url): bool
     $path = rtrim((string)($parsed['path'] ?? ''), '/');
 
     foreach (sourceContentFetchers() as $fetcher) {
-        if ($host === strtolower((string)($fetcher['host'] ?? '')) && $path === rtrim((string)($fetcher['path'] ?? ''), '/')) {
+        if ($host !== strtolower((string)($fetcher['host'] ?? ''))) continue;
+        // Prefix, not exact match: Alabama/Alaska each have one fixed page (so a prefix
+        // reduces to the same exact match), but Texas has one distinct path per chapter
+        // under /Docs/, and a single entry needs to cover all of them.
+        if (str_starts_with($path . '/', rtrim((string)($fetcher['path'] ?? ''), '/') . '/')) {
             return true;
         }
     }
@@ -5544,12 +5612,13 @@ function fetchSpecializedSourceContent(string $url, string $citation): string
 
     foreach (sourceContentFetchers() as $fetcher) {
         if ($host !== strtolower((string)($fetcher['host'] ?? ''))) continue;
-        if ($path !== rtrim((string)($fetcher['path'] ?? ''), '/')) continue;
+        if (!str_starts_with($path . '/', rtrim((string)($fetcher['path'] ?? ''), '/') . '/')) continue;
         $fn = $fetcher['fetch'] ?? null;
         if (!is_callable($fn)) continue;
-        $text = trim((string)$fn($citation));
+        $text = trim((string)$fn($citation, $url));
         if ($text !== '') return $text;
     }
+
 
     return '';
 }
@@ -5590,6 +5659,63 @@ function fetchAlabamaCodeOfAlabamaSectionText(string $displayId): string
     $text = trim((string)preg_replace('/\s*\n\s*/', "\n", (string)$text));
 
     return $title !== '' ? ($title . "\n" . $text) : $text;
+}
+
+/**
+ * Alaska Statutes viewer's own AJAX call (statutes.asp?type=xRef&sec=), reverse-engineered
+ * from /scripts/statutes.js. Returns the requested section's HTML fragment directly, unlike
+ * the citation-facing statutes.asp#<section> URL, whose fragment never reaches the server.
+ */
+function fetchAlaskaStatutesSectionText(string $section): string
+{
+    $url = 'https://www.akleg.gov/basis/statutes.asp?type=xRef&sec=' . rawurlencode($section);
+    $context = stream_context_create([
+        'http' => [
+            'method' => 'GET',
+            'header' => "User-Agent: HOA-Directors-Survival-Kit/1.0\r\n",
+            'timeout' => 8,
+            'ignore_errors' => true,
+        ],
+    ]);
+
+    $raw = @file_get_contents($url, false, $context);
+    if ($raw === false || trim((string)$raw) === '') return '';
+
+    $text = strip_tags($raw);
+    $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = preg_replace('/[ \t]+/', ' ', $text);
+    $text = trim((string)preg_replace('/\s*\n\s*/', "\n", (string)$text));
+
+    return $text;
+}
+
+/**
+ * Texas's statutes.capitol.texas.gov serves its citation-facing /Docs/{code}/htm/{file}.htm
+ * URL as an Angular app shell with no statute text anywhere in the plain HTML, regardless of
+ * chapter - the app fetches the real text client-side from a completely different host.
+ * Found by recording the app's own network calls in a real browser: it resolves the visible
+ * URL via tcss.legis.texas.gov/api/QuickSearch/GetDocLink/..., then fetches the raw legacy
+ * chapter HTML from tcss.legis.texas.gov/resources/{same path} - a separate, non-Angular host
+ * that answers a plain GET with the real statute text. That resource is a whole CHAPTER (every
+ * section in it), so this narrows to just the cited section(s) with the same DOM/text
+ * extraction the generic path uses, rather than handing the AI an entire chapter as "the"
+ * excerpt.
+ */
+function fetchTexasStatutesSectionText(string $url, string $citation): string
+{
+    $parsed = parse_url(trim($url));
+    if (!is_array($parsed) || empty($parsed['path'])) return '';
+    if (!preg_match('#^/Docs/(.+)$#i', (string)$parsed['path'], $m)) return '';
+
+    $document = fetchUrlDocument('https://tcss.legis.texas.gov/resources/' . $m[1], 12);
+    if (empty($document['ok']) || trim((string)($document['text'] ?? '')) === '') return '';
+
+    $tokens = extractCitedSectionTokens($citation);
+    if (empty($tokens)) return (string)$document['text'];
+
+    $foundTokens = [];
+    $excerpts = extractCitedSectionExcerpts((string)($document['html'] ?? ''), (string)$document['text'], $tokens, 4000, $foundTokens);
+    return $excerpts ? implode("\n\n", $excerpts) : (string)$document['text'];
 }
 
 // ============================================================================
@@ -7237,6 +7363,8 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
 
     $aborted = false;
     $eligibleTotal = 0;
+    $skippedTopics = [];
+    $topicStatuses = is_array($rules['topic_status'] ?? null) ? $rules['topic_status'] : [];
 
     // Topics this jurisdiction has authority of its own for. Soft-rejected records are
     // excluded so an unlinked source cannot keep a topic looking grounded.
@@ -7424,8 +7552,17 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         // it and leave the resolver to do its job. A jurisdiction that later gains a source for
         // this topic passes this gate and gets its own entry then.
         $resolvedFromParentTier = !str_contains($fullPath, '/jurisdictions/' . $jKey . '/');
-        $hasLocalAuthority = isset($topicsWithLocalAuthority[strtolower(trim((string)($item['topic_key'] ?? '')))]);
+        $itemTopicKey = strtolower(trim((string)($item['topic_key'] ?? '')));
+        $hasLocalAuthority = isset($topicsWithLocalAuthority[$itemTopicKey]);
         if ($resolvedFromParentTier && !$hasLocalAuthority) {
+            $topicStatus = is_array($topicStatuses[$itemTopicKey] ?? null) ? $topicStatuses[$itemTopicKey] : [];
+            $statusCode = (string)($topicStatus['status'] ?? '');
+            $skippedTopics[] = [
+                'topic_key' => (string)($item['topic_key'] ?? ''),
+                'reason_code' => in_array($statusCode, ['no_authority_found', 'topic_not_governed'], true) ? $statusCode : 'no_local_source',
+                'detail' => (string)($topicStatus['detail'] ?? ''),
+                'checked_at' => (string)($topicStatus['checked_at'] ?? ''),
+            ];
             continue;
         }
 
@@ -7543,6 +7680,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         'aborted' => $aborted,
         'processed_count' => count($records),
         'total_count' => $eligibleTotal,
+        'skipped_topics' => $skippedTopics,
     ];
 }
 
@@ -8707,6 +8845,7 @@ switch ($action) {
             }
             $totalCount = 0;
             $aborted = false;
+            $skippedTopicsAll = [];
             $runSeed = $existingRun;
             $runSeed['records'] = $records;
             foreach ($sourceIndexesToRun as $sourceIndexToRun) {
@@ -8731,6 +8870,9 @@ switch ($action) {
                     );
                     $records = $result['records'] ?? $records;
                     $totalCount += (int)($result['total_count'] ?? 0);
+                    foreach ((array)($result['skipped_topics'] ?? []) as $skippedTopic) {
+                        $skippedTopicsAll[] = $skippedTopic;
+                    }
                     if (!empty($result['aborted'])) {
                         $aborted = true;
                         break 2;
@@ -8825,6 +8967,7 @@ switch ($action) {
                 'total_count' => $sourceRecordCount,
                 'resumed' => $resuming,
                 'stamped_sources' => $stamped,
+                'skipped_topics' => $skippedTopicsAll,
             ]);
         }
 
@@ -10685,6 +10828,7 @@ switch ($action) {
                         'source_count'        => is_array($rules['sources'] ?? null) ? count($rules['sources']) : 0,
                         'topic_count'         => $topicCount,
                         'author_uid'          => null,
+                        'last_health_check_at' => $hasRules ? jurisdictionLastHealthCheckAt($jKey, $layer, $rules) : '',
                     ], $readiness);
                 }
 
@@ -10735,6 +10879,7 @@ switch ($action) {
                             'source_count'        => is_array($auth['sources'] ?? null) ? count($auth['sources']) : 0,
                             'topic_count'         => $topicCount,
                             'author_uid'          => $selectedAuthorUid,
+                            'last_health_check_at' => jurisdictionLastHealthCheckAt($jKey, 'author', $auth),
                         ], $readiness);
                     }
                 }
@@ -10880,105 +11025,16 @@ switch ($action) {
             if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
 
             require_once __DIR__ . '/source_integrity.php';
-            $findings = sourceIntegrityFindings($jKey, $layer);
+            $report = sourceIntegrityGroupedReport($jKey, $layer);
 
-            // Repair searches one act at a time using the recorded act names, which is only
-            // allowed once those names have been confirmed. Offering the button anyway would
-            // promise an action that refuses every time it is pressed.
-            $canRepair = !empty(loadRegimeRegistry()[$jKey]['verified']);
-
-            // A finding blocked on acts confirmation is only a live "problem" while confirming
-            // the acts is itself a real next step. Once a real search has already been tried
-            // and failed, repeating that instruction is asking the operator to fix a stuck
-            // finding using a step already proven not to work - noise, not a problem report.
-            // Such findings are moved out of the counted, headline "problems" list below into
-            // a separate, quieter bucket that still shows the citation but does not claim
-            // urgency the app cannot back up.
-            $actsExhausted = !$canRepair && !empty(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? '');
-
-            // Grouped by problem so the operator reads one explanation rather than the same
-            // sentence repeated once per affected source.
-            $groups = [];
-            $deferredGroups = [];
-            $counts = ['blocking' => 0, 'review' => 0, 'info' => 0];
-            foreach ($findings as $f) {
-                $code = (string)$f['code'];
-                // Only findings a search could actually repair get the confirm-acts
-                // instruction. Applying it to the rest told the operator to go and confirm
-                // the acts in order to fix something confirming the acts would not fix.
-                $blockedOnActs = !$canRepair && in_array($code, sourceIntegrityRepairableCodes(), true);
-                $deferred = $blockedOnActs && $actsExhausted;
-
-                if ($deferred) {
-                    if (!isset($deferredGroups[$code])) {
-                        $deferredGroups[$code] = [
-                            'code' => $code,
-                            'severity' => (string)$f['severity'],
-                            'label' => sourceIntegritySeverityLabel((string)$f['severity']),
-                            'detail' => (string)$f['detail'],
-                            'repair' => 'This state\'s governing acts could not be confirmed, even after searching official sources. There is currently no automated next step for this finding.',
-                            'repairable' => false,
-                            'topics' => [],
-                            'count' => 0,
-                            'examples' => [],
-                        ];
-                    }
-                    $bucket = &$deferredGroups[$code];
-                } else {
-                    if (!isset($groups[$code])) {
-                        $groups[$code] = [
-                            'code' => $code,
-                            'severity' => (string)$f['severity'],
-                            'label' => sourceIntegritySeverityLabel((string)$f['severity']),
-                            'detail' => (string)$f['detail'],
-                            'repair' => $blockedOnActs
-                                ? 'Confirm this state\'s governing acts first, using the button above. Until then a fresh search cannot tell the acts apart.'
-                                : (string)$f['repair'],
-                            'repairable' => $canRepair && in_array($code, sourceIntegrityRepairableCodes(), true),
-                            'topics' => [],
-                            'count' => 0,
-                            'examples' => [],
-                        ];
-                    }
-                    $bucket = &$groups[$code];
-                }
-
-                foreach (array_filter(array_map('trim', explode(',', (string)$f['topic_key']))) as $t) {
-                    if (!in_array($t, $bucket['topics'], true)) $bucket['topics'][] = $t;
-                }
-                $bucket['count']++;
-                if (count($bucket['examples']) < 5) {
-                    $example = (string)($f['citation'] !== '' ? $f['citation'] : $f['url']);
-                    if (!empty($f['acts'])) $example .= '  (' . implode(' and ', (array)$f['acts']) . ')';
-                    $bucket['examples'][] = [
-                        'text' => $example,
-                        'source_index' => (int)($f['source_index'] ?? -1),
-                    ];
-                }
-                // Deferred findings do not count toward the headline severity tally - they
-                // are not being presented as something needing attention right now.
-                if (!$deferred) $counts[(string)$f['severity']] = ($counts[(string)$f['severity']] ?? 0) + 1;
-                unset($bucket);
-            }
-
-            jsonExit([
+            jsonExit(array_merge([
                 'ok' => true,
                 'jurisdiction' => $jKey,
                 'checked_at' => date('c'),
-                'counts' => $counts,
-                'total' => count($findings),
-                'acts_confirmed' => $canRepair,
-                // Without this, an operator can see "search official sources" as a fresh,
-                // untried option immediately after that exact search already ran and failed -
-                // measured on us/al, where a search from earlier the same day is still on
-                // record but the panel gave no sign of it.
-                'acts_last_search' => $canRepair ? null : (string)(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? ''),
                 // A repair searches once per governing act, so this is what turns a count of
                 // subjects into the number of searches the operator is about to pay for.
                 'search_passes' => count(discoveryRegimePasses($jKey)),
-                'groups' => array_values($groups),
-                'deferred_groups' => array_values($deferredGroups),
-            ]);
+            ], $report));
         }
 
         // Confirms a state's governing acts without a person having to know what that means.

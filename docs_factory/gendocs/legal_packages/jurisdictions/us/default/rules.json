@@ -5,40 +5,46 @@
     "version": "1.8",
     "effective_date": "2025-01-01",
     "last_verified": "2026-08-29",
-    "next_review_due": "2026-12-01",
+    "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "Community Associations Institute (CAI) national guidelines",
             "url": "",
-            "last_change_check": "2026-08-29T13:15:12-07:00",
+            "last_change_check": "2026-09-17T12:10:18-07:00",
             "content_hash": "",
             "notes": "",
             "topic_keys": [],
             "link_status": "no_url",
             "link_status_detail": "No web address recorded, so nothing can be screened.",
-            "link_checked_at": "2026-09-15T10:01:43-07:00"
+            "link_checked_at": "2026-09-17T12:10:17-07:00",
+            "last_verified": "2026-09-17T12:10:18-07:00",
+            "last_verified_method": "ai"
         },
         {
             "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
             "url": "",
-            "last_change_check": "2026-08-29T13:15:12-07:00",
+            "last_change_check": "2026-09-17T12:10:18-07:00",
             "content_hash": "",
             "notes": "",
             "topic_keys": [],
             "link_status": "no_url",
             "link_status_detail": "No web address recorded, so nothing can be screened.",
-            "link_checked_at": "2026-09-15T10:01:43-07:00"
+            "link_checked_at": "2026-09-17T12:10:17-07:00",
+            "last_verified": "2026-09-17T12:10:18-07:00",
+            "last_verified_method": "ai"
         },
         {
             "citation": "General US nonprofit corporate governance",
             "url": "",
-            "last_change_check": "2026-08-29T13:15:12-07:00",
+            "last_change_check": "2026-09-17T12:10:18-07:00",
             "content_hash": "",
             "notes": "",
             "topic_keys": [],
             "link_status": "no_url",
             "link_status_detail": "No web address recorded, so nothing can be screened.",
-            "link_checked_at": "2026-09-15T10:01:43-07:00"
+            "link_checked_at": "2026-09-17T12:10:17-07:00",
+            "last_verified": "2026-09-17T12:10:18-07:00",
+            "last_verified_method": "ai"
         }
     ],
     "notes": "Content here should be accurate for most US states. Where significant variation exists, the content should note that local statutes may differ and recommend attorney review. State-specific packages override this tier."

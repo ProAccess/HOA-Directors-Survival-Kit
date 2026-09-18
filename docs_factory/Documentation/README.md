@@ -49,7 +49,7 @@ other guide — without renaming anything.
   + `App_User_Guide.md` — The main manual for operating the app.
   + `AI_Phase0_Operator_Runbook.md` — Checklist for verifying AI Phase 0 configuration and connectivity.
   + `Cover_Normal_Mode.md`,  `Cover_Author_Mode.md`,  `Cover_System_Internal_Reference.md` — Cover subsystem: end-user guides for both modes, plus an internal troubleshooting reference.
-  + `Context_Entries_User_Guide.md`,  `Technical_Guide_Excerpt.md` — Shared with the Administrators Guide.
+  + `Context_Entries_User_Guide.md` — Stored in `sections/admin/` and required from here too; shared with the Administrators Guide, single canonical copy.
   + `Jurisdiction_Author_System_Layers.md` — Visual map of legal authority layers and author/system workflow layers, for new contributors.
 * **appendices/** — Currently empty of active chapters (the deployment cookbook moved to
   `sections/admin/` — see above).

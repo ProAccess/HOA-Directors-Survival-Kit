@@ -106,15 +106,33 @@ function regimeParseCitationRange(string $citation): ?array
  */
 function regimeSectionInRange(string $section, array $range): bool
 {
-    if (!preg_match('/^\d+(?:\.\d+)?$/', $section)) return false;
+    // citationSectionSignature() deliberately keeps trailing subsection markers on the
+    // token (e.g. "4765(a)(4)", "5550(a)") for other consumers that need to distinguish
+    // subsections. Those markers are not part of the section NUMBER and must not disqualify
+    // an otherwise-numeric section from a range test - confirmed 2026-09-17: California
+    // Civil Code §§ 4765(a)(4)-(5) and § 5550(a)-(b) both fall inside the state's declared
+    // 4000-6150 range but were reported as matching no act because the untrimmed token
+    // failed the purely-numeric check below. Multi-segment codes like "47F-3-102" have no
+    // trailing "(...)" group, so they are unaffected and still correctly fail this check.
+    $bare = (string)preg_replace('/(?:\s*\([0-9a-zA-Z]{1,4}\))+$/', '', $section);
+    if (!preg_match('/^\d+(?:\.\d+)?$/', $bare)) return false;
 
-    $value = (float)$section;
+    $value = (float)$bare;
     return $value >= (float)($range['min'] ?? 0) && $value <= (float)($range['max'] ?? 0);
 }
 
 function matchDeclaredRegimes(string $jKey, string $citation): array
 {
-    $regimes = declaredRegimes($jKey);
+    // Overlays (a narrower import like an interested-director cross-reference, or ordinary
+    // corporate law that applies simply because the association is itself incorporated
+    // under that title) are a real, recorded act - just not one that should multiply the
+    // number of per-act search passes discoveryRegimePasses() runs, which is the only
+    // reason declaredRegimes() deliberately excludes them. Leaving them out here instead
+    // reported a source citing a recorded overlay as citing an act "not recorded for this
+    // state" - wrong, since it plainly was recorded, just in the other array.
+    $entry = loadRegimeRegistry()[$jKey] ?? [];
+    $overlays = is_array($entry['overlays'] ?? null) ? $entry['overlays'] : [];
+    $regimes = array_merge(declaredRegimes($jKey), $overlays);
 
     $prefixMap = [];
     foreach ($regimes as $regime) {

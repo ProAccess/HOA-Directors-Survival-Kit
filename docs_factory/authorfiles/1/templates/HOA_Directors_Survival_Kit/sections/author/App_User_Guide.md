@@ -59,7 +59,7 @@ Context Entry work is not an isolated side system. It is part of real template-a
 
 Because these tasks overlap in audience and execution, Jurisdiction Context Engine workflows are integrated as chapters in this overall guide rather than maintained as a disconnected user manual.
 
-If this is your first time touching jurisdiction-aware content, read [Start Here: How Jurisdiction Customization Works](../administrator_guide/Jurisdiction_Context_Orientation.md) before the Context Entries chapter below — it explains the vocabulary (Context Entry, jurisdiction fallback, system/author layer) in plain language.
+If this is your first time touching jurisdiction-aware content, read [Start Here: How Jurisdiction Customization Works](../admin/Jurisdiction_Context_Orientation.md) before the Context Entries chapter below — it explains the vocabulary (Context Entry, jurisdiction fallback, system/author layer) in plain language.
 
 ## Chapter 2: Modes And Permissions
 
@@ -126,7 +126,7 @@ Context Entries should be integrated as a chapter in this overall user guide, no
 
 Current chapter draft content is maintained at:
 
-* [Context Entries User Guide Chapter Draft](../administrator_guide/Context_Entries_User_Guide.md)
+* [Context Entries User Guide Chapter Draft](../admin/Context_Entries_User_Guide.md)
 
 That chapter should be merged into this guide once the app-wide chapter sequence is finalized.
 
@@ -311,7 +311,7 @@ Consolidate user-facing issue diagnosis, safe reset steps, and escalation guidan
 
 ### Chapter 11: Glossary
 
-A plain-language glossary of Jurisdiction Context Engine terms (Context Entry, fallback, author layer, system layer, pending, accepted, applied) already exists in [Start Here: How Jurisdiction Customization Works](../administrator_guide/Jurisdiction_Context_Orientation.md#glossary). Link to it here rather than duplicating definitions.
+A plain-language glossary of Jurisdiction Context Engine terms (Context Entry, fallback, author layer, system layer, pending, accepted, applied) already exists in [Start Here: How Jurisdiction Customization Works](../admin/Jurisdiction_Context_Orientation.md#glossary). Link to it here rather than duplicating definitions.
 
 ## Relationship To Technical Documentation
 
@@ -319,4 +319,4 @@ User-facing workflows stay in this guide.
 
 Implementation architecture, resolver behavior, endpoint contracts, cache/audit internals, and maintenance guidance for coders remain in:
 
-* [Jurisdiction Context Engine Technical Guide](../administrator_guide/Technical_Guide.md)
+* [Jurisdiction Context Engine Technical Guide](../admin/Technical_Guide.md)
