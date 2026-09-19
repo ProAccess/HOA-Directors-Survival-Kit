@@ -188,6 +188,11 @@ function regimeEvidenceRecords(string $jKey): array
     $entry = loadRegimeRegistry()[$jKey] ?? [];
     if (!$entry) return [];
 
+    // Adopted in memory so this read-only check sees the same evidence the admin screen does.
+    // Without it the CLI reports a located act as unevidenced purely because nobody has
+    // pressed the button that persists the adoption yet.
+    $entry = regimeAdoptRecordedFindings($entry)['entry'];
+
     $out = [];
     foreach ((array)($entry['evidence'] ?? []) as $e) {
         $out[] = ['owner' => 'jurisdiction', 'evidence' => $e];
@@ -207,6 +212,7 @@ function regimeEvidenceRecords(string $jKey): array
 function regimeUnevidencedClaims(string $jKey): array
 {
     $entry = loadRegimeRegistry()[$jKey] ?? [];
+    if ($entry) $entry = regimeAdoptRecordedFindings($entry)['entry'];
     $out = [];
     foreach (['regimes', 'overlays'] as $bucket) {
         foreach ((array)($entry[$bucket] ?? []) as $item) {
@@ -265,6 +271,87 @@ function regimeNormalizeUrl(string $url): string
     return $query === '' ? $rebuilt : $rebuilt . '?' . $query;
 }
 
+/** Shared fetch settings for every page this file reads. */
+function regimeFetchContext()
+{
+    return stream_context_create([
+        'http' => ['header' => "User-Agent: Mozilla/5.0\r\n", 'timeout' => 40],
+        'ssl' => ['verify_peer' => false, 'verify_peer_name' => false],
+    ]);
+}
+
+/**
+ * Containment test tolerant of the spacing statute publishers actually use.
+ *
+ * Collapsing runs of whitespace is not enough, because the difference is a space that is
+ * MISSING rather than doubled: le.utah.gov renders "(2)This chapter applies" while the
+ * recorded quote reads "(2) This chapter applies". That one character was enough to report a
+ * correctly-recorded Utah provision as unverifiable.
+ */
+function regimeQuoteAppearsIn(string $haystack, string $quote): bool
+{
+    $needle = regimeNormalizeForQuote($quote);
+    if ($needle === '') return false;
+
+    $hay = regimeNormalizeForQuote($haystack);
+    if (str_contains($hay, $needle)) return true;
+
+    $squash = static fn(string $s): string => (string)preg_replace('/\s+/', '', $s);
+    return str_contains($squash($hay), $squash($needle));
+}
+
+/** Reads a PDF into text using the Ghostscript extractor the extraction pipeline already uses. */
+function regimeFetchPdfText(string $url): string
+{
+    if (!function_exists('extractPdfTextFromBytes')) return '';
+    $bytes = @file_get_contents($url, false, regimeFetchContext());
+    if ($bytes === false || $bytes === '') return '';
+
+    return (string)extractPdfTextFromBytes((string)$bytes);
+}
+
+/**
+ * Finds the pages that may actually carry the statute when the cited URL is only a shell.
+ *
+ * Measured on le.utah.gov: `57-8a-S103.html` is a 3KB navigation shell holding no statute text,
+ * while `C57-8a-S103_2026050620260506.html` beside it carries the section and verifies. Rather
+ * than encode that publisher's naming, this follows same-directory pages whose filename repeats
+ * the cited section's numbers in order. Several are returned because the first match is often a
+ * related page rather than the text (Utah lists a `..._bills.html` first); a wrong guess costs
+ * one fetch and is discarded, since the caller must still find the section in what comes back.
+ *
+ * @return string[]
+ */
+function regimeRecoverSectionPageUrls(string $url, string $rawHtml, string $authority): array
+{
+    if ($rawHtml === '' || !preg_match('/(\d[\w.\-]*\d)/', $authority, $m)) return [];
+
+    preg_match_all('/\d+/', $m[1], $runs);
+    $runs = $runs[0] ?? [];
+    if (!$runs) return [];
+
+    if (!preg_match_all('/["\']([A-Za-z0-9._\-]+\.html?)["\']/', $rawHtml, $hits)) return [];
+
+    $base = (string)preg_replace('#[^/]*$#', '', $url);
+    $current = basename((string)(parse_url($url, PHP_URL_PATH) ?: ''));
+    $found = [];
+
+    foreach (array_unique($hits[1]) as $candidate) {
+        if ($candidate === $current) continue;
+        $offset = 0;
+        $ordered = true;
+        foreach ($runs as $run) {
+            $at = strpos($candidate, (string)$run, $offset);
+            if ($at === false) { $ordered = false; break; }
+            $offset = $at + strlen((string)$run);
+        }
+        if ($ordered) $found[] = $base . $candidate;
+        if (count($found) >= 3) break;
+    }
+
+    return $found;
+}
+
 /**
  * Checks one evidence record against live statute text.
  *
@@ -286,14 +373,18 @@ function checkRegimeEvidence(array $evidence): array
     $urlWasRepaired = $normalizedUrl !== $url;
     $url = $normalizedUrl;
 
-    // A PDF never yields readable text through strip_tags(), so without this it reports as a
-    // vanished quote - i.e. as though the law had changed - rather than as a format we cannot
-    // read yet. (us/ut's Condominium Ownership Act scope URL is a PDF.)
+    // Chapter PDFs are frequently the ONLY readable copy a legislature publishes — Utah's
+    // per-section HTML is a script shell while its chapter PDF carries the full text — so a
+    // PDF is read rather than refused.
     if (preg_match('/\.pdf($|[?#])/i', $url)) {
-        return ['status' => 'unverifiable_format', 'detail' => 'proof points at a PDF, which this check cannot read'];
+        $pdfText = regimeFetchPdfText($url);
+        if ($pdfText === '') {
+            return ['status' => 'unverifiable_format', 'detail' => 'proof points at a PDF whose text could not be extracted'];
+        }
+        return regimeQuoteAppearsIn($pdfText, $quote)
+            ? ['status' => 'ok', 'detail' => 'quote present in PDF text']
+            : ['status' => 'quote_missing', 'detail' => 'PDF read in full but the quote is absent; the law or the document may have changed'];
     }
-
-    $needle = regimeNormalizeForQuote($quote);
 
     // The section-anchored excerpt is authoritative and is checked first. Preferring whichever
     // text is LONGER gets this backwards: on client-rendered sites the page shell is larger
@@ -305,24 +396,38 @@ function checkRegimeEvidence(array $evidence): array
         $candidate = (string)($verify['excerpt'] ?? '');
         if ($candidate === '') continue;
         $excerpt = $candidate;
-        if (str_contains(regimeNormalizeForQuote($candidate), $needle)) {
+        if (regimeQuoteAppearsIn($candidate, $quote)) {
             return ['status' => 'ok', 'detail' => 'quote present in section text' . ($urlWasRepaired ? ' (empty URL parameters dropped)' : '')];
         }
     }
 
-    $ctx = stream_context_create([
-        'http' => ['header' => "User-Agent: Mozilla/5.0\r\n", 'timeout' => 40],
-        'ssl' => ['verify_peer' => false, 'verify_peer_name' => false],
-    ]);
-    $raw = @file_get_contents($url, false, $ctx);
+    $raw = @file_get_contents($url, false, regimeFetchContext());
     if ($raw === false && $excerpt === '') {
         return ['status' => 'unreachable', 'detail' => 'could not fetch ' . $url];
     }
 
-    $page = regimeNormalizeForQuote(html_entity_decode(strip_tags((string)$raw), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-    if (str_contains($page, $needle)) {
+    if (regimeQuoteAppearsIn(html_entity_decode(strip_tags((string)$raw), ENT_QUOTES | ENT_HTML5, 'UTF-8'), $quote)) {
         return ['status' => 'ok', 'detail' => 'quote present on page' . ($urlWasRepaired ? ' (empty URL parameters dropped)' : '')];
     }
+
+    // The cited page may be only a shell around the statute. Following it costs one fetch and
+    // settles which of two very different things is true: an unreadable publisher, or a quote
+    // that is genuinely no longer in the law.
+    if ($excerpt === '') {
+        foreach (regimeRecoverSectionPageUrls($url, (string)$raw, $authority) as $recovered) {
+            foreach (regimeAuthorityVariants($authority) as $variant) {
+                $candidate = (string)(verifyCandidateContainsSection($recovered, $variant)['excerpt'] ?? '');
+                if ($candidate === '') continue;
+                $excerpt = $candidate;
+                if (regimeQuoteAppearsIn($candidate, $quote)) {
+                    return ['status' => 'ok', 'detail' => 'quote present in section text on ' . $recovered];
+                }
+                break 2;
+            }
+        }
+    }
+
+    $page = regimeNormalizeForQuote(html_entity_decode(strip_tags((string)$raw), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 
     if ($excerpt !== '') {
         return ['status' => 'quote_missing', 'detail' => 'section text retrieved but quote absent; the law or the page may have changed'];
@@ -342,28 +447,30 @@ function checkRegimeEvidence(array $evidence): array
 /**
  * Operator-facing sentence for a failed evidence re-check.
  *
- * Split by status rather than written once, because the failures mean opposite things: a
- * quote missing from retrieved section text suggests the law moved on, while an unreadable
- * or absent page says only that the publisher's site cannot be read automatically. Reporting
- * the second as the first told operators an act was unproven when it had in fact been found.
+ * Split by status rather than written once, because the failures mean different things and
+ * call for different responses. It must not reassure: an earlier version told operators that
+ * a failure was "a limitation of the website, not a problem with the act", which was measured
+ * false on us/ut, where one recorded quote was superseded 2026 text and another was a sentence
+ * appearing verbatim in BOTH of the state's acts. Where the page could not be read, the cause
+ * is genuinely unknown and is described as unknown.
  */
 function regimeEvidenceFailurePlain(string $status, string $name): string
 {
     switch ($status) {
         case 'quote_missing':
-            return 'The passage recorded as proof for ' . $name . ' was not found in the section text on its official page, so the law or the page may have changed.';
+            return 'The section was read, but the passage recorded as proof for ' . $name . ' is not in it. Either the law has been amended since it was recorded, or the passage was never quite right. Re-capturing it from the current text is the fix.';
         case 'text_unreadable':
-            return $name . ' was found and recorded, but its official page cannot be read automatically, so the passage could not be re-checked. That is a limitation of the website, not a problem with the act.';
+            return $name . ' has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way.';
         case 'unverifiable_format':
-            return $name . ' was found and recorded, but its proof points at a PDF, which cannot be re-read automatically yet.';
+            return $name . ' has a passage on file in a document whose text could not be extracted, so the passage could not be checked.';
         case 'unreachable':
-            return $name . ' was found and recorded, but its official page did not respond, so the passage could not be re-checked.';
+            return $name . ' has a passage on file, but the page it cites did not respond, so the passage could not be checked.';
         case 'inconclusive':
-            return $name . ' was found and recorded, but its official page returned a contents listing rather than the section text, so the passage could not be re-checked.';
+            return $name . ' has a passage on file, but the page it cites returned a contents listing rather than the section, so the passage could not be checked.';
         case 'incomplete':
             return 'The proof recorded for ' . $name . ' is missing either its page address or its quoted passage.';
         default:
-            return 'The passage recorded as proof for ' . $name . ' could not be re-checked on its official page.';
+            return 'The passage recorded as proof for ' . $name . ' could not be checked against the page it cites.';
     }
 }
 
@@ -666,11 +773,6 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
 
         foreach ($evidence as $record) {
             $record = (array)$record;
-            $host = (string)(parse_url((string)($record['url'] ?? ''), PHP_URL_HOST) ?: '');
-            if (!empty($policy['require_official_host']) && !sourceDiscoveryIsLikelyOfficialHost($host)) {
-                $blockers[] = $claim['what'] . ' cites a non-official host (' . ($host ?: 'no host') . ')';
-                $plain[] = 'The proof recorded for ' . $name . ' comes from ' . ($host !== '' ? $host : 'a page with no address') . ', which is not a recognised official source.';
-            }
 
             $result = checkRegimeEvidence($record);
             $checked++;
@@ -729,6 +831,11 @@ function regimeAdoptRecordedFindings(array $entry): array
                     'checked_on' => (string)($f['checked_on'] ?? date('Y-m-d')),
                     'proposed_by' => 'bootstrap_jurisdiction_regimes.php',
                     'adopted_from' => 'bootstrap.findings',
+                    // Recorded, not vetoed - same convention as discovered sources, so a
+                    // secondary publisher stays visible rather than silently equivalent.
+                    'authority_tier' => sourceDiscoveryIsLikelyOfficialHost(
+                        (string)(parse_url((string)$f['scope_url'], PHP_URL_HOST) ?: '')
+                    ) ? 'official' : 'secondary',
                 ]];
                 $adopted++;
                 break;

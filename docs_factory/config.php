@@ -384,13 +384,19 @@ if ($source_discovery_policy['max_candidates_per_topic'] < 1) {
 // that found nothing, so the threshold is set to catch an admitted non-answer rather than to
 // pretend 0.75-vs-0.85 means something.
 //
-// The rules that do the real work are corroboration: evidence must exist, its quotes must
-// still verify against the live statute, and it must sit on an official host. Set
-// min_confidence to 0 to rely on corroboration alone.
+// The rules that do the real work are corroboration: evidence must exist and its quotes must
+// still verify against the live statute. Set min_confidence to 0 to rely on corroboration
+// alone.
+//
+// There is deliberately no official-host requirement. Source discovery already settled that
+// question the other way - authority is a PREFERENCE, official tried first, a secondary
+// publisher accepted only when no official page proves out, and the winning tier recorded as
+// `authority_tier`. A veto here contradicted that and made the states whose own legislatures
+// publish unreadable pages (co, tx) permanently unratifiable even once their statutes were
+// verified word-for-word on a readable mirror.
 $regime_auto_ratify = [
     'min_confidence' => (float)(getenv('REGIME_AUTO_RATIFY_MIN_CONFIDENCE') ?: 0.5),
     'require_evidence' => strtolower(trim((string)(getenv('REGIME_AUTO_RATIFY_REQUIRE_EVIDENCE') ?: '1'))) !== '0',
-    'require_official_host' => strtolower(trim((string)(getenv('REGIME_AUTO_RATIFY_REQUIRE_OFFICIAL_HOST') ?: '1'))) !== '0',
     'block_on_range_disagreement' => strtolower(trim((string)(getenv('REGIME_AUTO_RATIFY_BLOCK_ON_RANGE_DISAGREEMENT') ?: '1'))) !== '0',
 ];
 if ($regime_auto_ratify['min_confidence'] < 0.0) {
