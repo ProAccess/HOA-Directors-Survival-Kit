@@ -1,0 +1,11 @@
+We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. That resemblance explains why members expect procedural fairness from us rather than the discretion a private club might exercise.
+
+The comparison has limits, and they matter. We are not a government. Our authority comes entirely from our recorded {docs_name} and from state law, not from a charter or police power. We cannot regulate conduct our documents do not reach, spend assessments on purposes they do not authorize, or impose penalties our documents and state law do not permit.
+
+The useful takeaway is a standard of conduct. Because our decisions affect members' homes and finances involuntarily, we should adopt the habits of good government even where no statute compels them: adequate notice, meetings members may observe, decisions made on a record, consistent enforcement, and reasons that can be stated plainly.
+
+{state} law makes that standard concrete in the fining process. For associations governed by the Community Association Act, Utah Code § 57-8a-208 requires a written warning before any fine. The warning must describe the violation, identify the rule or governing-document provision violated, and state that fines may follow if a continuing violation is not cured or if a similar violation occurs within one year. For a continuing violation, the warning must give at least 48 hours to cure.
+
+A fine may be assessed only for violating a rule, covenant, condition, or restriction in our governing documents, and only in the amount those documents provide. An owner may request an informal hearing before the board within 30 days after receiving notice of the fine. At that hearing we must give the owner a reasonable opportunity to be heard and allow participation by electronic means, and no interest or late fees accrue until after the hearing and a final decision. An owner may then file a civil action within 180 days. We may delegate fine administration to a managing agent, but never the hearing itself, and the statute applies no matter when our association was created.
+
+Treat these steps as the floor and document each one. Our {docs_abbrev} may require more.

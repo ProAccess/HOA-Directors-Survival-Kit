@@ -1,0 +1,9 @@
+Utah Code § 16-6a-822(2) sets the standard: a director must discharge his or her duties in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner the director reasonably believes to be in the association's best interests. Officers with discretionary authority are held to the same standard. {ifThenElse(incorporated, "As a nonprofit corporation, we are governed by that statute directly.", "Because we are not incorporated, we treat that statute as our benchmark.")}
+
+Notice what the standard rewards: process, not outcome. Section 16-6a-822(3) expressly lets a director rely on information, opinions, reports, and statements — including financial statements and data — prepared by officers or employees the director reasonably believes reliable and competent, by legal counsel, an accountant, or another person on matters within that person's professional or expert competence, or by a board committee the director reasonably believes merits confidence. A board that reads the reserve study, obtains competent bids, asks questions, and records what it relied on stands on solid ground even if the roof still fails early. A hallway decision leaves nothing to point to.
+
+Reliance has a limit. A director is not acting in good faith if he or she knows something that makes that reliance unwarranted. § 16-6a-822(4).
+
+Personal liability is narrow: none to the association, its members, or their successors for action or inaction unless the director breached these duties *and* the breach constitutes willful misconduct, intentional infliction of harm, or gross negligence. § 16-6a-822(6).
+
+Our working rule: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on in the minutes.

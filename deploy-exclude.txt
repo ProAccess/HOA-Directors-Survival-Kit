@@ -53,3 +53,12 @@ docs_factory/authorfiles/
 *.tmp
 * nocopy*.*
 *~
+
+# Transient Jurisdiction Context Engine caches. These regenerate themselves, and
+# the progress/lock files are per-run state that must never overwrite the VPS's own.
+# Other cache/ subfolders (ai_checks, audit, source_evidence, discovery_runs,
+# grounding_overrides) are work product and are deliberately NOT excluded.
+docs_factory/gendocs/legal_packages/cache/source_discovery_progress/
+docs_factory/gendocs/legal_packages/cache/last_saved/
+dependency_index_*.json
+*.lock

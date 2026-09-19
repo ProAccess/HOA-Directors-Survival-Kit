@@ -1,0 +1,13 @@
+A reserve analysis determines whether ours needs a reserve fund and how much that fund should hold. Utah Code § 57-8a-211 makes it the analytical foundation for both our budget and our owner disclosures.
+
+*Frequency.* Unless our {docs_abbrev} provide otherwise, the board must cause a reserve analysis to be conducted at least every six years and must review — and if necessary update — a previously conducted analysis at least every three years. Check our governing documents first: they may set a shorter cycle, and if they do, that cycle controls.
+
+*Who prepares it.* The board may conduct the analysis itself or engage a reliable person or organization of the board's choosing. In practice, a preparer who can credibly assess both physical condition and replacement cost is worth the fee, and it strengthens the record that directors acted on informed judgment rather than assumption.
+
+*Required scope.* The analysis must include a list of the components that will reasonably require reserve funds, the probable remaining useful life of each as of the date of the analysis, an estimated cost to repair, replace, or restore each one, an estimated total annual contribution sufficient to meet those costs during and at the end of each component's useful life (and to prepare for a qualifying general-budget shortfall), and a reserve funding plan recommending how we fund that annual contribution. Reserve funds are statutorily aimed at common areas and facilities with a useful life of three years or more and a remaining useful life of less than 30 years, where the cost cannot reasonably be covered from the general budget or other association funds.
+
+*Disclosure and budgeting.* We must give owners a summary of the most recent analysis or update every year and provide the complete analysis or update to any owner who requests it. Each annual budget must include a reserve fund line item in the amount the board determines to be prudent based on the analysis — or a higher amount if our governing documents require one.
+
+*Owner veto.* Within 45 days after we adopt the budget, owners may veto the reserve fund line item by a 51% vote of allocated voting interests at a special meeting they call for that purpose. If they do, and a prior approved, un-vetoed line item exists, we fund reserves at that prior amount.
+
+Record in the minutes the analysis we received, who prepared it, and the funding decision we based on it, and refresh the analysis after events that change its assumptions — a major repair, a casualty loss, or a significant cost shift.

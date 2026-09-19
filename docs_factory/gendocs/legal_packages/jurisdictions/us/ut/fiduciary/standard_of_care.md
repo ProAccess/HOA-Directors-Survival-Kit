@@ -1,0 +1,5 @@
+Utah Code § 16-6a-822 sets the standard for directors of a nonprofit corporation: discharge your duties in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner you reasonably believe to be in the best interests of the corporation. {ifThenElse(incorporated, "That statute governs our directors directly.", "Because we are not incorporated, we follow that standard as best practice.")}
+
+In practice: read the materials before the meeting, ask the question you are unsure about instead of deferring to the most confident voice in the room, and know our budget and reserve position well enough to spot an unaffordable proposal.
+
+The standard does not demand expertise. Subsection (3) lets a director rely on reports, financial statements, and opinions from officers or employees reasonably believed reliable and competent, and from counsel, accountants, or other professionals within their competence — unless the director knows something that makes that reliance unwarranted.

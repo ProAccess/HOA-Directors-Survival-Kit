@@ -1,0 +1,9 @@
+Quorum is the minimum member participation required before action taken at a members' meeting counts. Settle three things before each annual or special meeting: the threshold, who counts toward it, and how the count gets documented.
+
+{ifThenElse(incorporated, "As a Utah nonprofit corporation, we are governed by Utah Code § 16-6a-714", "Utah Code § 16-6a-714 governs Utah nonprofit corporations and supplies the model we follow")}: members entitled to vote as a voting group may act on a matter at a meeting only if a quorum of that group exists as to that matter. Absent a contrary provision in the Act or a greater requirement adopted under Section 16-6a-716, the statutory default is that the members represented at the meeting for any purpose constitute a quorum for action on that matter. Our {docs_abbrev} and bylaws commonly set a higher bar — a stated percentage of voting interests present in person or by proxy — and that higher requirement controls.
+
+One counting rule deserves attention. Once a member is represented at the meeting for any purpose, including the purpose of determining that a quorum exists, that member is considered present for the remainder of the meeting and for any adjournment of it, unless our bylaws provide otherwise or a new record date is set for the adjourned meeting. Members who sign in and then leave early do not break quorum.
+
+On member votes other than the election of directors, a matter is approved when a quorum exists, the votes cast in favor exceed the votes cast against, and neither the Act nor our bylaws require a greater number of affirmative votes. Abstentions and silent attendees do not defeat a measure. The election of directors is governed separately, by Utah Code § 16-6a-717.
+
+Minutes should record the number of members represented in person and by proxy, ballots received, and the basis on which the chair declared quorum. That entry typically settles any later challenge to the vote.

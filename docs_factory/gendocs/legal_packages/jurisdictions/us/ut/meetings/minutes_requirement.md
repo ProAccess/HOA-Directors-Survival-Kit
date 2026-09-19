@@ -1,0 +1,11 @@
+Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.
+
+Record the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that the board met in executive session, with the general nature of the matter. For consequential decisions, briefly note what the board relied on — the bid, the reserve analysis, the opinion — because that is what later demonstrates diligence.
+
+Leave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Keep executive session content, privileged attorney communications, and owner personal and financial details out of open-meeting minutes.
+
+Utah Code § 57-8a-227 requires us to keep and make available to owners our most recent approved minutes and our board meeting minutes from the previous three calendar years. If we maintain an active website, the most recent approved minutes must be posted there free of charge, together with our governing documents and most recent annual budget and financial statement; if we have no active website, physical copies of those documents must be available during regular business hours at the association address registered with the Department of Commerce. We must respond to a written inspection or copying request within 10 business days, and where our governing documents conflict with the statute, the statute controls. {ifThen(hasText(lowerCase(assn_type), "condo"), "Because ours is a condominium association, we should confirm with counsel which records statute applies to us. ")}
+
+Permitted redactions are narrow: Social Security numbers, bank account numbers, and attorney-client privileged communications. Everything else in the minutes is producible — one more reason to keep them factual.
+
+Approve minutes promptly. Owners are entitled to the most recent *approved* minutes, so a backlog leaves the community reading stale records.

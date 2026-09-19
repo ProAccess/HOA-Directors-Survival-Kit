@@ -1,6 +1,6 @@
 {
-    "run_id": "run_9cc2d90488264e5f",
-    "checked_at": "2026-09-17T12:09:20-07:00",
+    "run_id": "run_387002d382da6a3d",
+    "checked_at": "2026-09-19T11:29:30-07:00",
     "jurisdiction": "us/ak",
     "level": "system",
     "category": "all",
@@ -13,11 +13,11 @@
     "status": "completed",
     "records": [
         {
-            "record_id": "chk_1b8309858edd97827ce7",
+            "record_id": "chk_383df0478539d0b6a65b",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -39,7 +39,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -63,7 +63,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -82,11 +82,11 @@
             ]
         },
         {
-            "record_id": "chk_628ad3450ab45fce0c00",
+            "record_id": "chk_26c14442436e3f1d5335",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -106,7 +106,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -128,7 +128,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -147,11 +147,11 @@
             ]
         },
         {
-            "record_id": "chk_d2878c1df9b0eafeb9ea",
+            "record_id": "chk_df77c0ab593a5aa6c419",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -173,7 +173,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -197,7 +197,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -216,11 +216,11 @@
             ]
         },
         {
-            "record_id": "chk_af0a243d32c13f7573f2",
+            "record_id": "chk_b2e8ef79d29dbc033fdc",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -240,7 +240,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -262,7 +262,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -281,11 +281,11 @@
             ]
         },
         {
-            "record_id": "chk_4177cd93451cb8bfc17e",
+            "record_id": "chk_b004c49126a3eee603b5",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -307,7 +307,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -331,7 +331,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -350,11 +350,11 @@
             ]
         },
         {
-            "record_id": "chk_a347a5a8ec5f66ac40d5",
+            "record_id": "chk_9ec40ec3a3747e61e954",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -374,7 +374,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -396,7 +396,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -415,11 +415,11 @@
             ]
         },
         {
-            "record_id": "chk_6fe1448ee0a85edf13fb",
+            "record_id": "chk_5f2d88385b7c6d438b73",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -441,7 +441,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -465,7 +465,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -484,11 +484,11 @@
             ]
         },
         {
-            "record_id": "chk_7029a147f844e5617a0f",
+            "record_id": "chk_8aed439009a927620b09",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -508,7 +508,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -530,7 +530,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -549,11 +549,11 @@
             ]
         },
         {
-            "record_id": "chk_905fb494df93baefa825",
+            "record_id": "chk_660f60d69f253509edc8",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -575,7 +575,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -599,7 +599,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -618,11 +618,11 @@
             ]
         },
         {
-            "record_id": "chk_4e109556cb2ee5965fe3",
+            "record_id": "chk_bbf501be9dbdd289e03b",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -642,7 +642,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -664,7 +664,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -683,11 +683,11 @@
             ]
         },
         {
-            "record_id": "chk_72861fcba6084b51ef9f",
+            "record_id": "chk_e591396eb8537d05ce39",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -709,7 +709,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -733,7 +733,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -752,11 +752,11 @@
             ]
         },
         {
-            "record_id": "chk_0a12285d09dc7244a062",
+            "record_id": "chk_02dc9627ade0b5f6c8e8",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -776,7 +776,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -798,7 +798,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -817,11 +817,11 @@
             ]
         },
         {
-            "record_id": "chk_9aa2d362b13c2c43410f",
+            "record_id": "chk_462c74df0e232ba75716",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -843,7 +843,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -867,7 +867,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -886,11 +886,11 @@
             ]
         },
         {
-            "record_id": "chk_6a5c85dadf57f1fc9763",
+            "record_id": "chk_a0dea67df6462f56be81",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -910,7 +910,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -932,7 +932,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -951,11 +951,11 @@
             ]
         },
         {
-            "record_id": "chk_968f52451a6135e5225f",
+            "record_id": "chk_85ba061297692fecd008",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -977,7 +977,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -1001,7 +1001,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1020,11 +1020,11 @@
             ]
         },
         {
-            "record_id": "chk_e252e857da5e7dc03387",
+            "record_id": "chk_e72476bc31cca0a3f3f4",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1044,7 +1044,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -1066,7 +1066,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1085,11 +1085,11 @@
             ]
         },
         {
-            "record_id": "chk_68c5635ea1e54776b3fe",
+            "record_id": "chk_3c465ec12fe140c2f08a",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1111,7 +1111,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -1135,7 +1135,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1154,11 +1154,11 @@
             ]
         },
         {
-            "record_id": "chk_703aa27d720cfac15096",
+            "record_id": "chk_024fcd4897c70c76e34c",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1178,7 +1178,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -1200,7 +1200,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1219,11 +1219,11 @@
             ]
         },
         {
-            "record_id": "chk_0d7bed4bbc98170cd18f",
+            "record_id": "chk_f670f42cbf383c9715bc",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1245,7 +1245,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -1269,7 +1269,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1288,11 +1288,11 @@
             ]
         },
         {
-            "record_id": "chk_199347981ebc7fd46871",
+            "record_id": "chk_6921ebb86eaa0f31f07a",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1312,7 +1312,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -1334,7 +1334,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1353,11 +1353,11 @@
             ]
         },
         {
-            "record_id": "chk_26e6afc15ffd65d03289",
+            "record_id": "chk_5b5b1dda2a13d7911c23",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1379,7 +1379,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -1403,7 +1403,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1422,11 +1422,11 @@
             ]
         },
         {
-            "record_id": "chk_8ae4f73ebd456f31bbdd",
+            "record_id": "chk_d742d544fbe53a92a34b",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1446,7 +1446,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -1468,7 +1468,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1487,11 +1487,11 @@
             ]
         },
         {
-            "record_id": "chk_24f97f559353e27e3c93",
+            "record_id": "chk_636f389af8452805cf3c",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1513,7 +1513,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -1537,7 +1537,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1556,11 +1556,11 @@
             ]
         },
         {
-            "record_id": "chk_aaf391b540f3df1350c9",
+            "record_id": "chk_9a8be94ba875c04480a6",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:30-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1580,7 +1580,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -1602,7 +1602,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:30-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1621,11 +1621,11 @@
             ]
         },
         {
-            "record_id": "chk_b33df9bffd54ab9fbc68",
+            "record_id": "chk_022d06a97202a4add237",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1647,7 +1647,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -1671,7 +1671,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1690,11 +1690,11 @@
             ]
         },
         {
-            "record_id": "chk_e25bf580b34d7b9ccb19",
+            "record_id": "chk_56fef5efe791d60bd519",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1714,7 +1714,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -1736,7 +1736,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1755,11 +1755,11 @@
             ]
         },
         {
-            "record_id": "chk_bea74b51a72a91f879db",
+            "record_id": "chk_bbb72284d2c87fbc5f2e",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1781,7 +1781,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -1805,7 +1805,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1824,11 +1824,11 @@
             ]
         },
         {
-            "record_id": "chk_6fcc6de7c0ab7ab88f2d",
+            "record_id": "chk_ad5ec566c7ba98510ba3",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1848,7 +1848,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -1870,7 +1870,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1889,11 +1889,11 @@
             ]
         },
         {
-            "record_id": "chk_091400cfce7ab3d681cf",
+            "record_id": "chk_53be75489168472fb6e0",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1915,7 +1915,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -1939,7 +1939,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1958,11 +1958,11 @@
             ]
         },
         {
-            "record_id": "chk_403710e3cdcd6fed99f0",
+            "record_id": "chk_8c214fe66f2747e9a9b8",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -1982,7 +1982,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -2004,7 +2004,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2023,11 +2023,11 @@
             ]
         },
         {
-            "record_id": "chk_b8a21162e3c03f6d7d0f",
+            "record_id": "chk_98932992a741c170b84a",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2049,7 +2049,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -2073,7 +2073,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2092,11 +2092,11 @@
             ]
         },
         {
-            "record_id": "chk_54e9be07785c2773373d",
+            "record_id": "chk_1f88799b40d4d398e73f",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2116,7 +2116,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:30-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -2138,7 +2138,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2157,11 +2157,11 @@
             ]
         },
         {
-            "record_id": "chk_c756ea13d7d14cdf181f",
+            "record_id": "chk_844d807e9bb6e119a0d1",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2183,7 +2183,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -2207,7 +2207,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2226,11 +2226,11 @@
             ]
         },
         {
-            "record_id": "chk_3c8a7cafcb2857466270",
+            "record_id": "chk_924fdefa7d4ee20ab3b3",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2250,7 +2250,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -2272,7 +2272,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2291,11 +2291,11 @@
             ]
         },
         {
-            "record_id": "chk_998e39bebdbbf5fa3367",
+            "record_id": "chk_bfd13c8fa14549f4cb51",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2317,7 +2317,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -2341,7 +2341,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2360,11 +2360,11 @@
             ]
         },
         {
-            "record_id": "chk_3ab908e40393a6084871",
+            "record_id": "chk_13eaf59488cf02a9d068",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2384,7 +2384,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -2406,7 +2406,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2425,11 +2425,11 @@
             ]
         },
         {
-            "record_id": "chk_60111384c8f08aaf409f",
+            "record_id": "chk_61a9275a6daa335473ec",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2451,7 +2451,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -2475,7 +2475,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2494,11 +2494,11 @@
             ]
         },
         {
-            "record_id": "chk_caa383905f28b5e9cc1d",
+            "record_id": "chk_484e78f122769969a9e7",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2518,7 +2518,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -2540,7 +2540,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2559,11 +2559,11 @@
             ]
         },
         {
-            "record_id": "chk_72b6889f679d5d4ec66e",
+            "record_id": "chk_3c15640396d519680f89",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2585,7 +2585,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -2609,7 +2609,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2628,11 +2628,11 @@
             ]
         },
         {
-            "record_id": "chk_ba31330a036483656c3e",
+            "record_id": "chk_62d9d6cb854f2e4b7af3",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2652,7 +2652,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -2674,7 +2674,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2693,11 +2693,11 @@
             ]
         },
         {
-            "record_id": "chk_c2de5674c3b555632024",
+            "record_id": "chk_566bafcd2e6425dcca32",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2719,7 +2719,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -2743,7 +2743,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2762,11 +2762,11 @@
             ]
         },
         {
-            "record_id": "chk_8a7865592320fa8024d8",
+            "record_id": "chk_bc8aa7936288516c452f",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2786,7 +2786,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -2808,7 +2808,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2827,11 +2827,11 @@
             ]
         },
         {
-            "record_id": "chk_ae730bbe7e71e55ba1ca",
+            "record_id": "chk_1e6535b44f75410cd9aa",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2853,7 +2853,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -2877,7 +2877,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2896,11 +2896,11 @@
             ]
         },
         {
-            "record_id": "chk_9224c3b2ef9a08fb5cc9",
+            "record_id": "chk_c8596a5749595d2551c6",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2920,7 +2920,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -2942,7 +2942,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2961,11 +2961,11 @@
             ]
         },
         {
-            "record_id": "chk_8b26f5882b5e835c648b",
+            "record_id": "chk_37252143e469dfd790f0",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -2987,7 +2987,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -3011,7 +3011,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3030,11 +3030,11 @@
             ]
         },
         {
-            "record_id": "chk_0b470d1cc3bc9a9b2be6",
+            "record_id": "chk_bc142b405102d4fd9d82",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3054,7 +3054,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -3076,7 +3076,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3095,11 +3095,11 @@
             ]
         },
         {
-            "record_id": "chk_8cf3b3bf747efbaac368",
+            "record_id": "chk_a712d1e3d9e9df29a380",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3121,7 +3121,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -3145,7 +3145,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3164,11 +3164,11 @@
             ]
         },
         {
-            "record_id": "chk_ef66f90d4bb2037324a4",
+            "record_id": "chk_a44d3b9f67fe6117f944",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3188,7 +3188,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -3210,7 +3210,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3229,11 +3229,11 @@
             ]
         },
         {
-            "record_id": "chk_65f2e159f9bc4a098b69",
+            "record_id": "chk_f426885f95f71e569053",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3255,7 +3255,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -3279,7 +3279,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3298,11 +3298,11 @@
             ]
         },
         {
-            "record_id": "chk_0c9c832cb8d1bb4e5f41",
+            "record_id": "chk_9cda96b507df72e94a46",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3322,7 +3322,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -3344,7 +3344,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3363,11 +3363,11 @@
             ]
         },
         {
-            "record_id": "chk_7346f7f58f03139f74c3",
+            "record_id": "chk_97657c999cd28b09ae97",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3389,7 +3389,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -3413,7 +3413,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3432,11 +3432,11 @@
             ]
         },
         {
-            "record_id": "chk_a16a3ad41288bd2e044b",
+            "record_id": "chk_6537550fe87b20679ca6",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3456,7 +3456,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -3478,7 +3478,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3497,11 +3497,11 @@
             ]
         },
         {
-            "record_id": "chk_4b948430f559dfa92683",
+            "record_id": "chk_632a2bc34b7a0c8e442f",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3523,7 +3523,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -3547,7 +3547,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3566,11 +3566,11 @@
             ]
         },
         {
-            "record_id": "chk_ea5f85a6d121cae28832",
+            "record_id": "chk_bedcd073238d51501d60",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3590,7 +3590,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -3612,7 +3612,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3631,11 +3631,11 @@
             ]
         },
         {
-            "record_id": "chk_7f36463791acd6b56750",
+            "record_id": "chk_f1fa53602c44df694146",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3657,7 +3657,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -3681,7 +3681,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3700,11 +3700,11 @@
             ]
         },
         {
-            "record_id": "chk_b76c2a89f9d21c6e8f8a",
+            "record_id": "chk_ce0a202cd603916e890d",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3724,7 +3724,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -3746,7 +3746,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3765,11 +3765,11 @@
             ]
         },
         {
-            "record_id": "chk_cf9195b65c6db36a7d96",
+            "record_id": "chk_fed29261dc7d18998d61",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3791,7 +3791,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -3815,7 +3815,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3834,11 +3834,11 @@
             ]
         },
         {
-            "record_id": "chk_9a7907c4485cec523b3a",
+            "record_id": "chk_89415419184bddb4b95e",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3858,7 +3858,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -3880,7 +3880,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3899,11 +3899,11 @@
             ]
         },
         {
-            "record_id": "chk_3e4f61436ccb7ba9f1bf",
+            "record_id": "chk_10015bf78e38e6194296",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3925,7 +3925,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -3949,7 +3949,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3968,11 +3968,11 @@
             ]
         },
         {
-            "record_id": "chk_aca8583a3775127c2662",
+            "record_id": "chk_dfd3c7830897772d281e",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -3992,7 +3992,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -4014,7 +4014,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4033,11 +4033,11 @@
             ]
         },
         {
-            "record_id": "chk_78e9687919b753091982",
+            "record_id": "chk_2b3bb2e90be2193168f0",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -4059,7 +4059,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -4083,7 +4083,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4102,11 +4102,11 @@
             ]
         },
         {
-            "record_id": "chk_5bf0a87f7be82e235e70",
+            "record_id": "chk_64128450fb6b308d74e9",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -4126,7 +4126,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -4148,7 +4148,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4167,11 +4167,11 @@
             ]
         },
         {
-            "record_id": "chk_4bf240ab7b5b15bc871e",
+            "record_id": "chk_51a4369c599fea1788ce",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -4193,7 +4193,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -4217,7 +4217,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4236,11 +4236,11 @@
             ]
         },
         {
-            "record_id": "chk_7ddf663955fe28d08b96",
+            "record_id": "chk_343ebbba6e14165ff3c3",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -4260,7 +4260,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -4282,7 +4282,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4301,11 +4301,11 @@
             ]
         },
         {
-            "record_id": "chk_35e13acd1a46f11a004d",
+            "record_id": "chk_3240d7524df411626fa9",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -4327,7 +4327,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -4351,7 +4351,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4370,11 +4370,11 @@
             ]
         },
         {
-            "record_id": "chk_5ed20afb834d539fb46a",
+            "record_id": "chk_c00877c4e4a87e68bb9b",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -4394,7 +4394,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -4416,7 +4416,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4435,11 +4435,11 @@
             ]
         },
         {
-            "record_id": "chk_d0246e58068f6cfd1147",
+            "record_id": "chk_a18eca56ead9e95fce82",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -4461,7 +4461,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -4485,7 +4485,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4504,11 +4504,11 @@
             ]
         },
         {
-            "record_id": "chk_ed19be64f3762ff0f0b8",
+            "record_id": "chk_a9d6ffcafd4ce00776e3",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -4528,7 +4528,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -4550,7 +4550,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4569,11 +4569,11 @@
             ]
         },
         {
-            "record_id": "chk_d4d44df8691e0f4907e5",
+            "record_id": "chk_63684fa8734231d52d7f",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -4595,7 +4595,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 0,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
@@ -4619,7 +4619,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4638,11 +4638,11 @@
             ]
         },
         {
-            "record_id": "chk_4016d9f58436b076a104",
+            "record_id": "chk_dda4a2784fb539910ee4",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:09:20-07:00",
+            "checked_at": "2026-09-19T11:29:31-07:00",
             "jurisdiction": "us/ak",
             "level": "system",
             "entity": {
@@ -4662,7 +4662,7 @@
             "sources_consulted": [
                 {
                     "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
-                    "consulted_at": "2026-09-17T12:09:20-07:00",
+                    "consulted_at": "2026-09-19T11:29:31-07:00",
                     "source_index": 1,
                     "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
                     "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -4684,7 +4684,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:09:20-07:00",
+            "reviewed_at": "2026-09-19T11:29:31-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4703,5 +4703,5 @@
             ]
         }
     ],
-    "updated_at": "2026-09-17T12:09:20-07:00"
+    "updated_at": "2026-09-19T11:29:31-07:00"
 }

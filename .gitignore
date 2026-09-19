@@ -76,6 +76,15 @@ _notes/
 # All .DS_Store files recursively
 **/.DS_Store
 
+# Transient Jurisdiction Context Engine caches (regenerate themselves; no work is
+# lost by excluding them). Everything else under cache/ IS tracked on purpose --
+# ai_checks (AI review records), audit, source_evidence, discovery_runs and
+# grounding_overrides (human approval decisions) are all work product.
+docs_factory/gendocs/legal_packages/cache/source_discovery_progress/
+docs_factory/gendocs/legal_packages/cache/last_saved/
+docs_factory/gendocs/legal_packages/cache/dependency_index_*.json
+*.lock
+
 # Backup and temporary files
 *.backup
 *.bak

@@ -1,0 +1,5 @@
+{formal_name}—known to us as {assn_name}—is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, "organized as a nonprofit corporation under the Utah Revised Nonprofit Corporation Act, Title 16, Chapter 6a", "not incorporated, so we operate directly under our declaration and bylaws")}.
+
+Utah Code § 57-8a-228 allows a board to organize the association as a nonprofit corporation or other legal entity when the declaration permits, requires, or acknowledges it, and it fixes the order of authority when documents conflict: the Community Association Act first, then the law under which we are organized, then the plat and declaration equally, then filed organizational documents, then the bylaws, and last any board-adopted rule or policy.
+
+Practically, our {num_directors} directors act only as a board in properly noticed meetings, each owing the association care, loyalty, and good faith. We keep accurate minutes, hold funds in accounts titled to the association, and sign contracts in the association's name.
