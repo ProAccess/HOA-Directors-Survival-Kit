@@ -353,6 +353,47 @@ function regimeRecoverSectionPageUrls(string $url, string $rawHtml, string $auth
 }
 
 /**
+ * Builds the address of a sibling chapter by reshaping one this jurisdiction already proves.
+ *
+ * Publishers whose section pages carry no text still publish readable chapter documents, but
+ * their addresses embed a version token no one can guess — Utah's is `_1800010118000101`.
+ * Rather than encode any publisher's scheme, this substitutes the title and chapter numbers
+ * into a URL that has already been read successfully for the same jurisdiction, which is how
+ * the Utah Revised Nonprofit Corporation Act was reached from a Title 57 chapter address.
+ *
+ * Guessing is safe here only because the caller must still find the cited section in whatever
+ * comes back; a wrong address simply yields nothing.
+ */
+function regimeDeriveSiblingUrl(string $knownUrl, string $knownAuthority, string $wantedAuthority): string
+{
+    $parts = static function (string $authority): array {
+        if (!preg_match('/(\d[\w.\-]*\d)/', $authority, $m)) return [];
+        $bits = preg_split('/-/', $m[1]) ?: [];
+        return array_slice(array_values(array_filter($bits, static fn($b) => $b !== '')), 0, 2);
+    };
+
+    $from = $parts($knownAuthority);
+    $to = $parts($wantedAuthority);
+    if (count($from) < 2 || count($to) < 2 || $from === $to) return '';
+
+    $url = $knownUrl;
+    foreach ([0, 1] as $i) {
+        // Digits, not letters, are what must not be split: the number is normally glued to a
+        // word ("Title57", "C57-8a"), so a letter boundary would refuse every real case, while
+        // a digit boundary still protects the version token from being rewritten.
+        $url = (string)preg_replace_callback(
+            '/(?<!\d)' . preg_quote($from[$i], '/') . '(?!\d)/i',
+            static fn(array $hit): string => ctype_upper(preg_replace('/[^A-Za-z]/', '', $hit[0]) ?: 'a')
+                ? strtoupper($to[$i])
+                : $to[$i],
+            $url
+        );
+    }
+
+    return $url === $knownUrl ? '' : $url;
+}
+
+/**
  * Checks one evidence record against live statute text.
  *
  * Prefers the section-anchored excerpt over the whole page: on several statute sites a
@@ -889,7 +930,10 @@ function regimeSliceSectionFromText(string $text, string $authority): string
 {
     if (!preg_match('/(\d[\w.\-]*\d)/', $authority, $m)) return '';
 
-    $flat = (string)preg_replace('/\s+/', ' ', $text);
+    // Running heads repeat on every page of a statute PDF and land mid-sentence once the
+    // layout is flattened, so a quote taken from the raw text can begin "Page 127 Utah Code".
+    $flat = (string)preg_replace('/\bPage \d+\s+[A-Z][A-Za-z ]{0,24}?Code\b/', ' ', $text);
+    $flat = (string)preg_replace('/\s+/', ' ', $flat);
     $token = $m[1];
 
     // The heading occurrence is the one followed by the section's title, not the cross
