@@ -727,6 +727,10 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
     // sentence parsed back out of a diagnostic string drifts the moment either is reworded.
     $plain = [];
     $checked = 0;
+    // Counted separately from $blockers because the two justify different actions. A claim
+    // that never had evidence blocks PROMOTION but is not grounds for REVOKING a jurisdiction
+    // that already corroborated - see regimeRatifyFromEvidence().
+    $regressions = 0;
 
     $claims = [];
     foreach ((array)($entry['regimes'] ?? []) as $regime) {
@@ -777,6 +781,7 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
             $result = checkRegimeEvidence($record);
             $checked++;
             if (($result['status'] ?? '') !== 'ok') {
+                $regressions++;
                 $blockers[] = $claim['what'] . ' evidence does not currently verify (' . (string)($result['status'] ?? '?') . ')';
                 $plain[] = regimeEvidenceFailurePlain((string)($result['status'] ?? ''), $name);
             }
@@ -788,6 +793,7 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
         'blockers' => $blockers,
         'blockers_plain' => $plain,
         'evidence_checked' => $checked,
+        'regressions' => $regressions,
     ];
 }
 
@@ -872,6 +878,105 @@ function regimeFindingMatchesNode(array $finding, array $node, string $bucket): 
 }
 
 /**
+ * Pulls the text of one cited section out of a larger body of statute text.
+ *
+ * Chapter PDFs carry every section at once, so the quote search would otherwise range over the
+ * whole chapter and could match a neighbouring provision. Utah ends each section with its
+ * enactment note, which is what bounds the slice here.
+ */
+function regimeSliceSectionFromText(string $text, string $authority): string
+{
+    if (!preg_match('/(\d[\w.\-]*\d)/', $authority, $m)) return '';
+
+    $flat = (string)preg_replace('/\s+/', ' ', $text);
+    $token = $m[1];
+
+    // The heading occurrence is the one followed by the section's title, not the cross
+    // references and contents entries that repeat the same number earlier in the document.
+    if (!preg_match('/' . preg_quote($token, '/') . '\s+[A-Z][^.]{4,120}\./', $flat, $hit, PREG_OFFSET_CAPTURE)) {
+        return '';
+    }
+
+    $slice = substr($flat, (int)$hit[0][1], 1400);
+    if (preg_match('/\b(?:Amended|Enacted|Renumbered|Repealed) by\b/', $slice, $end, PREG_OFFSET_CAPTURE)) {
+        $slice = substr($slice, 0, (int)$end[0][1]);
+    }
+
+    return trim($slice);
+}
+
+/**
+ * Picks the sentence in a section that states who or what the act applies to.
+ *
+ * Any sentence from the right section would verify, so verification alone cannot keep the
+ * recorded passage meaningful — the point of this evidence is to show scope, and an arbitrary
+ * sentence would prove only that the section exists.
+ */
+function regimeProposeScopeQuote(string $sectionText): string
+{
+    if ($sectionText === '') return '';
+
+    foreach (preg_split('/(?<=\.)\s+/', $sectionText) ?: [] as $sentence) {
+        $sentence = trim((string)$sentence);
+        if (mb_strlen($sentence) < 40) continue;
+        if (!preg_match('/\b(applies|applicable|apply|governs|governed)\b/i', $sentence)) continue;
+        if (mb_strlen($sentence) <= 240) return $sentence;
+
+        // Cut on a word boundary: this passage is read by reviewers as statutory text, and a
+        // quote ending mid-word reads as damaged rather than abbreviated.
+        $clipped = mb_substr($sentence, 0, 240);
+        $lastSpace = mb_strrpos($clipped, ' ');
+
+        return rtrim($lastSpace !== false ? mb_substr($clipped, 0, $lastSpace) : $clipped, " ,;:");
+    }
+
+    return '';
+}
+
+/**
+ * Re-reads the scope passage for evidence whose recorded quote is no longer in the section.
+ *
+ * Only ever runs for `quote_missing`, which means the section WAS read and the quote genuinely
+ * is not in it — a stale record, not an unreadable site. The replacement must itself verify
+ * before it is kept, and the passage it replaces is retained: an amendment that narrows or
+ * widens an act's scope is exactly the kind of change a reviewer needs to see, so this
+ * refreshes the record rather than quietly erasing the difference.
+ */
+function regimeRefreshStaleQuote(array $record): array
+{
+    $authority = trim((string)($record['authority'] ?? ''));
+    $url = trim((string)($record['url'] ?? ''));
+    if ($authority === '' || $url === '') return ['record' => $record, 'refreshed' => false];
+
+    $body = '';
+    if (preg_match('/\.pdf($|[?#])/i', $url)) {
+        $body = regimeSliceSectionFromText(regimeFetchPdfText($url), $authority);
+    } else {
+        foreach (regimeAuthorityVariants($authority) as $variant) {
+            $body = (string)(verifyCandidateContainsSection($url, $variant)['excerpt'] ?? '');
+            if ($body !== '') break;
+        }
+    }
+
+    $proposed = regimeProposeScopeQuote($body);
+    if ($proposed === '' || regimeNormalizeForQuote($proposed) === regimeNormalizeForQuote((string)($record['quote'] ?? ''))) {
+        return ['record' => $record, 'refreshed' => false];
+    }
+
+    $candidate = $record;
+    $candidate['quote'] = $proposed;
+    if ((checkRegimeEvidence($candidate)['status'] ?? '') !== 'ok') {
+        return ['record' => $record, 'refreshed' => false];
+    }
+
+    $candidate['previous_quote'] = (string)($record['quote'] ?? '');
+    $candidate['recaptured_on'] = date('Y-m-d');
+    $candidate['recaptured_because'] = 'the recorded passage was no longer in the cited section';
+
+    return ['record' => $candidate, 'refreshed' => true];
+}
+
+/**
  * Decides and records one jurisdiction's ratification from its evidence.
  *
  * One decision path for the estate sweep below and for the admin screen, so a button and a
@@ -898,6 +1003,26 @@ function regimeRatifyFromEvidence(string $jKey, bool $apply = true): array
     $entry = $adoption['entry'];
 
     $assessment = regimeAutoRatifyAssessment($jKey, $entry);
+
+    // Attempted only after a real verification failure, and only when writing: the section has
+    // already been read at this point, so the refresh costs nothing extra to decide and cannot
+    // fire on a site that merely could not be read.
+    $refreshed = 0;
+    if ($apply && (int)($assessment['regressions'] ?? 0) > 0) {
+        foreach (['regimes', 'overlays'] as $bucket) {
+            foreach ((array)($entry[$bucket] ?? []) as $i => $node) {
+                foreach ((array)($node['evidence'] ?? []) as $k => $record) {
+                    if ((checkRegimeEvidence((array)$record)['status'] ?? '') !== 'quote_missing') continue;
+                    $attempt = regimeRefreshStaleQuote((array)$record);
+                    if (empty($attempt['refreshed'])) continue;
+                    $entry[$bucket][$i]['evidence'][$k] = $attempt['record'];
+                    $refreshed++;
+                }
+            }
+        }
+        if ($refreshed > 0) $assessment = regimeAutoRatifyAssessment($jKey, $entry);
+    }
+
     $isVerified = !empty($entry['verified']);
     $verifiedBy = (string)($entry['verified_by'] ?? '');
 
@@ -906,8 +1031,12 @@ function regimeRatifyFromEvidence(string $jKey, bool $apply = true): array
     if ($assessment['eligible'] && !$isVerified) {
         $outcome = 'promoted';
         $change = ['verified' => true, 'verified_by' => 'auto:corroborated'];
-    } elseif (!$assessment['eligible'] && $isVerified && str_starts_with($verifiedBy, 'auto:')) {
-        // A human ratification is never revoked automatically.
+    } elseif (!$assessment['eligible'] && $isVerified && str_starts_with($verifiedBy, 'auto:') && (int)($assessment['regressions'] ?? 0) > 0) {
+        // Revocation answers "did something that DID corroborate stop corroborating?", so it
+        // needs a verification failure. Declaring a new claim with no evidence yet is an
+        // expansion of scope, not a regression: revoking on it would have stripped us/ca's
+        // verified status the moment an extra overlay was added, discarding a standing
+        // result over a claim nobody had looked at. That still blocks promotion, above.
         $outcome = 'revoked';
         $change = ['verified' => false, 'verified_by' => 'auto:revoked'];
     } elseif (!$assessment['eligible'] && !$isVerified) {

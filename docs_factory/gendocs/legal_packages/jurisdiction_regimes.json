@@ -1249,7 +1249,19 @@
                         ]
                     },
                     "applies_when": "Association governs lots rather than condominium units.",
-                    "qualifier": "This association is governed by the Utah Community Association Act, Utah Code 57-8a. It is not a condominium. Report only the 57-8a provision."
+                    "qualifier": "This association is governed by the Utah Community Association Act, Utah Code 57-8a. It is not a condominium. Report only the 57-8a provision.",
+                    "evidence": [
+                        {
+                            "claim": "Community Association Act",
+                            "authority": "57-8a-103",
+                            "url": "https://le.utah.gov/xcode/Title57/Chapter8A/57-8a-S103.html",
+                            "quote": "This chapter applies to an association if: (a) the association's declaration states that this chapter applies",
+                            "checked_on": "2026-09-19",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "adopted_from": "bootstrap.findings",
+                            "authority_tier": "official"
+                        }
+                    ]
                 },
                 {
                     "key": "condominium",
@@ -1261,7 +1273,22 @@
                         ]
                     },
                     "applies_when": "Association is a condominium.",
-                    "qualifier": "This association is a CONDOMINIUM governed by the Utah Condominium Ownership Act, Utah Code 57-8. Report only the 57-8 provision."
+                    "qualifier": "This association is a CONDOMINIUM governed by the Utah Condominium Ownership Act, Utah Code 57-8. Report only the 57-8 provision.",
+                    "evidence": [
+                        {
+                            "claim": "Condominium Ownership Act",
+                            "authority": "57-8-2",
+                            "url": "https://le.utah.gov/xcode/Title57/Chapter8/C57-8_1800010118000101.pdf",
+                            "quote": "(1) This chapter applies to an association if: (a) the association's declaration states that this chapter applies; or (b) if the association's declaration does not state whether this chapter applies, the plats of the association are",
+                            "checked_on": "2026-09-19",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "adopted_from": "bootstrap.findings",
+                            "authority_tier": "official",
+                            "previous_quote": "This act shall be applicable only to property which the sole owner or all the owners submit to the",
+                            "recaptured_on": "2026-09-19",
+                            "recaptured_because": "the recorded passage was no longer in the cited section"
+                        }
+                    ]
                 }
             ],
             "overlays": [
