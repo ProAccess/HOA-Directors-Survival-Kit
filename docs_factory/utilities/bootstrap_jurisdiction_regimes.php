@@ -222,7 +222,29 @@ function bootstrapProbeTypes(): array
             'query' => 'association statute director duties nonprofit corporation whether or not incorporated',
             'terms' => ['whether or not', 'incorporated', 'nonprofit corporation', 'director'],
         ],
+        // corporate_import above asks only about the UNCONDITIONAL Oregon mechanism and is told
+        // to answer "no" otherwise, so it could never evidence an overlay that claims the
+        // ordinary conditional thing - "applies when the association is incorporated". Twelve of
+        // thirteen jurisdictions declare exactly that, which is why only us/or ever carried
+        // nonprofit-overlay evidence. This asks the question those overlays actually make.
+        'nonprofit_corporation' => [
+            'label' => 'Nonprofit corporation act',
+            'question' => 'Which statute is the general NONPROFIT (or nonstock, or not-for-profit) CORPORATION act under which a homeowners association would be incorporated? Cite its applicability or scope section - the provision stating which corporations the act governs - and quote it.',
+            'query' => 'nonprofit corporation act applicability scope which corporations governed',
+            'terms' => ['nonprofit', 'not-for-profit', 'nonstock', 'corporation'],
+        ],
     ];
+}
+
+/**
+ * Probe types that evidence an overlay rather than naming a regime of their own.
+ *
+ * Neither answer describes an act that governs associations by type, so letting either reach
+ * the regime grouping would manufacture a regime out of a cross-reference.
+ */
+function bootstrapOverlayProbeTypes(): array
+{
+    return ['corporate_import', 'nonprofit_corporation'];
 }
 
 /** Place name only; jurisdiction labels carry "Country — Region" decoration. */
@@ -631,7 +653,7 @@ $document = json_decode((string)file_get_contents($registryPath), true);
  */
 $byAct = [];
 foreach ($findings as $f) {
-    if ((string)$f['type'] === 'corporate_import') continue;
+    if (in_array((string)$f['type'], bootstrapOverlayProbeTypes(), true)) continue;
     if (($f['status'] ?? '') === 'reported_absent' || empty($f['citation_range'])) continue;
 
     $actKey = regimeNormalizeForQuote((string)($f['act_name'] ?: $f['citation_range']));
@@ -740,7 +762,7 @@ if ($existingRegimes && empty($options['forceStructure'])) {
     $existingOverlays = is_array($existingEntry['overlays'] ?? null) ? $existingEntry['overlays'] : [];
     $overlayEvidence = null;
     foreach ($findings as $f) {
-        if ((string)$f['type'] === 'corporate_import' && !empty($f['evidence'])) $overlayEvidence = $f['evidence'];
+        if (in_array((string)$f['type'], bootstrapOverlayProbeTypes(), true) && !empty($f['evidence'])) $overlayEvidence = $f['evidence'];
     }
     $overlaysAttached = 0;
     if ($overlayEvidence !== null) {

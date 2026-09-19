@@ -120,7 +120,7 @@ function proposeExtractQuote(string $excerpt, array $terms): ?string
  * associations does this act govern" is not one of the topics searched. Where a publisher
  * serves the whole chapter on one page, those provisions are reachable anyway.
  */
-function proposeChapterText(array $rules): ?array
+function proposeChapterText(array $rules, string $jKey = ''): ?array
 {
     $urls = [];
     foreach (($rules['sources'] ?? []) as $source) {
@@ -130,14 +130,30 @@ function proposeChapterText(array $rules): ?array
     }
     arsort($urls);
 
-    foreach (array_slice(array_keys($urls), 0, 3) as $url) {
-        $ctx = stream_context_create([
-            'http' => ['header' => "User-Agent: Mozilla/5.0\r\n", 'timeout' => 40, 'follow_location' => 1],
-            'ssl' => ['verify_peer' => false, 'verify_peer_name' => false],
-        ]);
-        $raw = @file_get_contents($url, false, $ctx);
-        if ($raw === false) continue;
-        $text = trim((string)preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string)$raw), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+    // Evidence URLs are considered too, and last: they are known-readable pages a check has
+    // already proved out, and on publishers whose section pages are script shells the chapter
+    // PDF recorded there is the only copy of the text that can actually be read.
+    $candidates = array_keys($urls);
+    if ($jKey !== '') {
+        foreach (regimeEvidenceRecords($jKey) as $record) {
+            $u = trim((string)($record['evidence']['url'] ?? ''));
+            if ($u !== '' && !in_array($u, $candidates, true)) $candidates[] = $u;
+        }
+    }
+
+    foreach (array_slice($candidates, 0, 6) as $url) {
+        if (preg_match('/\.pdf($|[?#])/i', $url)) {
+            $text = trim((string)preg_replace('/\s+/', ' ', regimeFetchPdfText($url)));
+        } else {
+            $ctx = stream_context_create([
+                'http' => ['header' => "User-Agent: Mozilla/5.0\r\n", 'timeout' => 40, 'follow_location' => 1],
+                'ssl' => ['verify_peer' => false, 'verify_peer_name' => false],
+            ]);
+            $raw = @file_get_contents($url, false, $ctx);
+            if ($raw === false) continue;
+            $text = trim((string)preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string)$raw), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        }
+        if ($text === '') continue;
 
         $long = 0;
         foreach (preg_split('/(?<=[.;:])\s+/', $text) ?: [] as $s) {
@@ -171,7 +187,7 @@ foreach ($registry as $jKey => $entry) {
     $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
     if (!is_file($path)) continue;
     $rules = json_decode((string)file_get_contents($path), true) ?? [];
-    $chapter = proposeChapterText($rules);
+    $chapter = proposeChapterText($rules, $jKey);
 
     foreach ((array)($entry['regimes'] ?? []) as $regime) {
         $key = (string)($regime['key'] ?? '');

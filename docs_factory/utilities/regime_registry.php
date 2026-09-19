@@ -864,9 +864,10 @@ function regimeFindingMatchesNode(array $finding, array $node, string $bucket): 
     $type = strtolower(trim((string)($finding['type'] ?? '')));
 
     if ($bucket === 'overlays') {
-        // corporate_import names no act of its own; what it evidences is the provision that
-        // imports nonprofit-corporation duties, which is exactly what an overlay claims.
-        if ($type !== 'corporate_import') return false;
+        // Neither probe names an act of its own: corporate_import evidences the provision that
+        // imports nonprofit-corporation duties, and nonprofit_corporation evidences the act an
+        // incorporated association is governed by. Both are what an overlay claims.
+        if (!in_array($type, ['corporate_import', 'nonprofit_corporation'], true)) return false;
         $name = strtolower((string)($node['key'] ?? '') . ' ' . (string)($node['label'] ?? ''));
         return str_contains($name, 'nonprofit') || str_contains($name, 'corp');
     }

@@ -1305,7 +1305,7 @@
             ],
             "notes": "Effectively a clean slate: the previous 20 sources were removed and a single hand-added source remains. 57-8 and 57-8a differ only by a trailing letter; confirm the matcher separates them.",
             "bootstrap": {
-                "generated_on": "2026-09-18T20:49:11-07:00",
+                "generated_on": "2026-09-19T16:05:32-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -1368,6 +1368,20 @@
                         "effective_date_note": "none known",
                         "confidence": 0.3,
                         "notes": "I confirmed the 'regardless of whether the association is incorporated under Title 16, Chapter 6a, Utah Revised Nonprofit Corporation Act' clause exists in Utah Code 57-8a-227 (records), but could not retrieve the actual text of 57-8a-501/502 (Board provisions) within my search budget to confirm whether that same 'regardless of incorporated' language is attached specifically to director fiduciary-duty/standard-of-conduct provisions rather than to the records-access requirement. Scope_section, scope_url, and scope_quote for a director-duties-specific provision are therefore not verified and are left empty pending direct retrieval of 57-8a-501 or 57-8a-502.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "uncertain",
+                        "act_name": "Utah Revised Nonprofit Corporation Act",
+                        "citation_range": "Utah Code Title 16, Chapter 6a (16-6a-101 et seq.)",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known with certainty from retrieved pages",
+                        "confidence": 0.4,
+                        "notes": "I confirmed the act's short title via a retrieved page ('This chapter is known as the \"Utah Revised Nonprofit Corporation Act.\"') and that HOAs incorporate under Title 16, Chapter 6a, but I could not locate and verify, on an actually-retrieved le.utah.gov page, the specific standalone applicability/scope section text with a matching verbatim quote (searches for 16-6a-102/103 returned only definitions/notice provisions, not a clean scope clause). Missing: verified scope_section number, scope_url, and scope_quote.",
                         "official_host": false,
                         "status": "incomplete"
                     }
