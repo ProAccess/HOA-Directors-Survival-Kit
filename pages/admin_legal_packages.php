@@ -8344,18 +8344,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // An unconfirmed state can repair nothing, so the report would otherwise be a list
             // of problems with no action attached to any of them.
             if (result.acts_confirmed === false && jKey) {
-                // Whether this is worth flagging as unhealthy depends entirely on whether
-                // anything currently on file is actually blocked by it. If every finding that
-                // would need it is already in the deferred bucket below (or none exist), telling
-                // the operator "Not Healthy" here would contradict the "Healthy" verdict this
-                // same report just gave above it.
-                const actsActionable = problemKinds > 0;
+                // Never the red health badge: unconfirmed acts are work not yet finished, not a
+                // defect in anything on file. It was previously tied to problemKinds, so an
+                // unrelated source finding elsewhere in the report decided whether this line
+                // accused the state of being unhealthy.
                 // Without this, the panel invites the same paid search again immediately after
                 // it already ran and failed - measured on us/al, where the last attempt is on
                 // record from earlier the same day but nothing here disclosed it.
                 const lastSearch = result.acts_last_search ? fmtDateText(result.acts_last_search) : '';
-                out += '<div class="border-left pl-2 mb-2" style="border-left-width:3px !important;border-left-color:' + (actsActionable ? '#dc3545' : '#999') + ' !important">' +
-                    '<div>' + (actsActionable ? _srcHealthBadge(false) : '<span class="badge badge-secondary">For information</span>') + ' <strong>This state\'s governing acts have not been confirmed.</strong></div>' +
+                out += '<div class="border-left pl-2 mb-2" style="border-left-width:3px !important;border-left-color:#999 !important">' +
+                    '<div><span class="badge badge-secondary">Not yet confirmed</span> <strong>This state\'s governing acts have not been confirmed yet.</strong></div>' +
                     '<div class="text-muted">Until they are, a search cannot tell one act from another, so the repairs below stay unavailable.</div>' +
                     (lastSearch ?
                         '<div class="text-muted" style="font-size:0.95em">A search already ran on ' + escapeHtml(lastSearch) + ' and could not confirm the acts. Running it again is unlikely to find something new unless the source material has changed.</div>' : '') +
@@ -8614,14 +8612,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     progress_id: progressId
                 });
                 const confirmed = !!(r && r.confirmed);
-                // Mirrors the same report's own top-level verdict: if nothing on file is
-                // actually blocked on acts confirmation right now (everything blocked is
-                // already in the deferred bucket, or nothing is blocked at all), telling the
-                // operator "Not Healthy" here would contradict the "Healthy" badge they just
-                // saw above — so this only turns red when it is genuinely consequential.
-                const priorCounts = (state.integrityResult && state.integrityResult.counts) || {};
-                const actsActionable = Number(priorCounts.blocking || 0) + Number(priorCounts.review || 0) > 0;
-                const statusBadge = confirmed ? _srcHealthBadge(true) : (actsActionable ? _srcHealthBadge(false) : '<span class="badge badge-secondary">For information</span>');
+                // Not confirming is an unfinished step, not a defect, so it never earns the red
+                // health badge. That badge answers "is anything on file wrong?" - and a state
+                // whose sources are all sound can sit here unconfirmed indefinitely.
+                const statusBadge = confirmed ? _srcHealthBadge(true) : '<span class="badge badge-secondary">Not yet confirmed</span>';
                 let html = '<div>' + statusBadge + ' ' + escapeHtml(String((r && r.message) || '')) + '</div>';
                 ((r && r.reasons) || []).forEach(function(reason) {
                     html += '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(String(reason)) + '</div>';

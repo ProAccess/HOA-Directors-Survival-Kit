@@ -573,7 +573,12 @@ foreach ($probes as $typeKey => $probe) {
 
     $finding['verification'] = $check;
     $finding['status'] = ($check['status'] ?? '') === 'ok' ? 'verified' : ('unverified_' . (string)($check['status'] ?? 'unknown'));
-    if ($finding['status'] === 'verified') $finding['evidence'] = $evidence;
+    // Kept even when the re-read failed. Discarding it made a located act indistinguishable
+    // from one never found, so an unreadable publisher site (us/ut) was reported as "nothing
+    // has been recorded" about the act. Ratification still refuses it: regimeAutoRatify-
+    // Assessment() re-checks every evidence record and blocks on anything that is not ok.
+    $evidence['verification'] = $check;
+    $finding['evidence'] = $evidence;
 
     // Remember a URL shape only once the page behind it has been read successfully.
     if (

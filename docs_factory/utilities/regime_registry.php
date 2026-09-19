@@ -286,6 +286,13 @@ function checkRegimeEvidence(array $evidence): array
     $urlWasRepaired = $normalizedUrl !== $url;
     $url = $normalizedUrl;
 
+    // A PDF never yields readable text through strip_tags(), so without this it reports as a
+    // vanished quote - i.e. as though the law had changed - rather than as a format we cannot
+    // read yet. (us/ut's Condominium Ownership Act scope URL is a PDF.)
+    if (preg_match('/\.pdf($|[?#])/i', $url)) {
+        return ['status' => 'unverifiable_format', 'detail' => 'proof points at a PDF, which this check cannot read'];
+    }
+
     $needle = regimeNormalizeForQuote($quote);
 
     // The section-anchored excerpt is authoritative and is checked first. Preferring whichever
@@ -325,7 +332,39 @@ function checkRegimeEvidence(array $evidence): array
         return ['status' => 'inconclusive', 'detail' => 'no section text and page only ' . strlen($page) . ' chars; likely a table of contents'];
     }
 
-    return ['status' => 'quote_missing', 'detail' => 'quote no longer appears; the law or the page may have changed'];
+    // Distinct from quote_missing above: there the section text WAS read and the quote was
+    // genuinely absent, which is a real signal the law changed. Here no section text could be
+    // located in the page at all (client-rendered sites are the usual cause), so nothing has
+    // been learned about the law and saying otherwise misreports a website limitation.
+    return ['status' => 'text_unreadable', 'detail' => 'page fetched but no section text could be read from it; the site may render its text in the browser'];
+}
+
+/**
+ * Operator-facing sentence for a failed evidence re-check.
+ *
+ * Split by status rather than written once, because the failures mean opposite things: a
+ * quote missing from retrieved section text suggests the law moved on, while an unreadable
+ * or absent page says only that the publisher's site cannot be read automatically. Reporting
+ * the second as the first told operators an act was unproven when it had in fact been found.
+ */
+function regimeEvidenceFailurePlain(string $status, string $name): string
+{
+    switch ($status) {
+        case 'quote_missing':
+            return 'The passage recorded as proof for ' . $name . ' was not found in the section text on its official page, so the law or the page may have changed.';
+        case 'text_unreadable':
+            return $name . ' was found and recorded, but its official page cannot be read automatically, so the passage could not be re-checked. That is a limitation of the website, not a problem with the act.';
+        case 'unverifiable_format':
+            return $name . ' was found and recorded, but its proof points at a PDF, which cannot be re-read automatically yet.';
+        case 'unreachable':
+            return $name . ' was found and recorded, but its official page did not respond, so the passage could not be re-checked.';
+        case 'inconclusive':
+            return $name . ' was found and recorded, but its official page returned a contents listing rather than the section text, so the passage could not be re-checked.';
+        case 'incomplete':
+            return 'The proof recorded for ' . $name . ' is missing either its page address or its quoted passage.';
+        default:
+            return 'The passage recorded as proof for ' . $name . ' could not be re-checked on its official page.';
+    }
 }
 
 /**
@@ -368,7 +407,7 @@ function regimeHealthCheck(array $only = []): int
         $records = regimeEvidenceRecords($jKey);
         foreach ($records as $record) {
             $result = checkRegimeEvidence($record['evidence']);
-            $mark = ['ok' => ' OK ', 'quote_missing' => 'FAIL', 'unreachable' => 'WARN', 'inconclusive' => 'WARN', 'incomplete' => 'WARN'][$result['status']] ?? '????';
+            $mark = ['ok' => ' OK ', 'quote_missing' => 'FAIL', 'text_unreadable' => 'WARN', 'unverifiable_format' => 'WARN', 'unreachable' => 'WARN', 'inconclusive' => 'WARN', 'incomplete' => 'WARN'][$result['status']] ?? '????';
             if ($result['status'] === 'quote_missing') $broken++;
             printf("  [%s] %-24s %-14s %s\n", $mark, $record['owner'], (string)($record['evidence']['authority'] ?? ''), $result['detail']);
         }
@@ -637,7 +676,7 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
             $checked++;
             if (($result['status'] ?? '') !== 'ok') {
                 $blockers[] = $claim['what'] . ' evidence does not currently verify (' . (string)($result['status'] ?? '?') . ')';
-                $plain[] = 'The passage recorded as proof for ' . $name . ' is no longer on the official page it cites.';
+                $plain[] = regimeEvidenceFailurePlain((string)($result['status'] ?? ''), $name);
             }
         }
     }
@@ -648,6 +687,81 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
         'blockers_plain' => $plain,
         'evidence_checked' => $checked,
     ];
+}
+
+/**
+ * Adopts passages a bootstrap already located onto regimes that carry no evidence.
+ *
+ * A run that found the act but could not re-read the publisher's page used to drop the passage
+ * entirely, leaving `evidence: []` — indistinguishable from never having looked, and reported
+ * to operators as "nothing has been recorded" about an act that had in fact been found
+ * (us/ut). The passage survives in `bootstrap.findings`, so it is adopted here for free rather
+ * than re-bought by another paid search.
+ *
+ * Adoption asserts nothing: regimeAutoRatifyAssessment() re-checks every record it adopts and
+ * still blocks whatever does not verify. Matching is deliberately exact — attributing one
+ * act's scope provision to a different act would be worse than leaving the gap.
+ */
+function regimeAdoptRecordedFindings(array $entry): array
+{
+    $usable = [];
+    foreach ((array)($entry['bootstrap']['findings'] ?? []) as $f) {
+        if (!is_array($f)) continue;
+        if (trim((string)($f['scope_url'] ?? '')) === '') continue;
+        if (trim((string)($f['scope_section'] ?? '')) === '') continue;
+        if (trim((string)($f['claimed_quote'] ?? '')) === '') continue;
+        $usable[] = $f;
+    }
+    if (!$usable) return ['entry' => $entry, 'adopted' => 0];
+
+    $adopted = 0;
+    foreach (['regimes', 'overlays'] as $bucket) {
+        if (!is_array($entry[$bucket] ?? null)) continue;
+        foreach ($entry[$bucket] as $i => $node) {
+            if (!is_array($node) || !empty($node['evidence'])) continue;
+            foreach ($usable as $f) {
+                if (!regimeFindingMatchesNode($f, $node, $bucket)) continue;
+                $entry[$bucket][$i]['evidence'] = [[
+                    'claim' => (string)($f['act_name'] ?: ($f['type'] ?? '')),
+                    'authority' => (string)$f['scope_section'],
+                    'url' => (string)$f['scope_url'],
+                    'quote' => (string)$f['claimed_quote'],
+                    'checked_on' => (string)($f['checked_on'] ?? date('Y-m-d')),
+                    'proposed_by' => 'bootstrap_jurisdiction_regimes.php',
+                    'adopted_from' => 'bootstrap.findings',
+                ]];
+                $adopted++;
+                break;
+            }
+        }
+    }
+
+    return ['entry' => $entry, 'adopted' => $adopted];
+}
+
+/**
+ * Exact-only match between a bootstrap finding and a declared regime/overlay.
+ *
+ * No prefix or range heuristics: us/ut's two acts differ by a single trailing letter
+ * (57-8 vs 57-8a), so a "close enough" rule would file the Condominium Ownership Act's scope
+ * provision under the Community Association Act.
+ */
+function regimeFindingMatchesNode(array $finding, array $node, string $bucket): bool
+{
+    $type = strtolower(trim((string)($finding['type'] ?? '')));
+
+    if ($bucket === 'overlays') {
+        // corporate_import names no act of its own; what it evidences is the provision that
+        // imports nonprofit-corporation duties, which is exactly what an overlay claims.
+        if ($type !== 'corporate_import') return false;
+        $name = strtolower((string)($node['key'] ?? '') . ' ' . (string)($node['label'] ?? ''));
+        return str_contains($name, 'nonprofit') || str_contains($name, 'corp');
+    }
+
+    if ($type !== '' && $type === strtolower(trim((string)($node['key'] ?? '')))) return true;
+
+    $actName = regimeNormalizeForQuote((string)($finding['act_name'] ?? ''));
+    return $actName !== '' && $actName === regimeNormalizeForQuote((string)($node['label'] ?? ''));
 }
 
 /**
@@ -673,6 +787,9 @@ function regimeRatifyFromEvidence(string $jKey, bool $apply = true): array
         ];
     }
 
+    $adoption = regimeAdoptRecordedFindings($entry);
+    $entry = $adoption['entry'];
+
     $assessment = regimeAutoRatifyAssessment($jKey, $entry);
     $isVerified = !empty($entry['verified']);
     $verifiedBy = (string)($entry['verified_by'] ?? '');
@@ -690,8 +807,13 @@ function regimeRatifyFromEvidence(string $jKey, bool $apply = true): array
         $outcome = 'blocked';
     }
 
-    if ($change !== null && $apply) {
-        $document['jurisdictions'][$jKey] = array_merge($entry, $change, ['verified_on' => date('c')]);
+    // Adopted evidence is persisted even when the outcome is `blocked`, which is the case that
+    // needs it most: without the write, every future run would re-derive it and keep reporting
+    // a located act as though nothing had ever been recorded for it.
+    if ($apply && ($change !== null || $adoption['adopted'] > 0)) {
+        $document['jurisdictions'][$jKey] = $change !== null
+            ? array_merge($entry, $change, ['verified_on' => date('c')])
+            : $entry;
         file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
     }
 
@@ -700,6 +822,7 @@ function regimeRatifyFromEvidence(string $jKey, bool $apply = true): array
         'blockers' => $assessment['blockers'],
         'blockers_plain' => $assessment['blockers_plain'],
         'evidence_checked' => (int)$assessment['evidence_checked'],
+        'evidence_adopted' => (int)$adoption['adopted'],
     ];
 }
 
