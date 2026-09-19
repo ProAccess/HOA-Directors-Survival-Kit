@@ -208,6 +208,28 @@ abstract class AbstractAiClient implements AiClientInterface
     }
 
     /**
+     * Removes a trailing self-assessment marker fragment left behind when generation stops
+     * part-way through emitting it.
+     *
+     * The model is asked to append "---CONFIDENCE: <0-1> | <reason>". When the token budget
+     * runs out mid-marker, whatever it managed to emit stays glued to the entry, and
+     * looksTruncated() then reports an otherwise-complete passage as cut off.
+     */
+    public static function stripTrailingMarkerDebris(string $text): string
+    {
+        // Dashes plus an unfinished CONFIDENCE fragment (letters/colon/digit/pipe, in any
+        // incomplete combination).
+        $text = (string)preg_replace('/\R-{2,3}\s*[A-Z]{0,10}:?\s*[01]?(?:\.\d*)?\s*\|?\s*\z/is', '', $text);
+        // A closing line of nothing but dashes, including a lone "-" when the budget died
+        // after the very first character. Deliberately separate from the branch above, which
+        // tolerates trailing letters: permitting that on a single dash would swallow a real
+        // closing bullet such as "- HOA".
+        $text = (string)preg_replace('/\R-{1,3}[ \t]*\z/', '', $text);
+
+        return rtrim($text);
+    }
+
+    /**
      * Strips an optional trailing self-assessment marker the model is asked to append
      * ("---CONFIDENCE: <0-1> | <reason>") and returns the clean text plus the parsed
      * confidence/reason. A missing or malformed marker is treated as "no self-assessment"
@@ -222,15 +244,8 @@ abstract class AbstractAiClient implements AiClientInterface
             $confidence = max(0.0, min(1.0, (float)$m[1]));
             return [$clean, $confidence, trim((string)$m[2])];
         }
-        // The token budget can run out mid-marker, leaving only a bare "---" or a partial
-        // "---CONFIDENCE..." fragment with no number/reason attached. That fragment is marker
-        // debris, not entry content — left in place, its trailing "-" makes looksTruncated()
-        // flag an otherwise-complete entry as cut off. Strip it here too.
-        if (preg_match('/\R-{2,3}\s*[A-Z]{0,10}:?\s*[01]?(?:\.\d*)?\s*\|?\s*\z/is', $text, $m)) {
-            $clean = trim(substr($text, 0, -mb_strlen($m[0])));
-            return [$clean, null, ''];
-        }
-        return [$text, null, ''];
+
+        return [self::stripTrailingMarkerDebris($text), null, ''];
     }
 
     public function generateRecommendation(string $previousText, array $sourcesConsulted = [], string $topicType = 'content', int $maxTokens = 800, array $recommendationContext = []): array

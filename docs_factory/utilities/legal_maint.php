@@ -4701,6 +4701,36 @@ function loadCheckRun(string $jKey, string $layer): array
         }
     }
 
+    // Marker debris from a generation that stopped mid-marker (a trailing "---", or a lone
+    // "-") makes complete text read as truncated and blocks acceptance. Cleaned on load so
+    // records already written to disk recover without a paid regeneration, and so the
+    // reviewer never sees the stray character in the editor either.
+    foreach ((array)($data['records'] ?? []) as $i => $record) {
+        if (!is_array($record)) continue;
+
+        foreach (['recommended_text', 'accepted_text'] as $field) {
+            $value = (string)($record[$field] ?? '');
+            if ($value === '') continue;
+            $cleaned = \HOAKit\AI\AbstractAiClient::stripTrailingMarkerDebris($value);
+            if ($cleaned !== $value) $data['records'][$i][$field] = $cleaned;
+        }
+
+        // The warning outlives the defect it describes: once the debris is gone the text is
+        // complete, and leaving the sentence in place reports a problem that no longer exists.
+        $notes = (string)($data['records'][$i]['decision_notes'] ?? '');
+        if ($notes === '') continue;
+        $subject = (string)($data['records'][$i]['accepted_text'] ?? '') !== ''
+            ? (string)$data['records'][$i]['accepted_text']
+            : (string)($data['records'][$i]['recommended_text'] ?? '');
+        if ($subject === '' || \HOAKit\AI\AbstractAiClient::looksTruncated($subject)) continue;
+        $cleanNotes = trim((string)preg_replace(
+            '/\s*WARNING: the (?:generated|current) text (?:still )?appears truncated[^.]*\./i',
+            '',
+            $notes
+        ));
+        if ($cleanNotes !== $notes) $data['records'][$i]['decision_notes'] = $cleanNotes;
+    }
+
     return $data;
 }
 
