@@ -163,6 +163,13 @@ ssh root@<host> "cd /var/www/html && docker compose -f docker-compose.prod.yml u
 - `docs_factory/authorfiles/` — author template working copies (run a second, targeted
   `rsync` for `authorfiles/1/`, the canonical template library, when that content changes)
 - `.env`, `certs/`, `node_modules/`, `vendor/` (server installs its own via Composer)
+- Transient Jurisdiction Context Engine caches — `cache/source_discovery_progress/`,
+  `cache/last_saved/`, `dependency_index_*.json` and `*.lock`. These are per-run scratch
+  that regenerates itself, and the server must keep its own rather than receive a
+  developer's mid-run progress or a stale lock. They are untracked in git for the same
+  reason. Everything else under `cache/` **is** synced and tracked on purpose: `ai_checks/`,
+  `audit/`, `source_evidence/`, `discovery_runs/` and `grounding_overrides/` (which records
+  who approved what, and when) are all work product.
 
 Also note: `deploy.sh` runs `rsync` with `--delete` but not `--delete-excluded`. Anything
 deleted from the local repo (and not covered by an exclude rule) gets deleted on the

@@ -760,13 +760,26 @@ php docs_factory/utilities/regime_registry.php --health [--jurisdictions=us/or]
 
 The check re-fetches each authority and confirms the quote still appears. It exits non-zero when any quote has gone missing, so it can gate a release or run on a schedule. Evidence may be attached to the jurisdiction, to a regime, or to an overlay; claims with no evidence are reported as unverifiable rather than assumed sound, and a jurisdiction absent from the registry is reported as needing bootstrap rather than treated as an error. That makes the check safe to run against jurisdictions the system has never visited.
 
-Three behaviours exist because each was a real false result during construction:
+Four behaviours exist because each was a real false result during construction:
 
 1. **The section-anchored excerpt is checked before the raw page.** Preferring whichever text is longer inverts the priority: on client-rendered sites the page shell is larger than the excerpt while containing none of the statute, which reports a confident "the law has changed" for a law that has not.
 2. **A page under 2000 characters with no section text is inconclusive, not failed.** Several chapter URLs return a table of contents; searching one produces a false negative that looks authoritative.
 3. **A missing section symbol is tolerated.** `verifyCandidateContainsSection()` returns nothing for `Ala. Code 35-20-1` but succeeds for `Ala. Code § 35-20-1`. Evidence records are hand-written, the requirement is invisible, and the failure presents as a law change rather than as a malformed citation, so the checker retries with the symbol inserted.
+4. **An unreadable page is reported separately from a vanished quote.** Both used to return `quote_missing`, which told operators a located act was unproven when the only real problem was a publisher's website. Utah's Community Association Act was recorded with the right section, URL and quote and still reported as though nothing had ever been found for it.
 
-When a check fails, confirm against the official source before editing the registry. A failure means the quote is gone, which may mean the law changed, the citation was wrong to begin with, or the publisher restructured the page.
+The verdicts a check can return:
+
+| Verdict                | Meaning                                                                 |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `ok`                   | Quote found in the section text or on the page.                         |
+| `quote_missing`        | Section text **was** read and the quote is genuinely absent. The real "law may have changed" signal. |
+| `text_unreadable`      | Page fetched, but no section text could be located in it — typically a site that renders its text in the browser. Says nothing about the law. |
+| `unverifiable_format`  | The proof points at a PDF, which this check cannot read. Detected before the fetch. |
+| `unreachable`          | The page did not respond.                                               |
+| `inconclusive`         | Page too short and carrying no section text; likely a contents listing.  |
+| `incomplete`           | The evidence record itself lacks a URL or a quote.                      |
+
+Only `quote_missing` warrants confirming against the official source before editing the registry — there the quote really is gone, whether because the law changed, the citation was wrong to begin with, or the publisher restructured the page. The remaining verdicts describe the publisher's site, not the statute, and editing the registry in response to one would discard a sound claim.
 
 #### Auto-ratification mechanics
 
@@ -778,6 +791,14 @@ Two details matter when reading a result:
 2. Evidence rules are per evidence record, not per claim. A claim with three evidence records is checked three times for official host and three times for live quote presence, so one stale quote among several blocks the whole jurisdiction.
 
 `regimeAutoRatifyPolicy()` deliberately carries **no local defaults**. It throws when `config.php` has not been loaded rather than substituting literals, because a local default that drifts from the configured value applies a different threshold than the one an operator reads in configuration. This mirrors `sourceDiscoveryPolicy()`, and the hazard is not hypothetical: the removed fallback specified `0.75` against a configured `0.5`.
+
+#### Evidence is kept even when it cannot be re-read
+
+A bootstrap that locates an act but cannot re-read its quote once used to discard the passage, leaving `evidence: []` — a state indistinguishable from never having looked, and reported to operators as though nothing had been recorded about the act. The passage is now retained with its verification verdict attached.
+
+`regimeAdoptRecordedFindings()` additionally adopts passages already sitting in `bootstrap.findings` onto regimes that carry no evidence, so a jurisdiction recorded before this change recovers without paying for a fresh search. It runs inside `regimeRatifyFromEvidence()` — the single decision path — so the admin button and the command line cannot disagree, and the result is persisted even when the outcome is `blocked`, which is the case that needs it.
+
+Adoption asserts nothing. Every adopted record is re-checked by `regimeAutoRatifyAssessment()` and still blocks ratification if it does not verify. Matching is **exact only** — regime key equal to finding type, or normalised act name equal to label. No prefix or range heuristics: Utah's two acts differ by a single trailing letter (`57-8` against `57-8a`), and a "close enough" rule would file one act's scope provision under the other.
 
 ### 11.10 Admission Gates: What Actually Decides
 

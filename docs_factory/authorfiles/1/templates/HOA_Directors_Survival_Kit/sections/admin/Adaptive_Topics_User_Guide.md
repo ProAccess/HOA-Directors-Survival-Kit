@@ -189,11 +189,27 @@ The Health column on the main jurisdiction table is a snapshot of what the check
 * **A colored number** — the count of sources affected by the worst problem found; a trailing **+** means other, lesser findings also exist (hover for the full list).
 * **A grey dash** — this jurisdiction has no sources on file yet. This is not the same as "OK." It means nothing has been checked because there is nothing to check.
 
-### "This State's Governing Acts Have Not Been Confirmed"
+### "This State's Governing Acts Have Not Been Confirmed Yet"
 
 Some findings can only be repaired once the app knows which act(s) actually govern associations in a state. **Confirm this state's governing acts** re-reads whatever proof is already on file, for free. If nothing is on file, it offers a paid search for the missing proof, with the cost and expected search count shown before you commit.
 
-If that search has already been run and still could not confirm the acts, the panel says so plainly and does not invite you to spend money running the identical search again. At that point there is no further button to click — the honest state is that automated methods have been exhausted for now, and the affected findings sit in the "not actionable right now" section described above rather than in the active problem list.
+This is a step not yet finished, not a fault, so it is shown as a grey **Not yet confirmed** note rather than a red health verdict. The health badge answers a different question — whether anything already on file is wrong — and a state whose sources are all sound can sit here unconfirmed indefinitely without that being a problem.
+
+The reasons listed underneath say which of three situations applies to each act, because they call for different responses:
+
+* **Nothing has been recorded** — the act genuinely has not been found yet. A search may help.
+* **Found and recorded, but the official page cannot be read automatically** — the act *was* located, with its section and quoted passage on file. Some state legislature sites build their pages in the browser, so the checker downloads a page with no statute text in it. This describes the website, not the law.
+* **Found and recorded, but the proof points at a PDF** — same situation, different cause: the passage is on file but sits in a document format the checker cannot yet read.
+
+Only the first means the law is unknown. The other two mean the proof exists and simply cannot be re-verified from that publisher today, so nothing needs correcting on your part.
+
+If a search has already been run and still could not confirm the acts, the panel says so plainly and does not invite you to spend money running the identical search again. At that point there is no further button to click — the honest state is that automated methods have been exhausted for now, and the affected findings sit in the "not actionable right now" section described above rather than in the active problem list.
+
+### When A Recommendation Will Not Accept
+
+Occasionally a recommendation that reads as complete refuses to be accepted, reporting that it "appears truncated or incomplete." Generation appends a short confidence marker after the entry text; if it runs out of budget part-way through writing that marker, the leftover dashes stay attached to the entry and make finished prose look cut off.
+
+This now clears itself. The leftovers are stripped when the record is read, and any stale truncation warning attached to it is dropped once the text is confirmed complete, so no regeneration is needed. If the message persists after reloading the panel, the text really is cut short — it will stop mid-sentence or leave an emphasis marker unclosed — and that one does need regenerating.
 
 ### Checking Many Jurisdictions At Once
 
