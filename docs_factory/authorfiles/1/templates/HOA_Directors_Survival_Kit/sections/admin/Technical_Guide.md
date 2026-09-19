@@ -774,7 +774,7 @@ The verdicts a check can return:
 | `ok`                   | Quote found in the section text or on the page.                         |
 | `quote_missing`        | Section text **was** read and the quote is genuinely absent. The real "law may have changed" signal. |
 | `text_unreadable`      | Page fetched, but no section text could be located in it — typically a site that renders its text in the browser. Says nothing about the law. |
-| `unverifiable_format`  | The proof points at a PDF, which this check cannot read. Detected before the fetch. |
+| `unverifiable_format`  | The cited document is a PDF whose text could not be extracted. PDFs are read, not refused — a chapter PDF is often the only readable copy a legislature publishes. |
 | `unreachable`          | The page did not respond.                                               |
 | `inconclusive`         | Page too short and carrying no section text; likely a contents listing.  |
 | `incomplete`           | The evidence record itself lacks a URL or a quote.                      |
@@ -788,7 +788,27 @@ Only `quote_missing` warrants confirming against the official source before edit
 Two details matter when reading a result:
 
 1. `min_confidence` is tested **only** against claims carrying a `bootstrap_confidence`, meaning claims an AI proposed. A hand-authored claim never received a score and is judged on corroboration alone, so a registry of hand-authored claims is unaffected by that threshold at any value.
-2. Evidence rules are per evidence record, not per claim. A claim with three evidence records is checked three times for official host and three times for live quote presence, so one stale quote among several blocks the whole jurisdiction.
+2. Evidence rules are per evidence record, not per claim. A claim with three evidence records is checked three times for live quote presence, so one stale quote among several blocks the whole jurisdiction.
+
+There is deliberately **no official-host requirement**. Source discovery had already settled that question the other way — authority is a preference, official tried first, a secondary publisher accepted only when no official page proves out, and the winning tier recorded. A veto here contradicted that and made the states whose own legislatures publish unreadable pages unratifiable even when their statutes verified word-for-word on a readable mirror. Evidence records carry `authority_tier` (`official` or `secondary`) so provenance stays visible instead.
+
+#### Reading what the publisher actually serves
+
+Three measured behaviours, each of which turned a sound Utah provision into a false failure:
+
+* **PDFs are read.** `regimeFetchPdfText()` uses the same Ghostscript extractor as the extraction pipeline. Utah's chapter PDF yields 240,000 characters of clean statute text while its per-section HTML yields none.
+* **A shell page is followed.** `regimeRecoverSectionPageUrls()` looks for same-directory pages whose filename repeats the cited section's numbers in order. Utah's `57-8a-S103.html` is a 3KB navigation shell; the versioned page beside it carries the section. Several candidates are returned because the first filename match is often a related page — Utah lists a `_bills.html` first — and a wrong guess simply fails to verify.
+* **Quote matching tolerates a missing space.** Collapsing runs of whitespace is not enough when the space is *absent* rather than doubled: le.utah.gov renders `(2)This chapter applies` where the record reads `(2) This chapter applies`. That one character was the entire failure.
+
+#### Revocation requires a regression
+
+Revocation answers "did something that **did** corroborate stop corroborating?", so it fires only on an actual verification failure. Declaring a new claim with no evidence yet is an expansion of scope, not a regression — revoking on it would discard a standing, corroborated result over a claim nobody has examined, which is what would have happened to us/ca when an extra overlay was added. An unevidenced claim still blocks *promotion*, which is the rule that belongs to it. A human ratification is never revoked automatically.
+
+#### Refreshing a quote the law has moved past
+
+`regimeRefreshStaleQuote()` runs only on `quote_missing` — the section was read and the recorded passage is genuinely not in it, which means a stale record rather than an unreadable site. Utah's 57-8-2 quote predated the 2026 amendment.
+
+Three constraints keep it honest. The replacement must itself verify before it is kept. It is chosen for applicability language rather than being any sentence that would pass, because any sentence from the right section verifies and an arbitrary one would prove only that the section exists. And `previous_quote`, `recaptured_on` and `recaptured_because` are stored, because an amendment that changes an act's scope is exactly what a reviewer needs to see — the old passage is retained rather than quietly overwritten.
 
 `regimeAutoRatifyPolicy()` deliberately carries **no local defaults**. It throws when `config.php` has not been loaded rather than substituting literals, because a local default that drifts from the configured value applies a different threshold than the one an operator reads in configuration. This mirrors `sourceDiscoveryPolicy()`, and the hazard is not hypothetical: the removed fallback specified `0.75` against a configured `0.5`.
 

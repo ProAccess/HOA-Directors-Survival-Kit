@@ -198,10 +198,10 @@ This is a step not yet finished, not a fault, so it is shown as a grey **Not yet
 The reasons listed underneath say which of three situations applies to each act, because they call for different responses:
 
 * **Nothing has been recorded** — the act genuinely has not been found yet. A search may help.
-* **Found and recorded, but the official page cannot be read automatically** — the act *was* located, with its section and quoted passage on file. Some state legislature sites build their pages in the browser, so the checker downloads a page with no statute text in it. This describes the website, not the law.
-* **Found and recorded, but the proof points at a PDF** — same situation, different cause: the passage is on file but sits in a document format the checker cannot yet read.
+* **The section was read, but the recorded passage is not in it** — either the law has been amended since, or the passage was never quite right. The app re-reads the current text and refreshes the passage itself where it can, keeping the old one on file so you can see what changed.
+* **The page could not be read at all** — nothing has been learned either way. This is not a verdict on the act; it means the check could not be completed, and the cause stays unknown until the page can be read.
 
-Only the first means the law is unknown. The other two mean the proof exists and simply cannot be re-verified from that publisher today, so nothing needs correcting on your part.
+Only the first means the act itself is unknown. Note that a passage failing to verify does **not** automatically mean a website is at fault — it may equally mean the law changed, which is precisely the kind of thing this check exists to catch.
 
 If a search has already been run and still could not confirm the acts, the panel says so plainly and does not invite you to spend money running the identical search again. At that point there is no further button to click — the honest state is that automated methods have been exhausted for now, and the affected findings sit in the "not actionable right now" section described above rather than in the active problem list.
 
