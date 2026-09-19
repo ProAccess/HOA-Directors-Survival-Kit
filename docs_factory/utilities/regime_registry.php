@@ -394,6 +394,166 @@ function regimeDeriveSiblingUrl(string $knownUrl, string $knownAuthority, string
 }
 
 /**
+ * Finds the provision stating which bodies an act governs, by its operative language rather
+ * than its heading.
+ *
+ * Heading keywords find the wrong section or none. Utah's is titled "Application to EXISTING
+ * domestic nonprofit corporations -- Reports of domestic and foreign nonprofit corporation",
+ * which reads as a transitional provision, yet it is the only place in all 402,000 characters
+ * of that chapter that says "this chapter applies to". Scope is stated in the text, so the
+ * text is what is searched.
+ *
+ * A carve-out is skipped: "this chapter does not apply to" states what an act does NOT reach
+ * and would evidence the opposite of the claim.
+ *
+ * @return array{authority: string, quote: string}|array{}
+ */
+function regimeFindApplicabilitySection(string $chapterText, string $sectionStem): array
+{
+    $stem = trim($sectionStem, " \t-.");
+    if ($stem === '') return [];
+
+    $flat = (string)preg_replace('/\bPage \d+\s+[A-Z][A-Za-z ]{0,24}?Code\b/', ' ', $chapterText);
+    $flat = (string)preg_replace('/\s+/', ' ', $flat);
+    $quotedStem = preg_quote($stem, '/');
+
+    foreach (['this chapter applies to', 'this act applies to', 'this chapter shall apply to', 'this article applies to', 'this part applies to'] as $phrase) {
+        $from = 0;
+        while (($at = stripos($flat, $phrase, $from)) !== false) {
+            $from = $at + 1;
+
+            $before = substr($flat, 0, $at);
+            if (!preg_match_all('/(' . $quotedStem . '[\d.\-]*\d)/i', $before, $hits, PREG_OFFSET_CAPTURE)) continue;
+
+            // Walk back to the nearest section HEADING. The nearest number is usually a
+            // cross-reference instead - Utah's rule opens "Except as otherwise provided in
+            // Section 16-6a-1704, this chapter applies to...", so taking the closest token
+            // files the rule under the very section it is carving itself out of.
+            $last = null;
+            foreach (array_reverse($hits[1]) as $hit) {
+                $lead = substr($before, max(0, (int)$hit[1] - 14), min(14, (int)$hit[1]));
+                if (preg_match('/\b(?:sub)?sections?\s+$/i', $lead)) continue;
+                $last = $hit;
+                break;
+            }
+            if ($last === null) continue;
+
+            $window = substr($flat, (int)$last[1], $at - (int)$last[1]);
+            if (stripos($window, 'does not apply') !== false) continue;
+
+            // Quoted from the start of its sentence so a qualifier such as "Except as
+            // otherwise provided in Section 16-6a-1704" travels with the rule it limits.
+            $sentenceStart = $at;
+            if (preg_match_all('/\.\s+/', $window, $stops, PREG_OFFSET_CAPTURE)) {
+                $lastStop = end($stops[0]);
+                $sentenceStart = (int)$last[1] + (int)$lastStop[1] + strlen((string)$lastStop[0]);
+            }
+
+            $tail = substr($flat, $sentenceStart, 400);
+            $cut = strcspn($tail, ':.');
+            $quote = $cut > 0 && $cut < 400 ? substr($tail, 0, $cut) : rtrim(substr($tail, 0, 240));
+            if (mb_strlen($quote) > 300) $quote = rtrim(mb_substr($quote, 0, mb_strrpos(mb_substr($quote, 0, 300), ' ') ?: 300));
+            $quote = trim($quote);
+            $authority = rtrim((string)$last[0], '.-');
+
+            // Confirm the passage sits inside the section it will be filed under. Verification
+            // alone cannot do this: against a whole-chapter document it only proves the words
+            // appear SOMEWHERE in the chapter, which is how the cross-reference above passed.
+            if (!regimeQuoteAppearsIn(regimeSliceSectionFromText($flat, $authority), $quote)) continue;
+
+            return ['authority' => $authority, 'quote' => $quote];
+        }
+    }
+
+    return [];
+}
+
+/** The citation stem an overlay's declared match rule points at, for example "16-6a". */
+function regimeOverlaySectionStem(array $overlay): string
+{
+    foreach ([(array)($overlay['match']['section_prefixes'] ?? []), (array)($overlay['match']['chapters'] ?? [])] as $candidates) {
+        foreach ($candidates as $candidate) {
+            $candidate = trim((string)$candidate);
+            // Texas records "BusOrgs|22"; the half before the bar names a code, not a section.
+            if (str_contains($candidate, '|')) $candidate = trim(explode('|', $candidate)[1] ?? '');
+            if ($candidate !== '' && preg_match('/\d/', $candidate)) return trim($candidate, " \t-.");
+        }
+    }
+
+    return '';
+}
+
+/**
+ * Proposes evidence for overlays that carry none, from the act's own applicability provision.
+ *
+ * Reaching the act is the hard part: an overlay names a chapter nobody has ever fetched, and
+ * on publishers whose section pages are script shells its address cannot be constructed. So
+ * the chapter is reached by reshaping an address this jurisdiction has already read.
+ *
+ * Nothing is proposed that does not verify through checkRegimeEvidence(), and the applicability
+ * provision is preferred over any duty section on purpose: a duty presupposes that the act
+ * applies, so it cannot evidence that it does, and it would go on verifying unchanged after a
+ * legislature narrowed the act's reach. The scope provision is the one that fails loudly.
+ *
+ * @return list<array{overlay: string, authority: string, url: string, quote: string}>
+ */
+function regimeProposeOverlayEvidence(string $jKey, array $entry): array
+{
+    $readable = [];
+    foreach (['regimes', 'overlays'] as $bucket) {
+        foreach ((array)($entry[$bucket] ?? []) as $node) {
+            foreach ((array)($node['evidence'] ?? []) as $record) {
+                $url = trim((string)($record['url'] ?? ''));
+                $authority = trim((string)($record['authority'] ?? ''));
+                if ($url !== '' && $authority !== '') $readable[] = ['url' => $url, 'authority' => $authority];
+            }
+        }
+    }
+    if (!$readable) return [];
+
+    $proposals = [];
+    foreach ((array)($entry['overlays'] ?? []) as $overlay) {
+        if (!empty($overlay['evidence'])) continue;
+
+        $stem = regimeOverlaySectionStem((array)$overlay);
+        if ($stem === '') continue;
+
+        foreach ($readable as $known) {
+            $url = regimeDeriveSiblingUrl($known['url'], $known['authority'], $stem . '-101');
+            if ($url === '') continue;
+
+            $text = preg_match('/\.pdf($|[?#])/i', $url) ? regimeFetchPdfText($url) : '';
+            if ($text === '') continue;
+
+            $found = regimeFindApplicabilitySection($text, $stem);
+            if (!$found) continue;
+
+            $candidate = [
+                'claim' => (string)($overlay['label'] ?? $overlay['key'] ?? ''),
+                'authority' => $found['authority'],
+                'url' => $url,
+                'quote' => $found['quote'],
+                'checked_on' => date('Y-m-d'),
+                'proposed_by' => 'regimeProposeOverlayEvidence()',
+                'authority_tier' => sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($url, PHP_URL_HOST) ?: '')) ? 'official' : 'secondary',
+            ];
+            if ((checkRegimeEvidence($candidate)['status'] ?? '') !== 'ok') continue;
+
+            $proposals[] = [
+                'overlay' => (string)($overlay['key'] ?? ''),
+                'authority' => $found['authority'],
+                'url' => $url,
+                'quote' => $found['quote'],
+                'record' => $candidate,
+            ];
+            break;
+        }
+    }
+
+    return $proposals;
+}
+
+/**
  * Checks one evidence record against live statute text.
  *
  * Prefers the section-anchored excerpt over the whole page: on several statute sites a
@@ -938,7 +1098,9 @@ function regimeSliceSectionFromText(string $text, string $authority): string
 
     // The heading occurrence is the one followed by the section's title, not the cross
     // references and contents entries that repeat the same number earlier in the document.
-    if (!preg_match('/' . preg_quote($token, '/') . '\s+[A-Z][^.]{4,120}\./', $flat, $hit, PREG_OFFSET_CAPTURE)) {
+    // The title runs long where two subjects are joined: Utah's 16-6a-1701 heading is 111
+    // characters, and a tighter cap silently skips exactly the sections that matter.
+    if (!preg_match('/' . preg_quote($token, '/') . '\s+[A-Z][^.]{4,200}\./', $flat, $hit, PREG_OFFSET_CAPTURE)) {
         return '';
     }
 

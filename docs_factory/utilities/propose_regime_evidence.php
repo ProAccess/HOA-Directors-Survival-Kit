@@ -286,6 +286,25 @@ if ($skipped) {
     foreach ($skipped as $s) echo "  - $s\n";
 }
 
+// Overlays are proposed from the act's own applicability provision, reached by reshaping an
+// address this jurisdiction has already read. Kept separate from the regime pass above because
+// it names a chapter no source cites, so there is no chapter text to harvest from.
+$overlayProposals = [];
+foreach (loadRegimeRegistry() as $jKey => $entry) {
+    if ($only && !in_array($jKey, $only, true)) continue;
+    foreach (regimeProposeOverlayEvidence($jKey, regimeAdoptRecordedFindings($entry)['entry']) as $proposal) {
+        $proposal['jurisdiction'] = $jKey;
+        $overlayProposals[] = $proposal;
+    }
+}
+
+if ($overlayProposals) {
+    printf("\nPROPOSED %d overlay evidence record(s), round-trip verified:\n\n", count($overlayProposals));
+    foreach ($overlayProposals as $p) {
+        printf("  %-8s %-20s %s\n      quote: %s\n", $p['jurisdiction'], $p['overlay'], $p['authority'], json_encode($p['quote']));
+    }
+}
+
 if (!$apply) {
     echo "\nDry run. Re-run with --apply to write these into the registry.\n";
     return;
@@ -299,6 +318,15 @@ foreach ($proposals as $p) {
     foreach ($document['jurisdictions'][$p['jurisdiction']]['regimes'] as $i => $regime) {
         if ((string)($regime['key'] ?? '') !== $p['regime']) continue;
         $document['jurisdictions'][$p['jurisdiction']]['regimes'][$i]['evidence'][] = $p['evidence'];
+        $written++;
+    }
+}
+
+foreach ($overlayProposals as $p) {
+    foreach (($document['jurisdictions'][$p['jurisdiction']]['overlays'] ?? []) as $i => $overlay) {
+        if ((string)($overlay['key'] ?? '') !== $p['overlay']) continue;
+        if (!empty($overlay['evidence'])) continue;
+        $document['jurisdictions'][$p['jurisdiction']]['overlays'][$i]['evidence'][] = $p['record'];
         $written++;
     }
 }

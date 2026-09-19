@@ -1300,7 +1300,18 @@
                             "16-6a"
                         ]
                     },
-                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                    "applies_when": "Association is incorporated as a nonprofit corporation.",
+                    "evidence": [
+                        {
+                            "claim": "Utah Revised Nonprofit Corporation Act",
+                            "authority": "16-6a-1701",
+                            "url": "https://le.utah.gov/xcode/Title16/Chapter6a/C16-6a_1800010118000101.pdf",
+                            "quote": "(1) Except as otherwise provided in Section 16-6a-1704, this chapter applies to domestic nonprofit corporations as follows",
+                            "checked_on": "2026-09-19",
+                            "proposed_by": "regimeProposeOverlayEvidence()",
+                            "authority_tier": "official"
+                        }
+                    ]
                 }
             ],
             "notes": "Effectively a clean slate: the previous 20 sources were removed and a single hand-added source remains. 57-8 and 57-8a differ only by a trailing letter; confirm the matcher separates them.",
