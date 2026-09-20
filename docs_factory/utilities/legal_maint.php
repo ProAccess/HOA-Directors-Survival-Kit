@@ -1578,16 +1578,26 @@ function sourceDiscoverySearchTerms(string $topicKey, string $description = ''):
         if ($categoryLabel !== '') $terms[] = $categoryLabel;
         $subLabel = trim(str_replace('_', ' ', (string)$subKey));
         if ($subLabel !== '') $terms[] = $subLabel;
+        // A description is prose, so without this the query carried words like "must" and
+        // "carry" that match any statute and narrow nothing.
+        $skip = array_flip(['must', 'shall', 'that', 'this', 'with', 'from', 'they', 'their', 'when', 'which', 'each', 'such', 'have', 'been', 'were', 'will', 'into', 'upon', 'also', 'than', 'then', 'them', 'these', 'those', 'association', 'associations']);
         foreach (preg_split('/[^a-z0-9]+/i', $description) ?: [] as $word) {
-            if (mb_strlen($word) >= 4) $terms[] = strtolower($word);
+            $word = strtolower($word);
+            if (mb_strlen($word) >= 4 && !isset($skip[$word])) $terms[] = $word;
         }
     }
 
     return array_values(array_unique(array_filter($terms)));
 }
 
-/** Fallback when no statutory_framing is configured at any catalog level. */
-const DEFAULT_STATUTORY_FRAMING = 'homeowners association common interest community statute';
+/**
+ * Fallback when no statutory_framing is configured and the registry cannot supply one.
+ *
+ * Deliberately names no association type. The previous wording led with "homeowners
+ * association", which biased every condominium and cooperative search in any state
+ * without its own entry toward the wrong body of law.
+ */
+const DEFAULT_STATUTORY_FRAMING = 'community association condominium or cooperative statute';
 
 /**
  * Name the body of law a topic should be searched in, most specific scope first:
@@ -1619,10 +1629,58 @@ function resolveStatutoryFraming(string $jurisdictionKey, string $topicKey, stri
         }
     }
 
+    // A category framing is a legal fact about the TOPIC (director duties sit in the
+    // nonprofit corporation act), so it outranks the registry, which knows only the place.
+    $categoryFraming = '';
+    if ($category !== '') {
+        $byCategory = is_array($catalog['category_defaults'][$category] ?? null) ? $catalog['category_defaults'][$category] : [];
+        $categoryFraming = trim((string)($byCategory['statutory_framing'] ?? ''));
+    }
+    if ($categoryFraming !== '') return $categoryFraming;
+
+    $fromRegistry = registryDerivedStatutoryFraming($jKey);
+    if ($fromRegistry !== '') return $fromRegistry;
+
     $resolved = resolveAdaptiveTopicParameters($topicKey, $category);
     $framing = trim((string)($resolved['statutory_framing'] ?? ''));
 
     return $framing !== '' ? $framing : DEFAULT_STATUTORY_FRAMING;
+}
+
+/**
+ * Names a state's acts from the regime registry when no framing is written by hand.
+ *
+ * The registry already records every act governing a jurisdiction, so a hand-written
+ * framing entry duplicates a fact the estate holds - and eleven states had no entry at
+ * all, falling back to a default naming HOMEOWNERS ASSOCIATION law. A condominium pass
+ * in those states therefore carried a qualifier naming the condominium act against a
+ * framing naming HOA law, the contradiction measured on us/ut.
+ *
+ * Only ratified entries are used, matching the gate discoverSourceForTopic() already
+ * applies to the per-act qualifier: an unconfirmed act name reaching the model verbatim
+ * would produce confidently wrong law rather than a visible error. Unratified states get
+ * the neutral default instead, which at least does not favour one association type.
+ *
+ * Every declared act is named, never one of them. Narrowing to a single act is the
+ * qualifier's job; this is the broad anchor, and the catalog's own rule for this field is
+ * to name the body of law only.
+ */
+function registryDerivedStatutoryFraming(string $jKey): string
+{
+    // regime_registry.php requires this file, so a top-level include would be circular.
+    require_once __DIR__ . '/regime_registry.php';
+
+    $entry = loadRegimeRegistry()[$jKey] ?? [];
+    if (empty($entry['verified'])) return '';
+
+    $labels = [];
+    foreach (declaredRegimes($jKey) as $regime) {
+        $label = trim((string)($regime['label'] ?? ''));
+        if ($label !== '') $labels[$label] = true;
+    }
+    if (!$labels) return '';
+
+    return implode(' or ', array_keys($labels));
 }
 
 /**
