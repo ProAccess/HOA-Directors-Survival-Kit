@@ -2994,8 +2994,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             </div>
                             <div class="form-group col-md-6 mb-0">
                                 <label><strong>Curated Source Search Terms</strong> <button type="button" class="btn btn-link btn-sm p-0 ml-1 cepResetBtn" data-reset="cepEditSearchTerms" title="Reset to curated reference"><i class="fa fa-undo"></i> Reset</button></label>
-                                <textarea id="cepEditSearchTerms" class="form-control" rows="4"></textarea>
+                                <textarea id="cepEditSearchTerms" class="form-control" rows="4" oninput="_cepUpdateTermBudget()"></textarea>
                                 <small class="text-muted d-block mt-1">Leave blank to use the curated reference (one term per line)</small>
+                                <small id="cepTermBudget" class="d-block"></small>
                             </div>
                         </div>
                         <div class="d-flex justify-content-end mt-2">
@@ -7373,6 +7374,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _activeAdaptiveTopicParamsEditor.categoryDescriptionBaseline = categoryDescription;
             _activeAdaptiveTopicParamsEditor.searchTermsBaseline = searchTermsStr;
 
+            _cepUpdateTermBudget();
             _setAdaptiveTopicEffectiveInForm(effectiveParams);
             _setAdaptiveTopicParamsInForm(overrideParams);
             _updateTopicCategorySaveButtonState();
@@ -7381,6 +7383,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _updateAdaptiveTopicNavButtons();
             _cepRenderLevelPreview(jKey, String(topicKey || ''), layer);
             $('#adaptiveTopicParamsModal').modal('show');
+        }
+
+        // Terms past the budget never reach a query, which previously made list order
+        // silently decide what was used.
+        const CEP_TERM_BUDGET = <?php echo (int)SOURCE_SEARCH_TERM_BUDGET; ?>;
+
+        function _cepUpdateTermBudget() {
+            const box = document.getElementById('cepEditSearchTerms');
+            const out = document.getElementById('cepTermBudget');
+            if (!box || !out) return;
+            const n = String(box.value || '').split('\n').map(s => s.trim()).filter(Boolean).length;
+            if (n > CEP_TERM_BUDGET) {
+                out.className = 'd-block text-danger';
+                out.textContent = n + ' terms — only the first ' + CEP_TERM_BUDGET +
+                    ' are used in searches. The last ' + (n - CEP_TERM_BUDGET) + ' will be ignored.';
+            } else {
+                out.className = 'd-block text-muted';
+                out.textContent = n + ' of ' + CEP_TERM_BUDGET + ' terms used in searches.';
+            }
         }
 
         async function _saveTopicCategoryDescriptionsFromDialog() {

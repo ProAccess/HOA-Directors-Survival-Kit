@@ -1766,7 +1766,11 @@ function buildSourceSearchQuery(array $jurisdiction, array $topic): string
     $category = (string)($topic['category'] ?? (explode('/', $topicKey)[0] ?? ''));
     $framing = resolveStatutoryFraming((string)($jurisdiction['key'] ?? ''), $topicKey, $category);
 
-    return trim($place . ' ' . $framing . ' ' . implode(' ', array_slice($terms, 0, 8)));
+    // A framing usually names the place itself ("Utah Code Title 57..."), which produced
+    // queries opening "Utah Utah Code Title 57".
+    $anchor = ($place !== '' && stripos($framing, $place) !== false) ? $framing : trim($place . ' ' . $framing);
+
+    return trim($anchor . ' ' . implode(' ', array_slice($terms, 0, SOURCE_SEARCH_TERM_BUDGET)));
 }
 
 /** Prompt pair for a retrieval-grounded search. */

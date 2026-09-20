@@ -123,6 +123,12 @@ if (!defined('TURNSTILE_ENABLED')) {
     // Skipped entirely in development so local/test logins and registration never need a Turnstile token.
     define('TURNSTILE_ENABLED', APP_ENV !== 'development' && TURNSTILE_SITE_KEY !== '' && TURNSTILE_SECRET_KEY !== '');
 }
+
+if (!defined('SOURCE_SEARCH_TERM_BUDGET')) {
+    // How many curated search terms reach a source-discovery query. Lives here because the
+    // query builder and the guidance UI that reports the limit must never disagree.
+    define('SOURCE_SEARCH_TERM_BUDGET', 16);
+}
 if (!defined('TURNSTILE_DEBUG')) {
     $turnstile_debug_raw = strtolower(trim((string)(getenv('TURNSTILE_DEBUG') ?: '0')));
     define('TURNSTILE_DEBUG', in_array($turnstile_debug_raw, ['1', 'true', 'yes', 'on'], true));
