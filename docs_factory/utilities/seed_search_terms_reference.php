@@ -43,8 +43,7 @@ if (PHP_SAPI !== 'cli') {
     exit("This utility runs from the command line only.\n");
 }
 
-const SEED_MIN_TERMS = 4;
-const SEED_MAX_TERMS = 8;
+require_once __DIR__ . '/search_terms_seed.php';
 
 $opt = ['apply' => false, 'overwrite' => false, 'categories' => [], 'topics' => [], 'model' => ''];
 
@@ -63,75 +62,6 @@ foreach (array_slice($argv, 1) as $arg) {
         fwrite(STDERR, "Unknown option: {$arg}\n");
         exit(2);
     }
-}
-
-/** Strips markdown fencing a model may wrap around its JSON. */
-function seedDecodeJsonObject(string $text): ?array
-{
-    $text = trim($text);
-    $text = (string)preg_replace('/^```(?:json)?\s*|\s*```$/m', '', $text);
-    $start = strpos($text, '{');
-    $end = strrpos($text, '}');
-    if ($start === false || $end === false || $end <= $start) {
-        return null;
-    }
-    $decoded = json_decode(substr($text, $start, $end - $start + 1), true);
-
-    return is_array($decoded) ? $decoded : null;
-}
-
-/**
- * Keeps only well-formed term lists.
- *
- * A term list that is too short cannot describe a topic, and one long enough to
- * dilute the query is worse than none — both are rejected rather than trimmed, so a
- * bad draft is visible instead of silently degraded.
- */
-function seedValidateTerms(mixed $raw): array
-{
-    if (!is_array($raw)) {
-        return ['ok' => false, 'terms' => [], 'why' => 'not a list'];
-    }
-
-    $terms = [];
-    foreach ($raw as $term) {
-        $term = trim((string)$term);
-        if ($term === '' || mb_strlen($term) > 70) continue;
-        if (in_array(strtolower($term), array_map('strtolower', $terms), true)) continue;
-        $terms[] = $term;
-    }
-
-    if (count($terms) < SEED_MIN_TERMS) {
-        return ['ok' => false, 'terms' => $terms, 'why' => 'fewer than ' . SEED_MIN_TERMS . ' usable terms'];
-    }
-    if (count($terms) > SEED_MAX_TERMS) {
-        return ['ok' => false, 'terms' => $terms, 'why' => 'more than ' . SEED_MAX_TERMS . ' terms'];
-    }
-
-    return ['ok' => true, 'terms' => $terms, 'why' => ''];
-}
-
-/**
- * Flags wording that duplicates the statutory framing.
- *
- * Framing is prepended to every query already, so repeating it inside the terms
- * spends the query budget twice on the same words. Reported, not auto-stripped:
- * a phrase like "association records" may legitimately need the word.
- */
-function seedFramingWarnings(array $terms): array
-{
-    $framingWords = ['homeowners association', 'common interest', 'statute', 'hoa ', 'planned community'];
-    $warnings = [];
-    foreach ($terms as $term) {
-        foreach ($framingWords as $word) {
-            if (str_contains(strtolower($term) . ' ', $word)) {
-                $warnings[] = $term;
-                break;
-            }
-        }
-    }
-
-    return $warnings;
 }
 
 $catalog = loadAdaptiveTopicCatalog();
@@ -178,16 +108,7 @@ if (!$client->isConfigured()) {
     exit(1);
 }
 
-$system = implode("\n", [
-    'You draft search term lists used to find the governing statute for a homeowners association governance topic.',
-    'The terms are joined into a web search query that already begins with the jurisdiction name and the body of law being searched.',
-    'Therefore do NOT include the jurisdiction, the state, the country, the words "statute", "law", "homeowners association", "HOA", or "common interest community".',
-    'Use the wording statutes themselves use, not colloquial or industry wording. Prefer phrases a drafter would put in the section text.',
-    'Each subtopic must be distinguishable from its siblings: do not give two subtopics overlapping terms, because their searches would then collide.',
-    'Give between ' . SEED_MIN_TERMS . ' and ' . SEED_MAX_TERMS . ' terms per subtopic. Each term is a short phrase, not a sentence.',
-    'Return one compact JSON object only, no markdown fences and no commentary.',
-    'The object maps each requested topic_key to an array of term strings. Include every requested topic_key and nothing else.',
-]);
+$system = seedSearchTermsSystemPrompt();
 
 $applied = 0;
 $skipped = 0;

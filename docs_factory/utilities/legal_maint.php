@@ -10571,18 +10571,70 @@ switch ($action) {
                 }
             }
 
+            // Without this a new topic searches on its own filing label plus words lifted
+            // from its description, which is not how statutes are worded and finds little.
+            // Typed terms ARE the curated baseline for a topic that has none yet, so they go
+            // to the protected field rather than the override, leaving Reset meaningful.
+            $seeded = ['status' => 'none', 'terms' => [], 'note' => ''];
+            $typedTerms = array_values(array_filter(array_map(
+                static fn($t) => trim((string)$t),
+                is_array($params['search_terms'] ?? null) ? $params['search_terms'] : []
+            ), static fn($t) => $t !== ''));
+
+            require_once __DIR__ . '/search_terms_seed.php';
+
+            if ($typedTerms) {
+                $seeded = saveSearchTermsReference($topicKey, $typedTerms)
+                    ? ['status' => 'typed', 'terms' => $typedTerms, 'note' => '']
+                    : ['status' => 'failed', 'terms' => [], 'note' => 'The terms you entered could not be saved.'];
+            } else {
+                $siblings = [];
+                foreach (sourceDiscoveryTopicDefinitions([]) as $definition) {
+                    $siblingKey = (string)($definition['topic_key'] ?? '');
+                    if ($siblingKey === '' || !str_starts_with($siblingKey, $categoryKey . '/')) continue;
+                    $catalogNow = loadAdaptiveTopicCatalog();
+                    $siblings[] = [
+                        'topic_key' => $siblingKey,
+                        'description' => (string)($definition['description'] ?? ''),
+                        'existing_terms' => (array)($catalogNow['topic_overrides'][$siblingKey]['search_terms_reference'] ?? []),
+                    ];
+                }
+
+                $policy = sourceDiscoveryPolicy();
+                $draft = draftSearchTermsReference(
+                    makeConfiguredAiClient('', (int)$policy['web_search_timeout_secs']),
+                    $categoryKey,
+                    $categoryDescription,
+                    $siblings,
+                    [$topicKey]
+                );
+
+                $check = $draft['drafts'][$topicKey] ?? ['ok' => false, 'terms' => [], 'why' => (string)$draft['error']];
+                if (!empty($check['ok']) && saveSearchTermsReference($topicKey, $check['terms'])) {
+                    $seeded = ['status' => 'drafted', 'terms' => $check['terms'], 'note' => ''];
+                } else {
+                    // Left for the operator rather than stored: a bad list silently degrades
+                    // every future search for this topic.
+                    $seeded = ['status' => 'failed', 'terms' => [], 'note' => 'Search terms could not be drafted (' . (string)($check['why'] ?: $draft['error']) . '). Add them by hand, or run seed_search_terms_reference.php.'];
+                }
+            }
+
             appendAuditLog('createTopicSubtopic', [
                 'topic_key' => $topicKey,
                 'category_key' => $categoryKey,
                 'sub_key' => $subKey,
                 'category_created' => $isNewCategory,
                 'seed_category_key' => $seedCategoryKey !== '' ? $seedCategoryKey : null,
+                'search_terms' => $seeded['status'],
             ]);
 
             jsonExit([
                 'ok' => true,
                 'topic_key' => $topicKey,
                 'category_created' => $isNewCategory,
+                'search_terms_status' => $seeded['status'],
+                'search_terms' => $seeded['terms'],
+                'search_terms_note' => $seeded['note'],
             ]);
         }
 

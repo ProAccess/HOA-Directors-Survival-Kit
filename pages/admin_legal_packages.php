@@ -2493,7 +2493,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div class="form-group">
                         <label>Curated Source Search Terms <small class="text-muted" title="Search terms used by the AI during source discovery to find relevant statutes for this topic."><i class="fa fa-info-circle"></i> (optional)</small></label>
                         <textarea id="newTopicSearchTerms" class="form-control" rows="2" placeholder="e.g., notice&#10;board meeting&#10;agenda&#10;advance notice"></textarea>
-                        <small class="text-muted">One term per line. Leave empty to use default derived from topic name and description.</small>
+                        <small class="text-muted">One term per line, using the wording statutes use. <strong>Leave empty and terms will be drafted for you</strong> (one AI call), so the topic is not left searching on its own name.</small>
                     </div>
 
                     <div class="form-group">
@@ -14396,8 +14396,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
                 Object.assign(payload, topicGuidance);
 
-                await call('createTopicSubtopic', payload);
+                const created = await call('createTopicSubtopic', payload);
                 $('#addTopicSubtopicModal').modal('hide');
+
+                // A topic with no curated terms searches on its own name, so a failure to draft
+                // them has to be said out loud rather than left for discovery to run into.
+                const termsStatus = String(created?.search_terms_status || '');
+                if (termsStatus === 'failed') {
+                    alert('Topic created, but its search terms were not saved.\n\n' +
+                        String(created?.search_terms_note || '') +
+                        '\n\nUntil terms are added, source discovery for this topic will search on its name and description.');
+                } else if (termsStatus === 'drafted') {
+                    const drafted = Array.isArray(created?.search_terms) ? created.search_terms : [];
+                    alert('Topic created. ' + drafted.length + ' search terms were drafted for it:\n\n' +
+                        drafted.map(t => '  • ' + t).join('\n') +
+                        '\n\nReview them in Language Synthesis Guidance for this topic.');
+                }
 
                 // Refresh active views that depend on manifest taxonomy.
                 coverageLoaded = false;
