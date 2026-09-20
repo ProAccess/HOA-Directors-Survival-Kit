@@ -486,6 +486,8 @@
                 "branchy narrative prose where expression-safe conditional wording is more accurate"
             ],
             "search_terms_reference": [
+                "quorum",
+                "quorum requirement",
                 "present in person or by proxy",
                 "members entitled to vote",
                 "percentage of the voting power",
@@ -647,7 +649,11 @@
         },
         "meetings/executive_session": {
             "search_terms_reference": [
+                "executive session",
+                "closed meeting",
+                "closed session",
                 "may be closed to discuss",
+                "closed to the members",
                 "employment and personnel matters",
                 "alleged violations of the declaration",
                 "collection of unpaid assessments",
@@ -678,6 +684,8 @@
         },
         "meetings/minutes_requirement": {
             "search_terms_reference": [
+                "minutes of the meeting",
+                "keep minutes",
                 "minutes shall be maintained",
                 "record of the votes cast",
                 "action taken by the board",
@@ -691,7 +699,10 @@
         },
         "meetings/notice_requirement": {
             "search_terms_reference": [
+                "notice of the meeting",
+                "notice of a board meeting",
                 "at least ten days before the meeting",
+                "days before the meeting",
                 "hand delivery or first-class mail",
                 "notice by electronic mail",
                 "posted on the association website",
@@ -724,6 +735,7 @@
                 "structural integrity reserve study",
                 "reserve analysis",
                 "reserve study",
+                "study of the reserves",
                 "conducted at least once every three years",
                 "qualifications of the person preparing the study",
                 "identification of common element components",
@@ -765,6 +777,9 @@
                 "without a physical location",
                 "deemed present in person",
                 "electronic means",
+                "telephonically",
+                "video conference",
+                "remote participation",
                 "concurrently hear one another",
                 "hybrid meeting",
                 "designated electronic platform",
