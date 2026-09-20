@@ -191,12 +191,18 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
             $entry = (array)($source['topic_discovery'][$topicKey] ?? []);
             if (!$entry) continue;
 
-            if ($isParallel && trim((string)($entry['regime'] ?? '')) === '') {
+            // Only when the citation cannot settle it. A section number plus the prefixes the
+            // registry already declares identifies the act outright, so reporting "we do not
+            // know which act" about a citation that plainly says so was asking for a paid
+            // search to establish a fact already on the page. What an unqualified search can
+            // still leave behind is missing coverage of the OTHER act, which is reported per
+            // topic below rather than per source.
+            if ($isParallel && trim((string)($entry['regime'] ?? '')) === '' && count($matched) !== 1) {
                 $add(
                     'review',
                     'act_not_recorded',
                     $topicKey,
-                    'This source was found without specifying which of the state\'s acts to search, so it may reflect only one kind of association.',
+                    'This source was found without specifying which of the state\'s acts to search, and its citation does not identify one act on its own.',
                     'Search again for this topic; each act is now searched separately.'
                 );
             }
@@ -221,6 +227,95 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
                 );
             }
         }
+    }
+
+    foreach (sourceIntegrityCoverageGaps($jKey, $rules, $isParallel) as $gap) {
+        $findings[] = $gap;
+    }
+
+    return $findings;
+}
+
+/**
+ * Subjects answered for some of a state's acts but not others.
+ *
+ * This is what an unqualified search actually leaves behind. Which act a source belongs to is
+ * readable from its citation, so that is bookkeeping; whether anyone ever looked in the OTHER
+ * act is a real gap, and one that stays invisible while the same fact is reported per source
+ * as an unknown act. Utah is the case in point: thirteen sources on the Community Association
+ * Act, none on the Condominium Ownership Act, so a condominium board would be shown
+ * neighbouring law or nothing.
+ *
+ * An act cited nowhere in the jurisdiction is reported ONCE, not against every subject. The
+ * per-subject form was measured on us/or and was noise: it raised 33 findings, nearly all of
+ * them the manufactured dwelling park cooperative act, which genuinely has no provision on
+ * most subjects. One statement that an act is wholly uncited is both truer and actionable;
+ * thirty-three identical ones bury the two states where a real per-subject gap exists.
+ */
+function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParallel): array
+{
+    if (!$isParallel) return [];
+
+    $acts = [];
+    foreach (declaredRegimes($jKey) as $regime) {
+        $key = (string)($regime['key'] ?? '');
+        if ($key !== '') $acts[$key] = (string)($regime['label'] ?? $key);
+    }
+    if (count($acts) < 2) return [];
+
+    $covered = [];
+    $actTotals = array_fill_keys(array_keys($acts), 0);
+    foreach ((array)($rules['sources'] ?? []) as $source) {
+        if (!is_array($source)) continue;
+        $citation = trim((string)($source['citation'] ?? ''));
+        if ($citation === '') continue;
+
+        foreach (matchDeclaredRegimes($jKey, $citation) as $regimeKey) {
+            if (!isset($acts[$regimeKey])) continue;
+            $actTotals[$regimeKey]++;
+            foreach ((array)($source['topic_keys'] ?? []) as $topic) {
+                $covered[normalizeSourceTopicKey((string)$topic)][$regimeKey] = true;
+            }
+        }
+    }
+
+    $findings = [];
+    $uncited = array_keys(array_filter($actTotals, static fn($n) => $n === 0));
+
+    foreach ($uncited as $regimeKey) {
+        $findings[] = [
+            'severity' => 'review',
+            'code' => 'act_uncited',
+            'topic_key' => '',
+            'citation' => '',
+            'url' => '',
+            'detail' => 'No source anywhere for this state cites the ' . $acts[$regimeKey]
+                . ', although it is recorded as one of the acts governing associations here. '
+                . count($covered) . ' subject(s) currently answer only from the other act(s).',
+            'repair' => 'Search this act specifically, or record that it contains no provision on these subjects.',
+            'source_index' => -1,
+            'acts' => [$acts[$regimeKey]],
+        ];
+    }
+
+    foreach ($covered as $topicKey => $present) {
+        // Only acts that ARE cited somewhere: an act cited nowhere is reported once above.
+        $missing = array_diff_key(array_diff_key($acts, $present), array_flip($uncited));
+        if (!$missing) continue;
+
+        $findings[] = [
+            'severity' => 'review',
+            'code' => 'act_coverage_gap',
+            'topic_key' => (string)$topicKey,
+            'citation' => '',
+            'url' => '',
+            'detail' => 'This subject has authority from ' . implode(' and ', array_map(static fn($k) => $acts[$k], array_keys($present)))
+                . ', but none from ' . implode(' or ', array_values($missing))
+                . '. An association governed by the missing act would be shown another act\'s rule or nothing.',
+            'repair' => 'Search this subject in the missing act only, or record that the act contains no provision on it.',
+            'source_index' => -1,
+            'acts' => array_values($missing),
+        ];
     }
 
     return $findings;
