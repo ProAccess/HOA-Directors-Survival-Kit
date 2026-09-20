@@ -342,7 +342,10 @@ function regimeRecoverSectionPageUrls(string $url, string $rawHtml, string $auth
         $ordered = true;
         foreach ($runs as $run) {
             $at = strpos($candidate, (string)$run, $offset);
-            if ($at === false) { $ordered = false; break; }
+            if ($at === false) {
+                $ordered = false;
+                break;
+            }
             $offset = $at + strlen((string)$run);
         }
         if ($ordered) $found[] = $base . $candidate;
