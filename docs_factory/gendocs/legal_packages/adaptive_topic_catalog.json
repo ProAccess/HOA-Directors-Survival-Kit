@@ -281,7 +281,10 @@
                 "appeal",
                 "hearing before the board",
                 "written decision",
-                "reconsideration"
+                "reconsideration",
+                "right to appeal",
+                "notice of disapproval",
+                "appeal procedure"
             ],
             "topic_description_reference": "Member appeal rights for denied applications"
         },
@@ -308,7 +311,10 @@
                 "deemed approved",
                 "failure to act",
                 "written notice of decision",
-                "time for approval"
+                "time for approval",
+                "expeditious procedure",
+                "approve or disapprove within",
+                "response deadline"
             ],
             "must_include": [
                 "legal requirements",
@@ -335,7 +341,10 @@
                 "percentage increase over previous fiscal year",
                 "fiscal year assessment levied",
                 "budget rejected by owners",
-                "reserve study budget"
+                "reserve study budget",
+                "regular assessment",
+                "ratify the budget",
+                "assessment increase"
             ],
             "topic_description_reference": "Annual regular assessment authority, process, any dues increase percentage limits and member-vote triggers"
         },
@@ -353,7 +362,10 @@
                 "vote of owners required for assessment",
                 "one-time assessment",
                 "extraordinary expense assessment",
-                "special assessment notice and meeting"
+                "special assessment notice and meeting",
+                "special assessment",
+                "levy a special assessment",
+                "unbudgeted expense"
             ],
             "topic_description_reference": "Special assessment authority, process, limits and member-vote triggers"
         },
@@ -371,7 +383,11 @@
                 "assessments payable in installments",
                 "surplus funds common expenses",
                 "delivery of notice to unit owners",
-                "assessment for common expenses shall be"
+                "assessment for common expenses shall be",
+                "common expense assessment",
+                "notice of assessment",
+                "assessments levied",
+                "allocated interests"
             ],
             "topic_description_reference": "Assessments purpose and notice requirements"
         },
@@ -418,7 +434,9 @@
                 "meetings open to all members",
                 "records available for examination",
                 "reasonable restrictions on display of signs",
-                "procedures for imposing sanctions"
+                "procedures for imposing sanctions",
+                "powers of the association",
+                "general powers"
             ],
             "topic_description_reference": "Consequences of being both a business but also with requirements to operate as a mini-government"
         },
@@ -431,7 +449,11 @@
                 "fee for preparation of resale documents",
                 "association shall furnish within ten days of written request",
                 "statement of pending litigation and violations",
-                "transfer of title to prospective purchaser"
+                "transfer of title to prospective purchaser",
+                "resale certificate",
+                "resale disclosure package",
+                "information required before sale",
+                "seller disclosure"
             ],
             "topic_description_reference": "Documents required at time of unit resale"
         },
@@ -471,7 +493,10 @@
                 "verify eligibility to vote",
                 "impartial third party",
                 "retention of election materials",
-                "count and tabulate"
+                "count and tabulate",
+                "inspector of elections",
+                "independent third party",
+                "neutral third party"
             ],
             "topic_description_reference": "Inspector of elections role, qualifications, duties"
         },
@@ -511,7 +536,9 @@
                 "candidate nomination period",
                 "date time and place of the election",
                 "deadline for receipt of ballots",
-                "list of candidates delivered to members"
+                "list of candidates delivered to members",
+                "notice of election",
+                "days before the election"
             ],
             "topic_description_reference": "Required election notice and preparation timeline"
         },
@@ -560,7 +587,10 @@
                 "aggregate amount of the fines",
                 "adopted and distributed schedule of fines",
                 "fine may not constitute a lien",
-                "increase in the amount of the fine"
+                "increase in the amount of the fine",
+                "schedule of fines",
+                "monetary penalty",
+                "continuing violation"
             ],
             "topic_description_reference": "Statutory limits or guidance on setting fine amounts for infractions"
         },
@@ -596,7 +626,9 @@
                 "director liability",
                 "good faith",
                 "ordinarily prudent person",
-                "board of directors"
+                "board of directors",
+                "discharging the duties of a director",
+                "reasonably believes to be in the best interests"
             ],
             "topic_description_reference": "Business judgment rule protection and its limits"
         },
@@ -607,7 +639,10 @@
                 "informed decision",
                 "reliance on reports",
                 "reliance on experts",
-                "officers and directors"
+                "officers and directors",
+                "entitled to rely on information",
+                "opinions reports or statements",
+                "professional or expert competence"
             ],
             "must_avoid": [
                 "material common to other fiduciary duties because those are covered elsewhere"
@@ -638,7 +673,10 @@
                 "indemnification",
                 "volunteer immunity",
                 "limitation of liability",
-                "directors and officers insurance"
+                "directors and officers insurance",
+                "not personally liable",
+                "immunity from civil liability",
+                "indemnify and hold harmless"
             ],
             "topic_description_reference": "Personal liability risks and D&O insurance context"
         },
@@ -649,7 +687,10 @@
                 "duty of care",
                 "ordinarily prudent person in a like position",
                 "good faith",
-                "best interests of the corporation"
+                "best interests of the corporation",
+                "standards of conduct for directors",
+                "under similar circumstances",
+                "reasonably believes"
             ],
             "must_avoid": [
                 "material common to other fiduciary duties because those are covered elsewhere"
@@ -767,7 +808,9 @@
                 "members may petition for reversal",
                 "rule adopted at open meeting",
                 "notice of rule change to members",
-                "board authority to adopt rules"
+                "board authority to adopt rules",
+                "operating rules",
+                "rule change"
             ],
             "topic_description_reference": "Procedural requirements for adopting or amending operating rules"
         },
@@ -779,7 +822,10 @@
                 "waiver of enforcement",
                 "discriminatory application of rules",
                 "similarly situated members",
-                "failure to enforce does not waive"
+                "failure to enforce does not waive",
+                "uniform enforcement",
+                "selective enforcement",
+                "arbitrary and capricious"
             ],
             "topic_description_reference": "Requirement for uniform, non-arbitrary, non-capricious enforcement"
         },
@@ -810,7 +856,10 @@
                 "insurance coverage summary furnished to members",
                 "inspection of books and records upon written request",
                 "annual report of receipts and expenditures",
-                "written notice within thirty days of adoption"
+                "written notice within thirty days of adoption",
+                "annual disclosure",
+                "financial disclosure",
+                "annual report to members"
             ],
             "topic_description_reference": "Required disclosures and deadlines, including any required annual, assessment, those requested by members, or other. Don't include resale disclosures as they are covered separately."
         },
@@ -823,7 +872,9 @@
                 "budget summary delivered to unit owners",
                 "disclosure of deferred maintenance",
                 "notice that reserves are not funded",
-                "certificate of assessments and reserve balances"
+                "certificate of assessments and reserve balances",
+                "reserve disclosure",
+                "summary of the reserve study"
             ],
             "topic_description_reference": "Reserve disclosure to members and prospective buyers"
         }

@@ -1127,6 +1127,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         .lp-source-link-badge.blocked,
+        .lp-source-link-badge.unreadable_content,
         .lp-source-link-badge.bill_not_statute {
             background: #e67e22;
             color: #fff;
@@ -8225,6 +8226,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             section_missing: 'Section not shown',
             not_found: 'Page not found',
             unreachable: 'Unreachable',
+            unreadable_content: 'Text not readable',
             blocked: 'Blocked by site',
             bill_not_statute: 'Bill, not statute',
             no_section_token: 'No section number',

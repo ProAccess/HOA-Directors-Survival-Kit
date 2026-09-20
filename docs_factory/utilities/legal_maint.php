@@ -1370,6 +1370,27 @@ function sourceDiscoveryPolicy(): array
     ];
 }
 
+function sourceValidationPolicy(): array
+{
+    global $source_validation_policy;
+
+    // config.php owns these values and already clamps them; duplicating defaults here
+    // would let a stale literal silently override the configured policy.
+    if (!is_array($source_validation_policy)) {
+        throw new RuntimeException('Source validation policy is unavailable because docs_factory/config.php was not loaded.');
+    }
+
+    return [
+        'fetch_timeout_secs' => (int)$source_validation_policy['fetch_timeout_secs'],
+        'fetch_retry_timeout_secs' => (int)$source_validation_policy['fetch_retry_timeout_secs'],
+        'excerpt_chars_per_url' => (int)$source_validation_policy['excerpt_chars_per_url'],
+        'excerpt_chars_total' => (int)$source_validation_policy['excerpt_chars_total'],
+        'host_pacing_secs' => (float)$source_validation_policy['host_pacing_secs'],
+        'change_detection_enabled' => (bool)$source_validation_policy['change_detection_enabled'],
+        'change_min_word_delta' => (int)$source_validation_policy['change_min_word_delta'],
+    ];
+}
+
 function sourceDiscoveryIsLikelyOfficialHost(string $host): bool
 {
     $host = strtolower(trim($host));
@@ -2029,14 +2050,17 @@ function looksLikeBillOrSessionLaw(string $url, string $text): bool
  * be present as a locatable heading with body text — the test that landing pages,
  * chapter indexes, and wrong-chapter URLs all fail.
  */
-function verifyCandidateContainsSection(string $url, string $citation): array
+function verifyCandidateContainsSection(string $url, string $citation, int $timeoutSecs = 0): array
 {
+    $policy = sourceValidationPolicy();
+    if ($timeoutSecs <= 0) $timeoutSecs = $policy['fetch_timeout_secs'];
+
     $tokens = extractCitedSectionTokens($citation);
     $source = ['citation' => $citation, 'url' => $url];
 
     $unreachable = [];
     $unanchored = [];
-    $excerpt = fetchSourceExcerptForRecommendation($source, 4000, 8000, $unreachable, $unanchored);
+    $excerpt = fetchSourceExcerptForRecommendation($source, $policy['excerpt_chars_per_url'], $policy['excerpt_chars_total'], $unreachable, $unanchored, $timeoutSecs);
 
     if (!empty($unreachable)) {
         return ['contains' => false, 'reason' => 'Page could not be retrieved.', 'excerpt' => '', 'found_sections' => [], 'missing_sections' => $tokens];
@@ -2077,11 +2101,13 @@ const SOURCE_LINK_STATUS_RANK = [
     'ok' => 0,
     'section_missing' => 1,
     'bill_not_statute' => 2,
-    'blocked' => 3,
-    'not_found' => 4,
-    'unreachable' => 5,
-    'no_section_token' => 6,
-    'no_url' => 7,
+    // Ranked below 'blocked': the page is served, it just could not be turned into text.
+    'unreadable_content' => 3,
+    'blocked' => 4,
+    'not_found' => 5,
+    'unreachable' => 6,
+    'no_section_token' => 7,
+    'no_url' => 8,
 ];
 
 /**
@@ -2101,24 +2127,58 @@ function screenSourceLink(array $source, int $timeout): array
     }
 
     $best = null;
+    // A source may list several URLs, one per cited chapter. Screening used to stop at the
+    // first that passed, which left 115 alternates across the estate never fetched even
+    // once while link_status said "ok" for the whole source. An alternate is only screened
+    // when it has NO result on file, so every URL is validated once and the extra work
+    // converges to nothing rather than repeating on every run.
+    $previousPerUrl = is_array($source['link_url_status'] ?? null) ? $source['link_url_status'] : [];
+    $perUrl = [];
+
     foreach ($urls as $url) {
-        $check = verifyCandidateContainsSection($url, $citation);
+        if ($best !== null && $best['status'] === 'ok' && !empty($previousPerUrl[$url]['status'])) {
+            $perUrl[$url] = $previousPerUrl[$url];
+            continue;
+        }
+
+        $check = verifyCandidateContainsSection($url, $citation, $timeout);
+        $probeStatus = 0;
+
+        if (empty($check['contains']) && str_contains((string)$check['reason'], 'could not be retrieved')) {
+            // Containment gives one verdict for every fetch failure; a cheap status probe
+            // distinguishes "deleted" from "refuses robots", which call for different
+            // operator action.
+            $probe = sourceDiscoveryCheckUrl($url, $timeout);
+            $probeStatus = (int)($probe['http_status'] ?? 0);
+
+            // The server answered, so the document is there and the read ran out of time
+            // rather than failing. Measured on Utah's 110KB chapter PDF: the first, cold
+            // read of the day overran while the next four sources on the SAME url passed
+            // in about a second each, leaving one source flagged for an operator to
+            // investigate a link that opens perfectly well. One retry with room settles
+            // it without anyone being asked.
+            if ($probeStatus >= 200 && $probeStatus < 300) {
+                $check = verifyCandidateContainsSection($url, $citation, sourceValidationPolicy()['fetch_retry_timeout_secs']);
+            }
+        }
 
         if (!empty($check['contains'])) {
             $verdict = 'ok';
             $detail = 'Cited section is still displayed on this page.';
         } elseif (str_contains((string)$check['reason'], 'could not be retrieved')) {
-            // Containment gives one verdict for every fetch failure; a cheap status probe
-            // distinguishes "deleted" from "refuses robots", which call for different
-            // operator action.
-            $probe = sourceDiscoveryCheckUrl($url, $timeout);
-            $status = (int)($probe['http_status'] ?? 0);
+            $status = $probeStatus;
             if (in_array($status, [404, 410], true)) {
                 $verdict = 'not_found';
                 $detail = 'HTTP ' . $status . ' — the page is gone.';
             } elseif (in_array($status, [401, 403, 405, 429], true)) {
                 $verdict = 'blocked';
                 $detail = 'HTTP ' . $status . ' — the site refuses automated requests, so this source cannot be screened automatically.';
+            } elseif ($status >= 200 && $status < 300) {
+                // Never "unreachable" here: the server answered normally, so the old
+                // wording ("HTTP 200 — the page could not be read") contradicted itself
+                // and sent the operator to check a link that works.
+                $verdict = 'unreadable_content';
+                $detail = 'The page is online and answers normally, but no text could be extracted from it, even on a second attempt with more time.';
             } else {
                 $verdict = 'unreachable';
                 $detail = $status > 0 ? ('HTTP ' . $status . ' — the page could not be read.') : 'The page could not be reached.';
@@ -2155,8 +2215,10 @@ function screenSourceLink(array $source, int $timeout): array
                 ] : [],
             ];
         }
-        if ($verdict === 'ok') break;
+        $perUrl[$url] = ['status' => $verdict, 'detail' => $detail, 'checked_at' => date('c')];
     }
+
+    if ($best !== null) $best['url_status'] = $perUrl;
 
     return $best;
 }
@@ -2173,6 +2235,7 @@ function applySourceLinkVerdict(array &$source, array $verdict, string $checkedA
     $source['link_status'] = $verdict['status'];
     $source['link_status_detail'] = $verdict['detail'];
     $source['link_checked_at'] = $checkedAt;
+    if (is_array($verdict['url_status'] ?? null)) $source['link_url_status'] = $verdict['url_status'];
     if (($verdict['hash'] ?? '') !== '') $source['link_content_hash'] = $verdict['hash'];
 
     if ($verdict['status'] !== 'ok') {
@@ -2185,15 +2248,19 @@ function applySourceLinkVerdict(array &$source, array $verdict, string $checkedA
 }
 
 /**
- * Keeps the passage a successful screening just read, for topics that have no proof on file.
+ * Keeps the passage a successful screening just read, and compares it with the passage
+ * already on file.
  *
  * Measured 2026-09-20: all 28 sources across the estate reporting "no record was kept" had
  * screened 'ok', meaning the page had been read and the passage thrown away. Asking a person
  * to supply by hand what the machine already held was the defect, not the missing record.
  *
- * Only where proof is ABSENT. An existing block is the baseline a change is measured against,
- * so overwriting it with today's text would silently re-baseline a page that has moved.
- * Topics with no discovery entry are skipped too: inventing one would make this source look
+ * Where proof is ABSENT it is recorded. Where proof EXISTS it is never overwritten - it is
+ * the baseline a change is measured against, and rewriting it with today's text is exactly
+ * how a page that has moved goes unnoticed. Instead the two passages are compared, and a
+ * substantive difference is recorded on the block for the integrity check to report.
+ *
+ * Topics with no discovery entry are skipped: inventing one would make this source look
  * searched for a subject no search ever covered.
  */
 function recordScreenedSourceProof(array &$source, array $proof, string $jKey, string $layer, string $recordedAt): void
@@ -2201,25 +2268,107 @@ function recordScreenedSourceProof(array &$source, array $proof, string $jKey, s
     if ($jKey === '' || trim((string)($proof['excerpt'] ?? '')) === '') return;
 
     $topicDiscovery = is_array($source['topic_discovery'] ?? null) ? $source['topic_discovery'] : [];
-    $recorded = false;
+    $changeDetection = sourceValidationPolicy()['change_detection_enabled'];
+    $currentExcerpt = (string)($proof['excerpt'] ?? '');
+    $currentHash = trim((string)($proof['content_hash'] ?? ''));
+
+    $touched = false;
     foreach ($topicDiscovery as $topicKey => $entry) {
-        if (!is_array($entry) || !empty($entry['verification'])) continue;
-        $topicDiscovery[$topicKey]['verification'] = buildSourceVerificationRecord(
-            $jKey,
-            $layer,
-            $proof,
-            (string)($proof['url'] ?? ''),
-            (string)($source['citation'] ?? ''),
-            $recordedAt
-        );
-        $recorded = true;
+        if (!is_array($entry)) continue;
+
+        if (empty($entry['verification'])) {
+            $topicDiscovery[$topicKey]['verification'] = buildSourceVerificationRecord(
+                $jKey,
+                $layer,
+                $proof,
+                (string)($proof['url'] ?? ''),
+                (string)($source['citation'] ?? ''),
+                $recordedAt
+            );
+            $touched = true;
+            continue;
+        }
+
+        if (!$changeDetection || $currentHash === '') continue;
+
+        $baseline = $topicDiscovery[$topicKey]['verification'];
+        $baselineHash = trim((string)($baseline['content_hash'] ?? $source['content_hash'] ?? ''));
+        // Every check below needs the stored passage, so a baseline whose evidence file is
+        // gone cannot be compared. Saying nothing is right: claiming "unchanged" would be a
+        // guess, and claiming "changed" would be an alarm about our own missing file.
+        $storedExcerpt = $baselineHash !== '' ? loadSourceEvidence($jKey, $layer, $baselineHash) : '';
+        if ($storedExcerpt === '') continue;
+
+        $topicDiscovery[$topicKey]['verification']['last_change_check'] = $recordedAt;
+        $touched = true;
+
+        if ($baselineHash === $currentHash) {
+            unset($topicDiscovery[$topicKey]['verification']['change']);
+            continue;
+        }
+
+        $diff = compareSourceEvidenceText($storedExcerpt, $currentExcerpt);
+        if (!$diff['comparable'] || !$diff['changed'] || $diff['cosmetic']) {
+            // Reflowed whitespace or a rotated footer. Rebaselining silently is the point:
+            // an alert here would fire constantly and train the operator to dismiss it.
+            $topicDiscovery[$topicKey]['verification']['content_hash'] = $currentHash;
+            unset($topicDiscovery[$topicKey]['verification']['change']);
+            storeSourceEvidence($jKey, $layer, $currentHash, $currentExcerpt);
+            continue;
+        }
+
+        // The baseline is left in place so the comparison stays against the text that was
+        // actually reviewed, not against whatever the page said the last time anyone looked.
+        storeSourceEvidence($jKey, $layer, $currentHash, $currentExcerpt);
+        $topicDiscovery[$topicKey]['verification']['change'] = [
+            'detected_at' => $recordedAt,
+            'baseline_content_hash' => $baselineHash,
+            'current_content_hash' => $currentHash,
+            'words_added' => $diff['words_added'],
+            'words_removed' => $diff['words_removed'],
+            'current_excerpt_opening' => mb_substr(trim((string)preg_replace('/\s+/', ' ', $currentExcerpt)), 0, 400),
+        ];
     }
-    if (!$recorded) return;
+    if (!$touched) return;
 
     $source['topic_discovery'] = $topicDiscovery;
-    if (trim((string)($source['content_hash'] ?? '')) === '' && (string)($proof['content_hash'] ?? '') !== '') {
-        $source['content_hash'] = (string)$proof['content_hash'];
+    $source['last_change_check'] = $recordedAt;
+    if (trim((string)($source['content_hash'] ?? '')) === '' && $currentHash !== '') {
+        $source['content_hash'] = $currentHash;
     }
+}
+
+/**
+ * Moves the change-detection baseline onto the text a reviewer has just accepted.
+ *
+ * The baseline is deliberately immovable by any automated path, so this is the only way a
+ * detected change clears: someone read the current section and said it is the law now.
+ *
+ * @return int Topics whose baseline moved.
+ */
+function acceptSourceTextChanges(array &$source, string $jKey, string $layer, string $acceptedAt): int
+{
+    $topicDiscovery = is_array($source['topic_discovery'] ?? null) ? $source['topic_discovery'] : [];
+    $accepted = 0;
+
+    foreach ($topicDiscovery as $topicKey => $entry) {
+        $change = (array)($entry['verification']['change'] ?? []);
+        $newHash = trim((string)($change['current_content_hash'] ?? ''));
+        if ($newHash === '') continue;
+
+        $topicDiscovery[$topicKey]['verification']['content_hash'] = $newHash;
+        $topicDiscovery[$topicKey]['verification']['verified_at'] = $acceptedAt;
+        $topicDiscovery[$topicKey]['verification']['last_change_check'] = $acceptedAt;
+        $topicDiscovery[$topicKey]['verification']['excerpt_opening'] = (string)($change['current_excerpt_opening'] ?? ($entry['verification']['excerpt_opening'] ?? ''));
+        $topicDiscovery[$topicKey]['verification']['baseline_accepted_from'] = (string)($change['baseline_content_hash'] ?? '');
+        unset($topicDiscovery[$topicKey]['verification']['change']);
+        $accepted++;
+    }
+
+    if ($accepted === 0) return 0;
+
+    $source['topic_discovery'] = $topicDiscovery;
+    return $accepted;
 }
 
 /**
@@ -2233,9 +2382,10 @@ function recordScreenedSourceProof(array &$source, array $proof, string $jKey, s
  *
  * @return float Seconds actually waited, for progress reporting.
  */
-function throttleHostRequest(string $host, float $minIntervalSecs = 0.4): float
+function throttleHostRequest(string $host, float $minIntervalSecs = 0.0): float
 {
     $host = strtolower(trim($host));
+    if ($minIntervalSecs <= 0) $minIntervalSecs = sourceValidationPolicy()['host_pacing_secs'];
     if ($host === '' || $minIntervalSecs <= 0) return 0.0;
 
     $dir = sys_get_temp_dir() . '/hoakit_host_pacing';
@@ -2833,6 +2983,54 @@ function loadSourceEvidence(string $jKey, string $layer, string $contentHash): s
 }
 
 /**
+ * Compares a passage kept as proof against the same passage read today.
+ *
+ * Hashes alone are too sensitive to be an alert: legislature sites reflow whitespace and
+ * rotate boilerplate constantly, so a differing hash usually means nothing changed in the
+ * law. The texts are compared as normalized words, and a difference under the configured
+ * threshold is reported as cosmetic so the baseline can be refreshed without telling anyone
+ * the statute moved.
+ *
+ * @return array{changed:bool,cosmetic:bool,words_added:int,words_removed:int,comparable:bool}
+ */
+function compareSourceEvidenceText(string $storedExcerpt, string $currentExcerpt): array
+{
+    $result = ['changed' => false, 'cosmetic' => false, 'words_added' => 0, 'words_removed' => 0, 'comparable' => false];
+
+    $words = static function (string $text): array {
+        $text = mb_strtolower(trim((string)preg_replace('/\s+/u', ' ', $text)));
+        return array_values(array_filter(preg_split('/[^\p{L}\p{N}§\-\.]+/u', $text) ?: []));
+    };
+
+    $stored = $words($storedExcerpt);
+    $current = $words($currentExcerpt);
+    if (!$stored || !$current) return $result;
+
+    $result['comparable'] = true;
+    if ($stored === $current) return $result;
+
+    // Multiset difference, not array_diff: a word repeated a different number of times is a
+    // real edit, and array_diff would report nothing because the value still appears.
+    $tally = static function (array $list): array {
+        $counts = [];
+        foreach ($list as $w) $counts[$w] = ($counts[$w] ?? 0) + 1;
+        return $counts;
+    };
+    $a = $tally($stored);
+    $b = $tally($current);
+    foreach ($b as $w => $n) $result['words_added'] += max(0, $n - ($a[$w] ?? 0));
+    foreach ($a as $w => $n) $result['words_removed'] += max(0, $n - ($b[$w] ?? 0));
+
+    $delta = $result['words_added'] + $result['words_removed'];
+    if ($delta === 0) return $result;
+
+    $result['changed'] = true;
+    $result['cosmetic'] = $delta < sourceValidationPolicy()['change_min_word_delta'];
+
+    return $result;
+}
+
+/**
  * The proof block kept against a topic: what was found on the page when the source was
  * accepted, plus the sections observed, so a later check can tell whether the text moved.
  *
@@ -2850,6 +3048,10 @@ function buildSourceVerificationRecord(string $jKey, string $layer, array $verif
     return [
         'verified_at' => $recordedAt,
         'verified_url' => (string)($verification['url'] ?? $fallbackUrl),
+        // The key to the stored evidence file. Without it the passage was written to disk
+        // and then unreachable, which is why loadSourceEvidence() had no callers and no
+        // change could ever be detected.
+        'content_hash' => $contentHash,
         'method' => (string)($verification['method'] ?? 'section_containment'),
         // 'official' = government/legislative site; 'secondary' = commercial or
         // academic publisher accepted only because no official page proved out.
@@ -3583,6 +3785,10 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'link_status_detail'  => (string)($s['link_status_detail'] ?? ''),
                     'link_checked_at'     => (string)($s['link_checked_at'] ?? ''),
                     'link_content_hash'   => (string)($s['link_content_hash'] ?? ''),
+                    // Per-URL screening results for sources listing several pages. Absent
+                    // here would mean every alternate looked unscreened again on each read,
+                    // so they would be re-fetched forever instead of once.
+                    'link_url_status'     => is_array($s['link_url_status'] ?? null) ? $s['link_url_status'] : [],
                     // Why an automatic rejection happened, so a reviewer deciding whether to
                     // restore it is not left guessing. Same preservation risk as the fields
                     // above: absent here means discarded on every read.
@@ -3590,7 +3796,7 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'admission_rejected_at'     => (string)($s['admission_rejected_at'] ?? ''),
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'admission_rejected_reason' => '', 'admission_rejected_at' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => ''];
         }, $data['sources']);
     }
 
@@ -5978,8 +6184,9 @@ function extractPdfTextFromBytes(string $pdfBytes): string
  *
  * @return array{ok:bool,status:int,content_type:string,html:string,text:string}
  */
-function fetchUrlDocument(string $url, int $timeoutSecs = 12): array
+function fetchUrlDocument(string $url, int $timeoutSecs = 0): array
 {
+    if ($timeoutSecs <= 0) $timeoutSecs = sourceValidationPolicy()['fetch_timeout_secs'];
     $failure = ['ok' => false, 'status' => 0, 'content_type' => '', 'html' => '', 'text' => ''];
 
     $ch = curl_init($url);
@@ -6261,8 +6468,9 @@ function extractCitedSectionExcerpts(string $html, string $plainText, array $sec
     return extractSectionExcerptsByTextScan($plainText, $sectionTokens, $maxCharsPerSection, $foundTokens);
 }
 
-function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl = 4000, int $maxTotalChars = 8000, ?array &$unreachableUrls = null, ?array &$unanchoredTokens = null): string
+function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl = 4000, int $maxTotalChars = 8000, ?array &$unreachableUrls = null, ?array &$unanchoredTokens = null, int $timeoutSecs = 0): string
 {
+    if ($timeoutSecs <= 0) $timeoutSecs = sourceValidationPolicy()['fetch_timeout_secs'];
     // Persists only for this PHP process's lifetime (one verify-all/synthesis batch
     // request handles every topic in a single long-running call), so the same
     // chapter-wide URL shared by many sources (e.g. OR's ors094.html) is fetched
@@ -6348,13 +6556,20 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
         if (!array_key_exists($url, $urlTextCache)) {
             $host = (string)(parse_url($url, PHP_URL_HOST) ?: '');
             throttleHostRequest($host);
-            $document = fetchUrlDocument($url);
-            $urlFetchOkCache[$url] = !empty($document['ok']);
-            $urlTextCache[$url] = (string)$document['text'];
-            $urlHtmlCache[$url] = (string)$document['html'];
+            $document = fetchUrlDocument($url, $timeoutSecs);
+            // A timeout leaves no status at all, and is transient - a large statute PDF
+            // regularly overruns a cold-start budget and then reads in about a second.
+            // Caching that marked the URL dead for the rest of the process, so every
+            // later source sharing it inherited a failure that was never real.
+            $decided = !empty($document['ok']) || (int)($document['status'] ?? 0) > 0;
+            if ($decided) {
+                $urlFetchOkCache[$url] = !empty($document['ok']);
+                $urlTextCache[$url] = (string)$document['text'];
+                $urlHtmlCache[$url] = (string)$document['html'];
+            }
         }
 
-        $text = $urlTextCache[$url];
+        $text = (string)($urlTextCache[$url] ?? '');
         if ($text === '') {
             // Distinguishes a genuinely unreachable/blocked URL (network error, bot-
             // blocking WAF, dead link) from a source that simply has no URL at all,
@@ -7229,10 +7444,11 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
             $preparedSources = [];
             $unreachableUrls = [];
             $unanchoredTokens = [];
+            $excerptPolicy = sourceValidationPolicy();
             foreach ($sourcesConsulted as $source) {
                 if (!is_array($source)) continue;
                 $candidate = $source;
-                $sourceExcerpt = fetchSourceExcerptForRecommendation($candidate, 4000, 8000, $unreachableUrls, $unanchoredTokens);
+                $sourceExcerpt = fetchSourceExcerptForRecommendation($candidate, $excerptPolicy['excerpt_chars_per_url'], $excerptPolicy['excerpt_chars_total'], $unreachableUrls, $unanchoredTokens, $excerptPolicy['fetch_timeout_secs']);
                 if ($sourceExcerpt !== '') {
                     $candidate['source_excerpt'] = $sourceExcerpt;
                 }
@@ -11231,6 +11447,13 @@ switch ($action) {
             $sources[$idx]['last_verified'] = $timestamp;
             $sources[$idx]['last_change_check'] = $timestamp;
             $sources[$idx]['last_verified_method'] = $method;
+            // A person confirming the source IS the acceptance step for a detected text
+            // change, so this doubles as the way to clear it. Only a manual mark counts:
+            // an automated one has read nothing and cannot accept new statutory wording.
+            $acceptedChanges = 0;
+            if ($method === 'manual') {
+                $acceptedChanges = acceptSourceTextChanges($sources[$idx], $jKey, $layer, $timestamp);
+            }
             if (shouldAutoSetNextReviewDueOnVerify()) {
                 $existing['next_review_due'] = computeNextReviewDueDateFromVerification(new DateTimeImmutable($timestamp));
             }
@@ -11243,12 +11466,14 @@ switch ($action) {
                 'source_index' => $idx,
                 'citation'     => $sources[$idx]['citation'] ?? '',
                 'verification_method' => $method,
+                'text_changes_accepted' => $acceptedChanges,
             ]);
             jsonExit([
                 'ok' => true,
                 'last_verified' => $sources[$idx]['last_verified'],
                 'last_change_check' => $sources[$idx]['last_change_check'] ?? '',
                 'last_verified_method' => $sources[$idx]['last_verified_method'] ?? '',
+                'text_changes_accepted' => $acceptedChanges,
             ]);
         }
 

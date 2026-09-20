@@ -374,9 +374,63 @@ if ($source_discovery_policy['max_candidates_per_topic'] < 1) {
     $source_discovery_policy['max_candidates_per_topic'] = 20;
 }
 
-// Regime registry auto-ratification policy. A jurisdiction whose regime structure meets
-// every required rule is marked verified automatically, and is un-marked automatically when
-// it stops meeting them.
+// Reading and re-checking the pages behind saved sources. Free: no AI and no searches.
+//
+// 'fetch_timeout_secs' was an undocumented 12 buried in fetchUrlDocument(), and it caused a
+// real false failure on 2026-09-20: Utah's 110KB chapter PDF overran it on the day's first,
+// cold read while the next four sources on the SAME url passed in about a second each. The
+// value now lives here, and a read that overruns is retried once at the larger budget below
+// before anything is reported against the source.
+//
+// Change detection costs nothing extra because screening already fetches the page and
+// extracts the cited section: the hash comparison is a step we simply were not taking.
+// Whitespace and boilerplate churn constantly on legislature sites, so a differing hash is
+// NOT reported on its own - the stored passage and the new one are compared as normalized
+// text, and only a difference of at least 'change_min_word_delta' words is treated as the
+// law having moved. Below that the baseline is refreshed silently, because reporting a
+// reflowed line as a legal change teaches operators to ignore the alert that matters.
+$source_validation_policy = [
+    'fetch_timeout_secs' => (int)(getenv('SOURCE_VALIDATION_FETCH_TIMEOUT_SECS') ?: 20),
+    'fetch_retry_timeout_secs' => (int)(getenv('SOURCE_VALIDATION_FETCH_RETRY_TIMEOUT_SECS') ?: 45),
+    // Per URL, and across all of a source's URLs. The excerpt is the cited section, not the
+    // whole page, so these bound what is stored as proof and what is sent to a model.
+    'excerpt_chars_per_url' => (int)(getenv('SOURCE_VALIDATION_EXCERPT_CHARS_PER_URL') ?: 4000),
+    'excerpt_chars_total' => (int)(getenv('SOURCE_VALIDATION_EXCERPT_CHARS_TOTAL') ?: 8000),
+    // Seconds between requests to one host, enforced across every process.
+    'host_pacing_secs' => (float)(getenv('SOURCE_VALIDATION_HOST_PACING_SECS') ?: 0.4),
+    'change_detection_enabled' => strtolower(trim((string)(getenv('SOURCE_VALIDATION_CHANGE_DETECTION_ENABLED') ?: '1'))) !== '0',
+    'change_min_word_delta' => (int)(getenv('SOURCE_VALIDATION_CHANGE_MIN_WORD_DELTA') ?: 3),
+];
+if ($source_validation_policy['fetch_timeout_secs'] < 5) {
+    $source_validation_policy['fetch_timeout_secs'] = 5;
+}
+if ($source_validation_policy['fetch_retry_timeout_secs'] < $source_validation_policy['fetch_timeout_secs']) {
+    $source_validation_policy['fetch_retry_timeout_secs'] = $source_validation_policy['fetch_timeout_secs'];
+}
+if ($source_validation_policy['excerpt_chars_per_url'] < 500) {
+    $source_validation_policy['excerpt_chars_per_url'] = 500;
+}
+if ($source_validation_policy['excerpt_chars_total'] < $source_validation_policy['excerpt_chars_per_url']) {
+    $source_validation_policy['excerpt_chars_total'] = $source_validation_policy['excerpt_chars_per_url'];
+}
+if ($source_validation_policy['host_pacing_secs'] < 0.0) {
+    $source_validation_policy['host_pacing_secs'] = 0.0;
+}
+if ($source_validation_policy['change_min_word_delta'] < 1) {
+    $source_validation_policy['change_min_word_delta'] = 1;
+}
+
+// Curated search-term list size. Separate from SOURCE_SEARCH_TERM_BUDGET above, which caps
+// how many terms reach the query: a list may hold fewer than the budget, never more, so
+// raising the budget alone does not lengthen lists.
+if (!defined('SEED_MIN_TERMS')) {
+    define('SEED_MIN_TERMS', max(1, (int)(getenv('SOURCE_SEARCH_TERM_MIN') ?: 4)));
+}
+if (!defined('SEED_MAX_TERMS')) {
+    define('SEED_MAX_TERMS', min(SOURCE_SEARCH_TERM_BUDGET, max(SEED_MIN_TERMS, (int)(getenv('SOURCE_SEARCH_TERM_MAX') ?: 12))));
+}
+
+
 //
 // Every rule below contributes to one accumulated blocker list; a jurisdiction is eligible
 // only when that list is empty. No rule short-circuits, so none of them "fires first".

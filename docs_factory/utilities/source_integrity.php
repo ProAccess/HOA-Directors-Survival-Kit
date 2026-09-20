@@ -115,7 +115,31 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
         // still be reported "Healthy" by this same check, because pattern-matching found
         // nothing wrong with the URL itself.
         $linkStatus = trim((string)($source['link_status'] ?? ''));
-        if ($linkStatus !== '' && $linkStatus !== 'ok') {
+        if ($linkStatus === 'no_url') {
+            // Not a screening failure: screening never ran, because there was nothing to
+            // fetch. Routing it through link_check_failed produced all 5 of the estate's
+            // "do not rely on this yet" blockers on 2026-09-20, every one of them a named
+            // body of guidance in a fallback jurisdiction - CAI best practices, UCIOA,
+            // general nonprofit governance - which is exactly what those jurisdictions are
+            // for. Whether a missing link is a gap depends on what the citation claims.
+            if (extractCitedSectionTokens((string)($source['citation'] ?? ''))) {
+                $add(
+                    'review',
+                    'cited_section_has_no_link',
+                    implode(', ', $topicKeys),
+                    'This cites a specific section but no web address is on file, so the wording cannot be confirmed or watched for change.',
+                    'Add the page for this section, or search again for this topic to obtain one.'
+                );
+            } else {
+                $add(
+                    'info',
+                    'general_reference_no_link',
+                    implode(', ', $topicKeys),
+                    'This names a body of guidance rather than a section of enacted law, so there is no page to check. Nothing on file is wrong.',
+                    'No action.'
+                );
+            }
+        } elseif ($linkStatus !== '' && $linkStatus !== 'ok') {
             $add(
                 'blocking',
                 'link_check_failed',
@@ -123,6 +147,25 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
                 'The last time this source\'s page was screened, it failed: ' . (string)($source['link_status_detail'] ?? $linkStatus) . '.',
                 'Screen this source\'s page again to confirm. If it still fails, search again for a replacement or edit/remove this source.'
             );
+        }
+
+        // A source listing several pages reports one verdict, so a working primary hides a
+        // dead alternate until the day the primary fails and the alternate is relied on.
+        if ($linkStatus === 'ok') {
+            $deadAlternates = [];
+            foreach ((array)($source['link_url_status'] ?? []) as $altUrl => $altResult) {
+                $altStatus = trim((string)($altResult['status'] ?? ''));
+                if ($altStatus !== '' && $altStatus !== 'ok') $deadAlternates[] = (string)$altUrl;
+            }
+            if ($deadAlternates) {
+                $add(
+                    'review',
+                    'alternate_link_failed',
+                    implode(', ', $topicKeys),
+                    'This source works, but ' . count($deadAlternates) . ' of its other listed page(s) did not: ' . implode(', ', array_slice($deadAlternates, 0, 2)) . '. Those pages cover sections the working one may not.',
+                    'Open the failing page. If the section moved, replace that address; if the page is redundant, remove it from this source.'
+                );
+            }
         }
 
         // Unrelated to the act-spanning note below, despite sitting next to it: this reads the
@@ -177,7 +220,12 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
             );
         }
 
-        if ($citation !== '' && !$matched) {
+        // Acts are matched by section-number prefix, so a citation carrying no section
+        // number cannot match one no matter how sound it is. Five of the estate's ten
+        // mismatches on 2026-09-20 were named bodies of guidance - CAI, UCIOA, general
+        // nonprofit governance - being told they "may be the wrong body of law" for not
+        // having a section number they were never going to have.
+        if ($citation !== '' && !$matched && extractCitedSectionTokens($citation)) {
             $add(
                 'review',
                 'citation_unmatched',
@@ -229,6 +277,24 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
                     $topicKey,
                     'This source\'s page was read successfully, but no passage from it is on file, so a later change to the wording cannot be detected automatically.',
                     'Screen this source\'s page again; screening now keeps a passage whenever it can read one.'
+                );
+            }
+
+            // The one finding here that means the LAW may have moved rather than the record
+            // being incomplete. Cosmetic differences never reach this point; screening
+            // rebaselines those silently.
+            $change = (array)($entry['verification']['change'] ?? []);
+            if ($change) {
+                $add(
+                    'review',
+                    'source_text_changed',
+                    $topicKey,
+                    'The cited section no longer reads as it did when this source was accepted ('
+                        . (int)($change['words_added'] ?? 0) . ' word(s) added, '
+                        . (int)($change['words_removed'] ?? 0) . ' removed, first seen '
+                        . substr((string)($change['detected_at'] ?? ''), 0, 10)
+                        . '). Guidance drawn from it may now be out of date.',
+                    'Read the current section and compare it with the recorded passage. Marking this source reviewed accepts the new text as the baseline.'
                 );
             }
         }

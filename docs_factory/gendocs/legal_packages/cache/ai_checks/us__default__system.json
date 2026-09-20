@@ -1,6 +1,6 @@
 {
-    "run_id": "run_db738b86eaeec2c7",
-    "checked_at": "2026-09-17T12:10:17-07:00",
+    "run_id": "run_3f8ab80ab4c84e7c",
+    "checked_at": "2026-09-20T14:39:41-07:00",
     "jurisdiction": "us/default",
     "level": "system",
     "category": "all",
@@ -13,11 +13,11 @@
     "status": "completed",
     "records": [
         {
-            "record_id": "chk_40a2960186e6e6760500",
+            "record_id": "chk_4c2da2b71b2e61940891",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:17-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -35,7 +35,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:17-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -53,7 +53,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:17-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -72,11 +72,11 @@
             ]
         },
         {
-            "record_id": "chk_81be4665bbe2f1700349",
+            "record_id": "chk_f5814d110e27c71e8ffd",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:17-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -94,7 +94,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:17-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -112,7 +112,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:17-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -131,11 +131,11 @@
             ]
         },
         {
-            "record_id": "chk_16849ba059a6d946e922",
+            "record_id": "chk_5c56c57ab0a5f4c26e8b",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:17-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -153,7 +153,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:17-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -171,7 +171,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:17-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -190,11 +190,11 @@
             ]
         },
         {
-            "record_id": "chk_3c6606b7546fc7cb98fc",
+            "record_id": "chk_594b3c0e859fffb32350",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -212,7 +212,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:17-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -230,7 +230,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -249,11 +249,11 @@
             ]
         },
         {
-            "record_id": "chk_1c30b03fda6a65b74ac7",
+            "record_id": "chk_d30e97937912e5e76f0c",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -271,7 +271,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:17-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -289,7 +289,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -308,11 +308,11 @@
             ]
         },
         {
-            "record_id": "chk_cbbc6ac89f27ed3e4be6",
+            "record_id": "chk_5a47f9f2a5ddaf246875",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -330,7 +330,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:17-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -348,7 +348,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -367,11 +367,11 @@
             ]
         },
         {
-            "record_id": "chk_d7446a3de5aa5ba6637d",
+            "record_id": "chk_e296e98234c8d2023c43",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -389,7 +389,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:17-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -407,7 +407,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -426,11 +426,11 @@
             ]
         },
         {
-            "record_id": "chk_0bd1bc04a4fc6f582372",
+            "record_id": "chk_01c12d4ff3fea2992615",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -448,7 +448,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:17-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -466,7 +466,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -485,11 +485,11 @@
             ]
         },
         {
-            "record_id": "chk_0aed07714c0d12fb884f",
+            "record_id": "chk_926b19d26c34418859e5",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -507,7 +507,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:17-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -525,7 +525,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -544,11 +544,11 @@
             ]
         },
         {
-            "record_id": "chk_ed93836ff000d3493c10",
+            "record_id": "chk_d937f0a5cd2d5787cff9",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -566,7 +566,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -584,7 +584,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -603,11 +603,11 @@
             ]
         },
         {
-            "record_id": "chk_388fb7cfec9c23115246",
+            "record_id": "chk_c161bee32deb09525058",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -625,7 +625,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -643,7 +643,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -662,11 +662,11 @@
             ]
         },
         {
-            "record_id": "chk_0af32792b736325f6234",
+            "record_id": "chk_9f55ba71cd8180bbb459",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -684,7 +684,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -702,7 +702,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -721,11 +721,11 @@
             ]
         },
         {
-            "record_id": "chk_3a92326102640a02cef5",
+            "record_id": "chk_153b57161abeb9b928f5",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -743,7 +743,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -761,7 +761,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -780,11 +780,11 @@
             ]
         },
         {
-            "record_id": "chk_d35efcdb3446e449279e",
+            "record_id": "chk_2946181f234dca520862",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -802,7 +802,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -820,7 +820,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -839,11 +839,11 @@
             ]
         },
         {
-            "record_id": "chk_a994c1b74132d6ceb509",
+            "record_id": "chk_24165e6057a1d5db5065",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -861,7 +861,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -879,7 +879,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -898,11 +898,11 @@
             ]
         },
         {
-            "record_id": "chk_a185629ccda59dccb052",
+            "record_id": "chk_4d1a89ac1a94b7991866",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -920,7 +920,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -938,7 +938,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -957,11 +957,11 @@
             ]
         },
         {
-            "record_id": "chk_d4a0a79bdeebbeacc15b",
+            "record_id": "chk_18f0d89316210cf4b18f",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -979,7 +979,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -997,7 +997,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1016,11 +1016,11 @@
             ]
         },
         {
-            "record_id": "chk_18783d07b529b80dcdc1",
+            "record_id": "chk_9613266af5bdb105de25",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1038,7 +1038,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1056,7 +1056,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1075,11 +1075,11 @@
             ]
         },
         {
-            "record_id": "chk_996cbd2dd05cb4e813ff",
+            "record_id": "chk_216ce8c9373cdfad83fa",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1097,7 +1097,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1115,7 +1115,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1134,11 +1134,11 @@
             ]
         },
         {
-            "record_id": "chk_88494659bf397b0b25b2",
+            "record_id": "chk_6db175142f973315e1a3",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1156,7 +1156,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1174,7 +1174,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1193,11 +1193,11 @@
             ]
         },
         {
-            "record_id": "chk_42fd34bd98edfaf44f52",
+            "record_id": "chk_9cc992b7f496dde122eb",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1215,7 +1215,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1233,7 +1233,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1252,11 +1252,11 @@
             ]
         },
         {
-            "record_id": "chk_ec878ccdad7b5cc7d442",
+            "record_id": "chk_ca966d3104083398fd42",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1274,7 +1274,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1292,7 +1292,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1311,11 +1311,11 @@
             ]
         },
         {
-            "record_id": "chk_34aa99ed8f60490b0a8b",
+            "record_id": "chk_c406a67f101959524759",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1333,7 +1333,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1351,7 +1351,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1370,11 +1370,11 @@
             ]
         },
         {
-            "record_id": "chk_bc939ca8dbbe2c110ff2",
+            "record_id": "chk_db955f3f2db2ade3ca8e",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1392,7 +1392,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1410,7 +1410,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1429,11 +1429,11 @@
             ]
         },
         {
-            "record_id": "chk_a807e97538279da79db1",
+            "record_id": "chk_cd00b3b67965fed11bd3",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1451,7 +1451,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1469,7 +1469,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1488,11 +1488,11 @@
             ]
         },
         {
-            "record_id": "chk_f1d86b201182529e46a5",
+            "record_id": "chk_e1b9841195357d49b3ab",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1510,7 +1510,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1528,7 +1528,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1547,11 +1547,11 @@
             ]
         },
         {
-            "record_id": "chk_8c2927c3889985e13f3f",
+            "record_id": "chk_5f58acef18c9d73f81b3",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1569,7 +1569,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1587,7 +1587,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1606,11 +1606,11 @@
             ]
         },
         {
-            "record_id": "chk_b3b07851a9e82d4f2916",
+            "record_id": "chk_d1534c944b540e2ba073",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1628,7 +1628,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1646,7 +1646,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1665,11 +1665,11 @@
             ]
         },
         {
-            "record_id": "chk_ee1cf5a250bd01eaa333",
+            "record_id": "chk_d83ec43237ad98800d44",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1687,7 +1687,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1705,7 +1705,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1724,11 +1724,11 @@
             ]
         },
         {
-            "record_id": "chk_cf3dcd48fb535feceb9b",
+            "record_id": "chk_cf1d5a981d1e0fa4673b",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1746,7 +1746,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1764,7 +1764,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1783,11 +1783,11 @@
             ]
         },
         {
-            "record_id": "chk_9076290e57dd8c72cad0",
+            "record_id": "chk_1f3dad99fb15797d2f29",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1805,7 +1805,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1823,7 +1823,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1842,11 +1842,11 @@
             ]
         },
         {
-            "record_id": "chk_aac4c79e5729eafeb32a",
+            "record_id": "chk_a1da7a7bc2a62cf9b936",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1864,7 +1864,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1882,7 +1882,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1901,11 +1901,11 @@
             ]
         },
         {
-            "record_id": "chk_4a1cd37cb83e194eb725",
+            "record_id": "chk_ffd5774e1572455dd8f5",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1923,7 +1923,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -1941,7 +1941,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1960,11 +1960,11 @@
             ]
         },
         {
-            "record_id": "chk_ccadebfb7b645553c236",
+            "record_id": "chk_4b2db6393bc04e5169f1",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -1982,7 +1982,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2000,7 +2000,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2019,11 +2019,11 @@
             ]
         },
         {
-            "record_id": "chk_c60e28939f068f875a0c",
+            "record_id": "chk_cce76413fefbf0c2f53c",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2041,7 +2041,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2059,7 +2059,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2078,11 +2078,11 @@
             ]
         },
         {
-            "record_id": "chk_e1afc97d4bb6aa341589",
+            "record_id": "chk_c7bec8087682b01aac07",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2100,7 +2100,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2118,7 +2118,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2137,11 +2137,11 @@
             ]
         },
         {
-            "record_id": "chk_7bb608ee5a7612f36048",
+            "record_id": "chk_30f75276d7ea1e181e87",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2159,7 +2159,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2177,7 +2177,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2196,11 +2196,11 @@
             ]
         },
         {
-            "record_id": "chk_150c32e3a55a0fe6c375",
+            "record_id": "chk_5b231bfaaab74ecee5c6",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2218,7 +2218,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2236,7 +2236,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2255,11 +2255,11 @@
             ]
         },
         {
-            "record_id": "chk_edf97188537473920575",
+            "record_id": "chk_b3505d3e2e88f86271fb",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2277,7 +2277,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2295,7 +2295,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2314,11 +2314,11 @@
             ]
         },
         {
-            "record_id": "chk_b1472c5f39097f5a8783",
+            "record_id": "chk_995fe7ab9e98695d07ec",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2336,7 +2336,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2354,7 +2354,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2373,11 +2373,11 @@
             ]
         },
         {
-            "record_id": "chk_89c2327d180b2f9cd160",
+            "record_id": "chk_cbbca2dc377bfcb4ffa7",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2395,7 +2395,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2413,7 +2413,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2432,11 +2432,11 @@
             ]
         },
         {
-            "record_id": "chk_14c9d619bf9dd1186ea2",
+            "record_id": "chk_6464fbee2c795391e5a5",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:41-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2454,7 +2454,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2472,7 +2472,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:41-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2491,11 +2491,11 @@
             ]
         },
         {
-            "record_id": "chk_fa8927614adf285f1d02",
+            "record_id": "chk_d0eb6f7e5a51a9af4c68",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2513,7 +2513,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2531,7 +2531,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2550,11 +2550,11 @@
             ]
         },
         {
-            "record_id": "chk_90664644c2737fc582c2",
+            "record_id": "chk_eb991a78de412012c901",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2572,7 +2572,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2590,7 +2590,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2609,11 +2609,11 @@
             ]
         },
         {
-            "record_id": "chk_79ae9275654ed340b128",
+            "record_id": "chk_28e9bdd003fead82e655",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2631,7 +2631,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2649,7 +2649,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2668,11 +2668,11 @@
             ]
         },
         {
-            "record_id": "chk_1d7c28ae6b60cd3f2d3f",
+            "record_id": "chk_61e5cd5037bbe1caefb4",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2690,7 +2690,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2708,7 +2708,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2727,11 +2727,11 @@
             ]
         },
         {
-            "record_id": "chk_c62e626e1f44a2f7e95b",
+            "record_id": "chk_1561ac9adb4f19d8b4c9",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2749,7 +2749,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2767,7 +2767,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2786,11 +2786,11 @@
             ]
         },
         {
-            "record_id": "chk_1af74868b3169b8854cc",
+            "record_id": "chk_5a132f597a07c554b881",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2808,7 +2808,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:41-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2826,7 +2826,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2845,11 +2845,11 @@
             ]
         },
         {
-            "record_id": "chk_496048f0856082dbbccd",
+            "record_id": "chk_7aa2580d07522adaeff2",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2867,7 +2867,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2885,7 +2885,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2904,11 +2904,11 @@
             ]
         },
         {
-            "record_id": "chk_042f3bd9d830671d900f",
+            "record_id": "chk_2613d2da620be01b7e1c",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2926,7 +2926,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -2944,7 +2944,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -2963,11 +2963,11 @@
             ]
         },
         {
-            "record_id": "chk_5a2719d85829219d1b0d",
+            "record_id": "chk_360ccfaedf0b9c0d54cf",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -2985,7 +2985,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3003,7 +3003,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3022,11 +3022,11 @@
             ]
         },
         {
-            "record_id": "chk_9379fb90ad79777b8db4",
+            "record_id": "chk_01ea994e665b5e0cca95",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3044,7 +3044,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3062,7 +3062,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3081,11 +3081,11 @@
             ]
         },
         {
-            "record_id": "chk_018a737810c7fd5d7aad",
+            "record_id": "chk_6227322181cf8c6688b4",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3103,7 +3103,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3121,7 +3121,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3140,11 +3140,11 @@
             ]
         },
         {
-            "record_id": "chk_d1e2ce512ae9c05b4455",
+            "record_id": "chk_a2348138073f706e2a8f",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3162,7 +3162,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3180,7 +3180,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3199,11 +3199,11 @@
             ]
         },
         {
-            "record_id": "chk_e6863fa94ff8d461fb0c",
+            "record_id": "chk_ea1a895f6cd206060ec0",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3221,7 +3221,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3239,7 +3239,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3258,11 +3258,11 @@
             ]
         },
         {
-            "record_id": "chk_a3fbcff61abbf0eed584",
+            "record_id": "chk_968d376437b1bbd50ffa",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3280,7 +3280,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3298,7 +3298,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3317,11 +3317,11 @@
             ]
         },
         {
-            "record_id": "chk_27aea3bf6b76f615d74a",
+            "record_id": "chk_5951c82778c788b4699b",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3339,7 +3339,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3357,7 +3357,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3376,11 +3376,11 @@
             ]
         },
         {
-            "record_id": "chk_288590117c2af49d05cd",
+            "record_id": "chk_e698bdb5b1cb9cbf39e2",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3398,7 +3398,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3416,7 +3416,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3435,11 +3435,11 @@
             ]
         },
         {
-            "record_id": "chk_2da27e7006b10ebbb503",
+            "record_id": "chk_a2cfa5f73d6f92e11403",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3457,7 +3457,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3475,7 +3475,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3494,11 +3494,11 @@
             ]
         },
         {
-            "record_id": "chk_3c83a1becc1a981f26f1",
+            "record_id": "chk_551b68f771731b448daa",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3516,7 +3516,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3534,7 +3534,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3553,11 +3553,11 @@
             ]
         },
         {
-            "record_id": "chk_a09f1bdb0403ecb1903b",
+            "record_id": "chk_9216151f19fd89f213f9",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3575,7 +3575,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3593,7 +3593,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3612,11 +3612,11 @@
             ]
         },
         {
-            "record_id": "chk_e84712882bf2d5457d9e",
+            "record_id": "chk_6047045d0ed0b9f02e83",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3634,7 +3634,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3652,7 +3652,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3671,11 +3671,11 @@
             ]
         },
         {
-            "record_id": "chk_c47921a6612ab70a10fc",
+            "record_id": "chk_cc67a79a671109b7444a",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3693,7 +3693,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3711,7 +3711,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3730,11 +3730,11 @@
             ]
         },
         {
-            "record_id": "chk_571ba37b03947b3286a3",
+            "record_id": "chk_3617fa3e7f8f4039d9e6",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3752,7 +3752,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3770,7 +3770,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3789,11 +3789,11 @@
             ]
         },
         {
-            "record_id": "chk_f81fbbc016c066996259",
+            "record_id": "chk_fa7acbc911bc36e92e0e",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3811,7 +3811,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3829,7 +3829,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3848,11 +3848,11 @@
             ]
         },
         {
-            "record_id": "chk_b93262942cbf5981deee",
+            "record_id": "chk_a2e2fd096c62578fc556",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3870,7 +3870,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3888,7 +3888,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3907,11 +3907,11 @@
             ]
         },
         {
-            "record_id": "chk_68f8eed3511b464740b2",
+            "record_id": "chk_675d81b4d9ce97e9c345",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3929,7 +3929,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -3947,7 +3947,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -3966,11 +3966,11 @@
             ]
         },
         {
-            "record_id": "chk_c8a61c25f57801a5bc89",
+            "record_id": "chk_2b7e1866ce5078a69a47",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -3988,7 +3988,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4006,7 +4006,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4025,11 +4025,11 @@
             ]
         },
         {
-            "record_id": "chk_3e18c169970223509cb0",
+            "record_id": "chk_366f75e4bd7f73c51130",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4047,7 +4047,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4065,7 +4065,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4084,11 +4084,11 @@
             ]
         },
         {
-            "record_id": "chk_993b32b24409c79fcf3b",
+            "record_id": "chk_123974b74a62d332d6ac",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4106,7 +4106,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4124,7 +4124,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4143,11 +4143,11 @@
             ]
         },
         {
-            "record_id": "chk_4be9ee3f6bffb40172fb",
+            "record_id": "chk_889b81c23cc73c4f9cc3",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4165,7 +4165,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4183,7 +4183,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4202,11 +4202,11 @@
             ]
         },
         {
-            "record_id": "chk_175fa37205f183b8f068",
+            "record_id": "chk_19428e5654785df4e4a3",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4224,7 +4224,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4242,7 +4242,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4261,11 +4261,11 @@
             ]
         },
         {
-            "record_id": "chk_9c79f807a7debe4c65ee",
+            "record_id": "chk_5d1540ea830ecb46b6dd",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4283,7 +4283,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4301,7 +4301,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4320,11 +4320,11 @@
             ]
         },
         {
-            "record_id": "chk_d4ef0283993ee3ddc359",
+            "record_id": "chk_34712e358654cf7ca7ef",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4342,7 +4342,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4360,7 +4360,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4379,11 +4379,11 @@
             ]
         },
         {
-            "record_id": "chk_dd3b7b654c0d4cdc70c1",
+            "record_id": "chk_57c21237ea38017df18a",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4401,7 +4401,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4419,7 +4419,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4438,11 +4438,11 @@
             ]
         },
         {
-            "record_id": "chk_dc6df6da628b57518a86",
+            "record_id": "chk_1424500bf187ae3901a1",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4460,7 +4460,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4478,7 +4478,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4497,11 +4497,11 @@
             ]
         },
         {
-            "record_id": "chk_ad8aedd1366955533cfb",
+            "record_id": "chk_c10c75088059c6d5eed4",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4519,7 +4519,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4537,7 +4537,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4556,11 +4556,11 @@
             ]
         },
         {
-            "record_id": "chk_99819cf44f9f8046a6ba",
+            "record_id": "chk_b31c24849454ce429ed9",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4578,7 +4578,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4596,7 +4596,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4615,11 +4615,11 @@
             ]
         },
         {
-            "record_id": "chk_ee52ea748a7e95027c14",
+            "record_id": "chk_00a761661afcb83fa347",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4637,7 +4637,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4655,7 +4655,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4674,11 +4674,11 @@
             ]
         },
         {
-            "record_id": "chk_7ead2d9f9cb427fa8044",
+            "record_id": "chk_c21af0091fb5f0736816",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4696,7 +4696,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4714,7 +4714,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4733,11 +4733,11 @@
             ]
         },
         {
-            "record_id": "chk_84f8d50dca6d79b281b2",
+            "record_id": "chk_1c3e7ca77824cf79cc59",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4755,7 +4755,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4773,7 +4773,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4792,11 +4792,11 @@
             ]
         },
         {
-            "record_id": "chk_970606f764e040be3eaf",
+            "record_id": "chk_fc52055f98ba9f859ba1",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4814,7 +4814,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4832,7 +4832,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4851,11 +4851,11 @@
             ]
         },
         {
-            "record_id": "chk_784fcd6585b07f605fac",
+            "record_id": "chk_771281f552fbaec7524d",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4873,7 +4873,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4891,7 +4891,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4910,11 +4910,11 @@
             ]
         },
         {
-            "record_id": "chk_5bc2e533435685a01156",
+            "record_id": "chk_a8346c459a00ec80d738",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4932,7 +4932,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -4950,7 +4950,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -4969,11 +4969,11 @@
             ]
         },
         {
-            "record_id": "chk_cfb4d4f67a15a0a14e8b",
+            "record_id": "chk_e534198819bcdab30c46",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -4991,7 +4991,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5009,7 +5009,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5028,11 +5028,11 @@
             ]
         },
         {
-            "record_id": "chk_ca37e66857a6937d784c",
+            "record_id": "chk_153b5047809dd8219efe",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5050,7 +5050,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5068,7 +5068,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5087,11 +5087,11 @@
             ]
         },
         {
-            "record_id": "chk_49fe1b02b58dda491850",
+            "record_id": "chk_1ece6a68086b78f9d58e",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5109,7 +5109,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5127,7 +5127,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5146,11 +5146,11 @@
             ]
         },
         {
-            "record_id": "chk_e9109b436ca6f24b0d9e",
+            "record_id": "chk_dcb36a4a3b44aac55e38",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5168,7 +5168,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5186,7 +5186,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5205,11 +5205,11 @@
             ]
         },
         {
-            "record_id": "chk_912c1fd75f7b4f48bcce",
+            "record_id": "chk_d9a9c9df312f3495cd62",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5227,7 +5227,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5245,7 +5245,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5264,11 +5264,11 @@
             ]
         },
         {
-            "record_id": "chk_2b225a6ab14232f9dd15",
+            "record_id": "chk_2d96eae3fd2fe3fef7ac",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5286,7 +5286,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5304,7 +5304,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5323,11 +5323,11 @@
             ]
         },
         {
-            "record_id": "chk_6e6073ace70f5dfe49f7",
+            "record_id": "chk_57e5512a8d4b6edaca8e",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5345,7 +5345,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5363,7 +5363,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5382,11 +5382,11 @@
             ]
         },
         {
-            "record_id": "chk_43f40a6914cd771686ad",
+            "record_id": "chk_f2c4c916339b1a07a206",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5404,7 +5404,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5422,7 +5422,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5441,11 +5441,11 @@
             ]
         },
         {
-            "record_id": "chk_91a013e7b1eb47a12fe8",
+            "record_id": "chk_3f684beba75cd0d1c2ed",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5463,7 +5463,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5481,7 +5481,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5500,11 +5500,11 @@
             ]
         },
         {
-            "record_id": "chk_7a12a6494fb4791011f1",
+            "record_id": "chk_c73e961fc921e83aff86",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5522,7 +5522,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5540,7 +5540,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5559,11 +5559,11 @@
             ]
         },
         {
-            "record_id": "chk_4370976448028406075c",
+            "record_id": "chk_c2e7d6d56aa80cc50c2f",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5581,7 +5581,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5599,7 +5599,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5618,11 +5618,11 @@
             ]
         },
         {
-            "record_id": "chk_b1e57d5f13e83223c02f",
+            "record_id": "chk_b23440465472fb3a94df",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5640,7 +5640,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5658,7 +5658,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5677,11 +5677,11 @@
             ]
         },
         {
-            "record_id": "chk_906a3c72ddfa28d74a36",
+            "record_id": "chk_e2c723d74d9a72df469c",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5699,7 +5699,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5717,7 +5717,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5736,11 +5736,11 @@
             ]
         },
         {
-            "record_id": "chk_d7d9a86132151aa01d58",
+            "record_id": "chk_078413015c7a77918c70",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5758,7 +5758,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5776,7 +5776,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5795,11 +5795,11 @@
             ]
         },
         {
-            "record_id": "chk_bb14f8d9f81e3f065577",
+            "record_id": "chk_fc5af14636d6d465ae17",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5817,7 +5817,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5835,7 +5835,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5854,11 +5854,11 @@
             ]
         },
         {
-            "record_id": "chk_d3c1b7e92011b9320af0",
+            "record_id": "chk_0f6535ce6046b057c945",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5876,7 +5876,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5894,7 +5894,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5913,11 +5913,11 @@
             ]
         },
         {
-            "record_id": "chk_37ee7396cc957c9ca139",
+            "record_id": "chk_fa9f7c2107399f186ff8",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5935,7 +5935,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -5953,7 +5953,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -5972,11 +5972,11 @@
             ]
         },
         {
-            "record_id": "chk_9d1e4e72a8bd9be53b02",
+            "record_id": "chk_bbea2c2728090f37b0f0",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -5994,7 +5994,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -6012,7 +6012,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -6031,11 +6031,11 @@
             ]
         },
         {
-            "record_id": "chk_01ea368d692b6390c771",
+            "record_id": "chk_bbd7a79fc4a80e018895",
             "record_stage": "evidence",
             "source_index": 0,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -6053,7 +6053,7 @@
             "sources_consulted": [
                 {
                     "citation": "Community Associations Institute (CAI) national guidelines",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 0,
                     "change_effective_date": "2025-01-01"
                 }
@@ -6071,7 +6071,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -6090,11 +6090,11 @@
             ]
         },
         {
-            "record_id": "chk_c5996a5b77254ffd1c73",
+            "record_id": "chk_ebf445c222e259a77b95",
             "record_stage": "evidence",
             "source_index": 1,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -6112,7 +6112,7 @@
             "sources_consulted": [
                 {
                     "citation": "Uniform Common Interest Ownership Act (UCIOA) where adopted",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 1,
                     "change_effective_date": "2025-01-01"
                 }
@@ -6130,7 +6130,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -6149,11 +6149,11 @@
             ]
         },
         {
-            "record_id": "chk_117e4c2842bcd1bbafe1",
+            "record_id": "chk_7e5501164adaa65cc3d9",
             "record_stage": "evidence",
             "source_index": 2,
             "context_key": "",
-            "checked_at": "2026-09-17T12:10:18-07:00",
+            "checked_at": "2026-09-20T14:39:42-07:00",
             "jurisdiction": "us/default",
             "level": "system",
             "entity": {
@@ -6171,7 +6171,7 @@
             "sources_consulted": [
                 {
                     "citation": "General US nonprofit corporate governance",
-                    "consulted_at": "2026-09-17T12:10:18-07:00",
+                    "consulted_at": "2026-09-20T14:39:42-07:00",
                     "source_index": 2,
                     "change_effective_date": "2025-01-01"
                 }
@@ -6189,7 +6189,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-09-17T12:10:18-07:00",
+            "reviewed_at": "2026-09-20T14:39:42-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -6208,5 +6208,5 @@
             ]
         }
     ],
-    "updated_at": "2026-09-17T12:10:18-07:00"
+    "updated_at": "2026-09-20T14:39:42-07:00"
 }

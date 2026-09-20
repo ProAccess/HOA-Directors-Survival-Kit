@@ -18,12 +18,13 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/legal_maint.php';
 
+// SEED_MIN_TERMS / SEED_MAX_TERMS are defined in config.php alongside
+// SOURCE_SEARCH_TERM_BUDGET, which caps how many terms reach the query. These fallbacks
+// only apply when this file is loaded without it.
 if (!defined('SEED_MIN_TERMS')) {
     define('SEED_MIN_TERMS', 4);
 }
 if (!defined('SEED_MAX_TERMS')) {
-    // Was 8, matching an earlier query cap of the same size. The cap is now
-    // SOURCE_SEARCH_TERM_BUDGET and larger, so drafts are no longer squeezed to fit it.
     define('SEED_MAX_TERMS', 12);
 }
 
