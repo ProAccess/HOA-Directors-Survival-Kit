@@ -92,7 +92,7 @@ foreach ($jurisdictionKeys as $jKey) {
 
         $verdict = screenSourceLink($source, $timeout);
         if (!$flags['dry-run']) {
-            applySourceLinkVerdict($sources[$idx], $verdict, $checkedAt);
+            applySourceLinkVerdict($sources[$idx], $verdict, $checkedAt, $jKey, 'system');
         }
 
         $summary[$verdict['status']] = (int)($summary[$verdict['status']] ?? 0) + 1;

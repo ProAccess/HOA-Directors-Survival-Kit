@@ -314,7 +314,7 @@ while (!$stopRequested) {
         continue;
     }
 
-    recordTopicDiscoveryStatus($jKey, $layer, $topicKey, $outcome);
+    recordTopicDiscoveryStatus($jKey, $layer, $topicKey, $outcome, $regimeKey);
     // Falls back to the requested id only when the provider reported nothing.
     if (trim((string)($outcome['model'] ?? '')) === '') {
         $outcome['model'] = (string)$ai_discovery_model;

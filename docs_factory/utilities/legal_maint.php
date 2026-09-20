@@ -2089,7 +2089,7 @@ const SOURCE_LINK_STATUS_RANK = [
  * still display the cited section. Shared by the checkSourceLinks HTTP action and the
  * screen_source_links CLI so the two cannot report different verdicts for the same page.
  *
- * @return array{status:string,detail:string,url:string,hash:string}
+ * @return array{status:string,detail:string,url:string,hash:string,proof:array}
  */
 function screenSourceLink(array $source, int $timeout): array
 {
@@ -2135,7 +2135,25 @@ function screenSourceLink(array $source, int $timeout): array
         }
 
         if ($best === null || SOURCE_LINK_STATUS_RANK[$verdict] < SOURCE_LINK_STATUS_RANK[$best['status']]) {
-            $best = ['status' => $verdict, 'detail' => $detail, 'url' => $url, 'hash' => (string)($check['content_hash'] ?? '')];
+            $best = [
+                'status' => $verdict,
+                'detail' => $detail,
+                'url' => $url,
+                'hash' => (string)($check['content_hash'] ?? ''),
+                // The page had to be fetched to reach this verdict, so the passage that
+                // proves it is already in hand. Discarding it here is what left sources
+                // with no proof on file and an operator being asked to supply it by hand.
+                'proof' => $verdict === 'ok' ? [
+                    'url' => $url,
+                    'content_hash' => (string)($check['content_hash'] ?? ''),
+                    'excerpt' => (string)($check['excerpt'] ?? ''),
+                    'found_sections' => (array)($check['found_sections'] ?? []),
+                    'missing_sections' => (array)($check['missing_sections'] ?? []),
+                    'citation_claimed' => $citation,
+                    'method' => 'page_screening',
+                    'authority_tier' => sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($url, PHP_URL_HOST) ?: '')) ? 'official' : 'secondary',
+                ] : [],
+            ];
         }
         if ($verdict === 'ok') break;
     }
@@ -2150,7 +2168,7 @@ function screenSourceLink(array $source, int $timeout): array
  * computed from page text this screening just proved unavailable or stale is not
  * trustworthy and must be recomputed.
  */
-function applySourceLinkVerdict(array &$source, array $verdict, string $checkedAt): void
+function applySourceLinkVerdict(array &$source, array $verdict, string $checkedAt, string $jKey, string $layer = 'system'): void
 {
     $source['link_status'] = $verdict['status'];
     $source['link_status_detail'] = $verdict['detail'];
@@ -2160,6 +2178,47 @@ function applySourceLinkVerdict(array &$source, array $verdict, string $checkedA
     if ($verdict['status'] !== 'ok') {
         unset($source['last_verified']);
         unset($source['last_verified_method']);
+        return;
+    }
+
+    recordScreenedSourceProof($source, (array)($verdict['proof'] ?? []), $jKey, $layer, $checkedAt);
+}
+
+/**
+ * Keeps the passage a successful screening just read, for topics that have no proof on file.
+ *
+ * Measured 2026-09-20: all 28 sources across the estate reporting "no record was kept" had
+ * screened 'ok', meaning the page had been read and the passage thrown away. Asking a person
+ * to supply by hand what the machine already held was the defect, not the missing record.
+ *
+ * Only where proof is ABSENT. An existing block is the baseline a change is measured against,
+ * so overwriting it with today's text would silently re-baseline a page that has moved.
+ * Topics with no discovery entry are skipped too: inventing one would make this source look
+ * searched for a subject no search ever covered.
+ */
+function recordScreenedSourceProof(array &$source, array $proof, string $jKey, string $layer, string $recordedAt): void
+{
+    if ($jKey === '' || trim((string)($proof['excerpt'] ?? '')) === '') return;
+
+    $topicDiscovery = is_array($source['topic_discovery'] ?? null) ? $source['topic_discovery'] : [];
+    $recorded = false;
+    foreach ($topicDiscovery as $topicKey => $entry) {
+        if (!is_array($entry) || !empty($entry['verification'])) continue;
+        $topicDiscovery[$topicKey]['verification'] = buildSourceVerificationRecord(
+            $jKey,
+            $layer,
+            $proof,
+            (string)($proof['url'] ?? ''),
+            (string)($source['citation'] ?? ''),
+            $recordedAt
+        );
+        $recorded = true;
+    }
+    if (!$recorded) return;
+
+    $source['topic_discovery'] = $topicDiscovery;
+    if (trim((string)($source['content_hash'] ?? '')) === '' && (string)($proof['content_hash'] ?? '') !== '') {
+        $source['content_hash'] = (string)$proof['content_hash'];
     }
 }
 
@@ -2218,8 +2277,13 @@ function throttleHostRequest(string $host, float $minIntervalSecs = 0.4): float
  * the next run pays to rediscover it. `recheck_after` keeps a settled negative
  * ("no authority governs this topic here") from being re-searched every cycle, while
  * transient failures come back up for retry quickly.
+ *
+ * `acts_searched` accumulates and is never reset, because it answers a different question
+ * from the rest of the record: not "what did the last attempt find" but "has this act ever
+ * been looked in at all". Without it an act nobody has searched is indistinguishable from
+ * one searched to exhaustion, and the source check reported both as a fault.
  */
-function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKey, array $outcome): bool
+function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKey, array $outcome, string $regimeKey = ''): bool
 {
     $rules = loadRulesJson($jKey, $layer);
     if (empty($rules) || !is_array($rules)) {
@@ -2240,6 +2304,13 @@ function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKe
     $statuses = is_array($rules['topic_status'] ?? null) ? $rules['topic_status'] : [];
     $previous = is_array($statuses[$topicKey] ?? null) ? $statuses[$topicKey] : [];
 
+    $regimeKey = trim($regimeKey);
+    $actsSearched = array_values(array_unique(array_filter(array_merge(
+        array_map('strval', (array)($previous['acts_searched'] ?? [])),
+        [$regimeKey]
+    ))));
+    sort($actsSearched);
+
     $statuses[$topicKey] = [
         'status' => (string)($outcome['status'] ?? ''),
         'reason_code' => $reasonCode,
@@ -2248,6 +2319,9 @@ function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKe
         'authority_tier' => (string)($outcome['authority_tier'] ?? ''),
         'fallback_recommendation' => (string)($outcome['fallback_recommendation'] ?? ''),
         'candidates_tried' => count((array)($outcome['candidates_tried'] ?? [])),
+        // Which act this attempt searched; empty means the search was not act-qualified.
+        'regime' => $regimeKey,
+        'acts_searched' => $actsSearched,
         'checked_at' => date('c', $now),
         'recheck_after' => date('c', $now + ($retryDays * 86400)),
         'attempts' => (int)($previous['attempts'] ?? 0) + 1,
@@ -2758,6 +2832,37 @@ function loadSourceEvidence(string $jKey, string $layer, string $contentHash): s
     return ($path !== '' && is_file($path)) ? (string)@file_get_contents($path) : '';
 }
 
+/**
+ * The proof block kept against a topic: what was found on the page when the source was
+ * accepted, plus the sections observed, so a later check can tell whether the text moved.
+ *
+ * Shared by admission and by page screening. Two copies of this shape would drift, and
+ * change detection compares one against the other.
+ */
+function buildSourceVerificationRecord(string $jKey, string $layer, array $verification, string $fallbackUrl, string $fallbackCitation, string $recordedAt): array
+{
+    $excerpt = (string)($verification['excerpt'] ?? '');
+    $contentHash = trim((string)($verification['content_hash'] ?? ''));
+    if ($contentHash !== '' && $excerpt !== '') {
+        storeSourceEvidence($jKey, $layer, $contentHash, $excerpt);
+    }
+
+    return [
+        'verified_at' => $recordedAt,
+        'verified_url' => (string)($verification['url'] ?? $fallbackUrl),
+        'method' => (string)($verification['method'] ?? 'section_containment'),
+        // 'official' = government/legislative site; 'secondary' = commercial or
+        // academic publisher accepted only because no official page proved out.
+        'authority_tier' => (string)($verification['authority_tier'] ?? 'official'),
+        'citation_claimed' => (string)($verification['citation_claimed'] ?? $fallbackCitation),
+        'sections_observed' => array_values((array)($verification['found_sections'] ?? [])),
+        'sections_not_on_page' => array_values((array)($verification['missing_sections'] ?? [])),
+        'page_age' => (string)($verification['page_age'] ?? ''),
+        'excerpt_chars' => mb_strlen($excerpt),
+        'excerpt_opening' => mb_substr(trim((string)preg_replace('/\s+/', ' ', $excerpt)), 0, 400),
+    ];
+}
+
 function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposal, array $assessment, string $topicKey, array $verification = [], string $regimeKey = ''): array
 {
     $rules = loadRulesJson($jKey, $layer);
@@ -2801,27 +2906,15 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
     // a hash for annual change detection, and the model's claimed citation alongside
     // the sections the page itself declares (their disagreement is a quality signal).
     $contentHash = trim((string)($verification['content_hash'] ?? ''));
-    $provenance = [];
     if (!empty($verification)) {
-        $excerpt = (string)($verification['excerpt'] ?? '');
-        if ($contentHash !== '' && $excerpt !== '') {
-            storeSourceEvidence($jKey, $layer, $contentHash, $excerpt);
-        }
-        $provenance = [
-            'verified_at' => $now,
-            'verified_url' => (string)($verification['url'] ?? $assessment['url']),
-            'method' => (string)($verification['method'] ?? 'section_containment'),
-            // 'official' = government/legislative site; 'secondary' = commercial or
-            // academic publisher accepted only because no official page proved out.
-            'authority_tier' => (string)($verification['authority_tier'] ?? 'official'),
-            'citation_claimed' => (string)($verification['citation_claimed'] ?? $assessment['citation']),
-            'sections_observed' => array_values((array)($verification['found_sections'] ?? [])),
-            'sections_not_on_page' => array_values((array)($verification['missing_sections'] ?? [])),
-            'page_age' => (string)($verification['page_age'] ?? ''),
-            'excerpt_chars' => mb_strlen($excerpt),
-            'excerpt_opening' => mb_substr(trim((string)preg_replace('/\s+/', ' ', $excerpt)), 0, 400),
-        ];
-        $topicEntry['verification'] = $provenance;
+        $topicEntry['verification'] = buildSourceVerificationRecord(
+            $jKey,
+            $layer,
+            $verification,
+            (string)$assessment['url'],
+            (string)$assessment['citation'],
+            $now
+        );
     }
 
     foreach ($sources as $index => $source) {
@@ -11394,7 +11487,7 @@ switch ($action) {
                 if ($onlyIndexes !== null && !in_array((int)$idx, $onlyIndexes, true)) continue;
 
                 $best = screenSourceLink($source, $timeout);
-                applySourceLinkVerdict($sources[$idx], $best, $checkedAt);
+                applySourceLinkVerdict($sources[$idx], $best, $checkedAt, $jKey, $layer);
 
                 $summary[$best['status']] = (int)($summary[$best['status']] ?? 0) + 1;
                 $results[] = ['index' => $idx, 'status' => $best['status'], 'detail' => $best['detail'], 'url' => $best['url']];
@@ -12016,7 +12109,7 @@ switch ($action) {
 
                         // Recorded for EVERY outcome, so a timeout or an unverifiable
                         // citation survives the run instead of vanishing with the response.
-                        recordTopicDiscoveryStatus($jKey, $layer, $topicLabel, $found);
+                        recordTopicDiscoveryStatus($jKey, $layer, $topicLabel, $found, $regimeKey);
 
                         $outcomes[] = array_merge($baseOutcome, $found);
                         $processed++;

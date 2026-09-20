@@ -217,13 +217,18 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
                 );
             }
 
-            if (empty($entry['verification'])) {
+            // Screening a page now keeps the passage it read (recordScreenedSourceProof()),
+            // so an absent block on a source nobody has screened yet is work not started,
+            // not a defect - and reporting it asked a person to supply what the next free
+            // screening supplies by itself. What remains worth saying is the case where a
+            // page WAS read successfully and still yielded nothing to keep.
+            if (empty($entry['verification']) && $linkStatus === 'ok') {
                 $add(
                     'info',
                     'no_proof_recorded',
                     $topicKey,
-                    'No record was kept of what was found on the page when this source was accepted, so changes to it cannot be detected automatically.',
-                    'Verify this source to record proof for future checks.'
+                    'This source\'s page was read successfully, but no passage from it is on file, so a later change to the wording cannot be detected automatically.',
+                    'Screen this source\'s page again; screening now keeps a passage whenever it can read one.'
                 );
             }
         }
@@ -251,6 +256,10 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
  * them the manufactured dwelling park cooperative act, which genuinely has no provision on
  * most subjects. One statement that an act is wholly uncited is both truer and actionable;
  * thirty-three identical ones bury the two states where a real per-subject gap exists.
+ *
+ * That single statement is split by whether the act has ever been searched, because the two
+ * cases need opposite handling and neither is a fault in the stored sources: unsearched is
+ * work not started, and searched-with-nothing-found is settled and must not be re-offered.
  */
 function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParallel): array
 {
@@ -281,18 +290,47 @@ function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParalle
 
     $findings = [];
     $uncited = array_keys(array_filter($actTotals, static fn($n) => $n === 0));
+    $searchMap = sourceIntegrityActSearchMap($rules);
 
     foreach ($uncited as $regimeKey) {
+        // An act nobody has searched and an act searched to exhaustion look identical from
+        // the source list alone - both simply have no citations - so both used to be
+        // reported as something needing a look. They call for opposite responses, and
+        // telling an operator that unstarted work is a fault in what is on file is the
+        // kind of false alarm that teaches people to ignore the whole report.
+        $searched = count($searchMap[$regimeKey] ?? []);
+        $subjects = count($covered);
+
+        if ($searched === 0) {
+            $findings[] = [
+                'severity' => 'info',
+                'code' => 'act_not_searched_yet',
+                'topic_key' => '',
+                'citation' => '',
+                'url' => '',
+                'detail' => 'Nothing cites the ' . $acts[$regimeKey] . ' because no search has been aimed at it yet. '
+                    . 'Nothing on file is wrong; the work has not been started. Until it is, an association governed by '
+                    . 'that act is shown the other act\'s rule or nothing.',
+                'repair' => 'Search this act on its own when you are ready to spend on it. Each subject searched costs one search.',
+                'source_index' => -1,
+                'acts' => [$acts[$regimeKey]],
+            ];
+            continue;
+        }
+
+        $exhausted = $searched >= $subjects && $subjects > 0;
         $findings[] = [
-            'severity' => 'review',
-            'code' => 'act_uncited',
+            'severity' => 'info',
+            'code' => 'act_searched_nothing_found',
             'topic_key' => '',
             'citation' => '',
             'url' => '',
-            'detail' => 'No source anywhere for this state cites the ' . $acts[$regimeKey]
-                . ', although it is recorded as one of the acts governing associations here. '
-                . count($covered) . ' subject(s) currently answer only from the other act(s).',
-            'repair' => 'Search this act specifically, or record that it contains no provision on these subjects.',
+            'detail' => $searched . ' subject(s) have already been searched against the ' . $acts[$regimeKey]
+                . ' and none produced a citable provision'
+                . ($exhausted ? ', which covers every subject on file. This is settled, not outstanding.' : '.'),
+            'repair' => $exhausted
+                ? 'No action. Search again only if the act itself has been amended since then.'
+                : 'Search the remaining ' . max(0, $subjects - $searched) . ' subject(s) against this act if you want full coverage.',
             'source_index' => -1,
             'acts' => [$acts[$regimeKey]],
         ];
@@ -303,22 +341,72 @@ function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParalle
         $missing = array_diff_key(array_diff_key($acts, $present), array_flip($uncited));
         if (!$missing) continue;
 
+        // Same test as the uncited acts above, asked per subject. There is no state in
+        // which this is a fault in the stored sources: the missing act has either never
+        // been searched for this subject, or was searched and held nothing. Reporting it
+        // as "someone should look at this" put 53 such lines in front of the operator
+        // with no defect behind any of them.
+        $unsearched = [];
+        foreach ($missing as $actKey => $label) {
+            if (!isset($searchMap[$actKey][$topicKey])) $unsearched[$actKey] = $label;
+        }
+
         $findings[] = [
-            'severity' => 'review',
-            'code' => 'act_coverage_gap',
+            'severity' => 'info',
+            'code' => $unsearched ? 'subject_act_not_searched_yet' : 'subject_act_searched_nothing_found',
             'topic_key' => (string)$topicKey,
             'citation' => '',
             'url' => '',
             'detail' => 'This subject has authority from ' . implode(' and ', array_map(static fn($k) => $acts[$k], array_keys($present)))
-                . ', but none from ' . implode(' or ', array_values($missing))
-                . '. An association governed by the missing act would be shown another act\'s rule or nothing.',
-            'repair' => 'Search this subject in the missing act only, or record that the act contains no provision on it.',
+                . ', but none from ' . implode(' or ', array_values($missing)) . '. '
+                . ($unsearched
+                    ? 'No search has been aimed at ' . implode(' or ', array_values($unsearched)) . ' for this subject yet, so an association governed by it is shown the other act\'s rule or nothing.'
+                    : 'That act was already searched for this subject and held no provision, so the other act\'s rule is the best answer available.'),
+            'repair' => $unsearched
+                ? 'Search this subject in the missing act when you are ready to spend on it.'
+                : 'No action. Search again only if the act itself has been amended since then.',
             'source_index' => -1,
             'acts' => array_values($missing),
         ];
     }
 
     return $findings;
+}
+
+/**
+ * Which subjects have ever been searched against each act, whatever the outcome.
+ *
+ * Read from both places an act-qualified attempt leaves a trace: `topic_status.acts_searched`
+ * (recorded for every outcome, including the ones that found nothing) and the `regime` on an
+ * admitted source (recorded when the attempt succeeded). A search that returns nothing writes
+ * only the first, which is exactly the case this has to see.
+ *
+ * @return array<string,array<string,bool>> act key => subject key => true
+ */
+function sourceIntegrityActSearchMap(array $rules): array
+{
+    $map = [];
+    $note = static function (string $act, string $topicKey) use (&$map): void {
+        if ($act === '' || $topicKey === '') return;
+        $map[$act][$topicKey] = true;
+    };
+
+    foreach ((array)($rules['topic_status'] ?? []) as $topicKey => $entry) {
+        if (!is_array($entry)) continue;
+        foreach ((array)($entry['acts_searched'] ?? []) as $act) {
+            $note(trim((string)$act), normalizeSourceTopicKey((string)$topicKey));
+        }
+    }
+
+    foreach ((array)($rules['sources'] ?? []) as $source) {
+        if (!is_array($source)) continue;
+        foreach ((array)($source['topic_discovery'] ?? []) as $topicKey => $entry) {
+            if (!is_array($entry)) continue;
+            $note(trim((string)($entry['regime'] ?? '')), normalizeSourceTopicKey((string)$topicKey));
+        }
+    }
+
+    return $map;
 }
 
 /**
@@ -695,7 +783,13 @@ foreach ($keys as $jKey) {
         $totals[$f['severity']] = ($totals[$f['severity']] ?? 0) + 1;
     }
 
-    printf("\n%s  %d issue(s)\n", (string)$jKey, count($findings));
+    $problems = count(array_filter($findings, static fn($f) => $f['severity'] !== 'info'));
+    printf(
+        "\n%s  %d issue(s)%s\n",
+        (string)$jKey,
+        $problems,
+        count($findings) > $problems ? sprintf(', %d note(s)', count($findings) - $problems) : ''
+    );
     if (!$findings) {
         echo "   Nothing to report.\n";
         continue;
@@ -708,7 +802,9 @@ foreach ($keys as $jKey) {
 
     foreach ($grouped as $code => $group) {
         $first = $group[0];
-        printf("   %-28s %d source(s) — %s\n", $code, count($group), sourceIntegritySeverityLabel($first['severity']));
+        // A finding with no source_index describes the jurisdiction, not a source record.
+        $unit = (int)($first['source_index'] ?? -1) >= 0 ? 'source(s)' : 'finding(s)';
+        printf("   %-28s %d %s — %s\n", $code, count($group), $unit, sourceIntegritySeverityLabel($first['severity']));
         printf("      %s\n", $first['detail']);
         printf("      What to do: %s\n", $first['repair']);
         foreach (array_slice($group, 0, 3) as $f) {

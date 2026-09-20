@@ -8391,13 +8391,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             groups.forEach(function(g, gi) {
                 const tone = g.severity === 'blocking' ? 'danger' : (g.severity === 'review' ? 'warning' : 'secondary');
                 const groupTopics = Array.isArray(g.topics) ? g.topics : [];
+                // A finding with no source_index describes the state as a whole, not a stored
+                // source, so counting it as "1 source(s)" pointed the operator at a record
+                // that does not exist.
+                const aboutSources = (g.examples || []).some(ex => ex && typeof ex === 'object' && Number.isInteger(ex.source_index) && ex.source_index >= 0);
                 // One source can serve several subjects, so the repair button's count differs
                 // from the source count; saying both here stops that reading as a contradiction.
-                const coverage = (groupTopics.length && groupTopics.length !== (g.count || 0)) ?
+                const coverage = (aboutSources && groupTopics.length && groupTopics.length !== (g.count || 0)) ?
                     ', covering ' + groupTopics.length + ' subject(s)' : '';
                 out += '<div class="border-left pl-2 mb-2" style="border-left-width:3px !important;border-left-color:var(--' + tone + ',#999) !important">' +
                     '<div><span class="badge badge-' + tone + '">' + escapeHtml(g.label || '') + '</span> ' +
-                    '<strong>' + (g.count || 0) + ' source(s)' + coverage + '</strong></div>' +
+                    '<strong>' + (g.count || 0) + (aboutSources ? ' source(s)' : ' finding(s)') + coverage + '</strong></div>' +
                     '<div class="text-muted">' + escapeHtml(g.detail || '') + '</div>' +
                     '<div><em>What to do:</em> ' + escapeHtml(g.repair || '') + '</div>';
                 (g.examples || []).forEach(function(ex) {
@@ -11662,8 +11666,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             signal: run.controller.signal
                         });
                         const counts = r.counts || {};
-                        const found = (counts.blocking || 0) + (counts.review || 0) + (counts.info || 0);
-                        parts.push(found ? (found + ' integrity issue(s)') : 'integrity ok');
+                        // Informational notes are not issues; counting them here reported a
+                        // state as having problems when every finding said "no action needed".
+                        const found = (counts.blocking || 0) + (counts.review || 0);
+                        const noted = counts.info || 0;
+                        parts.push(found ? (found + ' integrity issue(s)') : ('integrity ok' + (noted ? ' (' + noted + ' noted)' : '')));
                     }
 
                     if (checks.links) {
