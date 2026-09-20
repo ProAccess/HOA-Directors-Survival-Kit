@@ -8527,12 +8527,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             let replaced = 0;
             let unchanged = 0;
             let rejectedCount = 0;
+            // Each pass returns its own explanation of what it found. Discarding them was why a
+            // finished run looked identical to one that never started: the counts alone cannot
+            // say whether nothing was found, nothing was needed, or the search could not run.
+            const outcomes = [];
+            const startedAt = Date.now();
             try {
                 for (let i = 0; i < topics.length; i++) {
-                    if (status) {
-                        status.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Searching ' +
-                            (i + 1) + ' of ' + topics.length + ': ' + escapeHtml(_srcTruncate(String(topics[i]), 46));
-                    }
+                    _srcRenderRepairProgress(status, {
+                        index: i,
+                        total: topics.length,
+                        topic: String(topics[i]),
+                        place: place,
+                        passes: passes,
+                        replaced: replaced,
+                        rejected: rejectedCount,
+                        startedAt: startedAt,
+                    });
                     try {
                         const r = await call('sourceIntegrityRepair', {
                             jurisdiction: jKey,
@@ -8542,20 +8553,147 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         if (r && r.repaired) replaced++;
                         else unchanged++;
                         rejectedCount += Array.isArray(r && r.rejected) ? r.rejected.length : 0;
+                        outcomes.push({
+                            topic: String(topics[i]),
+                            repaired: !!(r && r.repaired),
+                            added: Array.isArray(r && r.added) ? r.added : [],
+                            rejected: Array.isArray(r && r.rejected) ? r.rejected : [],
+                            detail: String((r && r.detail) || ''),
+                        });
                     } catch (e) {
                         unchanged++;
+                        outcomes.push({
+                            topic: String(topics[i]),
+                            repaired: false,
+                            added: [],
+                            rejected: [],
+                            detail: _friendlyActionError('source_save', e && e.message ? e.message : String(e)),
+                        });
                     }
                 }
-                if (status) {
-                    status.innerHTML = escapeHtml(replaced + ' replaced, ' + unchanged + ' left as they were' +
-                            (rejectedCount ? ', ' + rejectedCount + ' source(s) rejected as unvalidated' : '') + '.') +
-                        ' <a href="#" onclick="_runSourceIntegrityCheck(\'' + jKey + '\');return false;">Check again</a>';
-                }
+                _srcRenderRepairSummary(status, jKey, {
+                    replaced: replaced,
+                    unchanged: unchanged,
+                    rejected: rejectedCount,
+                    outcomes: outcomes,
+                    place: place,
+                    passes: passes,
+                    code: String((group && group.code) || ''),
+                    seconds: Math.round((Date.now() - startedAt) / 1000),
+                });
                 if (replaced || rejectedCount) await _loadJurisdictionSources(jKey);
             } finally {
                 state.integrityRepairRunning = false;
                 if (btn) btn.disabled = false;
             }
+        }
+
+        /** Progress for a run of paid searches, sized to be noticed while it is happening. */
+        function _srcRenderRepairProgress(status, p) {
+            if (!status) return;
+            const done = p.index;
+            const pct = p.total ? Math.round((done / p.total) * 100) : 0;
+            const elapsed = Math.max(0, Math.round((Date.now() - p.startedAt) / 1000));
+            const perItem = done > 0 ? elapsed / done : 0;
+            const remaining = done > 0 ? Math.round(perItem * (p.total - done)) : 0;
+
+            const tally = [];
+            if (p.replaced) tally.push(p.replaced + ' replaced so far');
+            if (p.rejected) tally.push(p.rejected + ' rejected so far');
+
+            status.className = 'd-block mt-2';
+            status.innerHTML =
+                '<div class="alert alert-info mb-0 py-2 px-3" style="border-left:5px solid #17a2b8">' +
+                '<div class="d-flex align-items-center">' +
+                '<i class="fa fa-spinner fa-spin fa-2x mr-3" style="color:#17a2b8"></i>' +
+                '<div style="flex:1">' +
+                '<div><strong>Searching ' + (done + 1) + ' of ' + p.total + '</strong>' +
+                (p.passes > 1 ? ' <span class="text-muted">· ' + p.passes + ' acts per subject, so about ' +
+                    (p.total * p.passes) + ' searches for ' + escapeHtml(p.place) + '</span>' : '') +
+                '</div>' +
+                '<div style="font-size:0.95em">Now searching: <strong>' + escapeHtml(_srcTruncate(p.topic, 60)) + '</strong></div>' +
+                '<div class="progress mt-1" style="height:8px">' +
+                '<div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width:' + pct + '%"></div>' +
+                '</div>' +
+                '<div class="text-muted mt-1" style="font-size:0.9em">' +
+                elapsed + 's elapsed' +
+                (remaining ? ' · roughly ' + remaining + 's left' : '') +
+                (tally.length ? ' · ' + tally.join(' · ') : '') +
+                ' · leave this tab open' +
+                '</div>' +
+                '</div></div></div>';
+        }
+
+        /**
+         * What the run actually did, including the reasons.
+         *
+         * A repair that confirms nothing is a normal, common result, so it is reported as an
+         * outcome rather than left to look like a failure. The per-subject reasons are grouped
+         * because they repeat: twenty subjects usually share one explanation.
+         */
+        function _srcRenderRepairSummary(status, jKey, s) {
+            if (!status) return;
+
+            const tone = s.replaced ? 'alert-success' : (s.rejected ? 'alert-warning' : 'alert-secondary');
+            const parts = [s.replaced + ' replaced', s.unchanged + ' left as they were'];
+            if (s.rejected) parts.push(s.rejected + ' source(s) rejected as unvalidated');
+
+            const reasons = {};
+            (s.outcomes || []).forEach(function(o) {
+                const key = o.detail || 'No explanation was returned.';
+                (reasons[key] = reasons[key] || []).push(o.topic);
+            });
+
+            let body = '<div class="alert ' + tone + ' mb-0 py-2 px-3">' +
+                '<div><strong>Repair finished.</strong> ' + escapeHtml(parts.join(', ')) + '.' +
+                ' <span class="text-muted">(' + s.seconds + 's)</span></div>';
+
+            if (!s.replaced && !s.rejected) {
+                body += '<div class="mt-1" style="font-size:0.95em">Nothing was changed. That usually means no replacement could be confirmed on an official page, ' +
+                    'so the sources already on file were kept rather than swapped for something unverified.</div>';
+            }
+
+            // This count does not fall when the repair succeeds, and an operator who is not
+            // told that will keep paying for the same run. The finding belongs to the ORIGINAL
+            // record, which a repair deliberately leaves in place; a newly added source carries
+            // its act, but the older one still does not, so it keeps reporting.
+            if (s.code === 'act_not_recorded') {
+                body += '<div class="mt-2" style="font-size:0.95em"><strong>Expect this count to stay the same.</strong> ' +
+                    'It counts the original records, which are kept on file rather than replaced. ' +
+                    'Any source added above is recorded against its act; the earlier record still is not, and it keeps reporting until someone reviews or rejects it. ' +
+                    'Running this again will not lower the number.</div>';
+            }
+
+            body += '<details class="mt-2"><summary style="cursor:pointer">Why, subject by subject</summary><div class="mt-1 pl-2" style="border-left:3px solid rgba(0,0,0,.15)">';
+            Object.keys(reasons).forEach(function(reason) {
+                const list = reasons[reason];
+                body += '<div class="mb-2"><div><strong>' + list.length + ' subject(s)</strong></div>' +
+                    '<div style="font-size:0.95em">' + escapeHtml(reason) + '</div>' +
+                    '<div class="text-muted" style="font-size:0.9em">' +
+                    escapeHtml(list.slice(0, 8).join(', ')) + (list.length > 8 ? ', …' : '') + '</div></div>';
+            });
+            body += '</div></details>';
+
+            const added = [];
+            (s.outcomes || []).forEach(function(o) {
+                (o.added || []).forEach(function(c) {
+                    if (c) added.push(c);
+                });
+            });
+            if (added.length) {
+                body += '<div class="mt-2"><strong>Sources added:</strong><div style="font-size:0.95em">' +
+                    added.slice(0, 12).map(function(c) {
+                        return '• ' + escapeHtml(String(c));
+                    }).join('<br>') +
+                    (added.length > 12 ? '<br><span class="text-muted">…and ' + (added.length - 12) + ' more</span>' : '') +
+                    '</div></div>';
+            }
+
+            body += '<div class="mt-2"><a href="#" onclick="_runSourceIntegrityCheck(\'' + jKey + '\');return false;">Check saved sources again</a></div>' +
+                '</div>';
+
+            status.className = 'd-block mt-2';
+            status.innerHTML = body;
         }
 
         // Free first, paid only on a second press. Re-reading the proof already on file costs
