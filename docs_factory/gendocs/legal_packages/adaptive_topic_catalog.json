@@ -136,6 +136,13 @@
                 "fiduciary": "California Corporations Code director duties and standard of care"
             }
         },
+        "_comment_us_ut": "Without an entry here Utah fell back to defaults.statutory_framing, 'homeowners association common interest community statute'. The condominium pass then carried two contradictory instructions at once: a qualifier naming the Utah Condominium Ownership Act, and a framing naming homeowners association law. Naming Title 57 covers both chapters without narrowing to either.",
+        "us/ut": {
+            "default": "Utah Code Title 57 community association and condominium ownership statutes",
+            "categories": {
+                "fiduciary": "Utah Revised Nonprofit Corporation Act director duties"
+            }
+        },
         "us/fl": {
             "topic_variants": {
                 "architectural/approval_authority": {
@@ -284,6 +291,8 @@
                 "architectural control",
                 "architectural review committee",
                 "design guidelines",
+                "design criteria",
+                "approval of plans",
                 "prior written approval",
                 "exterior modification",
                 "improvement to a unit",
@@ -697,6 +706,9 @@
         "reserves/funding_standard": {
             "search_terms_reference": [
                 "minimum annual reserve contribution",
+                "reserve fund",
+                "reserve account",
+                "funding plan",
                 "waiver of reserve funding by vote of the members",
                 "baseline funding",
                 "threshold funding",
@@ -710,6 +722,8 @@
         "reserves/study_requirement": {
             "search_terms_reference": [
                 "structural integrity reserve study",
+                "reserve analysis",
+                "reserve study",
                 "conducted at least once every three years",
                 "qualifications of the person preparing the study",
                 "identification of common element components",
@@ -750,6 +764,7 @@
             "search_terms_reference": [
                 "without a physical location",
                 "deemed present in person",
+                "electronic means",
                 "concurrently hear one another",
                 "hybrid meeting",
                 "designated electronic platform",
