@@ -384,6 +384,7 @@
                 "publication-ready prose suitable for direct insertion"
             ],
             "search_terms_reference": [
+                "mutual benefit corporation",
                 "articles of incorporation shall",
                 "nonstock corporation",
                 "membership corporation",
@@ -397,6 +398,7 @@
         "corp_structure/governing_hierarchy": {
             "target_length_words_max": 100,
             "search_terms_reference": [
+                "order of priority",
                 "void to the extent inconsistent with this chapter",
                 "provisions of this chapter prevail",
                 "declaration, bylaws, and rules",
@@ -435,6 +437,8 @@
         },
         "election/ballot_requirements": {
             "search_terms_reference": [
+                "secret ballot",
+                "double envelope",
                 "written ballot",
                 "voting by absentee ballot",
                 "ballot shall be mailed to each member",
@@ -448,6 +452,7 @@
         },
         "election/candidate_eligibility": {
             "search_terms_reference": [
+                "disqualified from serving",
                 "eligible to serve as a director",
                 "nominee for the board",
                 "self-nomination",
@@ -676,6 +681,8 @@
                 "Meeting topics covered elsewhere."
             ],
             "search_terms_reference": [
+                "right to attend",
+                "right to speak",
                 "meetings shall be open to all members",
                 "reasonable opportunity to be heard",
                 "designated period for owner comment",
@@ -720,6 +727,7 @@
         "reserves/disclosure": [],
         "reserves/funding_standard": {
             "search_terms_reference": [
+                "percent funded",
                 "minimum annual reserve contribution",
                 "reserve fund",
                 "reserve account",
