@@ -892,6 +892,21 @@ function sourceDiscoveryUrlSpecializers(): array
                 return $section !== '' ? ('?section=' . rawurlencode($section)) : '';
             },
         ],
+        // Alaska — akleg.gov statutes viewer. Added 2026-09-20: sources for us/ak were saved
+        // with the bare viewer URL, which strands a reader on an empty shell. The section is
+        // carried in the FRAGMENT: the site's own /scripts/statutes.js reads it with
+        // `askedForSec = window.location.hash.substring(1)` (verified against the live file),
+        // so "#34.08.590" is a real deep link even though no server ever sees it. See
+        // sourceContentFetchers() for how screening reads the same sections server-side.
+        [
+            'jurisdiction' => 'us/ak',
+            'host' => 'www.akleg.gov',
+            'path' => '/basis/statutes.asp',
+            'build' => static function (string $citation): string {
+                $section = sourceExtractPrimarySectionToken($citation);
+                return $section !== '' ? ('#' . $section) : '';
+            },
+        ],
     ];
 }
 
@@ -6169,13 +6184,27 @@ function fetchAlabamaCodeOfAlabamaSectionText(string $displayId): string
 }
 
 /**
- * Alaska Statutes viewer's own AJAX call (statutes.asp?type=xRef&sec=), reverse-engineered
- * from /scripts/statutes.js. Returns the requested section's HTML fragment directly, unlike
- * the citation-facing statutes.asp#<section> URL, whose fragment never reaches the server.
+ * Alaska Statutes viewer's own print call (statutes.asp?media=print&secStart=&secEnd=),
+ * reverse-engineered from /scripts/statutes.js fetchData(). This is the call that returns
+ * OPERATIVE TEXT.
+ *
+ * The obvious-looking endpoint, type=xRef&sec=, is what the page uses to fill its
+ * cross-reference panel: it answers with the section heading, a history note and a site
+ * disclaimer, and nothing else. Measured 2026-09-20 on AS 34.08.800: the whole xRef response
+ * was 808 bytes and contained no statutory language, yet screening passed it because the
+ * heading repeats the citation - "Obligation of good faith" even satisfies a keyword check
+ * for "good faith". Every Alaska source verified through that endpoint was verified against
+ * a title. The print call returns the real sentence.
  */
 function fetchAlaskaStatutesSectionText(string $section): string
 {
-    $url = 'https://www.akleg.gov/basis/statutes.asp?type=xRef&sec=' . rawurlencode($section);
+    $section = trim($section);
+    if ($section === '') return '';
+
+    // secStart and secEnd are inclusive; naming the same section for both returns just it.
+    $url = 'https://www.akleg.gov/basis/statutes.asp?media=print'
+        . '&secStart=' . rawurlencode($section)
+        . '&secEnd=' . rawurlencode($section);
     $context = stream_context_create([
         'http' => [
             'method' => 'GET',

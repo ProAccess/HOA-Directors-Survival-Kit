@@ -853,18 +853,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             text-align: left;
         }
 
+        /* THE spinner scale for this page. Four tiers, one place, so "make it bigger" is a
+           single number rather than a hunt for ad-hoc fa-2x/fa-3x sprinkled through markup.
+           Pick by how long the operation runs and how much of the screen it owns:
+             sm  inline in small print          md  inside a button
+             lg  a status line beside text      xl  a paid, multi-minute run */
+        :root {
+            --lp-spin-sm: 1.2;
+            --lp-spin-md: 1.5;
+            --lp-spin-lg: 2.2;
+            --lp-spin-xl: 3.6;
+        }
+
         .fa-spinner.fa-spin {
-            transform: scale(1.2);
+            transform: scale(var(--lp-spin-sm));
             transform-origin: center center;
             display: inline-block;
         }
 
         .verify-spinner.fa-spinner.fa-spin {
-            transform: scale(1.5);
+            transform: scale(var(--lp-spin-md));
         }
 
         .lp-status-spinner.fa-spinner.fa-spin {
-            transform: scale(2.2);
+            transform: scale(var(--lp-spin-lg));
             margin-right: 10px;
             color: #1a5fb4;
         }
@@ -872,8 +884,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         /* For a paid, multi-minute operation specifically - bigger still than the standard
            status spinner, so a slow run reads as "working", not "stuck". */
         .lp-status-spinner-xl.fa-spinner.fa-spin {
-            transform: scale(3.2);
-            margin-right: 16px;
+            transform: scale(var(--lp-spin-xl));
+            margin-right: 18px;
+            margin-left: 4px;
             color: #1a5fb4;
         }
 
@@ -5497,8 +5510,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // acceptable multi-act citation, etc.) never do, so they can't masquerade as a
             // problem just by existing. They're still reachable via Details, never hidden.
             const integrityActionable = Number(integrityCounts.blocking || 0) + Number(integrityCounts.review || 0);
+            // A deferred finding is one with no automated next step - NOT one that stopped
+            // being true. Leaving it out of the badge entirely let a state show a clean bill of
+            // health while three of its sources may cite the wrong body of law, which is the
+            // same dishonesty as crying wolf, pointed the other way.
+            const integrityDeferred = ((integrityResult && integrityResult.deferred_groups) || [])
+                .filter(g => ['blocking', 'review'].includes(String(g && g.severity || '')))
+                .reduce((n, g) => n + Number(g.count || 0), 0);
             const integrityHasDetail = !!integrityResult;
-            const integrityOpenByDefault = integrityActionable > 0;
+            const integrityOpenByDefault = integrityActionable > 0 || integrityDeferred > 0;
             const fullCheckRunning = !!state.fullCheckRunning;
             // Inferred from whichever sub-check is actually in flight rather than a separately
             // tracked counter, so the label can't drift out of sync with what is really running.
@@ -5512,7 +5532,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 'title="Runs all three free checks in sequence — screens each source\'s live page, verifies topic relevance, then checks the stored records for structural problems — and ends with one clear result. No cost, no AI, nothing changed." ' +
                 'onclick="_runFullSourceHealthCheck(\'' + jKey + '\')">' +
                 (fullCheckRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> ' + escapeHtml(fullCheckStepLabel) : '<i class="fa fa-clipboard-list"></i> Check saved sources for problems') + '</button>' +
-                (!fullCheckRunning ? '<span style="font-size:0.82em">' + (integrityResult ? _srcHealthBadge(integrityActionable === 0) : '<span class="text-muted">not checked yet</span>') + '</span>' : '') +
+                (!fullCheckRunning ? '<span style="font-size:0.82em">' + (integrityResult ? _srcHealthBadge(integrityActionable === 0, integrityDeferred) : '<span class="text-muted">not checked yet</span>') + '</span>' : '') +
                 (!fullCheckRunning && integrityHasDetail ? _srcDetailToggleLink('integrity-result-' + safeId, integrityOpenByDefault) : '') +
                 '<span class="text-muted" style="font-size:0.82em">Free to run. Nothing is changed or deleted.</span>' +
                 '</div>' +
@@ -6277,6 +6297,36 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             state.sessionVerifiedSources = {};
             state.sessionVerifiedSourceModes = {};
             await _srcPersist(jKey);
+        }
+
+        // Accepts a detected statutory change from the report itself. Deliberately reuses the
+        // manual-verify path rather than a new "clear the flag" action: accepting new statutory
+        // wording IS a person saying they have read it, and only a manual mark is allowed to do
+        // that - an automated one has read nothing.
+        async function _srcAcceptChangedText(jKey, sourceIndex, btn) {
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Accepting…';
+            }
+            try {
+                await call('markSourceVerified', {
+                    jurisdiction: jKey,
+                    layer: document.getElementById('sourcesLayer').value,
+                    source_index: sourceIndex,
+                    verification_method: 'manual'
+                });
+                _markSessionVerifiedSources(jKey, [sourceIndex], 'manual');
+                await _loadJurisdictionSources(jKey);
+                // Re-runs the free check so the accepted source leaves the list it is sitting in,
+                // rather than lingering until the operator thinks to press the button again.
+                await _runSourceIntegrityCheck(jKey);
+            } catch (e) {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa fa-check"></i> Accept new text';
+                }
+                alert(_friendlyActionError('source_stamp', e.message));
+            }
         }
 
         async function _srcMarkVerified(jKey, i) {
@@ -8309,10 +8359,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // "Healthy" or red "Not Healthy". Informational notes that don't require action (an
         // acceptable citation spanning two acts, a run's timestamp, etc.) are never allowed to
         // compete with that answer — they live behind the "Details" toggle below instead.
-        function _srcHealthBadge(healthy) {
-            return healthy ?
-                '<span class="text-success"><strong>&#10003;</strong> Healthy</span>' :
-                '<span class="text-danger"><strong>&#10007;</strong> Not Healthy</span>';
+        // Three states, not two: "nothing wrong", "something wrong you can act on", and
+        // "something unresolved with no step available". Collapsing the third into either of
+        // the others either nags about the unfixable or claims soundness that is not there.
+        function _srcHealthBadge(healthy, unresolved = 0) {
+            if (!healthy) return '<span class="text-danger"><strong>&#10007;</strong> Not Healthy</span>';
+            if (unresolved > 0) {
+                return '<span class="text-warning" title="' + unresolved + ' finding(s) are still unresolved, but no automated step is available for them right now. Open Details to see them.">' +
+                    '<strong>!</strong> ' + unresolved + ' unresolved</span>';
+            }
+            return '<span class="text-success"><strong>&#10003;</strong> Healthy</span>';
         }
 
         // Shows/hides a details region and flips its caret. Used by every check button so
@@ -8412,13 +8468,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             let out = '<div class="mt-2" style="font-size:0.85em">';
             // Informational groups are not problems and must not be counted as such - doing so
             // reported "3 kinds of problem" for a state whose only real issues were two.
-            const problemKinds = groups.filter(g => String(g.severity || '') !== 'info').length;
+            // A law change is excluded for a different reason: the statute moving is the watch
+            // doing its job, and nothing on file is defective.
+            const problemKinds = groups.filter(g => !['info', 'changed'].includes(String(g.severity || ''))).length;
+            // Counted separately so the headline can say "nothing to fix" without also saying
+            // "nothing is wrong" when something is.
+            const unresolvedKinds = deferredGroups.filter(g => ['blocking', 'review'].includes(String(g.severity || ''))).length;
             out += '<div class="mb-1">' +
                 (problemKinds > 0 ?
                     '<strong>' + problemKinds + ' kind(s) of problem found.</strong> ' :
-                    '<strong class="text-success">\u2713 No problems found in the saved sources.</strong> ') +
+                    (unresolvedKinds > 0 ?
+                        '<strong>No problem has an automated fix available.</strong> ' :
+                        '<strong class="text-success">\u2713 No problems found in the saved sources.</strong> ')) +
                 ((counts.blocking || 0) > 0 ? '<span class="text-danger">' + counts.blocking + ' should not be relied on yet.</span> ' : '') +
                 ((counts.review || 0) > 0 ? '<span class="text-warning">' + counts.review + ' need a look.</span> ' : '') +
+                ((counts.changed || 0) > 0 ? '<span class="text-info">' + counts.changed + ' law change(s) to confirm.</span> ' : '') +
                 ((counts.info || 0) > 0 ? '<span class="text-muted">' + counts.info + ' noted for information.</span>' : '') +
                 '</div>' + rejectedHtml + _srcAutoSettleHtml(result);
 
@@ -8449,19 +8513,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             groups.forEach(function(g, gi) {
-                const tone = g.severity === 'blocking' ? 'danger' : (g.severity === 'review' ? 'warning' : 'secondary');
+                const tone = g.severity === 'blocking' ? 'danger' : (g.severity === 'review' ? 'warning' : (g.severity === 'changed' ? 'info' : 'secondary'));
                 const groupTopics = Array.isArray(g.topics) ? g.topics : [];
                 // A finding with no source_index describes the state as a whole, not a stored
                 // source, so counting it as "1 source(s)" pointed the operator at a record
                 // that does not exist.
                 const aboutSources = (g.examples || []).some(ex => ex && typeof ex === 'object' && Number.isInteger(ex.source_index) && ex.source_index >= 0);
+                // Findings are per SUBJECT, so a source covering three subjects raises three.
+                // Reporting the finding count as a source count overstated how many records
+                // need attention - 9 for 8 on us/ak.
+                const shownCount = aboutSources ? (g.source_count || 0) : (g.count || 0);
                 // One source can serve several subjects, so the repair button's count differs
                 // from the source count; saying both here stops that reading as a contradiction.
-                const coverage = (aboutSources && groupTopics.length && groupTopics.length !== (g.count || 0)) ?
+                const coverage = (aboutSources && groupTopics.length && groupTopics.length !== shownCount) ?
                     ', covering ' + groupTopics.length + ' subject(s)' : '';
                 out += '<div class="border-left pl-2 mb-2" style="border-left-width:3px !important;border-left-color:var(--' + tone + ',#999) !important">' +
                     '<div><span class="badge badge-' + tone + '">' + escapeHtml(g.label || '') + '</span> ' +
-                    '<strong>' + (g.count || 0) + (aboutSources ? ' source(s)' : ' finding(s)') + coverage + '</strong></div>' +
+                    '<strong>' + shownCount + (aboutSources ? ' source(s)' : ' finding(s)') + coverage + '</strong></div>' +
                     '<div class="text-muted">' + escapeHtml(g.detail || '') + '</div>' +
                     '<div><em>What to do:</em> ' + escapeHtml(g.repair || '') + '</div>';
                 (g.examples || []).forEach(function(ex) {
@@ -8472,6 +8540,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             ' <button type="button" class="btn btn-link p-0 align-baseline" style="font-size:1em" ' +
                             'title="Go to this source in the list below and highlight it." ' +
                             'onclick="_srcJumpToSource(\'' + jKey + '\', ' + exIndex + ')">Show me</button>') +
+                        // Stating a remedy without offering it sent the operator hunting through the
+                        // source list for a button this panel could simply provide.
+                        ((g.code === 'source_text_changed' && exIndex !== null) ?
+                            ' <button type="button" class="btn btn-sm btn-outline-info py-0 px-1 ml-1" style="font-size:0.85em" ' +
+                            'title="Record that you have read the current wording and accept it as the passage this source is measured against from now on. This does not change the citation or the link." ' +
+                            'onclick="_srcAcceptChangedText(\'' + jKey + '\', ' + exIndex + ', this)"><i class="fa fa-check"></i> Accept new text</button>' : '') +
                         '</div>';
                 });
                 // Offered before the paid repair below, because it costs nothing and fixes
@@ -8509,11 +8583,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<div class="mt-1 pl-2" style="border-left:3px solid #ced4da">';
                 deferredGroups.forEach(function(g) {
                     const groupTopics = Array.isArray(g.topics) ? g.topics : [];
-                    const coverage = (groupTopics.length && groupTopics.length !== (g.count || 0)) ?
+                    const shownCount = (g.source_count || 0) || (g.count || 0);
+                    const coverage = (groupTopics.length && groupTopics.length !== shownCount) ?
                         ', covering ' + groupTopics.length + ' subject(s)' : '';
                     out += '<div class="mb-2">' +
                         '<div><span class="badge badge-secondary">Not actionable right now</span> ' +
-                        '<strong>' + (g.count || 0) + ' source(s)' + coverage + '</strong></div>' +
+                        '<strong>' + shownCount + ' source(s)' + coverage + '</strong></div>' +
                         '<div>' + escapeHtml(g.detail || '') + '</div>' +
                         '<div><em>Why nothing is offered:</em> ' + escapeHtml(g.repair || '') + '</div>';
                     (g.examples || []).forEach(function(ex) {
@@ -8690,7 +8765,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             status.innerHTML =
                 '<div class="alert alert-info mb-0 py-2 px-3" style="border-left:5px solid #17a2b8">' +
                 '<div class="d-flex align-items-center">' +
-                '<i class="fa fa-spinner fa-spin fa-2x mr-3" style="color:#17a2b8"></i>' +
+                '<i class="fa fa-spinner fa-spin lp-status-spinner-xl" style="color:#17a2b8"></i>' +
                 '<div style="flex:1">' +
                 '<div><strong>Searching ' + (done + 1) + ' of ' + p.total + '</strong>' +
                 (p.passes > 1 ? ' <span class="text-muted">· ' + p.passes + ' acts per subject, so about ' +

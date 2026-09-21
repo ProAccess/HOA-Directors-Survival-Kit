@@ -417,15 +417,15 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
             $change = (array)($entry['verification']['change'] ?? []);
             if ($change) {
                 $add(
-                    'review',
+                    'changed',
                     'source_text_changed',
                     $topicKey,
-                    'The cited section no longer reads as it did when this source was accepted ('
+                    'The law itself has moved on: this section reads differently now than when the source was accepted ('
                         . (int)($change['words_added'] ?? 0) . ' word(s) added, '
-                        . (int)($change['words_removed'] ?? 0) . ' removed, first seen '
+                        . (int)($change['words_removed'] ?? 0) . ' removed, first noticed '
                         . substr((string)($change['detected_at'] ?? ''), 0, 10)
-                        . '). Guidance drawn from it may now be out of date.',
-                    'Read the current section and compare it with the recorded passage. Marking this source reviewed accepts the new text as the baseline.'
+                        . '). Nothing here is broken - this is the watch working - but guidance written against the old wording may need revisiting.',
+                    'Read the current section, then accept it as the new baseline. Until you do, this stays listed so the change is not silently forgotten.'
                 );
             }
         }
@@ -647,7 +647,10 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
     // sentence repeated once per affected source.
     $groups = [];
     $deferredGroups = [];
-    $counts = ['blocking' => 0, 'review' => 0, 'info' => 0];
+    // 'changed' is deliberately not folded in with the defect tallies: an upstream amendment
+    // is the watch succeeding, not a fault in anything stored, and counting it as a problem
+    // taught the operator that a working alarm means something is wrong.
+    $counts = ['blocking' => 0, 'review' => 0, 'changed' => 0, 'info' => 0];
     foreach ($findings as $f) {
         $code = (string)$f['code'];
         // Only findings a search could actually repair get the confirm-acts
@@ -667,6 +670,7 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
                     'repairable' => false,
                     'topics' => [],
                     'count' => 0,
+                    'source_indexes' => [],
                     'examples' => [],
                 ];
             }
@@ -684,6 +688,7 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
                     'repairable' => $canRepair && in_array($code, sourceIntegrityRepairableCodes(), true),
                     'topics' => [],
                     'count' => 0,
+                    'source_indexes' => [],
                     'examples' => [],
                 ];
             }
@@ -694,7 +699,23 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
             if (!in_array($t, $bucket['topics'], true)) $bucket['topics'][] = $t;
         }
         $bucket['count']++;
-        if (count($bucket['examples']) < 5) {
+
+        // One source covering several subjects produces one finding EACH, so the raw count
+        // answers "how many findings", not "how many sources" - the UI said "9 source(s)"
+        // for 8. Tracked separately rather than derived, because a state-level finding has no
+        // source at all and must not be counted as one.
+        $sourceIndex = (int)($f['source_index'] ?? -1);
+        if ($sourceIndex >= 0 && !in_array($sourceIndex, $bucket['source_indexes'], true)) {
+            $bucket['source_indexes'][] = $sourceIndex;
+        }
+
+        // Deduplicated by source for the same reason: listing one citation twice looks like a
+        // duplicate record, and it spends a limited example slot saying nothing new.
+        $alreadyShown = $sourceIndex >= 0 && array_filter(
+            $bucket['examples'],
+            static fn($e): bool => (int)($e['source_index'] ?? -1) === $sourceIndex
+        );
+        if (!$alreadyShown && count($bucket['examples']) < 5) {
             $example = (string)($f['citation'] !== '' ? $f['citation'] : $f['url']);
             if (!empty($f['acts'])) $example .= '  (' . implode(' and ', (array)$f['acts']) . ')';
             $bucket['examples'][] = [
@@ -708,6 +729,13 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
         unset($bucket);
     }
 
+    // source_count is what the panel shows as "N source(s)"; count stays the finding total.
+    $withSourceCount = static function (array $bucket): array {
+        $bucket['source_count'] = count($bucket['source_indexes'] ?? []);
+        unset($bucket['source_indexes']);
+        return $bucket;
+    };
+
     return [
         'counts' => $counts,
         'total' => count($findings),
@@ -717,8 +745,8 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
         // measured on us/al, where a search from earlier the same day is still on
         // record but the panel gave no sign of it.
         'acts_last_search' => $canRepair ? null : (string)(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? ''),
-        'groups' => array_values($groups),
-        'deferred_groups' => array_values($deferredGroups),
+        'groups' => array_values(array_map($withSourceCount, $groups)),
+        'deferred_groups' => array_values(array_map($withSourceCount, $deferredGroups)),
     ];
 }
 
@@ -727,6 +755,7 @@ function sourceIntegritySeverityLabel(string $severity): string
 {
     return match ($severity) {
         'blocking' => 'Do not rely on this yet',
+        'changed' => 'The law changed - confirm your guidance',
         'review' => 'Someone should look at this',
         default => 'For information',
     };
@@ -969,7 +998,7 @@ if ($heal && $apply) {
 }
 
 $keys = $only ?: array_keys(loadRegimeRegistry());
-$totals = ['blocking' => 0, 'review' => 0, 'info' => 0];
+$totals = ['blocking' => 0, 'review' => 0, 'changed' => 0, 'info' => 0];
 
 foreach ($keys as $jKey) {
     $findings = sourceIntegrityFindings((string)$jKey);
@@ -980,7 +1009,7 @@ foreach ($keys as $jKey) {
         $totals[$f['severity']] = ($totals[$f['severity']] ?? 0) + 1;
     }
 
-    $problems = count(array_filter($findings, static fn($f) => $f['severity'] !== 'info'));
+    $problems = count(array_filter($findings, static fn($f) => !in_array($f['severity'], ['info', 'changed'], true)));
     printf(
         "\n%s  %d issue(s)%s\n",
         (string)$jKey,
@@ -1034,6 +1063,6 @@ foreach ($keys as $jKey) {
 }
 
 echo "\n" . str_repeat('-', 78) . "\n";
-printf("%d do not rely on yet, %d needing a look, %d for information.\n", $totals['blocking'], $totals['review'], $totals['info']);
+printf("%d do not rely on yet, %d needing a look, %d law change(s) to confirm, %d for information.\n", $totals['blocking'], $totals['review'], $totals['changed'], $totals['info']);
 echo "Nothing was changed. Sources are never deleted automatically: an empty topic is silent,\n";
 echo "while a flagged source is visible. Replace a source by searching again for its topic.\n";
