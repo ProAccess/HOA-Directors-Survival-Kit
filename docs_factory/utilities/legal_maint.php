@@ -2118,6 +2118,17 @@ function verifyCandidateContainsSection(string $url, string $citation, int $time
         ];
     }
 
+    // The section number is present because the page is CITING the law, not stating it.
+    if (excerptLooksLikeCitationList($excerpt)) {
+        return [
+            'contains' => false,
+            'reason' => 'Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.',
+            'excerpt' => '',
+            'found_sections' => [],
+            'missing_sections' => $tokens,
+        ];
+    }
+
     return [
         'contains' => true,
         'reason' => '',
@@ -2159,21 +2170,79 @@ function excerptLooksHeadingOnly(string $excerpt): bool
     return str_word_count(trim($text)) < 8;
 }
 
+/**
+ * Is this excerpt a LIST of citations rather than the law it cites?
+ *
+ * The third door into the same failure. Containment proves the section number is on the page;
+ * excerptLooksHeadingOnly() then proves the page carries SOME text. Neither asks what that
+ * text is. Arkansas's stored proof was the footnote block of a 2009 charity guide - forty-odd
+ * references in a row, "10 Ark. Code Ann. § 4-33-203. 11 Ark. Code Ann. §§ 4-33-701, 820." -
+ * and it passed both, because a footnote block is long and wordy. A citation check was
+ * satisfied by a citation.
+ *
+ * Measured over all 90 passages on file 2026-09-21, two signals and both required:
+ *
+ *   citation markers per 100 words  failing block 9.34 | highest sound passage 2.50 | next 0.96
+ *   share of words left as prose    failing block 0.36 | lowest sound passage  0.81 | rest >0.90
+ *
+ * The bars at 4.0 and 0.60 sit in the open space between those columns rather than against
+ * real law, and flag nothing in the estate except the two Arkansas blocks. Requiring BOTH is
+ * what keeps a genuine cross-referencing statute safe: a definitions section quotes other
+ * sections heavily, but it still reads as sentences, so its prose share stays high.
+ *
+ * The floor of eight markers is there so a short passage cannot qualify on density alone -
+ * two citations in twenty words is 10 per 100 and is simply a statute pointing elsewhere.
+ */
+function excerptLooksLikeCitationList(string $excerpt): bool
+{
+    $text = trim((string)preg_replace('/\s+/', ' ', $excerpt));
+    if ($text === '') return false;   // emptiness is a fetch failure, reported separately
+
+    $words = str_word_count($text);
+    if ($words === 0) return false;
+
+    $citations = (int)preg_match_all('/§+\s*\d|\b(?:Code\s+Ann\.|Rev\.\s*Stat\.|Stat\.)\s*§?\s*\d/u', $text);
+    if ($citations < 8) return false;
+    if ($citations * 100.0 / $words < 4.0) return false;
+
+    $prose = $text;
+    foreach (
+        [
+            '/\b\d+\s+[A-Z][A-Za-z.]*(?:\s*\d?d)?\s+\d+(?:\s*\(\d{4}\))?/',                            // reporter cites
+            '/\b(?:[A-Z][A-Za-z]{0,9}\.?\s+){1,4}(?:Code\s+Ann\.?|Rev\.\s*Stat\.?|Code|Stat\.)/',      // code names
+            '/§+\s*[\d][\d A-Za-z.\x{2013}\x{2014}\-]*(?:\([0-9A-Za-z]+\))*(?:\s*,\s*[\d][\d A-Za-z.\-]*(?:\([0-9A-Za-z]+\))*)*/u',
+            '/\((?:West|LexisNexis|Supp\.)[^)]*\)/',
+            '/\bId\.\s*/',
+            '/(?<=\s)\d{1,3}(?=\s)/',                                                                  // footnote markers
+        ] as $pattern
+    ) {
+        $stripped = preg_replace($pattern, ' ', $prose);
+        // A pattern that fails to run must never be the reason a sound source is condemned.
+        if ($stripped === null) return false;
+        $prose = $stripped;
+    }
+
+    return str_word_count(trim((string)preg_replace('/\s+/', ' ', $prose))) < $words * 0.60;
+}
+
 /** Verdict precedence when a source lists several URLs: best wins, 'ok' short-circuits. */
 const SOURCE_LINK_STATUS_RANK = [
     'ok' => 0,
     // Ranked just below 'ok': the page is live and names the right section, so it is a better
     // link than one that has lost the section entirely - it just is not showing the law.
     'heading_only' => 1,
-    'section_missing' => 2,
-    'bill_not_statute' => 3,
+    // Ranked beside 'heading_only' for the same reason, and above 'section_missing' because
+    // the document does discuss the cited section; the read landed on its apparatus.
+    'citation_list' => 2,
+    'section_missing' => 3,
+    'bill_not_statute' => 4,
     // Ranked below 'blocked': the page is served, it just could not be turned into text.
-    'unreadable_content' => 4,
-    'blocked' => 5,
-    'not_found' => 6,
-    'unreachable' => 7,
-    'no_section_token' => 8,
-    'no_url' => 9,
+    'unreadable_content' => 5,
+    'blocked' => 6,
+    'not_found' => 7,
+    'unreachable' => 8,
+    'no_section_token' => 9,
+    'no_url' => 10,
 ];
 
 /**
@@ -2257,6 +2326,9 @@ function screenSourceLink(array $source, int $timeout): array
             // is not serving the law - usually the site changed shape, which is a different
             // repair from finding a new citation.
             $verdict = 'heading_only';
+            $detail = (string)$check['reason'];
+        } elseif (str_contains((string)$check['reason'], 'list of citations')) {
+            $verdict = 'citation_list';
             $detail = (string)$check['reason'];
         } elseif (str_contains((string)$check['reason'], 'no section number')) {
             $verdict = 'no_section_token';

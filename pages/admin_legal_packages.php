@@ -1142,6 +1142,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         .lp-source-link-badge.blocked,
         .lp-source-link-badge.unreadable_content,
         .lp-source-link-badge.heading_only,
+        .lp-source-link-badge.citation_list,
         .lp-source-link-badge.bill_not_statute {
             background: #e67e22;
             color: #fff;
@@ -8290,6 +8291,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // it just is not displaying the law, which usually means the link or the way the
             // site is read needs attention rather than the citation being wrong.
             heading_only: 'Heading only, no text',
+            // The page discusses the cited section but what was read is a reference to it -
+            // a footnote block or bibliography - so it proves nothing about what the law says.
+            citation_list: 'Citations only, no text',
             not_found: 'Page not found',
             unreachable: 'Unreachable',
             unreadable_content: 'Text not readable',

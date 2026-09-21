@@ -1001,6 +1001,27 @@ It is **not** in `sourceIntegrityCondemningLinkStatuses()`. A condemning verdict
 
 The boilerplate patterns it strips are **case-sensitive and anchored to exact site wording**. A first attempt stripped from the word "notice" case-insensitively and deleted the operative text of five sound sources, "notice" being among the commonest words in association statutes ("Notice of meetings", "shall give notice of"). Loosening these patterns to catch a new site will silently condemn real law elsewhere; add a narrow pattern for the new site instead, and re-run the estate dry run before trusting it.
 
+### 12.12 A Page Can Carry Plenty Of Text And Still Be Citing The Law Rather Than Stating It
+
+The third door into the failure of 12.11, and the one the previous two rules were blind to by construction. Containment proves the section number is on the page; `excerptLooksHeadingOnly()` then proves the page carries *some* text. Neither asks what that text is.
+
+Arkansas's three sources rested on a 2009 legal guide published by a literacy charity, and the passage stored as proof for two of them was the guide's **footnote block** — roughly forty references in a row, `10 Ark. Code Ann. § 4-33-203.  11 Ark. Code Ann. §§ 4-33-701, 820.` A footnote block is long and wordy, so the heading-only bar clears it comfortably. A citation check was satisfied by a citation list, and it stood as the authority for `business_judgment`, `standard_of_care` and `duty_of_loyalty`.
+
+`excerptLooksLikeCitationList()` now runs after the heading-only rule and yields a distinct `citation_list` verdict. Two signals, **both required**, measured across all 90 passages on file on 2026-09-21:
+
+| | failing block | highest/lowest sound passage | rest of estate |
+|---|---|---|---|
+| citation markers per 100 words | 9.34 | 2.50 | ≤ 0.96 |
+| share of words left as prose | 0.36 | 0.81 | > 0.90 |
+
+The bars sit at 4.0 and 0.60 — in the open space between those columns rather than up against real law. Applied to the whole estate the rule flags the two Arkansas blocks and nothing else.
+
+Requiring both signals is what keeps cross-referencing statutes safe. A definitions or quorum section quotes other sections heavily — Alabama's § 10A-3-2.06 is the densest sound passage on file — but it still reads as sentences, so its prose share stays high. A floor of eight markers stops a short passage qualifying on density alone: two references in twenty words is denser than the footnote block and is simply a statute pointing elsewhere.
+
+Like `heading_only`, this verdict is **not** condemning and ranks just below `ok`. The Arkansas guide genuinely discusses the cited sections; the read landed on its apparatus. The repair is to read the document differently, not to conclude the citation is wrong.
+
+One thing this rule deliberately does not do is judge *what kind* of document was read. Arkansas's third source stored a court opinion — real prose, correctly not flagged here — which is a separate question from whether a passage is law at all.
+
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 
 Use this checklist for PR review and release readiness. If any item fails, stop and fix before merge.
@@ -1081,6 +1102,7 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 + A host added to `sourceContentFetchers()` is also covered by `sourceUrlUsesSpecializedContentFetcher()`, so a side-channel `ok` cannot be read as proof the stored link displays content (section 12.6).
 + A host added to `sourceContentFetchers()` has been confirmed to return OPERATIVE TEXT, not a heading or metadata record. Fetch one real section and read it; a citation-keyed endpoint that answers every request is not evidence it answers with law (section 12.11).
 + Any change to `excerptLooksHeadingOnly()` keeps its boilerplate patterns case-sensitive and site-anchored, and is followed by a read-only re-screen of the estate showing no source losing its `ok` (section 12.11).
++ Any change to `excerptLooksLikeCitationList()` keeps BOTH signals required and re-measures them against the stored passages, since either one alone flags sound law (section 12.12).
 + A finding whose only repair depends on regime confirmation is deferred out of the counted "problems" list only after a real search has already been attempted for that jurisdiction, never merely because confirmation has not been tried yet (section 12.7).
 + Any new `setInterval` progress poll checks a stop flag immediately after its own `await`, not only via `clearInterval()`, before writing to the DOM (section 12.8).
 + A change to how a site is READ (a new endpoint, a corrected extractor) is followed by `rebaseline_after_fetcher_change.php`, so stored passages are re-recorded rather than reported as statutory amendments nobody made (section 12.10).

@@ -23,7 +23,11 @@ require_once 'docs_factory/utilities/legal_maint.php';
 $passed = 0;
 $failed = 0;
 $check = function (string $label, bool $ok, string $actual = '') use (&$passed, &$failed): void {
-    if ($ok) { $passed++; printf("  PASS  %s\n", $label); return; }
+    if ($ok) {
+        $passed++;
+        printf("  PASS  %s\n", $label);
+        return;
+    }
     $failed++;
     printf("  FAIL  %s%s\n", $label, $actual === '' ? '' : "  ({$actual})");
 };
