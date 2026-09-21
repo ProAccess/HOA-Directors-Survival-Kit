@@ -1,13 +1,13 @@
 {
     "sources": [
         {
-            "citation": "Alaska Stat. § 34.08.590 (Assessments for common expenses); see also Alaska Stat. §§ 34.08.010–34.08.995 (Uniform Common Interest Ownership Act)",
+            "citation": "Alaska Stat. \u00a7 34.08.590 (Assessments for common expenses); see also Alaska Stat. \u00a7\u00a7 34.08.010\u201334.08.995 (Uniform Common Interest Ownership Act)",
             "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
-            "last_verified": "2026-09-20T14:41:07-07:00",
-            "last_change_check": "2026-09-20T14:41:07-07:00",
+            "last_verified": "2026-09-20T18:34:13-07:00",
+            "last_change_check": "2026-09-20T18:34:13-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
-            "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; § 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and § 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under §§ 34.08.020–34.08.050.",
+            "notes": "Alaska's Uniform Common Interest Ownership Act governs common interest communities; \u00a7 34.08.590 requires the association to adopt annual budgets and levy assessments to fund common expenses, and \u00a7 34.08.520 requires budget ratification by unit owners, which is the mechanism for member-vote triggers on assessment increases. Applicability depends on community type and creation date under \u00a7\u00a7 34.08.020\u201334.08.050.",
             "topic_keys": [
                 "assessments/general_and_notices",
                 "assessments/regular_assessment_procedures",
@@ -19,16 +19,23 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:41:05-07:00",
+            "link_checked_at": "2026-09-20T18:32:45-07:00",
             "link_content_hash": "309c5691aa394f5dbf33d0619a4fa58da845a99717db0e8d519f54f95007e44c",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.akleg.gov/basis/statutes.asp#34.08.590": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:32:46-07:00"
+                }
+            }
         },
         {
             "citation": "Alaska Uniform Common Interest Ownership Act, AS 34.08.470 (Assessments for common expenses); AS 34.08.330(b) (executive board adoption and unit owner ratification of the annual budget)",
             "url": "https://www.akleg.gov/basis/statutes.asp#34.08.470",
-            "last_verified": "2026-09-20T14:41:07-07:00",
-            "last_change_check": "2026-09-20T14:41:07-07:00",
+            "last_verified": "2026-09-20T18:34:12-07:00",
+            "last_change_check": "2026-09-20T18:34:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Alaska's UCIOA governs common interest communities and sets how the association levies annual common expense assessments (allocated per the declaration) and requires the board to distribute a proposed budget summary and call a ratification meeting, where the budget stands unless rejected by the owners as specified; the Act sets no fixed percentage cap on dues increases, so declaration/bylaw limits control.",
@@ -41,19 +48,26 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:41:05-07:00",
+            "link_checked_at": "2026-09-20T18:32:46-07:00",
             "link_content_hash": "e83faa709865d3d5a0832f02140c70bdde4af83424a716eec22f98167ff55fe1",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.akleg.gov/basis/statutes.asp#34.08.470": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:32:47-07:00"
+                }
+            }
         },
         {
-            "citation": "Alaska Stat. § 34.08.190 (Alterations of Units)",
+            "citation": "Alaska Stat. \u00a7 34.08.190 (Alterations of Units)",
             "url": "https://www.akleg.gov/basis/statutes.asp",
-            "last_verified": "2026-09-20T14:43:37-07:00",
-            "last_change_check": "2026-09-20T14:43:37-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-20T18:34:13-07:00",
+            "last_change_check": "2026-09-20T18:34:13-07:00",
+            "last_verified_method": "ai",
             "content_hash": "617339abd707b3d3f60d60694ba98bb5ee711607b8eb839cca83de37cc63ce7d",
-            "notes": "AS 34.08.190, part of the Alaska Uniform Common Interest Ownership Act (AUCIOA), is titled 'Alterations of units' and provides that, subject to the declaration and other law, a unit owner may make improvements or alterations to the unit that do not impair structural integrity or mechanical systems, as confirmed by a municipal building-safety policy document quoting the statute's opening clause. Based on the pattern of this identical uniform-act provision in sister UCIOA/UCA jurisdictions (e.g., Washington RCW 64.34.240, Minnesota 515A.2-113), the Alaska section almost certainly also contains a clause barring a unit owner from changing the exterior appearance of a unit or the common elements 'without permission of the association,' which is the operative architectural-approval-authority language; however, I was not able to retrieve the full current text of AS 34.08.190 (including its numbered subsections) directly from an official Alaska source to confirm that clause verbatim, so this is reported as 'partial' rather than a fully confirmed match. The statute does not itself establish a dedicated 'architectural review committee' — it vests approval authority in 'the association' generally, with the declaration/bylaws left to specify any committee structure. No separate AUCIOA section creates a freestanding architectural-committee approval mechanism.",
+            "notes": "AS 34.08.190, part of the Alaska Uniform Common Interest Ownership Act (AUCIOA), is titled 'Alterations of units' and provides that, subject to the declaration and other law, a unit owner may make improvements or alterations to the unit that do not impair structural integrity or mechanical systems, as confirmed by a municipal building-safety policy document quoting the statute's opening clause. Based on the pattern of this identical uniform-act provision in sister UCIOA/UCA jurisdictions (e.g., Washington RCW 64.34.240, Minnesota 515A.2-113), the Alaska section almost certainly also contains a clause barring a unit owner from changing the exterior appearance of a unit or the common elements 'without permission of the association,' which is the operative architectural-approval-authority language; however, I was not able to retrieve the full current text of AS 34.08.190 (including its numbered subsections) directly from an official Alaska source to confirm that clause verbatim, so this is reported as 'partial' rather than a fully confirmed match. The statute does not itself establish a dedicated 'architectural review committee' \u2014 it vests approval authority in 'the association' generally, with the declaration/bylaws left to specify any committee structure. No separate AUCIOA section creates a freestanding architectural-committee approval mechanism.",
             "topic_keys": [
                 "architectural/approval_authority"
             ],
@@ -78,30 +92,38 @@
                         "verified_url": "https://www.akleg.gov/basis/statutes.asp",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Alaska Stat. § 34.08.190 (Alterations of Units)",
+                        "citation_claimed": "Alaska Stat. \u00a7 34.08.190 (Alterations of Units)",
                         "sections_observed": [
                             "34.08.190"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 652,
-                        "excerpt_opening": "Sec. 34.08.190. Alterations of units. Recent Bills that will modify thisSB 160 PLANNED COMMUNITIES HistoryHistory. (? 1 ch 95 SLA 1985)here NOTICE: This online infobase is an unofficial version of the Alaska Statutes and may contain errors or omissions. The information is provided as a convenience to the public. The State of Alaska, Alaska State Legislature, and Legislative Affairs Agency make no "
+                        "excerpt_opening": "Sec. 34.08.190. Alterations of units. Recent Bills that will modify thisSB 160 PLANNED COMMUNITIES HistoryHistory. (? 1 ch 95 SLA 1985)here NOTICE: This online infobase is an unofficial version of the Alaska Statutes and may contain errors or omissions. The information is provided as a convenience to the public. The State of Alaska, Alaska State Legislature, and Legislative Affairs Agency make no ",
+                        "last_change_check": "2026-09-20T18:32:47-07:00"
                     }
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-20T18:32:47-07:00",
+            "link_content_hash": "617339abd707b3d3f60d60694ba98bb5ee711607b8eb839cca83de37cc63ce7d",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.akleg.gov/basis/statutes.asp": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:32:48-07:00"
+                }
+            }
         },
         {
-            "citation": "Alaska Stat. § 34.08.110(c)",
+            "citation": "Alaska Stat. \u00a7 34.08.110(c)",
             "url": "https://www.hopb.co/alaska-uniform-common-interest-ownership-act-title-34-chapter-08",
-            "last_verified": "2026-09-20T14:45:50-07:00",
-            "last_change_check": "2026-09-20T14:45:50-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-20T18:34:13-07:00",
+            "last_change_check": "2026-09-20T18:34:13-07:00",
+            "last_verified_method": "ai",
             "content_hash": "f7e5a08bb32a4ed81c7637ec77c3b8580947f3b374c6bed31f69f5693ab79a02",
             "notes": "AS 34.08.110, part of the Alaska Uniform Common Interest Ownership Act (AUCIOA), establishes the core governing hierarchy: the statute overrides both declaration and bylaws, and as between declaration and bylaws, the declaration prevails unless inconsistent with the chapter. Specifically it provides that 'In a conflict between the provisions of the declaration and the bylaws, the declaration prevails unless the declaration is inconsistent with this chapter.' It also addresses declaration/bylaws validity generally, e.g. 'Title to a unit and common elements is not rendered unmarketable or otherwise affected by reason of an insubstantial failure of the declaration to comply with this chapter.' This section does not explicitly rank 'rules' in the hierarchy (rulemaking authority is addressed separately under AS 34.08.320, which is 'subject to the provisions of the declaration'), so it is marked 'partial' since it fully covers statute-declaration-bylaws priority but does not expressly state where rules fall relative to bylaws. AUCIOA (this chapter) applies fully to common interest communities created after Jan 1, 1986, and only in limited enumerated respects to older communities (AS 34.08.040).",
             "topic_keys": [
@@ -127,32 +149,40 @@
                         "verified_url": "https://www.hopb.co/alaska-uniform-common-interest-ownership-act-title-34-chapter-08",
                         "method": "section_containment",
                         "authority_tier": "secondary",
-                        "citation_claimed": "Alaska Stat. § 34.08.110(c)",
+                        "citation_claimed": "Alaska Stat. \u00a7 34.08.110(c)",
                         "sections_observed": [
                             "34.08.110"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 696,
-                        "excerpt_opening": "§ 34.08.110 Construction and validity of declaration and bylaws. (a) Each provision of the declaration and bylaws is severable. (b) The rule against perpetuities does not defeat any provision of the declaration, bylaws, rules, or regulations adopted under AS 34.08.320(a)(1). (c) In a conflict between the provisions of the declaration and the bylaws, the declaration prevails unless the declaration "
+                        "excerpt_opening": "\u00a7 34.08.110 Construction and validity of declaration and bylaws. (a) Each provision of the declaration and bylaws is severable. (b) The rule against perpetuities does not defeat any provision of the declaration, bylaws, rules, or regulations adopted under AS 34.08.320(a)(1). (c) In a conflict between the provisions of the declaration and the bylaws, the declaration prevails unless the declaration ",
+                        "last_change_check": "2026-09-20T18:32:48-07:00"
                     }
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-20T18:32:48-07:00",
+            "link_content_hash": "f7e5a08bb32a4ed81c7637ec77c3b8580947f3b374c6bed31f69f5693ab79a02",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.hopb.co/alaska-uniform-common-interest-ownership-act-title-34-chapter-08": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:32:48-07:00"
+                }
+            }
         },
         {
-            "citation": "Alaska Stat. § 34.08.490",
+            "citation": "Alaska Stat. \u00a7 34.08.490",
             "url": "https://www.akleg.gov/basis/statutes.asp",
-            "last_verified": "2026-09-20T14:46:38-07:00",
-            "last_change_check": "2026-09-20T14:46:38-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-20T18:34:13-07:00",
+            "last_change_check": "2026-09-20T18:34:13-07:00",
+            "last_verified_method": "ai",
             "content_hash": "a35f98c7c95aed1a15ea55d76aecf9ec3265c5e4136d9bc5712151ae5387aa53",
-            "notes": "AS 34.08.490(a) requires that 'financial and other records must be made reasonably available for examination by a unit owner and an authorized agent of a unit owner,' which covers member-requested disclosure of records, but the statute does not impose an affirmative duty on the association to proactively deliver annual budgets, financial statements, assessment-increase notices, reserve study summaries, or insurance summaries to all members on a recurring schedule. No separate AUCIOA or nonprofit-act provision found in the retrieved sources mandating such proactive annual disclosures; Alaska's Nonprofit Corporation Act (AS 10.20.131) similarly only provides a member inspection right, not proactive disclosure duties. Because the jurisdiction's law addresses only the 'requested by members' component of the broader disclosure topic and not proactive annual/assessment disclosures, this is marked 'partial.' The cited page reflects text current through December 2007 per the publisher's note; content was cross-checked against a 2025-dated secondary source (hopb.co) citing the same §34.08.490(a) language, suggesting no substantive amendment, but the current official text should be verified directly against akleg.gov.",
+            "notes": "AS 34.08.490(a) requires that 'financial and other records must be made reasonably available for examination by a unit owner and an authorized agent of a unit owner,' which covers member-requested disclosure of records, but the statute does not impose an affirmative duty on the association to proactively deliver annual budgets, financial statements, assessment-increase notices, reserve study summaries, or insurance summaries to all members on a recurring schedule. No separate AUCIOA or nonprofit-act provision found in the retrieved sources mandating such proactive annual disclosures; Alaska's Nonprofit Corporation Act (AS 10.20.131) similarly only provides a member inspection right, not proactive disclosure duties. Because the jurisdiction's law addresses only the 'requested by members' component of the broader disclosure topic and not proactive annual/assessment disclosures, this is marked 'partial.' The cited page reflects text current through December 2007 per the publisher's note; content was cross-checked against a 2025-dated secondary source (hopb.co) citing the same \u00a734.08.490(a) language, suggesting no substantive amendment, but the current official text should be verified directly against akleg.gov.",
             "topic_keys": [
                 "disclosures/general_disclosures"
             ],
@@ -177,30 +207,38 @@
                         "verified_url": "https://www.akleg.gov/basis/statutes.asp",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Alaska Stat. § 34.08.490",
+                        "citation_claimed": "Alaska Stat. \u00a7 34.08.490",
                         "sections_observed": [
                             "34.08.490"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 590,
-                        "excerpt_opening": "Sec. 34.08.490. Association records. HistoryHistory. (? 1 ch 95 SLA 1985)here NOTICE: This online infobase is an unofficial version of the Alaska Statutes and may contain errors or omissions. The information is provided as a convenience to the public. The State of Alaska, Alaska State Legislature, and Legislative Affairs Agency make no warranty, express or implied, of the accuracy of the informati"
+                        "excerpt_opening": "Sec. 34.08.490. Association records. HistoryHistory. (? 1 ch 95 SLA 1985)here NOTICE: This online infobase is an unofficial version of the Alaska Statutes and may contain errors or omissions. The information is provided as a convenience to the public. The State of Alaska, Alaska State Legislature, and Legislative Affairs Agency make no warranty, express or implied, of the accuracy of the informati",
+                        "last_change_check": "2026-09-20T18:32:48-07:00"
                     }
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-20T18:32:48-07:00",
+            "link_content_hash": "a35f98c7c95aed1a15ea55d76aecf9ec3265c5e4136d9bc5712151ae5387aa53",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.akleg.gov/basis/statutes.asp": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:32:49-07:00"
+                }
+            }
         },
         {
-            "citation": "Alaska Stat. § 34.08.330 (Executive board members and officers)",
+            "citation": "Alaska Stat. \u00a7 34.08.330 (Executive board members and officers)",
             "url": "https://www.akleg.gov/basis/statutes.asp",
-            "last_verified": "2026-09-20T14:48:04-07:00",
-            "last_change_check": "2026-09-20T14:54:23-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-20T18:34:13-07:00",
+            "last_change_check": "2026-09-20T18:34:13-07:00",
+            "last_verified_method": "ai",
             "content_hash": "9e7005e493d655b5f433ce320c9328013794d9c2c6e9e1dbb1e951e074b8e0e8",
             "notes": "Alaska's community-association statute is the 1982 version of the Uniform Common Interest Ownership Act (AUCIOA), AS 34.08. The section most relevant to board membership is AS 34.08.330, 'Executive board members and officers,' which appears in Article 3 (Management of the Common Interest Community). I was able to confirm the section's title and its location in the chapter index via Justia, but the search results retrieved did not include the full substantive text of AS 34.08.330 itself, so I cannot verify from the retrieved pages whether it contains detailed candidate qualification/disqualification rules (e.g., felony-conviction bars, delinquent-owner bars, term limits, self-nomination procedures) of the kind found in newer state statutes such as California's Davis-Stirling Act or Nevada's NRS 116. Based on the known structure of the 1982 UCIOA model act (on which AS 34.08.330 is based), this type of provision typically addresses declarant-control transition and the requirement that a specified proportion of the board be unit owners after the transition period, rather than granular candidate eligibility/disqualification criteria. Therefore this citation is reported as only partially governing the stated topic, and a definitive 'yes' cannot be given without retrieving the full statutory text directly from the Alaska Legislature's official site (akleg.gov).",
             "topic_keys": [
@@ -228,14 +266,15 @@
                         "verified_url": "https://www.akleg.gov/basis/statutes.asp",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Alaska Stat. § 34.08.330 (Executive board members and officers)",
+                        "citation_claimed": "Alaska Stat. \u00a7 34.08.330 (Executive board members and officers)",
                         "sections_observed": [
                             "34.08.330"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 879,
-                        "excerpt_opening": "Sec. 34.08.330. Executive board members and officers. ReferencesAS 34.08.280 Master associations. AS 34.08.350 Transfer of special declarant rights. AS 34.08.350 Transfer of special declarant rights. AS 34.08.360 Termination of contracts and leases of declarant. AS 34.08.360 Termination of contracts and leases of declarant. HistoryHistory. (? 1 ch 95 SLA 1985)here NOTICE: This online infobase is a"
+                        "excerpt_opening": "Sec. 34.08.330. Executive board members and officers. ReferencesAS 34.08.280 Master associations. AS 34.08.350 Transfer of special declarant rights. AS 34.08.350 Transfer of special declarant rights. AS 34.08.360 Termination of contracts and leases of declarant. AS 34.08.360 Termination of contracts and leases of declarant. HistoryHistory. (? 1 ch 95 SLA 1985)here NOTICE: This online infobase is a",
+                        "last_change_check": "2026-09-20T18:32:49-07:00"
                     }
                 },
                 "fiduciary/standard_of_care": {
@@ -254,30 +293,38 @@
                         "verified_url": "https://www.akleg.gov/basis/statutes.asp",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Alaska Stat. § 34.08.330(a)",
+                        "citation_claimed": "Alaska Stat. \u00a7 34.08.330(a)",
                         "sections_observed": [
                             "34.08.330"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 879,
-                        "excerpt_opening": "Sec. 34.08.330. Executive board members and officers. ReferencesAS 34.08.280 Master associations. AS 34.08.350 Transfer of special declarant rights. AS 34.08.350 Transfer of special declarant rights. AS 34.08.360 Termination of contracts and leases of declarant. AS 34.08.360 Termination of contracts and leases of declarant. HistoryHistory. (? 1 ch 95 SLA 1985)here NOTICE: This online infobase is a"
+                        "excerpt_opening": "Sec. 34.08.330. Executive board members and officers. ReferencesAS 34.08.280 Master associations. AS 34.08.350 Transfer of special declarant rights. AS 34.08.350 Transfer of special declarant rights. AS 34.08.360 Termination of contracts and leases of declarant. AS 34.08.360 Termination of contracts and leases of declarant. HistoryHistory. (? 1 ch 95 SLA 1985)here NOTICE: This online infobase is a",
+                        "last_change_check": "2026-09-20T18:32:49-07:00"
                     }
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-20T18:32:49-07:00",
+            "link_content_hash": "9e7005e493d655b5f433ce320c9328013794d9c2c6e9e1dbb1e951e074b8e0e8",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.akleg.gov/basis/statutes.asp": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:32:50-07:00"
+                }
+            }
         },
         {
-            "citation": "Alaska Stat. § 10.20.066 (Notice of meetings)",
+            "citation": "Alaska Stat. \u00a7 10.20.066 (Notice of meetings)",
             "url": "https://www.akleg.gov/basis/statutes.asp",
-            "last_verified": "2026-09-20T14:49:10-07:00",
-            "last_change_check": "2026-09-20T14:49:10-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-20T18:34:13-07:00",
+            "last_change_check": "2026-09-20T18:34:13-07:00",
+            "last_verified_method": "ai",
             "content_hash": "e76b7fec3021bfd56275e0f0789bc8ac97f8bebe9751943b4fb2ed069be58b05",
             "notes": "Alaska has no UCIOA-specific or election-specific statute prescribing a detailed election timeline (e.g., separate first/second notice, candidate nomination period, ballot-receipt deadlines). The closest governing provision is the general Nonprofit Corporation Act meeting-notice statute, AS 10.20.066, which most Alaska community associations are subject to because they are typically incorporated as nonprofits. It provides only a general timing window for notice of any members' meeting (including the annual meeting at which director elections occur): 'written notice stating the manner, place, if the meeting is to be held at a designated place, day, and hour of the meeting ... shall be delivered not less than 10 nor more than 50 days before the date of the meeting.' It does not address nomination periods, candidate lists, or ballot deadlines, so it only partially covers the 'election notice and preparation timeline' topic. The Alaska Uniform Common Interest Ownership Act (AS 34.08) separately requires notice for board-member-removal votes (AS 34.08.390) but does not set out a general election preparation timeline either. Because election procedures in Alaska are otherwise left to each association's bylaws, no single statute fully governs this topic.",
             "topic_keys": [
@@ -304,32 +351,40 @@
                         "verified_url": "https://www.akleg.gov/basis/statutes.asp",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Alaska Stat. § 10.20.066 (Notice of meetings)",
+                        "citation_claimed": "Alaska Stat. \u00a7 10.20.066 (Notice of meetings)",
                         "sections_observed": [
                             "10.20.066"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 612,
-                        "excerpt_opening": "Sec. 10.20.066. Notice of meetings. HistoryHistory. (? 1 ch 99 SLA 1968; am ? 21 ch 1 SLA 2021)here NOTICE: This online infobase is an unofficial version of the Alaska Statutes and may contain errors or omissions. The information is provided as a convenience to the public. The State of Alaska, Alaska State Legislature, and Legislative Affairs Agency make no warranty, express or implied, of the acc"
+                        "excerpt_opening": "Sec. 10.20.066. Notice of meetings. HistoryHistory. (? 1 ch 99 SLA 1968; am ? 21 ch 1 SLA 2021)here NOTICE: This online infobase is an unofficial version of the Alaska Statutes and may contain errors or omissions. The information is provided as a convenience to the public. The State of Alaska, Alaska State Legislature, and Legislative Affairs Agency make no warranty, express or implied, of the acc",
+                        "last_change_check": "2026-09-20T18:32:50-07:00"
                     }
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-20T18:32:50-07:00",
+            "link_content_hash": "e76b7fec3021bfd56275e0f0789bc8ac97f8bebe9751943b4fb2ed069be58b05",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.akleg.gov/basis/statutes.asp": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:32:51-07:00"
+                }
+            }
         },
         {
-            "citation": "Alaska Stat. § 10.06.450(b)",
+            "citation": "Alaska Stat. \u00a7 10.06.450(b)",
             "url": "https://www.akleg.gov/basis/statutes.asp",
-            "last_verified": "2026-09-20T14:51:43-07:00",
-            "last_change_check": "2026-09-20T14:51:43-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-20T18:34:13-07:00",
+            "last_change_check": "2026-09-20T18:34:13-07:00",
+            "last_verified_method": "ai",
             "content_hash": "469aa97362b462778ff2544cdd6af3aa89a141b9ed7d23fa8c0a50a8d848f8c9",
-            "notes": "This section, part of the Alaska Corporations Code (business corporations, Title 10, Ch. 06), codifies the classic business-judgment-rule elements: a director must act in good faith, reasonably believe the action is in the corporation's best interests, and use the care an ordinarily prudent person in a like position would use under similar circumstances, and may rely on reports from qualified officers, employees, counsel, or accountants unless the director has disqualifying knowledge. However, Alaska homeowners' associations are typically incorporated under the separate Alaska Nonprofit Corporation Act (AS 10.20), and my searches did not locate an equivalent standalone 'duty of care'/business-judgment statute within Chapter 20 itself — the closest Chapter 20 liability provisions found were AS 10.20.051(b) (directors not personally liable 'as such' on corporate obligations) and AS 10.20.151(d) (authorizing articles of incorporation to limit/eliminate director liability for breach of fiduciary duty, with carve-outs for duty-of-loyalty breaches, bad-faith/intentional misconduct, and improper personal benefit). Because no explicit cross-reference incorporating AS 10.06.450 into the Nonprofit Corporation Act was found in the retrieved sources, and a nonprofit community association handbook from the state describes the ordinarily-prudent-person standard as a general common-law principle rather than citing a specific Chapter 20 statute, it is uncertain whether AS 10.06.450 formally governs Alaska HOA/nonprofit directors as a matter of statute, though its substantive standard is very likely applied by courts and practice to nonprofit boards as well.",
+            "notes": "This section, part of the Alaska Corporations Code (business corporations, Title 10, Ch. 06), codifies the classic business-judgment-rule elements: a director must act in good faith, reasonably believe the action is in the corporation's best interests, and use the care an ordinarily prudent person in a like position would use under similar circumstances, and may rely on reports from qualified officers, employees, counsel, or accountants unless the director has disqualifying knowledge. However, Alaska homeowners' associations are typically incorporated under the separate Alaska Nonprofit Corporation Act (AS 10.20), and my searches did not locate an equivalent standalone 'duty of care'/business-judgment statute within Chapter 20 itself \u2014 the closest Chapter 20 liability provisions found were AS 10.20.051(b) (directors not personally liable 'as such' on corporate obligations) and AS 10.20.151(d) (authorizing articles of incorporation to limit/eliminate director liability for breach of fiduciary duty, with carve-outs for duty-of-loyalty breaches, bad-faith/intentional misconduct, and improper personal benefit). Because no explicit cross-reference incorporating AS 10.06.450 into the Nonprofit Corporation Act was found in the retrieved sources, and a nonprofit community association handbook from the state describes the ordinarily-prudent-person standard as a general common-law principle rather than citing a specific Chapter 20 statute, it is uncertain whether AS 10.06.450 formally governs Alaska HOA/nonprofit directors as a matter of statute, though its substantive standard is very likely applied by courts and practice to nonprofit boards as well.",
             "topic_keys": [
                 "fiduciary/business_judgment"
             ],
@@ -353,32 +408,40 @@
                         "verified_url": "https://www.akleg.gov/basis/statutes.asp",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Alaska Stat. § 10.06.450(b)",
+                        "citation_claimed": "Alaska Stat. \u00a7 10.06.450(b)",
                         "sections_observed": [
                             "10.06.450"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 909,
-                        "excerpt_opening": "Sec. 10.06.450. Board of directors; duty of care; right of inspection; dissent. ReferencesAS 10.06.210 Articles of incorporation; optional provisions. AS 10.06.480 Liability of directors and contributions from shareholders and other directors. AS 10.06.490 Indemnification of officers, directors, employees, and agents; insurance. HistoryHistory. (? 1 ch 166 SLA 1988; am ? 34 ch 82 SLA 1989)here NOT"
+                        "excerpt_opening": "Sec. 10.06.450. Board of directors; duty of care; right of inspection; dissent. ReferencesAS 10.06.210 Articles of incorporation; optional provisions. AS 10.06.480 Liability of directors and contributions from shareholders and other directors. AS 10.06.490 Indemnification of officers, directors, employees, and agents; insurance. HistoryHistory. (? 1 ch 166 SLA 1988; am ? 34 ch 82 SLA 1989)here NOT",
+                        "last_change_check": "2026-09-20T18:32:51-07:00"
                     }
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-20T18:32:51-07:00",
+            "link_content_hash": "469aa97362b462778ff2544cdd6af3aa89a141b9ed7d23fa8c0a50a8d848f8c9",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.akleg.gov/basis/statutes.asp": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:32:51-07:00"
+                }
+            }
         },
         {
-            "citation": "Alaska Statutes § 10.06.450",
+            "citation": "Alaska Statutes \u00a7 10.06.450",
             "url": "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf",
-            "last_verified": "2026-09-20T14:52:45-07:00",
-            "last_change_check": "2026-09-20T14:52:45-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-20T18:34:13-07:00",
+            "last_change_check": "2026-09-20T18:34:13-07:00",
+            "last_verified_method": "ai",
             "content_hash": "92b94a7013d02cdafd4ec36ddce4b387ab81d554dcedae2ab12f47d0913c48e1",
-            "notes": "This is the Alaska Corporations Code (Title 10, Chapter 06 – general business corporations) provision on directors' duty of care and reliance on reports/experts. It provides that a director is entitled to rely on information, opinions, reports or statements prepared by qualified officers/employees, counsel/accountants/experts, or board committees, and that such reliance is not permitted in good faith if the director has knowledge making it unwarranted. A parallel provision, AS 10.06.483, applies the same standard (including 'reasonable inquiry') to officers. However, most homeowners associations in Alaska are organized as nonprofit corporations under the separate Alaska Nonprofit Corporation Act (AS 10.20), and searches did not locate a distinct, directly retrievable AS 10.20 section codifying an equivalent reliance/reasonable-inquiry duty for nonprofit directors (only AS 10.20.051, concerning limited liability of directors/officers/members, was found). It is uncertain whether AS 10.06.450 applies of its own force to nonprofit corporations or whether AS 10.20 incorporates it by cross-reference; this could not be confirmed from the pages retrieved. Reported with moderate confidence as the most directly on-point Alaska statutory text addressing investigation/reliance duties for corporate fiduciaries.",
+            "notes": "This is the Alaska Corporations Code (Title 10, Chapter 06 \u2013 general business corporations) provision on directors' duty of care and reliance on reports/experts. It provides that a director is entitled to rely on information, opinions, reports or statements prepared by qualified officers/employees, counsel/accountants/experts, or board committees, and that such reliance is not permitted in good faith if the director has knowledge making it unwarranted. A parallel provision, AS 10.06.483, applies the same standard (including 'reasonable inquiry') to officers. However, most homeowners associations in Alaska are organized as nonprofit corporations under the separate Alaska Nonprofit Corporation Act (AS 10.20), and searches did not locate a distinct, directly retrievable AS 10.20 section codifying an equivalent reliance/reasonable-inquiry duty for nonprofit directors (only AS 10.20.051, concerning limited liability of directors/officers/members, was found). It is uncertain whether AS 10.06.450 applies of its own force to nonprofit corporations or whether AS 10.20 incorporates it by cross-reference; this could not be confirmed from the pages retrieved. Reported with moderate confidence as the most directly on-point Alaska statutory text addressing investigation/reliance duties for corporate fiduciaries.",
             "topic_keys": [
                 "fiduciary/due_diligence"
             ],
@@ -402,30 +465,38 @@
                         "verified_url": "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Alaska Statutes § 10.06.450",
+                        "citation_claimed": "Alaska Statutes \u00a7 10.06.450",
                         "sections_observed": [
                             "10.06.450"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "Sec. 10.06.450. Board of directors; duty of care; righ t of inspection ; dissen t. (a) All corporate powers shall be exercised by or under the authority of, and the business and affair s of a corporation sha ll be manage d under the direction of, a board of directors except as may be otherwise provided in this chapter . If a provision is made unde r AS 10.06.468 or in the articles, the powers, dut"
+                        "excerpt_opening": "Sec. 10.06.450. Board of directors; duty of care; righ t of inspection ; dissen t. (a) All corporate powers shall be exercised by or under the authority of, and the business and affair s of a corporation sha ll be manage d under the direction of, a board of directors except as may be otherwise provided in this chapter . If a provision is made unde r AS 10.06.468 or in the articles, the powers, dut",
+                        "last_change_check": "2026-09-20T18:32:51-07:00"
                     }
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-20T18:32:51-07:00",
+            "link_content_hash": "92b94a7013d02cdafd4ec36ddce4b387ab81d554dcedae2ab12f47d0913c48e1",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:33:17-07:00"
+                }
+            }
         },
         {
-            "citation": "Alaska Stat. § 10.06.478 (Director conflicts of interest)",
+            "citation": "Alaska Stat. \u00a7 10.06.478 (Director conflicts of interest)",
             "url": "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf",
-            "last_verified": "2026-09-20T14:53:36-07:00",
-            "last_change_check": "2026-09-20T14:53:36-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-20T18:34:13-07:00",
+            "last_change_check": "2026-09-20T18:34:13-07:00",
+            "last_verified_method": "ai",
             "content_hash": "f32e9fd3636f4ce5226f7721bed76fd745fa8b64489ed719c8f64a94fee35289",
             "notes": "Alaska has no dedicated common-interest-community statute on board-member self-dealing; AUCIOA (AS 34.08.330(a)) only imposes a general fiduciary 'care required of fiduciaries' standard on executive board members without a specific conflict-of-interest/self-dealing procedure. The only Alaska statute expressly titled 'Director conflicts of interest' is AS 10.06.478, found in the Alaska Corporations Code (Title 10, ch. 06) rather than in the Alaska Nonprofit Corporation Act (Title 10, ch. 20) under which most Alaska HOAs are incorporated. It sets out disclosure/approval procedures that insulate an interested-director contract from being void or voidable. I could not confirm in the retrieved pages whether AS 10.20 (Nonprofit Corporation Act) expressly incorporates AS 10.06.478 by reference for nonprofit HOAs, so applicability to a nonprofit-corporation HOA board is not certain from the sources retrieved; the Nonprofit Corporation Act's own text as retrieved shows only a related provision allowing articles to limit director liability for breach of fiduciary duty (AS 10.20.151(d)), not a self-contained conflict-of-interest procedure. Users should verify with the Alaska Nonprofit Corporation Act's cross-reference/incorporation provisions or official Alaska Statutes site.",
             "topic_keys": [
@@ -451,32 +522,40 @@
                         "verified_url": "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Alaska Stat. § 10.06.478 (Director conflicts of interest)",
+                        "citation_claimed": "Alaska Stat. \u00a7 10.06.478 (Director conflicts of interest)",
                         "sections_observed": [
                             "10.06.478"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "Sec. 10.06.478. Director conflicts of interest. (a) A contract or other transaction between a c orporation and one or more of the directors of the corporation, or between a corporation and a corporation, firm, or association in which one or more of the directors of the corporation has a material financial interest, is neither void nor voidable becaus e the director or directors or the other corpor"
+                        "excerpt_opening": "Sec. 10.06.478. Director conflicts of interest. (a) A contract or other transaction between a c orporation and one or more of the directors of the corporation, or between a corporation and a corporation, firm, or association in which one or more of the directors of the corporation has a material financial interest, is neither void nor voidable becaus e the director or directors or the other corpor",
+                        "last_change_check": "2026-09-20T18:33:17-07:00"
                     }
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-20T18:33:17-07:00",
+            "link_content_hash": "f32e9fd3636f4ce5226f7721bed76fd745fa8b64489ed719c8f64a94fee35289",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:33:41-07:00"
+                }
+            }
         },
         {
-            "citation": "Alaska Stat. § 10.20.151(d)–(e) (Alaska Nonprofit Corporation Act)",
+            "citation": "Alaska Stat. \u00a7 10.20.151(d)\u2013(e) (Alaska Nonprofit Corporation Act)",
             "url": "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf",
-            "last_verified": "2026-09-20T14:54:01-07:00",
-            "last_change_check": "2026-09-20T14:54:01-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-20T18:34:13-07:00",
+            "last_change_check": "2026-09-20T18:34:13-07:00",
+            "last_verified_method": "ai",
             "content_hash": "76a3d8fee348960c478db172e8701fff5b6a2319bdd5cbf61d7d9eef14b19930",
-            "notes": "Most Alaska HOAs and condo associations are organized as nonprofit corporations under Title 10, Chapter 20 (AS 10.20), which is the corporate code most Alaska HOAs run on. AS 10.20.151(d) permits (but does not mandate) a provision in the articles of incorporation eliminating or limiting a director's personal liability for monetary damages for breach of fiduciary duty, and (d) lists carve-outs (duty of loyalty, bad-faith/intentional misconduct or knowing violation of law, and transactions yielding improper personal benefit) that cannot be limited; subsection (e) makes the limitation prospective only. This directly addresses the 'personal liability risk' half of the topic for HOA directors, but the statute itself does not impose or govern a D&O insurance requirement — indemnification and insurance-purchase authority for nonprofit corporation directors instead flows through the general corporate powers/indemnification provisions (e.g., AS 10.06.490, incorporated by reference for nonprofits via AS 10.20.011(14)), which is a related but separate section. No provision specific to common-interest-community associations under AS 34.08 (AUCIOA) independently governs director personal liability limitation; AUCIOA's AS 34.08.420 instead addresses unit owner (not director) tort/contract liability. Given the topic bundles both liability-limitation and D&O insurance context, and this section only squarely covers the former, governs_topic is marked 'partial'.",
+            "notes": "Most Alaska HOAs and condo associations are organized as nonprofit corporations under Title 10, Chapter 20 (AS 10.20), which is the corporate code most Alaska HOAs run on. AS 10.20.151(d) permits (but does not mandate) a provision in the articles of incorporation eliminating or limiting a director's personal liability for monetary damages for breach of fiduciary duty, and (d) lists carve-outs (duty of loyalty, bad-faith/intentional misconduct or knowing violation of law, and transactions yielding improper personal benefit) that cannot be limited; subsection (e) makes the limitation prospective only. This directly addresses the 'personal liability risk' half of the topic for HOA directors, but the statute itself does not impose or govern a D&O insurance requirement \u2014 indemnification and insurance-purchase authority for nonprofit corporation directors instead flows through the general corporate powers/indemnification provisions (e.g., AS 10.06.490, incorporated by reference for nonprofits via AS 10.20.011(14)), which is a related but separate section. No provision specific to common-interest-community associations under AS 34.08 (AUCIOA) independently governs director personal liability limitation; AUCIOA's AS 34.08.420 instead addresses unit owner (not director) tort/contract liability. Given the topic bundles both liability-limitation and D&O insurance context, and this section only squarely covers the former, governs_topic is marked 'partial'.",
             "topic_keys": [
                 "fiduciary/liability_exposure"
             ],
@@ -500,32 +579,40 @@
                         "verified_url": "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Alaska Stat. § 10.20.151(d)–(e) (Alaska Nonprofit Corporation Act)",
+                        "citation_claimed": "Alaska Stat. \u00a7 10.20.151(d)\u2013(e) (Alaska Nonprofit Corporation Act)",
                         "sections_observed": [
                             "10.20.151"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "Sec. 10.20.151. Articles of incorporation; relationship to bylaws; dire ctor liab. i lit(ya) The articles o f incorporation must set out (1) the name of the corporation; (2) the period of its duration, which may be perpetual; (3) the purpose or purposes for which the corporation is organized; (4) provisions, not inconsistent with law, which the incorporators elect to set out in the articles of inc"
+                        "excerpt_opening": "Sec. 10.20.151. Articles of incorporation; relationship to bylaws; dire ctor liab. i lit(ya) The articles o f incorporation must set out (1) the name of the corporation; (2) the period of its duration, which may be perpetual; (3) the purpose or purposes for which the corporation is organized; (4) provisions, not inconsistent with law, which the incorporators elect to set out in the articles of inc",
+                        "last_change_check": "2026-09-20T18:33:41-07:00"
                     }
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-20T18:33:41-07:00",
+            "link_content_hash": "76a3d8fee348960c478db172e8701fff5b6a2319bdd5cbf61d7d9eef14b19930",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:34:06-07:00"
+                }
+            }
         },
         {
-            "citation": "Alaska Stat. § 34.08.590 (Resales of units)",
+            "citation": "Alaska Stat. \u00a7 34.08.590 (Resales of units)",
             "url": "https://www.akleg.gov/basis/statutes.asp",
-            "last_verified": "2026-09-20T14:57:19-07:00",
-            "last_change_check": "2026-09-20T14:57:19-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-20T18:34:13-07:00",
+            "last_change_check": "2026-09-20T18:34:13-07:00",
+            "last_verified_method": "ai",
             "content_hash": "309c5691aa394f5dbf33d0619a4fa58da845a99717db0e8d519f54f95007e44c",
-            "notes": "AS 34.08.590(a) requires a unit owner selling a unit (in a resale not requiring a public offering statement) to furnish the purchaser a certificate disclosing, among other things, 'the amount of reserves for capital expenditures and of any portions of the reserves designated by the association for a specified project' and any capital expenditures over $3,000 approved for the current and next two fiscal years. The association must prepare this certificate for the owner within 10 days of a written request (§ 34.08.590(b)). This is the Alaska Uniform Common Interest Ownership Act's resale-disclosure mechanism and is the most directly applicable provision requiring reserve-fund information to be disclosed to a prospective buyer. Reserve disclosure in new-unit sales is instead folded into the broader public offering statement requirements of AS 34.08.520-.530, which require budget and financial disclosures but do not use the specific phrase 'reserves' as explicitly as § 34.08.590(a)(5) does. AUCIOA (and the enumerated resale-disclosure section, § 34.08.590) applies to common interest communities created after Jan. 1, 1986, and also extends in part to certain pre-1986 communities.",
+            "notes": "AS 34.08.590(a) requires a unit owner selling a unit (in a resale not requiring a public offering statement) to furnish the purchaser a certificate disclosing, among other things, 'the amount of reserves for capital expenditures and of any portions of the reserves designated by the association for a specified project' and any capital expenditures over $3,000 approved for the current and next two fiscal years. The association must prepare this certificate for the owner within 10 days of a written request (\u00a7 34.08.590(b)). This is the Alaska Uniform Common Interest Ownership Act's resale-disclosure mechanism and is the most directly applicable provision requiring reserve-fund information to be disclosed to a prospective buyer. Reserve disclosure in new-unit sales is instead folded into the broader public offering statement requirements of AS 34.08.520-.530, which require budget and financial disclosures but do not use the specific phrase 'reserves' as explicitly as \u00a7 34.08.590(a)(5) does. AUCIOA (and the enumerated resale-disclosure section, \u00a7 34.08.590) applies to common interest communities created after Jan. 1, 1986, and also extends in part to certain pre-1986 communities.",
             "topic_keys": [
                 "reserves/disclosures"
             ],
@@ -548,32 +635,40 @@
                         "verified_url": "https://www.akleg.gov/basis/statutes.asp",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Alaska Stat. § 34.08.590 (Resales of units)",
+                        "citation_claimed": "Alaska Stat. \u00a7 34.08.590 (Resales of units)",
                         "sections_observed": [
                             "34.08.590"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 717,
-                        "excerpt_opening": "Sec. 34.08.590. Resales of units. References12 AAC 64.500 AS 34.08.320 Powers of unit owners' association. AS 34.08.490 Association records. HistoryHistory. (? 1 ch 95 SLA 1985; am ? 8 ch 61 SLA 1986)here NOTICE: This online infobase is an unofficial version of the Alaska Statutes and may contain errors or omissions. The information is provided as a convenience to the public. The State of Alaska, "
+                        "excerpt_opening": "Sec. 34.08.590. Resales of units. References12 AAC 64.500 AS 34.08.320 Powers of unit owners' association. AS 34.08.490 Association records. HistoryHistory. (? 1 ch 95 SLA 1985; am ? 8 ch 61 SLA 1986)here NOTICE: This online infobase is an unofficial version of the Alaska Statutes and may contain errors or omissions. The information is provided as a convenience to the public. The State of Alaska, ",
+                        "last_change_check": "2026-09-20T18:34:06-07:00"
                     }
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-20T18:34:06-07:00",
+            "link_content_hash": "309c5691aa394f5dbf33d0619a4fa58da845a99717db0e8d519f54f95007e44c",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.akleg.gov/basis/statutes.asp": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:34:07-07:00"
+                }
+            }
         },
         {
-            "citation": "Alaska Stat. § 34.08.320(a)(1)",
+            "citation": "Alaska Stat. \u00a7 34.08.320(a)(1)",
             "url": "https://www.akleg.gov/basis/statutes.asp",
-            "last_verified": "2026-09-20T14:58:13-07:00",
-            "last_change_check": "2026-09-20T14:58:13-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-20T18:34:13-07:00",
+            "last_change_check": "2026-09-20T18:34:13-07:00",
+            "last_verified_method": "ai",
             "content_hash": "ed49063adfb6a82ab6b8a598809259bc3b95fc21faceda3372b2af1c5e6fb232",
-            "notes": "AS 34.08.320(a) is the general 'Powers of unit owners' association' provision of the Alaska Uniform Common Interest Ownership Act (AUCIOA). It states that, subject to the declaration, the association may 'adopt and amend bylaws and rules and regulations' among its enumerated powers. This establishes the board/association's basic authority to adopt and amend operating rules, but the retrieved text of Chapter 34.08 does not contain the more granular procedural mechanics described in the topic (e.g., a mandatory 30-day advance notice of a proposed rule change, adoption only at an open meeting, or a member petition process to reverse an adopted rule). No separate Alaska statute or regulation imposing those specific procedural steps for rule adoption was located in the sources retrieved. Accordingly, § 34.08.320 is the most directly applicable statutory provision on this topic, but it only partially addresses the procedural requirements contemplated by the topic description.",
+            "notes": "AS 34.08.320(a) is the general 'Powers of unit owners' association' provision of the Alaska Uniform Common Interest Ownership Act (AUCIOA). It states that, subject to the declaration, the association may 'adopt and amend bylaws and rules and regulations' among its enumerated powers. This establishes the board/association's basic authority to adopt and amend operating rules, but the retrieved text of Chapter 34.08 does not contain the more granular procedural mechanics described in the topic (e.g., a mandatory 30-day advance notice of a proposed rule change, adoption only at an open meeting, or a member petition process to reverse an adopted rule). No separate Alaska statute or regulation imposing those specific procedural steps for rule adoption was located in the sources retrieved. Accordingly, \u00a7 34.08.320 is the most directly applicable statutory provision on this topic, but it only partially addresses the procedural requirements contemplated by the topic description.",
             "topic_keys": [
                 "rules/amendment_procedures"
             ],
@@ -598,32 +693,40 @@
                         "verified_url": "https://www.akleg.gov/basis/statutes.asp",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Alaska Stat. § 34.08.320(a)(1)",
+                        "citation_claimed": "Alaska Stat. \u00a7 34.08.320(a)(1)",
                         "sections_observed": [
                             "34.08.320"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 839,
-                        "excerpt_opening": "Sec. 34.08.320. Powers of unit owners' association. ReferencesAS 34.08.110 Construction and validity of declaration and bylaws. AS 34.08.240 Easement rights. AS 34.08.280 Master associations. AS 34.08.280 Master associations. AS 34.08.470 Lien for assessments. HistoryHistory. (? 1 ch 95 SLA 1985; am ? 23 ch 161 SLA 1988)here NOTICE: This online infobase is an unofficial version of the Alaska Statu"
+                        "excerpt_opening": "Sec. 34.08.320. Powers of unit owners' association. ReferencesAS 34.08.110 Construction and validity of declaration and bylaws. AS 34.08.240 Easement rights. AS 34.08.280 Master associations. AS 34.08.280 Master associations. AS 34.08.470 Lien for assessments. HistoryHistory. (? 1 ch 95 SLA 1985; am ? 23 ch 161 SLA 1988)here NOTICE: This online infobase is an unofficial version of the Alaska Statu",
+                        "last_change_check": "2026-09-20T18:34:07-07:00"
                     }
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-20T18:34:07-07:00",
+            "link_content_hash": "ed49063adfb6a82ab6b8a598809259bc3b95fc21faceda3372b2af1c5e6fb232",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.akleg.gov/basis/statutes.asp": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:34:07-07:00"
+                }
+            }
         },
         {
-            "citation": "Alaska Stat. § 34.08.800 - Obligation of good faith",
+            "citation": "Alaska Stat. \u00a7 34.08.800 - Obligation of good faith",
             "url": "https://www.akleg.gov/basis/statutes.asp",
-            "last_verified": "2026-09-20T14:58:57-07:00",
-            "last_change_check": "2026-09-20T14:58:57-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-20T18:34:13-07:00",
+            "last_change_check": "2026-09-20T18:34:13-07:00",
+            "last_verified_method": "ai",
             "content_hash": "2b56821e7b500a50441f5f24b9694fe5ae63b55892432ccdf35dd630d15c3cdd",
-            "notes": "Alaska's AUCIOA (AS 34.08) does not contain a provision expressly requiring that association rules be enforced uniformly, reasonably, or without arbitrary/capricious discrimination among similarly situated owners, nor a provision stating that isolated non-enforcement does not waive future enforcement. The closest analog located is AS 34.08.800, the general 'Obligation of good faith,' under which every contract and duty under the Act carries an obligation of good faith; this is a general contract-law principle rather than a specific enforcement-consistency mandate. Note that AS 34.08.770 ('Uniformity of application and construction') is NOT relevant to this topic despite its similar title — that section (like its counterparts in other UCIOA-adopting states, e.g., RCW 64.34.950) only directs courts to construe the Act so as to promote uniformity of the law among the various states that have enacted the Uniform Common Interest Ownership Act, and has nothing to do with uniform enforcement of rules against unit owners. Other remedy provisions such as AS 34.08.670 (effect of violations) and AS 34.08.810 (liberal administration of remedies) were also reviewed and do not impose an enforcement-consistency duty. Because no Alaska statute squarely codifies the non-arbitrary/uniform-enforcement doctrine for common interest communities, this should be treated as only partially/weakly governed by statute, with the doctrine more likely arising (if at all) from Alaska common law or declaration/bylaw language rather than AUCIOA itself.",
+            "notes": "Alaska's AUCIOA (AS 34.08) does not contain a provision expressly requiring that association rules be enforced uniformly, reasonably, or without arbitrary/capricious discrimination among similarly situated owners, nor a provision stating that isolated non-enforcement does not waive future enforcement. The closest analog located is AS 34.08.800, the general 'Obligation of good faith,' under which every contract and duty under the Act carries an obligation of good faith; this is a general contract-law principle rather than a specific enforcement-consistency mandate. Note that AS 34.08.770 ('Uniformity of application and construction') is NOT relevant to this topic despite its similar title \u2014 that section (like its counterparts in other UCIOA-adopting states, e.g., RCW 64.34.950) only directs courts to construe the Act so as to promote uniformity of the law among the various states that have enacted the Uniform Common Interest Ownership Act, and has nothing to do with uniform enforcement of rules against unit owners. Other remedy provisions such as AS 34.08.670 (effect of violations) and AS 34.08.810 (liberal administration of remedies) were also reviewed and do not impose an enforcement-consistency duty. Because no Alaska statute squarely codifies the non-arbitrary/uniform-enforcement doctrine for common interest communities, this should be treated as only partially/weakly governed by statute, with the doctrine more likely arising (if at all) from Alaska common law or declaration/bylaw language rather than AUCIOA itself.",
             "topic_keys": [
                 "rules/enforcement_consistency"
             ],
@@ -647,23 +750,31 @@
                         "verified_url": "https://www.akleg.gov/basis/statutes.asp",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Alaska Stat. § 34.08.800 - Obligation of good faith",
+                        "citation_claimed": "Alaska Stat. \u00a7 34.08.800 - Obligation of good faith",
                         "sections_observed": [
                             "34.08.800"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 595,
-                        "excerpt_opening": "Sec. 34.08.800. Obligation of good faith. HistoryHistory. (? 1 ch 95 SLA 1985)here NOTICE: This online infobase is an unofficial version of the Alaska Statutes and may contain errors or omissions. The information is provided as a convenience to the public. The State of Alaska, Alaska State Legislature, and Legislative Affairs Agency make no warranty, express or implied, of the accuracy of the info"
+                        "excerpt_opening": "Sec. 34.08.800. Obligation of good faith. HistoryHistory. (? 1 ch 95 SLA 1985)here NOTICE: This online infobase is an unofficial version of the Alaska Statutes and may contain errors or omissions. The information is provided as a convenience to the public. The State of Alaska, Alaska State Legislature, and Legislative Affairs Agency make no warranty, express or implied, of the accuracy of the info",
+                        "last_change_check": "2026-09-20T18:34:08-07:00"
                     }
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-20T18:34:08-07:00",
+            "link_content_hash": "2b56821e7b500a50441f5f24b9694fe5ae63b55892432ccdf35dd630d15c3cdd",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://www.akleg.gov/basis/statutes.asp": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T18:34:08-07:00"
+                }
+            }
         }
     ],
     "next_review_due": "2027-01-01",
@@ -688,7 +799,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "The section text on the page does not appear to address this topic: The fetched section (AS 34.08.190) covers alterations of units by unit owners, not the statutory basis for architectural approval authority, which is a distinct governance topic.",
-            "citation_proposed": "Alaska Stat. § 34.08.190 (Alterations of Units)",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.190 (Alterations of Units)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 4,
@@ -701,7 +812,7 @@
         "architectural/decision_timeline": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Alaska's Uniform Common Interest Ownership Act (AS 34.08) does not contain a general statutory requirement that architectural review/change requests submitted to an association's board or architectural committee be decided within a specified number of days, nor a 'deemed approved' provision for such requests. The only comparable timeline found in AS 34.08 is § 34.08.200(a), which gives the executive board 30 days to determine that a unit-owner-proposed reallocation of interests (in connection with relocating boundaries between adjoining units) is unreasonable, but this governs boundary/interest reallocation amendments, not general architectural modification approvals, so it does not govern the stated topic. No other Alaska statute (e.g., the Horizontal Property Regimes Act, AS 34.07) was found to impose an architectural decision timeline either.",
+            "detail": "Alaska's Uniform Common Interest Ownership Act (AS 34.08) does not contain a general statutory requirement that architectural review/change requests submitted to an association's board or architectural committee be decided within a specified number of days, nor a 'deemed approved' provision for such requests. The only comparable timeline found in AS 34.08 is \u00a7 34.08.200(a), which gives the executive board 30 days to determine that a unit-owner-proposed reallocation of interests (in connection with relocating boundaries between adjoining units) is unreasonable, but this governs boundary/interest reallocation amendments, not general architectural modification approvals, so it does not govern the stated topic. No other Alaska statute (e.g., the Horizontal Property Regimes Act, AS 34.07) was found to impose an architectural decision timeline either.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
@@ -716,7 +827,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Alaska Stat. § 34.08.460",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.460",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 7,
@@ -730,7 +841,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Alaska Stat. § 34.08.330(c)",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.330(c)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 8,
@@ -744,7 +855,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Alaska Stat. § 34.08.460",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.460",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 8,
@@ -758,7 +869,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Alaska Stat. § 34.08.310",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.310",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 6,
@@ -772,7 +883,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Alaska Stat. § 34.08.110(c)",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.110(c)",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 3,
@@ -786,7 +897,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Alaska Stat. § 34.08.320(a)(1), (11)",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.320(a)(1), (11)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 6,
@@ -800,7 +911,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "The section text on the page does not appear to address this topic: This section pertains to association records, not general disclosure requirements or deadlines for annual, assessment, or member-requested disclosures.",
-            "citation_proposed": "Alaska Stat. § 34.08.490",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.490",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 2,
@@ -814,7 +925,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Alaska Stat. § 34.08.590 (Resales of Units)",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.590 (Resales of Units)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 7,
@@ -828,7 +939,7 @@
             "status": "no_authority_found",
             "reason_code": "topic_not_governed",
             "detail": "Alaska has no statute specifically imposing secret-ballot, double-envelope, or mail-ballot procedural requirements for homeowners/condominium association elections. Most Alaska associations are organized under the Alaska Nonprofit Corporation Act (AS 10.20), and AS 10.20.071 is the closest applicable provision, but it only addresses general voting rights and proxy voting: 'The right of the members, or any class or classes of members, to vote may be limited, enlarged, or denied to the extent specified in the articles of incorporation or the bylaws' and 'A member entitled to vote may vote in person or, unless the articles of incorporation or the bylaws otherwise provide, may vote by proxy executed in writing by the member or by the attorney-in-fact for the member' (touchngo.com, AS 10.20.071(a)-(b)). It does not mandate secret ballots, a double-envelope mailing system, or specific mail-ballot mechanics. The Alaska Uniform Common Interest Ownership Act (AS 34.08.410, 'Voting and proxies') similarly addresses voting/proxy rules for condominiums, planned communities, and cooperatives created after 1986 without prescribing secret-ballot or double-envelope mail procedures. One industry summary notes that 'Alaska permits member voting in person, by proxy, and for director/officer elections by mail (if bylaws permit); even with remote communication for meetings, the statute does not authorize electronic member ballots,' underscoring that Alaska leaves specific ballot mechanics to each association's governing documents rather than statute. Because no Alaska statute imposes the secret-ballot/double-envelope/mail-ballot duty described by this topic, governs_topic is marked 'no' even though AS 10.20.071 is the nearest related voting provision.",
-            "citation_proposed": "Alaska Stat. § 10.20.071",
+            "citation_proposed": "Alaska Stat. \u00a7 10.20.071",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
@@ -842,7 +953,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "The section text on the page does not appear to address this topic: The fetched section only shows cross-references and history notes for Sec. 34.08.330, with no actual statutory text on candidate qualification or disqualification rules for executive board members.",
-            "citation_proposed": "Alaska Stat. § 34.08.330 (Executive board members and officers)",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.330 (Executive board members and officers)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 3,
@@ -870,7 +981,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Alaska Stat. § 34.08.400",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.400",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 6,
@@ -884,7 +995,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "The section text on the page does not appear to address this topic: The fetched text only contains history/disclaimer notice with no actual statutory content about meeting notice requirements or election timelines, so it cannot verify the claimed topic.",
-            "citation_proposed": "Alaska Stat. § 10.20.066 (Notice of meetings)",
+            "citation_proposed": "Alaska Stat. \u00a7 10.20.066 (Notice of meetings)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 2,
@@ -897,7 +1008,7 @@
         "enforcement/adrs": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "No Alaska statute or regulation imposes a mandatory pre-litigation ADR requirement (with a certificate of compliance, tolling of limitations, service-of-request procedures, etc.) for common interest community/HOA disputes. The Alaska Uniform Common Interest Ownership Act (AS 34.08) is the governing statute for common interest communities generally, but its ADR-related language (found in a legislative amendment adding a subsection to AS 34.08.670) is permissive only — it states that parties to a dispute 'may agree to resolve the dispute by a form of binding or nonbinding alternative dispute resolution,' which is voluntary rather than a mandatory prerequisite to filing suit. I could not confirm from an official Alaska Legislature codified-statute page (as opposed to bill text) that this amendment is currently in force as printed AS 34.08.670 text, so it is not reported as the citation. Alaska Rule of Civil Procedure 100 allows a party to move for court-ordered mediation after a complaint is already filed, which is a general civil-procedure mechanism, not an HOA-specific prefiling ADR mandate. No official state source (Alaska Statutes, Alaska Administrative Code, or Alaska Court Rules) was found imposing the kind of mandatory prefiling ADR regime described in the topic for homeowners/common interest associations.",
+            "detail": "No Alaska statute or regulation imposes a mandatory pre-litigation ADR requirement (with a certificate of compliance, tolling of limitations, service-of-request procedures, etc.) for common interest community/HOA disputes. The Alaska Uniform Common Interest Ownership Act (AS 34.08) is the governing statute for common interest communities generally, but its ADR-related language (found in a legislative amendment adding a subsection to AS 34.08.670) is permissive only \u2014 it states that parties to a dispute 'may agree to resolve the dispute by a form of binding or nonbinding alternative dispute resolution,' which is voluntary rather than a mandatory prerequisite to filing suit. I could not confirm from an official Alaska Legislature codified-statute page (as opposed to bill text) that this amendment is currently in force as printed AS 34.08.670 text, so it is not reported as the citation. Alaska Rule of Civil Procedure 100 allows a party to move for court-ordered mediation after a complaint is already filed, which is a general civil-procedure mechanism, not an HOA-specific prefiling ADR mandate. No official state source (Alaska Statutes, Alaska Administrative Code, or Alaska Court Rules) was found imposing the kind of mandatory prefiling ADR regime described in the topic for homeowners/common interest associations.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
@@ -912,7 +1023,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Alaska Stat. § 34.08.320(a)(11)",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.320(a)(11)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 7,
@@ -926,7 +1037,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Alaska Stat. § 34.08.320(a)(11)",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.320(a)(11)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 11,
@@ -939,7 +1050,7 @@
         "enforcement/idrs": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "No Alaska statute was located that mandates an internal dispute resolution (IDR) procedure for community associations with the specific features described (no-fee participation, binding written agreements, right to refuse, annual disclosure, etc.). Alaska's Uniform Common Interest Ownership Act (AS 34.08) governs post-1986 condominiums, planned communities, and cooperatives, and general secondary sources indicate that disputes are handled through bylaws-based internal processes and the courts rather than a statutory ombudsman or mandated IDR scheme. Search results turned up legislative bill text (e.g., a proposed amendment to AS 34.08.320 that would let an association's rules *optionally* require nonbinding ADR before a court action, and a proposed AS 34.08.670(b) allowing parties to *agree* to binding/nonbinding ADR) — but bill/session-law text does not establish that these provisions are currently codified, and even if enacted they would be permissive (association may choose to require ADR) rather than a statutory mandate matching the IDR topic. A live search of the current codified text of AS 34.08.320 and AS 34.08.670 (via lawserver.com and other mirrors) did not show an enacted IDR mandate. Given the uncertainty about whether the bill language was ultimately codified, and that even the proposed language is permissive rather than a mandatory IDR requirement, no statute clearly governing this topic was confirmed.",
+            "detail": "No Alaska statute was located that mandates an internal dispute resolution (IDR) procedure for community associations with the specific features described (no-fee participation, binding written agreements, right to refuse, annual disclosure, etc.). Alaska's Uniform Common Interest Ownership Act (AS 34.08) governs post-1986 condominiums, planned communities, and cooperatives, and general secondary sources indicate that disputes are handled through bylaws-based internal processes and the courts rather than a statutory ombudsman or mandated IDR scheme. Search results turned up legislative bill text (e.g., a proposed amendment to AS 34.08.320 that would let an association's rules *optionally* require nonbinding ADR before a court action, and a proposed AS 34.08.670(b) allowing parties to *agree* to binding/nonbinding ADR) \u2014 but bill/session-law text does not establish that these provisions are currently codified, and even if enacted they would be permissive (association may choose to require ADR) rather than a statutory mandate matching the IDR topic. A live search of the current codified text of AS 34.08.320 and AS 34.08.670 (via lawserver.com and other mirrors) did not show an enacted IDR mandate. Given the uncertainty about whether the bill language was ultimately codified, and that even the proposed language is permissive rather than a mandatory IDR requirement, no statute clearly governing this topic was confirmed.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
@@ -954,7 +1065,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Alaska Stat. § 10.06.450(b)",
+            "citation_proposed": "Alaska Stat. \u00a7 10.06.450(b)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 3,
@@ -968,7 +1079,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Alaska Statutes § 10.06.450",
+            "citation_proposed": "Alaska Statutes \u00a7 10.06.450",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -982,7 +1093,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Alaska Stat. § 10.06.478 (Director conflicts of interest)",
+            "citation_proposed": "Alaska Stat. \u00a7 10.06.478 (Director conflicts of interest)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -996,7 +1107,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Alaska Stat. § 10.20.151(d)–(e) (Alaska Nonprofit Corporation Act)",
+            "citation_proposed": "Alaska Stat. \u00a7 10.20.151(d)\u2013(e) (Alaska Nonprofit Corporation Act)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 5,
@@ -1010,7 +1121,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Alaska Stat. § 34.08.330(a)",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.330(a)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1038,7 +1149,7 @@
             "status": "no_authority_found",
             "reason_code": "topic_not_governed",
             "detail": "AS 34.08.390 is the Alaska Uniform Common Interest Ownership Act's 'Meetings' provision, the most directly relevant section on association meetings. Its full text only requires an annual meeting, sets out who may call a special meeting (president, majority of the executive board, or 20% of unit owners), and prescribes notice content and timing (10-60 days, method of delivery, agenda items). It contains no language requiring that meetings be open to all members, no right for members/owners to attend or speak, and no requirement for a member-comment period before board votes (unlike, e.g., Arizona's AS 33-1248 open-meeting/right-to-speak provision). No other section of AS 34.08 was found in the retrieved text that supplies such a right. Accordingly, this jurisdiction's statute does not appear to impose the specific member-attendance/right-to-speak duty described by this topic, though 34.08.390 is reported as the closest governing provision on meetings generally.",
-            "citation_proposed": "Alaska Stat. § 34.08.390",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.390",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
@@ -1052,7 +1163,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Alaska Stat. § 10.20.131 (Alaska Nonprofit Corporation Act, \"Books and records\")",
+            "citation_proposed": "Alaska Stat. \u00a7 10.20.131 (Alaska Nonprofit Corporation Act, \"Books and records\")",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 5,
@@ -1066,7 +1177,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Alaska Statutes § 34.08.390 (Meetings)",
+            "citation_proposed": "Alaska Statutes \u00a7 34.08.390 (Meetings)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 7,
@@ -1094,7 +1205,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Alaska Stat. § 34.08.590 (Resales of units)",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.590 (Resales of units)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 5,
@@ -1108,7 +1219,7 @@
             "status": "no_authority_found",
             "reason_code": "topic_not_governed",
             "detail": "AS 34.08.320(a)(2) grants the unit owners' association the power to 'adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners,' but this is a permissive grant of authority, not a mandatory minimum funding level or percentage. Alaska imposes no statutory requirement to fund reserves to any specified threshold; the only reserve-related mandate in AUCIOA is a disclosure obligation in the public offering statement under AS 34.08.530(5), requiring certified reserve calculations and assumptions for new developments, not an ongoing minimum funding standard for existing associations. Industry summaries confirm there is no statutory minimum reserve funding requirement in Alaska.",
-            "citation_proposed": "Alaska Stat. § 34.08.320(a)(2)",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.320(a)(2)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
@@ -1136,7 +1247,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "The section text on the page does not appear to address this topic: The fetched text is Sec. 34.08.320 covering general powers of the unit owners' association, not specific procedural requirements for adopting or amending operating rules.",
-            "citation_proposed": "Alaska Stat. § 34.08.320(a)(1)",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.320(a)(1)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 7,
@@ -1150,7 +1261,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Alaska Stat. § 34.08.800 - Obligation of good faith",
+            "citation_proposed": "Alaska Stat. \u00a7 34.08.800 - Obligation of good faith",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 3,

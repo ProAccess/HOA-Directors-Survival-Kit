@@ -839,6 +839,11 @@ function sourceUrlIsContentsPage(string $url, string $citation): bool
     $parsed = parse_url(trim($url));
     if (!is_array($parsed)) return false;
 
+    // The fragment counts. A server never receives one, but this check is about what a PERSON
+    // clicking the stored link sees, and a site's own script can resolve the hash: akleg.gov's
+    // statutes.js turns "statutes.asp#34.08.590" into that section, while bare "statutes.asp"
+    // leaves them on an empty shell. Judging this server-side condemns the working link and
+    // the useless one alike - see sourceContentFetchers() for the same distinction.
     $tail = (string)($parsed['path'] ?? '') . ' ' . (string)($parsed['query'] ?? '') . ' ' . (string)($parsed['fragment'] ?? '');
 
     // Compare with separators removed so "35-20-12", "35.20.12" and "352012" all match.
@@ -12444,7 +12449,8 @@ switch ($action) {
                         // that can change the answer. acts_searched exists to tell those apart.
                         $settled = $forceResearch ? null : sourceDiscoverySettledAnswer($jKey, $layer, $topicLabel, $regimeKey);
                         if ($settled !== null) {
-                            $summary['skipped_recently_searched'] = ($summary['skipped_recently_searched'] ?? 0) + 1;                            $reportDiscoveryProgress('Already answered on ' . $settled['asked_on'] . ' — not asked again. ' . $position . '.');
+                            $summary['skipped_recently_searched'] = ($summary['skipped_recently_searched'] ?? 0) + 1;
+                            $reportDiscoveryProgress('Already answered on ' . $settled['asked_on'] . ' — not asked again. ' . $position . '.');
                             $outcomes[] = array_merge($baseOutcome, [
                                 'status' => 'skipped_recently_searched',
                                 'reason_code' => 'already_answered',

@@ -1160,7 +1160,21 @@
                         ]
                     },
                     "applies_when": "Common interest community subject to the Uniform Act.",
-                    "qualifier": "This association is governed by the Alaska Uniform Common Interest Ownership Act, AS 34.08. Report only the AS 34.08 provision."
+                    "qualifier": "This association is governed by the Alaska Uniform Common Interest Ownership Act, AS 34.08. Report only the AS 34.08 provision.",
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "AS 34.08.010 (Applicability generally)",
+                            "url": "https://www.akleg.gov/pdf/20/Bills/all/HB0477A.pdf",
+                            "quote": "",
+                            "checked_on": "2026-09-20",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "incomplete",
+                                "detail": "evidence record needs both url and quote"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "horizontal_property",
@@ -1189,47 +1203,64 @@
             ],
             "notes": "Only 2 sources, both screening section_missing on www.akleg.gov. Needs a secondary-source gate before discovery is worth running.",
             "bootstrap": {
-                "generated_on": "2026-09-19T11:32:20-07:00",
+                "generated_on": "2026-09-20T18:36:34-07:00",
                 "findings": [
                     {
                         "type": "condominium",
                         "act_found": "uncertain",
-                        "act_name": "Alaska Uniform Common Interest Ownership Act (AS 34.08)",
-                        "citation_range": "AS 34.08.010 – AS 34.08.795 (approx.; exact final section not verified)",
+                        "act_name": "Alaska Common Interest Ownership Act (AS 34.08 - covers condominiums, cooperatives, and planned communities as 'common interest communities')",
+                        "citation_range": "AS 34.08.010 – AS 34.08.910 (approximate; end section not confirmed)",
                         "scope_section": "AS 34.08.010 (Applicability generally)",
-                        "scope_url": "",
+                        "scope_url": "https://www.akleg.gov/pdf/20/Bills/all/HB0477A.pdf",
                         "claimed_quote": "",
-                        "effective_date_note": "none known beyond what is stated in AS 34.08.010 itself, which was not fully retrieved",
-                        "confidence": 0.4,
-                        "notes": "AS 34.08 is Alaska's condominium/common-interest-community statute (it also covers cooperatives and planned communities), with AS 34.08.010 titled 'Applicability generally' as the chapter's scope provision, but only a truncated bill-markup excerpt ('Except as provided in AS 34.08.025...') was retrievable rather than a clean verbatim sentence from a codified statute page. A related but narrower applicability section, AS 34.08.510, was retrieved in full text from an akleg.gov bill page ('The provisions of AS 34.08.510 - 34.08.700 apply to all units subject to this chapter...') but that governs only Article 5 (consumer protections), not the whole act's scope.",
-                        "official_host": false,
-                        "status": "incomplete"
+                        "effective_date_note": "none known beyond general 1986 UCIOA enactment date for the chapter",
+                        "confidence": 0.45,
+                        "notes": "Located the applicability section heading 'Applicability generally' at AS 34.08.010, but the retrieved page only shows a truncated fragment ('Except as provided in AS 34.08.025 ...'), not a complete verbatim sentence, so scope_quote cannot be supplied; also could not confirm the exact last section number of the chapter. Alaska does not have a separate stand-alone Condominium Act — condominiums are one of three property forms (condominium, cooperative, planned community) governed together under AS 34.08.",
+                        "official_host": true,
+                        "detail": "the cited section states no scope for the act, and no scope provision was found in the act's opening sections; the act itself may be wrong",
+                        "verification": {
+                            "status": "incomplete",
+                            "detail": "evidence record needs both url and quote"
+                        },
+                        "status": "unverified_incomplete",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "AS 34.08.010 (Applicability generally)",
+                            "url": "https://www.akleg.gov/pdf/20/Bills/all/HB0477A.pdf",
+                            "quote": "",
+                            "checked_on": "2026-09-20",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "incomplete",
+                                "detail": "evidence record needs both url and quote"
+                            }
+                        }
                     },
                     {
                         "type": "planned_community",
                         "act_found": "uncertain",
-                        "act_name": "Uniform Common Interest Ownership Act",
-                        "citation_range": "AS 34.08.010 - AS 34.08.910 (approx.)",
-                        "scope_section": "AS 34.08.010",
+                        "act_name": "Alaska Uniform Common Interest Ownership Act (AS 34.08)",
+                        "citation_range": "AS 34.08.010 - AS 34.08.910 (approximate; exact terminal section not independently verified)",
+                        "scope_section": "AS 34.08.010 (Applicability generally)",
                         "scope_url": "",
                         "claimed_quote": "",
-                        "effective_date_note": "Full chapter applies to common interest communities created after January 1, 1986; special limited-applicability rules exist for small/limited-expense-liability planned communities under AS 34.08.030",
-                        "confidence": 0.45,
-                        "notes": "Alaska's Uniform Common Interest Ownership Act (AS 34.08) governs condominiums, cooperatives, AND planned communities together in one single act — there is no separate detached-lot/HOA statute distinct from the condominium act in Alaska. I could only retrieve bill-amendment text (not a stable codified-page view) confirming that AS 34.08.530(a) requires disclosure of whether a common interest community is a condominium, cooperative, or planned community, and that AS 34.08.030 addresses small planned communities; I could not retrieve a verbatim scope_quote from a live codified AS 34.08.010 page, so scope_url/scope_quote are left empty per instructions.",
+                        "effective_date_note": "Act applies generally to common interest communities created after January 1, 1986, with certain provisions retroactively applicable to some pre-1986 communities; a planned community created after January 1, 1986 that is not subject to development rights and has fewer than 13 units, or that meets a low-assessment exemption test, is subject only to a limited subset of sections (AS 34.08.720-34.08.740) unless the declaration provides that the entire chapter applies.",
+                        "confidence": 0.55,
+                        "notes": "Alaska does NOT have a separate detached-lot/planned-community act; AS 34.08, the Uniform Common Interest Ownership Act, expressly governs condominiums, cooperatives, and planned communities together in one chapter (see AS 34.08.530(a)(1) requiring disclosure of whether a common interest community is a 'condominium, cooperative, or planned community'). I located the applicability section (AS 34.08.010, captioned 'Applicability generally', with related AS 34.08.025 and AS 34.08.030 carve-outs) only through legislative bill-amendment texts on akleg.gov, which show the section heading but present the operative language with ellipses; I could not retrieve a clean current codified page to extract an unaltered verbatim scope_quote within my remaining searches, so scope_url/scope_quote are left empty and confidence is capped.",
                         "official_host": false,
                         "status": "incomplete"
                     },
                     {
                         "type": "cooperative",
                         "act_found": "uncertain",
-                        "act_name": "Alaska Uniform Common Interest Ownership Act",
-                        "citation_range": "AS 34.08.010 – AS 34.08.995 (exact terminal section not independently verified)",
-                        "scope_section": "",
+                        "act_name": "AS 34.08 (Alaska Uniform Common Interest Ownership Act) — covers condominiums, cooperatives, and planned communities together",
+                        "citation_range": "AS 34.08.010 – AS 34.08.870 (approx.)",
+                        "scope_section": "AS 34.08.010 (Applicability generally)",
                         "scope_url": "",
                         "claimed_quote": "",
-                        "effective_date_note": "none known",
-                        "confidence": 0.55,
-                        "notes": "Retrieved akleg.gov bill-text pages show AS 34.08 (titled the 'Uniform Common Interest Ownership Act' in legislative bill titles) expressly governs condominiums, cooperatives, and planned communities together as forms of 'common interest community' (e.g., AS 34.08.130 requires a declaration to state whether the community is 'a condominium, cooperative, or planned community'); thus stock/housing cooperatives are governed by the SAME act as condominiums and planned communities in Alaska, not a separate cooperative-housing statute. However, I could not locate and retrieve the specific applicability/scope section (likely AS 34.08.010 or .020) on an akleg.gov page displaying its exact text, so scope_section, scope_url, and scope_quote are left blank pending verification; AS 10.15 (Cooperative Corporations) is a separate, general business-cooperative-corporation chapter, not the housing/common-interest-community cooperative statute.",
+                        "effective_date_note": "none known with certainty from retrieved material; some sub-parts (e.g., AS 34.08.030, .025) contain 'created after January 1, 1986' cutoffs for small/limited-expense communities",
+                        "confidence": 0.45,
+                        "notes": "Bill-amendment pages (akleg.gov Bill/Text) confirm AS 34.08 expressly treats 'cooperative' as one of three forms of common interest community alongside condominiums and planned communities, and other akleg materials confirm residential cooperatives may be organized under AS 10.15 or AS 34.08, but I could not retrieve a live, currently-codified statutes.asp page showing AS 34.08.010's full verbatim scope text, so the scope_url/scope_quote fields are left empty per instructions. If cooperatives elect not to come under AS 34.08, they may instead be formed as cooperative corporations under AS 10.15 (Alaska Cooperative Corporation Act), which is a business-entity formation statute rather than a community-association governance act.",
                         "official_host": false,
                         "status": "incomplete"
                     },
@@ -1242,10 +1273,24 @@
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "",
-                        "confidence": 0.35,
-                        "notes": "Searches of akleg.gov did not surface any provision in Alaska's Common Interest Ownership Act (AS 34.08) or the Condominium Act (AS 34.08) stating that nonprofit-corporation director-duty standards apply to an association 'whether or not incorporated'; no such express applicability clause was located on the pages retrieved.",
+                        "confidence": 0.2,
+                        "notes": "Searches of akleg.gov did not surface any provision in Alaska's Common Interest Ownership Act (AS 34.08) or related association statutes expressly stating that nonprofit-corporation director duties apply to associations regardless of whether the association is incorporated. No such 'whether or not incorporated' clause tied to director duties could be located and verified on an official Alaska statute page.",
                         "official_host": false,
                         "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "uncertain",
+                        "act_name": "AS 10.20 (Alaska nonprofit corporation chapter, sometimes cited as the Alaska Nonprofit Corporation Act)",
+                        "citation_range": "AS 10.20.005 - AS 10.20.995",
+                        "scope_section": "AS 10.20.005",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.35,
+                        "notes": "Search results repeatedly confirm nonprofit corporations are 'organized under AS 10.20' and reference AS 10.20.005 as a foundational section, but I could not retrieve the actual AS 10.20.005 statute page to extract a verbatim scope/applicability quote. A follow-up direct retrieval of the Alaska Statutes site for AS 10.20.005 is needed to confirm the exact scope language and formal act title.",
+                        "official_host": false,
+                        "status": "incomplete"
                     }
                 ]
             }

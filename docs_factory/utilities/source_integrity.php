@@ -103,8 +103,12 @@ function sourceIntegritySettleExhaustedSources(string $jKey, string $layer = 'sy
         if ($wasAutoRejected && $linkStatus === 'ok') {
             $restored[] = ['index' => (int)$i, 'citation' => (string)($source['citation'] ?? '')];
             if ($apply) {
-                unset($sources[$i]['admission_status'], $sources[$i]['admission_rejected_reason'],
-                    $sources[$i]['admission_rejected_at'], $sources[$i]['admission_rejected_by']);
+                unset(
+                    $sources[$i]['admission_status'],
+                    $sources[$i]['admission_rejected_reason'],
+                    $sources[$i]['admission_rejected_at'],
+                    $sources[$i]['admission_rejected_by']
+                );
                 $sources[$i]['admission_restored_at'] = date('c');
                 $sources[$i]['admission_restored_reason'] = 'The page displays the cited section again, so the reason for rejecting it no longer holds.';
             }
@@ -126,7 +130,10 @@ function sourceIntegritySettleExhaustedSources(string $jKey, string $layer = 'sy
         $allExhausted = true;
         foreach ($topicKeys as $topicKey) {
             $entry = is_array($topicStatus[$topicKey] ?? null) ? $topicStatus[$topicKey] : [];
-            if (!in_array((string)($entry['reason_code'] ?? ''), $exhausted, true)) { $allExhausted = false; break; }
+            if (!in_array((string)($entry['reason_code'] ?? ''), $exhausted, true)) {
+                $allExhausted = false;
+                break;
+            }
             $checkedAt = (string)($entry['checked_at'] ?? '');
             if ($checkedAt !== '' && $checkedAt > $searchedAt) $searchedAt = $checkedAt;
         }
