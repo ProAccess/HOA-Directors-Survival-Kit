@@ -8,10 +8,10 @@
     "next_review_due": "2027-01-01",
     "sources": [
         {
-            "citation": "Cal. Civ. Code § 4765(a)(4)-(5)",
+            "citation": "Cal. Civ. Code \u00a7 4765(a)(4)-(5)",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4765",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "4a5d9c47302af46be3f8ffefd113dc07b1b8ebee7934cad1d48390caab3b8947",
             "notes": "Section 4765 of the Davis-Stirling Common Interest Development Act governs architectural review procedures, including the requirement that any decision on a proposed change be in writing (subd. (a)(4)) and that the procedure state the maximum time for response to an application or a request for reconsideration by the board (subd. (a)(2)), giving members a right to have a denial reconsidered by the board. Secondary summaries (e.g., davis-stirling.com and practitioner fact sheets) confirm that a disapproving committee decision must include an explanation and a description of the reconsideration procedure before the board, i.e., the appeal right for a denied application.",
@@ -39,14 +39,15 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4765",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 4765(a)(4)-(5)",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 4765(a)(4)-(5)",
                         "sections_observed": [
                             "4765"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 2556,
-                        "excerpt_opening": "4765. (a) This section applies if the governing documents require association approval before a member may make a physical change to the member’s separate interest or to the common area. In reviewing and approving or disapproving a proposed change, the association shall satisfy the following requirements:(1) The association shall provide a fair, reasonable, and expeditious procedure for making its"
+                        "excerpt_opening": "4765. (a) This section applies if the governing documents require association approval before a member may make a physical change to the member\u2019s separate interest or to the common area. In reviewing and approving or disapproving a proposed change, the association shall satisfy the following requirements:(1) The association shall provide a fair, reasonable, and expeditious procedure for making its",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 },
                 "architectural/approval_authority": {
@@ -65,14 +66,15 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4765",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 4765",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 4765",
                         "sections_observed": [
                             "4765"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 2556,
-                        "excerpt_opening": "4765. (a) This section applies if the governing documents require association approval before a member may make a physical change to the member’s separate interest or to the common area. In reviewing and approving or disapproving a proposed change, the association shall satisfy the following requirements:(1) The association shall provide a fair, reasonable, and expeditious procedure for making its"
+                        "excerpt_opening": "4765. (a) This section applies if the governing documents require association approval before a member may make a physical change to the member\u2019s separate interest or to the common area. In reviewing and approving or disapproving a proposed change, the association shall satisfy the following requirements:(1) The association shall provide a fair, reasonable, and expeditious procedure for making its",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 },
                 "architectural/decision_timeline": {
@@ -91,32 +93,40 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4765",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 4765(a)(1)",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 4765(a)(1)",
                         "sections_observed": [
                             "4765"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 2556,
-                        "excerpt_opening": "4765. (a) This section applies if the governing documents require association approval before a member may make a physical change to the member’s separate interest or to the common area. In reviewing and approving or disapproving a proposed change, the association shall satisfy the following requirements:(1) The association shall provide a fair, reasonable, and expeditious procedure for making its"
+                        "excerpt_opening": "4765. (a) This section applies if the governing documents require association approval before a member may make a physical change to the member\u2019s separate interest or to the common area. In reviewing and approving or disapproving a proposed change, the association shall satisfy the following requirements:(1) The association shall provide a fair, reasonable, and expeditious procedure for making its",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:10:38-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "4a5d9c47302af46be3f8ffefd113dc07b1b8ebee7934cad1d48390caab3b8947",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
-            "admission_rejected_at": "2026-09-17T12:29:30-07:00"
+            "admission_rejected_at": "2026-09-17T12:29:30-07:00",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4765": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:09:57-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 5600",
+            "citation": "Cal. Civ. Code \u00a7 5600",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5600.",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "cfd3ab4b06a64aae21410fedd15493eb9f1eb708e2fa49d78633f1a17926c324",
-            "notes": "Civil Code §5600 establishes the core purpose/duty of assessments under the Davis-Stirling Act: the association must levy regular and special assessments sufficient to perform its obligations under the governing documents and the Act, and may not collect an assessment exceeding the amount necessary to defray the costs for which it is levied. This section addresses the 'purpose' half of the topic directly, but does not itself contain the notice requirements. Notice obligations are set out in separate, related sections (e.g., §5615 'Notice of Assessment Increase,' which requires individual notice under §4040 of any increase in regular or special assessments, and §5300 governing the annual budget report that discloses assessments to members). If a single section must be chosen to represent the combined 'purpose and notice' topic, §5600 is the most directly applicable as the operative assessments statute, with notice mechanics supplied by the cross-referenced sections rather than within §5600 itself.",
+            "notes": "Civil Code \u00a75600 establishes the core purpose/duty of assessments under the Davis-Stirling Act: the association must levy regular and special assessments sufficient to perform its obligations under the governing documents and the Act, and may not collect an assessment exceeding the amount necessary to defray the costs for which it is levied. This section addresses the 'purpose' half of the topic directly, but does not itself contain the notice requirements. Notice obligations are set out in separate, related sections (e.g., \u00a75615 'Notice of Assessment Increase,' which requires individual notice under \u00a74040 of any increase in regular or special assessments, and \u00a75300 governing the annual budget report that discloses assessments to members). If a single section must be chosen to represent the combined 'purpose and notice' topic, \u00a75600 is the most directly applicable as the operative assessments statute, with notice mechanics supplied by the cross-referenced sections rather than within \u00a75600 itself.",
             "topic_keys": [
                 "assessments/general_and_notices"
             ],
@@ -140,32 +150,40 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5600.",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 5600",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5600",
                         "sections_observed": [
                             "5600"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 457,
-                        "excerpt_opening": "5600. (a) Except as provided in Section 5605, the association shall levy regular and special assessments sufficient to perform its obligations under the governing documents and this act.(b) An association shall not impose or collect an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied. (Added by Stats. 2012, Ch. 180, Sec. 2. (AB 805) Effective January 1"
+                        "excerpt_opening": "5600. (a) Except as provided in Section 5605, the association shall levy regular and special assessments sufficient to perform its obligations under the governing documents and this act.(b) An association shall not impose or collect an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied. (Added by Stats. 2012, Ch. 180, Sec. 2. (AB 805) Effective January 1",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:10:38-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "cfd3ab4b06a64aae21410fedd15493eb9f1eb708e2fa49d78633f1a17926c324",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5600.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:09:58-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 5605",
+            "citation": "Cal. Civ. Code \u00a7 5605",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5605.&lawCode=CIV",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "1eaf4b98fa9e0a88840ff9659fe1c1949e5e4f133e6ee5acbefee5dc6bc8da34",
-            "notes": "Civil Code §5605(a) requires that annual increases in regular assessments not be imposed unless the board has complied with the budget disclosure requirements of Civil Code §5300(b)(1),(2),(4)-(8), or has obtained approval of a majority of a quorum of members under §4070 at a member meeting or election. §5605(b) caps board-imposed regular assessment increases at 20% greater than the preceding fiscal year's assessment (and special assessments at 5% of budgeted gross expenses in the aggregate) without membership approval; §5605(c) defines quorum as more than 50% of members. Related procedural/budget-disclosure requirements are in Civil Code §5300 (annual budget report/pro forma operating budget), and emergency-assessment exceptions are in §5610, but §5605 is the single most directly applicable provision for annual regular assessment increase limits and member-vote triggers.",
+            "notes": "Civil Code \u00a75605(a) requires that annual increases in regular assessments not be imposed unless the board has complied with the budget disclosure requirements of Civil Code \u00a75300(b)(1),(2),(4)-(8), or has obtained approval of a majority of a quorum of members under \u00a74070 at a member meeting or election. \u00a75605(b) caps board-imposed regular assessment increases at 20% greater than the preceding fiscal year's assessment (and special assessments at 5% of budgeted gross expenses in the aggregate) without membership approval; \u00a75605(c) defines quorum as more than 50% of members. Related procedural/budget-disclosure requirements are in Civil Code \u00a75300 (annual budget report/pro forma operating budget), and emergency-assessment exceptions are in \u00a75610, but \u00a75605 is the single most directly applicable provision for annual regular assessment increase limits and member-vote triggers.",
             "topic_keys": [
                 "assessments/regular_assessment_procedures"
             ],
@@ -188,32 +206,40 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5605.&lawCode=CIV",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 5605",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5605",
                         "sections_observed": [
                             "5605"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3980,
-                        "excerpt_opening": "5605. (a) Annual increases in regular assessments for any fiscal year shall not be imposed unless the board has complied with paragraphs (1), (2), (4), (5), (6), (7), and (8) of subdivision (b) of Section 5300 with respect to that fiscal year, or has obtained the approval of a majority of a quorum of members, pursuant to Section 4070, at a member meeting or election.(b) Notwithstanding more restri"
+                        "excerpt_opening": "5605. (a) Annual increases in regular assessments for any fiscal year shall not be imposed unless the board has complied with paragraphs (1), (2), (4), (5), (6), (7), and (8) of subdivision (b) of Section 5300 with respect to that fiscal year, or has obtained the approval of a majority of a quorum of members, pursuant to Section 4070, at a member meeting or election.(b) Notwithstanding more restri",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:10:39-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "1eaf4b98fa9e0a88840ff9659fe1c1949e5e4f133e6ee5acbefee5dc6bc8da34",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5605.&lawCode=CIV": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:09:59-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 5605",
+            "citation": "Cal. Civ. Code \u00a7 5605",
             "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "579bb703109d4743b4ac12ff179a67f6d64d495aa008c697e17bf289693af86f",
-            "notes": "Cal. Civ. Code § 5605 is the core Davis-Stirling Act provision governing special assessment authority and limits. Subdivision (b) caps board-imposed special assessments at 5% of the association's budgeted gross expenses per fiscal year absent membership approval: <cite index=\"10-1\">the board may not impose a regular assessment that is more than 20 percent greater than the regular assessment for the association's preceding fiscal year or impose special assessments which in the aggregate exceed 5 percent of the budgeted gross expenses of the association for that fiscal year without the approval of a majority of a quorum of members, pursuant to Section 4070, at a member meeting or election.</cite> Related provisions supplement this section: Section 5610 exempts emergency situations from the § 5605 cap (extraordinary court-ordered expenses, safety threats, or unforeseeable repairs), and Section 5615 requires notice of assessment increases. Section 4070 governs the secret-ballot election procedure referenced in § 5605(b), and § 5605(c) sets the quorum at more than 50% of members. Because § 5605 is the section most directly setting the special assessment authority, numeric limit, and vote trigger, it is reported as the single most applicable section, though 5610 and 5615 are closely related companion provisions for emergency exceptions and notice procedures respectively.",
+            "notes": "Cal. Civ. Code \u00a7 5605 is the core Davis-Stirling Act provision governing special assessment authority and limits. Subdivision (b) caps board-imposed special assessments at 5% of the association's budgeted gross expenses per fiscal year absent membership approval: <cite index=\"10-1\">the board may not impose a regular assessment that is more than 20 percent greater than the regular assessment for the association's preceding fiscal year or impose special assessments which in the aggregate exceed 5 percent of the budgeted gross expenses of the association for that fiscal year without the approval of a majority of a quorum of members, pursuant to Section 4070, at a member meeting or election.</cite> Related provisions supplement this section: Section 5610 exempts emergency situations from the \u00a7 5605 cap (extraordinary court-ordered expenses, safety threats, or unforeseeable repairs), and Section 5615 requires notice of assessment increases. Section 4070 governs the secret-ballot election procedure referenced in \u00a7 5605(b), and \u00a7 5605(c) sets the quorum at more than 50% of members. Because \u00a7 5605 is the section most directly setting the special assessment authority, numeric limit, and vote trigger, it is reported as the single most applicable section, though 5610 and 5615 are closely related companion provisions for emergency exceptions and notice procedures respectively.",
             "topic_keys": [
                 "assessments/special_assessment_procedures"
             ],
@@ -236,32 +262,40 @@
                         "verified_url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 5605",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5605",
                         "sections_observed": [
                             "5605"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3994,
-                        "excerpt_opening": "5605. (a) Annual increases in regular assessments for any fiscal year shall not be imposed unless the board h as complied with paragraphs (1), (2), (4), (5), (6), (7), and (8) of subdivision (b) o f Section 5300 with respect to that fiscal year, or has obtained t he approval of a majority of a quorum of members, pursuant to Section 4070, at a member meeting or election. (b) Notwithstanding more re"
+                        "excerpt_opening": "5605. (a) Annual increases in regular assessments for any fiscal year shall not be imposed unless the board h as complied with paragraphs (1), (2), (4), (5), (6), (7), and (8) of subdivision (b) o f Section 5300 with respect to that fiscal year, or has obtained t he approval of a majority of a quorum of members, pursuant to Section 4070, at a member meeting or election. (b) Notwithstanding more re",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:10:39-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "579bb703109d4743b4ac12ff179a67f6d64d495aa008c697e17bf289693af86f",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:09-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 4800",
+            "citation": "Cal. Civ. Code \u00a7 4800",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4800.",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "59abebb4c4fc19607dd463c7f01424d6ea539b72a31b80bcb28d921841edac81",
-            "notes": "Civil Code § 4800 provides that 'a common interest development shall be managed by an association that may be incorporated or unincorporated,' establishing California's baseline entity-classification rule for HOAs under the Davis-Stirling Act. Related provisions clarify the consequences of this choice: Civil Code § 4805 states that, unless the governing documents provide otherwise, the association (whether incorporated or unincorporated) may exercise the powers of a nonprofit mutual benefit corporation under Corporations Code § 7140, and Civil Code § 4280 requires an incorporated association's articles of incorporation to identify it as a Davis-Stirling association. § 4800 is the most directly applicable section because it is the operative statute establishing that an association's corporate status is optional rather than mandated, with incorporated associations typically organized as nonprofit mutual benefit corporations under the Corporations Code.",
+            "notes": "Civil Code \u00a7 4800 provides that 'a common interest development shall be managed by an association that may be incorporated or unincorporated,' establishing California's baseline entity-classification rule for HOAs under the Davis-Stirling Act. Related provisions clarify the consequences of this choice: Civil Code \u00a7 4805 states that, unless the governing documents provide otherwise, the association (whether incorporated or unincorporated) may exercise the powers of a nonprofit mutual benefit corporation under Corporations Code \u00a7 7140, and Civil Code \u00a7 4280 requires an incorporated association's articles of incorporation to identify it as a Davis-Stirling association. \u00a7 4800 is the most directly applicable section because it is the operative statute establishing that an association's corporate status is optional rather than mandated, with incorporated associations typically organized as nonprofit mutual benefit corporations under the Corporations Code.",
             "topic_keys": [
                 "corp_structure/entity_type"
             ],
@@ -284,32 +318,40 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4800.",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 4800",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 4800",
                         "sections_observed": [
                             "4800"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 329,
-                        "excerpt_opening": "4800. A common interest development shall be managed by an association that may be incorporated or unincorporated. The association may be referred to as an owners’ association or a community association. (Added by Stats. 2012, Ch. 180, Sec. 2. (AB 805) Effective January 1, 2013. Operative January 1, 2014, by Sec. 3 of Ch. 180.)"
+                        "excerpt_opening": "4800. A common interest development shall be managed by an association that may be incorporated or unincorporated. The association may be referred to as an owners\u2019 association or a community association. (Added by Stats. 2012, Ch. 180, Sec. 2. (AB 805) Effective January 1, 2013. Operative January 1, 2014, by Sec. 3 of Ch. 180.)",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:02-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "59abebb4c4fc19607dd463c7f01424d6ea539b72a31b80bcb28d921841edac81",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4800.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:10-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civil Code § 4205",
+            "citation": "Cal. Civil Code \u00a7 4205",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4205.",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "d62bd3b6fbd7fb25ebcb2c4dc36d3f63ea6c891000ddebd7ebce328882feee5e",
-            "notes": "Civil Code §4205, part of the Davis-Stirling Common Interest Development Act (Civil Code Div. 4, Part 5, Ch. 3, Art. 1), establishes the express priority order for California HOA governing documents: (a) law prevails over governing documents; (b) declaration prevails over articles of incorporation; (c) articles of incorporation or declaration prevail over bylaws; (d) bylaws, articles of incorporation, or declaration prevail over operating rules. This creates the hierarchy: Statutes > Declaration (CC&Rs)/Articles > Bylaws > Operating Rules.",
+            "notes": "Civil Code \u00a74205, part of the Davis-Stirling Common Interest Development Act (Civil Code Div. 4, Part 5, Ch. 3, Art. 1), establishes the express priority order for California HOA governing documents: (a) law prevails over governing documents; (b) declaration prevails over articles of incorporation; (c) articles of incorporation or declaration prevail over bylaws; (d) bylaws, articles of incorporation, or declaration prevail over operating rules. This creates the hierarchy: Statutes > Declaration (CC&Rs)/Articles > Bylaws > Operating Rules.",
             "topic_keys": [
                 "corp_structure/governing_hierarchy"
             ],
@@ -332,32 +374,40 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4205.",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civil Code § 4205",
+                        "citation_claimed": "Cal. Civil Code \u00a7 4205",
                         "sections_observed": [
                             "4205"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 660,
-                        "excerpt_opening": "4205. (a) To the extent of any conflict between the governing documents and the law, the law shall prevail.(b) To the extent of any conflict between the articles of incorporation and the declaration, the declaration shall prevail.(c) To the extent of any conflict between the bylaws and the articles of incorporation or declaration, the articles of incorporation or declaration shall prevail.(d) To t"
+                        "excerpt_opening": "4205. (a) To the extent of any conflict between the governing documents and the law, the law shall prevail.(b) To the extent of any conflict between the articles of incorporation and the declaration, the declaration shall prevail.(c) To the extent of any conflict between the bylaws and the articles of incorporation or declaration, the articles of incorporation or declaration shall prevail.(d) To t",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:02-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "d62bd3b6fbd7fb25ebcb2c4dc36d3f63ea6c891000ddebd7ebce328882feee5e",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4205.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:11-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civil Code § 5855",
+            "citation": "Cal. Civil Code \u00a7 5855",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5855",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "7977ed9541e13730db96c1937c25634a9e2f294d20aedd348886d46f51467aef",
-            "notes": "Section 5855 is the core Davis-Stirling provision imposing due-process-style obligations on HOA boards -- treating the association like a mini-government -- by requiring written notice and a hearing before the board can impose discipline (fines, suspension of privileges) or a damage-reimbursement charge on a member. As one practitioner summary frames it, 'associations as miniature governments in which each homeowner would have certain constitutional rights associated with their life, liberty, and property' and 'due process refers to the fact that in such matters, the association must provide homeowners with notice of the violation, the opportunity to be heard, and a decision upon neutral analyzation by the association (Civil Code section 5855).' Related sections work together with 5855: Section 5850 requires the association to adopt and disclose a fine schedule/policy, and Section 5865 clarifies that neither section creates or limits the board's underlying authority to impose penalties. Because the broad 'quasi-government' topic covers many distinct duties (open meetings under §§4900-4955, records access under §5200, uniform rule enforcement, sign restrictions, etc.) and 5855 addresses specifically the notice-and-hearing/due-process piece, it is marked 'partial' rather than a full match to every element of the topic description. Note that Civil Code §§5850 and 5855 were both recently amended by AB 130 (effective June 30, 2025), and the version retrieved reflects the current codified text.",
+            "notes": "Section 5855 is the core Davis-Stirling provision imposing due-process-style obligations on HOA boards -- treating the association like a mini-government -- by requiring written notice and a hearing before the board can impose discipline (fines, suspension of privileges) or a damage-reimbursement charge on a member. As one practitioner summary frames it, 'associations as miniature governments in which each homeowner would have certain constitutional rights associated with their life, liberty, and property' and 'due process refers to the fact that in such matters, the association must provide homeowners with notice of the violation, the opportunity to be heard, and a decision upon neutral analyzation by the association (Civil Code section 5855).' Related sections work together with 5855: Section 5850 requires the association to adopt and disclose a fine schedule/policy, and Section 5865 clarifies that neither section creates or limits the board's underlying authority to impose penalties. Because the broad 'quasi-government' topic covers many distinct duties (open meetings under \u00a7\u00a74900-4955, records access under \u00a75200, uniform rule enforcement, sign restrictions, etc.) and 5855 addresses specifically the notice-and-hearing/due-process piece, it is marked 'partial' rather than a full match to every element of the topic description. Note that Civil Code \u00a7\u00a75850 and 5855 were both recently amended by AB 130 (effective June 30, 2025), and the version retrieved reflects the current codified text.",
             "topic_keys": [
                 "corp_structure/quasi_government",
                 "enforcement/due_process"
@@ -382,14 +432,15 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5855",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civil Code § 5855",
+                        "citation_claimed": "Cal. Civil Code \u00a7 5855",
                         "sections_observed": [
                             "5855"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 2403,
-                        "excerpt_opening": "5855. (a) When the board is to meet to consider or impose discipline upon a member, or to impose a monetary charge as a means of reimbursing the association for costs incurred by the association in the repair of damage to the common area and facilities caused by a member or the member’s guest or tenant, the board shall notify the member in writing, by either personal delivery or individual deliver"
+                        "excerpt_opening": "5855. (a) When the board is to meet to consider or impose discipline upon a member, or to impose a monetary charge as a means of reimbursing the association for costs incurred by the association in the repair of damage to the common area and facilities caused by a member or the member\u2019s guest or tenant, the board shall notify the member in writing, by either personal delivery or individual deliver",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 },
                 "enforcement/due_process": {
@@ -407,32 +458,40 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5855",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 5855",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5855",
                         "sections_observed": [
                             "5855"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 2403,
-                        "excerpt_opening": "5855. (a) When the board is to meet to consider or impose discipline upon a member, or to impose a monetary charge as a means of reimbursing the association for costs incurred by the association in the repair of damage to the common area and facilities caused by a member or the member’s guest or tenant, the board shall notify the member in writing, by either personal delivery or individual deliver"
+                        "excerpt_opening": "5855. (a) When the board is to meet to consider or impose discipline upon a member, or to impose a monetary charge as a means of reimbursing the association for costs incurred by the association in the repair of damage to the common area and facilities caused by a member or the member\u2019s guest or tenant, the board shall notify the member in writing, by either personal delivery or individual deliver",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:02-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "7977ed9541e13730db96c1937c25634a9e2f294d20aedd348886d46f51467aef",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5855": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:11-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 5300",
+            "citation": "Cal. Civ. Code \u00a7 5300",
             "url": "https://california.public.law/codes/civil_code_section_5300",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "2710bb74b8d95d84e89ab6a23a0de98b7a60d157afe5deda1ddcc37f94e353dd",
-            "notes": "Civil Code §5300 requires an association to distribute an 'annual budget report' to all members 30 to 90 days before the end of its fiscal year, containing a pro forma operating budget, insurance summary, and reserve summary. This is the core general disclosure provision in California's Davis-Stirling Act, but it is only part of a broader disclosure scheme: the companion Annual Policy Statement (Civ. Code §5310) covers notice/communication and dispute-resolution policy disclosures, §5305 covers CPA review of financial statements over $75,000 income, §5565/§5570 cover reserve study and funding disclosure details, and §4525 (not requested here) covers resale disclosures. Because the topic explicitly asks about the general umbrella of required disclosures (annual, assessment-related, member-requested, etc.) rather than one narrow sub-topic, §5300 is reported as the single most directly applicable section, though it does not by itself cover every sub-element (e.g., member-requested record inspections are governed separately by Civ. Code §§5200-5240).",
+            "notes": "Civil Code \u00a75300 requires an association to distribute an 'annual budget report' to all members 30 to 90 days before the end of its fiscal year, containing a pro forma operating budget, insurance summary, and reserve summary. This is the core general disclosure provision in California's Davis-Stirling Act, but it is only part of a broader disclosure scheme: the companion Annual Policy Statement (Civ. Code \u00a75310) covers notice/communication and dispute-resolution policy disclosures, \u00a75305 covers CPA review of financial statements over $75,000 income, \u00a75565/\u00a75570 cover reserve study and funding disclosure details, and \u00a74525 (not requested here) covers resale disclosures. Because the topic explicitly asks about the general umbrella of required disclosures (annual, assessment-related, member-requested, etc.) rather than one narrow sub-topic, \u00a75300 is reported as the single most directly applicable section, though it does not by itself cover every sub-element (e.g., member-requested record inspections are governed separately by Civ. Code \u00a7\u00a75200-5240).",
             "topic_keys": [
                 "disclosures/general_disclosures",
                 "reserves/disclosures"
@@ -457,14 +516,15 @@
                         "verified_url": "https://california.public.law/codes/civil_code_section_5300",
                         "method": "section_containment",
                         "authority_tier": "secondary",
-                        "citation_claimed": "Cal. Civ. Code § 5300",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5300",
                         "sections_observed": [
                             "5300"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3987,
-                        "excerpt_opening": "§ 5300 Civil Code section 5300 (a)Notwithstanding a contrary provision in the governing documents, an association shall distribute an annual budget report 30 to 90 days before the end of its fiscal year. (b)Unless the governing documents impose more stringent standards, the annual budget report shall include all of the following information: (1)A pro forma operating budget, showing the estimated r"
+                        "excerpt_opening": "\u00a7 5300 Civil Code section 5300 (a)Notwithstanding a contrary provision in the governing documents, an association shall distribute an annual budget report 30 to 90 days before the end of its fiscal year. (b)Unless the governing documents impose more stringent standards, the annual budget report shall include all of the following information: (1)A pro forma operating budget, showing the estimated r",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 },
                 "reserves/disclosures": {
@@ -482,32 +542,40 @@
                         "verified_url": "https://california.public.law/codes/civil_code_section_5300",
                         "method": "section_containment",
                         "authority_tier": "secondary",
-                        "citation_claimed": "Cal. Civ. Code § 5300",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5300",
                         "sections_observed": [
                             "5300"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3987,
-                        "excerpt_opening": "§ 5300 Civil Code section 5300 (a)Notwithstanding a contrary provision in the governing documents, an association shall distribute an annual budget report 30 to 90 days before the end of its fiscal year. (b)Unless the governing documents impose more stringent standards, the annual budget report shall include all of the following information: (1)A pro forma operating budget, showing the estimated r"
+                        "excerpt_opening": "\u00a7 5300 Civil Code section 5300 (a)Notwithstanding a contrary provision in the governing documents, an association shall distribute an annual budget report 30 to 90 days before the end of its fiscal year. (b)Unless the governing documents impose more stringent standards, the annual budget report shall include all of the following information: (1)A pro forma operating budget, showing the estimated r",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:03-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "2710bb74b8d95d84e89ab6a23a0de98b7a60d157afe5deda1ddcc37f94e353dd",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://california.public.law/codes/civil_code_section_5300": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:12-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 4525",
+            "citation": "Cal. Civ. Code \u00a7 4525",
             "url": "https://california.public.law/codes/civil_code_section_4525",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "f42604d54ab6b18cb8ed671a8da88d967e5e767b3daeaf745e1db7ee906ff18f",
-            "notes": "Civil Code §4525, part of the Davis-Stirling Common Interest Development Act, enumerates the specific disclosure documents (governing documents, financial statements, assessment/lien information, pending litigation notices, rental restriction statements, inspection reports, etc.) that must be provided to a prospective purchaser before transfer of title or execution of a real property sales contract. Related Civil Code §4530 separately governs the association's mechanical obligation to furnish these §4525 documents to the owner/escrow within 10 days of a written request and addresses fees; §4525 is the operative section defining what must be disclosed at resale, so it is reported as the most directly applicable provision.",
+            "notes": "Civil Code \u00a74525, part of the Davis-Stirling Common Interest Development Act, enumerates the specific disclosure documents (governing documents, financial statements, assessment/lien information, pending litigation notices, rental restriction statements, inspection reports, etc.) that must be provided to a prospective purchaser before transfer of title or execution of a real property sales contract. Related Civil Code \u00a74530 separately governs the association's mechanical obligation to furnish these \u00a74525 documents to the owner/escrow within 10 days of a written request and addresses fees; \u00a74525 is the operative section defining what must be disclosed at resale, so it is reported as the most directly applicable provision.",
             "topic_keys": [
                 "disclosures/resale_disclosure"
             ],
@@ -530,32 +598,41 @@
                         "verified_url": "https://california.public.law/codes/civil_code_section_4525",
                         "method": "section_containment",
                         "authority_tier": "secondary",
-                        "citation_claimed": "Cal. Civ. Code § 4525",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 4525",
                         "sections_observed": [
                             "4525"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3979,
-                        "excerpt_opening": "§ 4525 Civil Code section 4525 (a)The owner of a separate interest shall provide the following documents to a prospective purchaser of the separate interest, as soon as practicable before the transfer of title or the execution of a real property sales contract, as defined in Section 2985: (1)A copy of all governing documents. If the association is not incorporated, this shall include a statement i"
+                        "excerpt_opening": "\u00a7 4525 Civil Code section 4525 (a)The owner of a separate interest shall provide the following documents to a prospective purchaser of the separate interest, as soon as practicable before the transfer of title or the execution of a real property sales contract, as defined in Section 2985: (1)A copy of all governing documents. If the association is not incorporated, this shall include a statement i",
+                        "last_change_check": "2026-09-21T14:09:27-07:00",
+                        "content_hash": "5f54ae61cda2b3333e548a7d236eff313c985745e97db3a2be1bdea027bc0616"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:03-07:00",
-            "link_content_hash": "c6a844a1544e857fc39fa709af68dbd4b2ce5b24963731276eb4507fcfcc1647",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
+            "link_content_hash": "5f54ae61cda2b3333e548a7d236eff313c985745e97db3a2be1bdea027bc0616",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://california.public.law/codes/civil_code_section_4525": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:12-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 5115",
+            "citation": "Cal. Civ. Code \u00a7 5115",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=4.&part=5.&chapter=6.&article=4.",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "2d6591bcc2f1da2163fe05d286125cf446b771555e4f451b9ed99525f2ab76bf",
-            "notes": "Civil Code §5115 sets out California's HOA secret ballot and double-envelope mail ballot requirements. It requires that ballots and two preaddressed envelopes be mailed or delivered to every member at least 30 days before the voting deadline, that the inner ballot envelope not identify the voter by name, address, or unit number, and that the association model its procedures on those used by California counties for vote-by-mail confidentiality, including sealing the unsigned ballot in an inner envelope which is placed inside a second, voter-signed envelope addressed to the inspector(s) of elections. Related provisions (Civ. Code §5100 establishing the secret ballot mandate generally, and §5105 on electronic secret ballots) supplement but do not supersede §5115 as the specific ballot/double-envelope/mail rule.",
+            "notes": "Civil Code \u00a75115 sets out California's HOA secret ballot and double-envelope mail ballot requirements. It requires that ballots and two preaddressed envelopes be mailed or delivered to every member at least 30 days before the voting deadline, that the inner ballot envelope not identify the voter by name, address, or unit number, and that the association model its procedures on those used by California counties for vote-by-mail confidentiality, including sealing the unsigned ballot in an inner envelope which is placed inside a second, voter-signed envelope addressed to the inspector(s) of elections. Related provisions (Civ. Code \u00a75100 establishing the secret ballot mandate generally, and \u00a75105 on electronic secret ballots) supplement but do not supersede \u00a75115 as the specific ballot/double-envelope/mail rule.",
             "topic_keys": [
                 "election/ballot_requirements"
             ],
@@ -578,32 +655,40 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=4.&part=5.&chapter=6.&article=4.",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 5115",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5115",
                         "sections_observed": [
                             "5115"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3984,
-                        "excerpt_opening": "5115. (a) An association shall provide general notice of the procedure and deadline for submitting a nomination at least 30 days before any deadline for submitting a nomination. Individual notice shall be delivered pursuant to Section 4040 if individual notice is requested by a member. This subdivision shall only apply to elections of directors and to recall elections.(b) For elections of director"
+                        "excerpt_opening": "5115. (a) An association shall provide general notice of the procedure and deadline for submitting a nomination at least 30 days before any deadline for submitting a nomination. Individual notice shall be delivered pursuant to Section 4040 if individual notice is requested by a member. This subdivision shall only apply to elections of directors and to recall elections.(b) For elections of director",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:04-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "2d6591bcc2f1da2163fe05d286125cf446b771555e4f451b9ed99525f2ab76bf",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=4.&part=5.&chapter=6.&article=4.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:13-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 5105",
+            "citation": "Cal. Civ. Code \u00a7 5105",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5105.",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "5ba775fc02caa181b022022e2876b3a4c440311551792b15e89b5e54a3506d8c",
-            "notes": "Civil Code §5105, part of the Davis-Stirling Common Interest Development Act, governs HOA election operating rules, including candidate qualifications and nomination procedures. It mandates that an association shall disqualify a nominee for not being a member of the association at the time of nomination, and provides an exhaustive, permissive list of other disqualification grounds (e.g., not current on assessments, having served maximum term limits, certain felony convictions affecting fidelity bond coverage, and co-owners of the same separate interest serving simultaneously) that associations may adopt via bylaws or election rules. It also requires that any nomination or election procedure not disallow self-nomination, and that disqualification bases apply equally to sitting directors and offer an IDR opportunity before disqualification.",
+            "notes": "Civil Code \u00a75105, part of the Davis-Stirling Common Interest Development Act, governs HOA election operating rules, including candidate qualifications and nomination procedures. It mandates that an association shall disqualify a nominee for not being a member of the association at the time of nomination, and provides an exhaustive, permissive list of other disqualification grounds (e.g., not current on assessments, having served maximum term limits, certain felony convictions affecting fidelity bond coverage, and co-owners of the same separate interest serving simultaneously) that associations may adopt via bylaws or election rules. It also requires that any nomination or election procedure not disallow self-nomination, and that disqualification bases apply equally to sitting directors and offer an IDR opportunity before disqualification.",
             "topic_keys": [
                 "election/candidate_eligibility"
             ],
@@ -626,29 +711,37 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5105.",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 5105",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5105",
                         "sections_observed": [
                             "5105"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3994,
-                        "excerpt_opening": "5105. (a) An association shall adopt operating rules in accordance with the procedures prescribed by Article 5 (commencing with Section 4340) of Chapter 3, that do all of the following:(1) Ensure that if any candidate or member advocating a point of view is provided access to association media, newsletters, or internet websites during a campaign, for purposes that are reasonably related to that el"
+                        "excerpt_opening": "5105. (a) An association shall adopt operating rules in accordance with the procedures prescribed by Article 5 (commencing with Section 4340) of Chapter 3, that do all of the following:(1) Ensure that if any candidate or member advocating a point of view is provided access to association media, newsletters, or internet websites during a campaign, for purposes that are reasonably related to that el",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:04-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "5ba775fc02caa181b022022e2876b3a4c440311551792b15e89b5e54a3506d8c",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5105.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:13-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 5110",
+            "citation": "Cal. Civ. Code \u00a7 5110",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5110.",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "55fe819b22ca43090a0f23606fab0eb80094854b582d7572fe4cb2f1e8d0955d",
             "notes": "California Civil Code Section 5110, part of the Davis-Stirling Common Interest Development Act, requires associations to select an independent third party as inspector(s) of elections, defines qualifications for independence, and lists their duties. The statute states the association shall select an independent third party or parties as inspector of elections, with the number being one or three, and specifies an independent third party includes but is not limited to a volunteer poll worker with the county registrar of voters, a licensee of the California Board of Accountancy, or a notary public, and may not be a director, candidate for director, or related to one. Subsection (c) enumerates the inspector's duties beginning with determining the number of memberships entitled to vote and the voting power of each, and subsection (d) requires inspectors to perform duties impartially, in good faith, and in a manner that protects the interests of all members, with majority decisions controlling when there are three inspectors and their reports serving as prima facie evidence of stated facts.",
@@ -674,32 +767,40 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5110.",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 5110",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5110",
                         "sections_observed": [
                             "5110"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3633,
-                        "excerpt_opening": "5110. (a) The association shall select an independent third party or parties as an inspector of elections. The number of inspectors of elections shall be one or three.(b) For the purposes of this section, an independent third party includes, but is not limited to, a volunteer poll worker with the county registrar of voters, a licensee of the California Board of Accountancy, or a notary public. An "
+                        "excerpt_opening": "5110. (a) The association shall select an independent third party or parties as an inspector of elections. The number of inspectors of elections shall be one or three.(b) For the purposes of this section, an independent third party includes, but is not limited to, a volunteer poll worker with the county registrar of voters, a licensee of the California Board of Accountancy, or a notary public. An ",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:05-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "55fe819b22ca43090a0f23606fab0eb80094854b582d7572fe4cb2f1e8d0955d",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5110.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:14-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 5115",
+            "citation": "Cal. Civ. Code \u00a7 5115",
             "url": "https://california.public.law/codes/civil_code_section_5115",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "d6ca30e27f6a5c025198e4c7cadefbc32051694ca0c21c1f35eda9be4c6017f4",
-            "notes": "Civil Code §5115 (Davis-Stirling Common Interest Development Act) sets the required election notice and preparation timeline for HOA director elections and recall elections. Subsection (a) requires general notice of the nomination procedure/deadline at least 30 days before the nomination deadline; subsection (b) requires general notice of ballot return date/time/location, meeting date/time/location for ballot counting, and the candidate list at least 30 days before ballots are distributed; subsection (c) requires ballots and preaddressed envelopes be mailed/delivered not less than 30 days prior to the voting deadline; and provisions on reconvened meetings for quorum require 15 days' notice. This creates the layered '30-30-15' notice and preparation timeline for CID elections.",
+            "notes": "Civil Code \u00a75115 (Davis-Stirling Common Interest Development Act) sets the required election notice and preparation timeline for HOA director elections and recall elections. Subsection (a) requires general notice of the nomination procedure/deadline at least 30 days before the nomination deadline; subsection (b) requires general notice of ballot return date/time/location, meeting date/time/location for ballot counting, and the candidate list at least 30 days before ballots are distributed; subsection (c) requires ballots and preaddressed envelopes be mailed/delivered not less than 30 days prior to the voting deadline; and provisions on reconvened meetings for quorum require 15 days' notice. This creates the layered '30-30-15' notice and preparation timeline for CID elections.",
             "topic_keys": [
                 "election/timeline"
             ],
@@ -722,32 +823,40 @@
                         "verified_url": "https://california.public.law/codes/civil_code_section_5115",
                         "method": "section_containment",
                         "authority_tier": "secondary",
-                        "citation_claimed": "Cal. Civ. Code § 5115",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5115",
                         "sections_observed": [
                             "5115"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3985,
-                        "excerpt_opening": "§ 5115 Civil Code section 5115 (a)An association shall provide general notice of the procedure and deadline for submitting a nomination at least 30 days before any deadline for submitting a nomination. Individual notice shall be delivered pursuant to Section 4040 if individual notice is requested by a member. This subdivision shall only apply to elections of directors and to recall elections. (b)F"
+                        "excerpt_opening": "\u00a7 5115 Civil Code section 5115 (a)An association shall provide general notice of the procedure and deadline for submitting a nomination at least 30 days before any deadline for submitting a nomination. Individual notice shall be delivered pursuant to Section 4040 if individual notice is requested by a member. This subdivision shall only apply to elections of directors and to recall elections. (b)F",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:05-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "d6ca30e27f6a5c025198e4c7cadefbc32051694ca0c21c1f35eda9be4c6017f4",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://california.public.law/codes/civil_code_section_5115": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:14-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 5930",
+            "citation": "Cal. Civ. Code \u00a7 5930",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5930.",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "48bd852bdb64b629dbb7a1df3e80db175875466cd834a54e970675c4145eb672",
-            "notes": "Section 5930 is part of Article 3 (Alternative Dispute Resolution Prerequisite to Civil Action), Chapter 10 of the Davis-Stirling Common Interest Development Act. It provides that <cite index=\"21-3\">an association or a member may not file an enforcement action in the superior court unless the parties have endeavored to submit their dispute to alternative dispute resolution pursuant to this article.</cite> The requirement is limited: <cite index=\"21-4,21-5,21-6\">This section applies only to an enforcement action that is solely for declaratory, injunctive, or writ relief, or for that relief in conjunction with a claim for monetary damages not in excess of the jurisdictional limits stated in Sections 116.220 and 116.221 of the Code of Civil Procedure. This section does not apply to a small claims action. Except as otherwise provided by law, this section does not apply to an assessment dispute.</cite> Related provisions in the same Article (e.g., §5935 governing the Request for Resolution process, §5945 on tolling, §5960 on attorney's fees for refusal to participate) supplement §5930 but §5930 is the core prerequisite-to-litigation provision. The leginfo.legislature.ca.gov page is the official state source; the returned page content was a search-index placeholder, but the section text was verified via Justia, FindLaw, and other code-mirror sites that quote the identical statutory language from this leginfo URL.",
+            "notes": "Section 5930 is part of Article 3 (Alternative Dispute Resolution Prerequisite to Civil Action), Chapter 10 of the Davis-Stirling Common Interest Development Act. It provides that <cite index=\"21-3\">an association or a member may not file an enforcement action in the superior court unless the parties have endeavored to submit their dispute to alternative dispute resolution pursuant to this article.</cite> The requirement is limited: <cite index=\"21-4,21-5,21-6\">This section applies only to an enforcement action that is solely for declaratory, injunctive, or writ relief, or for that relief in conjunction with a claim for monetary damages not in excess of the jurisdictional limits stated in Sections 116.220 and 116.221 of the Code of Civil Procedure. This section does not apply to a small claims action. Except as otherwise provided by law, this section does not apply to an assessment dispute.</cite> Related provisions in the same Article (e.g., \u00a75935 governing the Request for Resolution process, \u00a75945 on tolling, \u00a75960 on attorney's fees for refusal to participate) supplement \u00a75930 but \u00a75930 is the core prerequisite-to-litigation provision. The leginfo.legislature.ca.gov page is the official state source; the returned page content was a search-index placeholder, but the section text was verified via Justia, FindLaw, and other code-mirror sites that quote the identical statutory language from this leginfo URL.",
             "topic_keys": [
                 "enforcement/adrs"
             ],
@@ -770,29 +879,37 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5930.",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 5930",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5930",
                         "sections_observed": [
                             "5930"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 785,
-                        "excerpt_opening": "5930. (a) An association or a member may not file an enforcement action in the superior court unless the parties have endeavored to submit their dispute to alternative dispute resolution pursuant to this article.(b) This section applies only to an enforcement action that is solely for declaratory, injunctive, or writ relief, or for that relief in conjunction with a claim for monetary damages not i"
+                        "excerpt_opening": "5930. (a) An association or a member may not file an enforcement action in the superior court unless the parties have endeavored to submit their dispute to alternative dispute resolution pursuant to this article.(b) This section applies only to an enforcement action that is solely for declaratory, injunctive, or writ relief, or for that relief in conjunction with a claim for monetary damages not i",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:05-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "48bd852bdb64b629dbb7a1df3e80db175875466cd834a54e970675c4145eb672",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5930.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:15-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 5850",
+            "citation": "Cal. Civ. Code \u00a7 5850",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5850.",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "033aabca0f6c11ae0ce05b443f11b7e15c83764734bd527a7b7a7289d4a9cb25",
             "notes": "Civil Code Section 5850 (Davis-Stirling Common Interest Development Act) governs HOA fine schedules in California. It requires that if an association adopts a policy imposing monetary penalties, the board must adopt and distribute a schedule of penalties as part of the annual policy statement, and specifies that 'Monetary penalties shall be reasonable.' As amended by AB 130 (effective June 30, 2025), subdivision (c) now caps monetary penalties at $100 per violation, with an exception allowing higher penalties only where the board makes a written finding of an adverse health or safety impact. The section also bars late charges/interest on fines and requires the association to provide the fine schedule to members upon request. Related procedural requirements (notice/hearing) are in the companion Civil Code Section 5855.",
@@ -818,32 +935,40 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5850.",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 5850",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5850",
                         "sections_observed": [
                             "5850"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 2019,
-                        "excerpt_opening": "5850. (a) If an association adopts or has adopted a policy imposing any monetary penalty, including any fee, on any association member for a violation of the governing documents, including any monetary penalty relating to the activities of a guest or tenant of the member, the board shall adopt and distribute to each member, in the annual policy statement prepared pursuant to Section 5310, a schedu"
+                        "excerpt_opening": "5850. (a) If an association adopts or has adopted a policy imposing any monetary penalty, including any fee, on any association member for a violation of the governing documents, including any monetary penalty relating to the activities of a guest or tenant of the member, the board shall adopt and distribute to each member, in the annual policy statement prepared pursuant to Section 5310, a schedu",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:06-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "033aabca0f6c11ae0ce05b443f11b7e15c83764734bd527a7b7a7289d4a9cb25",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5850.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:15-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 5915",
+            "citation": "Cal. Civ. Code \u00a7 5915",
             "url": "https://california.public.law/codes/civil_code_section_5905",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "df9ab7e86f7b971609d29c69264cb66316e470fa44c6d43fa9462891f380512c",
-            "notes": "Section 5915 sets out the default 'meet and confer' internal dispute resolution (IDR) procedure that applies whenever an association does not otherwise provide its own fair, reasonable, and expeditious dispute resolution procedure, and satisfies the general IDR mandate in Civil Code § 5905. It provides that either party may invoke the procedure by written request, that a member may refuse to meet and confer but the association may not, that the board must designate a director to meet and confer, that any resulting written agreement signed by both parties is binding and judicially enforceable if it does not conflict with law or governing documents and is within the designee's authority or ratified by the board, and that a member shall not be charged a fee to participate. Related provisions include Civil Code § 5900 (scope), § 5905 (general duty to provide a fair procedure), § 5910 (requirements for association-created IDR procedures), and § 5920 (requirement that the annual policy statement under § 5310 describe the IDR process).",
+            "notes": "Section 5915 sets out the default 'meet and confer' internal dispute resolution (IDR) procedure that applies whenever an association does not otherwise provide its own fair, reasonable, and expeditious dispute resolution procedure, and satisfies the general IDR mandate in Civil Code \u00a7 5905. It provides that either party may invoke the procedure by written request, that a member may refuse to meet and confer but the association may not, that the board must designate a director to meet and confer, that any resulting written agreement signed by both parties is binding and judicially enforceable if it does not conflict with law or governing documents and is within the designee's authority or ratified by the board, and that a member shall not be charged a fee to participate. Related provisions include Civil Code \u00a7 5900 (scope), \u00a7 5905 (general duty to provide a fair procedure), \u00a7 5910 (requirements for association-created IDR procedures), and \u00a7 5920 (requirement that the annual policy statement under \u00a7 5310 describe the IDR process).",
             "topic_keys": [
                 "enforcement/idrs"
             ],
@@ -866,32 +991,41 @@
                         "verified_url": "https://california.public.law/codes/civil_code_section_5905",
                         "method": "section_containment",
                         "authority_tier": "secondary",
-                        "citation_claimed": "Cal. Civ. Code § 5915",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5915",
                         "sections_observed": [
                             "5915"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 1680,
-                        "excerpt_opening": "5915 5920 Up to date Verified: Sep. 7, 2026 § 5905's source at ca​.gov Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The State Bar of California runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Certified Lawyer Referral Services Directory Committed to Public Service We will always pro"
+                        "excerpt_opening": "5915 5920 Up to date Verified: Sep. 7, 2026 \u00a7 5905's source at ca\u200b.gov Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The State Bar of California runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Certified Lawyer Referral Services Directory Committed to Public Service We will always pro",
+                        "last_change_check": "2026-09-21T14:09:27-07:00",
+                        "content_hash": "1b45d5479e8410e700eb5df0eeb3cc6042f32a5fd995c9102f63c099f1d1a0dd"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:06-07:00",
-            "link_content_hash": "8c7734c7c59bbfb1fa7051b88d88bb9c72a90d023d8f412cc3ee30a45c635948",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
+            "link_content_hash": "1b45d5479e8410e700eb5df0eeb3cc6042f32a5fd995c9102f63c099f1d1a0dd",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://california.public.law/codes/civil_code_section_5905": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:16-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Corp. Code § 7231",
+            "citation": "Cal. Corp. Code \u00a7 7231",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231.&lawCode=CORP",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "998d3a2157ef4ad94177b9f6c91f9d9938f4a21907aed219248545cd6c297014",
-            "notes": "California HOAs are almost always organized as nonprofit mutual benefit corporations, and Corporations Code §7231 supplies the statutory business judgment rule/standard of care for their directors. As summarized by secondary sources, the statute requires a director to perform duties 'in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances,' and a director who meets these criteria 'shall have no liability based upon any alleged failure to discharge the person's obligations as a director.' California courts have described this as creating 'a presumption that directors' decisions are based on sound business judgment,' rebuttable 'only be a factual showing of fraud, bad faith or gross overreaching,' and appellate decisions (e.g., Palm Springs Villas II HOA v. Parth (2016) and Ridley v. Rancho Palma Grande HOA (2025)) establish limits — the rule does not shield directors who fail to exercise reasonable diligence, act outside their authority under governing documents, fail to conduct a reasonable investigation, or act in bad faith. A related provision, Corp. Code §7231.5, gives additional immunity specifically to uncompensated volunteer directors/officers of certain nonprofit corporations, and Civil Code §5800 (Davis-Stirling Act) separately limits volunteer director/officer tort liability, but §7231 is the core statutory source of the business-judgment-rule standard of care and its limits for HOA directors.",
+            "notes": "California HOAs are almost always organized as nonprofit mutual benefit corporations, and Corporations Code \u00a77231 supplies the statutory business judgment rule/standard of care for their directors. As summarized by secondary sources, the statute requires a director to perform duties 'in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances,' and a director who meets these criteria 'shall have no liability based upon any alleged failure to discharge the person's obligations as a director.' California courts have described this as creating 'a presumption that directors' decisions are based on sound business judgment,' rebuttable 'only be a factual showing of fraud, bad faith or gross overreaching,' and appellate decisions (e.g., Palm Springs Villas II HOA v. Parth (2016) and Ridley v. Rancho Palma Grande HOA (2025)) establish limits \u2014 the rule does not shield directors who fail to exercise reasonable diligence, act outside their authority under governing documents, fail to conduct a reasonable investigation, or act in bad faith. A related provision, Corp. Code \u00a77231.5, gives additional immunity specifically to uncompensated volunteer directors/officers of certain nonprofit corporations, and Civil Code \u00a75800 (Davis-Stirling Act) separately limits volunteer director/officer tort liability, but \u00a77231 is the core statutory source of the business-judgment-rule standard of care and its limits for HOA directors.",
             "topic_keys": [
                 "fiduciary/business_judgment",
                 "fiduciary/standard_of_care"
@@ -915,14 +1049,15 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231.&lawCode=CORP",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Corp. Code § 7231",
+                        "citation_claimed": "Cal. Corp. Code \u00a7 7231",
                         "sections_observed": [
                             "7231"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 1917,
-                        "excerpt_opening": "7231. (a) A director shall perform the duties of a director, including duties as a member of any committee of the board upon which the director may serve, in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.(b) In pe"
+                        "excerpt_opening": "7231. (a) A director shall perform the duties of a director, including duties as a member of any committee of the board upon which the director may serve, in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.(b) In pe",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 },
                 "fiduciary/standard_of_care": {
@@ -940,32 +1075,40 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231.&lawCode=CORP",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Corp. Code § 7231(a)",
+                        "citation_claimed": "Cal. Corp. Code \u00a7 7231(a)",
                         "sections_observed": [
                             "7231"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 1917,
-                        "excerpt_opening": "7231. (a) A director shall perform the duties of a director, including duties as a member of any committee of the board upon which the director may serve, in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.(b) In pe"
+                        "excerpt_opening": "7231. (a) A director shall perform the duties of a director, including duties as a member of any committee of the board upon which the director may serve, in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.(b) In pe",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:07-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "998d3a2157ef4ad94177b9f6c91f9d9938f4a21907aed219248545cd6c297014",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
-            "admission_rejected_at": "2026-09-17T12:29:31-07:00"
+            "admission_rejected_at": "2026-09-17T12:29:31-07:00",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231.&lawCode=CORP": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:16-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Corp. Code § 7231(a)-(b)",
+            "citation": "Cal. Corp. Code \u00a7 7231(a)-(b)",
             "url": "https://california.public.law/codes/corporations_code_section_7231",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-17T14:12:08-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "7bb8a457a30254b7e1a811724ed75d51733a762504445a421c545f2b9a1019f1",
-            "notes": "California HOAs are typically organized as nonprofit mutual benefit corporations under the Corporations Code, and Section 7231 supplies the general director duty-of-care standard applicable to their boards. Subdivision (a) requires directors to act in good faith and 'with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances,' establishing the investigation/informed-decision requirement. Subdivision (b) permits reliance on officers, counsel, accountants, or committees, but only 'after reasonable inquiry when the need therefor is indicated by the circumstances and without knowledge that would cause such reliance to be unwarranted,' i.e., due diligence before relying on others' reports. California case law applying this standard to HOA boards (e.g., Ridley v. Rancho Palma Grande Homeowners Association) confirms that the business judgment rule will not shield a board that fails to conduct a reasonable investigation. More specific statutes such as Civil Code §5500 (financial review) and §5550 (reserve studies) impose particular investigatory duties in narrower contexts, but §7231 is the general, most directly applicable source of the board's overarching duty of reasonable inquiry and informed decision-making.",
+            "notes": "California HOAs are typically organized as nonprofit mutual benefit corporations under the Corporations Code, and Section 7231 supplies the general director duty-of-care standard applicable to their boards. Subdivision (a) requires directors to act in good faith and 'with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances,' establishing the investigation/informed-decision requirement. Subdivision (b) permits reliance on officers, counsel, accountants, or committees, but only 'after reasonable inquiry when the need therefor is indicated by the circumstances and without knowledge that would cause such reliance to be unwarranted,' i.e., due diligence before relying on others' reports. California case law applying this standard to HOA boards (e.g., Ridley v. Rancho Palma Grande Homeowners Association) confirms that the business judgment rule will not shield a board that fails to conduct a reasonable investigation. More specific statutes such as Civil Code \u00a75500 (financial review) and \u00a75550 (reserve studies) impose particular investigatory duties in narrower contexts, but \u00a77231 is the general, most directly applicable source of the board's overarching duty of reasonable inquiry and informed decision-making.",
             "topic_keys": [
                 "fiduciary/due_diligence"
             ],
@@ -988,32 +1131,48 @@
                         "verified_url": "https://california.public.law/codes/corporations_code_section_7231",
                         "method": "section_containment",
                         "authority_tier": "secondary",
-                        "citation_claimed": "Cal. Corp. Code § 7231(a)-(b)",
+                        "citation_claimed": "Cal. Corp. Code \u00a7 7231(a)-(b)",
                         "sections_observed": [
                             "7231"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3771,
-                        "excerpt_opening": "§ 7231 Corporations Code section 7231 (a)A director shall perform the duties of a director, including duties as a member of any committee of the board upon which the director may serve, in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under "
+                        "excerpt_opening": "\u00a7 7231 Corporations Code section 7231 (a)A director shall perform the duties of a director, including duties as a member of any committee of the board upon which the director may serve, in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under ",
+                        "last_change_check": "2026-09-21T14:09:27-07:00",
+                        "change": {
+                            "detected_at": "2026-09-21T14:09:27-07:00",
+                            "baseline_content_hash": "7bb8a457a30254b7e1a811724ed75d51733a762504445a421c545f2b9a1019f1",
+                            "current_content_hash": "4ecf1f72cab13f58db8c85e9cae5338878a818da8854aeb8a415a763b9be81db",
+                            "words_added": 2,
+                            "words_removed": 2,
+                            "current_excerpt_opening": "\u00a7 7231 Corporations Code section 7231 (a)A director shall perform the duties of a director, including duties as a member of any committee of the board upon which the director may serve, in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under "
+                        }
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:07-07:00",
-            "link_content_hash": "11774f7c8c219f9824008386cf25efe26cfe53defa7c81dd81568fb1310dd281",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
+            "link_content_hash": "4ecf1f72cab13f58db8c85e9cae5338878a818da8854aeb8a415a763b9be81db",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
-            "admission_rejected_at": "2026-09-17T12:29:32-07:00"
+            "admission_rejected_at": "2026-09-17T12:29:32-07:00",
+            "link_url_status": {
+                "https://california.public.law/codes/corporations_code_section_7231": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:17-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 5350",
+            "citation": "Cal. Civ. Code \u00a7 5350",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5350&lawCode=CIV",
             "last_verified": "2026-09-17T14:12:09-07:00",
-            "last_change_check": "2026-09-17T14:12:09-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "00dab184653e9f33c9654bca39b28aa42d964aaea9b3d4f24d3cb998874f8620",
-            "notes": "Civil Code § 5350 is the Davis-Stirling Act's HOA-specific conflict-of-interest provision. Subdivision (a) expressly incorporates Corporations Code §§ 7233 and 7234 (the general nonprofit mutual benefit corporation self-dealing/interested-director rules) to apply to any contract or transaction authorized, approved, or ratified by an HOA board or committee, 'regardless of whether an association is incorporated or unincorporated.' Subdivision (b) then adds HOA-specific mandatory recusal rules, barring a director or committee member from voting on matters such as their own discipline, assessments/damage charges against them, payment-plan requests, foreclosure decisions, architectural review of their own property, and grants of exclusive use common area to themselves. Because § 5350 is the section specifically tailored to HOA boards (layering additional duty-of-loyalty rules on top of the general Corp. Code § 7233 self-dealing framework), it is the single most directly applicable statute for this topic in California, though it operates by cross-referencing Corp. Code §§ 7233-7234 for the core self-dealing/disclosure-and-ratification standard.",
+            "notes": "Civil Code \u00a7 5350 is the Davis-Stirling Act's HOA-specific conflict-of-interest provision. Subdivision (a) expressly incorporates Corporations Code \u00a7\u00a7 7233 and 7234 (the general nonprofit mutual benefit corporation self-dealing/interested-director rules) to apply to any contract or transaction authorized, approved, or ratified by an HOA board or committee, 'regardless of whether an association is incorporated or unincorporated.' Subdivision (b) then adds HOA-specific mandatory recusal rules, barring a director or committee member from voting on matters such as their own discipline, assessments/damage charges against them, payment-plan requests, foreclosure decisions, architectural review of their own property, and grants of exclusive use common area to themselves. Because \u00a7 5350 is the section specifically tailored to HOA boards (layering additional duty-of-loyalty rules on top of the general Corp. Code \u00a7 7233 self-dealing framework), it is the single most directly applicable statute for this topic in California, though it operates by cross-referencing Corp. Code \u00a7\u00a7 7233-7234 for the core self-dealing/disclosure-and-ratification standard.",
             "topic_keys": [
                 "fiduciary/duty_of_loyalty"
             ],
@@ -1036,29 +1195,37 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5350&lawCode=CIV",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 5350",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5350",
                         "sections_observed": [
                             "5350"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 1208,
-                        "excerpt_opening": "5350. (a) Notwithstanding any other law, and regardless of whether an association is incorporated or unincorporated, the provisions of Sections 7233 and 7234 of the Corporations Code shall apply to any contract or other transaction authorized, approved, or ratified by the board or a committee of the board.(b) A director or member of a committee shall not vote on any of the following matters:(1) Di"
+                        "excerpt_opening": "5350. (a) Notwithstanding any other law, and regardless of whether an association is incorporated or unincorporated, the provisions of Sections 7233 and 7234 of the Corporations Code shall apply to any contract or other transaction authorized, approved, or ratified by the board or a committee of the board.(b) A director or member of a committee shall not vote on any of the following matters:(1) Di",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:08-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "00dab184653e9f33c9654bca39b28aa42d964aaea9b3d4f24d3cb998874f8620",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5350&lawCode=CIV": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:17-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 5800",
+            "citation": "Cal. Civ. Code \u00a7 5800",
             "url": "https://california.public.law/codes/civil_code_section_5800",
             "last_verified": "2026-09-17T14:12:09-07:00",
-            "last_change_check": "2026-09-17T14:12:09-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "d4339d1fbf553fcc9f4ccf8bdf703a157c0384d0692a1626e1298e397d6ddf17",
             "notes": "Part of the Davis-Stirling Common Interest Development Act. Section 5800 provides that a volunteer officer or volunteer director of a residential or mixed-use common interest development association shall not be personally liable in excess of specified insurance coverage for tortious acts/omissions, provided the act was within the scope of duties, in good faith, and not willful, wanton, or grossly negligent, and the association maintained minimum general liability and individual officer/director liability insurance ($500,000 for developments of 100 or fewer separate interests; $1,000,000 for larger developments). It expressly does not limit the association's own liability for negligence, and excludes declarants/compensated persons and owners of more than two separate interests from 'volunteer' status. This is the primary statutory provision addressing personal liability exposure and the D&O insurance context for California HOA directors/officers.",
@@ -1084,32 +1251,48 @@
                         "verified_url": "https://california.public.law/codes/civil_code_section_5800",
                         "method": "section_containment",
                         "authority_tier": "secondary",
-                        "citation_claimed": "Cal. Civ. Code § 5800",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5800",
                         "sections_observed": [
                             "5800"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3979,
-                        "excerpt_opening": "§ 5800 Civil Code section 5800 (a)A volunteer officer or volunteer director described in subdivision (e) of an association that manages a common interest development that is residential or mixed use shall not be personally liable in excess of the coverage of insurance specified in paragraph (4) to any person who suffers injury, including, but not limited to, bodily injury, emotional distress, wron"
+                        "excerpt_opening": "\u00a7 5800 Civil Code section 5800 (a)A volunteer officer or volunteer director described in subdivision (e) of an association that manages a common interest development that is residential or mixed use shall not be personally liable in excess of the coverage of insurance specified in paragraph (4) to any person who suffers injury, including, but not limited to, bodily injury, emotional distress, wron",
+                        "last_change_check": "2026-09-21T14:09:27-07:00",
+                        "change": {
+                            "detected_at": "2026-09-21T14:09:27-07:00",
+                            "baseline_content_hash": "d4339d1fbf553fcc9f4ccf8bdf703a157c0384d0692a1626e1298e397d6ddf17",
+                            "current_content_hash": "b4d980adb802c1fcf060873de25c4ce6dae4ad20b5b3e30fa5331a95fd6b7e02",
+                            "words_added": 2,
+                            "words_removed": 3,
+                            "current_excerpt_opening": "\u00a7 5800 Civil Code section 5800 (a)A volunteer officer or volunteer director described in subdivision (e) of an association that manages a common interest development that is residential or mixed use shall not be personally liable in excess of the coverage of insurance specified in paragraph (4) to any person who suffers injury, including, but not limited to, bodily injury, emotional distress, wron"
+                        }
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:08-07:00",
-            "link_content_hash": "fbfe42f845e00afb329ca1856892017378af21a82ca17a772bccd8b96d8ef3d6",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
+            "link_content_hash": "b4d980adb802c1fcf060873de25c4ce6dae4ad20b5b3e30fa5331a95fd6b7e02",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://california.public.law/codes/civil_code_section_5800": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:18-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 4935",
-            "url": "https://www.tahoedonner.com/wp-content/uploads/2018/07/Item-15-b-Summary-of-Davis-Stirling-Open-Meeting-Act.pdf",
+            "citation": "Cal. Civ. Code \u00a7 4935",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4935.",
             "last_verified": "2026-09-17T14:12:09-07:00",
-            "last_change_check": "2026-09-17T14:12:09-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "ede064cdf16247378a6b08a6ebe6cd943d1b6cdb4ed009506460261f3ec55171",
-            "notes": "Civil Code § 4935 governs executive sessions under the Davis-Stirling Common Interest Development Act's Open Meeting Act (Civ. Code §§ 4900-4955). It specifies the board may adjourn to or meet solely in executive session to consider litigation, formation of contracts with third parties, member discipline, personnel matters, or to meet with a member regarding assessment payment upon the member's request. Subsection (b) requires the board to hold disciplinary hearings in executive session if requested by the subject member, who is entitled to attend that portion. The statute also requires that matters discussed in executive session be generally noted in the minutes of the next open meeting, consistent with the topic description provided.",
+            "notes": "Civil Code \u00a7 4935 governs executive sessions under the Davis-Stirling Common Interest Development Act's Open Meeting Act (Civ. Code \u00a7\u00a7 4900-4955). It specifies the board may adjourn to or meet solely in executive session to consider litigation, formation of contracts with third parties, member discipline, personnel matters, or to meet with a member regarding assessment payment upon the member's request. Subsection (b) requires the board to hold disciplinary hearings in executive session if requested by the subject member, who is entitled to attend that portion. The statute also requires that matters discussed in executive session be generally noted in the minutes of the next open meeting, consistent with the topic description provided.",
             "topic_keys": [
                 "meetings/executive_session"
             ],
@@ -1132,32 +1315,48 @@
                         "verified_url": "https://www.tahoedonner.com/wp-content/uploads/2018/07/Item-15-b-Summary-of-Davis-Stirling-Open-Meeting-Act.pdf",
                         "method": "section_containment",
                         "authority_tier": "secondary",
-                        "citation_claimed": "Cal. Civ. Code § 4935",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 4935",
                         "sections_observed": [
                             "4935"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 2839,
-                        "excerpt_opening": "4935. PURPOSES FOR WHICH EXECUTIVE SESSION MEETINGS ARE PROPER. (a) The board may adjourn to, or meet solely in, executive session to consider : (I) litigation, (II) matters relating to the formation of contracts with third parties, (III) member discipline, (iv) personnel matters, or (v) to meet with a member, upon the member’s request, regarding the member’s payment of assessments, as specified i"
+                        "excerpt_opening": "4935. PURPOSES FOR WHICH EXECUTIVE SESSION MEETINGS ARE PROPER. (a) The board may adjourn to, or meet solely in, executive session to consider : (I) litigation, (II) matters relating to the formation of contracts with third parties, (III) member discipline, (iv) personnel matters, or (v) to meet with a member, upon the member\u2019s request, regarding the member\u2019s payment of assessments, as specified i",
+                        "last_change_check": "2026-09-21T14:09:27-07:00",
+                        "change": {
+                            "detected_at": "2026-09-21T14:09:27-07:00",
+                            "baseline_content_hash": "ede064cdf16247378a6b08a6ebe6cd943d1b6cdb4ed009506460261f3ec55171",
+                            "current_content_hash": "92a3371a8b442af168ee0ea61793a9715cdd2b76829b9372d636f3fa491a0374",
+                            "words_added": 22,
+                            "words_removed": 302,
+                            "current_excerpt_opening": "4935. (a) The board may adjourn to, or meet solely in, executive session to consider litigation, matters relating to the formation of contracts with third parties, member discipline, personnel matters, or to meet with a member, upon the member\u2019s request, regarding the member\u2019s payment of assessments, as specified in Section 5665.(b) The board shall adjourn to, or meet solely in, executive session "
+                        }
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:08-07:00",
-            "link_content_hash": "ede064cdf16247378a6b08a6ebe6cd943d1b6cdb4ed009506460261f3ec55171",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
+            "link_content_hash": "92a3371a8b442af168ee0ea61793a9715cdd2b76829b9372d636f3fa491a0374",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4935.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:18-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 4925",
+            "citation": "Cal. Civ. Code \u00a7 4925",
             "url": "https://california.public.law/codes/civil_code_section_4925",
             "last_verified": "2026-09-17T14:12:09-07:00",
-            "last_change_check": "2026-09-17T14:12:09-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "177df4afc1522083ff289ce67f1fdfcc489671071740eaec975e7734d88c0774",
-            "notes": "Civil Code § 4925(a) provides that any member may attend board meetings except when the board adjourns to or meets solely in executive session, and it also addresses teleconference attendance rights. Subdivision (b) requires that the board shall permit any member to speak at any meeting of the association or the board (except executive session), while allowing the board to set a reasonable time limit for member speaking. This is the core Davis-Stirling Act provision on member attendance and speaking rights at HOA meetings in California.",
+            "notes": "Civil Code \u00a7 4925(a) provides that any member may attend board meetings except when the board adjourns to or meets solely in executive session, and it also addresses teleconference attendance rights. Subdivision (b) requires that the board shall permit any member to speak at any meeting of the association or the board (except executive session), while allowing the board to set a reasonable time limit for member speaking. This is the core Davis-Stirling Act provision on member attendance and speaking rights at HOA meetings in California.",
             "topic_keys": [
                 "meetings/member_participation"
             ],
@@ -1180,32 +1379,48 @@
                         "verified_url": "https://california.public.law/codes/civil_code_section_4925",
                         "method": "section_containment",
                         "authority_tier": "secondary",
-                        "citation_claimed": "Cal. Civ. Code § 4925",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 4925",
                         "sections_observed": [
                             "4925"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 2673,
-                        "excerpt_opening": "§ 4925 Civil Code section 4925 (a)Any member may attend board meetings, except when the board adjourns to, or meets solely in, executive session. As specified in subdivision (b) of Section 4090, a member of the association shall be entitled to attend a teleconference meeting or the portion of a teleconference meeting that is open to members, and that meeting or portion of the meeting shall be audi"
+                        "excerpt_opening": "\u00a7 4925 Civil Code section 4925 (a)Any member may attend board meetings, except when the board adjourns to, or meets solely in, executive session. As specified in subdivision (b) of Section 4090, a member of the association shall be entitled to attend a teleconference meeting or the portion of a teleconference meeting that is open to members, and that meeting or portion of the meeting shall be audi",
+                        "last_change_check": "2026-09-21T14:09:27-07:00",
+                        "change": {
+                            "detected_at": "2026-09-21T14:09:27-07:00",
+                            "baseline_content_hash": "177df4afc1522083ff289ce67f1fdfcc489671071740eaec975e7734d88c0774",
+                            "current_content_hash": "d02cf6b2324ebb2e0e1c3556a1ab72e3159d9b2b126a922e26bce2d2f57561e5",
+                            "words_added": 2,
+                            "words_removed": 2,
+                            "current_excerpt_opening": "\u00a7 4925 Civil Code section 4925 (a)Any member may attend board meetings, except when the board adjourns to, or meets solely in, executive session. As specified in subdivision (b) of Section 4090, a member of the association shall be entitled to attend a teleconference meeting or the portion of a teleconference meeting that is open to members, and that meeting or portion of the meeting shall be audi"
+                        }
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:10-07:00",
-            "link_content_hash": "c8f7328b2252c5bef08211be2667d8e021e48d3b2cbb932cfac0e5756741a9a2",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
+            "link_content_hash": "d02cf6b2324ebb2e0e1c3556a1ab72e3159d9b2b126a922e26bce2d2f57561e5",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://california.public.law/codes/civil_code_section_4925": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:19-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 4950",
+            "citation": "Cal. Civ. Code \u00a7 4950",
             "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
             "last_verified": "2026-09-17T14:12:09-07:00",
-            "last_change_check": "2026-09-17T14:12:09-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "4f135c3d9d032b18df15ea16ff38cce0721f464ed386c1e6e5f2f577ea0c2be5",
-            "notes": "Civil Code § 4950(a) provides that the minutes, minutes proposed for adoption marked as drafts, or a summary of the minutes of any board meeting (other than executive session) shall be available to members within 30 days of the meeting, and must be distributed to any member upon request and reimbursement of distribution costs. Subdivision (b) requires the annual policy statement (Section 5310) to inform members of their right to obtain copies of board meeting minutes. Related recordkeeping/retention and inspection rights for minutes (which are subject to permanent inspection) are found in Civil Code § 5210, but § 4950 is the section specifically titled 'Minutes of Meetings' and most directly governs the recording/availability obligation.",
+            "notes": "Civil Code \u00a7 4950(a) provides that the minutes, minutes proposed for adoption marked as drafts, or a summary of the minutes of any board meeting (other than executive session) shall be available to members within 30 days of the meeting, and must be distributed to any member upon request and reimbursement of distribution costs. Subdivision (b) requires the annual policy statement (Section 5310) to inform members of their right to obtain copies of board meeting minutes. Related recordkeeping/retention and inspection rights for minutes (which are subject to permanent inspection) are found in Civil Code \u00a7 5210, but \u00a7 4950 is the section specifically titled 'Minutes of Meetings' and most directly governs the recording/availability obligation.",
             "topic_keys": [
                 "meetings/minutes_requirement"
             ],
@@ -1228,32 +1443,40 @@
                         "verified_url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 4950",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 4950",
                         "sections_observed": [
                             "4950"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3996,
-                        "excerpt_opening": "Section 4950. 112 (6) The statement of assessment collection policies required by Section 5730. (7) ! statement describing the association’s policies and practices in enforcing lien rights or other legal remedies for default in the payment of assessments. (8) ! statement describing the association’s discipline policy, if any, including any schedule of penalties for violations of the governing docu"
+                        "excerpt_opening": "Section 4950. 112 (6) The statement of assessment collection policies required by Section 5730. (7) ! statement describing the association\u2019s policies and practices in enforcing lien rights or other legal remedies for default in the payment of assessments. (8) ! statement describing the association\u2019s discipline policy, if any, including any schedule of penalties for violations of the governing docu",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:10-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "4f135c3d9d032b18df15ea16ff38cce0721f464ed386c1e6e5f2f577ea0c2be5",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:19-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civil Code § 4920",
+            "citation": "Cal. Civil Code \u00a7 4920",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4920.",
             "last_verified": "2026-09-17T14:12:09-07:00",
-            "last_change_check": "2026-09-17T14:12:09-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "0bba7699f22badd78d7d253235d9a7c0fd65d686e79a2f6725abfd78f035dddd",
-            "notes": "Civil Code §4920(a) requires the association to give notice of the time and place of a board meeting at least four days before the meeting, except for emergency meetings (no notice required, §4923) and executive-session-only meetings (two days' notice). Section 4920(c) requires notice to be given by 'general delivery' pursuant to Section 4045 (which covers first-class mail, email with consent, or posting), and 4920(d) requires the notice to contain the agenda. If governing documents require longer notice, that longer period controls.",
+            "notes": "Civil Code \u00a74920(a) requires the association to give notice of the time and place of a board meeting at least four days before the meeting, except for emergency meetings (no notice required, \u00a74923) and executive-session-only meetings (two days' notice). Section 4920(c) requires notice to be given by 'general delivery' pursuant to Section 4045 (which covers first-class mail, email with consent, or posting), and 4920(d) requires the notice to contain the agenda. If governing documents require longer notice, that longer period controls.",
             "topic_keys": [
                 "meetings/notice_requirement"
             ],
@@ -1276,32 +1499,40 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4920.",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civil Code § 4920",
+                        "citation_claimed": "Cal. Civil Code \u00a7 4920",
                         "sections_observed": [
                             "4920"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 1181,
-                        "excerpt_opening": "4920. (a) Except as provided in subdivision (b), the association shall give notice of the time and place of a board meeting at least four days before the meeting.(b) (1) If a board meeting is an emergency meeting held pursuant to Section 4923, the association is not required to give notice of the time and place of the meeting.(2) If a nonemergency board meeting is held solely in executive session,"
+                        "excerpt_opening": "4920. (a) Except as provided in subdivision (b), the association shall give notice of the time and place of a board meeting at least four days before the meeting.(b) (1) If a board meeting is an emergency meeting held pursuant to Section 4923, the association is not required to give notice of the time and place of the meeting.(2) If a nonemergency board meeting is held solely in executive session,",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:33-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "0bba7699f22badd78d7d253235d9a7c0fd65d686e79a2f6725abfd78f035dddd",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4920.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:20-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civil Code § 4926",
+            "citation": "Cal. Civil Code \u00a7 4926",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4926",
             "last_verified": "2026-09-17T14:12:09-07:00",
-            "last_change_check": "2026-09-17T14:12:09-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "6e81a0eb6f7833f9fa0b289ebceb07e7032159136cd5cab16f3eece58b601f65",
-            "notes": "Civil Code §4926 (added by AB 648, effective Jan 1, 2024) authorizes California HOA board and member meetings to be conducted entirely by teleconference/virtual means without any physical location, subject to conditions including clear technical instructions in the notice, technical assistance contact info, and a reminder about individual notice delivery requests. It works alongside §4090, which defines 'board meeting' to include teleconference meetings and generally requires a physical location for teleconference meetings unless conducted under §4926 (or §5450, the emergency-meeting analog). §4926 does not apply to ballot-counting meetings under §5120, which still require a physical location per §4090(b). Given the topic's focus on authority and considerations for virtual/hybrid meetings, §4926 is the most directly applicable provision, though §4090 supplies the underlying definitional framework.",
+            "notes": "Civil Code \u00a74926 (added by AB 648, effective Jan 1, 2024) authorizes California HOA board and member meetings to be conducted entirely by teleconference/virtual means without any physical location, subject to conditions including clear technical instructions in the notice, technical assistance contact info, and a reminder about individual notice delivery requests. It works alongside \u00a74090, which defines 'board meeting' to include teleconference meetings and generally requires a physical location for teleconference meetings unless conducted under \u00a74926 (or \u00a75450, the emergency-meeting analog). \u00a74926 does not apply to ballot-counting meetings under \u00a75120, which still require a physical location per \u00a74090(b). Given the topic's focus on authority and considerations for virtual/hybrid meetings, \u00a74926 is the most directly applicable provision, though \u00a74090 supplies the underlying definitional framework.",
             "topic_keys": [
                 "meetings/virtual_meetings"
             ],
@@ -1324,29 +1555,37 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4926",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civil Code § 4926",
+                        "citation_claimed": "Cal. Civil Code \u00a7 4926",
                         "sections_observed": [
                             "4926"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 1330,
-                        "excerpt_opening": "4926. (a) Notwithstanding any other law or the association’s governing documents, a board meeting or meeting of the members may be conducted entirely by teleconference, without any physical location being held open for the attendance of any director or member, if all of the following conditions are satisfied:(1) The notice for each meeting conducted under this section includes, in addition to othe"
+                        "excerpt_opening": "4926. (a) Notwithstanding any other law or the association\u2019s governing documents, a board meeting or meeting of the members may be conducted entirely by teleconference, without any physical location being held open for the attendance of any director or member, if all of the following conditions are satisfied:(1) The notice for each meeting conducted under this section includes, in addition to othe",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:33-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "6e81a0eb6f7833f9fa0b289ebceb07e7032159136cd5cab16f3eece58b601f65",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4926": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:20-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civil Code § 5550(a)-(b)",
+            "citation": "Cal. Civil Code \u00a7 5550(a)-(b)",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5550.",
             "last_verified": "2026-09-17T14:12:09-07:00",
-            "last_change_check": "2026-09-17T14:12:09-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "910ed3607e5bda41ee7d3635a39f44d4759c901d4ead63a0de2a96d0f8bb0e0f",
             "notes": "Section 5550 of the Davis-Stirling Common Interest Development Act requires the board to cause a reasonably competent and diligent visual inspection of accessible areas of major components at least once every three years as part of a reserve study, provided the current replacement value of major components equals or exceeds one-half of the association's gross budget (excluding reserves). The statute requires the board to review the study annually and mandates minimum content including identification of components with remaining useful life under 30 years, estimated remaining useful life, estimated repair/replacement costs, estimated total annual contribution needed, and a reserve funding plan. This is the current codified text as displayed on the official California Legislative Information site.",
@@ -1372,29 +1611,37 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5550.",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civil Code § 5550(a)-(b)",
+                        "citation_claimed": "Cal. Civil Code \u00a7 5550(a)-(b)",
                         "sections_observed": [
                             "5550"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 2208,
-                        "excerpt_opening": "5550. (a) At least once every three years, the board shall cause to be conducted a reasonably competent and diligent visual inspection of the accessible areas of the major components that the association is obligated to repair, replace, restore, or maintain as part of a study of the reserve account requirements of the common interest development, if the current replacement value of the major compo"
+                        "excerpt_opening": "5550. (a) At least once every three years, the board shall cause to be conducted a reasonably competent and diligent visual inspection of the accessible areas of the major components that the association is obligated to repair, replace, restore, or maintain as part of a study of the reserve account requirements of the common interest development, if the current replacement value of the major compo",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:33-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "910ed3607e5bda41ee7d3635a39f44d4759c901d4ead63a0de2a96d0f8bb0e0f",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
-            "admission_rejected_at": "2026-09-17T12:29:32-07:00"
+            "admission_rejected_at": "2026-09-17T12:29:32-07:00",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5550.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:21-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 4360",
+            "citation": "Cal. Civ. Code \u00a7 4360",
             "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
             "last_verified": "2026-09-17T14:12:09-07:00",
-            "last_change_check": "2026-09-17T14:12:09-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "9a7dcb7603cd98cbf59d42b5fdafaafec24e88cb5c485ff01f239ef074494908",
             "notes": "Civil Code Section 4360, part of the Davis-Stirling Common Interest Development Act (Article 5 - Operating Rules), governs the procedural requirements for adopting or amending operating rules. It requires the board to provide general notice of a proposed rule change at least 28 days before making the change, with the notice including the text of the proposed change and its purpose/effect, unless an emergency exception applies. The decision must be made at a board meeting after considering member comments, and notice of the adopted change must be delivered within 15 days thereafter. Related sections in the same article (4340 defining 'operating rule,' 4350 on validity requirements, 4355 on applicability of the review/comment requirement, and 4365 on member reversal rights) work together with 4360, but 4360 is the core provision governing the amendment/adoption procedure itself.",
@@ -1420,32 +1667,40 @@
                         "verified_url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 4360",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 4360",
                         "sections_observed": [
                             "4360"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3987,
-                        "excerpt_opening": "4360. (Added by Stats. 2012, Ch. 180, Sec. 2. Effective January 1, 2013. Operative January 1, 2014, by Sec. 3 of Ch. 180.) 4370. (a) This article applies to a rule change commenced o n or after January 1, 2004. (b) Nothing in this article affects the validity of a rule change commenced before January 1, 2004. (c) For the purposes of this section, a rule change is commenced when t he board takes it"
+                        "excerpt_opening": "4360. (Added by Stats. 2012, Ch. 180, Sec. 2. Effective January 1, 2013. Operative January 1, 2014, by Sec. 3 of Ch. 180.) 4370. (a) This article applies to a rule change commenced o n or after January 1, 2004. (b) Nothing in this article affects the validity of a rule change commenced before January 1, 2004. (c) For the purposes of this section, a rule change is commenced when t he board takes it",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:34-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "9a7dcb7603cd98cbf59d42b5fdafaafec24e88cb5c485ff01f239ef074494908",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:21-07:00"
+                }
+            }
         },
         {
-            "citation": "Cal. Civ. Code § 4350",
+            "citation": "Cal. Civ. Code \u00a7 4350",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4350.",
             "last_verified": "2026-09-17T14:12:09-07:00",
-            "last_change_check": "2026-09-17T14:12:09-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "e2977885188d1592c43726d75e03ada1cfbece46bd77316807bcc7f2032c25cb",
-            "notes": "California Civil Code §4350 provides that <cite index=\"7-1\">An operating rule is valid and enforceable only if all of the following requirements are satisfied</cite>, including (per secondary sources summarizing the statute) that <cite index=\"8-8\">The rule is adopted, amended, or repealed in good faith and in substantial compliance with the requirements of this article</cite> and that the rule must be reasonable. This governs the *validity* of a rule (good faith, reasonableness, non-conflict with governing documents/law) but does not itself codify a freestanding statutory duty that a validly-adopted rule be *enforced* uniformly against all similarly situated members on a case-by-case basis. The specific doctrine that CC&R/rule restrictions 'will be enforced uniformly against all association members unless the restrictions are arbitrary' arbitrary, or violate fundamental public policy derives from California Supreme Court case law rather than a distinct Civil Code section: <cite index=\"2-1\">CC&R restrictions are presumed reasonable and will be enforced uniformly against all association members unless the restrictions are arbitrary, impose burdens on the property that substantially outweigh the restriction's benefits to the development's residents, or violate a fundamental public policy</cite> (Nahrstedt v. Lakeside Village Condominium Assn., 8 Cal.4th 361 (1994)). No Civil Code section in the Davis-Stirling Act (Civ. Code §§4000-6150) was found that separately and explicitly imposes a 'uniform, non-arbitrary, non-capricious enforcement' standard distinct from the rule-validity requirements of §4350; the enforcement-consistency principle is best understood as a judicially-created gloss on the reasonableness requirement in §4350 and on CC&R enforcement generally, rather than a standalone statutory command. Because of this, §4350 is reported as the closest codified provision, but coverage of the specific 'enforcement consistency' topic is only partial.",
+            "notes": "California Civil Code \u00a74350 provides that <cite index=\"7-1\">An operating rule is valid and enforceable only if all of the following requirements are satisfied</cite>, including (per secondary sources summarizing the statute) that <cite index=\"8-8\">The rule is adopted, amended, or repealed in good faith and in substantial compliance with the requirements of this article</cite> and that the rule must be reasonable. This governs the *validity* of a rule (good faith, reasonableness, non-conflict with governing documents/law) but does not itself codify a freestanding statutory duty that a validly-adopted rule be *enforced* uniformly against all similarly situated members on a case-by-case basis. The specific doctrine that CC&R/rule restrictions 'will be enforced uniformly against all association members unless the restrictions are arbitrary' arbitrary, or violate fundamental public policy derives from California Supreme Court case law rather than a distinct Civil Code section: <cite index=\"2-1\">CC&R restrictions are presumed reasonable and will be enforced uniformly against all association members unless the restrictions are arbitrary, impose burdens on the property that substantially outweigh the restriction's benefits to the development's residents, or violate a fundamental public policy</cite> (Nahrstedt v. Lakeside Village Condominium Assn., 8 Cal.4th 361 (1994)). No Civil Code section in the Davis-Stirling Act (Civ. Code \u00a7\u00a74000-6150) was found that separately and explicitly imposes a 'uniform, non-arbitrary, non-capricious enforcement' standard distinct from the rule-validity requirements of \u00a74350; the enforcement-consistency principle is best understood as a judicially-created gloss on the reasonableness requirement in \u00a74350 and on CC&R enforcement generally, rather than a standalone statutory command. Because of this, \u00a74350 is reported as the closest codified provision, but coverage of the specific 'enforcement consistency' topic is only partial.",
             "topic_keys": [
                 "rules/enforcement_consistency"
             ],
@@ -1469,23 +1724,31 @@
                         "verified_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4350.",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Cal. Civ. Code § 4350",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 4350",
                         "sections_observed": [
                             "4350"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 670,
-                        "excerpt_opening": "4350. An operating rule is valid and enforceable only if all of the following requirements are satisfied:(a) The rule is in writing.(b) The rule is within the authority of the board conferred by law or by the declaration, articles of incorporation or association, or bylaws of the association.(c) The rule is not in conflict with governing law and the declaration, articles of incorporation or associ"
+                        "excerpt_opening": "4350. An operating rule is valid and enforceable only if all of the following requirements are satisfied:(a) The rule is in writing.(b) The rule is within the authority of the board conferred by law or by the declaration, articles of incorporation or association, or bylaws of the association.(c) The rule is not in conflict with governing law and the declaration, articles of incorporation or associ",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:11:56-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "e2977885188d1592c43726d75e03ada1cfbece46bd77316807bcc7f2032c25cb",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4350.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:23-07:00"
+                }
+            }
         }
     ],
     "notes": "California HOAs are governed primarily by the Davis-Stirling Act and Corporations Code. Content here should cite specific code sections. Review CAI-CLAC legislative updates each December for changes effective January 1.",
@@ -1494,7 +1757,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 4765(a)(4)-(5)",
+            "citation_proposed": "Cal. Civ. Code \u00a7 4765(a)(4)-(5)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1506,7 +1769,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 4765",
+            "citation_proposed": "Cal. Civ. Code \u00a7 4765",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1518,7 +1781,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 4765(a)(1)",
+            "citation_proposed": "Cal. Civ. Code \u00a7 4765(a)(1)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1530,7 +1793,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5600",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5600",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1542,7 +1805,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5605",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5605",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1554,7 +1817,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5605",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5605",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1566,7 +1829,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 4800",
+            "citation_proposed": "Cal. Civ. Code \u00a7 4800",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1578,7 +1841,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civil Code § 4205",
+            "citation_proposed": "Cal. Civil Code \u00a7 4205",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1590,7 +1853,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civil Code § 5855",
+            "citation_proposed": "Cal. Civil Code \u00a7 5855",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1602,7 +1865,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5300",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5300",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1614,7 +1877,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 4525",
+            "citation_proposed": "Cal. Civ. Code \u00a7 4525",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 2,
@@ -1626,7 +1889,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5115",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5115",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1638,7 +1901,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5105",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5105",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1650,7 +1913,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5110",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5110",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1662,7 +1925,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Cal. Civ. Code § 5115(d)",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5115(d)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 5,
@@ -1674,7 +1937,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5115",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5115",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 2,
@@ -1686,7 +1949,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5930",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5930",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1698,7 +1961,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5855",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5855",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1710,7 +1973,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5850",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5850",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1722,7 +1985,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5915",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5915",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 3,
@@ -1734,7 +1997,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Corp. Code § 7231",
+            "citation_proposed": "Cal. Corp. Code \u00a7 7231",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1746,7 +2009,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Corp. Code § 7231(a)-(b)",
+            "citation_proposed": "Cal. Corp. Code \u00a7 7231(a)-(b)",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1758,7 +2021,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5350",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5350",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1770,7 +2033,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5800",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5800",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1782,7 +2045,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Corp. Code § 7231(a)",
+            "citation_proposed": "Cal. Corp. Code \u00a7 7231(a)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1794,7 +2057,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 4935",
+            "citation_proposed": "Cal. Civ. Code \u00a7 4935",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 2,
@@ -1806,7 +2069,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 4925",
+            "citation_proposed": "Cal. Civ. Code \u00a7 4925",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 3,
@@ -1818,7 +2081,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 4950",
+            "citation_proposed": "Cal. Civ. Code \u00a7 4950",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1830,7 +2093,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civil Code § 4920",
+            "citation_proposed": "Cal. Civil Code \u00a7 4920",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1842,7 +2105,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civil Code § 4926",
+            "citation_proposed": "Cal. Civil Code \u00a7 4926",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1854,7 +2117,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 5300",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5300",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 4,
@@ -1865,8 +2128,8 @@
         "reserves/funding_standard": {
             "status": "no_authority_found",
             "reason_code": "topic_not_governed",
-            "detail": "California's Davis-Stirling Act (Civil Code §§5550, 5560, 5565, 5570) requires associations to conduct a reserve study at least every three years, adopt a funding plan, and annually disclose a 'percent funded' figure to members, but it does not set any minimum required funding level or percentage. Multiple sources confirm this: one source states plainly that California 'has established reserve study performance and disclosure requirements, but has not established any minimum funding requirements,' another notes 'Currently, there is no statutory minimum requirement for any Reserve account to be funded,' and a third states 'The law does not mandate a specific funding percentage (e.g., 70% or 100% funded).' A pending bill (AB 2050) would add a new Section 5552 creating a minimum contribution trigger, but as of now this is only proposed legislation, not codified law. Section 5550 is reported here as the closest applicable provision (governing reserve studies and the funding plan review process) since no section imposes an actual minimum funding standard.",
-            "citation_proposed": "Cal. Civ. Code § 5550",
+            "detail": "California's Davis-Stirling Act (Civil Code \u00a7\u00a75550, 5560, 5565, 5570) requires associations to conduct a reserve study at least every three years, adopt a funding plan, and annually disclose a 'percent funded' figure to members, but it does not set any minimum required funding level or percentage. Multiple sources confirm this: one source states plainly that California 'has established reserve study performance and disclosure requirements, but has not established any minimum funding requirements,' another notes 'Currently, there is no statutory minimum requirement for any Reserve account to be funded,' and a third states 'The law does not mandate a specific funding percentage (e.g., 70% or 100% funded).' A pending bill (AB 2050) would add a new Section 5552 creating a minimum contribution trigger, but as of now this is only proposed legislation, not codified law. Section 5550 is reported here as the closest applicable provision (governing reserve studies and the funding plan review process) since no section imposes an actual minimum funding standard.",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5550",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
@@ -1878,7 +2141,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civil Code § 5550(a)-(b)",
+            "citation_proposed": "Cal. Civil Code \u00a7 5550(a)-(b)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1890,7 +2153,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 4360",
+            "citation_proposed": "Cal. Civ. Code \u00a7 4360",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -1902,7 +2165,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Cal. Civ. Code § 4350",
+            "citation_proposed": "Cal. Civ. Code \u00a7 4350",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,

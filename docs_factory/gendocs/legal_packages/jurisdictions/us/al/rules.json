@@ -21,10 +21,17 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:28-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "e7b8bb232bb0b1190dd84b161e848e69ae3f8b56712a0b10e051d35f474ad5bc",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-12": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:59-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 35-20-2 (Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 to 35-20-15); Alabama Nonprofit Corporation Law, Ala. Code \u00a7 10A-3-1.01 et seq.",
@@ -41,12 +48,19 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:29-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "e293601362f03ccc48ecd078c289bd689c79df7a323df7b94ad70a95127e9506",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "last_verified": "2026-09-20T14:40:43-07:00",
-            "last_verified_method": "ai"
+            "last_verified_method": "ai",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:10:59-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act), esp. \u00a7\u00a7 35-20-2, 35-20-4, 35-20-6; see also Ala. Code \u00a7 35-8A-101 et seq. (Alabama Uniform Condominium Act of 1991), \u00a7 35-8A-103, \u00a7 35-8A-302",
@@ -66,10 +80,17 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:30-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "ab8d043da39500483d5474b8f500f1c8fb3cccfb6c2eb04526a55125e8a9ea7a",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-1": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:00-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 35-8A-409 (Alabama Uniform Condominium Act of 1991, \"Resales of units\")",
@@ -88,10 +109,17 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:30-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "228457e1961d2952370b562df908cc87125c3753b109251e082cb32aae6768c8",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-409": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:00-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 10A-3-2.41 (director standard of care under the Alabama Nonprofit Corporation Law); see also Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act)",
@@ -110,10 +138,17 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:31-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "e346d37bdd2b399737b9508dcfafa06126bb92819044e34354875d59ede0cd4d",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3-2.41": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:00-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 10A-3-2.42 (standard of conduct for directors of nonprofit corporations); see also Ala. Code \u00a7 35-8A-303 (Alabama Uniform Condominium Act, executive board standard of care) and Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act)",
@@ -132,10 +167,17 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:32-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "1268b4699ce056adda33325cd8a8dc0477e9a08034a13cdd9ce5c7429b16e598",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3-2.42": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:01-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 35-20-11 (Alabama Homeowners' Association Act, declaration amendment); see also Ala. Code \u00a7 10A-3-2.09 (nonprofit corporation bylaw amendment)",
@@ -154,10 +196,17 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:32-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "27c8f77225bd74c3c473d072c38401bcc43a0cf566857104357ae2be2c8ac5dc",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-11": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:01-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 10A-2A-7.09 (remote participation in shareholder meetings, applicable to nonprofit corporations via Ala. Code \u00a7 10A-3-1.01 et seq.); Ala. Code \u00a7 35-8A-308 (Alabama Uniform Condominium Act, association meetings)",
@@ -176,10 +225,17 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:33-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "ea8f123afad42d209a8892c5cf73c3fecc4cd7b26cf793b17d1237a9cdb4bf99",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=10A-2A-7.09": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:02-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 35-8B-2 (Alabama Homeowners' Association Act, records) and Ala. Code \u00a7 10A-3-2.09 (nonprofit corporation books and records)",
@@ -198,10 +254,17 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:33-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "b3563554133d1bf30d991fd733086e0511d4341d737f75621239b952297fefe4",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=35-8B-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:03-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 35-20-10 (Alabama Homeowners' Association Act); Ala. Code \u00a7 10A-3-2.09 (Alabama Nonprofit Corporation Law, notice of meetings)",
@@ -220,10 +283,17 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:34-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "8d584fe1f725bf8b9f46a531f12d0a6497a7e4e89030696c114497aab3037768",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-10": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:03-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
@@ -243,10 +313,17 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:34-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "fab4cb232bc93d65e9456ff0b6bf6496750bd3510208d2576417fba94687972f",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:04-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 35-20-4 (Alabama Homeowners' Association Act); see also Ala. Code \u00a7 35-8A-301 (Alabama Uniform Condominium Act) and Alabama Nonprofit Corporation Law, Ala. Code tit. 10A, ch. 3",
@@ -265,10 +342,17 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:35-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "0aca362e23d73e4e21a578c8819786af4c22222288b82ec40374a2e3d21af297",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-4": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:04-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 35-8A-302(a)(11) (Alabama Uniform Condominium Act of 1991) (association may, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules and regulations)",
@@ -287,10 +371,17 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:35-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "2835d3052761e641b0bef1d810a32d9132d8f456a3e570a608dc48448248dce8",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:06-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 6-5-336 (Volunteer Service Act); see also Alabama Homeowners' Association Act, Ala. Code \u00a7 35-20-1 et seq.",
@@ -309,16 +400,23 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:36-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "1cbc755b8d9d4493705de091418b864b100ea59eb1dee6e084baeed782ed6116",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=6-5-336": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:07-07:00"
+                }
+            }
         },
         {
             "citation": "Ala. Code \u00a7 10A-3-2.06 (Quorum of Members), applicable to homeowners' associations via Ala. Code \u00a7 35-20-5(b)(1)",
-            "url": "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3",
+            "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3-2.06",
             "last_verified": "2026-09-20T14:40:44-07:00",
-            "last_change_check": "2026-09-20T14:40:44-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "66d6be2b21c656a5f06d2b7463149fad97a130cc851fce339b1d3054eb2321d6",
             "notes": "Alabama has no standalone HOA election/quorum statute; the Alabama Homeowners' Association Act (Title 35, Ch. 20) instead requires HOAs to be organized as nonprofit corporations under Title 10A-3 and subjects members and directors to that chapter's obligations (Ala. Code \u00a7 35-20-5(b)(1)). Section 10A-3-2.06 governs quorum for member/owner votes, providing that bylaws may set the quorum percentage and that absent such a provision, 'members holding one-tenth of the votes entitled to be cast on the matter to be voted upon, represented in person or by proxy, shall constitute a quorum.' Since directors are elected by members at member meetings, this section governs quorum for director elections as well. A separate, related provision, \u00a7 10A-3-2.11 (Quorum of Directors), governs quorum for board-of-directors meetings themselves, but the section most directly on point for 'quorum thresholds for director elections and owner votes' as posed is \u00a7 10A-3-2.06.",
@@ -340,7 +438,7 @@
                     "governs_topic": "yes",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-15T14:25:11-07:00",
+                        "verified_at": "2026-09-21T14:28:03-07:00",
                         "verified_url": "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3",
                         "method": "section_containment",
                         "authority_tier": "secondary",
@@ -353,22 +451,34 @@
                         ],
                         "page_age": "",
                         "excerpt_chars": 902,
-                        "excerpt_opening": "\u00a7 10A-3-2.06 Quorum of Members. The bylaws may provide the number or percentage of members entitled to vote represented in person or by proxy, or the number or percentage of votes represented in person or by proxy, which shall constitute a quorum at a meeting of members. In the absence of any provision, members holding one-tenth of the votes entitled to be cast on the matter to be voted upon, repr"
+                        "excerpt_opening": "Section 10A-3-2.06 Quorum of Members. The bylaws may provide the number or percentage of members entitled to vote represented in person or by proxy, or the number or percentage of votes represented in person or by proxy, which shall constitute a quorum at a meeting of members. In the absence of any provision, members holding one-tenth of the votes entitled to be cast on the matter to be voted upon",
+                        "last_change_check": "2026-09-21T14:28:03-07:00",
+                        "content_hash": "b9c02ccb0d27947a8db5ade6534385639d343d4a90dce60a3716fe9a28101766",
+                        "baseline_accepted_from": "66d6be2b21c656a5f06d2b7463149fad97a130cc851fce339b1d3054eb2321d6"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:37-07:00",
-            "link_content_hash": "66d6be2b21c656a5f06d2b7463149fad97a130cc851fce339b1d3054eb2321d6",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
+            "link_content_hash": "b9c02ccb0d27947a8db5ade6534385639d343d4a90dce60a3716fe9a28101766",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3-2.06": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:07-07:00"
+                }
+            },
+            "baseline_rebased_at": "2026-09-21T14:28:03-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because the way this site is read changed, not because the law changed. No one has reviewed the wording."
         },
         {
             "citation": "Ala. Code \u00a7 10A-3A-8.30",
             "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3A-6.13",
             "last_verified": "2026-09-20T14:40:44-07:00",
-            "last_change_check": "2026-09-20T14:40:44-07:00",
+            "last_change_check": "2026-09-21T14:09:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "58b5ccc75d958bffc476a6928acc8d0bb7cc2c80057eb906d44750a11058ca8a",
             "notes": "Alabama HOAs are required to organize as nonprofit corporations under Title 10A, and the currently effective 'Alabama Nonprofit Corporation Law' (Chapter 3A, added 2023, superseding the older Chapter 3 standards) sets the director standard of conduct in \u00a7 10A-3A-8.30: directors must act in good faith, in a manner reasonably believed to be in the corporation's best interests, and with the care a person in a like position would reasonably believe appropriate under similar circumstances (the functional equivalent of the business judgment rule), and may rely on officers, committees, and outside experts absent unwarranted knowledge. This section (Division C, Article 8) is the directly applicable, currently codified provision; the older Chapter 3 (\u00a710A-3-1.01 et seq.) lacked an equivalent standard-of-conduct section for directors.",
@@ -401,16 +511,24 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3039,
-                        "excerpt_opening": "Section 10A-3A-8.30 Standards of Conduct for Directors. Division C of Article 3 of Chapter 1 shall not apply to this chapter. Instead:(a) Each member of the board of directors, when discharging the duties of a director, shall act: (i) in good faith, and (ii) in a manner the director reasonably believes to be in the best interests of the nonprofit corporation.(b) The members of the board of directo"
+                        "excerpt_opening": "Section 10A-3A-8.30 Standards of Conduct for Directors. Division C of Article 3 of Chapter 1 shall not apply to this chapter. Instead:(a) Each member of the board of directors, when discharging the duties of a director, shall act: (i) in good faith, and (ii) in a manner the director reasonably believes to be in the best interests of the nonprofit corporation.(b) The members of the board of directo",
+                        "last_change_check": "2026-09-21T14:09:27-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:40:37-07:00",
+            "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "58b5ccc75d958bffc476a6928acc8d0bb7cc2c80057eb906d44750a11058ca8a",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "link_url_status": {
+                "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3A-6.13": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T14:11:07-07:00"
+                }
+            }
         }
     ],
     "next_review_due": "2027-01-01",

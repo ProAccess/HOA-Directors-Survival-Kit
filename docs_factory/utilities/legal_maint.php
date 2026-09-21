@@ -3950,9 +3950,15 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'admission_rejected_by'     => (string)($s['admission_rejected_by'] ?? ''),
                     'admission_restored_at'     => (string)($s['admission_restored_at'] ?? ''),
                     'admission_restored_reason' => (string)($s['admission_restored_reason'] ?? ''),
+                    // Says a passage was re-recorded because the SOURCE changed, not the law,
+                    // and that nobody has read the new wording. Dropping it here would leave a
+                    // re-recorded passage looking exactly like a reviewed one - the false
+                    // provenance the rebaseline utility exists to avoid.
+                    'baseline_rebased_at'     => (string)($s['baseline_rebased_at'] ?? ''),
+                    'baseline_rebased_reason' => (string)($s['baseline_rebased_reason'] ?? ''),
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => ''];
         }, $data['sources']);
     }
 

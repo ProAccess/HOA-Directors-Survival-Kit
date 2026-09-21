@@ -21,6 +21,12 @@
  * Usage:
  *   php docs_factory/utilities/rebaseline_after_fetcher_change.php --jurisdictions=us/ak
  *   php docs_factory/utilities/rebaseline_after_fetcher_change.php --jurisdictions=us/ak --apply
+ *   php docs_factory/utilities/rebaseline_after_fetcher_change.php --jurisdictions=us/ak --sources=3
+ *
+ * --sources limits the run to named source indexes. Repointing ONE source to a different
+ * publisher raises the same false alarm as a host-wide fetcher change, but a whole-jurisdiction
+ * run would also re-record genuine pending changes sitting on other sources and silently
+ * retire someone's review queue.
  *
  * Dry run by default: it prints what would change and writes nothing without --apply.
  */
@@ -34,10 +40,15 @@ if (PHP_SAPI !== 'cli' || !isset($argv[0]) || realpath($argv[0]) !== __FILE__) {
 $apply = false;
 $layer = 'system';
 $jurisdictions = [];
+$onlySources = [];
 foreach (array_slice($argv, 1) as $arg) {
     if ($arg === '--apply') $apply = true;
     elseif (str_starts_with($arg, '--jurisdictions=')) {
         $jurisdictions = array_values(array_filter(array_map('trim', explode(',', substr($arg, 16)))));
+    } elseif (str_starts_with($arg, '--sources=')) {
+        foreach (explode(',', substr($arg, 10)) as $n) {
+            if (trim($n) !== '') $onlySources[(int)trim($n)] = true;
+        }
     } elseif (str_starts_with($arg, '--layer=')) {
         $layer = substr($arg, 8) === 'author' ? 'author' : 'system';
     }
@@ -69,9 +80,10 @@ foreach ($jurisdictions as $jKey) {
     $changedSources = 0;
     $changedTopics = 0;
 
-    printf("\n%s\n", $jKey);
+    printf("\n%s%s\n", $jKey, $onlySources ? sprintf('  (sources %s only)', implode(',', array_keys($onlySources))) : '');
     foreach ($sources as $i => $source) {
         if (!is_array($source)) continue;
+        if ($onlySources && !isset($onlySources[$i])) continue;
 
         $pending = 0;
         foreach ((array)($source['topic_discovery'] ?? []) as $entry) {
