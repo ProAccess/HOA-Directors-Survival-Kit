@@ -2433,6 +2433,67 @@ function throttleHostRequest(string $host, float $minIntervalSecs = 0.0): float
  * been looked in at all". Without it an act nobody has searched is indistinguishable from
  * one searched to exhaustion, and the source check reported both as a fault.
  */
+/**
+ * Whether this subject's answer is still settled for this act, and why.
+ *
+ * Reads the window recordTopicDiscoveryStatus() already writes. Returns null - meaning ask
+ * again - when the window has passed, when nothing was ever recorded, or when this act has
+ * never been searched for this subject, since a new place to look is exactly the input change
+ * that can produce a different answer.
+ *
+ * @return array{asked_on:string,explanation:string}|null
+ */
+function sourceDiscoverySettledAnswer(string $jKey, string $layer, string $topicKey, string $regimeKey = ''): ?array
+{
+    $rules = loadRulesJson($jKey, $layer);
+    $entry = $rules['topic_status'][$topicKey] ?? null;
+    if (!is_array($entry)) return null;
+
+    $recheckAfter = strtotime((string)($entry['recheck_after'] ?? ''));
+    if (!$recheckAfter || $recheckAfter <= time()) return null;
+
+    $regimeKey = trim($regimeKey);
+    if ($regimeKey !== '') {
+        $searched = array_map('strval', (array)($entry['acts_searched'] ?? []));
+        if (!in_array($regimeKey, $searched, true)) return null;
+    }
+
+    $askedOn = (string)($entry['checked_at'] ?? '');
+    $askedOnText = $askedOn !== '' ? date('M j, Y', strtotime($askedOn)) : 'an earlier run';
+    $dueText = date('M j, Y', $recheckAfter);
+
+    // Phrased by what was actually concluded, because "already searched" reads as an excuse
+    // while the finding itself reads as an answer.
+    $explanation = match ((string)($entry['reason_code'] ?? '')) {
+        'topic_not_governed' => 'This jurisdiction imposes no requirement of this kind — settled on ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
+        'no_authority_found' => 'No official source governs this subject here — searched ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
+        'no_verifiable_page' => 'A citation was found but no page displayed it — searched ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
+        'admitted' => 'A source was accepted for this subject on ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
+        default => 'Already answered on ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
+    };
+
+    return ['asked_on' => $askedOnText, 'explanation' => $explanation . ' Use "Also re-search topics that already have a verified source" to ask again now.'];
+}
+
+/**
+ * Citations this jurisdiction has already rejected, normalized for comparison.
+ *
+ * Without this a rejected source makes its subject look uncovered, the next search proposes
+ * the same citation, and it is admitted, screened, and rejected again - a loop that automatic
+ * rejection makes reachable rather than preventing.
+ */
+function sourceDiscoveryRejectedCitations(string $jKey, string $layer): array
+{
+    $out = [];
+    foreach ((array)(loadRulesJson($jKey, $layer)['sources'] ?? []) as $source) {
+        if (!is_array($source)) continue;
+        if ((string)($source['admission_status'] ?? '') !== 'rejected') continue;
+        $key = strtolower(preg_replace('/[^a-z0-9]+/i', '', (string)($source['citation'] ?? '')));
+        if ($key !== '') $out[$key] = (string)($source['citation'] ?? '');
+    }
+    return $out;
+}
+
 function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKey, array $outcome, string $regimeKey = ''): bool
 {
     $rules = loadRulesJson($jKey, $layer);
@@ -2738,6 +2799,17 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
         ];
 
         if (empty($check['contains'])) continue;
+
+        // A citation this jurisdiction already rejected is not re-admitted. Rejection makes
+        // the subject look uncovered, so without this the next search proposes the same
+        // citation, admits it, screens it, and rejects it again on a loop.
+        $rejectedKey = strtolower(preg_replace('/[^a-z0-9]+/i', '', $claimedCitation));
+        if ($rejectedKey !== '' && isset(sourceDiscoveryRejectedCitations($jKey, $layer)[$rejectedKey])) {
+            $base['candidates_tried'][count($base['candidates_tried']) - 1]['passed'] = false;
+            $base['candidates_tried'][count($base['candidates_tried']) - 1]['reason'] =
+                'This citation was already set aside for this jurisdiction, so it was not accepted again.';
+            continue;
+        }
 
         // Containment proves the section is ON the page, not that it ADDRESSES this topic.
         // The excerpt is already in hand from that fetch, so one small call replaces the
@@ -3214,9 +3286,15 @@ function sourceDiscoveryExistingRegistration(string $jKey, string $layer, string
         // "already registered" — that would keep masking the topic as covered when the
         // reviewer explicitly decided it wasn't suitable.
         if ((string)($source['admission_status'] ?? '') === 'rejected') continue;
+        // Still reported as registered, so the operator can see what is on file, but never as
+        // RELIABLE: a page that no longer shows the cited section does not cover the topic,
+        // whatever an earlier relevance check concluded. Only 'reliable' suppresses a search,
+        // so this is what lets the replacement the integrity check asks for actually run.
+        $linkStatus = trim((string)($source['link_status'] ?? ''));
+        $linkUsable = $linkStatus === '' || $linkStatus === 'ok' || $linkStatus === 'no_url';
         return [
             'registered' => true,
-            'registered_reliable' => sourceHasReliableProvenance($source),
+            'registered_reliable' => $linkUsable && sourceHasReliableProvenance($source),
             'registered_citation' => (string)($source['citation'] ?? ''),
             'registered_url' => (string)($source['url'] ?? ''),
         ];
@@ -3794,9 +3872,15 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     // above: absent here means discarded on every read.
                     'admission_rejected_reason' => (string)($s['admission_rejected_reason'] ?? ''),
                     'admission_rejected_at'     => (string)($s['admission_rejected_at'] ?? ''),
+                    // Distinguishes an automatic rejection from a person's decision. Only the
+                    // automatic kind is reversed automatically, so losing this on a read would
+                    // let a background job overturn a reviewer.
+                    'admission_rejected_by'     => (string)($s['admission_rejected_by'] ?? ''),
+                    'admission_restored_at'     => (string)($s['admission_restored_at'] ?? ''),
+                    'admission_restored_reason' => (string)($s['admission_restored_reason'] ?? ''),
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => ''];
         }, $data['sources']);
     }
 
@@ -5485,10 +5569,30 @@ function extractCitedSectionTokens(string $citation): array
     // AL "10A-3-2.41"), so each dot/hyphen-delimited segment allows one trailing letter.
     // Without it the leading segment is skipped and only the tail ("3-102") is captured,
     // which then anchors to the wrong section — or to nothing at all — on the source page.
-    if (!preg_match_all('/\b\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+\b|\b\d{3,6}[A-Za-z]?\b/', $citation, $m)) {
+    if (!preg_match_all('/\b\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+\b|\b\d{3,6}[A-Za-z]?\b/', $citation, $m, PREG_PATTERN_ORDER | PREG_OFFSET_CAPTURE)) {
         return [];
     }
-    return array_values(array_unique($m[0]));
+
+    $tokens = [];
+    foreach ($m[0] as [$token, $offset]) {
+        // The year in an act's name is not a section. Measured 2026-09-20 on us/ar: two
+        // sources citing "Ark. Code Ann. § 4-33-830 (Arkansas Nonprofit Corporation Act of
+        // 1993)" were admitted and screened 'ok' because "1993" appears in the document,
+        // while the cited section was recorded as not on the page at all. A bare number is
+        // only treated as a year when nothing marks it as a section, so genuinely four-digit
+        // sections (Cal. Civ. Code § 4000, § 1812) still qualify.
+        $bare = !preg_match('/[.\-]/', $token);
+        $yearLike = $bare && preg_match('/^(?:1[7-9]\d\d|20\d\d|21\d\d)$/', $token);
+        if ($yearLike) {
+            $before = substr($citation, max(0, $offset - 14), min(14, $offset));
+            if (!preg_match('/(§|\bsec(?:tion|s)?\b\.?|\bart(?:icle)?\b\.?|\brule\b|\bno\b\.?)\s*$/i', $before)) {
+                continue;
+            }
+        }
+        $tokens[] = $token;
+    }
+
+    return array_values(array_unique($tokens));
 }
 
 function normalizeSourceSignalText(array $source): string
@@ -5774,6 +5878,13 @@ function stampRulesSourceVerificationDates(string $jKey, string $layer, ?int $so
         if (!is_array($src)) continue;
         $shouldStamp = $verifyAll || $sourceIndex === null || $idx === $sourceIndex;
         if (!$shouldStamp) continue;
+        // A relevance claim cannot outrank the page itself. applySourceLinkVerdict() clears
+        // last_verified when screening finds the cited section absent; stamping every source
+        // here put it straight back. Measured on us/ar 2026-09-20: screened section_missing
+        // at 16:41:21, re-stamped verified at 16:41:35, after which a replacement search
+        // skipped the topic as already covered - the very topic needing replacement.
+        $linkStatus = trim((string)($src['link_status'] ?? ''));
+        if ($linkStatus !== '' && $linkStatus !== 'ok' && $linkStatus !== 'no_url') continue;
         $src['last_change_check'] = $timestamp;
         $src['last_verified'] = $timestamp;
         $src['last_verified_method'] = 'ai';
@@ -11487,12 +11598,26 @@ switch ($action) {
             if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
 
             require_once __DIR__ . '/source_integrity.php';
+            // Settled before reporting, so the report never lists a defect that no action can
+            // clear. Free and deterministic, and it restores as well as rejects.
+            $settled = sourceIntegritySettleExhaustedSources($jKey, $layer, true);
+            if ($settled['rejected'] || $settled['restored']) {
+                appendAuditLog('sourceIntegrityAutoSettle', [
+                    'jurisdiction' => $jKey,
+                    'rejected' => array_column($settled['rejected'], 'citation'),
+                    'restored' => array_column($settled['restored'], 'citation'),
+                ]);
+            }
             $report = sourceIntegrityGroupedReport($jKey, $layer);
 
             jsonExit(array_merge([
                 'ok' => true,
                 'jurisdiction' => $jKey,
                 'checked_at' => date('c'),
+                // Automatic must not mean invisible: the operator is told what was set aside
+                // and what came back, with the citations, not left to notice a changed count.
+                'auto_rejected' => $settled['rejected'],
+                'auto_restored' => $settled['restored'],
                 // A repair searches once per governing act, so this is what turns a count of
                 // subjects into the number of searches the operator is about to pay for.
                 'search_passes' => count(discoveryRegimePasses($jKey)),
@@ -11523,7 +11648,12 @@ switch ($action) {
             $searched = false;
             $searchLog = '';
 
-            if ($result['outcome'] === 'blocked' && $allowSearch) {
+            // 'unknown_jurisdiction' belongs here as much as 'blocked'. A state with no acts
+            // on file is the case that most obviously needs the search, and gating on 'blocked'
+            // alone made the button unreachable for it: us/ar was clicked twice on 2026-09-17
+            // and logged searched=false both times, because ratification cannot confirm acts
+            // that were never declared.
+            if (in_array($result['outcome'], ['blocked', 'unknown_jurisdiction'], true) && $allowSearch) {
                 // Matches the interactive source search's own pattern: without this, the
                 // session lock held for the whole (multi-minute) shell_exec below would make
                 // the browser's own progress-poll requests queue behind this one instead of
@@ -11547,25 +11677,29 @@ switch ($action) {
             if ($confirmed) {
                 $message = 'The acts governing this state are confirmed. Every recorded passage was found on the official page it cites'
                     . ($searched ? ', after searching official sources for the missing ones.' : '.');
-            } elseif ($result['outcome'] === 'blocked' && !$allowSearch) {
-                // Without this, an operator sees "search official sources" as an untried next
-                // step immediately after clicking Confirm - even when that exact search already
-                // ran, possibly the same day, and produced this exact blocked result. The
-                // banner above the button says so too, but a message this specific needs to
-                // survive on its own: it is what is on screen right after the click that
-                // prompted the question.
+            } elseif (in_array($result['outcome'], ['blocked', 'unknown_jurisdiction'], true) && !$allowSearch) {
+                // The panel this renders into already states when the last search ran and that
+                // repeating it is unlikely to help, so saying it again here produced the same
+                // sentence twice on one screen. The cost warning is NOT duplicated: the panel
+                // says nothing at all when no search has run yet, which is exactly when an
+                // operator needs telling that the next button spends money.
                 $lastSearch = (string)(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? '');
-                $message = 'The acts could not be confirmed from what is on file.'
-                    . ($lastSearch !== ''
-                        ? (' A search already ran on ' . date('M j, Y g:i A', strtotime($lastSearch)) . ' and produced these same gaps. Searching again is unlikely to find something new unless the source material has changed.')
-                        : ' Searching official sources for the missing proof is the next step, and it uses paid searches.');
+                $message = ($result['outcome'] === 'unknown_jurisdiction'
+                    ? 'No governing acts are recorded for this state yet, so there is nothing to confirm.'
+                    : 'The acts could not be confirmed from the proof already on file.')
+                    . ($lastSearch === ''
+                        ? ' Searching official sources for the missing proof is the next step, and it uses paid searches.'
+                        : '');
             } else {
                 // Says "scope passages for the acts" rather than a bare passage count: the
                 // count sits directly above the source-problem groups, and a bare number there
                 // was read as meaning those groups had been dealt with. This step only ever
                 // concerns which acts govern the state - it repairs no sources.
-                $message = 'Automated search checked the scope passages for this state\'s governing acts ('
+                $message = ($searched
+                    ? 'Automated search checked the scope passages for this state\'s governing acts ('
                     . (int)$result['evidence_checked'] . ' checked) and still could not confirm which acts govern associations here.'
+                    : 'The proof already on file does not confirm which acts govern associations here ('
+                    . (int)$result['evidence_checked'] . ' scope passage(s) checked).')
                     . ' This step only identifies the acts - it has not repaired any of the source problems listed below.'
                     . ' See what the search found below for which acts are still unproven.'
                     . ' Because the acts cannot be told apart, repair-by-search stays unavailable for this state\'s sources.';
@@ -12172,6 +12306,7 @@ switch ($action) {
                 'no_authority_found' => 0,
                 'request_errors' => 0,
                 'skipped_already_reliable' => 0,
+                'skipped_recently_searched' => 0,
             ];
             $outcomes = [];
             $parseRetries = 0;
@@ -12286,6 +12421,34 @@ switch ($action) {
                                 'status' => 'skipped_already_reliable',
                                 'reason_code' => 'already_reliable',
                                 'reasons' => ['A verified source already covers this subject, so it was not searched again.'],
+                                'candidates_tried' => [],
+                                'search_requests' => 0,
+                                'input_tokens' => 0,
+                                'output_tokens' => 0,
+                                'regime' => $regimeKey,
+                            ]);
+                            $processed++;
+                            continue;
+                        }
+
+                        // A settled answer is not re-bought. recordTopicDiscoveryStatus() has
+                        // always computed recheck_after - 1 day for a failure that never
+                        // completed, 30 for a citation nothing displayed, a year for "no such
+                        // duty exists here" - but nothing ever read it, so every run paid to
+                        // re-ask questions already answered. Measured 2026-09-20: 182 of 186
+                        // recorded answers were still inside their own window, and all 35
+                        // Arkansas subjects had been searched more than once.
+                        //
+                        // An act this subject has never been searched in is NOT settled, whatever
+                        // the window says: that is a new place to look, which is the one thing
+                        // that can change the answer. acts_searched exists to tell those apart.
+                        $settled = $forceResearch ? null : sourceDiscoverySettledAnswer($jKey, $layer, $topicLabel, $regimeKey);
+                        if ($settled !== null) {
+                            $summary['skipped_recently_searched'] = ($summary['skipped_recently_searched'] ?? 0) + 1;                            $reportDiscoveryProgress('Already answered on ' . $settled['asked_on'] . ' — not asked again. ' . $position . '.');
+                            $outcomes[] = array_merge($baseOutcome, [
+                                'status' => 'skipped_recently_searched',
+                                'reason_code' => 'already_answered',
+                                'reasons' => [$settled['explanation']],
                                 'candidates_tried' => [],
                                 'search_requests' => 0,
                                 'input_tokens' => 0,

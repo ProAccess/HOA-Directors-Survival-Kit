@@ -608,6 +608,27 @@
                         ]
                     },
                     "applies_when": "Association is incorporated as a nonprofit corporation."
+                },
+                {
+                    "key": "residential_adr",
+                    "label": "Mediation and Arbitration of Residential Property Claims (NRS 38.300-38.360)",
+                    "match": {
+                        "section_prefixes": [
+                            "38.3"
+                        ]
+                    },
+                    "applies_when": "A civil action concerns an association's governing documents or its assessments; NRS 38.310 requires mediation or referral before such an action may be commenced.",
+                    "evidence": [
+                        {
+                            "claim": "Mediation and Arbitration of Residential Property Claims",
+                            "authority": "38.310",
+                            "url": "https://www.leg.state.nv.us/nrs/nrs-038.html",
+                            "quote": "if the civil action concerns real estate within a planned community subject to the provisions of chapter 116 of NRS or real estate within a condominium hotel subject to the provisions of chapter 116B of NRS",
+                            "checked_on": "2026-09-20",
+                            "proposed_by": "declare_nv_adr_overlay.php",
+                            "authority_tier": "official"
+                        }
+                    ]
                 }
             ],
             "known_thresholds": "NRS 116.1201 exempts certain small associations from parts of chapter 116. Confirm the thresholds and which topics they reach.",
@@ -1592,6 +1613,121 @@
             ],
             "verified_by": "auto:corroborated",
             "verified_on": "2026-09-13T19:19:52-07:00"
+        },
+        "us/ar": {
+            "label": "Arkansas",
+            "model": "unified",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Horizontal Property Act",
+                    "citation_prefix": "Ark. Code Ann. §§ 18-13-101 to 18-13-120 (approx.)",
+                    "match": {
+                        "section_prefixes": [
+                            "18-13"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known",
+                    "qualifier": "",
+                    "bootstrap_status": "incomplete",
+                    "bootstrap_confidence": 0.35
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-09-20T16:20:27-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "uncertain",
+                        "act_name": "Horizontal Property Act",
+                        "citation_range": "Ark. Code Ann. §§ 18-13-101 to 18-13-120 (approx.)",
+                        "scope_section": "Ark. Code Ann. § 18-13-104",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.35,
+                        "notes": "Searches confirmed the act's name and that § 18-13-104 is a substantively amended section (per 2025 Act 516/SB323 amending 18-13-102 through 18-13-116), but I could not retrieve an actual current Arkansas Code page displaying § 18-13-104 or another scope/applicability provision with a verbatim quote; only legislative bill/act PDFs referencing section numbers were retrieved. Scope_url and scope_quote are therefore left empty pending verification against the live code text.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "",
+                        "confidence": 0.4,
+                        "notes": "Searches of Arkansas General Assembly sources did not locate a dedicated Arkansas statute governing planned communities or homeowners associations of separately owned (detached) lots, distinct from the Arkansas Horizontal Property Act (Ark. Code Title 18, Ch. 12) which governs condominiums. Arkansas appears to lack a comprehensive planned-community/HOA act comparable to a Uniform Planned Community Act; HOA governance for detached-lot subdivisions is instead handled largely through general nonprofit corporation law and recorded covenants rather than a specific titled chapter.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "",
+                        "confidence": 0.55,
+                        "notes": "Search of Arkansas Code and legislative sources found no dedicated 'Housing Cooperative Act' for residential stock cooperatives; Arkansas has a general Uniform Limited Cooperative Association Act (2007), codified at Ark. Code Title 4, Chapter 36, and a separate Cooperative Corporation Act at Ark. Code § 23-18-301 et seq., but both govern cooperative business entities generally (agricultural, utility, etc.) rather than residential housing cooperatives specifically. Arkansas condominiums are governed separately by the Horizontal Property Act (Title 18, Chapter 13), which was found in search results but is a distinct act from any housing-cooperative statute.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "",
+                        "confidence": 0.35,
+                        "notes": "Searches of Arkansas General Assembly sources did not surface any Arkansas community-association statute (e.g., Horizontal Property Act) containing language expressly applying nonprofit-corporation director duties to associations regardless of incorporation status. Could not verify existence of such a provision from retrieved official sources.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "uncertain",
+                        "act_name": "Arkansas Nonprofit Corporation Act of 1993",
+                        "citation_range": "Ark. Code Ann. § 4-33-101 et seq.",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.4,
+                        "notes": "Multiple Arkansas legislative bill/act PDFs confirm the Arkansas Nonprofit Corporation Act of 1993 is codified at Ark. Code Ann. § 4-33-101 et seq. and that § 4-33-301 addresses corporate 'Purposes,' but I could not retrieve a current codified page displaying the exact applicability/scope section text to extract a verbatim quote, so scope_section, scope_url, and scope_quote are left empty per instructions.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    }
+                ]
+            },
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Arkansas Nonprofit Corporation Act of 1993",
+                    "citation_prefix": "Ark. Code Ann. § 4-33-101 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "4-33"
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "incomplete",
+                    "bootstrap_confidence": 0.4,
+                    "evidence": []
+                }
+            ]
         }
     }
 }

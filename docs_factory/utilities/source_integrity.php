@@ -41,6 +41,126 @@ require_once __DIR__ . '/legal_maint.php';
 require_once __DIR__ . '/regime_registry.php';
 
 /**
+ * Link verdicts that condemn the source rather than merely failing to reach it.
+ *
+ * The page was served and read, and what came back is definitively not the cited law. Every
+ * other verdict is about our side of the wire - a site down, a robots refusal, a PDF we could
+ * not extract - and must never cost a sound source its standing. A legislature being briefly
+ * unreachable today cannot be allowed to reject good authority tomorrow.
+ */
+function sourceIntegrityCondemningLinkStatuses(): array
+{
+    return ['section_missing', 'bill_not_statute'];
+}
+
+/**
+ * topic_status reason codes meaning a replacement search genuinely ran and found nothing.
+ *
+ * search_failed / unreadable_response / write_failed are deliberately absent: those say the
+ * attempt did not complete, so they prove nothing about whether a replacement exists.
+ */
+function sourceIntegritySearchExhaustedReasons(): array
+{
+    return ['no_verifiable_page', 'no_authority_found', 'topic_not_governed'];
+}
+
+/**
+ * Rejects sources that are settled rather than merely unresolved, and restores any that
+ * have since started verifying again.
+ *
+ * Both halves are free and deterministic - no AI, no searches - and both are reversible.
+ * A source qualifies only when its own page was READ and did not contain the cited section,
+ * AND a replacement search has already run for every subject it covers and found nothing.
+ * At that point no further automated step exists, so leaving it red asks the operator to
+ * resolve something no action can resolve. Rejection is soft: the citation stays on file,
+ * general guidance covers its subjects, and the restore half below brings it back by itself
+ * if the page ever starts displaying the section again.
+ *
+ * @return array{rejected:array<int,array>,restored:array<int,array>}
+ */
+function sourceIntegritySettleExhaustedSources(string $jKey, string $layer = 'system', bool $apply = true): array
+{
+    $rules = loadRulesJson($jKey, $layer);
+    $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+    if (!$sources) return ['rejected' => [], 'restored' => []];
+
+    $topicStatus = is_array($rules['topic_status'] ?? null) ? $rules['topic_status'] : [];
+    $condemning = sourceIntegrityCondemningLinkStatuses();
+    $exhausted = sourceIntegritySearchExhaustedReasons();
+
+    $rejected = [];
+    $restored = [];
+
+    foreach ($sources as $i => $source) {
+        if (!is_array($source)) continue;
+        $linkStatus = trim((string)($source['link_status'] ?? ''));
+        $wasAutoRejected = (string)($source['admission_rejected_by'] ?? '') === 'auto_exhausted';
+
+        // Restoring is judged on the page alone: if it displays the cited section again, the
+        // reason this was rejected has gone, whatever the search history says. Only automatic
+        // rejections are reversed automatically - a person's decision is not overturned by a
+        // background job.
+        if ($wasAutoRejected && $linkStatus === 'ok') {
+            $restored[] = ['index' => (int)$i, 'citation' => (string)($source['citation'] ?? '')];
+            if ($apply) {
+                unset($sources[$i]['admission_status'], $sources[$i]['admission_rejected_reason'],
+                    $sources[$i]['admission_rejected_at'], $sources[$i]['admission_rejected_by']);
+                $sources[$i]['admission_restored_at'] = date('c');
+                $sources[$i]['admission_restored_reason'] = 'The page displays the cited section again, so the reason for rejecting it no longer holds.';
+            }
+            continue;
+        }
+
+        if ((string)($source['admission_status'] ?? '') === 'rejected') continue;
+        if (!in_array($linkStatus, $condemning, true)) continue;
+
+        $topicKeys = array_values(array_filter(array_map(
+            static fn($t): string => normalizeSourceTopicKey((string)$t),
+            (array)($source['topic_keys'] ?? [])
+        )));
+        if (!$topicKeys) continue;
+
+        // EVERY subject must be settled. One subject still worth searching means the source
+        // may yet be replaced rather than abandoned.
+        $searchedAt = '';
+        $allExhausted = true;
+        foreach ($topicKeys as $topicKey) {
+            $entry = is_array($topicStatus[$topicKey] ?? null) ? $topicStatus[$topicKey] : [];
+            if (!in_array((string)($entry['reason_code'] ?? ''), $exhausted, true)) { $allExhausted = false; break; }
+            $checkedAt = (string)($entry['checked_at'] ?? '');
+            if ($checkedAt !== '' && $checkedAt > $searchedAt) $searchedAt = $checkedAt;
+        }
+        if (!$allExhausted) continue;
+
+        $when = $searchedAt !== '' ? date('M j, Y', strtotime($searchedAt)) : 'an earlier run';
+        $rejected[] = [
+            'index' => (int)$i,
+            'citation' => (string)($source['citation'] ?? ''),
+            'link_status' => $linkStatus,
+            'searched_at' => $searchedAt,
+        ];
+        if ($apply) {
+            $sources[$i]['admission_status'] = 'rejected';
+            $sources[$i]['admission_rejected_reason'] = 'The page was read and did not contain the cited section, and a replacement search run on '
+                . $when . ' found no page that displays it. Rejected automatically so it is not presented as authority; the citation is kept, general guidance covers its subjects, and it returns by itself if the page displays the section again.';
+            $sources[$i]['admission_rejected_at'] = date('c');
+            $sources[$i]['admission_rejected_by'] = 'auto_exhausted';
+        }
+    }
+
+    if (!$apply || (!$rejected && !$restored)) return ['rejected' => $rejected, 'restored' => $restored];
+
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base === '') return ['rejected' => [], 'restored' => []];
+    $rules['sources'] = array_values($sources);
+    if (@file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+        return ['rejected' => [], 'restored' => []];
+    }
+
+    return ['rejected' => $rejected, 'restored' => $restored];
+}
+
+/**
  * Every defect found in one jurisdiction's stored sources.
  *
  * @return array<int,array{severity:string,code:string,topic_key:string,citation:string,url:string,detail:string,repair:string,source_index:int}>
@@ -59,6 +179,10 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
 
     foreach ((array)($rules['sources'] ?? []) as $sourceIndex => $source) {
         if (!is_array($source)) continue;
+        // A rejected source is not used as authority, so its defects are not outstanding work.
+        // Without this the red badge survived the rejection and the operator saw nothing change
+        // after doing exactly what the panel asked - which would make auto-rejection look broken.
+        if ((string)($source['admission_status'] ?? '') === 'rejected') continue;
 
         $citation = trim((string)($source['citation'] ?? ''));
         $url = explode('|', (string)($source['url'] ?? ''))[0];

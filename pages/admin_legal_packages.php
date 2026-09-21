@@ -5470,9 +5470,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const canVerifyAll = sources.length > 0;
             const resumableHint = hasResumableRun ? '<span class="badge badge-info ml-2">Resume available</span>' : '';
             const isLinkChecking = !!state.linkCheckRunning;
+            // Counts only what is still outstanding. A rejected source is a closed decision, not
+            // work waiting to be done, and 'no_url' is a general reference with nothing to screen -
+            // counting either as "failed screening" left the banner demanding action on sources the
+            // system had already settled.
             const flaggedCount = sources.filter(s => {
                 const st = String((s && s.link_status) || '');
-                return st && st !== 'ok';
+                if (String((s && s.admission_status) || '') === 'rejected') return false;
+                return st && st !== 'ok' && st !== 'no_url';
             }).length;
             const lastScreened = sources.map(s => String((s && s.link_checked_at) || '')).filter(Boolean).sort().pop() || '';
             const linkCheckTitle = canVerifyAll ?
@@ -5584,7 +5589,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const liveBadTally = {};
                 sources.forEach(s => {
                     const st = String((s && s.link_status) || '');
-                    if (st && st !== 'ok') liveBadTally[st] = (liveBadTally[st] || 0) + 1;
+                    if (String((s && s.admission_status) || '') === 'rejected') return;
+                    if (st && st !== 'ok' && st !== 'no_url') liveBadTally[st] = (liveBadTally[st] || 0) + 1;
                 });
                 h += '<div class="alert alert-danger py-2 px-3 mb-2">' +
                     '<i class="fa fa-exclamation-triangle"></i> <strong>' + flaggedCount + ' source' + (flaggedCount === 1 ? '' : 's') + ' need' + (flaggedCount === 1 ? 's' : '') + ' attention:</strong> ' +
@@ -5706,7 +5712,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<span class="lp-source-provenance manual" title="Manually reviewed and marked by a person.">Reviewed manually</span>' :
                         (storedVerifyMethod === 'ai' && stateKey === 'verified' ? '<span class="lp-source-provenance ai" title="A fast, deterministic keyword/topic match to likely-relevant topics — not an AI model, and not yet reviewed by a human.">Auto-matched (not reviewed)</span>' : ''));
                 const linkStatus = String(s.link_status || '').trim();
-                const linkIsBad = linkStatus !== '' && linkStatus !== 'ok';
+                // The alarm styling says "act on this". Once a source is rejected the failure is the
+                // recorded REASON it was set aside, not an open task, so the card stops shouting.
+                const linkIsBad = linkStatus !== '' && linkStatus !== 'ok' && linkStatus !== 'no_url' &&
+                    String(s.admission_status || '') !== 'rejected';
                 const linkStatusBadge = '<span id="link-badge-' + safeId + '-' + i + '">' + _srcLinkBadgeInnerHtml(s) + '</span>';
                 const disableVerifySourceButton = isRunningAll || isLinkChecking || thisSourceRunning || verifiedToday;
                 const verifySourceButtonTitle = verifiedToday ?
@@ -5725,7 +5734,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<div class="d-flex align-items-center lp-source-toggle" style="gap:8px;flex:1;cursor:pointer" title="Show or hide this source\'s verification results." onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">' +
                     '<i class="fa source-caret fa-caret-right"></i>' +
                     '<strong>' + escapeHtml(s.citation) + '</strong>' +
-                    (String(s.admission_status || '') === 'rejected' ? ' <span class="badge badge-danger">Rejected</span>' : '') +
+                    _srcRejectedBadgeHtml(s) +
                     '</div>' +
                     '</div>' +
                     '<div id="' + formId + '-view">' +
@@ -6248,7 +6257,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             document.querySelectorAll('.src-select-' + safeId).forEach(cb => {
                 const s = sources[parseInt(cb.value, 10)] || {};
                 const st = String(s.link_status || '');
-                cb.checked = !!st && st !== 'ok';
+                // Must match the flaggedCount rule above, or this ticks sources the banner did
+                // not count - and this selection feeds a permanent Delete.
+                cb.checked = !!st && st !== 'ok' && st !== 'no_url' && String(s.admission_status || '') !== 'rejected';
             });
             _srcUpdateBulkState(jKey);
         }
@@ -8322,6 +8333,53 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<i class="fa ' + (openByDefault ? 'fa-caret-up' : 'fa-caret-down') + '" id="' + targetId + '-caret"></i> Details</a>';
         }
 
+        // Reports what this run settled by itself. Read from the server response rather than
+        // the cached source list, which is still the pre-check copy at this point.
+        function _srcAutoSettleHtml(result) {
+            const rejected = (result && result.auto_rejected) || [];
+            const restored = (result && result.auto_restored) || [];
+            if (!rejected.length && !restored.length) return '';
+
+            let html = '';
+            if (rejected.length) {
+                html += '<div class="mt-2 mb-1"><span class="badge badge-secondary">Settled</span> <strong>' +
+                    rejected.length + ' source(s) set aside automatically.</strong> ' +
+                    '<span class="text-muted">Their pages were read and did not contain the cited section, and a replacement search had already found nothing. ' +
+                    'Nothing was deleted, general guidance now covers their subjects, and each returns by itself if its page displays the section again.</span>' +
+                    rejected.map(function(r) {
+                        return '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(_srcTruncate(String((r && r.citation) || ''), 90)) + '</div>';
+                    }).join('') + '</div>';
+            }
+            if (restored.length) {
+                html += '<div class="mt-2 mb-1"><span class="badge badge-success">Restored</span> <strong>' +
+                    restored.length + ' source(s) came back.</strong> ' +
+                    '<span class="text-muted">Their pages display the cited section again, so the reason for setting them aside no longer holds.</span>' +
+                    restored.map(function(r) {
+                        return '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(_srcTruncate(String((r && r.citation) || ''), 90)) + '</div>';
+                    }).join('') + '</div>';
+            }
+            return html;
+        }
+
+        // Carries the recorded reason in the tooltip. Without it the badge states a conclusion
+        // and hides the evidence for it, which for an automatic rejection is the only place the
+        // operator can see what was actually tried.
+        function _srcRejectedReasonText(s) {
+            const reason = String((s && s.admission_rejected_reason) || '').trim();
+            const at = String((s && s.admission_rejected_at) || '').trim();
+            const auto = String((s && s.admission_rejected_by) || '') === 'auto_exhausted';
+            const when = at ? fmtDateText(at) : '';
+            return (auto ? 'Set aside automatically' : 'Rejected by a reviewer') +
+                (when ? ' on ' + when : '') + '.' +
+                (reason ? '\n\n' + reason : '') +
+                '\n\nNothing was deleted. Use Review on this card to restore it.';
+        }
+
+        function _srcRejectedBadgeHtml(s) {
+            if (String((s && s.admission_status) || '') !== 'rejected') return '';
+            return ' <span class="badge badge-danger" style="cursor:help" title="' + escapeHtml(_srcRejectedReasonText(s)) + '">Rejected</span>';
+        }
+
         // Renders the saved-source problem report. Kept separate from the button markup so the
         // result pane can be refreshed on its own without re-rendering the whole jurisdiction.
         function _srcIntegrityHtml(result, jKey, safeId) {
@@ -8342,7 +8400,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 .filter(x => String((x.s || {}).admission_status || '') === 'rejected');
             const rejectedHtml = rejectedEntries.length ? ('<div class="mt-2 mb-1">' +
                 '<span class="badge badge-danger">Rejected</span> <strong>' + rejectedEntries.length + ' source(s)</strong> currently rejected - not used as authority, kept on file, restorable in one click.' +
-                rejectedEntries.map(x => '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(_srcTruncate(String(x.s.citation || ''), 90)) +
+                rejectedEntries.map(x => '<div class="text-muted" style="font-size:0.95em">• <span style="cursor:help" title="' + escapeHtml(_srcRejectedReasonText(x.s)) + '">' + escapeHtml(_srcTruncate(String(x.s.citation || ''), 90)) + '</span>' +
                     ' <button type="button" class="btn btn-link p-0 align-baseline" style="font-size:1em" onclick="_srcJumpToSource(\'' + jKey + '\', ' + x.i + ')">Show me</button>' +
                     ' <button type="button" class="btn btn-sm btn-outline-success py-0 px-1 ml-1" style="font-size:0.85em" onclick="_srcRestoreRejected(\'' + jKey + '\', ' + x.i + ')"><i class="fa fa-undo"></i> Restore</button>' +
                     '</div>').join('') +
@@ -8362,7 +8420,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ((counts.blocking || 0) > 0 ? '<span class="text-danger">' + counts.blocking + ' should not be relied on yet.</span> ' : '') +
                 ((counts.review || 0) > 0 ? '<span class="text-warning">' + counts.review + ' need a look.</span> ' : '') +
                 ((counts.info || 0) > 0 ? '<span class="text-muted">' + counts.info + ' noted for information.</span>' : '') +
-                '</div>' + rejectedHtml;
+                '</div>' + rejectedHtml + _srcAutoSettleHtml(result);
 
             // An unconfirmed state can repair nothing, so the report would otherwise be a list
             // of problems with no action attached to any of them.
@@ -8777,11 +8835,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     progress_id: progressId
                 });
                 const confirmed = !!(r && r.confirmed);
-                // Not confirming is an unfinished step, not a defect, so it never earns the red
-                // health badge. That badge answers "is anything on file wrong?" - and a state
-                // whose sources are all sound can sit here unconfirmed indefinitely.
-                const statusBadge = confirmed ? _srcHealthBadge(true) : '<span class="badge badge-secondary">Not yet confirmed</span>';
-                let html = '<div>' + statusBadge + ' ' + escapeHtml(String((r && r.message) || '')) + '</div>';
+                // The enclosing card already carries a "Not yet confirmed" badge and the date of
+                // the last search, so repeating both here put the same fact on screen twice in
+                // two different date formats. Only success adds a badge, because only success
+                // changes what the card above it says.
+                let html = confirmed ?
+                    '<div>' + _srcHealthBadge(true) + ' ' + escapeHtml(String((r && r.message) || '')) + '</div>' :
+                    '<div>' + escapeHtml(String((r && r.message) || '')) + '</div>';
                 ((r && r.reasons) || []).forEach(function(reason) {
                     html += '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(String(reason)) + '</div>';
                 });
@@ -11014,6 +11074,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ' | Use fallback: <strong class="text-muted" title="No suitable local authority was identified, so the applicable fallback text remains the working source.">' + Number(summary.no_authority_found || 0) + '</strong>' +
                 (Number(summary.skipped_already_reliable || 0) > 0 ?
                     ' | Skipped (already verified): <strong style="color:#1e7e34" title="Already covered by a source with a checked origin, so it was not searched again. Tick \'Also re-search topics that already have a verified source\' to override.">' + Number(summary.skipped_already_reliable || 0) + '</strong>' : '') +
+                (Number(summary.skipped_recently_searched || 0) > 0 ?
+                    ' | Already answered: <strong style="color:#1e7e34" title="These subjects were searched recently enough that the answer still stands, so no search was bought. Each result below says what was concluded and when it is due to be asked again.">' + Number(summary.skipped_recently_searched || 0) + '</strong>' : '') +
                 '</div>' +
                 '<div class="text-muted" style="font-size:0.84em;margin-top:3px">A source is added automatically when the page actually displays the cited section and its address is secure (HTTPS). Official sources are tried first; a commercial publisher is used only when no official page shows the section, and is then recorded as a secondary source.</div>';
 
@@ -11029,7 +11091,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     // the auto-admit threshold on any given run. Independent of write_result,
                     // which only reflects this run's own auto-admit path.
                     const alreadyRegistered = status === 'admitted' || !!item.registered;
-                    const isSkippedReliable = status === 'skipped_already_reliable';
+                    const isSkippedReliable = status === 'skipped_already_reliable' || status === 'skipped_recently_searched';
                     // A source recorded before this app checked a citation's origin (no
                     // discovered_at, no topic_discovery — see sourceHasReliableProvenance) is
                     // NOT the same fact as a source this app has actually vetted. Saying

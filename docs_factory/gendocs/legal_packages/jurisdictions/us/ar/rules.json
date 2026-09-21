@@ -3,23 +3,22 @@
     "jurisdiction_label": "United States \u2014 Arkansas",
     "version": "0.1",
     "effective_date": "",
-    "last_verified": "2026-09-17",
+    "last_verified": "2026-09-20",
     "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-830 (Arkansas Nonprofit Corporation Act of 1993)",
             "url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
-            "last_verified": "2026-09-17T14:50:29-07:00",
-            "last_change_check": "2026-09-17T14:50:29-07:00",
-            "last_verified_method": "ai",
+            "last_change_check": "2026-09-20T17:35:59-07:00",
             "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
             "notes": "Arkansas has no separate homeowners association statute; HOAs in Arkansas are typically organized and governed as nonprofit corporations under the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7 4-33-101 et seq.), so this general director standard-of-conduct/business-judgment provision applies to HOA boards formed under that Act. Section 4-33-830 requires directors to act in good faith, with the care an ordinarily prudent person would exercise, and in a manner reasonably believed to be in the corporation's best interests, and states a director who complies is not liable for actions taken or not taken (subsection (d)), effectively codifying business judgment rule protection; it also allows reasonable reliance on officers, experts, and committees, with limits where the director has disqualifying actual knowledge (subsection (c)). Older Arkansas nonprofit corporations formed before 1994 that have not opted into the 1993 Act may instead be governed by the prior Arkansas Nonprofit Corporation Act (Ark. Code Ann. Title 4, Chapter 28), which contains an analogous but separately numbered standards-of-conduct provision; this response addresses the currently operative 1993 Act version, which is the default for newly formed and most modern Arkansas nonprofit corporations, including HOAs.",
             "topic_keys": [
-                "fiduciary/business_judgment"
+                "fiduciary/business_judgment",
+                "fiduciary/standard_of_care"
             ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.72,
-            "discovered_at": "2026-09-17T14:37:30-07:00",
+            "admission_status": "rejected",
+            "discovery_confidence": 0.75,
+            "discovered_at": "2026-09-20T16:07:57-07:00",
             "topic_discovery": {
                 "fiduciary/business_judgment": {
                     "confidence": 0.72,
@@ -46,150 +45,340 @@
                         ],
                         "page_age": "",
                         "excerpt_chars": 3909,
-                        "excerpt_opening": "1993 Ark. Acts 1147, codified at Ark. Code Ann. \u00a7 4-33-101-1707 (West 2004). 10 Ark. Code Ann. \u00a7 4-33-203. 11 Ark. Code Ann. \u00a7\u00a7 4-33-701, 820. 12 Ark. Code Ann. \u00a7\u00a7 4-33-160, 704, 821. 13 Ark. Code Ann. \u00a7\u00a7 4-33-721-30. 14 Ark. Code Ann. \u00a7\u00a7 4-33-141, 705, 706, 822, 823. 15 Ark. Code Ann. \u00a7\u00a7 4-33-207, 303. 16 Ark. Code Ann. \u00a7 4-33-840(a). 17 Ark. Code Ann. \u00a7 4-33-824(a). 18 16 U. Ark. Little Rock L. "
+                        "excerpt_opening": "1993 Ark. Acts 1147, codified at Ark. Code Ann. \u00a7 4-33-101-1707 (West 2004). 10 Ark. Code Ann. \u00a7 4-33-203. 11 Ark. Code Ann. \u00a7\u00a7 4-33-701, 820. 12 Ark. Code Ann. \u00a7\u00a7 4-33-160, 704, 821. 13 Ark. Code Ann. \u00a7\u00a7 4-33-721-30. 14 Ark. Code Ann. \u00a7\u00a7 4-33-141, 705, 706, 822, 823. 15 Ark. Code Ann. \u00a7\u00a7 4-33-207, 303. 16 Ark. Code Ann. \u00a7 4-33-840(a). 17 Ark. Code Ann. \u00a7 4-33-824(a). 18 16 U. Ark. Little Rock L. ",
+                        "last_change_check": "2026-09-20T16:16:05-07:00"
+                    }
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.75,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "The section text on the page does not appear to address this topic: The fetched text is a list of footnote citations from a legal guide and does not contain the actual text of \u00a7 4-33-830 or any content establishing the director standard of care."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-20T16:07:57-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-20T16:07:57-07:00",
+                        "verified_url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
+                        "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-830 (General standards for directors, Arkansas Nonprofit Corporation Act of 1993)",
+                        "sections_observed": [
+                            "1993"
+                        ],
+                        "sections_not_on_page": [
+                            "4-33-830"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 3909,
+                        "excerpt_opening": "1993 Ark. Acts 1147, codified at Ark. Code Ann. \u00a7 4-33-101-1707 (West 2004). 10 Ark. Code Ann. \u00a7 4-33-203. 11 Ark. Code Ann. \u00a7\u00a7 4-33-701, 820. 12 Ark. Code Ann. \u00a7\u00a7 4-33-160, 704, 821. 13 Ark. Code Ann. \u00a7\u00a7 4-33-721-30. 14 Ark. Code Ann. \u00a7\u00a7 4-33-141, 705, 706, 822, 823. 15 Ark. Code Ann. \u00a7\u00a7 4-33-207, 303. 16 Ark. Code Ann. \u00a7 4-33-840(a). 17 Ark. Code Ann. \u00a7 4-33-824(a). 18 16 U. Ark. Little Rock L. ",
+                        "last_change_check": "2026-09-20T16:16:05-07:00"
+                    }
+                }
+            },
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-20T17:35:44-07:00",
+            "link_content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
+            "link_url_status": {
+                "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf": {
+                    "status": "section_missing",
+                    "detail": "The page loads but no longer displays the cited section.",
+                    "checked_at": "2026-09-20T17:35:51-07:00"
+                }
+            },
+            "admission_rejected_reason": "The page was read and did not contain the cited section, and a replacement search run on Sep 20, 2026 found no page that displays it. Rejected automatically so it is not presented as authority; the citation is kept, general guidance covers its subjects, and it returns by itself if the page displays the section again.",
+            "admission_rejected_at": "2026-09-20T17:33:14-07:00",
+            "admission_rejected_by": "auto_exhausted",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "last_verified": "2026-09-20T17:35:59-07:00",
+            "last_verified_method": "ai"
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 18-13-116",
+            "url": "https://case-law.vlex.com/vid/damron-v-university-estates-888288310",
+            "last_verified": "2026-09-20T17:35:59-07:00",
+            "last_change_check": "2026-09-20T17:35:59-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "0ab181ca87e35ad87df906cb0db024c75bbba09c0f669248309ba2a401c77e1c",
+            "notes": "Arkansas's Horizontal Property Act (the state's primary community-association statute) does not contain a dedicated special-assessment procedure/cap/member-vote-trigger provision comparable to other states' Uniform Common Interest Ownership Act-style statutes. The closest applicable provision is \u00a7 18-13-116, 'Liability for expenses and assessments,' which requires co-owners to contribute pro rata toward administration, maintenance, and repair expenses of common elements 'and toward any other expense lawfully agreed upon,' and separately authorizes additional assessments on rental units limited to actual increased costs from renting. This establishes general assessment liability and one narrow additional-assessment category but does not itself set special-assessment authority limits, procedural requirements, or a member-vote threshold for special assessments \u2014 those details are left to be 'lawfully agreed upon' in the master deed/bylaws. No other Arkansas statute (including the Nonprofit Corporation Act) was found that imposes special-assessment-specific vote triggers or caps for property owners' associations.",
+            "topic_keys": [
+                "assessments/special_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-09-20T16:00:16-07:00",
+            "topic_discovery": {
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is a court opinion about attorney's fees, not statutory text on special assessment authority or procedures."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-20T16:00:16-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-20T16:00:16-07:00",
+                        "verified_url": "https://case-law.vlex.com/vid/damron-v-university-estates-888288310",
+                        "content_hash": "0ab181ca87e35ad87df906cb0db024c75bbba09c0f669248309ba2a401c77e1c",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 18-13-116",
+                        "sections_observed": [
+                            "18-13-116"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "February 3, 2022",
+                        "excerpt_chars": 3996,
+                        "excerpt_opening": "\u00a7 18-13-116 ) . The only question to be answered by this opinion is whether the chancellor erred in awarding attorney's fees to the appellee for the attorney's services in collecting the charges from the appellants for maintenance of the common areas in the regime. Our general rule relating to attorney's fees is well established and is that attorney's fees are not allowed except when expressly pro",
+                        "last_change_check": "2026-09-20T17:35:51-07:00"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T14:50:22-07:00",
-            "link_content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
+            "link_checked_at": "2026-09-20T17:35:51-07:00",
+            "link_content_hash": "0ab181ca87e35ad87df906cb0db024c75bbba09c0f669248309ba2a401c77e1c",
+            "link_url_status": {
+                "https://case-law.vlex.com/vid/damron-v-university-estates-888288310": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-20T17:35:51-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": ""
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-831 (Arkansas Nonprofit Corporation Act of 1993, Conflict of Interest Transactions)",
+            "url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
+            "last_change_check": "2026-09-20T17:35:59-07:00",
+            "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
+            "notes": "Arkansas has no HOA-specific statute; the Arkansas Horizontal Property Act (Title 18, Ch. 13) governs condominiums but contains no self-dealing/loyalty provision. Most Arkansas HOAs are organized as nonprofit corporations under the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7 4-33-101 et seq.), and \u00a7 4-33-831 is the statute governing director conflict-of-interest transactions: a conflict of interest transaction is defined as one in which a director has a direct or indirect interest, and it is not voidable if fair, or if disclosed and approved by the board or members. This section functions as the applicable duty-of-loyalty/self-dealing provision for HOA board directors incorporated as nonprofits, though it is a general corporate-law provision rather than an HOA-specific statute.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.7,
+            "discovered_at": "2026-09-20T16:06:39-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "The section text on the page does not appear to address this topic: The fetched text is merely a footnote/reference list from a legal guide and does not contain the actual text of \u00a7 4-33-831 or any conflict-of-interest transaction provisions."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-20T16:06:39-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-20T16:06:39-07:00",
+                        "verified_url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
+                        "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-831 (Arkansas Nonprofit Corporation Act of 1993, Conflict of Interest Transactions)",
+                        "sections_observed": [
+                            "1993"
+                        ],
+                        "sections_not_on_page": [
+                            "4-33-831"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 3909,
+                        "excerpt_opening": "1993 Ark. Acts 1147, codified at Ark. Code Ann. \u00a7 4-33-101-1707 (West 2004). 10 Ark. Code Ann. \u00a7 4-33-203. 11 Ark. Code Ann. \u00a7\u00a7 4-33-701, 820. 12 Ark. Code Ann. \u00a7\u00a7 4-33-160, 704, 821. 13 Ark. Code Ann. \u00a7\u00a7 4-33-721-30. 14 Ark. Code Ann. \u00a7\u00a7 4-33-141, 705, 706, 822, 823. 15 Ark. Code Ann. \u00a7\u00a7 4-33-207, 303. 16 Ark. Code Ann. \u00a7 4-33-840(a). 17 Ark. Code Ann. \u00a7 4-33-824(a). 18 16 U. Ark. Little Rock L. ",
+                        "last_change_check": "2026-09-20T16:16:12-07:00"
+                    }
+                }
+            },
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-09-20T17:35:51-07:00",
+            "link_content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
+            "link_url_status": {
+                "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf": {
+                    "status": "section_missing",
+                    "detail": "The page loads but no longer displays the cited section.",
+                    "checked_at": "2026-09-20T17:35:57-07:00"
+                }
+            },
+            "admission_rejected_reason": "The page was read and did not contain the cited section, and a replacement search run on Sep 20, 2026 found no page that displays it. Rejected automatically so it is not presented as authority; the citation is kept, general guidance covers its subjects, and it returns by itself if the page displays the section again.",
+            "admission_rejected_at": "2026-09-20T17:33:14-07:00",
+            "admission_rejected_by": "auto_exhausted",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "last_verified": "2026-09-20T17:35:59-07:00",
+            "last_verified_method": "ai"
         }
     ],
     "topic_status": {
         "architectural/appeal_rights": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Arkansas has no comprehensive common-interest-community or homeowners association act governing architectural review procedures or appeal rights. The state's Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.) governs condominium regimes' formation, management, and powers, but does not address architectural review committee decisions or member appeal rights for denied applications. Multiple secondary sources confirm that Arkansas HOAs are governed primarily by state statutes for corporate/nonprofit structure and by each association's own governing documents (CC&Rs, bylaws) for architectural standards and any appeal process, rather than by a state statute mandating appeal rights.",
+            "detail": "Arkansas has not enacted a comprehensive common-interest-community/HOA act comparable to the Uniform Common Interest Ownership Act. The state's main relevant statute, the Arkansas Horizontal Property Act (Ark. Code Ann. Title 18, Subtitle 2, Chapter 13), governs formation of horizontal property regimes, master deeds, common elements, assessments, insurance, and reconstruction, but contains no provision addressing architectural/design review committees, denial notices, or member appeal rights. Arkansas Code Title 14, Chapter 236 and Title 14, Chapter 16 address property owners' associations in the context of county/municipal planning and building regulation, not HOA-internal architectural review appeal procedures. No Arkansas statute or agency regulation was located that creates a statutory right for a homeowner to appeal a denied architectural application within an HOA/condominium association; that matter in Arkansas is governed solely by the association's own recorded declaration, bylaws, and architectural guidelines rather than by state law.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:30:10-07:00",
-            "recheck_after": "2027-09-17T14:30:10-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T15:58:36-07:00",
+            "recheck_after": "2027-09-20T15:58:36-07:00",
+            "attempts": 2
         },
         "architectural/approval_authority": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Arkansas has no general common-interest-community or homeowners association act that grants statutory architectural approval authority to HOAs. Research confirms Arkansas relies almost entirely on the recorded declaration/CC&Rs and bylaws (private contract law) for architectural review/ACC authority, not a codified statute. One source explicitly notes: 'Arkansas has no general homeowners association act for sta[ndard architectural provisions]'. The Arkansas Horizontal Property Act (Ark. Code Ann. Title 18, Subtitle 2, Chapter 13) governs condominium 'horizontal property regimes' (formation, unit definitions, common elements, master deed requirements) but does not create or regulate an architectural review/approval mechanism for planned-community HOAs. No Arkansas Condominium Act or HOA Act provision granting statutory architectural approval authority was located in official Arkansas Code sources.",
+            "detail": "Extensive searching found no provision in the Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.) or elsewhere in Arkansas statutory law that establishes or delegates architectural approval authority (e.g., an architectural review committee, prior-approval-of-plans requirement, or design-criteria enforcement mechanism) for condominiums, cooperatives, or homeowners associations. The Horizontal Property Act's located sections address formation/establishment of horizontal property regimes (see \u00a7 18-13-103, \u00a7 18-13-104) and definitions, not architectural control. Secondary sources confirm that in Arkansas, architectural/land-use restrictions and approval authority arise from an association's own declaration/CC&Rs rather than from a specific statutory grant: 'Architectural integrity and land-use within an HOA are protected by architectural and land-use restrictions laid out in the CC&Rs' (steadily.com). No Arkansas Condominium Act, Planned Community Act, or UCIOA-style statute with an architectural-approval section was found on official Arkansas General Assembly or Arkansas Code sources. Because no statute appears to impose or govern this duty, source_found is 'no' and governs_topic is 'no', though this is a negative finding based on absence of results rather than an explicit statutory disclaimer, hence confidence is not higher.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:30:22-07:00",
-            "recheck_after": "2027-09-17T14:30:22-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T15:58:55-07:00",
+            "recheck_after": "2027-09-20T15:58:55-07:00",
+            "attempts": 2
         },
         "architectural/decision_timeline": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Arkansas has no comprehensive Common Interest Community Act or HOA statute governing architectural review procedures or deadlines. Search results confirm Arkansas HOAs are governed primarily by the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7\u00a7 4-33-101 et seq.), which addresses corporate governance, not architectural review timelines, and by the Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), which applies only to condominium regimes electing coverage and does not impose a decision-timeframe requirement for architectural applications. No Arkansas statute or regulation was found requiring architectural committees to act within a specified number of days or deeming applications approved upon inaction; any such deadlines exist only if included in a given association's private governing documents (CC&Rs/bylaws), not by state law.",
+            "detail": "Arkansas's primary community-association statute is the Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), which governs formation, bylaws, and administration of horizontal property regimes but contains no provision imposing a required decision timeframe or deemed-approval rule for architectural review applications. No general Arkansas HOA statute equivalent to other states' architectural-review deadline provisions was located in official Arkansas Code sources (law.justia.com mirror of the Arkansas Code, chapter 13, sections 101-120). Any such timeline in Arkansas would arise solely from the association's own governing documents (declaration/bylaws), not from state statute.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:30:32-07:00",
-            "recheck_after": "2027-09-17T14:30:32-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T15:59:08-07:00",
+            "recheck_after": "2027-09-20T15:59:08-07:00",
+            "attempts": 2
         },
         "assessments/general_and_notices": {
             "status": "no_authority_found",
-            "reason_code": "topic_not_governed",
-            "detail": "Arkansas has no general planned-community/HOA statute governing assessment purpose or notice requirements for ordinary subdivision homeowners associations. The only codified assessment-liability provision, \u00a7 18-13-116, sits within the Horizontal Property Act, which applies solely to 'horizontal property regimes' (condominiums) that expressly elect coverage by recording a master deed under \u00a7 18-13-104, not to standard single-family-home HOAs/POAs. That section addresses co-owners' pro rata liability for common expenses and successor/purchaser liability on conveyance, but contains no general notice-of-assessment requirement and does not apply to typical subdivision HOAs. For non-condominium HOAs, assessment authority, purpose, and notice are governed entirely by the recorded declaration/CC&Rs and, where the association is incorporated, by the Arkansas Nonprofit Corporation Act (Title 4, Chapter 33) meeting/notice provisions rather than by any assessment-specific statute.",
-            "citation_proposed": "Ark. Code Ann. \u00a7 18-13-116 (Liability for expenses and assessments), part of the Arkansas Horizontal Property Act, Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 18-13-116 (Arkansas Horizontal Property Act)",
             "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:30:53-07:00",
-            "recheck_after": "2027-09-17T14:30:53-07:00",
-            "attempts": 1
+            "candidates_tried": 5,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T15:59:27-07:00",
+            "recheck_after": "2026-10-20T15:59:27-07:00",
+            "attempts": 2
         },
         "assessments/regular_assessment_procedures": {
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ark. Code Ann. \u00a7 18-13-112 (Arkansas Horizontal Property Act)",
+            "citation_proposed": "Ark. Code Ann. \u00a7 18-13-116",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 5,
-            "checked_at": "2026-09-17T14:31:33-07:00",
-            "recheck_after": "2026-10-17T14:31:33-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T15:59:54-07:00",
+            "recheck_after": "2026-10-20T15:59:54-07:00",
+            "attempts": 2
         },
         "assessments/special_assessment_procedures": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "Arkansas has no comprehensive common-interest-community or general HOA statute akin to the Uniform Common Interest Ownership Act that addresses special assessment authority, process, caps, or member-vote triggers. The only codified statute touching common-ownership assessments is the Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), which applies only to condominium-type 'horizontal property regimes' that expressly elect coverage by recording a master deed. Within that Act, \u00a7 18-13-116 ('Liability for expenses and assessments') addresses lien priority on unpaid assessments and purchaser/seller joint liability upon conveyance, but it does not establish any special-assessment authorization process, dollar limits, or owner-vote thresholds; ordinary and special assessment procedures are instead left to each community's recorded declaration/bylaws or, for HOAs generally, to the Arkansas Nonprofit Corporation Act (Ark. Code Ann. \u00a7 4-33-101 et seq.) governing corporate meeting/voting procedure generally, not assessments specifically. Multiple secondary sources confirm 'No single HOA statute' exists for Arkansas POAs/HOAs on this topic, with CC&Rs and the Nonprofit Corporation Act filling the gap. Because no Arkansas statute imposes the specific special-assessment authority/process/limit/vote-trigger requirements described by this topic, source_found is reported as 'no.'",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is a court opinion about attorney's fees, not statutory text on special assessment authority or procedures.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 18-13-116",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:31:57-07:00",
-            "recheck_after": "2027-09-17T14:31:57-07:00",
-            "attempts": 1
+            "candidates_tried": 4,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:00:16-07:00",
+            "recheck_after": "2026-10-20T16:00:16-07:00",
+            "attempts": 2
         },
         "corp_structure/entity_type": {
             "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "Arkansas has no umbrella common-interest-community or HOA statute that mandates a particular legal entity type (e.g., mutual benefit corporation, nonprofit corporation, etc.) for homeowners associations. Arkansas's only association-specific statute is the Horizontal Property Act (A.C.A. \u00a7 18-13-101 et seq.), which governs condominium regimes that expressly elect coverage by recording a master deed, but it does not prescribe or require any particular corporate form. Standard subdivision/HOA associations in Arkansas operate under a recorded declaration or bill of assurance, and incorporation as a nonprofit corporation under the Arkansas Nonprofit Corporation Act of 1993 (A.C.A. \u00a7 4-33-101 et seq., e.g. purposes provision at \u00a7 4-33-301) is optional, not statutorily mandated \u2014 associations may also remain unincorporated or incorporate under other business entity statutes. Because no Arkansas statute imposes a required entity classification specifically on homeowners associations, this topic is not governed by a dedicated provision in this jurisdiction.",
-            "citation_proposed": "",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-202 (Arkansas Nonprofit Corporation Act of 1993)",
             "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:32:22-07:00",
-            "recheck_after": "2027-09-17T14:32:22-07:00",
-            "attempts": 1
+            "candidates_tried": 5,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:00:41-07:00",
+            "recheck_after": "2026-10-20T16:00:41-07:00",
+            "attempts": 2
         },
         "corp_structure/governing_hierarchy": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Arkansas has no comprehensive Property Owners' Association or Common Interest Community Act that codifies a governing-document hierarchy (statute > declaration > bylaws > rules) as exists in many other states (e.g., under UCIOA-style statutes). The only statutory scheme is the Horizontal Property Act (A.C.A. \u00a7\u00a718-13-101 et seq.), which applies solely to condominiums and only to those whose master deed elects coverage under it. That Act (see, e.g., A.C.A. \u00a718-13-108, 'Bylaws') requires bylaws to be recorded with the master deed and specify certain administrative matters, but it does not state a priority/hierarchy among statute, declaration, bylaws, and rules. For ordinary single-family-home HOAs/subdivisions, Arkansas law does not impose any statutory hierarchy at all; governance is left entirely to the recorded declaration/bill of assurance and the association's own bylaws and rules. Because no Arkansas statute establishes the 'Statutes > CC&Rs > Bylaws > Rules' priority order described in this topic for HOAs generally, source_found is 'no' and governs_topic is 'no'.",
+            "detail": "Arkansas has no comprehensive common-interest-community act comparable to UCIOA/state-specific HOA statutes that codifies an explicit priority hierarchy (Statutes > Declaration/CC&Rs > Bylaws > Rules). The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.) governs condominiums that elect to be covered by recording a master deed, and \u00a7 18-13-108 (Bylaws) requires bylaws to be inserted in or appended to and recorded with the master deed and specifies mandatory bylaw content, but the retrieved text of this and related sections (\u00a7\u00a7 18-13-104, 18-13-109) contains no express 'void to the extent inconsistent' or similar conflict-of-authority language establishing a statute > declaration > bylaws > rules hierarchy. Secondary sources (e.g., runhoa.com) generically assert that 'Statutes/acts control over contrary provisions in governing documents,' but this is not sourced to any specific codified Arkansas provision, and general HOAs/POAs (non-condominium) in Arkansas have no dedicated statute at all, relying instead on recorded CC&Rs and the Arkansas Nonprofit Corporation Act (Title 4, Ch. 33) for internal corporate procedure only, not for a document-priority hierarchy. No official Arkansas statute establishing the specific governing-hierarchy topic was located.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:32:39-07:00",
-            "recheck_after": "2027-09-17T14:32:39-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:01:09-07:00",
+            "recheck_after": "2027-09-20T16:01:09-07:00",
+            "attempts": 2
         },
         "corp_structure/quasi_government": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "Arkansas has no comprehensive homeowners association act imposing quasi-governmental duties (notice-and-hearing before fines, uniform rule enforcement, open meetings, records access tied to sanctions procedures) on standard subdivision/POA-type associations. The only statewide statute built for community associations, the Horizontal Property Act (Ark. Code Ann. \u00a7 18-13-101 et seq.), applies solely to condominium 'horizontal property regimes' that elect into it, not to ordinary subdivision HOAs, and even within that Act there is no provision addressing violations, fines, or a notice-and-opportunity-to-be-heard enforcement procedure. Governance for most Arkansas HOAs instead derives from the recorded declaration/bill of assurance and, for incorporated associations, general nonprofit corporation law (Title 4, Chapter 33, or the 1963 Act for pre-1994 incorporations), none of which impose the specific 'mini-government' due-process/uniform-enforcement framework described in this topic. Given the explicit statement that the Horizontal Property Act 'does not address violations and fines,' and that commentators confirm Arkansas 'has no general homeowners association act for standard subdivisions,' no single codified section can be identified as governing this topic for Arkansas HOAs generally.",
+            "status": "blocked",
+            "reason_code": "unreadable_response",
+            "detail": "AI response did not include a readable source proposal.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:33:07-07:00",
-            "recheck_after": "2027-09-17T14:33:07-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:02:06-07:00",
+            "recheck_after": "2026-09-21T16:02:06-07:00",
+            "attempts": 2
         },
         "disclosures/general_disclosures": {
             "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "No Arkansas statute was located that imposes a general disclosure regime (annual budget delivery, financial statement availability, notice of assessment increases, reserve study summaries, insurance coverage summaries, or records inspection rights) on homeowners'/property owners' associations generally. Arkansas has no Uniform Common Interest Ownership Act or comparable planned-community statute. The closest state provisions are: (1) the Arkansas Horizontal Property Act, Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq., which governs only condominium 'horizontal property regimes' that expressly elect into the Act by recording a Master Deed, per 18-13-104, and (2) the Arkansas Nonprofit Corporation Act of 1993, Ark. Code Ann. \u00a7\u00a7 4-33-101 et seq., which supplies general nonprofit corporate recordkeeping/member-inspection rules if the association happens to be incorporated as a nonprofit, but neither imposes the specific package of HOA disclosure duties (annual budget, assessment-increase notice, reserve study, insurance summary) described in the topic. Secondary/commercial sources (e.g., steadily.com, clarksimsonmiller.com, stateregstoday.com) describe general 'expectations' for Arkansas HOAs to provide annual reports and financial information upon request, but do not cite any specific codified statute imposing these as legal mandates, and I could not verify such a provision in the official Arkansas Code. Given the absence of a verifiable, directly-on-point codified statute, source_found is reported as 'no.'",
-            "citation_proposed": "",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 18-13-110 - Book of Receipts and Expenditures -- Examination",
             "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:33:33-07:00",
-            "recheck_after": "2027-09-17T14:33:33-07:00",
-            "attempts": 1
+            "candidates_tried": 5,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:02:40-07:00",
+            "recheck_after": "2026-10-20T16:02:40-07:00",
+            "attempts": 2
         },
         "disclosures/resale_disclosure": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Extensive searching of the Arkansas Horizontal Property Act (Ark. Code Title 18, Subtitle 2, Chapter 13, the state's main condominium/HOA statute) and general Arkansas real estate disclosure law turned up no provision requiring an association to furnish a resale certificate, statement of unpaid assessments, or other resale disclosure package to a purchaser before closing. Arkansas real estate disclosure generally follows a 'buyer-beware' rule with no statutory seller property disclosure requirement, and no equivalent to the resale-certificate statutes found in other states (e.g., Texas Property Code Ch. 207 or Arizona Rev. Stat. 33-1806) was located for Arkansas HOAs/POAs or condominium regimes. It is possible such a requirement exists only in individual governing documents (CC&Rs) rather than state statute, or in an obscure provision not surfaced by search; hence this is reported as 'no' with moderate-high confidence rather than certainty.",
+            "detail": "Arkansas has no general homeowners association statute for subdivisions/PUDs; such associations are governed only by recorded CC&Rs and, if incorporated, the Nonprofit Corporation Act, neither of which imposes a resale disclosure/certificate duty. The only Arkansas association statute, the Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 to 18-13-120), applies solely to condominiums whose master deed expressly elects into the Act. Reviewing its full table of contents (title, definitions, establishment, master deed, plans, additional units, waiver, bylaws, modification of administration, records examination, unit status, ownership/valuation, joint ownership, common elements, conveyances, liability for assessments, insurance, application of insurance proceeds, and reconstruction cost-sharing) shows no provision requiring a seller or association to furnish a resale certificate, statement of unpaid assessments, or other resale disclosure package to a purchaser before closing. No such requirement was located in the current codified Arkansas Code.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:33:48-07:00",
-            "recheck_after": "2027-09-17T14:33:48-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:02:56-07:00",
+            "recheck_after": "2027-09-20T16:02:56-07:00",
+            "attempts": 2
         },
         "election/ballot_requirements": {
             "status": "no_authority_found",
@@ -199,33 +388,39 @@
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 5,
-            "checked_at": "2026-09-17T14:34:15-07:00",
-            "recheck_after": "2026-10-17T14:34:15-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:03:25-07:00",
+            "recheck_after": "2026-10-20T16:03:25-07:00",
+            "attempts": 2
         },
         "election/candidate_eligibility": {
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-802 (Arkansas Nonprofit Corporation Act of 1993)",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-802",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 5,
-            "checked_at": "2026-09-17T14:34:47-07:00",
-            "recheck_after": "2026-10-17T14:34:47-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:04:06-07:00",
+            "recheck_after": "2026-10-20T16:04:06-07:00",
+            "attempts": 2
         },
         "election/inspector": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Arkansas has no statute establishing an 'inspector of elections' role for HOA/POA elections. The two primary statutes governing Arkansas common-interest communities \u2014 the Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.) and the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7\u00a7 4-33-101 et seq.) \u2014 do not contain provisions creating an inspector-of-elections office, its qualifications, or duties (e.g., certifying results, custody of ballots, verifying voter eligibility). Election/voting procedures for HOAs in Arkansas are left entirely to each association's own governing documents (bylaws/declaration) rather than being codified by state statute. Searches of Arkansas Code Title 18 Ch. 13 and Title 4 Ch. 33 (including definitions, bylaws, and member-meeting sections) returned no 'inspector of elections' provision applicable to homeowners/property owners associations.",
+            "detail": "Arkansas has no statute establishing an 'inspector of elections' role for homeowners associations or condominium associations. The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.) governs condominium formation, common elements, and administration but contains no election-inspector provisions. Most Arkansas HOAs are organized as nonprofit corporations under the Arkansas Nonprofit Corporation Act of 1993 (Title 4, Chapter 33); its voting provisions, e.g. Ark. Code Ann. \u00a7 4-33-708, address action by written ballot but do not create, define, or impose duties on an 'inspector of elections' (qualifications, custody of ballots, impartiality, certification of results, etc.). Arkansas is a 'light-touch' state that leaves election administration to each association's own bylaws/CC&Rs rather than statute, so there is no single governing statute to cite for this topic.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:35:03-07:00",
-            "recheck_after": "2027-09-17T14:35:03-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:04:20-07:00",
+            "recheck_after": "2027-09-20T16:04:20-07:00",
+            "attempts": 2
         },
         "election/quorum": {
             "status": "no_authority_found",
@@ -234,82 +429,96 @@
             "citation_proposed": "Ark. Code Ann. \u00a7 4-33-722",
             "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 5,
-            "checked_at": "2026-09-17T14:35:29-07:00",
-            "recheck_after": "2026-10-17T14:35:29-07:00",
-            "attempts": 1
+            "candidates_tried": 6,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:04:41-07:00",
+            "recheck_after": "2026-10-20T16:04:41-07:00",
+            "attempts": 2
         },
         "election/timeline": {
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-705",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-705 (Arkansas Nonprofit Corporation Act of 1993)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 5,
-            "checked_at": "2026-09-17T14:36:07-07:00",
-            "recheck_after": "2026-10-17T14:36:07-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:05:05-07:00",
+            "recheck_after": "2026-10-20T16:05:05-07:00",
+            "attempts": 2
         },
         "enforcement/adrs": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "No Arkansas statute or regulation was located that imposes a pre-litigation alternative dispute resolution (ADR) requirement specifically for homeowners/property owners associations. Arkansas HOAs are governed primarily by the Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq., for condominiums that elect coverage), the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7\u00a7 4-33-101 et seq.) for corporate governance, and recorded CC&Rs/bylaws \u2014 none of which mandate a statutory pre-suit ADR/'request for resolution' process comparable to states like California (Civil Code \u00a75930) or Nevada. A general state ADR Commission (Ark. Code Ann. \u00a7 16-7-101 et seq.) exists for court-annexed mediation broadly but is not specific to, or mandatory for, community association disputes, and Arkansas is not listed among states with dedicated statutory HOA ADR/ombudsman programs per industry trade sources (CAI, RunHOA). Because no on-point official source could be verified, no citation is provided per instructions.",
+            "detail": "Arkansas has no HOA/condominium-specific statute mandating pre-litigation alternative dispute resolution (no 'certificate of compliance,' tolling, or request-for-resolution procedure comparable to states like Florida). Arkansas's Horizontal Property Act (Ark. Code Ann. Title 18, Subtitle 2, Ch. 13) and general condominium provisions contain no such ADR prerequisite. Arkansas's general ADR statutes (Ark. Code Ann. \u00a7 16-7-101 et seq., the Arkansas Uniform Arbitration Act at \u00a7 16-108-201 et seq., and Administrative Order No. 1) are generic, discretionary/court-annexed or contract-based mechanisms applicable to civil litigation broadly, not a mandatory pre-suit requirement specific to community associations. Secondary sources confirm any mediation/arbitration requirement for HOA disputes in Arkansas arises only from a community's own governing documents, not from state law imposing a mandatory pre-suit ADR duty.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:36:23-07:00",
-            "recheck_after": "2027-09-17T14:36:23-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:05:18-07:00",
+            "recheck_after": "2027-09-20T16:05:18-07:00",
+            "attempts": 2
         },
         "enforcement/due_process": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Arkansas has no statewide statute imposing notice-and-hearing procedures before an HOA/POA imposes fines. The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a718-13-101 et seq.) governs condominium formation/administration but does not address violations or fines. Non-condominium HOAs operate under recorded declarations/bylaws plus the general Arkansas Nonprofit Corporation Act (Title 4, Ch. 33 for post-1993 corporations, or the 1963 Act for older ones), which imposes general corporate meeting/notice rules but no HOA-specific fine due-process requirement. References on some low-quality sites to an 'Arkansas Condominium Owners' Association Act' or 'Arkansas Uniform Common Interest Ownership Act' could not be verified against any actual Arkansas Code chapter; Arkansas is not among the states that adopted the Uniform Common Interest Ownership Act. Because no single governing section exists for this topic, no citation is reported per instructions.",
+            "detail": "Multiple sources confirm Arkansas has no comprehensive HOA statute imposing notice-and-hearing requirements before fines. The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.) governs condominium-type regimes but 'does not address violations and fines' (hoamanagement.com; fixmyhoaviolation.com, verified against law.justia.com on 2026-04-29, states the Act 'governs condominium and similar planned-development units \u2014 but does not provide a fine-procedure framework'). Most Arkansas HOAs are organized as nonprofit corporations under the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code \u00a7\u00a7 4-33-101 et seq.), which contains general corporate-governance rules but, per the same source, 'contains general corporate-governance requirements but no fine cap or fine-procedure rules.' Fine amounts, notice periods, and hearing procedures for Arkansas HOAs are instead governed entirely by each association's recorded declaration/CC&Rs and bylaws, not by state statute. A secondary source (thepollinatorpatchgarden.com) corroborates this, noting there is 'no statewide statute standing behind either side' of enforcement disputes in Arkansas the way there is in mandatory-act states. Because no state statute imposes the due-process duty described in this topic, source_found is 'no' and governs_topic is 'no'.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:36:42-07:00",
-            "recheck_after": "2027-09-17T14:36:42-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:05:33-07:00",
+            "recheck_after": "2027-09-20T16:05:33-07:00",
+            "attempts": 2
         },
         "enforcement/fine_schedule": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Arkansas has no comprehensive statute (such as a Uniform Common Interest Ownership Act or Planned Community Act) governing homeowners associations generally, and no statutory fine-schedule or fine-cap provisions for HOAs were found. The only state-level statute addressing common-interest property, the Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), governs condominium ('horizontal property regime') formation, master deeds, and bylaws, but multiple secondary legal sources confirm it does not address violations or fines. Fine amounts for Arkansas HOAs are therefore governed solely by each association's private governing documents (declaration/bylaws/CC&Rs), not by state statute.",
+            "detail": "Arkansas has no comprehensive homeowners association statute and no state law setting fine schedules or caps for HOA rule enforcement. The only Arkansas association-specific statute is the Horizontal Property Act (A.C.A. \u00a7 18-13-101 et seq.), which governs condominiums created by a recorded master deed, and multiple independent sources confirm this Act 'does not address violations and fines.' Fines in Arkansas HOAs and condominium regimes are therefore governed solely by the association's own governing documents (declaration/bylaws), not by any statutory fine-amount limitation.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:36:55-07:00",
-            "recheck_after": "2027-09-17T14:36:55-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:05:42-07:00",
+            "recheck_after": "2027-09-20T16:05:42-07:00",
+            "attempts": 2
         },
         "enforcement/idrs": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Arkansas has not adopted a Uniform Common Interest Ownership Act or similar statute mandating internal dispute resolution (meet-and-confer) procedures for homeowners associations. The applicable Arkansas statutes governing property owners associations are the Horizontal Property Act (Ark. Code Ann. \u00a7 18-13-101 et seq.) for horizontal property regimes that elect to be governed by it, and the Arkansas Nonprofit Corporation Act (Ark. Code Ann. \u00a7 4-33-101 et seq.) for associations organized as nonprofit corporations. Neither of these statutes, nor any other Arkansas code provision identified in searches of official/code-publisher sources, imposes a requirement for HOAs to provide an internal dispute resolution procedure, prohibit fees for such a procedure, or require disclosure of such a procedure to members. Any dispute resolution requirements in Arkansas HOAs stem from the association's own governing documents (CC&Rs, bylaws) rather than statute.",
+            "detail": "Arkansas has no comprehensive HOA/common-interest-community act imposing internal dispute resolution (IDR) requirements. Multiple sources confirm Arkansas's only association-specific statute is the Horizontal Property Act (Ark. Code Ann. \u00a718-13-101 et seq.), which applies only to condominiums whose master deed expressly elects into it, and it contains no IDR mandate. As one source states, 'Arkansas has no general homeowners association act for standard subdivisions either. The only statewide statute built for HOAs, the Horizontal Property Act, applies solely to condominiums that elected into it.' Another source similarly notes there is 'no condo/HOA ombudsman or state arbitration track here; oversight is largely local and document-driven.' A low-quality source (stateregstoday.com) references an 'Arkansas Condominium Owners' Association Act' and 'Arkansas Uniform Common Interest Ownership Act' with dispute-resolution/fine-appeal provisions, but no other source (including Justia's codified Horizontal Property Act chapter and the Homeowners Protection Bureau's statutory summary) corroborates the existence of these acts, and they do not appear in the actual Arkansas Code Title 18 chapter list found. Given the unreliability of that single source and the consistent statements elsewhere that Arkansas has no general HOA statute, I could not verify any codified IDR requirement and am treating this as no governing statute rather than relying on an unverifiable secondary source.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:37:06-07:00",
-            "recheck_after": "2027-09-17T14:37:06-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:05:56-07:00",
+            "recheck_after": "2027-09-20T16:05:56-07:00",
+            "attempts": 2
         },
         "fiduciary/business_judgment": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "The section text on the page does not appear to address this topic: The fetched text is merely a list of footnote citations from a guide and does not contain or discuss the actual text of \u00a7 4-33-830 or the business judgment rule.",
-            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-830 (Arkansas Nonprofit Corporation Act of 1993)",
-            "authority_tier": "secondary",
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-830 (General standards for directors, Arkansas Nonprofit Corporation Act of 1993)",
+            "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 5,
-            "checked_at": "2026-09-17T14:37:30-07:00",
-            "recheck_after": "2026-10-17T14:37:30-07:00",
-            "attempts": 1
+            "candidates_tried": 7,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:48:00-07:00",
+            "recheck_after": "2026-10-20T16:48:00-07:00",
+            "attempts": 2
         },
         "fiduciary/due_diligence": {
             "status": "no_authority_found",
@@ -319,9 +528,11 @@
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 5,
-            "checked_at": "2026-09-17T14:37:46-07:00",
-            "recheck_after": "2026-10-17T14:37:46-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:06:10-07:00",
+            "recheck_after": "2026-10-20T16:06:10-07:00",
+            "attempts": 2
         },
         "fiduciary/duty_of_loyalty": {
             "status": "no_authority_found",
@@ -330,154 +541,180 @@
             "citation_proposed": "Ark. Code Ann. \u00a7 4-33-831 (Arkansas Nonprofit Corporation Act of 1993)",
             "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 6,
-            "checked_at": "2026-09-17T14:38:09-07:00",
-            "recheck_after": "2026-10-17T14:38:09-07:00",
-            "attempts": 1
+            "candidates_tried": 7,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:48:26-07:00",
+            "recheck_after": "2026-10-20T16:48:26-07:00",
+            "attempts": 3
         },
         "fiduciary/liability_exposure": {
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ark. Code Ann. \u00a7 4-26-814",
+            "citation_proposed": "Ark. Code Ann. \u00a7 16-120-702 (Persons granted immunity \u2014 Governing Bodies of Governmental Entities and Nonprofit Corporations), read together with the exceptions in \u00a7 16-120-703",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 7,
-            "checked_at": "2026-09-17T14:38:54-07:00",
-            "recheck_after": "2026-10-17T14:38:54-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:07:40-07:00",
+            "recheck_after": "2026-10-20T16:07:40-07:00",
+            "attempts": 2
         },
         "fiduciary/standard_of_care": {
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-830 (General standards for directors)",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-830 (General standards for directors, Arkansas Nonprofit Corporation Act of 1993)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 6,
-            "checked_at": "2026-09-17T14:39:07-07:00",
-            "recheck_after": "2026-10-17T14:39:07-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:48:45-07:00",
+            "recheck_after": "2026-10-20T16:48:45-07:00",
+            "attempts": 3
         },
         "meetings/executive_session": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Arkansas has no HOA-specific statute. Associations are generally governed by the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. Title 4, Ch. 33) for board/member meeting procedures (e.g., \u00a7 4-33-820 covers regular/special board meetings and remote participation), and condos may fall under the Horizontal Property Act (Title 18, Ch. 13). Neither statute contains provisions authorizing or regulating closed 'executive sessions' for personnel, litigation, attorney-client, collections, or disciplinary matters. No official Arkansas statute or regulation on this specific topic was located in searches of Justia, FindLaw, and other code-publisher sources.",
+            "detail": "Arkansas has no HOA-specific statute at all; single-family homeowners associations are governed only by their recorded covenants/bylaws and, if incorporated, the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. Title 4, Ch. 33). That Act's board-meeting provisions (e.g., \u00a7\u00a7 4-33-820 through 4-33-826, reviewed via Justia) address notice, quorum, remote participation, and action without meeting, but contain no provision permitting or regulating closed 'executive sessions' or specifying permitted topics for them. Condominiums governed by the Horizontal Property Act (Ark. Code Ann. \u00a7 18-13-101 et seq., including the 2025-amended \u00a7\u00a7 18-13-102 to -116) likewise leave meeting administration to the recorded bylaws and do not address executive/closed sessions. The Arkansas Freedom of Information Act's executive-session provision (Ark. Code Ann. \u00a7 25-19-106) governs only 'public agencies/bodies' and does not apply to private community associations. A search result confirming the gap notes: 'There are no specific statutes for governing co-ops and HOAs in Arkansas.' No official Arkansas statute or regulation imposes requirements or limits on HOA/condo board executive sessions; this matter is left entirely to each association's governing documents.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:39:21-07:00",
-            "recheck_after": "2027-09-17T14:39:21-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:08:15-07:00",
+            "recheck_after": "2027-09-20T16:08:15-07:00",
+            "attempts": 2
         },
         "meetings/member_participation": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Arkansas has no HOA-specific 'open meetings' statute comparable to Arizona (A.R.S. \u00a7\u00a7 33-1248/33-1804) or Texas (Prop. Code \u00a7209.0051) guaranteeing members the right to attend and speak at board/member meetings. The two Arkansas statutes that could apply to community associations are the Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), which governs condominium regime formation/administration but is silent on member meeting-participation rights, and the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7\u00a7 4-33-701 et seq., 'Members' Meetings and Voting'), which covers notice, quorum, voting, and proxies for member meetings but does not impose an open-meeting requirement or a right for members to be heard before board votes. Association governance on this topic in Arkansas is left to the association's own bylaws/governing documents rather than to a state statute.",
+            "detail": "Arkansas has no HOA-specific statute analogous to states like Arizona (A.R.S. \u00a7\u00a733-1248/33-1804) that expressly guarantees association members the right to attend and speak at open meetings, with rules on time restrictions and pre-vote comment periods. Arkansas HOAs are governed mainly by (1) the Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a718-13-101 et seq.), which addresses formation, common elements, assessments, and insurance but not open-meeting/speaking rights, and (2) the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7\u00a74-33-701 et seq., 'Members' Meetings and Voting'), which covers notice, quorum, proxies, and voting procedures for member meetings but does not contain an explicit statutory right for members to attend and speak at board or membership meetings. Secondary sources confirm that in Arkansas 'there are no specific statutes for governing co-ops and HOAs' and that meeting procedures largely depend on the association's own bylaws and the general nonprofit corporation provisions, which 'supplies meeting, voting, and governance rules but says nothing' about a mandated open-meeting/speaking right. Because no Arkansas statute or regulation imposes the specific duty described in this topic, source_found is 'no' and governs_topic is 'no'.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:39:37-07:00",
-            "recheck_after": "2027-09-17T14:39:37-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:08:33-07:00",
+            "recheck_after": "2027-09-20T16:08:33-07:00",
+            "attempts": 2
         },
         "meetings/minutes_requirement": {
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-840(b)",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-840(b) (referenced within the definitions of \u00a7 4-33-140(32))",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 5,
-            "checked_at": "2026-09-17T14:40:00-07:00",
-            "recheck_after": "2026-10-17T14:40:00-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:09:22-07:00",
+            "recheck_after": "2026-10-20T16:09:22-07:00",
+            "attempts": 2
         },
         "meetings/notice_requirement": {
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-822 (Arkansas Nonprofit Corporation Act of 1993, Subchapter 8 \u2013 Directors and Officers, Part B \u2013 Meetings and Action of the Board), captioned 'Call and Notice of Meetings'",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-822",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 5,
-            "checked_at": "2026-09-17T14:40:24-07:00",
-            "recheck_after": "2026-10-17T14:40:24-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:09:48-07:00",
+            "recheck_after": "2026-10-20T16:09:48-07:00",
+            "attempts": 2
         },
         "meetings/virtual_meetings": {
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-820(c) (Arkansas Nonprofit Corporation Act of 1993)",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-820",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 5,
-            "checked_at": "2026-09-17T14:40:42-07:00",
-            "recheck_after": "2026-10-17T14:40:42-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:10:07-07:00",
+            "recheck_after": "2026-10-20T16:10:07-07:00",
+            "attempts": 2
         },
         "reserves/disclosures": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Multiple secondary legal-guide sources consistently state that Arkansas has no statute requiring reserve studies, minimum reserve funding, or disclosure of reserve account information to members or prospective buyers. The applicable Arkansas association statutes are the Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.) and, for incorporated associations, the Arkansas Nonprofit Corporation Act (Ark. Code Ann. \u00a7\u00a7 4-33-101 et seq.), neither of which contains a reserve-disclosure-to-buyers provision. One low-reliability source (stateregstoday.com) asserted Arkansas has adopted a 'Uniform Common Interest Ownership Act (Act 1031)' with disclosure requirements, but this could not be corroborated by any other source or an official Arkansas Code citation, and appears inaccurate. A 2019 bill (HB 1508) reportedly addressed reserve-related bylaw disclosures, but its current codified status could not be confirmed on an official Arkansas Code page, and per instructions bills/session laws are not reported as the statute of record. No official Arkansas Code (arkleg.state.ar.us or similar) section could be located that directly and currently imposes a reserve disclosure duty to members or prospective buyers.",
+            "detail": "Multiple secondary sources confirm Arkansas has no statutory reserve disclosure requirement for community associations. The CAI 50-state chart lists Arkansas (Horizontal Property Act) as 'No' for reserve study, budget disclosure, resale disclosure, and funding requirements for condominiums. A legal guide states there is currently no Arkansas statute that forces associations to perform a reserve study or maintain minimum reserve balances, and that Arkansas statutes do not set a minimum reserve balance or percentage that must be allocated to reserves for community associations. Another source similarly states the Property Owners' Association Act and Horizontal Property Act do not mandate reserve studies or specific reserve funding levels, with compliance running only through fiduciary duty principles and individual governing documents rather than a statutory disclosure mandate. No Arkansas Code section imposing a reserve disclosure-to-buyers/members requirement (akin to resale certificates in other states) was located in official Arkansas Code sources.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:41:00-07:00",
-            "recheck_after": "2027-09-17T14:41:00-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:10:18-07:00",
+            "recheck_after": "2027-09-20T16:10:18-07:00",
+            "attempts": 2
         },
         "reserves/funding_standard": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Arkansas has no statute setting a minimum reserve funding level or percentage for homeowners/condominium associations. The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), which governs condominium regimes electing to be covered, addresses formation, master deeds, bylaws, and common expense allocation, but multiple secondary legal sources confirm it does not prescribe reserve study or minimum reserve funding requirements. As summarized by one source, 'Arkansas is one of the more lightly regulated states when it comes to HOA and condominium reserve funds. There is currently no Arkansas statute that forces associations to perform a reserve study or to maintain a minimum reserve balance.' Another source similarly states the Property Owners' Association Act (Ark. Code \u00a718-13-101 et seq.) does not require associations to conduct reserve studies or maintain minimum reserve funding levels, though board members owe general fiduciary duties. No specific codified section imposes a reserve funding standard, so no citation is reported per instructions.",
+            "detail": "Multiple secondary sources confirm Arkansas has no statutory reserve funding mandate. The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7 18-13-101 et seq.) governs condominiums but does not define reserve studies, minimum reserve levels, or funding formulas, and the Arkansas Nonprofit Corporation Act (applicable to many HOAs) imposes only general fiduciary duty standards, not a specific funding percentage or threshold. As one source states, 'Arkansas statutes do not set a minimum reserve balance or percentage of the budget that must be allocated to reserves for community associations.' No official Arkansas statute or regulation was found establishing a required funding level or percentage for reserves, so no citation is reported per instructions.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:41:11-07:00",
-            "recheck_after": "2027-09-17T14:41:11-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:10:26-07:00",
+            "recheck_after": "2027-09-20T16:10:26-07:00",
+            "attempts": 2
         },
         "reserves/study_requirement": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Multiple independent secondary sources confirm Arkansas has no statutory reserve study requirement for HOAs or condominium associations. The CAI (Community Associations Institute) state-law comparison chart explicitly lists the Arkansas Horizontal Property Act and marks 'Reserve study requirement for condominium association' as 'No.' Arkansas's governing statutes (the Horizontal Property Act, Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq., and the Property Owners' Association framework) address formation, common elements, and assessments but do not define or mandate reserve studies, their frequency, or scope. Any reserve study obligation in Arkansas arises only from an association's governing documents (declaration/bylaws) or lender requirements, not from state statute or regulation, so there is no codified section to cite for this topic.",
+            "detail": "Multiple secondary sources (Community Associations Institute state law chart, June 2025; Condo Control; PropFusion) confirm Arkansas has no statute requiring condominium or homeowners associations to conduct a reserve study or to fund reserves. The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), including its expense/assessment provision at \u00a7 18-13-116, addresses allocation of common expenses among co-owners but does not define, mandate, or set the scope/frequency of a reserve study. The CAI chart explicitly marks Arkansas as 'No' for reserve study, funding, budget disclosure, and resale disclosure requirements for condominium associations. No comparable HOA/planned-community statute in Arkansas imposes such a requirement either. Because no Arkansas statute or regulation actually imposes a mandatory reserve study requirement, source_found is reported as 'no' per instructions, even though \u00a7 18-13-116 is the closest related (but non-governing) provision.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:41:19-07:00",
-            "recheck_after": "2027-09-17T14:41:19-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:10:39-07:00",
+            "recheck_after": "2027-09-20T16:10:39-07:00",
+            "attempts": 2
         },
         "rules/amendment_procedures": {
             "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "Arkansas has no general HOA statute governing operating-rule adoption or amendment procedures for standard subdivisions/homeowners associations. Search results confirm 'Arkansas has no general homeowners association act for standard subdivisions' and that 'the only statewide statute built for HOAs, the Horizontal Property Act, applies solely to condominiums that elected into it.' The Horizontal Property Act (Ark. Code Ann. \u00a7\u00a718-13-101 et seq.) governs formation/management of condo regimes but does not contain notice-and-comment style procedural requirements (e.g., 30-day notice, member petition to reverse) for adopting or amending operating rules. The Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7\u00a74-33-101 et seq.) governs general corporate procedure (meetings, bylaws) but likewise does not impose the specific rulemaking-notice procedure described in this topic. Absent such a statute, rule-adoption procedures are left entirely to each association's governing documents (declaration/bylaws).",
-            "citation_proposed": "",
+            "reason_code": "topic_not_governed",
+            "detail": "Arkansas's Horizontal Property Act (the state's condominium statute) does not contain a distinct 'rules and regulations' adoption/amendment statute with notice-and-comment or member-petition procedures of the kind described in the topic (e.g., 30-day advance notice, member petition for reversal, adoption at an open meeting). The most closely related provision, \u00a7 18-13-108, only requires that a horizontal property regime's bylaws (recorded with the master deed) address administration matters, including the 'method of calling or summoning the co-owners to assemble' and that 'a majority of at least fifty-one percent (51%) is required to adopt decisions,' but this governs bylaw content and general decision-making generally rather than a specific procedure for adopting or amending separate operating rules. Arkansas has no counterpart to modern UCIOA-style statutes (e.g., Colorado, Virginia) that spell out rulemaking notice periods and owner override rights. Single-family-home HOAs/POAs in Arkansas are not governed by a condo-specific statute at all; they rely on recorded covenants/bylaws and the Arkansas Nonprofit Corporation Act for general corporate procedure, none of which impose the specific rule-amendment procedural requirements described in the topic.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 18-13-108 (Bylaws)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:41:31-07:00",
-            "recheck_after": "2027-09-17T14:41:31-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:11:06-07:00",
+            "recheck_after": "2027-09-20T16:11:06-07:00",
+            "attempts": 2
         },
         "rules/enforcement_consistency": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Arkansas has no comprehensive homeowners association act and no statute requiring uniform, non-arbitrary, non-capricious rule enforcement. The only statewide association-specific statute is the Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), which applies solely to condominium regimes that expressly elect into it via a recorded master deed, and its provisions (definitions, master deed contents, bylaws, common elements, assessments, insurance, reconstruction, etc.) contain no clause on uniform or non-arbitrary enforcement of rules. The Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7\u00a7 4-33-101 et seq.) governs corporate procedure (meetings, voting, records) for incorporated associations but likewise does not address consistency of rule enforcement. Secondary sources confirm that in Arkansas 'the only Arkansas statute built for associations is the Horizontal Property Act... and it applies only to condominiums,' and that non-condominium associations rely on their recorded declaration/bylaws plus general contract principles, with uniform-enforcement being a matter of the association 'following its own procedure' and common-law defenses rather than a codified statutory duty. No AUCIOA or similar uniform common-interest-community act has been adopted in Arkansas.",
+            "detail": "Arkansas has no general homeowners association statute for standard subdivisions and no state law that I could confirm on official/authoritative sources expressly requiring uniform, non-arbitrary, non-capricious enforcement of HOA rules. The only statewide statute built for a type of common-interest community, the Horizontal Property Act (Ark. Code Ann. \u00a718-13-101 et seq.), applies only to condominiums whose master deed expressly elects to be governed by it, and its provisions (formation, bylaws content requirements such as \u00a718-13-108, liens, etc.) do not contain a uniform-enforcement mandate. One secondary source referenced an 'Arkansas Uniform Common Interest Ownership Act' and an 'Arkansas Condominium Owners' Association Act,' but these could not be verified against any official Arkansas code source (e.g., the Arkansas General Assembly website or Justia's Arkansas Code) and appear to be inaccurate or fabricated; no such acts were located in the Arkansas Code Title 18 or elsewhere. Absent an official codified provision, this jurisdiction does not appear to impose the enforcement-uniformity duty by statute; any such requirement would arise only from a community's own recorded declaration/bylaws or from general contract/equitable-servitude case law, not from a state statute.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T14:41:49-07:00",
-            "recheck_after": "2027-09-17T14:41:49-07:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-20T16:11:28-07:00",
+            "recheck_after": "2027-09-20T16:11:28-07:00",
+            "attempts": 2
         }
     }
 }

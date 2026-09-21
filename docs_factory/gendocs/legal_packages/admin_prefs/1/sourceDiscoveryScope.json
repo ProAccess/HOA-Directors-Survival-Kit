@@ -1,9 +1,13 @@
 {
     "value": {
         "jurisdictions": [
-            "us/ak"
+            "us/ar"
         ],
-        "topics": []
+        "topics": [
+            "fiduciary/business_judgment",
+            "fiduciary/duty_of_loyalty",
+            "fiduciary/standard_of_care"
+        ]
     },
-    "updated_at": "2026-09-20T14:42:15-07:00"
+    "updated_at": "2026-09-20T16:39:08-07:00"
 }

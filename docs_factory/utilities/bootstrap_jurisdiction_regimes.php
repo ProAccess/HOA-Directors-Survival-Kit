@@ -247,6 +247,26 @@ function bootstrapOverlayProbeTypes(): array
     return ['corporate_import', 'nonprofit_corporation'];
 }
 
+/**
+ * The chapter an act occupies, taken from the opening section of its citation range.
+ *
+ * A range that cannot be parsed numerically used to fall back to the opening SECTION, which
+ * then matched only that one section. Measured on us/ar 2026-09-20: the bootstrap declared
+ * the Horizontal Property Act with prefix "18-13-101", so the state's own § 18-13-116 matched
+ * no declared act moments after the act had been declared for it. The last delimited element
+ * is the section in every citation style seen here (18-13-101, 34.08.010, 57-8a-101), so
+ * dropping it yields the chapter the act actually occupies.
+ */
+function bootstrapChapterStemPrefixes(string $citationRange): array
+{
+    $first = (string)(citationSectionSignature($citationRange)[0] ?? '');
+    if ($first === '') return [];
+
+    return preg_match('/^(.+)[.\-]\d+[A-Za-z]?$/', $first, $m) && $m[1] !== ''
+        ? [$m[1]]
+        : [$first];
+}
+
 /** Place name only; jurisdiction labels carry "Country — Region" decoration. */
 function bootstrapPlaceName(array $jurisdiction): string
 {
@@ -693,7 +713,7 @@ foreach ($byAct as $group) {
 
     $match = $widest
         ? ['section_ranges' => [['min' => $widest['min'], 'max' => $widest['max']]]]
-        : ['section_prefixes' => array_slice(citationSectionSignature((string)$f['citation_range']), 0, 1)];
+        : ['section_prefixes' => bootstrapChapterStemPrefixes((string)$f['citation_range'])];
 
     $regime = [
         'key' => count($types) > 1 ? 'common_interest' : (string)$types[0],
@@ -775,6 +795,39 @@ if ($existingRegimes && empty($options['forceStructure'])) {
         }
     }
 
+    // Attaching to an existing overlay is not enough: a state bootstrapped from nothing has
+    // no overlays, so the nonprofit-corporation probe - a paid question - had its answer
+    // dropped on the floor. Measured on us/ar 2026-09-20, which named the Arkansas Nonprofit
+    // Corporation Act of 1993 and recorded nothing, leaving the state's own 4-33 citations
+    // matching no declared act. Declared unverified like any other proposal.
+    $hasNonprofitOverlay = false;
+    foreach ($existingOverlays as $overlay) {
+        $name = strtolower((string)($overlay['key'] ?? '') . ' ' . (string)($overlay['label'] ?? ''));
+        if (str_contains($name, 'nonprofit') || str_contains($name, 'corp')) $hasNonprofitOverlay = true;
+    }
+    $overlaysCreated = 0;
+    if (!$hasNonprofitOverlay) {
+        foreach ($findings as $f) {
+            if ((string)($f['type'] ?? '') !== 'nonprofit_corporation') continue;
+            if ((string)($f['status'] ?? '') === 'reported_absent') continue;
+            $prefixes = bootstrapChapterStemPrefixes((string)($f['citation_range'] ?? ''));
+            if (!$prefixes) continue;
+
+            $existingOverlays[] = [
+                'key' => 'nonprofit_corp',
+                'label' => (string)($f['act_name'] ?: 'Nonprofit corporation act'),
+                'citation_prefix' => (string)($f['citation_range'] ?? ''),
+                'match' => ['section_prefixes' => $prefixes],
+                'applies_when' => 'PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.',
+                'bootstrap_status' => (string)($f['status'] ?? ''),
+                'bootstrap_confidence' => (float)($f['confidence'] ?? 0),
+                'evidence' => !empty($f['evidence']) ? [$f['evidence']] : [],
+            ];
+            $overlaysCreated++;
+            break;
+        }
+    }
+
     // Same wholesale-replace bug the regimes merge above was already fixed for, just not
     // caught here yet: a scoped run (--types=corporate_import) wrote ONLY this run's findings,
     // discarding every previously recorded finding for every OTHER type. Confirmed 2026-09-17
@@ -802,6 +855,9 @@ if ($existingRegimes && empty($options['forceStructure'])) {
 
     file_put_contents($registryPath, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
     printf("\nAttached evidence to %d of %d declared regime(s) and %d overlay(s) for %s. Structure left untouched.\n", $attached, count($existingRegimes), $overlaysAttached, $jKey);
+    if ($overlaysCreated > 0) {
+        printf("Recorded %d nonprofit-corporation overlay(s) the state did not have, from this run's findings.\n", $overlaysCreated);
+    }
     if ($unmatched) {
         printf("Not merged, no declared regime matches: %s. Re-run with --force-structure to replace the declared structure.\n", implode(', ', $unmatched));
     }
