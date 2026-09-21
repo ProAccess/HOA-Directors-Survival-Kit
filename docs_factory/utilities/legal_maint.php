@@ -2106,6 +2106,18 @@ function verifyCandidateContainsSection(string $url, string $citation, int $time
         ];
     }
 
+    // The section is named but the page carries no law, so there is nothing here to rely on
+    // or to notice a later amendment in.
+    if (excerptLooksHeadingOnly($excerpt)) {
+        return [
+            'contains' => false,
+            'reason' => 'Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.',
+            'excerpt' => '',
+            'found_sections' => [],
+            'missing_sections' => $tokens,
+        ];
+    }
+
     return [
         'contains' => true,
         'reason' => '',
@@ -2116,18 +2128,52 @@ function verifyCandidateContainsSection(string $url, string $citation, int $time
     ];
 }
 
+/**
+ * Is this excerpt a section HEADING with no law under it?
+ *
+ * Containment proves the cited section number appears on the page. It does not prove the page
+ * shows the statute. Alaska's cross-reference endpoint answered every request with a heading,
+ * a history note and a site disclaimer - 595 characters, no operative text - and screening
+ * called it `ok` for months. A keyword check would have passed too: for AS 34.08.800 the
+ * heading is literally "Obligation of good faith".
+ *
+ * Measured before choosing the threshold: that failing response leaves 4 words once the
+ * heading and the site's own apparatus are stripped, while Alaska's SHORTEST real statute - a
+ * single sentence - leaves 23 and a long one leaves 68. It flags none of the estate's 78
+ * stored passages, so the bar sits in open space rather than up against real law.
+ *
+ * The apparatus patterns are case-sensitive and anchored to exact wording deliberately. A
+ * first attempt stripped from "notice" case-insensitively and deleted the operative text of
+ * five sound sources - "notice" being among the commonest words in association statutes.
+ */
+function excerptLooksHeadingOnly(string $excerpt): bool
+{
+    $text = trim((string)preg_replace('/\s+/', ' ', $excerpt));
+    if ($text === '') return false;   // emptiness is a fetch failure, reported separately
+
+    $text = (string)preg_replace('/^(Sec\.|Section|§)\s*[\d.\-A-Za-z()]+\.?\s*/i', '', $text);
+    $text = (string)preg_replace('/HistoryHistory\..*$/s', '', $text);
+    $text = (string)preg_replace('/NOTICE: This online infobase.*$/s', '', $text);
+    $text = (string)preg_replace('/\bReferences(?=[A-Z0-9])/', ' ', $text);
+
+    return str_word_count(trim($text)) < 8;
+}
+
 /** Verdict precedence when a source lists several URLs: best wins, 'ok' short-circuits. */
 const SOURCE_LINK_STATUS_RANK = [
     'ok' => 0,
-    'section_missing' => 1,
-    'bill_not_statute' => 2,
+    // Ranked just below 'ok': the page is live and names the right section, so it is a better
+    // link than one that has lost the section entirely - it just is not showing the law.
+    'heading_only' => 1,
+    'section_missing' => 2,
+    'bill_not_statute' => 3,
     // Ranked below 'blocked': the page is served, it just could not be turned into text.
-    'unreadable_content' => 3,
-    'blocked' => 4,
-    'not_found' => 5,
-    'unreachable' => 6,
-    'no_section_token' => 7,
-    'no_url' => 8,
+    'unreadable_content' => 4,
+    'blocked' => 5,
+    'not_found' => 6,
+    'unreachable' => 7,
+    'no_section_token' => 8,
+    'no_url' => 9,
 ];
 
 /**
@@ -2205,6 +2251,12 @@ function screenSourceLink(array $source, int $timeout): array
             }
         } elseif (str_contains((string)$check['reason'], 'bill or session law')) {
             $verdict = 'bill_not_statute';
+            $detail = (string)$check['reason'];
+        } elseif (str_contains((string)$check['reason'], 'no statutory text')) {
+            // Distinct from section_missing on purpose: the link is not wrong, the page just
+            // is not serving the law - usually the site changed shape, which is a different
+            // repair from finding a new citation.
+            $verdict = 'heading_only';
             $detail = (string)$check['reason'];
         } elseif (str_contains((string)$check['reason'], 'no section number')) {
             $verdict = 'no_section_token';

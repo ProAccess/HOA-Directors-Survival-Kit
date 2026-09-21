@@ -90,8 +90,12 @@ foreach ($jurisdictions as $jKey) {
 
         $changedSources++;
         $changedTopics += $accepted;
-        printf("  [%2d] %-44s %d subject(s)\n", $i,
-            mb_strimwidth((string)($source['citation'] ?? ''), 0, 44, '..'), $accepted);
+        printf(
+            "  [%2d] %-44s %d subject(s)\n",
+            $i,
+            mb_strimwidth((string)($source['citation'] ?? ''), 0, 44, '..'),
+            $accepted
+        );
     }
 
     if ($changedSources === 0) {
@@ -114,6 +118,9 @@ foreach ($jurisdictions as $jKey) {
     }
 }
 
-printf("\n%s: %d source(s), %d subject(s)\n",
+printf(
+    "\n%s: %d source(s), %d subject(s)\n",
     $apply ? 'Re-recorded' : 'Would re-record (dry run - pass --apply to write)',
-    $totalSources, $totalTopics);
+    $totalSources,
+    $totalTopics
+);

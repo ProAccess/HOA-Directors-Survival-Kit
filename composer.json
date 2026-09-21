@@ -11,6 +11,9 @@
             "HOAKit\\": "docs_factory/src/"
         }
     },
+    "scripts": {
+        "test": "php docs_factory/tests/run_tests.php"
+    },
     "minimum-stability": "stable",
     "prefer-stable": true
 }

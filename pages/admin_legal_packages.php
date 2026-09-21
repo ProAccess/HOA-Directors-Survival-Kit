@@ -1141,6 +1141,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         .lp-source-link-badge.blocked,
         .lp-source-link-badge.unreadable_content,
+        .lp-source-link-badge.heading_only,
         .lp-source-link-badge.bill_not_statute {
             background: #e67e22;
             color: #fff;
@@ -8285,6 +8286,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const _LP_LINK_STATUS_LABELS = {
             ok: 'Section confirmed',
             section_missing: 'Section not shown',
+            // Distinct from "Section not shown" on purpose: the page names the right section,
+            // it just is not displaying the law, which usually means the link or the way the
+            // site is read needs attention rather than the citation being wrong.
+            heading_only: 'Heading only, no text',
             not_found: 'Page not found',
             unreachable: 'Unreachable',
             unreadable_content: 'Text not readable',

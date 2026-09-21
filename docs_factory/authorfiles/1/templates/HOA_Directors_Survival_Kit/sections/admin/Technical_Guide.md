@@ -977,6 +977,30 @@ The fix is a boolean guard (e.g. `progressStopped`) set in the main operation's 
 
 `$bucket = $cond ? &$a : &$b;` is a syntax error, not a warning. A conditional choice of which array to append to and read from must be written as an `if`/`else` that performs the reference assignment (`$bucket = &$a;`) on each branch separately.
 
+### 12.10 The Regression Suite Is The Record Of Why These Rules Exist
+
+The rules in chapters 11 and 12 were each written after a defect, and most of those defects shared one shape: a check that confirmed something easy and reported it as something hard. A year matched as a section number. A page heading accepted as statutory text. A count of findings labelled a count of sources. A deferred problem rendered as a clean bill of health. Every one of them looked like a green light, which is why prose alone does not protect them — a future change can satisfy the sentence in this guide and still break the behaviour it describes.
+
+`php docs_factory/tests/run_tests.php` (also `composer test` / `npm test`) runs every regression test in one pass and exits non-zero if any fails. It discovers `docs_factory/tests/*_test.php` and the older `docs_factory/utilities/test_*.php`, which stay where they are because this guide links to them by path. Assertions are deliberately worded as promises about behaviour — `an UNREACHABLE site is never settled`, not a method name — so a failure reads as the broken guarantee rather than as a broken function.
+
+Two rules of the suite matter beyond convenience. A test must build its own scratch jurisdiction and delete it, never asserting against live jurisdiction data: an early version pinned itself to one state's pending findings and reported failure the moment those were legitimately cleared. And a file that finishes without asserting anything is treated as a failure, not a pass — exiting 0 having checked nothing is the most expensive green light available, because it looks like coverage.
+
+Tests that need a local web-server fixture live in `docs_factory/tests/needs-fixture/` and are excluded from the run. They are not obsolete; their fixtures were never committed, so every assertion fails with `unreachable`. A test that fails for a missing fixture trains the reader to ignore red, which is worse than having no test at all. See the README there for what each one covers and how to restore it.
+
+### 12.11 A Page Can Name The Cited Section And Still Contain No Law
+
+Section 12.6 covers a stored `ok` that proves the citation is findable somewhere rather than at the stored link. This is the next layer down: an `ok` that proves nothing was read but a heading.
+
+`verifyCandidateContainsSection()` returned `contains: true` on three conditions — the page was retrieved, the cited section token appeared as a locatable heading, and the page was not a bill. None of them asks whether the statute is present. Alaska's cross-reference endpoint (`statutes.asp?type=xRef&sec=`) answers every request with a section heading, a history note and a site disclaimer: 595 bytes, no operative text. Fourteen sources verified against it and every one scored `ok`. A keyword check would not have caught it either — for AS 34.08.800 the heading is literally "Obligation of good faith", so searching the excerpt for the phrase succeeds while the law itself is absent.
+
+`excerptLooksHeadingOnly()` now runs inside that function and yields a distinct `heading_only` verdict. The threshold was measured before adoption, not chosen: with the heading and the site's own apparatus removed, the failing response leaves 4 words, Alaska's *shortest* real statute — a single sentence — leaves 23, and a long one leaves 68. Re-screening all 266 stored sources produced zero sources that had been `ok` and no longer were.
+
+Two properties of that verdict are deliberate and should not be casually changed.
+
+It is **not** in `sourceIntegrityCondemningLinkStatuses()`. A condemning verdict means the page was read and is definitively not the cited law, which justifies eventual auto-rejection. `heading_only` means the opposite: the page names the *right* section and simply is not displaying it. Alaska's citations were all correct; the fetcher was wrong. Treating this as condemning would have auto-rejected eight sound sources over a site quirk. For the same reason it ranks just below `ok` in `SOURCE_LINK_STATUS_RANK` — a live page naming the right section is a better link than one that has lost it entirely.
+
+The boilerplate patterns it strips are **case-sensitive and anchored to exact site wording**. A first attempt stripped from the word "notice" case-insensitively and deleted the operative text of five sound sources, "notice" being among the commonest words in association statutes ("Notice of meetings", "shall give notice of"). Loosening these patterns to catch a new site will silently condemn real law elsewhere; add a narrow pattern for the new site instead, and re-run the estate dry run before trusting it.
+
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 
 Use this checklist for PR review and release readiness. If any item fails, stop and fix before merge.
@@ -1041,7 +1065,7 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 12. Source Qualification Integrity
 
 + `php docs_factory/utilities/regime_registry.php --validate` exits 0.
-+ `php docs_factory/utilities/test_governs_topic_gate.php` exits 0. It covers the `governs_topic` gate (cases A/B) and `verify_topic_match` (cases C/D), and must leave the working tree clean.
++ `php docs_factory/tests/run_tests.php` exits 0. This runs `test_governs_topic_gate.php` — which covers the `governs_topic` gate (cases A/B) and `verify_topic_match` (cases C/D) — along with every other regression test, and must leave the working tree clean.
 + Any new source or `topic_discovery` field is added to `loadRulesJsonFromBase()` in the same change (section 11.8).
 + No qualified rediscovery has been run against a registry entry whose `verified` flag is still false.
 + Admission remains gated on `governs_topic`, and a `no` result is still recorded rather than discarded.
@@ -1055,13 +1079,17 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 + A new citation-level defect code is added to `sourceIntegrityCitationLevelCodes()` only if it is wrong for every subject the source covers; per-subject defects (like `act_not_recorded`) must not condemn the whole source (section 12.4).
 + Any new stored source field (e.g. `admission_rejected_reason`) is added to `loadRulesJsonFromBase()` in the same change (same trap as section 11.8, item 3).
 + A host added to `sourceContentFetchers()` is also covered by `sourceUrlUsesSpecializedContentFetcher()`, so a side-channel `ok` cannot be read as proof the stored link displays content (section 12.6).
++ A host added to `sourceContentFetchers()` has been confirmed to return OPERATIVE TEXT, not a heading or metadata record. Fetch one real section and read it; a citation-keyed endpoint that answers every request is not evidence it answers with law (section 12.11).
++ Any change to `excerptLooksHeadingOnly()` keeps its boilerplate patterns case-sensitive and site-anchored, and is followed by a read-only re-screen of the estate showing no source losing its `ok` (section 12.11).
 + A finding whose only repair depends on regime confirmation is deferred out of the counted "problems" list only after a real search has already been attempted for that jurisdiction, never merely because confirmation has not been tried yet (section 12.7).
 + Any new `setInterval` progress poll checks a stop flag immediately after its own `await`, not only via `clearInterval()`, before writing to the DOM (section 12.8).
++ A change to how a site is READ (a new endpoint, a corrected extractor) is followed by `rebaseline_after_fetcher_change.php`, so stored passages are re-recorded rather than reported as statutory amendments nobody made (section 12.10).
 
 ## Companion References
 
+* [docs_factory/tests/README.md](../../tests/README.md) — regression suite (`composer test`)
 * [docs_factory/gendocs/legal_packages/README.md](../../gendocs/legal_packages/README.md)
-* [docs/project-summary.md](../../../docs/project-summary.md)
+* [docs/project-summary.md](../../Documentation/docs/project-summary.md)
 * [Topic/Subtopic Taxonomy Guide](Topic_Subtopic_Taxonomy_Guide.md)
 * [Verify Source Process Guide](Verify_Source_Process_Guide.md)
 * [Composition Tier Implementation Guide](Composition_Tier_Implementation_Guide.md)

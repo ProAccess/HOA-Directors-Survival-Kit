@@ -115,6 +115,10 @@ Background and findings: [Technical Guide, Chapter 11](Technical_Guide.md). All 
   + Writes: docs_factory/gendocs/legal_packages/labelled_cases/jurisdiction_recon.json
   + Reports per jurisdiction whether section text is retrievable, whether the section symbol is required, whether a short-title provision exists, and what still needs AI.
   + Reports `inconclusive` rather than guessing. Page size and section-number density are both unsound signals for "is this statute text"; the classifier uses long-sentence count instead.
+* Re-record stored passages after changing HOW a site is read (free; dry run by default):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/rebaseline_after_fetcher_change.php --jurisdictions=us/ak [--apply]
+  + Run this after repointing a content fetcher, fixing an extractor, or a site redesign. Otherwise every baseline for that host stops matching and the next check reports a wall of "the law changed" findings for statutes nobody amended — 9 at once on us/ak.
+  + Does NOT stamp human review. Accepting through the normal "Mark reviewed" button records that a person read the section; this records only that the passage was re-captured, and says so on each source.
 * Health-check a jurisdiction's regime claims against live statute text (run any time; detects law changes):
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/regime_registry.php --health [--jurisdictions=us/or]
   + Re-fetches each claim's cited authority and confirms the supporting quote still appears. Exits non-zero if any quote has gone missing.
@@ -127,8 +131,15 @@ Background and findings: [Technical Guide, Chapter 11](Technical_Guide.md). All 
   + Use before drawing any conclusion from an aggregate; act-key granularity has known limits (Technical Guide 11.6).
 * Corpus-wide analysis of act-spanning citations:
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/analyze_citation_regimes.php [--jurisdictions=us/or,us/fl] [--verbose] [--out=<json>]
+* Run every regression test in one pass (free; no AI, no network beyond the tests' own scratch data):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/tests/run_tests.php [name-fragment]
+  + Also available as `composer test` / `npm test`. Exits non-zero if any file fails.
+  + Finds `docs_factory/tests/*_test.php` and the older `docs_factory/utilities/test_*.php`, so the `governs_topic` gate test below runs as part of it.
+  + A file that finishes without asserting anything is reported as a FAILURE, not a pass.
+  + See docs_factory/tests/README.md for what each test protects and why.
 * Regression test for the `governs_topic` admission gate (stubs the AI client, snapshots and restores rules.json itself):
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/test_governs_topic_gate.php
+  + Included automatically in `run_tests.php` above; run directly only to debug it in isolation.
 * Harvest candidate defective sources into a self-contained labelled test set:
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/harvest_labelled_source_cases.php [--jurisdictions=us/al,us/fl] [--out=<json>]
   + Writes: docs_factory/gendocs/legal_packages/labelled_cases/known_bad_candidates.json

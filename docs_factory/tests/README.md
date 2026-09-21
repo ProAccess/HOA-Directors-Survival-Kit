@@ -1,0 +1,104 @@
+# Tests
+
+```bash
+composer test                                   # or: npm test
+php docs_factory/tests/run_tests.php            # same thing
+php docs_factory/tests/run_tests.php recheck    # only files matching "recheck"
+```
+
+The runner covers `docs_factory/tests/*_test.php` **and** the older
+`docs_factory/utilities/test_*.php`, so one command runs everything.
+
+Exit code is 0 only if every file passed. Each test runs in its own process, so a
+fatal error fails that file instead of ending the run.
+
+These do **not** run during normal operation, and should not — they make network
+calls and write scratch data, neither of which belongs in a user's request. Run
+them before committing, and whenever a source fetcher, a finding rule, or the
+integrity report changes.
+
+## Why these exist
+
+Every test here was written after a real defect, and most of those defects shared
+one shape: **a check that confirmed something easy and reported it as something
+hard.** A year matched as a section number. A page heading accepted as statutory
+text. A count of findings labelled a count of sources. A deferred problem
+rendered as a clean bill of health. Each looked like a green light.
+
+So the assertions are worded as claims about behaviour rather than about code —
+`an UNREACHABLE site is never settled`, not `test_settle_returns_false`. If one
+starts failing, read the sentence: it says what the system is supposed to promise.
+
+## What each file protects
+**`settle_test.php`** — automatic rejection and restoration.
+Only a page that was *read* and lacks its section may condemn a source; an
+unreachable or unreadable page never does, because a network blip is not evidence
+about the law. Every subject must be searched out first, and a page that starts
+working again brings its source back by itself.
+
+**`recheck_test.php`** — not paying twice for the same answer.
+A settled answer inside its recheck window is not re-bought, with one deliberate
+exception: an act that subject has never been searched in is a genuinely new
+place to look. An incomplete run is retried — a failure that never finished
+proves nothing. Also guards the reject → looks-uncovered → re-admit → reject loop.
+
+**`coverage_gap_test.php`** — telling "nothing found" apart from "not started".
+An act nobody has searched yet is work not started, not a defect, and is reported
+as information rather than a problem. Once searched and settled, no further search
+is offered for it.
+
+**`integrity_report_test.php`** — honest counts in the report.
+Findings are raised per subject, so a source covering three subjects raises three;
+reporting that as three sources overstated the work. A law change is its own
+category, not a defect: it must not inflate the review tally, must not make a
+state unhealthy, and must not be described as though the stored record is broken.
+
+**`contents_page_test.php`** — whether a stored link actually reaches the section.
+Judged by what a *person clicking it* gets, not what a server returns. A URL
+fragment counts, because a site's own script can resolve it — `akleg.gov`'s
+`statutes.js` turns `statutes.asp#34.08.590` into that section, while the bare
+URL leaves a reader on an empty shell. Reasoning about this server-side looks
+correct and condemns the working link along with the useless one.
+
+**`heading_only_test.php`** — that a verified page actually contains law.
+The containment check proves the cited section number appears; it does not prove
+the statute is there. Alaska's cross-reference endpoint served a heading, a
+history note and a disclaimer — 595 bytes, no law — and fourteen sources verified
+against it. Pins the measured threshold (the bad response leaves 4 words of
+substance, the shortest real statute 23) and the rule that the boilerplate
+patterns stay case-sensitive: matching "notice" loosely deleted the operative
+text of five sound sources.
+
+**`docs_factory/utilities/test_governs_topic_gate.php`** — the admission gate.
+Older than this folder and left where it is, because the Technical Guide links to
+it by path in several places. The runner picks it up there. It stubs the AI
+client, and snapshots and restores `rules.json` itself.
+
+## Conventions
+
+- **Self-contained.** A test builds its own scratch jurisdiction, asserts against
+  it, and deletes it. Never assert against live jurisdiction data — an earlier
+  version of `integrity_report_test` pinned itself to Alaska's pending findings
+  and reported failure the moment those were legitimately cleared.
+- **Clean up, and prove it.** All three tests that build a scratch jurisdiction
+  end with an assertion that it is gone. The other two touch no files at all.
+- **Portable.** Resolve the repo root with `chdir(dirname(__DIR__, 2))`, never an
+  absolute path. Scratch files go beside the test and are gitignored.
+- **Assert something.** The runner fails any file that finishes without
+  assertions. Exiting 0 having checked nothing is the most expensive kind of
+  green light, because it looks like coverage.
+- **Print a summary line** in the form `N passed, M failed` — that is what the
+  runner reads.
+
+## Adding a test
+
+Copy the shape of an existing file: a `$check(label, condition, actual)` helper, a
+scratch jurisdiction under `systemBase() . '/jurisdictions/test/...'`, cleanup at
+the end, and a final `N passed, M failed` line with a matching exit code. Name it
+`*_test.php` and the runner will find it.
+
+## `needs-fixture/`
+
+Three tests that need a local web server which no longer exists. They are kept
+out of the suite so they cannot report false failures — see the README there for
+what they cover and how to restore them.
