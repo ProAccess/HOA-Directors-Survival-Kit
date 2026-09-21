@@ -3956,9 +3956,15 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     // provenance the rebaseline utility exists to avoid.
                     'baseline_rebased_at'     => (string)($s['baseline_rebased_at'] ?? ''),
                     'baseline_rebased_reason' => (string)($s['baseline_rebased_reason'] ?? ''),
+                    // Which citations were folded into this record when duplicates were merged.
+                    // This is the only record that the merged ones ever existed, so dropping it
+                    // here loses the history entirely on the next save.
+                    'consolidated_citations' => is_array($s['consolidated_citations'] ?? null) ? $s['consolidated_citations'] : [],
+                    'consolidated_notes'     => is_array($s['consolidated_notes'] ?? null) ? $s['consolidated_notes'] : [],
+                    'consolidated_at'        => (string)($s['consolidated_at'] ?? ''),
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => ''];
         }, $data['sources']);
     }
 

@@ -69,6 +69,15 @@ substance, the shortest real statute 23) and the rule that the boilerplate
 patterns stay case-sensitive: matching "notice" loosely deleted the operative
 text of five sound sources.
 
+**`source_field_whitelist_test.php`** — that a saved field can be read back.
+`loadRulesJsonFromBase()` rebuilds each source from a fixed list; anything written
+but not on it is discarded on the next read and deleted on the next save, while
+the write reports success. This has happened at least six times, most recently to
+the `consolidated_*` merge history on 8 live records. One check round-trips every
+field; the other scans the maintenance code for field assignments and fails if any
+is missing from the list — that second one is what catches a *new* field, since a
+round trip only tests fields someone remembered to add to the fixture.
+
 **`docs_factory/utilities/test_governs_topic_gate.php`** — the admission gate.
 Older than this folder and left where it is, because the Technical Guide links to
 it by path in several places. The runner picks it up there. It stubs the AI
