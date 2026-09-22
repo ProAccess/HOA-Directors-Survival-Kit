@@ -6,12 +6,11 @@
     "last_verified": "2026-09-11",
     "next_review_due": "2027-01-01",
     "source_discovery": {
-        "authority_preference": "secondary_only",
-        "reason": "Official statute pages are generated dynamically and never render the cited section on arrival, so they cannot pass verification. Justia and FindLaw reproduce the statutes but refuse automated requests (HTTP 403). colorado.public.law serves the full Colorado Revised Statutes and answers fetches, so the search is restricted to it and results are recorded as secondary authority.",
+        "authority_preference": "official_first",
+        "reason": "Re-tested 2026-09-22: 5 of 5 sections verified on content.leg.colorado.gov title PDFs. The gate was recorded for the dynamic CRS portal, which is a different host.",
         "recorded_on": "2026-09-11",
-        "search_domains": [
-            "colorado.public.law"
-        ]
+        "gate_lifted_on": "2026-09-22",
+        "gate_lifted_reason": "Re-tested 2026-09-22: 5 of 5 sections verified on content.leg.colorado.gov title PDFs. The gate was recorded for the dynamic CRS portal, which is a different host."
     },
     "sources": [
         {
@@ -54,7 +53,8 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "38-33.3-209.5 (5); and (b) Make a good-faith effort to coordinate with the unit owner to set up a payment plan that meets the requirements of this section; except that: (I) This section does not apply if the unit owner does not occupy the unit and has acquired the property as a result of: (A) A default of a security interest encumbering the unit; or (B) Foreclosure of the association's lien; and (",
                         "last_change_check": "2026-09-21T14:09:27-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
@@ -120,7 +120,8 @@
                         "excerpt_chars": 8002,
                         "excerpt_opening": "128 cooperative association for breach or anticipatory repudiation of a marketing contract may be liquidated, but only at an amount or under a formula that is reasonable in light of the actual or anticipated harm caused by the breach or repudiation. A provision that so provides is not a penalty. (2) Upon a breach of a marketing contract, whether by anticipatory repudiation or otherwise, a limited ",
                         "last_change_check": "2026-09-21T14:09:27-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
@@ -185,7 +186,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "38-33.3-308. Meetings. (2) All regular and special meetings of the association's executive board, or any committee thereof, shall be open to attendance by all GENDAS FOR MEETINGS OF THE members of the association or their representatives. A EXECUTIVE BOARD SHALL BE MADE REASONABLY AVAILABLE FOR EXAMINATION BY ALL MEMBERS OF THE ASSOCIATION OR THEIR REPRESENTATIVES . Property Ch. 164 38-33.3-309 (2",
                         "last_change_check": "2026-09-21T14:09:27-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
@@ -251,7 +253,8 @@
                         "excerpt_opening": "38-33.3-308. Meetings. (1) Meetings of the unit owners, as the members of the association, shall be held at least once each year. Special meetings of the unit owners may be called by the president, by a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than fifty day",
                         "last_change_check": "2026-09-21T20:37:51-07:00",
                         "baseline_accepted_from": "921ee1000de84239a13a531b3806175e9ea0322f07c766a42647b5dea524a1ad"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
@@ -317,23 +320,14 @@
                         "excerpt_opening": "38-33.3-302. Powers of unit owners' association. (1) Except as provided in subsections (2) and (3) of this section, and subject to the provisions of the declaration, the association, without specific authorization in the declaration, may: (a) Adopt and amend bylaws and rules and regulations; (b) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common exp",
                         "last_change_check": "2026-09-21T20:01:05-07:00",
                         "baseline_accepted_from": "279a0f1cb701db79a0ea6c16d2f8ef53d4e4968d9e0d6e98ef96a1c8c4293e9e"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T20:01:05-07:00",
             "link_content_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "2026-09-21T20:01:05-07:00",
-            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
@@ -345,7 +339,17 @@
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T20:01:05-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:01:05-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "C.R.S. 38-33.3-308",
@@ -388,23 +392,14 @@
                         "excerpt_opening": "38-33.3-308. Meetings. (1) Meetings of the unit owners, as the members of the association, shall be held at least once each year. Special meetings of the unit owners may be called by the president, by a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than fifty day",
                         "last_change_check": "2026-09-21T20:01:05-07:00",
                         "baseline_accepted_from": "c86fd9472a8a08056545ad56957986faff7a06a2ff90c248a7856865586eb44d"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T20:01:05-07:00",
             "link_content_hash": "bc316d1f28016235d33eb6596b2ca5040c9aa37d9a8d44ef60bc0e8870a8a51f",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "2026-09-21T20:01:05-07:00",
-            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
@@ -416,7 +411,17 @@
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T20:01:05-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:01:05-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "C.R.S. 7-128-401 \u2014 General standards of conduct for directors and officers",
@@ -459,23 +464,14 @@
                         "excerpt_opening": "7-128-401. General standards of conduct for directors and officers. (1) Each director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, and each officer with discretionary authority shall discharge the officer's duties under that authority: (a) In good faith; (b) With the care an ordinarily prudent person in a like positio",
                         "last_change_check": "2026-09-21T20:01:15-07:00",
                         "baseline_accepted_from": "d05a0ecd0f7dd2e42f7ae4bfb2f7a73b12800e0e536546569a700e4a1c658b9c"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T20:01:15-07:00",
             "link_content_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "2026-09-21T20:01:15-07:00",
-            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf": {
                     "status": "ok",
@@ -487,7 +483,17 @@
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T20:01:15-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:01:15-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "C.R.S. 7-128-401",
@@ -530,23 +536,14 @@
                         "excerpt_opening": "7-128-401. General standards of conduct for directors and officers. (1) Each director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, and each officer with discretionary authority shall discharge the officer's duties under that authority: (a) In good faith; (b) With the care an ordinarily prudent person in a like positio",
                         "last_change_check": "2026-09-21T20:01:15-07:00",
                         "baseline_accepted_from": "d05a0ecd0f7dd2e42f7ae4bfb2f7a73b12800e0e536546569a700e4a1c658b9c"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T20:01:15-07:00",
             "link_content_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "2026-09-21T20:01:15-07:00",
-            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf": {
                     "status": "ok",
@@ -558,7 +555,17 @@
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T20:01:15-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:01:15-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "C.R.S. 38-33.3-302 \u2014 Powers of unit owners' association",
@@ -601,23 +608,14 @@
                         "excerpt_opening": "38-33.3-302. Powers of unit owners' association. (1) Except as provided in subsections (2) and (3) of this section, and subject to the provisions of the declaration, the association, without specific authorization in the declaration, may: (a) Adopt and amend bylaws and rules and regulations; (b) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common exp",
                         "last_change_check": "2026-09-21T20:01:15-07:00",
                         "baseline_accepted_from": "279a0f1cb701db79a0ea6c16d2f8ef53d4e4968d9e0d6e98ef96a1c8c4293e9e"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T20:01:15-07:00",
             "link_content_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "2026-09-21T20:01:15-07:00",
-            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
@@ -629,7 +627,17 @@
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T20:01:15-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:01:15-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         }
     ],
     "topic_status": {

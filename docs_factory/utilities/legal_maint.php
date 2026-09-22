@@ -963,6 +963,15 @@ function sourceOfficialUrlBuilders(): array
             return 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_'
                 . $m[1] . '/GS_' . $section . '.html';
         },
+        // Texas — chapter page, which carries every section's text. Property Code only: the
+        // two-letter code in the path differs per code, so building another as "PR" would be
+        // a guess. Added 2026-09-22 after the recorded "client-rendered, text not in raw
+        // HTML" finding was re-tested and no longer held (3 of 3 sections verified).
+        'us/tx' => static function (string $citation, string $section): string {
+            if (!preg_match('/\bprop(?:erty)?\.?\s+code\b/i', $citation)) return '';
+            if (!preg_match('/^(\d{1,3})\./', $section, $m)) return '';
+            return 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.' . $m[1] . '.htm';
+        },
     ];
 }
 

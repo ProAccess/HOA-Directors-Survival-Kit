@@ -61,9 +61,21 @@ $check(
     str_ends_with(sourceOfficialUrlForCitation('us/nc', 'N.C. Gen. Stat. § 47F-3-107.1'), 'GS_47F-3-107.1.html'),
     sourceOfficialUrlForCitation('us/nc', 'N.C. Gen. Stat. § 47F-3-107.1')
 );
+$tx = sourceOfficialUrlForCitation('us/tx', 'Tex. Prop. Code § 209.005');
+$check(
+    'Texas property code chapter page',
+    $tx === 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm',
+    $tx
+);
+// The two-letter code in the path differs per code, so anything else would be a guess.
+$check(
+    'a non-property Texas code is refused',
+    sourceOfficialUrlForCitation('us/tx', 'Tex. Bus. Orgs. Code § 22.001') === '',
+    sourceOfficialUrlForCitation('us/tx', 'Tex. Bus. Orgs. Code § 22.001')
+);
 
 echo "\nB: whatever it builds must be an official host\n";
-foreach (['us/ca' => $ca, 'us/co' => $co, 'us/nv' => $nv, 'us/nc' => $nc] as $jKey => $url) {
+foreach (['us/ca' => $ca, 'us/co' => $co, 'us/nv' => $nv, 'us/nc' => $nc, 'us/tx' => $tx] as $jKey => $url) {
     $check(
         "$jKey builds an official host",
         sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($url, PHP_URL_HOST) ?: '')),
@@ -100,7 +112,7 @@ echo "\nD: a built URL is a proposal, not proof\n";
 // verifyCandidateContainsSection() still has to find the section on the page.
 $check(
     'builders are consulted per jurisdiction, not globally',
-    array_keys(sourceOfficialUrlBuilders()) === ['us/ca', 'us/co', 'us/nv', 'us/nc'],
+    array_keys(sourceOfficialUrlBuilders()) === ['us/ca', 'us/co', 'us/nv', 'us/nc', 'us/tx'],
     implode(',', array_keys(sourceOfficialUrlBuilders()))
 );
 
