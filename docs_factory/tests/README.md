@@ -85,6 +85,16 @@ importantly, that a builder **refuses rather than guesses** — an unmapped
 California code is not built as `CIV`, and a jurisdiction with no entry builds
 nothing.
 
+**`official_url_inference_test.php`** — that a jurisdiction's URL pattern can be
+recovered from its own stored links. A state gathers official links before it
+picks up a stray mirror, so the pattern is usually already on file. Pins the
+three known templates the learner must still recover, and the three details that
+make that possible: `{code}` (without it a Corporations Code cite rebuilds as
+`CIV` and resolves to a real but wrong section), `{head_padded}` (Colorado files
+title 7 as `07`), and the two-character minimum that stops a stray digit being
+substituted. Also pins that it refuses rather than invents when a citation lacks
+a piece the template needs.
+
 **`source_field_whitelist_test.php`** — that a saved field can be read back.
 `loadRulesJsonFromBase()` rebuilds each source from a fixed list; anything written
 but not on it is discarded on the next read and deleted on the next save, while

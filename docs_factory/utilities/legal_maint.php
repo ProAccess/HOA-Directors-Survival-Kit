@@ -957,17 +957,160 @@ function sourceOfficialUrlBuilders(): array
     ];
 }
 
+/**
+ * The pieces of a citation a publisher might put in a URL.
+ *
+ * Deliberately more than just the section number: Colorado files by TITLE (38-33.3-302 lives
+ * in title 38, and 7-128-401 in a zero-padded "07"), Nevada splits chapter from section
+ * (116.31152 becomes NRS-116 plus Sec31152), and California keys the code itself into the
+ * query (CIV vs CORP). A pattern learner that only knew the whole section token would find no
+ * match in any of those.
+ *
+ * Values are deduplicated by preference order, so where two names carry the same string the
+ * more general one wins. That is what lets Colorado's "38" and "07" produce ONE template
+ * rather than two: both resolve to head_padded.
+ */
+function sourceCitationUrlTokens(string $citation): array
+{
+    $section = sourceExtractPrimarySectionToken($citation);
+    if ($section === '') return [];
+
+    $tokens = ['section' => $section];
+    $tokens['section_squashed'] = (string)preg_replace('/[^0-9A-Za-z]/', '', $section);
+
+    if (preg_match('/^(\d+)[-.]/', $section, $m)) {
+        $tokens['head_padded'] = str_pad($m[1], 2, '0', STR_PAD_LEFT);
+        $tokens['head'] = $m[1];
+    }
+    if (preg_match('/^(\d+)\.(.+)$/', $section, $m)) {
+        $tokens['chapter'] = $m[1];
+        $tokens['tail_squashed'] = (string)preg_replace('/[^0-9A-Za-z]/', '', $m[2]);
+        $tokens['tail'] = $m[2];
+    }
+    // California keys the code into the URL, so the code name is part of the address.
+    if (preg_match('/\b(civ(?:il)?|corp(?:orations?)?|gov(?:ernment)?|educ?|penal|prob(?:ate)?|veh(?:icle)?)\b/i', $citation, $m)) {
+        $word = strtolower($m[1]);
+        $tokens['code'] = str_starts_with($word, 'civ') ? 'CIV'
+            : (str_starts_with($word, 'corp') ? 'CORP' : strtoupper(substr($word, 0, 4)));
+    }
+
+    $preference = ['section', 'section_squashed', 'tail_squashed', 'tail', 'chapter', 'head_padded', 'head', 'code'];
+    $seen = [];
+    $out = [];
+    foreach ($preference as $name) {
+        $value = (string)($tokens[$name] ?? '');
+        // One-character values match far too much to be safe to substitute.
+        if ($value === '' || strlen($value) < 2 || isset($seen[$value])) continue;
+        $seen[$value] = true;
+        $out[$name] = $value;
+    }
+    return $out;
+}
+
+/**
+ * Learns a URL template from citation/URL pairs a jurisdiction ALREADY has on file.
+ *
+ * The pattern usually does not need researching: a state normally accumulates official links
+ * before it picks up a stray mirror, so the answer is already in rules.json. California had 18
+ * leginfo URLs sitting beside the 7 mirrors the whole time.
+ *
+ * Substitution runs longest value first so a short token cannot eat part of a longer one, and
+ * only the path/query/fragment is rewritten - rewriting the host would turn an accident of
+ * numbering into a different website.
+ *
+ * @param array<int,array{citation:string,url:string}> $pairs
+ * @return array{template:string,support:int,groups:array<string,int>}
+ */
+function sourceInferUrlTemplateFromPairs(array $pairs): array
+{
+    $groups = [];
+    foreach ($pairs as $pair) {
+        $url = trim((string)($pair['url'] ?? ''));
+        $tokens = sourceCitationUrlTokens((string)($pair['citation'] ?? ''));
+        if ($url === '' || empty($tokens)) continue;
+
+        $parsed = parse_url($url);
+        if (!is_array($parsed) || empty($parsed['host'])) continue;
+
+        $prefix = (string)($parsed['scheme'] ?? 'https') . '://' . (string)$parsed['host'];
+        $tail = (string)($parsed['path'] ?? '');
+        if (isset($parsed['query'])) $tail .= '?' . $parsed['query'];
+        if (isset($parsed['fragment'])) $tail .= '#' . $parsed['fragment'];
+
+        uasort($tokens, static fn(string $a, string $b): int => strlen($b) <=> strlen($a));
+
+        $replaced = 0;
+        foreach ($tokens as $name => $value) {
+            if (!str_contains($tail, $value)) continue;
+            $tail = str_replace($value, '{' . $name . '}', $tail);
+            $replaced++;
+        }
+        if ($replaced === 0) continue;
+
+        $template = $prefix . $tail;
+        $groups[$template] = ($groups[$template] ?? 0) + 1;
+    }
+
+    if (empty($groups)) return ['template' => '', 'support' => 0, 'groups' => []];
+
+    arsort($groups);
+    $template = (string)array_key_first($groups);
+    return ['template' => $template, 'support' => (int)$groups[$template], 'groups' => $groups];
+}
+
+/** Fills a learned template for one citation, or '' if the citation lacks a needed piece. */
+function sourceRenderOfficialUrlTemplate(string $template, string $citation): string
+{
+    if (trim($template) === '') return '';
+    $tokens = sourceCitationUrlTokens($citation);
+
+    $url = (string)preg_replace_callback('/\{([a-z_]+)\}/', static function (array $m) use ($tokens): string {
+        return (string)($tokens[$m[1]] ?? "\0");
+    }, $template);
+
+    // A template asked for a piece this citation does not have; guessing would invent a link.
+    if (str_contains($url, "\0")) return '';
+
+    return filter_var($url, FILTER_VALIDATE_URL) ? $url : '';
+}
+
+function sourceInferredUrlPatternsPath(): string
+{
+    $base = systemBase();
+    return $base === '' ? '' : $base . '/official_url_patterns.json';
+}
+
+function loadSourceInferredUrlPatterns(): array
+{
+    $path = sourceInferredUrlPatternsPath();
+    if ($path === '' || !is_file($path)) return [];
+    $data = json_decode((string)@file_get_contents($path), true);
+    return is_array($data) ? $data : [];
+}
+
+function saveSourceInferredUrlPatterns(array $patterns): bool
+{
+    $path = sourceInferredUrlPatternsPath();
+    if ($path === '') return false;
+    return @file_put_contents($path, json_encode($patterns, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) !== false;
+}
+
 /** The official URL for this citation, or '' when this jurisdiction has no known pattern. */
 function sourceOfficialUrlForCitation(string $jKey, string $citation): string
 {
-    $builder = sourceOfficialUrlBuilders()[strtolower(trim($jKey))] ?? null;
-    if (!is_callable($builder)) return '';
+    $jKey = strtolower(trim($jKey));
 
-    $section = sourceExtractPrimarySectionToken($citation);
-    if ($section === '') return '';
+    $builder = sourceOfficialUrlBuilders()[$jKey] ?? null;
+    if (is_callable($builder)) {
+        $section = sourceExtractPrimarySectionToken($citation);
+        if ($section === '') return '';
+        $url = trim((string)$builder($citation, $section));
+        return filter_var($url, FILTER_VALIDATE_URL) ? $url : '';
+    }
 
-    $url = trim((string)$builder($citation, $section));
-    return filter_var($url, FILTER_VALIDATE_URL) ? $url : '';
+    // Hand-written builders win: they were confirmed by a person reading a real section.
+    $template = (string)(loadSourceInferredUrlPatterns()[$jKey]['template'] ?? '');
+    return $template === '' ? '' : sourceRenderOfficialUrlTemplate($template, $citation);
 }
 
 /**

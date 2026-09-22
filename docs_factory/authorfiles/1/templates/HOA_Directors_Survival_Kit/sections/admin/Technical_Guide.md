@@ -1049,6 +1049,22 @@ The mirror is **kept as an alternate**, not discarded. Colorado is why — the s
 
 One finding from the first run is worth recording, because it shows the cost of a mirror is not only provenance. Colorado's § 38-33.3-308 baseline was not the statute: it was a Q&A commentary *about* the statute ("CCIOA mandates that...", "Question 18: Does a member have the right..."). Meeting-notice guidance for Colorado had been resting on a third party's paraphrase. Repointing replaced it with the codified section.
 
+**The need for a new pattern used to be invisible.** `repoint_to_official.php` printed a "no official pattern" count and nothing accumulated it, so a state could collect mirror-backed sources indefinitely with nothing ever saying so. [infer_official_url_pattern.php](../../utilities/infer_official_url_pattern.php) is the watcher: it reports any jurisdiction holding mirror-only sources with no builder entry, which is free and deterministic to compute from data already on disk.
+
+It then answers the question rather than only asking it. **The pattern rarely needs researching** — a state normally gathers official links before it picks up a stray mirror, so the answer is already in its own `rules.json`. The learner reads those citation/URL pairs and recovers the template, and it recovers all three hand-written builders exactly:
+
+| jurisdiction | learned template | support |
+|---|---|---|
+| us/ca | `...?lawCode={code}&sectionNum={section}.` | 18 |
+| us/co | `...crs2024-title-{head_padded}.pdf` | 7 |
+| us/nv | `...NRS-{chapter}.html#NRS{chapter}Sec{tail_squashed}` | 12 |
+
+Three details in `sourceCitationUrlTokens()` carry that result and should not be simplified away. `{code}` exists because California keys the code into the query — without it a Corporations Code cite would be rebuilt as `CIV` and resolve to a real but **wrong** section. `{head_padded}` exists because Colorado files title 7 as `07`, and a learner that treated "38" and "07" as different shapes would report no consistent pattern and send someone to research one that was already on file. And values shorter than two characters are never substituted, because rewriting every stray `7` in a path corrupts the template silently.
+
+A learned pattern is proved before it is kept: one pair is **held out** of the inference, the template rebuilds that citation's URL, and the page must display that section. Validating against an input would be a learner grading its own homework. Nevada shows why the majority vote matters too — 12 stored links carry the section anchor and 9 point at the bare chapter page, and the deep link correctly wins.
+
+Patterns learned this way are recorded in `official_url_patterns.json` with `human_confirmed: false`, and a hand-written builder always outranks one. The verification gates do the reading that a person would otherwise do: a heading, a citation list, or the wrong section cannot pass them (sections 12.11-12.12). Where a jurisdiction has fewer than three official links on file there is nothing to learn from, and the tool says so and points at `jurisdiction_recon.php` rather than inventing a pattern from two examples that agree by coincidence.
+
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 
 Use this checklist for PR review and release readiness. If any item fails, stop and fix before merge.
@@ -1133,6 +1149,8 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 + A jurisdiction added to `sourceOfficialUrlBuilders()` has had ONE real section fetched from the built pattern and READ. A site answering 200 for any section number is not evidence the pattern is right (section 12.13).
 + A new builder returns `''` for any citation it cannot place with confidence — an unmapped code, a missing section token — rather than defaulting to the jurisdiction's commonest code (section 12.13).
 + `repoint_to_official.php` keeps the previous URL as an alternate and rebaselines every source it moves; a repoint that skips either step trades a readable link for a worse one, or reports its own repair as a change in the law (sections 12.10, 12.13).
++ An inferred URL pattern is accepted only after a HELD-OUT pair rebuilds and verifies, and is recorded with `human_confirmed: false`. Validating on a pair used to build the template proves nothing (section 12.13).
++ Any change to `sourceCitationUrlTokens()` preserves `{code}`, `{head_padded}` and the two-character minimum, and is checked against the three known templates the learner must still recover (section 12.13).
 + A finding whose only repair depends on regime confirmation is deferred out of the counted "problems" list only after a real search has already been attempted for that jurisdiction, never merely because confirmation has not been tried yet (section 12.7).
 + Any new `setInterval` progress poll checks a stop flag immediately after its own `await`, not only via `clearInterval()`, before writing to the DOM (section 12.8).
 + A change to how a site is READ (a new endpoint, a corrected extractor) is followed by `rebaseline_after_fetcher_change.php`, so stored passages are re-recorded rather than reported as statutory amendments nobody made (section 12.10).

@@ -124,6 +124,13 @@ Background and findings: [Technical Guide, Chapter 11](Technical_Guide.md). All 
   + Run after adding a jurisdiction to `sourceOfficialUrlBuilders()`, and occasionally as a sweep. Discovery prefers official hosts, but only among pages a search returned, so a mirror is admitted whenever it was the only result — 14 of 253 sources estate-wide on 2026-09-21.
   + Never installs an unread link: the official page must display the cited section before the swap. The previous URL is kept as an alternate, because Colorado's official text is a whole-title PDF and a director clicking through still wants the readable page.
   + Rebaselines every source it moves, so its own repair is not reported as a change in the law. No follow-up run is needed.
+* Find jurisdictions needing an official-URL pattern, and learn it from their own stored links (free; dry run by default):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/infer_official_url_pattern.php [--jurisdictions=us/tx] [--apply]
+  + Run when adding a jurisdiction, and periodically. Answers a question nothing else asks: which states hold mirror-only sources with no way to build the official address.
+  + Usually needs no research. A state gathers official links before it picks up a stray mirror, so the pattern is already in its own rules.json — us/ca had 18 leginfo URLs beside 7 mirrors.
+  + Proves the pattern before keeping it: one pair is held out, rebuilt, and the page must display that section. Recorded with `human_confirmed: false`; a hand-written builder always wins.
+  + Fewer than three official links on file means there is nothing to learn from. It says so and points at jurisdiction_recon.php rather than guessing from two coincidences.
+  + Follow with repoint_to_official.php to move the stranded sources.
 * Health-check a jurisdiction's regime claims against live statute text (run any time; detects law changes):
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/regime_registry.php --health [--jurisdictions=us/or]
   + Re-fetches each claim's cited authority and confirms the supporting quote still appears. Exits non-zero if any quote has gone missing.
