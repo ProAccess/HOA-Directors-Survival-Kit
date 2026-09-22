@@ -56,8 +56,14 @@ $learned = 0;
 $needed = 0;
 
 foreach ($keys as $jKey) {
-    $sources = (array)(loadRulesJson($jKey, $layer)['sources'] ?? []);
+    $rules = loadRulesJson($jKey, $layer);
+    $sources = (array)($rules['sources'] ?? []);
     if (empty($sources)) continue;
+
+    // Gated jurisdictions are on a mirror because their official host cannot be verified.
+    // Reporting them as "needing a pattern" every run would be a standing chore for a
+    // decision already made.
+    if (jurisdictionAuthorityPreference($jKey, $rules) === 'secondary_only') continue;
 
     $mirrors = [];
     $officialPairs = [];

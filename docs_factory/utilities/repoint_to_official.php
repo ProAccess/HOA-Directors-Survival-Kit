@@ -57,6 +57,14 @@ foreach ($jurisdictions as $jKey) {
     $sources = (array)($rules['sources'] ?? []);
     $moved = 0;
 
+    // A gated jurisdiction sits on a mirror deliberately: its official host cannot be
+    // verified at all. Discovery honours that gate, so repair must too, or this utility
+    // quietly undoes a recorded decision.
+    if (jurisdictionAuthorityPreference($jKey, $rules) === 'secondary_only') {
+        printf("\n%s\n  gated to non-official sources on purpose - skipped\n", $jKey);
+        continue;
+    }
+
     printf("\n%s\n", $jKey);
     foreach ($sources as $i => $source) {
         if (!is_array($source)) continue;
