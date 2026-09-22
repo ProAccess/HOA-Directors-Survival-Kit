@@ -1,18 +1,60 @@
 {
-    "generated_on": "2026-09-13T16:27:27-07:00",
+    "generated_on": "2026-09-22T10:26:40-07:00",
     "generator": "docs_factory/utilities/jurisdiction_recon.php",
     "jurisdictions": [
         {
             "jurisdiction": "us/ak",
-            "sources": 2,
+            "sources": 14,
+            "distinct_urls": 11,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "official_first",
+                "search_domains": []
+            },
+            "representative_url": "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf",
+            "page_bytes": 7714,
+            "page_shape": "no_statute_prose",
+            "section_excerpt_works": "yes",
+            "section_symbol_required": "no",
+            "short_titles_found": [],
+            "needs_ai": [
+                "could not confirm act names from this site (no_statute_prose)"
+            ],
+            "long_sentences": 3
+        },
+        {
+            "jurisdiction": "us/al",
+            "sources": 16,
+            "distinct_urls": 16,
+            "registry_entry": true,
+            "gate": {
+                "authority_preference": "official_first",
+                "search_domains": []
+            },
+            "representative_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-12",
+            "page_bytes": 27522,
+            "page_shape": "no_statute_prose",
+            "section_excerpt_works": "yes",
+            "section_symbol_required": "no",
+            "short_titles_found": [
+                "35-20-1: known and may be cited as the Alabama Homeowners’ Association Act.",
+                "35-8A-101: known and may be cited as the “Alabama Uniform Condominium Act of 1991.",
+                "35-8-1: shall be known as the “Condominium Ownership Act."
+            ],
+            "needs_ai": [],
+            "long_sentences": 3
+        },
+        {
+            "jurisdiction": "us/ar",
+            "sources": 3,
             "distinct_urls": 2,
             "registry_entry": true,
             "gate": {
                 "authority_preference": "official_first",
                 "search_domains": []
             },
-            "representative_url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
-            "page_bytes": 4331,
+            "representative_url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
+            "page_bytes": 5008,
             "page_shape": "no_statute_prose",
             "section_excerpt_works": "no",
             "section_symbol_required": "no",
@@ -20,28 +62,6 @@
             "needs_ai": [
                 "could not confirm act names from this site (no_statute_prose)"
             ],
-            "long_sentences": 5
-        },
-        {
-            "jurisdiction": "us/al",
-            "sources": 14,
-            "distinct_urls": 5,
-            "registry_entry": true,
-            "gate": {
-                "authority_preference": "official_first",
-                "search_domains": []
-            },
-            "representative_url": "https://alison.legislature.state.al.us/code-of-alabama",
-            "page_bytes": 27452,
-            "page_shape": "no_statute_prose",
-            "section_excerpt_works": "yes",
-            "section_symbol_required": "yes",
-            "short_titles_found": [
-                "35-20-1: known and may be cited as the Alabama Homeowners’ Association Act.",
-                "35-8A-101: known and may be cited as the “Alabama Uniform Condominium Act of 1991.",
-                "35-8-1: shall be known as the “Condominium Ownership Act."
-            ],
-            "needs_ai": [],
             "long_sentences": 3
         },
         {
@@ -66,9 +86,9 @@
         },
         {
             "jurisdiction": "us/ca",
-            "sources": 44,
-            "distinct_urls": 42,
-            "registry_entry": false,
+            "sources": 28,
+            "distinct_urls": 26,
+            "registry_entry": true,
             "gate": {
                 "authority_preference": "official_first",
                 "search_domains": []
@@ -77,18 +97,17 @@
             "page_bytes": 4252,
             "page_shape": "no_statute_prose",
             "section_excerpt_works": "yes",
-            "section_symbol_required": "not_applicable_in_stored_citations",
+            "section_symbol_required": "no",
             "short_titles_found": [],
             "needs_ai": [
-                "could not confirm act names from this site (no_statute_prose)",
-                "no registry entry; regimes must be bootstrapped"
+                "could not confirm act names from this site (no_statute_prose)"
             ],
             "long_sentences": 1
         },
         {
             "jurisdiction": "us/co",
             "sources": 9,
-            "distinct_urls": 7,
+            "distinct_urls": 4,
             "registry_entry": true,
             "gate": {
                 "authority_preference": "secondary_only",
@@ -96,16 +115,16 @@
                     "colorado.public.law"
                 ]
             },
-            "representative_url": "https://colorado.public.law/statutes/crs_38-33.3-302",
-            "page_bytes": 13613,
-            "page_shape": "inconclusive",
+            "representative_url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
+            "page_bytes": 5956,
+            "page_shape": "no_statute_prose",
             "section_excerpt_works": "yes",
             "section_symbol_required": "no",
-            "short_titles_found": [],
-            "needs_ai": [
-                "could not confirm act names from this site (inconclusive)"
+            "short_titles_found": [
+                "38-33-101: known and may be cited as the \"Condominium Ownership Act\"."
             ],
-            "long_sentences": 21
+            "needs_ai": [],
+            "long_sentences": 2
         },
         {
             "jurisdiction": "us/fl",
@@ -139,7 +158,7 @@
             "representative_url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F ",
             "page_bytes": 1565,
             "page_shape": "no_statute_prose",
-            "section_excerpt_works": "yes",
+            "section_excerpt_works": "no",
             "section_symbol_required": "no",
             "short_titles_found": [],
             "needs_ai": [
@@ -149,14 +168,14 @@
         },
         {
             "jurisdiction": "us/nv",
-            "sources": 46,
-            "distinct_urls": 24,
+            "sources": 35,
+            "distinct_urls": 22,
             "registry_entry": true,
             "gate": {
                 "authority_preference": "official_first",
                 "search_domains": []
             },
-            "representative_url": "https://www.leg.state.nv.us/NRS/NRS-116.html ",
+            "representative_url": "https://www.leg.state.nv.us/NRS/NRS-116.html",
             "page_bytes": 527939,
             "page_shape": "statute_text",
             "section_excerpt_works": "yes",
@@ -201,7 +220,7 @@
             "representative_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm ",
             "page_bytes": 187901,
             "page_shape": "statute_text",
-            "section_excerpt_works": "no",
+            "section_excerpt_works": "yes",
             "section_symbol_required": "no",
             "short_titles_found": [],
             "needs_ai": [
@@ -211,8 +230,8 @@
         },
         {
             "jurisdiction": "us/ut",
-            "sources": 1,
-            "distinct_urls": 1,
+            "sources": 17,
+            "distinct_urls": 9,
             "registry_entry": true,
             "gate": {
                 "authority_preference": "official_first",
