@@ -47,6 +47,8 @@
             "admission_rejected_by": "",
             "admission_restored_at": "",
             "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
             "consolidated_citations": [
                 "NRS \u00a7\u00a7 116.3103, 116.31031, 116.31034, 116.4117",
                 "NRS \u00a7\u00a7 116.3103, 116.31085"
@@ -89,6 +91,8 @@
             "admission_rejected_by": "",
             "admission_restored_at": "",
             "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
             "consolidated_citations": [
                 "NRS \u00a7\u00a7 116.3115, 116.31151, 116.31152, 116.4109",
                 "Nev. Rev. Stat. \u00a7\u00a7 116.3115 (Assessments for common expenses) and 116.31151 (Annual distribution of operating and reserve budgets; ratification of budget), Uniform Common-Interest Ownership Act, NRS Chapter 116"
@@ -134,6 +138,8 @@
             "admission_rejected_by": "",
             "admission_restored_at": "",
             "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
             "consolidated_citations": [
                 "NRS \u00a7\u00a7 116.31151, 116.4109, 116.4117",
                 "NRS \u00a7\u00a7 116.31151, 116.31152, 116.3115"
@@ -177,7 +183,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "NRS \u00a7\u00a7 116.31031, 116.4117, 116.31184",
@@ -215,6 +226,8 @@
             "admission_rejected_by": "",
             "admission_restored_at": "",
             "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
             "consolidated_citations": [
                 "NRS \u00a7\u00a7 116.31031, 116.4117, 116.31184",
                 "NRS \u00a7\u00a7 116.31031, 116.4117"
@@ -258,7 +271,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 116.3115 (Assessments for common expenses; installments; liability of units' owners), and Nev. Rev. Stat. \u00a7 116.31151 (Annual distribution of operating and reserve budgets or summaries; ratification by units' owners), Nevada Uniform Common-Interest Ownership Act, NRS ch. 116",
@@ -292,7 +310,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 116.3101 (Uniform Common-Interest Ownership Act \u2014 Organization of unit-owners' association)",
@@ -325,7 +348,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. ch. 116 (Common-Interest Ownership Act), esp. NRS 116.1104 (provisions of chapter may not be varied by agreement), NRS 116.1206 (provisions of governing documents in violation of chapter deemed to conform by operation of law), NRS 116.3102 (association powers, subject to the declaration), and NRS 116.31065 (association rules must be consistent with the governing documents)",
@@ -359,6 +387,8 @@
             "admission_rejected_by": "",
             "admission_restored_at": "",
             "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
             "consolidated_citations": [
                 "Nev. Rev. Stat. ch. 116 (Common-Interest Ownership Act), esp. NRS 116.1104 (provisions of chapter may not be varied by agreement), NRS 116.1206 (provisions of governing documents in violation of chapter deemed to conform by operation of law), NRS 116.3102 (association powers, subject to the declaration), and NRS 116.31065 (association rules must be consistent with the governing documents)",
                 "Nev. Rev. Stat. ch. 116 (Common-Interest Ownership Act), esp. NRS 116.1104 (provisions of chapter may not be varied by agreement), NRS 116.1206 (provisions of declaration, bylaws or other governing documents that violate the chapter are deemed to conform by operation of law), and NRS 116.31065 (rules must be consistent with the declaration, bylaws and other governing documents)",
@@ -405,7 +435,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 116.31034 (Election of members of executive board; secret written ballots mailed to each unit's owner with two envelopes; return, counting and retention of ballots)",
@@ -440,7 +475,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 116.3109 (Quorum), with related election procedures at Nev. Rev. Stat. \u00a7 116.31034 (Election of members of executive board) and \u00a7 116.311 (Voting; proxies and absentee ballots), Nevada Uniform Common-Interest Ownership Act, NRS Chapter 116",
@@ -504,7 +544,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7\u00a7 38.300\u201338.360 (Mediation and Arbitration of Certain Claims Relating to Residential Property), particularly NRS 38.310 (prerequisite to civil action) and NRS 38.320 (written claim submitted to the Real Estate Division)",
@@ -537,7 +582,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 116.31031 (Power of units' owners' association to impose fines and other sanctions for violations of governing documents); see also Nev. Rev. Stat. \u00a7 116.31085 (right to attend and speak at hearings held in executive session)",
@@ -571,7 +621,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 116.31175 (Maintenance and availability of books, records and other papers of association; disclosure required), together with Nev. Rev. Stat. \u00a7 116.31151 (annual distribution of operating and reserve budget summaries) and Nev. Rev. Stat. \u00a7 116.31083\u2013.31084 (executive board meeting notice and disclosure of financial interests)",
@@ -603,7 +658,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7\u00a7 116.3115 (Assessments for common expenses) and 116.31151 (Annual distribution of operating and reserve budgets; ratification of budget), Nevada Uniform Common-Interest Ownership Act, NRS ch. 116",
@@ -636,7 +696,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 116.2103 (Construction and validity of declaration and bylaws) (\"In the event of a conflict between the provisions of the declaration and the bylaws, the declaration prevails except to the extent the declaration is inconsistent with this chapter.\"); see also Nev. Rev. Stat. \u00a7\u00a7 116.1104 (provisions of chapter may not be varied by agreement), 116.1206 (provisions in conflict with chapter deemed conformed), 116.31065 (rules must be reasonable and consistent with governing documents)",
@@ -668,7 +733,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7\u00a7 116.3101\u2013116.3102 (Nevada Common-Interest Ownership Act) (organization of unit-owners' association as a corporation, association, LLC, or partnership; enumerated association powers including adopting/enforcing rules, levying assessments, imposing fines, and regulating common elements); see also NRS 116.31031 (fines), NRS 116.31083 (open meetings), NRS 116.31175 (books and records)",
@@ -700,7 +770,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 116.1206 (provisions of governing documents that violate NRS Chapter 116 are deemed to conform by operation of law); see also Nev. Rev. Stat. \u00a7\u00a7 116.1104, 116.31065",
@@ -732,7 +807,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 116.3102 (Powers of unit-owners' association); see also Nev. Rev. Stat. \u00a7 116.3101 (Organization of unit-owners' association) and \u00a7 116.31035 (Publications: political and legislative activities)",
@@ -764,7 +844,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7\u00a7 116.3101\u2013116.3102 (organization and powers of unit-owners' association)",
@@ -796,7 +881,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7\u00a7 116.31175 and 116.31151 (Nevada Uniform Common-Interest Ownership Act)",
@@ -828,7 +918,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 116.31152 \u2014 Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division; use of money credited against residential construction tax for upkeep of park facilities and related improvements identified in study",
@@ -888,7 +983,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 116.31152 \u2014 Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division; use of money credited against residential construction tax for upkeep of park facilities and related improvements identified in study.",
@@ -948,7 +1048,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 82.221",
@@ -1008,7 +1113,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 82.221",
@@ -1068,7 +1178,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 116.31083",
@@ -1129,6 +1244,8 @@
             "admission_rejected_by": "",
             "admission_restored_at": "",
             "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
             "consolidated_citations": [
                 "Nev. Rev. Stat. \u00a7 116.31083",
                 "NRS 116.31083"
@@ -1197,7 +1314,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nevada Revised Statutes \u00a7 116.3103 \u2014 Power of executive board to act on behalf of association; members and officers are fiduciaries; duty of care; application of business-judgment rule and conflict of interest rules; limitations on power",
@@ -1257,7 +1379,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nevada Revised Statutes \u00a7 116.31152 \u2014 Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
@@ -1317,7 +1444,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Nev. Rev. Stat. \u00a7 116.2111 (NRS Chapter 116 \u2014 Common-Interest Ownership (Uniform Act))",
@@ -1379,7 +1511,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "NRS 82.221 - Directors and officers: Exercise of powers and performance of duties; personal liability",
@@ -1439,7 +1576,12 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "NRS 116.31152 - Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
@@ -1500,6 +1642,8 @@
             "admission_rejected_by": "",
             "admission_restored_at": "",
             "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
             "consolidated_citations": [
                 "NRS 116.31152 - Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
                 "Nevada Revised Statutes \u00a7 116.31152"
@@ -1568,13 +1712,18 @@
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
-            "admission_restored_reason": ""
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "NRS 116.31152 - Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
-            "url": "https://nevada.public.law/statutes/nrs_116.31152",
+            "url": "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec31152|https://nevada.public.law/statutes/nrs_116.31152",
             "last_verified": "2026-09-21T13:36:21-07:00",
-            "last_change_check": "2026-09-21T13:36:21-07:00",
+            "last_change_check": "2026-09-21T20:01:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "eb6aa2c40dbd3c8343fac9c300656e705e2994718a32f28ce86d31595a2bf605",
             "notes": "The statute requires reserve studies at least once every 5 years (not three years as suggested in the query). The statute governs mandatory reserve study frequency and qualifications of persons conducting the study. Scope and contents requirements are addressed in the same section.",
@@ -1596,9 +1745,9 @@
                     "governs_topic": "",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-21T12:37:19-07:00",
+                        "verified_at": "2026-09-21T20:01:16-07:00",
                         "verified_url": "https://nevada.public.law/statutes/nrs_116.31152",
-                        "content_hash": "eb6aa2c40dbd3c8343fac9c300656e705e2994718a32f28ce86d31595a2bf605",
+                        "content_hash": "cdcdacf8bf57044aa7c66ef85d1ff3f82af71a03d548ee2c97f730910c538ce8",
                         "method": "page_screening",
                         "authority_tier": "secondary",
                         "citation_claimed": "NRS 116.31152 - Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
@@ -1608,27 +1757,23 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3998,
-                        "excerpt_opening": "NRS 116.31152 Study of reserves duties of executive board regarding study qualifications of person who conducts study contents of study submission of summary of study to Division use of money credited against residential construction tax for upkeep of park facilities and related improvements identified in study. 1.The executive board shall: (a)At least once every 5 years, cause to be conducted a s",
-                        "last_change_check": "2026-09-21T13:36:00-07:00"
+                        "excerpt_opening": "NRS 116.31152 Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division; use of money credited against residential construction tax for upkeep of park facilities and related improvements identified in study. 1. The executive board shall: (a) At least once every 5 years, cause to be conduc",
+                        "last_change_check": "2026-09-21T20:01:16-07:00",
+                        "baseline_accepted_from": "eb6aa2c40dbd3c8343fac9c300656e705e2994718a32f28ce86d31595a2bf605"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T13:36:00-07:00",
-            "link_content_hash": "eb6aa2c40dbd3c8343fac9c300656e705e2994718a32f28ce86d31595a2bf605",
-            "link_url_status": {
-                "https://nevada.public.law/statutes/nrs_116.31152": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T13:36:01-07:00"
-                }
-            },
+            "link_checked_at": "2026-09-21T20:01:16-07:00",
+            "link_content_hash": "cdcdacf8bf57044aa7c66ef85d1ff3f82af71a03d548ee2c97f730910c538ce8",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
             "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:01:16-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
             "consolidated_citations": [
                 "NRS 116.31152 - Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division",
                 "Nevada Revised Statutes \u00a7 116.31152 - Study of reserves; duties of executive board regarding study; qualifications of person who conducts study; contents of study; submission of summary of study to Division"
@@ -1637,7 +1782,19 @@
                 "The statute requires reserve studies at least once every 5 years (not three years as suggested in the query). The statute governs mandatory reserve study frequency and qualifications of persons conducting the study. Scope and contents requirements are addressed in the same section.",
                 "The statute requires executive boards to conduct a study of reserves at least once every 5 years to determine reserves needed to repair, replace, and restore major components of common elements. Studies must be conducted by a person holding a permit issued under chapter 116A of NRS, except in counties with populations less than 55,000 where communities have 20 or fewer units. The board must annually review the study results and adjust funding plans as necessary."
             ],
-            "consolidated_at": "2026-09-21T13:38:51-07:00"
+            "consolidated_at": "2026-09-21T13:38:51-07:00",
+            "link_url_status": {
+                "https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec31152": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T20:01:16-07:00"
+                },
+                "https://nevada.public.law/statutes/nrs_116.31152": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T20:01:16-07:00"
+                }
+            }
         }
     ],
     "topic_status": {

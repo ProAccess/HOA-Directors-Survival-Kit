@@ -69,6 +69,22 @@ substance, the shortest real statute 23) and the rule that the boilerplate
 patterns stay case-sensitive: matching "notice" loosely deleted the operative
 text of five sound sources.
 
+**`citation_list_test.php`** — that the text on a verified page is law, not a
+reference to it. The heading-only rule proves a page carries *some* text; a
+footnote block is long and wordy, so it clears that bar. Arkansas's proof was a
+2009 guide's endnotes — forty citations in a row — standing as authority for
+three fiduciary subjects. Pins both measured signals and the rule that **both**
+are required: citation density alone flags a short statute that points elsewhere,
+and prose share alone flags a densely cross-referencing quorum section.
+
+**`official_url_builder_test.php`** — that the official publisher's URL can be
+built from the citation alone. Ranking candidates official-first only works on
+pages a search returned; 13 sources sat on `public.law` mirrors whose official
+equivalents verified first try. Pins the three publisher patterns and, more
+importantly, that a builder **refuses rather than guesses** — an unmapped
+California code is not built as `CIV`, and a jurisdiction with no entry builds
+nothing.
+
 **`source_field_whitelist_test.php`** — that a saved field can be read back.
 `loadRulesJsonFromBase()` rebuilds each source from a fixed list; anything written
 but not on it is discarded on the next read and deleted on the next save, while

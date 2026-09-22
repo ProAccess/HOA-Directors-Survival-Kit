@@ -4878,61 +4878,6 @@
                     "attempt": 1,
                     "ok": true,
                     "truncated": false,
-                    "base_len": 526,
-                    "output_tokens": 3422,
-                    "tokens_per_base_char": 6.5057,
-                    "duration_ms": 39816,
-                    "at": "2026-09-20T14:55:50-07:00"
-                },
-                {
-                    "flow": "source_search",
-                    "attempt": 1,
-                    "ok": true,
-                    "truncated": false,
-                    "base_len": 613,
-                    "output_tokens": 689,
-                    "tokens_per_base_char": 1.12398,
-                    "duration_ms": 10129,
-                    "at": "2026-09-20T14:56:03-07:00"
-                },
-                {
-                    "flow": "source_search",
-                    "attempt": 1,
-                    "ok": false,
-                    "truncated": true,
-                    "base_len": 560,
-                    "output_tokens": 4327,
-                    "tokens_per_base_char": 7.72679,
-                    "duration_ms": 49029,
-                    "at": "2026-09-20T14:56:53-07:00"
-                },
-                {
-                    "flow": "source_search",
-                    "attempt": 1,
-                    "ok": true,
-                    "truncated": false,
-                    "base_len": 600,
-                    "output_tokens": 1416,
-                    "tokens_per_base_char": 2.36,
-                    "duration_ms": 19307,
-                    "at": "2026-09-20T14:57:13-07:00"
-                },
-                {
-                    "flow": "source_search",
-                    "attempt": 1,
-                    "ok": true,
-                    "truncated": false,
-                    "base_len": 615,
-                    "output_tokens": 1089,
-                    "tokens_per_base_char": 1.77073,
-                    "duration_ms": 14636,
-                    "at": "2026-09-20T14:57:34-07:00"
-                },
-                {
-                    "flow": "source_search",
-                    "attempt": 1,
-                    "ok": true,
-                    "truncated": false,
                     "base_len": 621,
                     "output_tokens": 639,
                     "tokens_per_base_char": 1.02899,
@@ -5532,6 +5477,61 @@
                     "tokens_per_base_char": 2.66667,
                     "duration_ms": 16234,
                     "at": "2026-09-20T19:20:45-07:00"
+                },
+                {
+                    "flow": "source_search",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 269,
+                    "output_tokens": 1299,
+                    "tokens_per_base_char": 4.829,
+                    "duration_ms": 16371,
+                    "at": "2026-09-21T20:10:06-07:00"
+                },
+                {
+                    "flow": "source_search",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 443,
+                    "output_tokens": 1768,
+                    "tokens_per_base_char": 3.99097,
+                    "duration_ms": 23268,
+                    "at": "2026-09-21T20:10:29-07:00"
+                },
+                {
+                    "flow": "source_search",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 413,
+                    "output_tokens": 2360,
+                    "tokens_per_base_char": 5.71429,
+                    "duration_ms": 27837,
+                    "at": "2026-09-21T20:10:58-07:00"
+                },
+                {
+                    "flow": "source_search",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 482,
+                    "output_tokens": 846,
+                    "tokens_per_base_char": 1.75519,
+                    "duration_ms": 13458,
+                    "at": "2026-09-21T20:11:11-07:00"
+                },
+                {
+                    "flow": "source_search",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 444,
+                    "output_tokens": 1089,
+                    "tokens_per_base_char": 2.4527,
+                    "duration_ms": 13912,
+                    "at": "2026-09-21T20:11:25-07:00"
                 }
             ]
         },

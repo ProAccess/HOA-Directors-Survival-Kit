@@ -1022,6 +1022,33 @@ Like `heading_only`, this verdict is **not** condemning and ranks just below `ok
 
 One thing this rule deliberately does not do is judge *what kind* of document was read. Arkansas's third source stored a court opinion — real prose, correctly not flagged here — which is a separate question from whether a passage is law at all.
 
+### 12.13 Preferring Official Sources Only Works On Sources The Search Returned
+
+Discovery has ranked candidates official-host-first for some time, and the ranking is correct: `sourceDiscoveryEvaluate...` orders every candidate by `sourceDiscoveryIsLikelyOfficialHost()` before trying any, and records the admitted tier as `official` or `secondary`. What the ranking cannot do is prefer a page nobody found. When a web search returned only a mirror, the mirror was ranked first *because it was the only candidate*, verified perfectly well, and was admitted.
+
+Measured 2026-09-21: 14 of 253 screening-`ok` sources carried no official URL at all.
+
+| host | sources |
+|---|---|
+| california.public.law | 7 |
+| colorado.public.law | 5 |
+| case-law.vlex.com | 1 |
+| nevada.public.law | 1 |
+
+This is not a statement about those states. California had 18 sources on leginfo and 3 on senate.ca.gov at the same time; Nevada had 34 official and one stray. The gap was supply, not judgment — every one of the 13 mirror URLs had an official equivalent that resolved and verified on the first attempt.
+
+`sourceOfficialUrlForCitation()` closes it by **constructing** the publisher's URL from the citation rather than waiting for a search to surface it, and discovery tries that ahead of every returned candidate. Two properties are load-bearing.
+
+**A builder refuses rather than guesses.** Each returns `''` when it cannot be confident: an unmapped California code (Gov, Bus & Prof) is not built as `CIV`, a Nevada citation with no NRS marker is not built at all, and a jurisdiction with no entry produces nothing and falls back to ordinary ranking. Every URL a builder returns is a claim about where a state publishes its law.
+
+**A built URL is a proposal, not proof.** It enters as one more candidate and still has to pass `verifyCandidateContainsSection()`. The builder proposes; the gate disposes. Nothing here can admit a source the normal gates would have refused.
+
+Repair of what was already stored is [repoint_to_official.php](../../utilities/repoint_to_official.php), dry-run by default. Two of its choices are deliberate:
+
+The mirror is **kept as an alternate**, not discarded. Colorado is why — the state publishes whole titles as PDF, so its official link is authoritative but far worse to read than a mirror's section page, and a director clicking through deserves both. And the utility **rebaselines what it moves**, because changing where a passage is read from makes the stored proof differ, which change detection would otherwise report as an amendment nobody made (section 12.10). Repointing without rebaselining manufactures a review queue out of its own repair.
+
+One finding from the first run is worth recording, because it shows the cost of a mirror is not only provenance. Colorado's § 38-33.3-308 baseline was not the statute: it was a Q&A commentary *about* the statute ("CCIOA mandates that...", "Question 18: Does a member have the right..."). Meeting-notice guidance for Colorado had been resting on a third party's paraphrase. Repointing replaced it with the codified section.
+
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 
 Use this checklist for PR review and release readiness. If any item fails, stop and fix before merge.
@@ -1103,6 +1130,9 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 + A host added to `sourceContentFetchers()` has been confirmed to return OPERATIVE TEXT, not a heading or metadata record. Fetch one real section and read it; a citation-keyed endpoint that answers every request is not evidence it answers with law (section 12.11).
 + Any change to `excerptLooksHeadingOnly()` keeps its boilerplate patterns case-sensitive and site-anchored, and is followed by a read-only re-screen of the estate showing no source losing its `ok` (section 12.11).
 + Any change to `excerptLooksLikeCitationList()` keeps BOTH signals required and re-measures them against the stored passages, since either one alone flags sound law (section 12.12).
++ A jurisdiction added to `sourceOfficialUrlBuilders()` has had ONE real section fetched from the built pattern and READ. A site answering 200 for any section number is not evidence the pattern is right (section 12.13).
++ A new builder returns `''` for any citation it cannot place with confidence — an unmapped code, a missing section token — rather than defaulting to the jurisdiction's commonest code (section 12.13).
++ `repoint_to_official.php` keeps the previous URL as an alternate and rebaselines every source it moves; a repoint that skips either step trades a readable link for a worse one, or reports its own repair as a change in the law (sections 12.10, 12.13).
 + A finding whose only repair depends on regime confirmation is deferred out of the counted "problems" list only after a real search has already been attempted for that jurisdiction, never merely because confirmation has not been tried yet (section 12.7).
 + Any new `setInterval` progress poll checks a stop flag immediately after its own `await`, not only via `clearInterval()`, before writing to the DOM (section 12.8).
 + A change to how a site is READ (a new endpoint, a corrected extractor) is followed by `rebaseline_after_fetcher_change.php`, so stored passages are re-recorded rather than reported as statutory amendments nobody made (section 12.10).

@@ -109,15 +109,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "4a5d9c47302af46be3f8ffefd113dc07b1b8ebee7934cad1d48390caab3b8947",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
-            "admission_rejected_at": "2026-09-17T12:29:30-07:00",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4765": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:09:57-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
+            "admission_rejected_at": "2026-09-17T12:29:30-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5600",
@@ -166,15 +174,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "cfd3ab4b06a64aae21410fedd15493eb9f1eb708e2fa49d78633f1a17926c324",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5600.": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:09:58-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5605",
@@ -222,15 +238,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "1eaf4b98fa9e0a88840ff9659fe1c1949e5e4f133e6ee5acbefee5dc6bc8da34",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5605.&lawCode=CIV": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:09:59-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5605",
@@ -278,15 +302,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "579bb703109d4743b4ac12ff179a67f6d64d495aa008c697e17bf289693af86f",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:09-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4800",
@@ -334,15 +366,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "59abebb4c4fc19607dd463c7f01424d6ea539b72a31b80bcb28d921841edac81",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4800.": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:10-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civil Code \u00a7 4205",
@@ -390,15 +430,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "d62bd3b6fbd7fb25ebcb2c4dc36d3f63ea6c891000ddebd7ebce328882feee5e",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4205.": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:11-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civil Code \u00a7 5855",
@@ -474,21 +522,29 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "7977ed9541e13730db96c1937c25634a9e2f294d20aedd348886d46f51467aef",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5855": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:11-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5300",
-            "url": "https://california.public.law/codes/civil_code_section_5300",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5300.|https://california.public.law/codes/civil_code_section_5300",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-21T14:09:27-07:00",
+            "last_change_check": "2026-09-21T20:00:47-07:00",
             "last_verified_method": "ai",
             "content_hash": "2710bb74b8d95d84e89ab6a23a0de98b7a60d157afe5deda1ddcc37f94e353dd",
             "notes": "Civil Code \u00a75300 requires an association to distribute an 'annual budget report' to all members 30 to 90 days before the end of its fiscal year, containing a pro forma operating budget, insurance summary, and reserve summary. This is the core general disclosure provision in California's Davis-Stirling Act, but it is only part of a broader disclosure scheme: the companion Annual Policy Statement (Civ. Code \u00a75310) covers notice/communication and dispute-resolution policy disclosures, \u00a75305 covers CPA review of financial statements over $75,000 income, \u00a75565/\u00a75570 cover reserve study and funding disclosure details, and \u00a74525 (not requested here) covers resale disclosures. Because the topic explicitly asks about the general umbrella of required disclosures (annual, assessment-related, member-requested, etc.) rather than one narrow sub-topic, \u00a75300 is reported as the single most directly applicable section, though it does not by itself cover every sub-element (e.g., member-requested record inspections are governed separately by Civ. Code \u00a7\u00a75200-5240).",
@@ -512,7 +568,7 @@
                     "governs_topic": "partial",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-13T19:41:40-07:00",
+                        "verified_at": "2026-09-21T20:00:47-07:00",
                         "verified_url": "https://california.public.law/codes/civil_code_section_5300",
                         "method": "section_containment",
                         "authority_tier": "secondary",
@@ -523,8 +579,10 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3987,
-                        "excerpt_opening": "\u00a7 5300 Civil Code section 5300 (a)Notwithstanding a contrary provision in the governing documents, an association shall distribute an annual budget report 30 to 90 days before the end of its fiscal year. (b)Unless the governing documents impose more stringent standards, the annual budget report shall include all of the following information: (1)A pro forma operating budget, showing the estimated r",
-                        "last_change_check": "2026-09-21T14:09:27-07:00"
+                        "excerpt_opening": "5300. (a) Notwithstanding a contrary provision in the governing documents, an association shall distribute an annual budget report 30 to 90 days before the end of its fiscal year.(b) Unless the governing documents impose more stringent standards, the annual budget report shall include all of the following information:(1) A pro forma operating budget, showing the estimated revenue and expenses on a",
+                        "last_change_check": "2026-09-21T20:00:47-07:00",
+                        "content_hash": "d3b349188bf195b5250c0cfa2fe6ca931c8ed2729da5b4f25499c287dbe15c1b",
+                        "baseline_accepted_from": "2710bb74b8d95d84e89ab6a23a0de98b7a60d157afe5deda1ddcc37f94e353dd"
                     }
                 },
                 "reserves/disclosures": {
@@ -538,7 +596,7 @@
                     "governs_topic": "yes",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-13T19:45:50-07:00",
+                        "verified_at": "2026-09-21T20:00:47-07:00",
                         "verified_url": "https://california.public.law/codes/civil_code_section_5300",
                         "method": "section_containment",
                         "authority_tier": "secondary",
@@ -549,30 +607,45 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3987,
-                        "excerpt_opening": "\u00a7 5300 Civil Code section 5300 (a)Notwithstanding a contrary provision in the governing documents, an association shall distribute an annual budget report 30 to 90 days before the end of its fiscal year. (b)Unless the governing documents impose more stringent standards, the annual budget report shall include all of the following information: (1)A pro forma operating budget, showing the estimated r",
-                        "last_change_check": "2026-09-21T14:09:27-07:00"
+                        "excerpt_opening": "5300. (a) Notwithstanding a contrary provision in the governing documents, an association shall distribute an annual budget report 30 to 90 days before the end of its fiscal year.(b) Unless the governing documents impose more stringent standards, the annual budget report shall include all of the following information:(1) A pro forma operating budget, showing the estimated revenue and expenses on a",
+                        "last_change_check": "2026-09-21T20:00:47-07:00",
+                        "content_hash": "d3b349188bf195b5250c0cfa2fe6ca931c8ed2729da5b4f25499c287dbe15c1b",
+                        "baseline_accepted_from": "2710bb74b8d95d84e89ab6a23a0de98b7a60d157afe5deda1ddcc37f94e353dd"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T14:09:27-07:00",
-            "link_content_hash": "2710bb74b8d95d84e89ab6a23a0de98b7a60d157afe5deda1ddcc37f94e353dd",
+            "link_checked_at": "2026-09-21T20:00:47-07:00",
+            "link_content_hash": "d3b349188bf195b5250c0cfa2fe6ca931c8ed2729da5b4f25499c287dbe15c1b",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:00:47-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
             "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5300.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T20:00:47-07:00"
+                },
                 "https://california.public.law/codes/civil_code_section_5300": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T14:10:12-07:00"
+                    "checked_at": "2026-09-21T20:00:47-07:00"
                 }
             }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4525",
-            "url": "https://california.public.law/codes/civil_code_section_4525",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4525.|https://california.public.law/codes/civil_code_section_4525",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-21T14:09:27-07:00",
+            "last_change_check": "2026-09-21T20:00:48-07:00",
             "last_verified_method": "ai",
             "content_hash": "f42604d54ab6b18cb8ed671a8da88d967e5e767b3daeaf745e1db7ee906ff18f",
             "notes": "Civil Code \u00a74525, part of the Davis-Stirling Common Interest Development Act, enumerates the specific disclosure documents (governing documents, financial statements, assessment/lien information, pending litigation notices, rental restriction statements, inspection reports, etc.) that must be provided to a prospective purchaser before transfer of title or execution of a real property sales contract. Related Civil Code \u00a74530 separately governs the association's mechanical obligation to furnish these \u00a74525 documents to the owner/escrow within 10 days of a written request and addresses fees; \u00a74525 is the operative section defining what must be disclosed at resale, so it is reported as the most directly applicable provision.",
@@ -594,7 +667,7 @@
                     "governs_topic": "yes",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-13T19:41:50-07:00",
+                        "verified_at": "2026-09-21T20:00:48-07:00",
                         "verified_url": "https://california.public.law/codes/civil_code_section_4525",
                         "method": "section_containment",
                         "authority_tier": "secondary",
@@ -605,23 +678,37 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3979,
-                        "excerpt_opening": "\u00a7 4525 Civil Code section 4525 (a)The owner of a separate interest shall provide the following documents to a prospective purchaser of the separate interest, as soon as practicable before the transfer of title or the execution of a real property sales contract, as defined in Section 2985: (1)A copy of all governing documents. If the association is not incorporated, this shall include a statement i",
-                        "last_change_check": "2026-09-21T14:09:27-07:00",
-                        "content_hash": "5f54ae61cda2b3333e548a7d236eff313c985745e97db3a2be1bdea027bc0616"
+                        "excerpt_opening": "4525. (a) The owner of a separate interest shall provide the following documents to a prospective purchaser of the separate interest, as soon as practicable before the transfer of title or the execution of a real property sales contract, as defined in Section 2985:(1) A copy of all governing documents. If the association is not incorporated, this shall include a statement in writing from an author",
+                        "last_change_check": "2026-09-21T20:00:48-07:00",
+                        "content_hash": "c39e53fa4334a49d5c2ecc9c7350bea747ac264f1a3c1b6f13ae5e924cffe635",
+                        "baseline_accepted_from": "5f54ae61cda2b3333e548a7d236eff313c985745e97db3a2be1bdea027bc0616"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T14:09:27-07:00",
-            "link_content_hash": "5f54ae61cda2b3333e548a7d236eff313c985745e97db3a2be1bdea027bc0616",
+            "link_checked_at": "2026-09-21T20:00:48-07:00",
+            "link_content_hash": "c39e53fa4334a49d5c2ecc9c7350bea747ac264f1a3c1b6f13ae5e924cffe635",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:00:48-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
             "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4525.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T20:00:47-07:00"
+                },
                 "https://california.public.law/codes/civil_code_section_4525": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T14:10:12-07:00"
+                    "checked_at": "2026-09-21T20:00:48-07:00"
                 }
             }
         },
@@ -671,15 +758,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "2d6591bcc2f1da2163fe05d286125cf446b771555e4f451b9ed99525f2ab76bf",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=4.&part=5.&chapter=6.&article=4.": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:13-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5105",
@@ -727,15 +822,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "5ba775fc02caa181b022022e2876b3a4c440311551792b15e89b5e54a3506d8c",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5105.": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:13-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5110",
@@ -783,21 +886,29 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "55fe819b22ca43090a0f23606fab0eb80094854b582d7572fe4cb2f1e8d0955d",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5110.": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:14-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5115",
-            "url": "https://california.public.law/codes/civil_code_section_5115",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5115.|https://california.public.law/codes/civil_code_section_5115",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-21T14:09:27-07:00",
+            "last_change_check": "2026-09-21T20:00:48-07:00",
             "last_verified_method": "ai",
             "content_hash": "d6ca30e27f6a5c025198e4c7cadefbc32051694ca0c21c1f35eda9be4c6017f4",
             "notes": "Civil Code \u00a75115 (Davis-Stirling Common Interest Development Act) sets the required election notice and preparation timeline for HOA director elections and recall elections. Subsection (a) requires general notice of the nomination procedure/deadline at least 30 days before the nomination deadline; subsection (b) requires general notice of ballot return date/time/location, meeting date/time/location for ballot counting, and the candidate list at least 30 days before ballots are distributed; subsection (c) requires ballots and preaddressed envelopes be mailed/delivered not less than 30 days prior to the voting deadline; and provisions on reconvened meetings for quorum require 15 days' notice. This creates the layered '30-30-15' notice and preparation timeline for CID elections.",
@@ -819,7 +930,7 @@
                     "governs_topic": "yes",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-13T19:42:48-07:00",
+                        "verified_at": "2026-09-21T20:00:48-07:00",
                         "verified_url": "https://california.public.law/codes/civil_code_section_5115",
                         "method": "section_containment",
                         "authority_tier": "secondary",
@@ -830,22 +941,37 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3985,
-                        "excerpt_opening": "\u00a7 5115 Civil Code section 5115 (a)An association shall provide general notice of the procedure and deadline for submitting a nomination at least 30 days before any deadline for submitting a nomination. Individual notice shall be delivered pursuant to Section 4040 if individual notice is requested by a member. This subdivision shall only apply to elections of directors and to recall elections. (b)F",
-                        "last_change_check": "2026-09-21T14:09:27-07:00"
+                        "excerpt_opening": "5115. (a) An association shall provide general notice of the procedure and deadline for submitting a nomination at least 30 days before any deadline for submitting a nomination. Individual notice shall be delivered pursuant to Section 4040 if individual notice is requested by a member. This subdivision shall only apply to elections of directors and to recall elections.(b) For elections of director",
+                        "last_change_check": "2026-09-21T20:00:48-07:00",
+                        "content_hash": "2d6591bcc2f1da2163fe05d286125cf446b771555e4f451b9ed99525f2ab76bf",
+                        "baseline_accepted_from": "d6ca30e27f6a5c025198e4c7cadefbc32051694ca0c21c1f35eda9be4c6017f4"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T14:09:27-07:00",
-            "link_content_hash": "d6ca30e27f6a5c025198e4c7cadefbc32051694ca0c21c1f35eda9be4c6017f4",
+            "link_checked_at": "2026-09-21T20:00:48-07:00",
+            "link_content_hash": "2d6591bcc2f1da2163fe05d286125cf446b771555e4f451b9ed99525f2ab76bf",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:00:48-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
             "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5115.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T20:00:48-07:00"
+                },
                 "https://california.public.law/codes/civil_code_section_5115": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T14:10:14-07:00"
+                    "checked_at": "2026-09-21T20:00:48-07:00"
                 }
             }
         },
@@ -895,15 +1021,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "48bd852bdb64b629dbb7a1df3e80db175875466cd834a54e970675c4145eb672",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5930.": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:15-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5850",
@@ -951,21 +1085,29 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "033aabca0f6c11ae0ce05b443f11b7e15c83764734bd527a7b7a7289d4a9cb25",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5850.": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:15-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5915",
-            "url": "https://california.public.law/codes/civil_code_section_5905",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5915.|https://california.public.law/codes/civil_code_section_5905",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-21T14:09:27-07:00",
+            "last_change_check": "2026-09-21T20:00:49-07:00",
             "last_verified_method": "ai",
             "content_hash": "df9ab7e86f7b971609d29c69264cb66316e470fa44c6d43fa9462891f380512c",
             "notes": "Section 5915 sets out the default 'meet and confer' internal dispute resolution (IDR) procedure that applies whenever an association does not otherwise provide its own fair, reasonable, and expeditious dispute resolution procedure, and satisfies the general IDR mandate in Civil Code \u00a7 5905. It provides that either party may invoke the procedure by written request, that a member may refuse to meet and confer but the association may not, that the board must designate a director to meet and confer, that any resulting written agreement signed by both parties is binding and judicially enforceable if it does not conflict with law or governing documents and is within the designee's authority or ratified by the board, and that a member shall not be charged a fee to participate. Related provisions include Civil Code \u00a7 5900 (scope), \u00a7 5905 (general duty to provide a fair procedure), \u00a7 5910 (requirements for association-created IDR procedures), and \u00a7 5920 (requirement that the annual policy statement under \u00a7 5310 describe the IDR process).",
@@ -987,7 +1129,7 @@
                     "governs_topic": "yes",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-13T19:43:43-07:00",
+                        "verified_at": "2026-09-21T20:00:49-07:00",
                         "verified_url": "https://california.public.law/codes/civil_code_section_5905",
                         "method": "section_containment",
                         "authority_tier": "secondary",
@@ -998,23 +1140,37 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 1680,
-                        "excerpt_opening": "5915 5920 Up to date Verified: Sep. 7, 2026 \u00a7 5905's source at ca\u200b.gov Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The State Bar of California runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Certified Lawyer Referral Services Directory Committed to Public Service We will always pro",
-                        "last_change_check": "2026-09-21T14:09:27-07:00",
-                        "content_hash": "1b45d5479e8410e700eb5df0eeb3cc6042f32a5fd995c9102f63c099f1d1a0dd"
+                        "excerpt_opening": "5915. (a) This section applies to an association that does not otherwise provide a fair, reasonable, and expeditious dispute resolution procedure. The procedure provided in this section is fair, reasonable, and expeditious within the meaning of this article.(b) Either party to a dispute within the scope of this article may invoke the following procedure:(1) The party may request the other party to",
+                        "last_change_check": "2026-09-21T20:00:49-07:00",
+                        "content_hash": "c9fb2fbc0d68a0c4476b7e23d9f4527160ed4c522de02db4c6f261b91f87d8d5",
+                        "baseline_accepted_from": "1b45d5479e8410e700eb5df0eeb3cc6042f32a5fd995c9102f63c099f1d1a0dd"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T14:09:27-07:00",
-            "link_content_hash": "1b45d5479e8410e700eb5df0eeb3cc6042f32a5fd995c9102f63c099f1d1a0dd",
+            "link_checked_at": "2026-09-21T20:00:49-07:00",
+            "link_content_hash": "c9fb2fbc0d68a0c4476b7e23d9f4527160ed4c522de02db4c6f261b91f87d8d5",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:00:49-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
             "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5915.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T20:00:49-07:00"
+                },
                 "https://california.public.law/codes/civil_code_section_5905": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T14:10:16-07:00"
+                    "checked_at": "2026-09-21T20:00:49-07:00"
                 }
             }
         },
@@ -1091,21 +1247,29 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "998d3a2157ef4ad94177b9f6c91f9d9938f4a21907aed219248545cd6c297014",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
-            "admission_rejected_at": "2026-09-17T12:29:31-07:00",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231.&lawCode=CORP": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:16-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
+            "admission_rejected_at": "2026-09-17T12:29:31-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Corp. Code \u00a7 7231(a)-(b)",
-            "url": "https://california.public.law/codes/corporations_code_section_7231",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CORP&sectionNum=7231.|https://california.public.law/codes/corporations_code_section_7231",
             "last_verified": "2026-09-17T14:12:08-07:00",
-            "last_change_check": "2026-09-21T14:09:27-07:00",
+            "last_change_check": "2026-09-21T20:00:50-07:00",
             "last_verified_method": "ai",
             "content_hash": "7bb8a457a30254b7e1a811724ed75d51733a762504445a421c545f2b9a1019f1",
             "notes": "California HOAs are typically organized as nonprofit mutual benefit corporations under the Corporations Code, and Section 7231 supplies the general director duty-of-care standard applicable to their boards. Subdivision (a) requires directors to act in good faith and 'with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances,' establishing the investigation/informed-decision requirement. Subdivision (b) permits reliance on officers, counsel, accountants, or committees, but only 'after reasonable inquiry when the need therefor is indicated by the circumstances and without knowledge that would cause such reliance to be unwarranted,' i.e., due diligence before relying on others' reports. California case law applying this standard to HOA boards (e.g., Ridley v. Rancho Palma Grande Homeowners Association) confirms that the business judgment rule will not shield a board that fails to conduct a reasonable investigation. More specific statutes such as Civil Code \u00a75500 (financial review) and \u00a75550 (reserve studies) impose particular investigatory duties in narrower contexts, but \u00a77231 is the general, most directly applicable source of the board's overarching duty of reasonable inquiry and informed decision-making.",
@@ -1127,7 +1291,7 @@
                     "governs_topic": "yes",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-13T19:44:12-07:00",
+                        "verified_at": "2026-09-21T20:00:50-07:00",
                         "verified_url": "https://california.public.law/codes/corporations_code_section_7231",
                         "method": "section_containment",
                         "authority_tier": "secondary",
@@ -1138,30 +1302,37 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3771,
-                        "excerpt_opening": "\u00a7 7231 Corporations Code section 7231 (a)A director shall perform the duties of a director, including duties as a member of any committee of the board upon which the director may serve, in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under ",
-                        "last_change_check": "2026-09-21T14:09:27-07:00",
-                        "change": {
-                            "detected_at": "2026-09-21T14:09:27-07:00",
-                            "baseline_content_hash": "7bb8a457a30254b7e1a811724ed75d51733a762504445a421c545f2b9a1019f1",
-                            "current_content_hash": "4ecf1f72cab13f58db8c85e9cae5338878a818da8854aeb8a415a763b9be81db",
-                            "words_added": 2,
-                            "words_removed": 2,
-                            "current_excerpt_opening": "\u00a7 7231 Corporations Code section 7231 (a)A director shall perform the duties of a director, including duties as a member of any committee of the board upon which the director may serve, in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under "
-                        }
+                        "excerpt_opening": "7231. (a) A director shall perform the duties of a director, including duties as a member of any committee of the board upon which the director may serve, in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.(b) In pe",
+                        "last_change_check": "2026-09-21T20:00:50-07:00",
+                        "content_hash": "998d3a2157ef4ad94177b9f6c91f9d9938f4a21907aed219248545cd6c297014",
+                        "baseline_accepted_from": "7bb8a457a30254b7e1a811724ed75d51733a762504445a421c545f2b9a1019f1"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T14:09:27-07:00",
-            "link_content_hash": "4ecf1f72cab13f58db8c85e9cae5338878a818da8854aeb8a415a763b9be81db",
+            "link_checked_at": "2026-09-21T20:00:50-07:00",
+            "link_content_hash": "998d3a2157ef4ad94177b9f6c91f9d9938f4a21907aed219248545cd6c297014",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-17T12:29:32-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:00:50-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
             "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CORP&sectionNum=7231.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T20:00:49-07:00"
+                },
                 "https://california.public.law/codes/corporations_code_section_7231": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T14:10:17-07:00"
+                    "checked_at": "2026-09-21T20:00:50-07:00"
                 }
             }
         },
@@ -1211,21 +1382,29 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "00dab184653e9f33c9654bca39b28aa42d964aaea9b3d4f24d3cb998874f8620",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5350&lawCode=CIV": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:17-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5800",
-            "url": "https://california.public.law/codes/civil_code_section_5800",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5800.|https://california.public.law/codes/civil_code_section_5800",
             "last_verified": "2026-09-17T14:12:09-07:00",
-            "last_change_check": "2026-09-21T14:09:27-07:00",
+            "last_change_check": "2026-09-21T20:00:50-07:00",
             "last_verified_method": "ai",
             "content_hash": "d4339d1fbf553fcc9f4ccf8bdf703a157c0384d0692a1626e1298e397d6ddf17",
             "notes": "Part of the Davis-Stirling Common Interest Development Act. Section 5800 provides that a volunteer officer or volunteer director of a residential or mixed-use common interest development association shall not be personally liable in excess of specified insurance coverage for tortious acts/omissions, provided the act was within the scope of duties, in good faith, and not willful, wanton, or grossly negligent, and the association maintained minimum general liability and individual officer/director liability insurance ($500,000 for developments of 100 or fewer separate interests; $1,000,000 for larger developments). It expressly does not limit the association's own liability for negligence, and excludes declarants/compensated persons and owners of more than two separate interests from 'volunteer' status. This is the primary statutory provision addressing personal liability exposure and the D&O insurance context for California HOA directors/officers.",
@@ -1247,7 +1426,7 @@
                     "governs_topic": "yes",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-13T19:44:37-07:00",
+                        "verified_at": "2026-09-21T20:00:50-07:00",
                         "verified_url": "https://california.public.law/codes/civil_code_section_5800",
                         "method": "section_containment",
                         "authority_tier": "secondary",
@@ -1258,30 +1437,37 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3979,
-                        "excerpt_opening": "\u00a7 5800 Civil Code section 5800 (a)A volunteer officer or volunteer director described in subdivision (e) of an association that manages a common interest development that is residential or mixed use shall not be personally liable in excess of the coverage of insurance specified in paragraph (4) to any person who suffers injury, including, but not limited to, bodily injury, emotional distress, wron",
-                        "last_change_check": "2026-09-21T14:09:27-07:00",
-                        "change": {
-                            "detected_at": "2026-09-21T14:09:27-07:00",
-                            "baseline_content_hash": "d4339d1fbf553fcc9f4ccf8bdf703a157c0384d0692a1626e1298e397d6ddf17",
-                            "current_content_hash": "b4d980adb802c1fcf060873de25c4ce6dae4ad20b5b3e30fa5331a95fd6b7e02",
-                            "words_added": 2,
-                            "words_removed": 3,
-                            "current_excerpt_opening": "\u00a7 5800 Civil Code section 5800 (a)A volunteer officer or volunteer director described in subdivision (e) of an association that manages a common interest development that is residential or mixed use shall not be personally liable in excess of the coverage of insurance specified in paragraph (4) to any person who suffers injury, including, but not limited to, bodily injury, emotional distress, wron"
-                        }
+                        "excerpt_opening": "5800. (a) A volunteer officer or volunteer director described in subdivision (e) of an association that manages a common interest development that is residential or mixed use shall not be personally liable in excess of the coverage of insurance specified in paragraph (4) to any person who suffers injury, including, but not limited to, bodily injury, emotional distress, wrongful death, or property ",
+                        "last_change_check": "2026-09-21T20:00:50-07:00",
+                        "content_hash": "8ee0652195f183126a9d811e86a81fec17a3fd28d3a467b4e061483ce105b6db",
+                        "baseline_accepted_from": "d4339d1fbf553fcc9f4ccf8bdf703a157c0384d0692a1626e1298e397d6ddf17"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T14:09:27-07:00",
-            "link_content_hash": "b4d980adb802c1fcf060873de25c4ce6dae4ad20b5b3e30fa5331a95fd6b7e02",
+            "link_checked_at": "2026-09-21T20:00:50-07:00",
+            "link_content_hash": "8ee0652195f183126a9d811e86a81fec17a3fd28d3a467b4e061483ce105b6db",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:00:50-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
             "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5800.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T20:00:50-07:00"
+                },
                 "https://california.public.law/codes/civil_code_section_5800": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T14:10:18-07:00"
+                    "checked_at": "2026-09-21T20:00:50-07:00"
                 }
             }
         },
@@ -1311,7 +1497,7 @@
                     "governs_topic": "yes",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-13T19:44:59-07:00",
+                        "verified_at": "2026-09-21T20:37:51-07:00",
                         "verified_url": "https://www.tahoedonner.com/wp-content/uploads/2018/07/Item-15-b-Summary-of-Davis-Stirling-Open-Meeting-Act.pdf",
                         "method": "section_containment",
                         "authority_tier": "secondary",
@@ -1322,16 +1508,10 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 2839,
-                        "excerpt_opening": "4935. PURPOSES FOR WHICH EXECUTIVE SESSION MEETINGS ARE PROPER. (a) The board may adjourn to, or meet solely in, executive session to consider : (I) litigation, (II) matters relating to the formation of contracts with third parties, (III) member discipline, (iv) personnel matters, or (v) to meet with a member, upon the member\u2019s request, regarding the member\u2019s payment of assessments, as specified i",
-                        "last_change_check": "2026-09-21T14:09:27-07:00",
-                        "change": {
-                            "detected_at": "2026-09-21T14:09:27-07:00",
-                            "baseline_content_hash": "ede064cdf16247378a6b08a6ebe6cd943d1b6cdb4ed009506460261f3ec55171",
-                            "current_content_hash": "92a3371a8b442af168ee0ea61793a9715cdd2b76829b9372d636f3fa491a0374",
-                            "words_added": 22,
-                            "words_removed": 302,
-                            "current_excerpt_opening": "4935. (a) The board may adjourn to, or meet solely in, executive session to consider litigation, matters relating to the formation of contracts with third parties, member discipline, personnel matters, or to meet with a member, upon the member\u2019s request, regarding the member\u2019s payment of assessments, as specified in Section 5665.(b) The board shall adjourn to, or meet solely in, executive session "
-                        }
+                        "excerpt_opening": "4935. (a) The board may adjourn to, or meet solely in, executive session to consider litigation, matters relating to the formation of contracts with third parties, member discipline, personnel matters, or to meet with a member, upon the member\u2019s request, regarding the member\u2019s payment of assessments, as specified in Section 5665.(b) The board shall adjourn to, or meet solely in, executive session ",
+                        "last_change_check": "2026-09-21T20:37:51-07:00",
+                        "content_hash": "92a3371a8b442af168ee0ea61793a9715cdd2b76829b9372d636f3fa491a0374",
+                        "baseline_accepted_from": "ede064cdf16247378a6b08a6ebe6cd943d1b6cdb4ed009506460261f3ec55171"
                     }
                 }
             },
@@ -1339,21 +1519,29 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "92a3371a8b442af168ee0ea61793a9715cdd2b76829b9372d636f3fa491a0374",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4935.": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:18-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:37:51-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because the way this site is read changed, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4925",
-            "url": "https://california.public.law/codes/civil_code_section_4925",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4925.|https://california.public.law/codes/civil_code_section_4925",
             "last_verified": "2026-09-17T14:12:09-07:00",
-            "last_change_check": "2026-09-21T14:09:27-07:00",
+            "last_change_check": "2026-09-21T20:00:51-07:00",
             "last_verified_method": "ai",
             "content_hash": "177df4afc1522083ff289ce67f1fdfcc489671071740eaec975e7734d88c0774",
             "notes": "Civil Code \u00a7 4925(a) provides that any member may attend board meetings except when the board adjourns to or meets solely in executive session, and it also addresses teleconference attendance rights. Subdivision (b) requires that the board shall permit any member to speak at any meeting of the association or the board (except executive session), while allowing the board to set a reasonable time limit for member speaking. This is the core Davis-Stirling Act provision on member attendance and speaking rights at HOA meetings in California.",
@@ -1375,7 +1563,7 @@
                     "governs_topic": "yes",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-13T19:45:07-07:00",
+                        "verified_at": "2026-09-21T20:00:51-07:00",
                         "verified_url": "https://california.public.law/codes/civil_code_section_4925",
                         "method": "section_containment",
                         "authority_tier": "secondary",
@@ -1386,30 +1574,37 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 2673,
-                        "excerpt_opening": "\u00a7 4925 Civil Code section 4925 (a)Any member may attend board meetings, except when the board adjourns to, or meets solely in, executive session. As specified in subdivision (b) of Section 4090, a member of the association shall be entitled to attend a teleconference meeting or the portion of a teleconference meeting that is open to members, and that meeting or portion of the meeting shall be audi",
-                        "last_change_check": "2026-09-21T14:09:27-07:00",
-                        "change": {
-                            "detected_at": "2026-09-21T14:09:27-07:00",
-                            "baseline_content_hash": "177df4afc1522083ff289ce67f1fdfcc489671071740eaec975e7734d88c0774",
-                            "current_content_hash": "d02cf6b2324ebb2e0e1c3556a1ab72e3159d9b2b126a922e26bce2d2f57561e5",
-                            "words_added": 2,
-                            "words_removed": 2,
-                            "current_excerpt_opening": "\u00a7 4925 Civil Code section 4925 (a)Any member may attend board meetings, except when the board adjourns to, or meets solely in, executive session. As specified in subdivision (b) of Section 4090, a member of the association shall be entitled to attend a teleconference meeting or the portion of a teleconference meeting that is open to members, and that meeting or portion of the meeting shall be audi"
-                        }
+                        "excerpt_opening": "4925. (a) Any member may attend board meetings, except when the board adjourns to, or meets solely in, executive session. As specified in subdivision (b) of Section 4090, a member of the association shall be entitled to attend a teleconference meeting or the portion of a teleconference meeting that is open to members, and that meeting or portion of the meeting shall be audible to the members in a ",
+                        "last_change_check": "2026-09-21T20:00:51-07:00",
+                        "content_hash": "a67ed9d02ec10d2353a503cfccabfbd9d791d0430059957cec07d21dfaa11154",
+                        "baseline_accepted_from": "177df4afc1522083ff289ce67f1fdfcc489671071740eaec975e7734d88c0774"
                     }
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T14:09:27-07:00",
-            "link_content_hash": "d02cf6b2324ebb2e0e1c3556a1ab72e3159d9b2b126a922e26bce2d2f57561e5",
+            "link_checked_at": "2026-09-21T20:00:51-07:00",
+            "link_content_hash": "a67ed9d02ec10d2353a503cfccabfbd9d791d0430059957cec07d21dfaa11154",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-21T20:00:51-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
             "link_url_status": {
+                "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4925.": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-21T20:00:51-07:00"
+                },
                 "https://california.public.law/codes/civil_code_section_4925": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T14:10:19-07:00"
+                    "checked_at": "2026-09-21T20:00:51-07:00"
                 }
             }
         },
@@ -1459,15 +1654,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "4f135c3d9d032b18df15ea16ff38cce0721f464ed386c1e6e5f2f577ea0c2be5",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:19-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civil Code \u00a7 4920",
@@ -1515,15 +1718,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "0bba7699f22badd78d7d253235d9a7c0fd65d686e79a2f6725abfd78f035dddd",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4920.": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:20-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civil Code \u00a7 4926",
@@ -1571,15 +1782,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "6e81a0eb6f7833f9fa0b289ebceb07e7032159136cd5cab16f3eece58b601f65",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4926": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:20-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civil Code \u00a7 5550(a)-(b)",
@@ -1627,15 +1846,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "910ed3607e5bda41ee7d3635a39f44d4759c901d4ead63a0de2a96d0f8bb0e0f",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
-            "admission_rejected_at": "2026-09-17T12:29:32-07:00",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5550.": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:21-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
+            "admission_rejected_at": "2026-09-17T12:29:32-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4360",
@@ -1683,15 +1910,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "9a7dcb7603cd98cbf59d42b5fdafaafec24e88cb5c485ff01f239ef074494908",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:21-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4350",
@@ -1740,15 +1975,23 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-21T14:09:27-07:00",
             "link_content_hash": "e2977885188d1592c43726d75e03ada1cfbece46bd77316807bcc7f2032c25cb",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4350.": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-09-21T14:10:23-07:00"
                 }
-            }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": ""
         }
     ],
     "notes": "California HOAs are governed primarily by the Davis-Stirling Act and Corporations Code. Content here should cite specific code sections. Review CAI-CLAC legislative updates each December for changes effective January 1.",

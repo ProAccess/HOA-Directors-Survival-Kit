@@ -119,6 +119,11 @@ Background and findings: [Technical Guide, Chapter 11](Technical_Guide.md). All 
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/rebaseline_after_fetcher_change.php --jurisdictions=us/ak [--apply]
   + Run this after repointing a content fetcher, fixing an extractor, or a site redesign. Otherwise every baseline for that host stops matching and the next check reports a wall of "the law changed" findings for statutes nobody amended — 9 at once on us/ak.
   + Does NOT stamp human review. Accepting through the normal "Mark reviewed" button records that a person read the section; this records only that the passage was re-captured, and says so on each source.
+* Move sources off third-party mirrors onto the state's own publisher (free; dry run by default):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/repoint_to_official.php [--jurisdictions=us/ca,us/co,us/nv] [--apply]
+  + Run after adding a jurisdiction to `sourceOfficialUrlBuilders()`, and occasionally as a sweep. Discovery prefers official hosts, but only among pages a search returned, so a mirror is admitted whenever it was the only result — 14 of 253 sources estate-wide on 2026-09-21.
+  + Never installs an unread link: the official page must display the cited section before the swap. The previous URL is kept as an alternate, because Colorado's official text is a whole-title PDF and a director clicking through still wants the readable page.
+  + Rebaselines every source it moves, so its own repair is not reported as a change in the law. No follow-up run is needed.
 * Health-check a jurisdiction's regime claims against live statute text (run any time; detects law changes):
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/regime_registry.php --health [--jurisdictions=us/or]
   + Re-fetches each claim's cited authority and confirms the supporting quote still appears. Exits non-zero if any quote has gone missing.
