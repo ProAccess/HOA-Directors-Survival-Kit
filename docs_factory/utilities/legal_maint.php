@@ -954,6 +954,15 @@ function sourceOfficialUrlBuilders(): array
             if (!preg_match('/^(\d{1,3})\.(\d+[A-Za-z]?)$/', $section, $m)) return '';
             return 'https://www.leg.state.nv.us/NRS/NRS-' . $m[1] . '.html#NRS' . $m[1] . 'Sec' . $m[2];
         },
+        // North Carolina — per-section HTML. The chapter page all 9 stored sources point at is
+        // a table of section headings, which is why 8 of them screen as a citation list. Use
+        // the HTML form, not the PDF: the PDF of the same section carries the heading and no
+        // statutory text, and is correctly refused by the heading-only rule.
+        'us/nc' => static function (string $citation, string $section): string {
+            if (!preg_match('/^(\d{1,3}[A-Za-z]?)-/', $section, $m)) return '';
+            return 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_'
+                . $m[1] . '/GS_' . $section . '.html';
+        },
     ];
 }
 
@@ -3272,7 +3281,7 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
         sourceDiscoveryRecordPublisherProbe($jKey, $layer, $probe);
         $probeNote = [!empty($probe['ok'])
             ? 'This state\'s official site could not be verified. ' . (string)$probe['host']
-                . ' was found to carry the code and has been recorded, so searching again will use it.'
+            . ' was found to carry the code and has been recorded, so searching again will use it.'
             : 'No code publisher carrying this state\'s code could be found either, so this was recorded and will not be retried.'];
     }
 
@@ -6930,6 +6939,12 @@ function fetchUrlDocument(string $url, int $timeoutSecs = 0): array
  *   "94.630 Powers"   number then a title           (OR, NV, NC, most states)
  *   "4040.  (a) (1) " number then a subdivision       (CA — its sections have no titles)
  *   "4040."           number alone in a heading node  (CA's <h6> before the body <p>)
+ *
+ * The Sec/Section prefix is matched case-insensitively because South Carolina prints
+ * "SECTION 27-30-130." in capitals, and with a case-sensitive prefix every section on
+ * scstatehouse.gov failed to anchor while the number sat plainly on the page. The
+ * insensitivity is scoped to that one alternative: the trailing [A-Z] must still be a real
+ * capital, which is what keeps a mid-sentence cross-reference from anchoring.
  */
 function citedSectionHeadingRegex(string $token, bool $lineAnchored): string
 {
@@ -6937,11 +6952,18 @@ function citedSectionHeadingRegex(string $token, bool $lineAnchored): string
     $prefix = $lineAnchored ? '(?:^|\n)' : '^';
     // Pure ASCII, no /u modifier: callers rely on byte offsets, and a /u pattern fails
     // to match anywhere in a subject containing any invalid UTF-8 byte.
-    return '/' . $prefix . '(?:(?:NRS|RCW|ORS|HTMLPDF|F\.S\.|G\.S\.|Sec(?:tion)?\.?|§)\s*)?'
+    return '/' . $prefix . '(?:(?:NRS|RCW|ORS|HTMLPDF|F\.S\.|G\.S\.|(?i:Sec(?:tion)?)\.?|§)\s*)?'
         . $escaped . '[.:]?(?:\s+[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/';
 }
 
-/** True when text opens a section heading for some section OTHER than $token. */
+/**
+ * True when text opens a section heading for some section OTHER than $token.
+ *
+ * Kept case-SENSITIVE on purpose, unlike citedSectionHeadingRegex() above. This decides
+ * where an excerpt STOPS, so loosening it truncated three Alaska sources to nothing on
+ * 2026-09-22 (measured: estate ok went 244 -> 241). Anchoring the start of the right section
+ * and deciding the next one has begun are different jobs with different failure costs.
+ */
 function looksLikeDifferentSectionHeading(string $text, string $token): bool
 {
     $probe = ltrim($text);

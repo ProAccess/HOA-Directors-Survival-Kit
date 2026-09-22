@@ -48,9 +48,22 @@ $check(
     $nv === 'https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec31152',
     $nv
 );
+// HTML, never the PDF: the PDF of the same section carries its heading and no statutory
+// text, so it is refused by the heading-only rule while looking like a valid link.
+$nc = sourceOfficialUrlForCitation('us/nc', 'N.C. Gen. Stat. §§ 47F-3-118, 47F-4-109');
+$check(
+    'North Carolina per-section HTML',
+    $nc === 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html',
+    $nc
+);
+$check(
+    'North Carolina keeps a decimal section intact',
+    str_ends_with(sourceOfficialUrlForCitation('us/nc', 'N.C. Gen. Stat. § 47F-3-107.1'), 'GS_47F-3-107.1.html'),
+    sourceOfficialUrlForCitation('us/nc', 'N.C. Gen. Stat. § 47F-3-107.1')
+);
 
 echo "\nB: whatever it builds must be an official host\n";
-foreach (['us/ca' => $ca, 'us/co' => $co, 'us/nv' => $nv] as $jKey => $url) {
+foreach (['us/ca' => $ca, 'us/co' => $co, 'us/nv' => $nv, 'us/nc' => $nc] as $jKey => $url) {
     $check(
         "$jKey builds an official host",
         sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($url, PHP_URL_HOST) ?: '')),
@@ -87,7 +100,7 @@ echo "\nD: a built URL is a proposal, not proof\n";
 // verifyCandidateContainsSection() still has to find the section on the page.
 $check(
     'builders are consulted per jurisdiction, not globally',
-    array_keys(sourceOfficialUrlBuilders()) === ['us/ca', 'us/co', 'us/nv'],
+    array_keys(sourceOfficialUrlBuilders()) === ['us/ca', 'us/co', 'us/nv', 'us/nc'],
     implode(',', array_keys(sourceOfficialUrlBuilders()))
 );
 

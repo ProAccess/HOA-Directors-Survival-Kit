@@ -1,0 +1,73 @@
+<?php
+
+/**
+ * Where a section STARTS and where the next one BEGINS are different jobs, and they need
+ * different strictness. Measured 2026-09-22 by running the estate both ways:
+ *
+ *   loosening both      -> 241 of 260 sources ok  (three Alaska sources truncated to nothing)
+ *   loosening the start -> 244 of 260 sources ok  (baseline preserved, South Carolina fixed)
+ *
+ * South Carolina prints "SECTION 27-30-110." in capitals. With a case-sensitive prefix every
+ * section on scstatehouse.gov failed to anchor while its number sat plainly on the page - the
+ * state looked host-walled when the site was fine.
+ */
+
+chdir(dirname(__DIR__, 2));
+require_once 'docs_factory/config.php';
+require_once 'docs_factory/utilities/legal_maint.php';
+
+$pass = 0;
+$fail = 0;
+$check = function (string $label, bool $ok, string $got = '') use (&$pass, &$fail) {
+    if ($ok) {
+        $pass++;
+        echo "  PASS  $label\n";
+    } else {
+        $fail++;
+        echo "  FAIL  $label  -> $got\n";
+    }
+};
+
+$anchors = static function (string $text, string $token): bool {
+    return (bool)preg_match(citedSectionHeadingRegex($token, false), $text);
+};
+
+echo "A: a section heading anchors whatever case the publisher uses\n";
+$check('SECTION in capitals (South Carolina)', $anchors('SECTION 27-30-110. Short title.', '27-30-110'));
+$check('Section in title case', $anchors('Section 27-30-110. Short title.', '27-30-110'));
+$check('Sec. abbreviated (Alaska)', $anchors('Sec. 10.06.450. Quorum.', '10.06.450'));
+$check('bare number then a title (Oregon, Nevada)', $anchors('94.630 Powers of association.', '94.630'));
+$check('number then a subdivision (California)', $anchors('4040.  (a) (1) A member may', '4040'));
+$check('section sign', $anchors('§ 55.1-1809. Contents of packet.', '55.1-1809'));
+
+echo "\nB: a mention of a section is not the section\n";
+// The heading must OPEN the element. This is what keeps a cross-reference inside a sentence
+// from being mistaken for the provision itself.
+$check(
+    'a mid-sentence cross-reference does not anchor',
+    !$anchors('as provided in Section 27-30-130 of this chapter', '27-30-130')
+);
+$check(
+    'a different section does not anchor',
+    !$anchors('SECTION 27-30-140. Fines.', '27-30-110')
+);
+
+echo "\nC: the excerpt TERMINATOR stays case-sensitive\n";
+// Deliberately NOT loosened. This decides where an excerpt stops, so a looser match ends it
+// too early: three Alaska sources were truncated to no text at all when this was relaxed.
+$check(
+    'title-case heading still ends the excerpt',
+    looksLikeDifferentSectionHeading('Sec. 10.06.478. Conflicts.', '10.06.450')
+);
+$check(
+    'the cited section itself does not end its own excerpt',
+    !looksLikeDifferentSectionHeading('Sec. 10.06.450. Quorum.', '10.06.450')
+);
+$check(
+    'an all-capitals heading does NOT end the excerpt (asymmetry is intentional)',
+    !looksLikeDifferentSectionHeading('SECTION 27-30-140. Fines.', '27-30-110'),
+    'terminator was loosened — re-measure the estate before keeping this'
+);
+
+echo "\n$pass passed, $fail failed\n";
+exit($fail === 0 ? 0 : 1);

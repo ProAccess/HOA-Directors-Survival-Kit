@@ -73,15 +73,31 @@ foreach ($jurisdictions as $jKey) {
         $urls = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))));
         if ($citation === '' || empty($urls)) continue;
 
+        // An official host is not the same as the right page. All 9 us/nc sources point at
+        // the Chapter 47F index, which is a table of section headings: official, reachable,
+        // and not the law. Those are repointed too, judged by whether the stored page
+        // actually proves the section rather than by its host.
+        $hasOfficial = false;
         foreach ($urls as $existing) {
             $host = strtolower((string)(parse_url($existing, PHP_URL_HOST) ?: ''));
-            if (sourceDiscoveryIsLikelyOfficialHost($host)) continue 2;
+            if (sourceDiscoveryIsLikelyOfficialHost($host)) $hasOfficial = true;
         }
 
         $official = sourceOfficialUrlForCitation($jKey, $citation);
         if ($official === '') {
-            $unbuildableTotal++;
-            printf("  [%2d] no official pattern      %s\n", $i, mb_strimwidth($citation, 0, 44, '..'));
+            // Only a source with no official page at all is a gap worth reporting; one that
+            // has a working official link and no builder is simply fine as it stands.
+            if (!$hasOfficial) {
+                $unbuildableTotal++;
+                printf("  [%2d] no official pattern      %s\n", $i, mb_strimwidth($citation, 0, 44, '..'));
+            }
+            continue;
+        }
+        if (in_array($official, $urls, true)) continue;
+
+        // Live check, not the stored verdict: link_status can predate the rules that would
+        // now judge the page (us/nc still reads 'ok' from before citation lists were caught).
+        if ($hasOfficial && !empty(verifyCandidateContainsSection($urls[0], $citation, $timeout)['contains'])) {
             continue;
         }
 
