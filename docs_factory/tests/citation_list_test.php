@@ -55,11 +55,11 @@ $check(
     'a statute that cites other statutes passes',
     !excerptLooksLikeCitationList(
         'Section 10A-3-2.06 Quorum of Members. The bylaws may provide the number or percentage of '
-        . 'members entitled to vote represented in person or by proxy, or the number or percentage of '
-        . 'votes represented in person or by proxy, which shall constitute a quorum at a meeting of '
-        . 'members, subject to Section 10A-3-2.05 and Section 10A-3-2.07. In the absence of any such '
-        . 'provision, members holding one tenth of the votes entitled to be cast on the matter to be '
-        . 'voted upon represented in person or by proxy shall constitute a quorum.'
+            . 'members entitled to vote represented in person or by proxy, or the number or percentage of '
+            . 'votes represented in person or by proxy, which shall constitute a quorum at a meeting of '
+            . 'members, subject to Section 10A-3-2.05 and Section 10A-3-2.07. In the absence of any such '
+            . 'provision, members holding one tenth of the votes entitled to be cast on the matter to be '
+            . 'voted upon represented in person or by proxy shall constitute a quorum.'
     ),
     'wrongly flagged'
 );
@@ -67,7 +67,7 @@ $check(
     'a one-sentence statute passes',
     !excerptLooksLikeCitationList(
         'Sec. 34.08.800. Obligation of good faith. A contract or duty governed by this chapter '
-        . 'imposes an obligation of good faith in its performance or enforcement.'
+            . 'imposes an obligation of good faith in its performance or enforcement.'
     ),
     'wrongly flagged'
 );
@@ -75,9 +75,9 @@ $check(
     'a court opinion quoting cases passes',
     !excerptLooksLikeCitationList(
         'The only question to be answered by this opinion is whether the chancellor erred in awarding '
-        . 'attorney\'s fees to the appellee. Our general rule relating to attorney\'s fees is well '
-        . 'established and is that attorney\'s fees are not allowed except when expressly provided for '
-        . 'by statute. Harper v. Wheatley Implement Co., 278 Ark. 27, 643 S.W.2d 537 (1982).'
+            . 'attorney\'s fees to the appellee. Our general rule relating to attorney\'s fees is well '
+            . 'established and is that attorney\'s fees are not allowed except when expressly provided for '
+            . 'by statute. Harper v. Wheatley Implement Co., 278 Ark. 27, 643 S.W.2d 537 (1982).'
     ),
     'wrongly flagged'
 );
@@ -89,7 +89,7 @@ $check(
     'a short statute with two cross-references passes',
     !excerptLooksLikeCitationList(
         'Except as provided in § 4-33-203, a director elected under § 4-33-701 serves until a '
-        . 'successor is elected and qualified.'
+            . 'successor is elected and qualified.'
     ),
     'wrongly flagged'
 );
