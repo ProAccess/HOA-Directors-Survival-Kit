@@ -1,0 +1,38 @@
+{
+    "run_id": "20260922_115734_c6bd6eee",
+    "created_at": "2026-09-22T11:57:34-07:00",
+    "updated_at": "2026-09-22T11:58:25-07:00",
+    "status": "completed",
+    "layer": "system",
+    "label": "",
+    "jurisdiction_count": 1,
+    "topic_count": 1,
+    "items": [
+        {
+            "jurisdiction": "us/ga",
+            "topic_key": "assessments/special_assessment_procedures",
+            "regime": "",
+            "status": "done",
+            "attempts": 1,
+            "lease_until": 0,
+            "worker": "",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
+            "started_at": "2026-09-22T11:57:34-07:00",
+            "finished_at": "2026-09-22T11:58:25-07:00",
+            "duration_secs": 51,
+            "authority_tier": "",
+            "citation": "O.C.G.A. § 44-3-225 (Assessment of Expenses; Exemption From Liability; Liability for Unpaid Assessments)",
+            "input_tokens": 46690,
+            "output_tokens": 1323,
+            "model": "claude-sonnet-5",
+            "search_requests": 3,
+            "search_queries": [
+                "Georgia Property Owners Association Act special assessment O.C.G.A. 44-3",
+                "O.C.G.A. 44-3-232 special assessment",
+                "\"44-3-225\" Georgia Code assessment expenses lot owners"
+            ],
+            "legs": 1
+        }
+    ]
+}

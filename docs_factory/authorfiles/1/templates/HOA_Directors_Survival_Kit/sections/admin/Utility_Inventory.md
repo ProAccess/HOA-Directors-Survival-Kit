@@ -110,11 +110,13 @@ Background and findings: [Technical Guide, Chapter 11](Technical_Guide.md). All 
 * Propose evidence records from statute text without AI (limited yield; see Technical Guide 11.9):
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/propose_regime_evidence.php [--jurisdictions=us/nv] [--apply]
   + Dry-run by default. Rejects any quote that fails to round-trip through the health check.
-* Reconnaissance pass: how each jurisdiction's statute site actually behaves (run before designing anything against it):
+* Reconnaissance pass: how a jurisdiction's statute site behaves, for jurisdictions that ALREADY have sources:
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/jurisdiction_recon.php [--jurisdictions=us/or,us/wa] [--out=<json>]
   + Writes: docs_factory/gendocs/legal_packages/labelled_cases/jurisdiction_recon.json
   + Reports per jurisdiction whether section text is retrievable, whether the section symbol is required, whether a short-title provision exists, and what still needs AI.
   + Reports `inconclusive` rather than guessing. Page size and section-number density are both unsound signals for "is this statute text"; the classifier uses long-sentence count instead.
+  + **Not a pre-flight for an empty jurisdiction.** It probes stored source URLs, so a state with none reports `unknown — no stored URLs; entry point must be discovered` (measured on us/sc, us/ga, us/mi, 2026-09-22). For a new state the host test is the bootstrap run below, which fetches each act's scope page and confirms a quote against it, followed by the free `--health` re-check.
+  + Order for a NEW jurisdiction: bootstrap acts (paid) -> `regime_registry.php --health` (free) -> gate any host that could not be fetched -> topic discovery. Recon becomes useful only once sources exist.
 * Re-record stored passages after changing HOW a site is read (free; dry run by default):
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/rebaseline_after_fetcher_change.php --jurisdictions=us/ak [--apply]
   + Run this after repointing a content fetcher, fixing an extractor, or a site redesign. Otherwise every baseline for that host stops matching and the next check reports a wall of "the law changed" findings for statutes nobody amended — 9 at once on us/ak.

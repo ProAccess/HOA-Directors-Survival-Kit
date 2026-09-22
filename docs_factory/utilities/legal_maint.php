@@ -1589,6 +1589,7 @@ function sourceDiscoveryPolicy(): array
         'web_search_tool_version' => (string)$source_discovery_policy['web_search_tool_version'],
         'max_searches_per_topic' => (int)$source_discovery_policy['max_searches_per_topic'],
         'max_candidates_per_topic' => (int)$source_discovery_policy['max_candidates_per_topic'],
+        'publisher_fallback_enabled' => !empty($source_discovery_policy['publisher_fallback_enabled']),
         'web_search_timeout_secs' => (int)$source_discovery_policy['web_search_timeout_secs'],
     ];
 }
@@ -2076,24 +2077,42 @@ function buildSourceSearchQuery(array $jurisdiction, array $topic): string
 }
 
 /** Prompt pair for a retrieval-grounded search. */
-function retrievalSourceSearchPrompt(array $jurisdiction, array $topic, string $query, array $domains): array
+function retrievalSourceSearchPrompt(array $jurisdiction, array $topic, string $query, array $domains, string $authorityPreference = 'official_first'): array
 {
-    $system = implode("\n", [
+    // A gated jurisdiction's official site cannot be retrieved at all - a portal page, text
+    // rendered client-side, or a refused fetch. Telling it "official sources only" while
+    // handing it publisher domains spent its searches on pages the gate then discarded.
+    $sourcing = $authorityPreference === 'secondary_only'
+        ? [
+            'This jurisdiction publishes its code on a site that cannot be retrieved programmatically, so an official-site URL is not usable here.',
+            'Search the code-publisher domains given below and report the codified text as published there.',
+            'Do not report a law-firm article, association newsletter, or other commentary. A code publisher reproduces the statute text itself.',
+        ]
+        : [
+            'Search official government, legislative, and code-publisher sources only.',
+            'Prefer the official government or legislative site. Where a page there cannot be retrieved, a code publisher reproducing the same section is acceptable.',
+        ];
+
+    $system = implode("\n", array_merge([
         'You locate the governing statute or regulation for a specific homeowners association governance topic in a specific jurisdiction.',
-        'Use the web search tool. Search official government, legislative, and code-publisher sources only.',
+        'Use the web search tool.',
+    ], $sourcing, [
         'Report only what the pages you actually retrieved say. Never supply a citation or URL from memory.',
         'Prefer a URL that displays the specific cited section rather than a chapter index, table of contents, or landing page.',
         'Report the codified statute or regulation as it currently stands. Do not report a bill, enrolled bill, or session law as the source, even when it amends the section — those are changes to the law, not the law of record.',
         'If several sections apply, report the single most directly applicable one.',
         'Return one compact JSON object only, with no markdown fences and no commentary.',
-        'Use exactly these keys: source_found, citation, url, section_number, governs_topic, confidence, notes.',
+        'Use exactly these keys: source_found, citation, url, alternate_urls, section_number, governs_topic, confidence, notes.',
         'source_found must be exactly "yes", "no", or "uncertain".',
+        // One URL per topic is how sources ended up on mirrors: the mirror was not preferred,
+        // it was the only address anyone had. Alternates cost no extra searches.
+        'alternate_urls must be a JSON array of any OTHER pages you retrieved that display the same cited section, for example the same section on a different publisher. Use an empty array if there are none. Never include a page you did not retrieve.',
         'section_number must be the bare section number as printed on the page, for example "4040" or "47F-3-102".',
         'governs_topic must be exactly "yes", "no", or "partial". Answer "no" when this jurisdiction imposes no requirement of the kind the topic describes, even if you are reporting the closest related provision — for example when the duty exists only for a different association type. Answer "partial" when the provision addresses only part of the topic.',
         'governs_topic is a separate judgement from confidence: confidence is about whether the citation and page are correct, governs_topic is about whether this jurisdiction actually imposes the duty the topic describes.',
         'confidence is a number from 0 to 1 reflecting how certain you are that this section governs the topic in this jurisdiction.',
-        'If no official authority governs this topic in this jurisdiction, set source_found to "no" and leave citation, url, and section_number empty.',
-    ]);
+        'If no authority governs this topic in this jurisdiction, set source_found to "no" and leave citation, url, and section_number empty.',
+    ]));
 
     $user = json_encode([
         'jurisdiction' => (string)($jurisdiction['label'] ?? $jurisdiction['key'] ?? ''),
@@ -2136,11 +2155,11 @@ function jurisdictionAuthorityPreference(string $jurisdictionKey, array $rules):
  * the search actually retrieved, so the caller can fall back through the other
  * results when the model's own pick fails the section test.
  */
-function runRetrievalSourceSearch($client, array $jurisdiction, array $topic, array $domains): array
+function runRetrievalSourceSearch($client, array $jurisdiction, array $topic, array $domains, string $authorityPreference = 'official_first'): array
 {
     $policy = sourceDiscoveryPolicy();
     $query = buildSourceSearchQuery($jurisdiction, $topic);
-    [$system, $user] = retrievalSourceSearchPrompt($jurisdiction, $topic, $query, $domains);
+    [$system, $user] = retrievalSourceSearchPrompt($jurisdiction, $topic, $query, $domains, $authorityPreference);
 
     $tool = [
         'type' => (string)$policy['web_search_tool_version'],
@@ -2188,6 +2207,11 @@ function runRetrievalSourceSearch($client, array $jurisdiction, array $topic, ar
     };
     if (empty($proposal['error'])) {
         $add((string)($proposal['url'] ?? ''), 'model_choice');
+        // Same section on another publisher. Without these the pool is whatever the search
+        // engine happened to surface, which is how a mirror wins by being the only address.
+        foreach ((array)($proposal['alternate_urls'] ?? []) as $alternate) {
+            $add((string)$alternate, 'model_alternate');
+        }
     }
     foreach ($cited as $citation) {
         $add((string)$citation['url'], 'cited');
@@ -3030,7 +3054,7 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
         }
     }
 
-    $search = runRetrievalSourceSearch($client, $jurisdiction, $topic, $domains);
+    $search = runRetrievalSourceSearch($client, $jurisdiction, $topic, $domains, jurisdictionAuthorityPreference($jKey, $rules));
     $base['query'] = (string)($search['query'] ?? '');
     $base['search_requests'] = (int)($search['search_requests'] ?? 0);
     $base['search_queries'] = (array)($search['search_queries'] ?? []);
@@ -3214,7 +3238,7 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
             'topic_match_reason' => (string)($topicMatch['reason'] ?? ''),
         ];
 
-        $write = addAdmittedDiscoveredSource($jKey, $layer, $proposal, $assessment, $topicKey, $verification, $regimeKey);
+        $write = addAdmittedDiscoveredSource($jKey, $layer, $proposal, $assessment, $topicKey, $verification, $regimeKey, (array)($base['candidates_tried'] ?? []));
         if (empty($write['ok'])) {
             return $base + ['status' => 'blocked', 'reason_code' => 'write_failed', 'reasons' => [(string)($write['error'] ?? 'Unable to save source.')]];
         }
@@ -3238,14 +3262,126 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
 
     // A citation with no page to prove it is exactly the class that used to reach a
     // reviewer as "needs review"; it is rejected here instead.
+    //
+    // Before giving up on the state as a whole, spend one search finding out whether ANY
+    // publisher carries this code. Capped at one attempt per jurisdiction, recorded either
+    // way, so the question costs a single search however many topics go on to fail.
+    $probeNote = [];
+    if (sourceDiscoveryPublisherProbeAllowed($jKey, $rules)) {
+        $probe = sourceDiscoveryProbePublisherGate($client, $jKey, $layer, $jurisdiction, $topic, $claimedCitation);
+        sourceDiscoveryRecordPublisherProbe($jKey, $layer, $probe);
+        $probeNote = [!empty($probe['ok'])
+            ? 'This state\'s official site could not be verified. ' . (string)$probe['host']
+                . ' was found to carry the code and has been recorded, so searching again will use it.'
+            : 'No code publisher carrying this state\'s code could be found either, so this was recorded and will not be retried.'];
+    }
+
     return $base + [
         'status' => 'no_authority_found',
         'reason_code' => 'no_verifiable_page',
         'citation' => $claimedCitation,
         'fallback_recommendation' => (string)($proposal['fallback_recommendation'] ?? ''),
-        'reasons' => ['A citation was proposed but no retrieved page displayed that section, so it could not be verified.'],
+        'reasons' => array_merge(
+            ['A citation was proposed but no retrieved page displayed that section, so it could not be verified.'],
+            $probeNote
+        ),
     ];
 }
+/**
+ * One search, per jurisdiction, to find a publisher that reproduces this state's code when
+ * the official site cannot be verified.
+ *
+ * Constructing a mirror URL does not work and the guessing was measured rather than assumed:
+ * 7 hand-built candidates across us/ga and us/sc on 2026-09-22 produced 0 hits. public.law
+ * does not exist for every state, and where it does the slug grammar differs per state. So
+ * this asks the search engine to find the page instead of inventing its address.
+ *
+ * Deliberately NOT domain-restricted: restricting to a guessed domain reproduces the same
+ * error one layer up. The gated prompt asks for a code publisher and forbids commentary, and
+ * every candidate still has to display the cited section.
+ *
+ * The outcome is recorded either way. A success writes the gate this state needs, which is
+ * the diagnosis an operator previously had to make by hand for Colorado and Texas. A failure
+ * is recorded as settled so no later run pays for the same question twice.
+ */
+function sourceDiscoveryProbePublisherGate($client, string $jKey, string $layer, array $jurisdiction, array $topic, string $citation): array
+{
+    $search = runRetrievalSourceSearch($client, $jurisdiction, $topic, [], 'secondary_only');
+    if (!empty($search['error'])) {
+        return ['ok' => false, 'reason' => 'Search failed: ' . (string)$search['error'], 'host' => ''];
+    }
+
+    $timeout = sourceValidationPolicy()['fetch_timeout_secs'];
+    $probeCitation = trim((string)($search['proposal']['citation'] ?? '')) ?: $citation;
+    $budget = (int)sourceDiscoveryPolicy()['max_candidates_per_topic'];
+    $tried = 0;
+
+    foreach ((array)($search['candidates'] ?? []) as $candidate) {
+        if ($tried >= $budget) break;
+        $url = trim((string)($candidate['url'] ?? ''));
+        $host = strtolower((string)(parse_url($url, PHP_URL_HOST) ?: ''));
+        if ($url === '' || $host === '') continue;
+        // An official host proving out here would mean the wall was never the problem.
+        if (sourceDiscoveryIsLikelyOfficialHost($host)) continue;
+        if (sourceDiscoveryIsUncodifiedLawUrl($url)) continue;
+
+        $tried++;
+        $check = verifyCandidateContainsSection($url, $probeCitation, $timeout);
+        if (empty($check['contains'])) continue;
+
+        return ['ok' => true, 'host' => $host, 'url' => $url, 'citation' => $probeCitation, 'reason' => ''];
+    }
+
+    return [
+        'ok' => false,
+        'host' => '',
+        'reason' => $tried === 0
+            ? 'The search returned no code-publisher page to test.'
+            : 'No code publisher displayed the cited section (' . $tried . ' tried).',
+    ];
+}
+
+/** Whether this jurisdiction still has a publisher probe owing. */
+function sourceDiscoveryPublisherProbeAllowed(string $jKey, array $rules): bool
+{
+    if (empty(sourceDiscoveryPolicy()['publisher_fallback_enabled'])) return false;
+    if (jurisdictionAuthorityPreference($jKey, $rules) === 'secondary_only') return false;
+
+    // Settled either way: a recorded gate needs no probe, and a recorded failure must not be
+    // paid for again on every future run.
+    return trim((string)($rules['source_discovery']['publisher_probe']['attempted_on'] ?? '')) === '';
+}
+
+/** Records the probe outcome, and the gate itself when one was found. */
+function sourceDiscoveryRecordPublisherProbe(string $jKey, string $layer, array $result): bool
+{
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base === '') return false;
+    $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+
+    $rules = loadRulesJson($jKey, $layer);
+    $discovery = is_array($rules['source_discovery'] ?? null) ? $rules['source_discovery'] : [];
+
+    $discovery['publisher_probe'] = [
+        'attempted_on' => date('Y-m-d'),
+        'found' => !empty($result['ok']),
+        'host' => (string)($result['host'] ?? ''),
+        'reason' => (string)($result['reason'] ?? ''),
+    ];
+
+    if (!empty($result['ok'])) {
+        $discovery['authority_preference'] = 'secondary_only';
+        $discovery['search_domains'] = [(string)$result['host']];
+        $discovery['reason'] = 'The official site could not be verified for this state. '
+            . (string)$result['host'] . ' displayed the cited section and was recorded automatically.';
+        $discovery['recorded_on'] = date('Y-m-d');
+        $discovery['learned'] = true;
+    }
+
+    $rules['source_discovery'] = $discovery;
+    return @file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) !== false;
+}
+
 function sourceDiscoveryTopicDefinitions(array $requestedTopicKeys = []): array
 {
     $requested = [];
@@ -3301,6 +3437,12 @@ function sourceDiscoveryParseProposal(string $text): array
         'source_found' => $found,
         'citation' => normalizeSourceCitation((string)($decoded['source_citation'] ?? $decoded['citation'] ?? '')),
         'url' => normalizeSourceUrlList((string)($decoded['source_url'] ?? $decoded['url'] ?? '')),
+        // Other pages showing the same section. Ranking cannot prefer an official page that
+        // was never offered, so these are added to the candidate pool.
+        'alternate_urls' => array_values(array_filter(array_map(
+            static fn($u) => trim((string)$u),
+            (array)($decoded['alternate_urls'] ?? [])
+        ), static fn(string $u) => $u !== '' && filter_var($u, FILTER_VALIDATE_URL) !== false)),
         'notes' => trim((string)($decoded['source_notes'] ?? $decoded['notes'] ?? '')),
         'confidence' => max(0.0, min(1.0, (float)($decoded['confidence'] ?? 0))),
         'fallback_recommendation' => trim((string)($decoded['fallback_recommendation'] ?? '')),
@@ -3503,7 +3645,7 @@ function buildSourceVerificationRecord(string $jKey, string $layer, array $verif
     ];
 }
 
-function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposal, array $assessment, string $topicKey, array $verification = [], string $regimeKey = ''): array
+function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposal, array $assessment, string $topicKey, array $verification = [], string $regimeKey = '', array $candidatesTried = []): array
 {
     $rules = loadRulesJson($jKey, $layer);
     if (empty($rules) || !is_array($rules)) {
@@ -3537,6 +3679,23 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
             ? strtolower(trim((string)$proposal['governs_topic']))
             : '',
     ];
+
+    // What the search actually offered, kept because the run report is transient. Without it
+    // there is no way to tell afterwards whether a topic landed on a mirror because no
+    // official page was ever offered (a supply problem) or because the official page was
+    // offered and failed (a fetching problem). Host only - full URLs would bloat every record.
+    $candidateSummary = [];
+    foreach ($candidatesTried as $candidate) {
+        if (!is_array($candidate)) continue;
+        $candidateSummary[] = [
+            'host' => strtolower((string)(parse_url((string)($candidate['url'] ?? ''), PHP_URL_HOST) ?: '')),
+            'origin' => (string)($candidate['origin'] ?? ''),
+            'tier' => (string)($candidate['authority_tier'] ?? ''),
+            'passed' => !empty($candidate['passed']),
+            'reason' => mb_strimwidth((string)($candidate['reason'] ?? ''), 0, 80, '..'),
+        ];
+    }
+    if ($candidateSummary) $topicEntry['candidates'] = $candidateSummary;
 
     // Present only on qualified runs. Its absence means the source was found without being
     // told which act to search, so in a parallel-regime state it may be the wrong one.
@@ -4206,6 +4365,11 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                             // addAdmittedDiscoveredSource(). Omitting it here silently threw
                             // that provenance away on every read.
                             'verification' => is_array($entry['verification'] ?? null) ? $entry['verification'] : [],
+                            // Which candidates the search offered and why each failed. A
+                            // whitelist, so omitting it here would discard the evidence on
+                            // the first read and leave only guesswork about why a topic
+                            // landed where it did.
+                            'candidates' => is_array($entry['candidates'] ?? null) ? $entry['candidates'] : [],
                         ];
                     }
                 }

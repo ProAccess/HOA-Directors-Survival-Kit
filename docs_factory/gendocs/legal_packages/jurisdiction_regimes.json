@@ -1756,6 +1756,545 @@
                     "evidence": []
                 }
             ]
+        },
+        "us/sc": {
+            "label": "us/sc",
+            "model": "parallel",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Horizontal Property Act",
+                    "citation_prefix": "S.C. Code Ann. §§ 27-31-10 through 27-31-550 (Title 27, Chapter 31)",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 27,
+                                "max": 31
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Applies once an owner/co-owners record a master deed or lease submitting property to the regime under this chapter; § 27-31-300 preserves contracts entered into before June 6, 1967, from being impaired by the chapter.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.75,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "S.C. Code Ann. § 27-31-30 (Establishment of horizontal property regime)",
+                            "url": "https://www.scstatehouse.gov/code/t27c031.php",
+                            "quote": "there shall thereby be established a horizontal property regime",
+                            "checked_on": "2026-09-22",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "planned_community",
+                    "label": "South Carolina Homeowners Association Act (Title 27, Chapter 30, Article 1 of the S.C. Code of Laws)",
+                    "citation_prefix": "S.C. Code Ann. §§ 27-30-110 through 27-30-170 (Article 1); related provisions continue in Article 3, §§ 27-30-310 et seq. (Homeowners Association Ombudsman / Dept. of Consumer Affairs provisions)",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 27,
+                                "max": 30
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "planned_community"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known from the retrieved code text",
+                    "qualifier": "",
+                    "bootstrap_status": "incomplete",
+                    "bootstrap_confidence": 0.4
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-09-22T11:19:50-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Horizontal Property Act",
+                        "citation_range": "S.C. Code Ann. §§ 27-31-10 through 27-31-550 (Title 27, Chapter 31)",
+                        "scope_section": "S.C. Code Ann. § 27-31-30 (Establishment of horizontal property regime)",
+                        "scope_url": "https://www.scstatehouse.gov/code/t27c031.php",
+                        "claimed_quote": "there shall thereby be established a horizontal property regime",
+                        "effective_date_note": "Applies once an owner/co-owners record a master deed or lease submitting property to the regime under this chapter; § 27-31-300 preserves contracts entered into before June 6, 1967, from being impaired by the chapter.",
+                        "confidence": 0.75,
+                        "notes": "South Carolina's condominium statute is titled the 'Horizontal Property Act' (§ 27-31-10 short title), using 'horizontal property regime' as the statutory term for condominium; Title 27 Chapter 30 currently governs homeowners associations, not condominiums, so it is not the applicable act here.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "S.C. Code Ann. § 27-31-30 (Establishment of horizontal property regime)",
+                            "url": "https://www.scstatehouse.gov/code/t27c031.php",
+                            "quote": "there shall thereby be established a horizontal property regime",
+                            "checked_on": "2026-09-22",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "uncertain",
+                        "act_name": "South Carolina Homeowners Association Act (Title 27, Chapter 30, Article 1 of the S.C. Code of Laws)",
+                        "citation_range": "S.C. Code Ann. §§ 27-30-110 through 27-30-170 (Article 1); related provisions continue in Article 3, §§ 27-30-310 et seq. (Homeowners Association Ombudsman / Dept. of Consumer Affairs provisions)",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known from the retrieved code text",
+                        "confidence": 0.4,
+                        "notes": "I was able to retrieve the official codified chapter page (scstatehouse.gov/code/t27c030.php) showing the short-title section (27-30-110) and the definitions section (27-30-120), which defines 'Unit' to mean 'an apartment in a horizontal property regime, or a lot in a subdivision' — indicating this single Homeowners Association Act governs both condominium (horizontal property regime) units and detached subdivision lots rather than having a separate planned-community act. However, I could not locate and retrieve a discrete 'scope/applicability' section (as opposed to definitions) on an official page within the search budget available, so scope_section/url/quote are left blank per instructions rather than guessed. A previously introduced but never-enacted 'South Carolina Planned Community Act' (2003-2004 Bill 4596) would have created a separate detached-lot regime, but it did not become law and is not part of the current Code.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "",
+                        "confidence": 0.55,
+                        "notes": "South Carolina has no dedicated stock/housing cooperative act; the state's Horizontal Property Act governs condominiums separately, and the Residential Landlord and Tenant Act (S.C. Code §27-40-10 et seq.) expressly excludes 'occupancy by an owner of a condominium unit or a holder of a proprietary lease in a cooperative' from its coverage. Title 33, Chapter 45 ('Cooperative Associations') is a general agricultural/mercantile cooperative corporation statute from 1915, not a housing-specific act, so any SC housing cooperative would organize under general nonprofit/business corporation law (Title 33) rather than a dedicated cooperative-housing statute.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "",
+                        "confidence": 0.75,
+                        "notes": "No provision of the South Carolina Homeowners Association Act (S.C. Code Title 27, Chapter 30) or the South Carolina Nonprofit Corporation Act (Title 33, Chapter 31) expressly states that nonprofit-corporation director duties apply to associations 'regardless of' or 'whether or not' incorporated. Instead, SC Code Section 27-30-140(2) excludes HOAs incorporated under the Nonprofit Corporation Act from that section's notice requirements, and Section 27-30-150 applies only the Nonprofit Act's document-access provisions (Sections 33-31-1602 through -1605) to associations not subject to that Act -- a differentiated carve-out structure rather than a blanket 'regardless of incorporation' director-duty clause.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "South Carolina Nonprofit Corporation Act of 1994",
+                        "citation_range": "S.C. Code Ann. §§ 33-31-101 et seq. (Title 33, Chapter 31)",
+                        "scope_section": "S.C. Code Ann. § 33-31-102",
+                        "scope_url": "https://www.scstatehouse.gov/code/t33c031.php",
+                        "claimed_quote": "all domestic and foreign corporations subject to Chapter 31 of this title are governed by the amendment or repeal",
+                        "effective_date_note": "none known; a 1995 amendment (33-31-810 area) added special rules for dissolved nonprofit eleemosynary organizations, but no general vintage cutoff for coverage was found",
+                        "confidence": 0.55,
+                        "notes": "Section 33-31-102 ('Reservation of power to amend or repeal') is the only provision retrieved that expressly identifies which corporations are 'subject to Chapter 31'; a dedicated definitions/applicability section (33-31-140, referenced elsewhere as defining 'corporation') may be more directly on point but its exact text could not be retrieved. The exact final section number of the chapter (citation_range end) was not confirmed from a retrieved page.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "S.C. Code Ann. § 33-31-102",
+                            "url": "https://www.scstatehouse.gov/code/t33c031.php",
+                            "quote": "all domestic and foreign corporations subject to Chapter 31 of this title are governed by the amendment or repeal",
+                            "checked_on": "2026-09-22",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "us/ga": {
+            "label": "us/ga",
+            "model": "parallel",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Georgia Condominium Act",
+                    "citation_prefix": "O.C.G.A. §§ 44-3-70 through 44-3-117",
+                    "match": {
+                        "section_prefixes": [
+                            "44-3"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Applies to condominiums submitted to the Act; also extends to condominiums created before October 1, 1975 under the prior \"Apartment Ownership Act\" if their instruments are amended to submit to this article, and no new condominiums could be established under the Apartment Ownership Act on or after October 1, 1975.",
+                    "qualifier": "",
+                    "bootstrap_status": "unverified_unreachable",
+                    "bootstrap_confidence": 0.9,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "O.C.G.A. § 44-3-113",
+                            "url": "https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-113/",
+                            "quote": "This article shall apply to all property which is submitted to this article",
+                            "checked_on": "2026-09-22",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-113/"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "planned_community",
+                    "label": "Georgia Property Owners' Association Act",
+                    "citation_prefix": "O.C.G.A. §§ 44-3-220 through 44-3-235 (Title 44, Chapter 3, Article 6)",
+                    "match": {
+                        "section_prefixes": [
+                            "44-3"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "planned_community"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. The Act is elective: per its scope section it binds only property that has been affirmatively 'submitted' to the article via a recorded/amended declaration (see § 44-3-222); non-opting HOAs are governed instead by their declaration, common law of restrictive covenants, and the Nonprofit Corporation Code. Separately, statutory text retrieved shows several sections (including a new version of § 44-3-235 titled 'Applicability of article; award of attorney's fees') carry 'Effective July 1, 2026' or 'Effective January 1, 2027' tags; as of the current date the July 1, 2026 version is in force and the January 1, 2027 version is not yet effective.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.9,
+                    "evidence": [
+                        {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "O.C.G.A. § 44-3-235 (Applicability of Article)",
+                            "url": "https://law.onecle.com/georgia/title-44/chapter-3/article-6/index.html",
+                            "quote": "This article shall apply to all property which is submitted to this article.",
+                            "checked_on": "2026-09-22",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-09-22T11:22:34-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Georgia Condominium Act",
+                        "citation_range": "O.C.G.A. §§ 44-3-70 through 44-3-117",
+                        "scope_section": "O.C.G.A. § 44-3-113",
+                        "scope_url": "https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-113/",
+                        "claimed_quote": "This article shall apply to all property which is submitted to this article",
+                        "effective_date_note": "Applies to condominiums submitted to the Act; also extends to condominiums created before October 1, 1975 under the prior \"Apartment Ownership Act\" if their instruments are amended to submit to this article, and no new condominiums could be established under the Apartment Ownership Act on or after October 1, 1975.",
+                        "confidence": 0.9,
+                        "notes": "Short title 'Georgia Condominium Act' is set out at O.C.G.A. § 44-3-70; the Act occupies Article 3 of Chapter 3, Title 44 (§§ 44-3-70–44-3-117) per the current 2024 Georgia Code chapter heading.",
+                        "official_host": false,
+                        "verification": {
+                            "status": "unreachable",
+                            "detail": "could not fetch https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-113/"
+                        },
+                        "status": "unverified_unreachable",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "O.C.G.A. § 44-3-113",
+                            "url": "https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-113/",
+                            "quote": "This article shall apply to all property which is submitted to this article",
+                            "checked_on": "2026-09-22",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-113/"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "yes",
+                        "act_name": "Georgia Property Owners' Association Act",
+                        "citation_range": "O.C.G.A. §§ 44-3-220 through 44-3-235 (Title 44, Chapter 3, Article 6)",
+                        "scope_section": "O.C.G.A. § 44-3-235 (Applicability of Article)",
+                        "scope_url": "https://law.onecle.com/georgia/title-44/chapter-3/article-6/index.html",
+                        "claimed_quote": "This article shall apply to all property which is submitted to this article.",
+                        "effective_date_note": "The Act is elective: per its scope section it binds only property that has been affirmatively 'submitted' to the article via a recorded/amended declaration (see § 44-3-222); non-opting HOAs are governed instead by their declaration, common law of restrictive covenants, and the Nonprofit Corporation Code. Separately, statutory text retrieved shows several sections (including a new version of § 44-3-235 titled 'Applicability of article; award of attorney's fees') carry 'Effective July 1, 2026' or 'Effective January 1, 2027' tags; as of the current date the July 1, 2026 version is in force and the January 1, 2027 version is not yet effective.",
+                        "confidence": 0.9,
+                        "notes": "This detached-lot/HOA regime is a distinct act from the Georgia Condominium Act (O.C.G.A. §§ 44-3-70 to 44-3-116); § 44-3-235(b) expressly states the Property Owners' Association Act does not apply to associations created under the Condominium Act. The two acts are separate, though structurally similar.",
+                        "official_host": false,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "O.C.G.A. § 44-3-235 (Applicability of Article)",
+                            "url": "https://law.onecle.com/georgia/title-44/chapter-3/article-6/index.html",
+                            "quote": "This article shall apply to all property which is submitted to this article.",
+                            "checked_on": "2026-09-22",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "",
+                        "confidence": 0.75,
+                        "notes": "Georgia has no act governing stock/housing cooperatives; per O.C.G.A. Title 44, condominiums are governed by the Georgia Condominium Act (§§44-3-70–44-3-117) and other community associations by the Property Owners' Association Act (§§44-3-220 et seq.), neither of which addresses cooperative-share ownership. A cooperative in Georgia would instead be organized as a nonprofit or business corporation under Title 14 (O.C.G.A. §§14-2-101 et seq. or §§14-3-101 et seq.), with Georgia's cooperative-specific statutes limited to electric, telephone, and agricultural cooperatives.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "",
+                        "confidence": 0.75,
+                        "notes": "Georgia's Property Owners' Association Act (O.C.G.A. §§ 44-3-220 to 44-3-235) does not contain language applying nonprofit-corporation director duties 'regardless of' or 'whether or not' incorporated; instead § 44-3-227(a) makes incorporation as a business or nonprofit corporation a mandatory prerequisite before an association may submit to the Act. Nonprofit-corporation director duties (Title 14, Chapter 3, e.g. § 14-3-830) apply only when the association is in fact incorporated as a nonprofit, not to unincorporated associations.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "uncertain",
+                        "act_name": "Georgia Nonprofit Corporation Code",
+                        "citation_range": "O.C.G.A. §§ 14-3-101 — 14-3-1703",
+                        "scope_section": "O.C.G.A. § 14-3-1701 (Article 17 - Applicability)",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.55,
+                        "notes": "I confirmed the act's name and full citation range (Title 14, Chapter 3, §§ 14-3-101 to 14-3-1703, with an 'Article 17 - Applicability' at §§ 14-3-1701–14-3-1703) via Justia and other secondary sources, but I could not retrieve the actual text of § 14-3-1701 on any page I accessed, so I cannot supply a verbatim scope_quote or a URL displaying that section's text.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    }
+                ]
+            }
+        },
+        "us/mi": {
+            "label": "us/mi",
+            "model": "parallel",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Condominium Act",
+                    "citation_prefix": "MCL 559.101 - 559.276",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 559.101,
+                                "max": 559.276
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Original act effective July 1, 1978; §559.273 sets tiered applicability of later amendments based on the date a permit to sell was issued for the project.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.6,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "MCL 559.273 - Applicability of amendatory act; applicability of certain subsections",
+                            "url": "https://law.onecle.com/michigan/chapter-559/statute-act-59-of-1978/index.html",
+                            "quote": "This act applies to a condominium project or condominium unit as follows",
+                            "checked_on": "2026-09-22",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "cooperative",
+                    "label": "Michigan General Corporation Statute (cooperative corporation provisions), 1931 PA 327",
+                    "citation_prefix": "MCL 450.98 - MCL 450.109",
+                    "match": {
+                        "section_prefixes": [
+                            "450"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "cooperative"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known; sections 98-109 have applied since the 1931 act (as amended through 1984 PA 298) to any corporation organized on a 'cooperative plan,' with no creation-date cutoff for coverage",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.65,
+                    "evidence": [
+                        {
+                            "claim": "Housing cooperatives",
+                            "authority": "MCL 450.99",
+                            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-99",
+                            "quote": "Corporations organized under a cooperative plan and governed by sections 98 to 109, inclusive, of this act are hereinafter in this act called cooperative corporations",
+                            "checked_on": "2026-09-22",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-09-22T11:26:20-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Condominium Act",
+                        "citation_range": "MCL 559.101 - 559.276",
+                        "scope_section": "MCL 559.273 - Applicability of amendatory act; applicability of certain subsections",
+                        "scope_url": "https://law.onecle.com/michigan/chapter-559/statute-act-59-of-1978/index.html",
+                        "claimed_quote": "This act applies to a condominium project or condominium unit as follows",
+                        "effective_date_note": "Original act effective July 1, 1978; §559.273 sets tiered applicability of later amendments based on the date a permit to sell was issued for the project.",
+                        "confidence": 0.6,
+                        "notes": "Act name and citation range (MCL 559.101–559.276) confirmed on official legislature.mi.gov pages (e.g., §559.101 'condominium act' short title). The scope/applicability text for §559.273 was only retrieved from a chapter-index page on a code-publisher site, not a page displaying that section alone, so the scope_url does not meet the 'specific section' preference.",
+                        "official_host": false,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "MCL 559.273 - Applicability of amendatory act; applicability of certain subsections",
+                            "url": "https://law.onecle.com/michigan/chapter-559/statute-act-59-of-1978/index.html",
+                            "quote": "This act applies to a condominium project or condominium unit as follows",
+                            "checked_on": "2026-09-22",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.9,
+                        "notes": "Michigan has no comprehensive Planned Community Act or general Homeowners Association Act governing detached-lot subdivisions; multiple sources confirm 'Michigan has a Condominium Act, but no general HOA act' and that non-condominium associations rely on their recorded declaration plus the general Michigan Nonprofit Corporation Act (Act 162 of 1982) for corporate governance. Condominiums (a different property type) are separately governed by the Michigan Condominium Act (MCL 559.101 et seq.); the narrow 2024 Homeowners' Energy Policy Act (MCL 559.301-559.317) only regulates solar/energy-improvement approvals for homeowners' associations and is not a comprehensive planned-community statute.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "yes",
+                        "act_name": "Michigan General Corporation Statute (cooperative corporation provisions), 1931 PA 327",
+                        "citation_range": "MCL 450.98 - MCL 450.109",
+                        "scope_section": "MCL 450.99",
+                        "scope_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-99",
+                        "claimed_quote": "Corporations organized under a cooperative plan and governed by sections 98 to 109, inclusive, of this act are hereinafter in this act called cooperative corporations",
+                        "effective_date_note": "none known; sections 98-109 have applied since the 1931 act (as amended through 1984 PA 298) to any corporation organized on a 'cooperative plan,' with no creation-date cutoff for coverage",
+                        "confidence": 0.65,
+                        "notes": "Michigan has no separate 'Housing Cooperative Act'; stock/housing cooperatives are instead organized and governed as 'cooperative corporations' under MCL 450.98-450.109 of the Michigan General Corporation Statute (a corporate-law chapter, not a real-property act), distinct from the Michigan Condominium Act (MCL 559.101 et seq.) which governs condominiums only. A subset of cooperatives receiving state housing-authority assistance ('consumer housing cooperatives') are additionally subject to Chapter 5 of the State Housing Development Authority Act of 1966, MCL 125.1471-125.1475.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "MCL 450.99",
+                            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-99",
+                            "quote": "Corporations organized under a cooperative plan and governed by sections 98 to 109, inclusive, of this act are hereinafter in this act called cooperative corporations",
+                            "checked_on": "2026-09-22",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "",
+                        "confidence": 0.75,
+                        "notes": "Michigan sources confirm the Nonprofit Corporation Act (MCL 450.2101 et seq.) 'applies to condominium associations and homeowners associations that are incorporated as nonprofit corporations,' meaning incorporation status is a precondition, not something the Act disclaims. No provision was found in the Condominium Act (MCL 559.101 et seq.) or elsewhere extending nonprofit-corporation director duties to associations regardless of incorporation status.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "Nonprofit Corporation Act, 1982 PA 162",
+                        "citation_range": "MCL 450.2101 to 450.3192",
+                        "scope_section": "MCL 450.2121",
+                        "scope_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2121",
+                        "claimed_quote": "Every domestic corporation formed under this act or under a predecessor act, for a purpose or purposes for which a corporation might be formed under this act.",
+                        "effective_date_note": "Act effective Jan. 1, 1983; Section 2121 also extends coverage to foreign corporations authorized to conduct affairs in Michigan and, per section 123, to certain corporations formed under other, non-repealed acts; no other vintage cutoff known.",
+                        "confidence": 0.93,
+                        "notes": "Homeowners associations in Michigan are typically incorporated under this Nonprofit Corporation Act (1982 PA 162), MCL 450.2101 et seq., with MCL 450.2121 serving as the general applicability provision.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "MCL 450.2121",
+                            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2121",
+                            "quote": "Every domestic corporation formed under this act or under a predecessor act, for a purpose or purposes for which a corporation might be formed under this act.",
+                            "checked_on": "2026-09-22",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    }
+                ]
+            }
         }
     }
 }

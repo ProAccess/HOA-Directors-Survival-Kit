@@ -355,7 +355,17 @@ $source_discovery_policy = [
     // codified statute — extra budget bought no better outcome there.
     'max_searches_per_topic' => (int)(getenv('SOURCE_DISCOVERY_MAX_SEARCHES_PER_TOPIC') ?: 3),
     // How many returned pages to fetch and section-test before giving up on a topic.
-    'max_candidates_per_topic' => (int)(getenv('SOURCE_DISCOVERY_MAX_CANDIDATES_PER_TOPIC') ?: 5),
+    // Raised from 5 to 8 on 2026-09-22. Unlike max_searches_per_topic above, these are
+    // plain fetches, not AI turns: the extra attempts cost time and host pacing, not
+    // tokens or search fees. Candidates are ordered official-first, so the extra slots
+    // are spent on publisher mirrors after the official pages have had their turn.
+    'max_candidates_per_topic' => (int)(getenv('SOURCE_DISCOVERY_MAX_CANDIDATES_PER_TOPIC') ?: 8),
+    // One extra search per JURISDICTION (not per topic) when a topic cannot be verified,
+    // asking whether any code publisher carries this state's law. Bounded by a recorded
+    // outcome: success writes the gate, failure is recorded as settled and never retried.
+    // Mirror URLs cannot be constructed instead - 7 hand-built candidates across two states
+    // returned 0 hits on 2026-09-22.
+    'publisher_fallback_enabled' => (getenv('SOURCE_DISCOVERY_PUBLISHER_FALLBACK') ?: '1') !== '0',
     // A search turn runs several provider-side searches and reads the results, so it
     // takes minutes, not the seconds the recall-based path needed.
     'web_search_timeout_secs' => (int)(getenv('SOURCE_DISCOVERY_WEB_SEARCH_TIMEOUT_SECS') ?: 300),

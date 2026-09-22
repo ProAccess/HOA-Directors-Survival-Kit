@@ -75,7 +75,8 @@ global $ai_discovery_model;
 $client = makeConfiguredAiClient((string)$ai_discovery_model, (int)sourceDiscoveryPolicy()['web_search_timeout_secs']);
 
 $startedAt = microtime(true);
-$search = runRetrievalSourceSearch($client, $jurisdiction, $topic, $domains);
+$authorityPreference = jurisdictionAuthorityPreference($options['jurisdiction'], $rules);
+$search = runRetrievalSourceSearch($client, $jurisdiction, $topic, $domains, $authorityPreference);
 $elapsed = round(microtime(true) - $startedAt, 1);
 
 if (!empty($search['error'])) {
@@ -114,7 +115,6 @@ $maxCandidates = (int)$policy['max_candidates_per_topic'];
 // Mirror the production gate, or this trace reports on candidates discovery would
 // never have tried and quietly disagrees with the real run.
 $candidates = (array)$search['candidates'];
-$authorityPreference = jurisdictionAuthorityPreference($options['jurisdiction'], $rules);
 if ($authorityPreference === 'secondary_only') {
     $before = count($candidates);
     $candidates = array_values(array_filter($candidates, static function (array $candidate): bool {
@@ -122,6 +122,23 @@ if ($authorityPreference === 'secondary_only') {
         return !sourceDiscoveryIsLikelyOfficialHost($host);
     }));
     echo "\nAuthority preference: secondary_only — skipped " . ($before - count($candidates)) . " official-host candidate(s).\n";
+}
+
+// Production builds the publisher's URL from the citation and tries it first; without the
+// same step here the trace would show a mirror winning a race production never ran.
+if ($authorityPreference !== 'secondary_only') {
+    $claimed = (string)($search['proposal']['citation'] ?? '');
+    $officialUrl = $claimed === '' ? '' : sourceOfficialUrlForCitation($options['jurisdiction'], $claimed);
+    if ($officialUrl !== '') {
+        $already = false;
+        foreach ($candidates as $candidate) {
+            if (strcasecmp(trim((string)($candidate['url'] ?? '')), $officialUrl) === 0) $already = true;
+        }
+        if (!$already) {
+            array_unshift($candidates, ['url' => $officialUrl, 'origin' => 'official_pattern']);
+            echo "Official pattern: built " . $officialUrl . " and queued it first.\n";
+        }
+    }
 }
 
 echo "\n-- Candidate loop (max {$maxCandidates}) --\n";

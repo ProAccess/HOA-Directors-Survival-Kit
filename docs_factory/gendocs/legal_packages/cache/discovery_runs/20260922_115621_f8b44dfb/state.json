@@ -1,0 +1,38 @@
+{
+    "run_id": "20260922_115621_f8b44dfb",
+    "created_at": "2026-09-22T11:56:21-07:00",
+    "updated_at": "2026-09-22T11:56:50-07:00",
+    "status": "completed",
+    "layer": "system",
+    "label": "",
+    "jurisdiction_count": 1,
+    "topic_count": 1,
+    "items": [
+        {
+            "jurisdiction": "us/ga",
+            "topic_key": "meetings/notice_requirement",
+            "regime": "",
+            "status": "done",
+            "attempts": 1,
+            "lease_until": 0,
+            "worker": "",
+            "reason_code": "topic_not_governed",
+            "detail": "O.C.G.A. § 44-3-230 (Georgia Property Owners' Association Act, Title 44, Ch. 3, Art. 6) sets a 21-day notice requirement for annual/regularly scheduled meetings and 7-day notice for other meetings, stating time, place, and (for special meetings) purpose, delivered personally, by U.S. mail, statutory overnight delivery, or electronically under the Uniform Electronic Transactions Act. However, this notice requirement applies expressly to 'meetings of the members of the association,' not to board of directors meetings. Secondary legal sources confirm that neither the Georgia POAA nor the Georgia Condominium Act imposes any statutory notice or open-meeting requirement specifically for board of directors' meetings; such matters are left to the association's bylaws. Because the statute of record does not govern board-meeting notice (the topic at issue), governs_topic is marked 'no,' though § 44-3-230 is reported as the closest analogous, directly on-point statutory provision within this jurisdiction's community-association meeting-notice scheme.",
+            "started_at": "2026-09-22T11:56:21-07:00",
+            "finished_at": "2026-09-22T11:56:50-07:00",
+            "duration_secs": 29,
+            "authority_tier": "",
+            "citation": "O.C.G.A. § 44-3-230",
+            "input_tokens": 50529,
+            "output_tokens": 2445,
+            "model": "claude-sonnet-5",
+            "search_requests": 3,
+            "search_queries": [
+                "Georgia Property Owners Association Act board meeting notice O.C.G.A.",
+                "O.C.G.A. 44-3-toties board meeting notice homeowners association",
+                "Georgia POAA 44-3-231 board of directors meeting notice open"
+            ],
+            "legs": 1
+        }
+    ]
+}
