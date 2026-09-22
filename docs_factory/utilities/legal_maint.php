@@ -911,6 +911,66 @@ function sourceDiscoveryUrlSpecializers(): array
 }
 
 /**
+ * Builds the OFFICIAL publisher's URL for a citation, from the citation alone.
+ *
+ * Different in kind from sourceDiscoveryUrlSpecializers() above, which repairs a URL you
+ * already hold. This needs no URL at all, which is the point: candidate ranking can only
+ * reorder what a web search happened to return, so when the search never surfaces the
+ * legislature's own page the mirror wins by being the only thing present. Measured
+ * 2026-09-21: 13 sources across us/ca, us/co and us/nv rested on public.law mirrors whose
+ * official equivalents resolved and verified on the first attempt.
+ *
+ * A builder returns '' whenever it cannot be confident, and nothing here is trusted on its
+ * own - the URL it produces still has to pass verifyCandidateContainsSection() like any
+ * other candidate. The builder proposes; the gate disposes.
+ *
+ * Add a jurisdiction here only after fetching one real section from the pattern and READING
+ * it. A site that answers 200 for any section number is not evidence the pattern is right.
+ */
+function sourceOfficialUrlBuilders(): array
+{
+    return [
+        // California — leginfo section viewer, the shape already backing 18 us/ca sources.
+        'us/ca' => static function (string $citation, string $section): string {
+            $isCorp = (bool)preg_match('/\bcorp(?:oration)?s?\.?\s+code\b/i', $citation);
+            $isCivil = (bool)preg_match('/\bciv(?:il)?\.?\s+code\b/i', $citation);
+            // Other California codes exist; building one as CIV would be a guess.
+            if (!$isCorp && !$isCivil) return '';
+            return 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode='
+                . ($isCorp ? 'CORP' : 'CIV')
+                . '&sectionNum=' . rawurlencode(rtrim($section, '.') . '.');
+        },
+        // Colorado — the state publishes whole TITLES as PDF, not sections as HTML, so the
+        // official link is necessarily coarser to read than a mirror's section page. That is
+        // why repointing keeps the mirror as an alternate rather than discarding it.
+        'us/co' => static function (string $citation, string $section): string {
+            if (!preg_match('/^(\d{1,2})-/', $section, $m)) return '';
+            return 'https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-'
+                . str_pad($m[1], 2, '0', STR_PAD_LEFT) . '.pdf';
+        },
+        // Nevada — NRS chapter page, section carried in the fragment the site's own anchors use.
+        'us/nv' => static function (string $citation, string $section): string {
+            if (!preg_match('/\b(?:NRS|Nev\.\s*Rev\.\s*Stat\.)/i', $citation)) return '';
+            if (!preg_match('/^(\d{1,3})\.(\d+[A-Za-z]?)$/', $section, $m)) return '';
+            return 'https://www.leg.state.nv.us/NRS/NRS-' . $m[1] . '.html#NRS' . $m[1] . 'Sec' . $m[2];
+        },
+    ];
+}
+
+/** The official URL for this citation, or '' when this jurisdiction has no known pattern. */
+function sourceOfficialUrlForCitation(string $jKey, string $citation): string
+{
+    $builder = sourceOfficialUrlBuilders()[strtolower(trim($jKey))] ?? null;
+    if (!is_callable($builder)) return '';
+
+    $section = sourceExtractPrimarySectionToken($citation);
+    if ($section === '') return '';
+
+    $url = trim((string)$builder($citation, $section));
+    return filter_var($url, FILTER_VALIDATE_URL) ? $url : '';
+}
+
+/**
  * Applies the first matching entry from sourceDiscoveryUrlSpecializers() to $url, or
  * returns $url unchanged if no specializer matches (the common case for every
  * jurisdiction that has no known link quirk).
@@ -2897,6 +2957,25 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
                 'citation' => $claimedCitation,
                 'reasons' => ['This jurisdiction is set to use non-official sources, but the search returned no non-official page for the cited section.'],
             ];
+        }
+    }
+
+    // Ordering can only prefer an official page the search actually returned. Where the
+    // publisher's URL is derivable from the citation, try it ahead of everything else so a
+    // mirror cannot win simply by being the only result.
+    if ($authorityPreference !== 'secondary_only') {
+        $officialUrl = sourceOfficialUrlForCitation($jKey, $claimedCitation);
+        if ($officialUrl !== '') {
+            $already = false;
+            foreach ($candidates as $candidate) {
+                if (strcasecmp(trim((string)($candidate['url'] ?? '')), $officialUrl) === 0) {
+                    $already = true;
+                    break;
+                }
+            }
+            if (!$already) {
+                array_unshift($candidates, ['url' => $officialUrl, 'origin' => 'official_pattern']);
+            }
         }
     }
 

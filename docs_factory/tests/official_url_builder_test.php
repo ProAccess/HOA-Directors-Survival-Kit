@@ -1,0 +1,95 @@
+<?php
+
+/**
+ * Candidate ranking can only prefer an official page the search actually returned. These
+ * builders construct the publisher's URL from the citation alone, so a mirror cannot win by
+ * being the only result — the failure that put 13 sources on public.law while leginfo,
+ * content.leg.colorado.gov and leg.state.nv.us served the same sections fine.
+ *
+ * A builder must refuse rather than guess: every URL it returns is a claim about where a
+ * state publishes its law.
+ */
+
+chdir(dirname(__DIR__, 2));
+require_once 'docs_factory/config.php';
+require_once 'docs_factory/utilities/legal_maint.php';
+
+$pass = 0;
+$fail = 0;
+$check = function (string $label, bool $ok, string $got = '') use (&$pass, &$fail) {
+    if ($ok) {
+        $pass++;
+        echo "  PASS  $label\n";
+    } else {
+        $fail++;
+        echo "  FAIL  $label  -> $got\n";
+    }
+};
+
+echo "A: it builds the shape each state actually publishes\n";
+$ca = sourceOfficialUrlForCitation('us/ca', 'Cal. Civ. Code § 5300');
+$check(
+    'California civil code',
+    $ca === 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5300.',
+    $ca
+);
+$corp = sourceOfficialUrlForCitation('us/ca', 'Cal. Corp. Code § 7231(a)-(b)');
+$check('California corporations code uses CORP', str_contains($corp, 'lawCode=CORP'), $corp);
+$co = sourceOfficialUrlForCitation('us/co', 'C.R.S. 38-33.3-302');
+$check('Colorado title PDF', str_ends_with($co, 'crs2024-title-38.pdf'), $co);
+$check(
+    'Colorado single-digit title is zero padded',
+    str_ends_with(sourceOfficialUrlForCitation('us/co', 'C.R.S. 7-128-401'), 'crs2024-title-07.pdf'),
+    sourceOfficialUrlForCitation('us/co', 'C.R.S. 7-128-401')
+);
+$nv = sourceOfficialUrlForCitation('us/nv', 'NRS 116.31152 - Study of reserves');
+$check(
+    'Nevada chapter page with section anchor',
+    $nv === 'https://www.leg.state.nv.us/NRS/NRS-116.html#NRS116Sec31152',
+    $nv
+);
+
+echo "\nB: whatever it builds must be an official host\n";
+foreach (['us/ca' => $ca, 'us/co' => $co, 'us/nv' => $nv] as $jKey => $url) {
+    $check(
+        "$jKey builds an official host",
+        sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($url, PHP_URL_HOST) ?: '')),
+        $url
+    );
+}
+
+echo "\nC: it refuses rather than guesses\n";
+// California publishes many codes; building a Government Code cite as CIV would invent a link.
+$check(
+    'an unmapped California code is refused',
+    sourceOfficialUrlForCitation('us/ca', 'Cal. Gov. Code § 12956.1') === '',
+    sourceOfficialUrlForCitation('us/ca', 'Cal. Gov. Code § 12956.1')
+);
+$check(
+    'a Nevada citation with no NRS marker is refused',
+    sourceOfficialUrlForCitation('us/nv', 'Clark County Code § 30.44') === '',
+    sourceOfficialUrlForCitation('us/nv', 'Clark County Code § 30.44')
+);
+$check(
+    'a jurisdiction with no known publisher is refused',
+    sourceOfficialUrlForCitation('us/ar', 'Ark. Code Ann. § 18-13-116') === '',
+    sourceOfficialUrlForCitation('us/ar', 'Ark. Code Ann. § 18-13-116')
+);
+$check('an empty citation is refused', sourceOfficialUrlForCitation('us/ca', '') === '', 'built something');
+$check(
+    'a citation carrying no section number is refused',
+    sourceOfficialUrlForCitation('us/ca', 'Cal. Civ. Code, Davis-Stirling Act') === '',
+    sourceOfficialUrlForCitation('us/ca', 'Cal. Civ. Code, Davis-Stirling Act')
+);
+
+echo "\nD: a built URL is a proposal, not proof\n";
+// Nothing here bypasses the gate: the builder only adds a candidate, and
+// verifyCandidateContainsSection() still has to find the section on the page.
+$check(
+    'builders are consulted per jurisdiction, not globally',
+    array_keys(sourceOfficialUrlBuilders()) === ['us/ca', 'us/co', 'us/nv'],
+    implode(',', array_keys(sourceOfficialUrlBuilders()))
+);
+
+echo "\n$pass passed, $fail failed\n";
+exit($fail === 0 ? 0 : 1);
