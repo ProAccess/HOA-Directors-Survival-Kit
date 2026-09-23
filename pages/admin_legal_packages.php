@@ -909,7 +909,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             font-size: 0.95rem;
             font-weight: 700;
             box-shadow: 0 0 0 3px rgba(46, 134, 222, 0.10);
-            animation: sourceSearchPulse 1.6s ease-in-out infinite;
+            /* alternate + half-length keyframes: the fade out retraces the fade in exactly,
+               rather than easing twice within one pass. */
+            animation: sourceSearchPulse 0.8s ease-in-out infinite alternate;
+            will-change: background-color, box-shadow;
         }
 
         .source-discovery-progress img {
@@ -962,13 +965,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         @keyframes sourceSearchPulse {
 
-            0%,
-            100% {
+            from {
                 background-color: #eef7ff;
                 box-shadow: 0 0 0 2px rgba(46, 134, 222, 0.10);
             }
 
-            50% {
+            to {
                 background-color: #dff0ff;
                 box-shadow: 0 0 0 6px rgba(46, 134, 222, 0.16);
             }
@@ -1869,7 +1871,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     <label class="d-block mb-1" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckLinks" checked>
                                         <strong>Screen source pages</strong>
-                                        <span class="text-muted"> — free, but fetches every saved source's web page (roughly 5-15 seconds each), so it takes longer for jurisdictions with many sources.</span>
+                                        <span class="text-muted"> — free, and faster than it sounds: it fetches every saved source's web page, but that averages about a second each, so a jurisdiction of 20 sources finishes in well under a minute.</span>
                                     </label>
                                     <label class="d-block mb-0" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckRelevance">
@@ -11502,6 +11504,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ' onclick="return _stopSourceDiscovery()">' + stopLabel + '</button></span>';
         }
 
+        // Repaints the progress box WITHOUT replacing the animated wrapper. The poll runs every
+        // 1200ms against a 1600ms pulse, so rebuilding the wrapper restarted the animation
+        // before it could fade back and the fade-out read as a hard cut rather than a pulse.
+        function _sourceDiscoveryProgressPaint(statusEl, progress) {
+            if (!statusEl) return;
+            const html = _sourceDiscoveryProgressHtml(progress);
+            const live = statusEl.querySelector('.source-discovery-progress');
+            if (!live) {
+                statusEl.innerHTML = html;
+                return;
+            }
+            const staged = document.createElement('div');
+            staged.innerHTML = html;
+            const fresh = staged.querySelector('.source-discovery-progress');
+            if (!fresh) {
+                statusEl.innerHTML = html;
+                return;
+            }
+            live.innerHTML = fresh.innerHTML;
+        }
+
         // ---- Source-discovery scope pickers -------------------------------------
         // Selection is the single source of truth; the Advanced textareas are kept in
         // sync both ways so a saved scope can never disagree with what the run uses.
@@ -12319,7 +12342,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         const progress = progressData && progressData.progress ? progressData.progress : {};
                         if (!status || !progress.topic_key) return;
                         status.className = 'text-info';
-                        status.innerHTML = _sourceDiscoveryProgressHtml(progress);
+                        _sourceDiscoveryProgressPaint(status, progress);
                     } catch (_) {}
                 }, 1200);
 

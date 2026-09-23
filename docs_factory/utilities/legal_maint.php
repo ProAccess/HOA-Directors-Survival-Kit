@@ -2809,6 +2809,138 @@ function throttleHostRequest(string $host, float $minIntervalSecs = 0.0): float
 }
 
 /**
+ * The trusted root store this PHP build actually uses for TLS.
+ */
+function tlsRootStorePath(): string
+{
+    $configured = trim((string)ini_get('curl.cainfo'));
+    if ($configured !== '' && is_file($configured)) return $configured;
+    $default = (string)(openssl_get_cert_locations()['default_cert_file'] ?? '');
+    return is_file($default) ? $default : '';
+}
+
+function tlsBundleCacheDir(): string
+{
+    $dir = sys_get_temp_dir() . '/hoakit_tls_chain';
+    if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) return '';
+    return $dir;
+}
+
+/**
+ * Path to an already-repaired chain bundle for this URL's host, or '' if none is cached.
+ */
+function tlsChainBundleForUrl(string $url): string
+{
+    $host = strtolower((string)(parse_url($url, PHP_URL_HOST) ?: ''));
+    if ($host === '') return '';
+    $dir = tlsBundleCacheDir();
+    if ($dir === '') return '';
+    $path = $dir . '/' . sha1($host) . '.pem';
+    return is_file($path) ? $path : '';
+}
+
+/**
+ * Supplies an intermediate CA that a server failed to send, so its chain can be completed.
+ *
+ * Some official hosts present only their leaf certificate (Michigan's legislature is one),
+ * which browsers and macOS curl hide by fetching the missing intermediate from the leaf's
+ * Authority Information Access extension. PHP's curl+OpenSSL does not, so those sites read
+ * as unreachable here and discovery silently falls through to commercial republishers.
+ *
+ * Verification is never weakened. The peer certificate is read WITHOUT verification purely
+ * to learn the CA Issuers URL it advertises; nothing from that connection is used as page
+ * content. The downloaded intermediate is then verified against the real root store, and is
+ * cached only if OpenSSL — not this code — confirms it chains to a trusted root. A forged
+ * intermediate fails that check and is discarded, so the retry cannot trust anything the
+ * normal request would have rejected.
+ *
+ * @return string Path to a bundle of root store + verified intermediate, or '' if unavailable.
+ */
+function repairTlsChainForUrl(string $url): string
+{
+    static $attempted = [];
+
+    $host = strtolower((string)(parse_url($url, PHP_URL_HOST) ?: ''));
+    $port = (int)(parse_url($url, PHP_URL_PORT) ?: 443);
+    if ($host === '') return '';
+
+    $roots = tlsRootStorePath();
+    $dir = tlsBundleCacheDir();
+    if ($roots === '' || $dir === '') return '';
+
+    $bundlePath = $dir . '/' . sha1($host) . '.pem';
+    if (is_file($bundlePath)) return $bundlePath;
+    if (isset($attempted[$host])) return '';
+    $attempted[$host] = true;
+
+    $ctx = stream_context_create(['ssl' => [
+        'verify_peer' => false,
+        'verify_peer_name' => false,
+        'capture_peer_cert' => true,
+        'SNI_enabled' => true,
+        'peer_name' => $host,
+    ]]);
+    $client = @stream_socket_client(
+        'ssl://' . $host . ':' . $port,
+        $errno,
+        $errstr,
+        (float)max(5, sourceValidationPolicy()['fetch_timeout_secs']),
+        STREAM_CLIENT_CONNECT,
+        $ctx
+    );
+    if ($client === false) return '';
+    $params = stream_context_get_params($client);
+    fclose($client);
+
+    $leaf = $params['options']['ssl']['peer_certificate'] ?? null;
+    if ($leaf === null) return '';
+    $parsed = @openssl_x509_parse($leaf);
+    $aia = (string)($parsed['extensions']['authorityInfoAccess'] ?? '');
+    if ($aia === '' || !preg_match('~CA Issuers\s*-\s*URI:\s*(\S+)~i', $aia, $m)) return '';
+
+    $issuerUrl = trim($m[1]);
+    if (!preg_match('~^https?://~i', $issuerUrl)) return '';
+
+    $ch = curl_init($issuerUrl);
+    if ($ch === false) return '';
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_MAXREDIRS => 3,
+        CURLOPT_TIMEOUT => max(5, (int)sourceValidationPolicy()['fetch_timeout_secs']),
+        CURLOPT_USERAGENT => 'HOA-Directors-Survival-Kit/1.0',
+    ]);
+    $raw = curl_exec($ch);
+    $ok = curl_errno($ch) === 0 && (int)curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200;
+    curl_close($ch);
+    if (!$ok || !is_string($raw) || $raw === '') return '';
+
+    // CA Issuers is normally DER; accept PEM too since a few CAs serve it that way.
+    $pem = '';
+    if (str_contains($raw, '-----BEGIN CERTIFICATE-----')) {
+        $pem = $raw;
+    } else {
+        $encoded = chunk_split(base64_encode($raw), 64, "\n");
+        $candidate = "-----BEGIN CERTIFICATE-----\n" . $encoded . "-----END CERTIFICATE-----\n";
+        if (@openssl_x509_read($candidate) !== false) $pem = $candidate;
+    }
+    if ($pem === '' || @openssl_x509_read($pem) === false) return '';
+
+    if (openssl_x509_checkpurpose($pem, X509_PURPOSE_ANY, [$roots]) !== true) return '';
+
+    $rootsPem = (string)@file_get_contents($roots);
+    if ($rootsPem === '') return '';
+    $tmp = $bundlePath . '.' . getmypid() . '.tmp';
+    if (@file_put_contents($tmp, $rootsPem . "\n" . $pem) === false) return '';
+    if (!@rename($tmp, $bundlePath)) {
+        @unlink($tmp);
+        return '';
+    }
+
+    return $bundlePath;
+}
+
+/**
  * Records what happened for a jurisdiction/topic pair even when NO source resulted.
  *
  * A timed-out search, an unreadable reply, or a citation no page could prove leaves
@@ -3232,7 +3364,11 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
 
         $isPartial = ($governsTopic === 'partial');
         $coverage = ($isPartial || $topicMismatch) ? 'partial' : 'full';
-        $reasons = ['Cited section located on the retrieved official page.'];
+        // Must name the tier actually fetched: a record claiming "official page" while its own
+        // verification block says secondary defeats the review it exists to support.
+        $reasons = [$authorityTier === 'official'
+            ? 'Cited section located on the retrieved official page.'
+            : 'No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (' . $host . '), which is admitted as a fallback and can be upgraded when an official page becomes reachable.'];
         if ($isPartial) {
             $reasons[] = 'Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.';
         }
@@ -6874,22 +7010,49 @@ function fetchUrlDocument(string $url, int $timeoutSecs = 0): array
     if ($timeoutSecs <= 0) $timeoutSecs = sourceValidationPolicy()['fetch_timeout_secs'];
     $failure = ['ok' => false, 'status' => 0, 'content_type' => '', 'html' => '', 'text' => ''];
 
-    $ch = curl_init($url);
-    if ($ch === false) return $failure;
+    $attempt = static function (string $url, int $timeoutSecs, string $caBundle): array {
+        $ch = curl_init($url);
+        if ($ch === false) return ['body' => false, 'status' => 0, 'content_type' => '', 'errno' => 0];
 
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_FOLLOWLOCATION => true,
-        CURLOPT_MAXREDIRS => 5,
-        CURLOPT_TIMEOUT => max(5, $timeoutSecs),
-        CURLOPT_USERAGENT => 'HOA-Directors-Survival-Kit/1.0',
-        CURLOPT_ENCODING => '',
-        CURLOPT_HTTPHEADER => ['Accept: text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8'],
-    ]);
-    $body = curl_exec($ch);
-    $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $contentType = strtolower((string)curl_getinfo($ch, CURLINFO_CONTENT_TYPE));
-    curl_close($ch);
+        $opts = [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_MAXREDIRS => 5,
+            CURLOPT_TIMEOUT => max(5, $timeoutSecs),
+            CURLOPT_USERAGENT => 'HOA-Directors-Survival-Kit/1.0',
+            CURLOPT_ENCODING => '',
+            CURLOPT_HTTPHEADER => ['Accept: text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8'],
+        ];
+        if ($caBundle !== '') $opts[CURLOPT_CAINFO] = $caBundle;
+        curl_setopt_array($ch, $opts);
+
+        $body = curl_exec($ch);
+        $out = [
+            'body' => $body,
+            'status' => (int)curl_getinfo($ch, CURLINFO_HTTP_CODE),
+            'content_type' => strtolower((string)curl_getinfo($ch, CURLINFO_CONTENT_TYPE)),
+            'errno' => curl_errno($ch),
+        ];
+        curl_close($ch);
+        return $out;
+    };
+
+    $result = $attempt($url, $timeoutSecs, tlsChainBundleForUrl($url));
+
+    // 60/51 are curl's peer-verification failures across versions; CURLE_PEER_FAILED_VERIFICATION
+    // is not defined in every PHP build, so the numbers are used rather than the constant.
+    // A server that omits its intermediate is indistinguishable from a dead host here;
+    // complete the chain (still fully verified) and retry once before reporting failure.
+    if (in_array($result['errno'], [60, 51], true)) {
+        $bundle = repairTlsChainForUrl($url);
+        if ($bundle !== '') {
+            $result = $attempt($url, $timeoutSecs, $bundle);
+        }
+    }
+
+    $body = $result['body'];
+    $status = $result['status'];
+    $contentType = $result['content_type'];
 
     if ($body === false || $status < 200 || $status >= 400 || trim((string)$body) === '') {
         $failure['status'] = $status;
