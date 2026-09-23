@@ -117,6 +117,8 @@ foreach ($jurisdictions as $jKey) {
 
         array_unshift($urls, $official);
         $sources[$i]['url'] = implode('|', array_values(array_unique($urls)));
+        // The tier describes the primary URL, which just changed.
+        $sources[$i]['authority_tier'] = sourceAuthorityTierForUrl($sources[$i]['url']);
         // Per-URL verdicts describe the old ordering, so carrying them over would let the
         // new primary inherit a status from a page it has nothing to do with.
         unset($sources[$i]['link_url_status']);

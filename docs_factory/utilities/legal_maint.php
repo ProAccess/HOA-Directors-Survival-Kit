@@ -1633,6 +1633,15 @@ function sourceValidationPolicy(): array
     ];
 }
 
+/** 'official' or 'secondary' from a source's primary URL; '' when it has none. */
+function sourceAuthorityTierForUrl(string $url): string
+{
+    $primary = trim(explode('|', $url)[0]);
+    $host = (string)(parse_url($primary, PHP_URL_HOST) ?: '');
+    if ($host === '') return '';
+    return sourceDiscoveryIsLikelyOfficialHost($host) ? 'official' : 'secondary';
+}
+
 function sourceDiscoveryIsLikelyOfficialHost(string $host): bool
 {
     $host = strtolower(trim($host));
@@ -3881,6 +3890,7 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
         $sources[$index]['admission_status'] = 'admitted';
         $sources[$index]['discovery_confidence'] = (float)$assessment['confidence'];
         $sources[$index]['discovered_at'] = $now;
+        $sources[$index]['authority_tier'] = sourceAuthorityTierForUrl((string)($sources[$index]['url'] ?? ''));
         if ($contentHash !== '') {
             $sources[$index]['content_hash'] = $contentHash;
             $sources[$index]['last_change_check'] = $now;
@@ -3904,6 +3914,7 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
             'admission_status' => 'admitted',
             'discovery_confidence' => (float)$assessment['confidence'],
             'discovered_at' => $now,
+            'authority_tier' => sourceAuthorityTierForUrl((string)$assessment['url']),
             'topic_discovery' => [$topicKey => $topicEntry],
         ];
     }
@@ -4574,9 +4585,11 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'consolidated_citations' => is_array($s['consolidated_citations'] ?? null) ? $s['consolidated_citations'] : [],
                     'consolidated_notes'     => is_array($s['consolidated_notes'] ?? null) ? $s['consolidated_notes'] : [],
                     'consolidated_at'        => (string)($s['consolidated_at'] ?? ''),
+                    // Always derived: a stored value goes stale whenever any path rewrites the URL.
+                    'authority_tier'         => sourceAuthorityTierForUrl((string)($s['url'] ?? '')),
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'authority_tier' => ''];
         }, $data['sources']);
     }
 
@@ -13101,7 +13114,8 @@ switch ($action) {
                 &$lastActivity,
                 &$spentInputTokens,
                 &$spentOutputTokens,
-                &$spentSearches
+                &$spentSearches,
+                &$lastResult
             ): void {
                 if ($activity !== null) {
                     $lastActivity = $activity;
@@ -13118,6 +13132,7 @@ switch ($action) {
                     'jurisdiction' => $jKey,
                     'topic_key' => (string)$topic['topic_key'],
                     'activity' => $lastActivity,
+                    'last_result' => (array)($lastResult ?? []),
                     // Shown continuously so a slow run reads as deliberate courtesy rather
                     // than as the system having stalled.
                     'pacing_note' => 'Requests to each government website are deliberately spaced out so this search does not slow the site down for anyone else. This makes the run take longer on purpose.',
@@ -13166,6 +13181,7 @@ switch ($action) {
                         // wants a second opinion even on a reliable source.
                         if (!$forceResearch && !empty($baseOutcome['registered']) && !empty($baseOutcome['registered_reliable'])) {
                             $summary['skipped_already_reliable']++;
+                            $lastResult = ['topic_key' => $topicLabel . $regimeNote, 'outcome' => 'skipped', 'text' => 'Already covered by a verified source'];
                             $reportDiscoveryProgress('Already covered by a verified source — not searched again. ' . $position . '.');
                             $outcomes[] = array_merge($baseOutcome, [
                                 'status' => 'skipped_already_reliable',
@@ -13195,6 +13211,7 @@ switch ($action) {
                         $settled = $forceResearch ? null : sourceDiscoverySettledAnswer($jKey, $layer, $topicLabel, $regimeKey);
                         if ($settled !== null) {
                             $summary['skipped_recently_searched'] = ($summary['skipped_recently_searched'] ?? 0) + 1;
+                            $lastResult = ['topic_key' => $topicLabel . $regimeNote, 'outcome' => 'skipped', 'text' => 'Already answered on ' . $settled['asked_on']];
                             $reportDiscoveryProgress('Already answered on ' . $settled['asked_on'] . ' — not asked again. ' . $position . '.');
                             $outcomes[] = array_merge($baseOutcome, [
                                 'status' => 'skipped_recently_searched',
@@ -13249,6 +13266,20 @@ switch ($action) {
                         // Recorded for EVERY outcome, so a timeout or an unverifiable
                         // citation survives the run instead of vanishing with the response.
                         recordTopicDiscoveryStatus($jKey, $layer, $topicLabel, $found, $regimeKey);
+
+                        $lastResult = [
+                            'topic_key' => $topicLabel . $regimeNote,
+                            'outcome' => $status === 'admitted' ? 'admitted' : ($status === 'no_authority_found' ? 'none' : 'failed'),
+                            'text' => match (true) {
+                                $status === 'admitted' => 'Verified ' . (string)$found['citation']
+                                    . ' (' . ((string)($found['authority_tier'] ?? '') === 'secondary' ? 'secondary source' : 'official') . ')',
+                                (string)($found['reason_code'] ?? '') === 'topic_not_governed' => 'No such requirement in this jurisdiction',
+                                (string)($found['reason_code'] ?? '') === 'no_verifiable_page' => 'Citation found but no page verified it',
+                                $status === 'no_authority_found' => 'No governing authority found',
+                                default => 'Search could not complete (will retry)',
+                            },
+                            'candidates' => count((array)($found['candidates_tried'] ?? [])),
+                        ];
 
                         $outcomes[] = array_merge($baseOutcome, $found);
                         $processed++;

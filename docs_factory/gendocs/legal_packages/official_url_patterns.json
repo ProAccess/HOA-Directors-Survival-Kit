@@ -1,0 +1,14 @@
+{
+    "us/mi": {
+        "template": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-{chapter}-{tail_squashed}",
+        "support": 9,
+        "inferred_at": "2026-09-23T11:39:07-07:00",
+        "method": "inferred_from_stored_official_urls",
+        "human_confirmed": false,
+        "verified_against": {
+            "source_index": 22,
+            "citation": "MCL 450.2304(7) (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2304"
+        }
+    }
+}

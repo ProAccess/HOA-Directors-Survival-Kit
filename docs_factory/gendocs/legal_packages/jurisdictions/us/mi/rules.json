@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/mi",
-    "jurisdiction_label": "United States — Michigan",
+    "jurisdiction_label": "United States \u2014 Michigan",
     "version": "0.1",
     "effective_date": "",
-    "last_verified": "2026-09-22",
+    "last_verified": "2026-09-23",
     "next_review_due": "",
     "sources": [
         {
             "citation": "MCL 559.169 (Michigan Condominium Act, Assessment of Common Expenses; Contribution of Co-Owner)",
-            "url": "https://law.onecle.com/michigan/chapter-559/statute-act-59-of-1978/index.html",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-169|https://law.onecle.com/michigan/chapter-559/statute-act-59-of-1978/index.html",
             "last_verified": "2026-09-22T13:49:11-07:00",
-            "last_change_check": "2026-09-22T13:49:11-07:00",
+            "last_change_check": "2026-09-23T11:40:34-07:00",
             "last_verified_method": "",
             "content_hash": "b28fc38dba7a31f93fbd02597b236f49337332abd1ff36b3d90ccb386d21f62a",
             "notes": "MCL 559.169 is the core Michigan Condominium Act provision governing the purpose and allocation method of common-expense assessments (general assessments per master-deed percentages and special limited-common-element assessments), and co-owners cannot be exempted by nonuse/waiver. However, this section does not itself impose a specific 'notice' requirement for levying or increasing assessments; related notice provisions in the Act (e.g., MCL 559.171, 'Notice of Proposed Action') address notice for certain proposed actions like master deed amendments/reservations rather than routine assessment notices. The Act does not contain a single section combining both 'assessment purpose' and 'assessment notice' requirements as a unified topic the way some other states' statutes do, so this citation is reported as the most directly applicable but only partially covering the full topic description.",
@@ -33,9 +33,9 @@
                     "governs_topic": "partial",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-22T13:49:11-07:00",
+                        "verified_at": "2026-09-23T11:40:34-07:00",
                         "verified_url": "https://law.onecle.com/michigan/chapter-559/statute-act-59-of-1978/index.html",
-                        "content_hash": "b28fc38dba7a31f93fbd02597b236f49337332abd1ff36b3d90ccb386d21f62a",
+                        "content_hash": "7e715197010fca394766840f7c5eda3e8a722ed4480a6eb7f9a2cf4822178e6f",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "MCL 559.169 (Michigan Condominium Act, Assessment of Common Expenses; Contribution of Co-Owner)",
@@ -45,7 +45,9 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 252,
-                        "excerpt_opening": "Section 559.169 Assessment Of Common Expenses; Contribution Of Co-owner. (1) Except to the extent that the condominium documents provide otherwise, common expenses associated with the maintenance, repair, renovation, restoration, or replacement of a..."
+                        "excerpt_opening": "559.169 Assessment of common expenses; contribution of co-owner. Sec. 69. (1) Except to the extent that the condominium documents provide otherwise, common expenses associated with the maintenance, repair, renovation, restoration, or replacement of a limited common element shall be specially assessed against the condominium unit to which that limited common element was assigned at the time the exp",
+                        "last_change_check": "2026-09-23T11:40:34-07:00",
+                        "baseline_accepted_from": "b28fc38dba7a31f93fbd02597b236f49337332abd1ff36b3d90ccb386d21f62a"
                     },
                     "candidates": [
                         {
@@ -107,30 +109,42 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-23T11:40:34-07:00",
+            "link_content_hash": "7e715197010fca394766840f7c5eda3e8a722ed4480a6eb7f9a2cf4822178e6f",
+            "link_url_status": {
+                "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-169": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-23T11:40:33-07:00"
+                },
+                "https://law.onecle.com/michigan/chapter-559/statute-act-59-of-1978/index.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-23T11:40:34-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
             "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
+            "baseline_rebased_at": "2026-09-23T11:40:34-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
             "consolidated_citations": [],
             "consolidated_notes": [],
-            "consolidated_at": ""
+            "consolidated_at": "",
+            "authority_tier": "official"
         },
         {
-            "citation": "MCL § 559.169 (Michigan Condominium Act, Sec. 69 — Assessment of common expenses; contribution of co-owner)",
-            "url": "https://micondolaw.com/2015/09/04/the-differences-between-an-additional-assessment-and-a-special-assessment-in-a-michigan-condominium-association/",
+            "citation": "MCL \u00a7 559.169 (Michigan Condominium Act, Sec. 69 \u2014 Assessment of common expenses; contribution of co-owner)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-169|https://micondolaw.com/2015/09/04/the-differences-between-an-additional-assessment-and-a-special-assessment-in-a-michigan-condominium-association/",
             "last_verified": "2026-09-22T13:50:29-07:00",
-            "last_change_check": "2026-09-22T13:50:29-07:00",
+            "last_change_check": "2026-09-23T11:40:34-07:00",
             "last_verified_method": "",
             "content_hash": "3e66b300794411ad2e9bec4aec937b6755bb969c39d5142142916a7d3e351645",
-            "notes": "Michigan has no single, comprehensive statute governing homeowners associations generally. Non-condominium HOAs derive assessment authority almost entirely from their recorded declaration/bylaws, with only general corporate-procedure rules supplied by the Michigan Nonprofit Corporation Act (Act 162 of 1982); that Act does not itself set special-assessment authority, process, dollar limits, or member-vote triggers. The only Michigan statute that substantively addresses assessment authority and process for a common-interest community is the Condominium Act, MCL 559.101 et seq., which applies solely to condominium associations, not generic HOAs. Within that Act, MCL 559.169 (Sec. 69) is the core provision governing how common expenses (including special assessments for limited common elements) are assessed against co-owners, but it expressly defers procedural details (e.g., whether owner-vote approval is required, dollar caps, notice/meeting mechanics) to the condominium documents (master deed and bylaws) rather than prescribing them itself — hence 'partial.' A secondary related provision, MCL 559.206, addresses remedies for nonpayment of assessments but not the authority/process/vote-trigger question. No provision of Michigan law imposes special-assessment vote thresholds or procedural mandates directly for either condominiums or non-condominium HOAs; those terms come from the recorded governing documents.",
+            "notes": "Michigan has no single, comprehensive statute governing homeowners associations generally. Non-condominium HOAs derive assessment authority almost entirely from their recorded declaration/bylaws, with only general corporate-procedure rules supplied by the Michigan Nonprofit Corporation Act (Act 162 of 1982); that Act does not itself set special-assessment authority, process, dollar limits, or member-vote triggers. The only Michigan statute that substantively addresses assessment authority and process for a common-interest community is the Condominium Act, MCL 559.101 et seq., which applies solely to condominium associations, not generic HOAs. Within that Act, MCL 559.169 (Sec. 69) is the core provision governing how common expenses (including special assessments for limited common elements) are assessed against co-owners, but it expressly defers procedural details (e.g., whether owner-vote approval is required, dollar caps, notice/meeting mechanics) to the condominium documents (master deed and bylaws) rather than prescribing them itself \u2014 hence 'partial.' A secondary related provision, MCL 559.206, addresses remedies for nonpayment of assessments but not the authority/process/vote-trigger question. No provision of Michigan law imposes special-assessment vote thresholds or procedural mandates directly for either condominiums or non-condominium HOAs; those terms come from the recorded governing documents.",
             "topic_keys": [
                 "assessments/special_assessment_procedures"
             ],
@@ -150,19 +164,21 @@
                     "governs_topic": "partial",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-22T13:50:29-07:00",
+                        "verified_at": "2026-09-23T11:40:34-07:00",
                         "verified_url": "https://micondolaw.com/2015/09/04/the-differences-between-an-additional-assessment-and-a-special-assessment-in-a-michigan-condominium-association/",
-                        "content_hash": "3e66b300794411ad2e9bec4aec937b6755bb969c39d5142142916a7d3e351645",
+                        "content_hash": "7e715197010fca394766840f7c5eda3e8a722ed4480a6eb7f9a2cf4822178e6f",
                         "method": "section_containment",
                         "authority_tier": "secondary",
-                        "citation_claimed": "MCL § 559.169 (Michigan Condominium Act, Sec. 69 — Assessment of common expenses; contribution of co-owner)",
+                        "citation_claimed": "MCL \u00a7 559.169 (Michigan Condominium Act, Sec. 69 \u2014 Assessment of common expenses; contribution of co-owner)",
                         "sections_observed": [
                             "559.169"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "March 16, 2022",
                         "excerpt_chars": 1699,
-                        "excerpt_opening": "559.169 Assessment of common expenses; contribution of co-owner. Sec. 69. (1) Except to the extent that the condominium documents provide otherwise, common expenses associated with the maintenance, repair, renovation, restoration, or replacement of a limited common element shall be specially assessed against the condominium unit to which that limited common element was assigned at the time the exp"
+                        "excerpt_opening": "559.169 Assessment of common expenses; contribution of co-owner. Sec. 69. (1) Except to the extent that the condominium documents provide otherwise, common expenses associated with the maintenance, repair, renovation, restoration, or replacement of a limited common element shall be specially assessed against the condominium unit to which that limited common element was assigned at the time the exp",
+                        "last_change_check": "2026-09-23T11:40:34-07:00",
+                        "baseline_accepted_from": "3e66b300794411ad2e9bec4aec937b6755bb969c39d5142142916a7d3e351645"
                     },
                     "candidates": [
                         {
@@ -224,6 +240,125 @@
                     ]
                 }
             },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-23T11:40:34-07:00",
+            "link_content_hash": "7e715197010fca394766840f7c5eda3e8a722ed4480a6eb7f9a2cf4822178e6f",
+            "link_url_status": {
+                "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-169": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-23T11:40:34-07:00"
+                },
+                "https://micondolaw.com/2015/09/04/the-differences-between-an-additional-assessment-and-a-special-assessment-in-a-michigan-condominium-association/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-23T11:40:34-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-09-23T11:40:34-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 559.147a (Michigan Condominium Act, Act 59 of 1978)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-559-147A",
+            "last_verified": "2026-09-23T11:05:20-07:00",
+            "last_change_check": "2026-09-23T11:06:21-07:00",
+            "last_verified_method": "",
+            "content_hash": "69f5ee6b98e5a65c68256d708e5cbf64e2c7e641eeee47f6582b3e6f7c440466",
+            "notes": "Michigan has no general statute granting condominium co-owners or subdivision/HOA members a right to an internal board appeal/hearing when an architectural application is denied; that process, if any, is left to the association's own bylaws/restrictive covenants (see case law on architectural control committees, e.g. Stuart v Chawney discussion). The one codified 'appeal' mechanism found is narrower: MCL 559.147a governs improvements/modifications by co-owners with disabilities to facilitate access or alleviate hazards, requires the association to approve or deny within 60 days, and expressly provides that 'A co-owner may bring an action against the association of co-owners and the officers and directors to compel those persons to comply with this section if the co-owner disagrees with a denial by the association of co-owners of the co-owner's proposed improvement or modification.' This is a judicial remedy rather than an internal appeal hearing, and it applies only to disability-related modification requests, not general architectural review denials, so it only partially matches the stated topic.",
+            "topic_keys": [
+                "architectural/appeal_rights",
+                "architectural/decision_timeline"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-09-23T11:06:21-07:00",
+            "topic_discovery": {
+                "architectural/appeal_rights": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: MCL 559.147a addresses disability-related modifications to units, not member appeal rights for denied architectural applications."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:05:20-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:05:20-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-559-147A",
+                        "content_hash": "69f5ee6b98e5a65c68256d708e5cbf64e2c7e641eeee47f6582b3e6f7c440466",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 559.147a (Michigan Condominium Act, Act 59 of 1978)",
+                        "sections_observed": [
+                            "559.147a"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "559.147a Persons with disabilities; improvements or modifications by co-owner to facilitate access or movement; alleviation of hazardous conditions. Sec. 47a. (1) A co-owner may make improvements or modifications to the co-owner's condominium unit, including improvements or modifications to common elements and to the route from the public way to the door of the co-owner's condominium unit, at his "
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "architectural/decision_timeline": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: This section addresses accessibility modifications for persons with disabilities, not a required decision timeframe for architectural submissions."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:06:21-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:06:21-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-559-147A",
+                        "content_hash": "69f5ee6b98e5a65c68256d708e5cbf64e2c7e641eeee47f6582b3e6f7c440466",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 559.147a(2) (Michigan Condominium Act) \u2013 Persons with disabilities; improvements or modifications by co-owner to facilitate access or movement; alleviation of hazardous conditions",
+                        "sections_observed": [
+                            "559.147a"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "559.147a Persons with disabilities; improvements or modifications by co-owner to facilitate access or movement; alleviation of hazardous conditions. Sec. 47a. (1) A co-owner may make improvements or modifications to the co-owner's condominium unit, including improvements or modifications to common elements and to the route from the public way to the door of the co-owner's condominium unit, at his "
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
             "link_status": "",
             "link_status_detail": "",
             "link_checked_at": "",
@@ -238,498 +373,2061 @@
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
             "consolidated_notes": [],
-            "consolidated_at": ""
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 559.147 (Michigan Condominium Act, Act 59 of 1978)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-147",
+            "last_verified": "2026-09-23T11:05:49-07:00",
+            "last_change_check": "2026-09-23T11:05:49-07:00",
+            "last_verified_method": "",
+            "content_hash": "594cd9dafb24fc77883ec1efd823478300fb89806861d23cb579e4bfe3174c94",
+            "notes": "Michigan has no comprehensive statutory scheme granting an HOA/condominium board or architectural review committee affirmative 'approval authority' over plans. For condominiums, MCL 559.147(1) provides the statutory hook: a co-owner may make interior improvements/alterations, but 'shall not do anything which would change the exterior appearance of a condominium unit or of any other portion of the condominium project except to the extent and subject to the conditions as the condominium documents may specify' (see cited section). This defers the actual approval authority/process to the master deed and bylaws rather than creating it in statute, so the statute only partially governs the topic \u2014 it establishes the default prohibition and confirms that condominium documents (not the statute itself) are the source of any architectural review/approval mechanism. For non-condominium (subdivision-type) homeowners associations in Michigan, there is no comparable statute at all; architectural approval authority arises purely from the recorded declaration/restrictive covenants and, per Michigan case law, cannot be expanded beyond what the covenants grant without unanimous owner consent. If the entity in question is a non-condominium HOA, source_found would properly be 'no' since no statute governs; this answer reports the condominium-specific provision as the closest and most directly applicable codified authority.",
+            "topic_keys": [
+                "architectural/approval_authority"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.65,
+            "discovered_at": "2026-09-23T11:05:49-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.65,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:05:49-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:05:49-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-147",
+                        "content_hash": "594cd9dafb24fc77883ec1efd823478300fb89806861d23cb579e4bfe3174c94",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 559.147 (Michigan Condominium Act, Act 59 of 1978)",
+                        "sections_observed": [
+                            "559.147"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2432,
+                        "excerpt_opening": "559.147 Improvements or alterations by co-owners. Sec. 47. (1) Subject to the prohibitions and restrictions in the condominium documents, a co-owner may make improvements or alterations within a condominium unit that do not impair the structural integrity of a structure or otherwise lessen the support of a portion of the condominium project. Except as provided in section 47a, a co-owner shall not "
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 559.169 (Michigan Condominium Act, Act 59 of 1978, Sec. 69) \u2014 Assessment of common expenses; contribution of co-owner.",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-169",
+            "last_verified": "2026-09-23T11:06:50-07:00",
+            "last_change_check": "2026-09-23T11:06:50-07:00",
+            "last_verified_method": "",
+            "content_hash": "7e715197010fca394766840f7c5eda3e8a722ed4480a6eb7f9a2cf4822178e6f",
+            "notes": "Michigan has no general Homeowners Association Act; non-condominium HOAs are governed only by their recorded declaration/bylaws and the Michigan Nonprofit Corporation Act (Act 162 of 1982), neither of which imposes a percentage cap on dues increases or a specific member-vote trigger for regular assessments. For condominium associations, MCL 559.169 (Sec. 69) sets the statutory framework for assessing common expenses against co-owners, and related sections (e.g., MCL 559.205 reserve fund requirement, R 559.513 requiring an annual budget) round out the regular-assessment process, but none of these provisions impose a percentage limit on annual increases or a specific ratification/vote trigger \u2014 that source confirms 'the board of directors of the association shall establish an annual budget' and assessments are made under Sec. 69, but leaves increase caps and vote triggers to the condominium documents/bylaws. Because no statute of general applicability imposes a percentage cap or vote-trigger requirement, this is reported as 'partial' governance of the stated topic, with MCL 559.169 as the most directly applicable codified assessment-authority provision (applicable to condominiums; non-condo HOAs have no comparable statute).",
+            "topic_keys": [
+                "assessments/regular_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-09-23T11:06:50-07:00",
+            "topic_discovery": {
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: This section addresses special assessments for limited common elements and unusual expenses, not the general annual regular assessment authority, process, or increase limits/vote triggers."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:06:50-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:06:50-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-169",
+                        "content_hash": "7e715197010fca394766840f7c5eda3e8a722ed4480a6eb7f9a2cf4822178e6f",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 559.169 (Michigan Condominium Act, Act 59 of 1978, Sec. 69) \u2014 Assessment of common expenses; contribution of co-owner.",
+                        "sections_observed": [
+                            "559.169"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2959,
+                        "excerpt_opening": "559.169 Assessment of common expenses; contribution of co-owner. Sec. 69. (1) Except to the extent that the condominium documents provide otherwise, common expenses associated with the maintenance, repair, renovation, restoration, or replacement of a limited common element shall be specially assessed against the condominium unit to which that limited common element was assigned at the time the exp"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 559.206 (Michigan Condominium Act, Act 59 of 1978)",
+            "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-559-206.pdf",
+            "last_verified": "2026-09-23T11:09:10-07:00",
+            "last_change_check": "2026-09-23T11:53:42-07:00",
+            "last_verified_method": "",
+            "content_hash": "48e578358fad5cf5712aaa16b14864443a5efdf5e96b7d84876d803341e6a068",
+            "notes": "MCL 559.206 is the core statutory hook for the 'quasi-government' due-process duties of Michigan condominium associations: it authorizes 'the levying of fines against co-owners after notice and hearing thereon and the imposition of late charges for nonpayment of assessments as provided in the condominium bylaws or rules and regulations of the condominium,' and separately requires that a condo association recover costs/attorney fees only 'to the extent the condominium documents expressly so provide,' tying the association's enforcement powers to due-process-like procedures. It does not, however, independently mandate open meetings, uniform enforcement, or sign-restriction limits \u2014 those obligations in Michigan arise mainly from the association's own bylaws/master deed (mandated in part by MCL 559.153/.154) and, for nonprofit corporate governance matters (meetings, records access procedures), the Michigan Nonprofit Corporation Act, MCL 450.2101 et seq. Michigan has no single consolidated 'HOA Act' for non-condominium planned communities; condominium associations are governed by the Condominium Act plus the Nonprofit Corporation Act. MCL 559.157 (books/records examination) and MCL 559.153/.154 (mandatory bylaw content, including indemnification and dispute-resolution provisions) are closely related sections also worth reviewing, but 559.206 is the most directly on-point provision for the 'notice and opportunity to be heard' / fines aspect of the topic as framed.",
+            "topic_keys": [
+                "corp_structure/quasi_government",
+                "enforcement/fine_schedule"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-23T11:16:28-07:00",
+            "topic_discovery": {
+                "corp_structure/quasi_government": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: MCL 559.206 addresses remedies for co-owner default, not the quasi-governmental nature or dual business/government-like obligations of the association."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:09:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:09:10-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/(S(jqsmu5khkakur0v0s5qy24eh))/documents/mcl/pdf/mcl-559-206.pdf",
+                        "content_hash": "48e578358fad5cf5712aaa16b14864443a5efdf5e96b7d84876d803341e6a068",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 559.206 (Michigan Condominium Act, Act 59 of 1978)",
+                        "sections_observed": [
+                            "559.206"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1282,
+                        "excerpt_opening": "559.206 Default by co-owner; relief. Sec. 106. A default by a co-owner shall entitle the association of co-owners to the following relief: (a) Failure to comply with any of the terms or provisions of the condominium documents, shall be grounds for relief, which may include without limitations, an action to recover sums due for damages, injunctive relief, foreclosure of lien if default in payment o",
+                        "last_change_check": "2026-09-23T11:53:42-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page shows the section heading but no statutory text, so there is nothing to r.."
+                        },
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_alternate",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "enforcement/fine_schedule": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:16:28-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:16:28-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/(S(jqsmu5khkakur0v0s5qy24eh))/documents/mcl/pdf/mcl-559-206.pdf",
+                        "content_hash": "48e578358fad5cf5712aaa16b14864443a5efdf5e96b7d84876d803341e6a068",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 559.206(c) (Michigan Condominium Act, Act 59 of 1978)",
+                        "sections_observed": [
+                            "559.206"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1282,
+                        "excerpt_opening": "559.206 Default by co-owner; relief. Sec. 106. A default by a co-owner shall entitle the association of co-owners to the following relief: (a) Failure to comply with any of the terms or provisions of the condominium documents, shall be grounds for relief, which may include without limitations, an action to recover sums due for damages, injunctive relief, foreclosure of lien if default in payment o",
+                        "last_change_check": "2026-09-23T11:53:42-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page shows the section heading but no statutory text, so there is nothing to r.."
+                        },
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_alternate",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_alternate",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-23T11:53:42-07:00",
+            "link_content_hash": "48e578358fad5cf5712aaa16b14864443a5efdf5e96b7d84876d803341e6a068",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official",
+            "link_url_status": {
+                "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-559-206.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-23T11:53:42-07:00"
+                }
+            }
+        },
+        {
+            "citation": "MCL 559.154(5) (Michigan Condominium Act, Act 59 of 1978)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-559-154",
+            "last_verified": "2026-09-23T11:09:34-07:00",
+            "last_change_check": "2026-09-23T11:09:34-07:00",
+            "last_verified_method": "",
+            "content_hash": "11930e8f0918282376b2f76b981edf45ff2e7b81460f20e0f4d4b2678703f2e8",
+            "notes": "MCL 559.154(5) requires that condominium bylaws provide that the association of co-owners must prepare and distribute to each owner at least once each year a financial statement, satisfying the core 'required annual disclosure' element of this topic. A related but distinct provision, MCL 559.157, separately requires that books, records, contracts, and financial statements be available for examination by co-owners and mortgagees 'at convenient times' (covering member-requested access) and mandates an independent CPA audit/review on an annual basis for associations with revenues over $20,000 (with an opt-out by majority vote). Because the user's topic description bundles several distinct disclosure duties (annual statement, member-requested inspection, assessment notices, reserve/insurance summaries) and Michigan condominium law addresses these across at least two separate sections (559.154 and 559.157) rather than a single consolidated 'general disclosures' statute, and does not appear to impose distinct statutory deadlines for reserve-study or insurance-summary disclosures, this is marked 'partial.' No single Michigan statute was found that consolidates all the sub-topics (annual statement, assessment-increase notice, reserve summary, insurance summary, and book/record inspection) into one provision; 559.154 was chosen as most directly on point because it affirmatively creates the annual disclosure obligation, which is the central feature of the topic description.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.72,
+            "discovered_at": "2026-09-23T11:09:34-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: This section covers mandatory bylaw provisions for administration, record-keeping, and destruction procedures, not disclosure requirements to members."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:09:34-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:09:34-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-559-154",
+                        "content_hash": "11930e8f0918282376b2f76b981edf45ff2e7b81460f20e0f4d4b2678703f2e8",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 559.154(5) (Michigan Condominium Act, Act 59 of 1978)",
+                        "sections_observed": [
+                            "559.154"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "559.154 Bylaws; mandatory provisions; allocation of votes; dispute, claim, or grievance; applicability of subsections (8), (9), and (10). Sec. 54. (1) The bylaws shall contain provisions for the designation of persons to administer the affairs of the condominium project and shall require that those persons keep books and records with a detailed account of the expenditures and receipts affecting th"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 559.211",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-211",
+            "last_verified": "2026-09-23T11:10:06-07:00",
+            "last_change_check": "2026-09-23T11:10:06-07:00",
+            "last_verified_method": "",
+            "content_hash": "a139a0d60ddc3d4f19d3796a08f892ecf20dd5bdbe7c5622f6acbbb3caaa4344",
+            "notes": "Michigan's Condominium Act (Act 59 of 1978) does not impose a broad 'resale certificate' package requirement (bylaws, financials, pending litigation, etc.) on unit owners reselling condominium units the way many other states do. Instead, MCL 559.211 provides the closest analogous protection: a purchaser or grantee of a condominium unit is entitled to a written statement from the association of co-owners setting forth unpaid assessments, interest, late charges, fines, costs, and attorney fees against the seller, and the purchaser/grantee is not liable for amounts beyond what is disclosed in that statement if requested at least 5 days before sale. This is the operative 'resale disclosure' mechanism under Michigan condominium law, though it is narrower in scope (limited to unpaid-assessment/lien information) than full resale-disclosure-package statutes found in some other jurisdictions, hence the 'partial' governs_topic determination. MCL 559.184a, by contrast, governs developer disclosures to purchasers of NEW units and does not apply to resales by co-owners, so it was not selected as the primary citation.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.75,
+            "discovered_at": "2026-09-23T11:10:06-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.75,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:10:06-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:10:06-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-211",
+                        "content_hash": "a139a0d60ddc3d4f19d3796a08f892ecf20dd5bdbe7c5622f6acbbb3caaa4344",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 559.211",
+                        "sections_observed": [
+                            "559.211"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 126,
+                        "excerpt_opening": "559.211 Sale or conveyance of condominium unit; payment and statement of unpaid assessments; liability for unpaid assessments."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 450.2408 (Michigan Nonprofit Corporation Act) - Taking corporate action without meeting; shareholder or member action by ballot; requirements",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2408",
+            "last_verified": "2026-09-23T11:10:36-07:00",
+            "last_change_check": "2026-09-23T11:10:36-07:00",
+            "last_verified_method": "",
+            "content_hash": "7d2cebf7c0ba31be2e5fab3bf651949d17caa68ba6916ec89361c8428ec7abd1",
+            "notes": "Michigan has no standalone HOA/planned-community statute; most community associations (condominium and non-condominium) are organized as nonprofit corporations under the Nonprofit Corporation Act. MCL 450.2408 authorizes 'action by ballot' (including director elections) taken without a meeting, requiring the corporation to provide a ballot to each member in the manner used for meeting notices, and sets rules for what the ballot must contain and how such ballot votes are counted (e.g., 'Provide an opportunity for the shareholders or members to vote for or against each proposed action.'). A companion section, MCL 450.2409, separately authorizes voting at a polling place (in person or online) if the articles permit it. Neither section imposes an express statutory 'secret ballot' requirement or a mandatory double-envelope mail-ballot procedure of the kind found in some other states' HOA statutes; ballot secrecy/format details are left to the corporation's articles or bylaws. The Michigan Condominium Act (MCL 559.101 et seq.) separately prescribes a formal double-envelope/signed-ballot procedure, but only for mortgagee approval votes on amendments (MCL 559.190a), not for member/owner elections generally. Because no Michigan statute squarely mandates secret ballots or a double-envelope mail-ballot system for member/director elections, MCL 450.2408 is reported as the closest and most directly applicable governing provision, but coverage of the specific topic (secret ballot / double-envelope) is only partial.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-09-23T11:10:36-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:10:36-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:10:36-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2408",
+                        "content_hash": "7d2cebf7c0ba31be2e5fab3bf651949d17caa68ba6916ec89361c8428ec7abd1",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 450.2408 (Michigan Nonprofit Corporation Act) - Taking corporate action without meeting; shareholder or member action by ballot; requirements",
+                        "sections_observed": [
+                            "450.2408"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 191,
+                        "excerpt_opening": "450.2408 Taking corporate action without meeting; shareholder or member action by ballot; requirements; revocation of ballot; inclusion of proposed action in ballot; statement of certificate."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 450.2501 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-450-2501",
+            "last_verified": "2026-09-23T11:11:00-07:00",
+            "last_change_check": "2026-09-23T11:11:00-07:00",
+            "last_verified_method": "",
+            "content_hash": "5717c62194fcffbc947b13f51206218d24d9ccfeee5a2d0cb8f7a11eebdfae60",
+            "notes": "Michigan has no standalone 'Homeowners Association Act' and the Condominium Act (MCL 559.101 et seq.) does not itself set candidate qualification/disqualification criteria for directors; MCL 559.152 only addresses the developer-to-co-owner transition of board control, not general candidacy eligibility. Most Michigan community associations (condo or non-condo HOA) are organized as nonprofit corporations under the Nonprofit Corporation Act, and MCL 450.2501 is the statute of general application on director qualifications. It provides that a director need not be a shareholder/member unless required, and that the 'articles of incorporation or bylaws may prescribe qualifications for directors' (MCL 450.2501(1)). This delegates specific eligibility rules (e.g., felony convictions, co-owner status, term limits) to the association's own governing documents rather than imposing them by statute, so it only partially governs the topic \u2014 it authorizes but does not itself dictate candidate eligibility/disqualification substance.",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-09-23T11:11:00-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:11:00-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:11:00-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-450-2501",
+                        "content_hash": "5717c62194fcffbc947b13f51206218d24d9ccfeee5a2d0cb8f7a11eebdfae60",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 450.2501 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+                        "sections_observed": [
+                            "450.2501"
+                        ],
+                        "sections_not_on_page": [
+                            "162"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 103,
+                        "excerpt_opening": "450.2501 Board of directors; management of business and affairs of corporation; qualifications; powers."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL \u00a7 450.2431 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-450-2431",
+            "last_verified": "2026-09-23T11:11:32-07:00",
+            "last_change_check": "2026-09-23T11:11:32-07:00",
+            "last_verified_method": "",
+            "content_hash": "f4927fbbab56277849ecc45d54d72a1471a98c724b1a27f402273ba38fde1001",
+            "notes": "Michigan has no standalone HOA or condominium-specific inspector-of-elections statute. Most Michigan condominium and homeowners associations are organized as nonprofit corporations under the Nonprofit Corporation Act, and MCL 450.2431 is the section governing inspectors at shareholders'/members' meetings. It covers appointment (board may appoint in advance; presiding officer may appoint if board fails to, or on request of a member), filling vacancies, and duties: determining quorum, validity of proxies, receiving and counting/tabulating votes or ballots, hearing and determining challenges, and issuing a report on request that serves as prima facie evidence of the facts and vote. It does NOT impose qualification requirements such as independence, neutrality, or third-party status for inspectors -- appointment and use of inspectors can even be waived unless a member requests compliance. The Michigan Condominium Act (MCL 559.101 et seq.) does not contain a distinct inspector-of-elections provision; multiple secondary sources confirm associations rely on the Nonprofit Corporation Act and their own bylaws for election administration details.",
+            "topic_keys": [
+                "election/inspector"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-09-23T11:11:32-07:00",
+            "topic_discovery": {
+                "election/inspector": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:11:32-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:11:32-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-450-2431",
+                        "content_hash": "f4927fbbab56277849ecc45d54d72a1471a98c724b1a27f402273ba38fde1001",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL \u00a7 450.2431 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+                        "sections_observed": [
+                            "450.2431"
+                        ],
+                        "sections_not_on_page": [
+                            "162"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 136,
+                        "excerpt_opening": "450.2431 Inspectors at shareholders' or members' meeting; waiver; appointment and duties; failure to appoint; vacancy; report; evidence."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 450.2415 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "url": "https://legislature.mi.gov/Laws/MCL?objectName=MCL-450-2415",
+            "last_verified": "2026-09-23T11:12:23-07:00",
+            "last_change_check": "2026-09-23T11:12:23-07:00",
+            "last_verified_method": "",
+            "content_hash": "988f24ff21fca457298113eeb2206d75a8f4934dc31ec1e08d48f753631a4e67",
+            "notes": "Michigan's Condominium Act (MCL 559.101 et seq.) does not itself define or set a quorum threshold for co-owner meetings; quorum for condominium/HOA member meetings (including director elections and owner votes) is instead governed by the default rule in the Nonprofit Corporation Act, since most Michigan community associations are incorporated as nonprofit corporations. MCL 450.2415(1) provides the default: 'Unless a greater or lesser quorum is provided in the articles of incorporation, in a bylaw adopted by the shareholders, members, or incorporators, or in this act, shares or members entitled to cast a majority of the votes at a meeting constitute a quorum at the meeting.' This is a default that the association's own bylaws/articles may lower or raise; multiple secondary sources (e.g., Hirzel Law) confirm that neither the Condominium Act nor the Nonprofit Corporation Act specifically defines 'quorum' beyond this general default provision.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-09-23T11:12:23-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:12:23-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:12:23-07:00",
+                        "verified_url": "https://legislature.mi.gov/Laws/MCL?objectName=MCL-450-2415",
+                        "content_hash": "988f24ff21fca457298113eeb2206d75a8f4934dc31ec1e08d48f753631a4e67",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 450.2415 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+                        "sections_observed": [
+                            "450.2415"
+                        ],
+                        "sections_not_on_page": [
+                            "162"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 134,
+                        "excerpt_opening": "450.2415 Quorum; continuing conduct of business if less than quorum; adjournment of meeting; shareholders entitled to vote separately."
+                    },
+                    "candidates": [
+                        {
+                            "host": "legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 450.2404 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2404",
+            "last_verified": "2026-09-23T11:13:02-07:00",
+            "last_change_check": "2026-09-23T11:13:02-07:00",
+            "last_verified_method": "",
+            "content_hash": "226daef9185fcbbf4b1086d7ca51a5a92d2bc3146b171a16c4ac2962f2a750e9",
+            "notes": "Michigan has no comprehensive statute governing homeowners associations, and no statute prescribing a detailed election timeline (e.g., separate first/second election notices, candidate nomination periods, ballot deadlines) like some other states. Most Michigan HOAs are organized as nonprofit corporations and are subject to the Michigan Nonprofit Corporation Act. MCL 450.2404 requires that written notice of the time, place, and purposes of a meeting of members (which includes the annual meeting at which director elections typically occur under MCL 450.2402) be given personally, by mail, or by electronic transmission not less than 10 or more than 60 days before the meeting date. This provision addresses only the general meeting-notice timing element of an election timeline; it does not address candidate nomination periods, delivery of a candidate list, or ballot-receipt deadlines, so it only partially governs the described topic. Condominium associations are additionally subject to the Michigan Condominium Act (MCL 559.101 et seq.), which does not appear to contain a more specific election-notice-timeline provision either; election-related director designation rights instead appear in MCL 559.152, which governs developer-to-owner board transition rather than the general election notice/preparation timeline. Associations' own bylaws typically supply any additional election procedure detail.",
+            "topic_keys": [
+                "election/timeline"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.65,
+            "discovered_at": "2026-09-23T11:13:02-07:00",
+            "topic_discovery": {
+                "election/timeline": {
+                    "confidence": 0.65,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: This section is general meeting notice requirements for shareholders/members under Michigan Nonprofit Corporation Act, not a specific election timeline provision for HOA governance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:13:02-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:13:02-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2404",
+                        "content_hash": "226daef9185fcbbf4b1086d7ca51a5a92d2bc3146b171a16c4ac2962f2a750e9",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 450.2404 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+                        "sections_observed": [
+                            "450.2404"
+                        ],
+                        "sections_not_on_page": [
+                            "162"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 245,
+                        "excerpt_opening": "450.2404 Notice of time, place, and purposes of meeting of shareholders or members; manner; contents; notice of adjourned meeting; notice not given; attendance at meeting; participating and voting by remote communication; meeting without notice."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Mich. Admin. Code R. 559.512 (Condominium Rules promulgated under the Michigan Condominium Act, MCL 559.101 et seq.)",
+            "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf",
+            "last_verified": "2026-09-23T11:18:09-07:00",
+            "last_change_check": "2026-09-23T11:18:09-07:00",
+            "last_verified_method": "",
+            "content_hash": "dbf5c9fd4124e60b950a78c3e9547a8221f5edc1a3fff99080b9e939105fe980",
+            "notes": "Michigan has no statute mirroring the detailed Davis-Stirling-style internal dispute resolution scheme described in the topic (no-fee participation, right of either party to refuse, binding written agreement, annual disclosure of the IDR procedure, etc.). The closest governing authority is Mich. Admin. Code R 559.512 (Rule 512), promulgated under the Condominium Act, which requires condominium bylaws to 'provide for procedures, in accordance with sections 106 and 107 of the act, to resolve any dispute, claim, or grievance arising out of, or relating to, the interpretation or the application of the master deed, the bylaws, or the management agreement' and permits (but does not mandate) arbitration or other dispute-resolution methods. Separately, MCL 559.154(8) requires condominium bylaws to contain a provision for arbitration of disputes, but only 'upon the election and written consent of the parties,' making it elective rather than a mandatory internal dispute-resolution precondition to litigation. Non-condominium HOAs in Michigan have no comparable statutory IDR mandate; they are governed only by the Nonprofit Corporation Act (MCL 450.2101 et seq.) and their own recorded governing documents, with no dispute-resolution requirement of the kind described. I was unable to retrieve an official government (legislature.mi.gov or LARA/Michigan Office of Administrative Hearings and Rules) page displaying the current text of R 559.512 itself; the citation above is to law-firm reproductions of the rule text, which should be verified against the official Michigan Administrative Code if precision is critical. Because the rule addresses only condominiums, applies only to a subset of dispute types, and lacks the specific procedural safeguards described in the topic, this is marked as only a partial match, and confidence is reduced due to the absence of a directly retrieved official-source copy of the rule.",
+            "topic_keys": [
+                "enforcement/idrs"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.45,
+            "discovered_at": "2026-09-23T11:18:09-07:00",
+            "topic_discovery": {
+                "enforcement/idrs": {
+                    "confidence": 0.45,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is the beginning of the Michigan Condominium Act's definitions section, not R. 559.512 or any provision on internal dispute resolution requirements."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:18:09-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:18:09-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf",
+                        "content_hash": "dbf5c9fd4124e60b950a78c3e9547a8221f5edc1a3fff99080b9e939105fe980",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Mich. Admin. Code R. 559.512 (Condominium Rules promulgated under the Michigan Condominium Act, MCL 559.101 et seq.)",
+                        "sections_observed": [
+                            "559.101"
+                        ],
+                        "sections_not_on_page": [
+                            "559.512"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "559.101 Short title. Sec. 1. This act shall be known and may be cited as the \"condominium act\". History: 1978, Act 59, Eff. July 1, 1978 559.102 Meanings of words and phrases. Sec. 2. For the purposes of this act, the words and phrases defined in sections 3 to 10 shall have the meanings respectively ascribed to them in those sections. History: 1978, Act 59, Eff. July 1, 1978 559.103 Definitions; A"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Mich. Comp. Laws \u00a7 450.2541 (Michigan Nonprofit Corporation Act, Act 162 of 1982, Sec. 541)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2541",
+            "last_verified": "2026-09-23T11:18:39-07:00",
+            "last_change_check": "2026-09-23T11:20:39-07:00",
+            "last_verified_method": "",
+            "content_hash": "daf29c0a11cdd53a1d419abe3b9e52051242db7a0faa40745f886c45d24b0c2a",
+            "notes": "Michigan homeowners associations are typically organized as nonprofit corporations under the Michigan Nonprofit Corporation Act (MCL 450.2101 et seq.). MCL 450.2541 establishes the statutory standard of care/business judgment rule for directors and officers, requiring discharge of duties in good faith, with the care an ordinarily prudent person in a like position would exercise, and in a manner reasonably believed to be in the best interests of the corporation (subsections (1)(a)-(c), as shown on the official Michigan Legislature page). The statute also addresses limits/exceptions to liability, including reliance provisions (subsection referencing UPMIFA compliance), limitation of director monetary liability where authorized by articles of incorporation (subsection (5)), special treatment of volunteer directors (subsection (6)), and a statute of limitations for such claims (subsection (7)). Michigan courts and practitioner commentary (e.g., a Michigan community-association law blog discussing MCL 450.2541) confirm this section is applied as the business-judgment-rule standard for HOA/condominium association boards organized as nonprofit corporations. This is the general nonprofit corporate governance statute rather than an HOA-specific statute, but it is the most directly applicable codified source since Michigan does not have a separate HOA-specific business judgment rule provision distinct from the Nonprofit Corporation Act.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.93,
+            "discovered_at": "2026-09-23T11:20:39-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.87,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:18:39-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:18:39-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2541",
+                        "content_hash": "3430e7e88ab7847a86674508f46c8eb8c043500815f6c57311b8e5b5282cf9e4",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Mich. Comp. Laws \u00a7 450.2541 (Michigan Nonprofit Corporation Act, Act 162 of 1982, Sec. 541)",
+                        "sections_observed": [
+                            "450.2541",
+                            "541"
+                        ],
+                        "sections_not_on_page": [
+                            "162"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 4208,
+                        "excerpt_opening": "450.2541 Director or officer; discharge of duties; manner; reliance on certain information; compliance; liability; claim for monetary damages for breach of volunteer director's duty; commencement of action. Sec. 541. (1) A director or officer shall discharge his or her duties as a director or officer including his or her duties as a member of a committee in the following manner: (a) In good faith."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.92,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:19:01-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:19:01-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2541",
+                        "content_hash": "3430e7e88ab7847a86674508f46c8eb8c043500815f6c57311b8e5b5282cf9e4",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 450.2541 (Michigan Nonprofit Corporation Act, Act 162 of 1982, Sec. 541)",
+                        "sections_observed": [
+                            "450.2541",
+                            "541"
+                        ],
+                        "sections_not_on_page": [
+                            "162"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 4208,
+                        "excerpt_opening": "450.2541 Director or officer; discharge of duties; manner; reliance on certain information; compliance; liability; claim for monetary damages for breach of volunteer director's duty; commencement of action. Sec. 541. (1) A director or officer shall discharge his or her duties as a director or officer including his or her duties as a member of a committee in the following manner: (a) In good faith."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.93,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:20:39-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:20:39-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2541",
+                        "content_hash": "daf29c0a11cdd53a1d419abe3b9e52051242db7a0faa40745f886c45d24b0c2a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 450.2541(1)(a)-(c) (Michigan Nonprofit Corporation Act)",
+                        "sections_observed": [
+                            "450.2541"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 206,
+                        "excerpt_opening": "450.2541 Director or officer; discharge of duties; manner; reliance on certain information; compliance; liability; claim for monetary damages for breach of volunteer director's duty; commencement of action."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 450.2545a (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-450-2545A",
+            "last_verified": "2026-09-23T11:19:43-07:00",
+            "last_change_check": "2026-09-23T11:19:43-07:00",
+            "last_verified_method": "",
+            "content_hash": "8dcb421c3500968e1acc2aa462fb6910f8819f8e6a6b8a26c5c698ff849e5350",
+            "notes": "Michigan homeowners associations are typically organized as nonprofit corporations under the Michigan Nonprofit Corporation Act (Act 162 of 1982), which applies to condominium and HOA boards as well. Section 450.2545a directly governs transactions in which a director or officer has an interest, setting out the disclosure, board/executive-committee approval, or membership-approval procedures needed to insulate an interested-director transaction from being enjoined, set aside, or subject to damages. It functions as Michigan's statutory conflict-of-interest/self-dealing framework for nonprofit (and thus HOA) directors and officers, rather than an outright prohibition, but is the operative provision addressing this topic. A commentary source confirms this section is applied specifically to condominium/HOA boards in Michigan.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.88,
+            "discovered_at": "2026-09-23T11:19:43-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.88,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:19:43-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:19:43-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-450-2545A",
+                        "content_hash": "8dcb421c3500968e1acc2aa462fb6910f8819f8e6a6b8a26c5c698ff849e5350",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 450.2545a (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+                        "sections_observed": [
+                            "450.2545a"
+                        ],
+                        "sections_not_on_page": [
+                            "162"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 64,
+                        "excerpt_opening": "450.2545a Transaction in which director or officer has interest."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 450.2209 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2209",
+            "last_verified": "2026-09-23T11:20:05-07:00",
+            "last_change_check": "2026-09-23T11:20:05-07:00",
+            "last_verified_method": "",
+            "content_hash": "e2fc7528ed4654cf63a00e2ce940c8962320496a98d793052dda768a172ae3ba",
+            "notes": "Michigan HOAs (whether condominium associations or non-condo homeowners associations) are typically organized as nonprofit corporations under the Michigan Nonprofit Corporation Act, MCL 450.2101 et seq. Section 209 (MCL 450.2209) is the operative provision permitting an association's articles of incorporation to eliminate or limit a director's or volunteer officer's personal liability for money damages, subject to statutory exceptions (e.g., improper personal benefit, intentional infliction of harm, gross negligence, intentional torts), and to permit the corporation to assume liability for volunteer directors/officers acting in good faith within scope of authority. This is an enabling provision (associations MUST adopt it via their articles to receive the protection) rather than an automatic statutory immunity, so it only 'partially' governs the liability-exposure topic \u2014 it does not itself indemnify directors absent an articles provision, and separate sections (MCL 450.2561-450.2565) govern mandatory/permissive indemnification and D&O insurance authority. No Michigan statute mandates D&O insurance; the Act (MCL 450.2567) merely authorizes associations to purchase such insurance.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.85,
+            "discovered_at": "2026-09-23T11:20:05-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:20:05-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:20:05-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2209",
+                        "content_hash": "e2fc7528ed4654cf63a00e2ce940c8962320496a98d793052dda768a172ae3ba",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 450.2209 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+                        "sections_observed": [
+                            "450.2209"
+                        ],
+                        "sections_not_on_page": [
+                            "162"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 102,
+                        "excerpt_opening": "450.2209 Articles of incorporation; additional provisions; liability of director or volunteer officer."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 450.2485 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf",
+            "last_verified": "2026-09-23T11:22:56-07:00",
+            "last_change_check": "2026-09-23T11:22:56-07:00",
+            "last_verified_method": "",
+            "content_hash": "d341b88fb4bfff711a8cffd53de8a6c34f12625f58d3d3ad1142589e7524fe87",
+            "notes": "Michigan has no single, dedicated HOA statute; most condominium and homeowners associations are organized as nonprofit corporations governed by the Michigan Nonprofit Corporation Act. MCL 450.2485 ('Books, records, and minutes') requires that 'A corporation shall keep books and records of account and minutes of the proceedings of its shareholders or members, board, and executive committee, if any,' and further provides that any record 'may be in written form or in any other form that is convertible into written form within a reasonable time.' This directly imposes the minutes-recording duty. The related member-inspection/availability right is codified in a separate provision, MCL 450.2487, so 450.2485 alone only partially covers the full 'recording and availability' topic; the two sections operate together to establish the recording plus inspection scheme. For condominium associations specifically, the Condominium Act (MCL 559.157) contains an analogous records-access provision but does not itself impose an explicit minutes-recording mandate, making 450.2485 the more directly on-point 'minutes requirement' provision for Michigan community associations generally.",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-09-23T11:22:56-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:22:56-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:22:56-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf",
+                        "content_hash": "d341b88fb4bfff711a8cffd53de8a6c34f12625f58d3d3ad1142589e7524fe87",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 450.2485 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+                        "sections_observed": [
+                            "450.2485"
+                        ],
+                        "sections_not_on_page": [
+                            "162"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "450.2485 Books, records, and minutes. Sec. 485. A corporation shall keep books and records of account and minutes of the proceedings of its shareholders or members, board, and executive committee, if any. Unless otherwise provided in the bylaws, the corporation may keep the books, records, and minutes outside this state. The corporation shall keep at its registered office, or at the office of its "
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page shows the section heading but no statutory text, so there is nothing to r.."
+                        },
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_alternate",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page shows the section heading but no statutory text, so there is nothing to r.."
+                        },
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_alternate",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Source address is not secure (HTTPS required)."
+                        },
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 450.2521 (Michigan Nonprofit Corporation Act, Act 162 of 1982) \u2014 'A board may hold a regular meeting with or without notice as prescribed in the bylaws. A board may hold a special meeting after giving notice as prescribed in the bylaws.'",
+            "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-450-2521",
+            "last_verified": "2026-09-23T11:23:42-07:00",
+            "last_change_check": "2026-09-23T11:23:42-07:00",
+            "last_verified_method": "",
+            "content_hash": "f2245a6c04b5cd672393ccb6cc82d4054793991e925584c0c7dcce5a912cf8a7",
+            "notes": "Michigan has no HOA-specific statute; most Michigan condominium associations and HOAs are organized as nonprofit corporations governed by the Michigan Nonprofit Corporation Act. MCL 450.2521(2) is the statutory provision addressing board (director) meeting notice: it provides that a regular board meeting may be held with or without notice as prescribed in the bylaws, and a special board meeting requires notice as prescribed in the bylaws, with a director's attendance waiving notice objections unless raised at the outset. The statute does NOT itself set a fixed numeric advance-notice period (e.g., days) or a specific delivery method for board meetings \u2014 it delegates those specifics entirely to the association's bylaws. (Note: a fixed statutory notice period of 'not less than 10 or more than 60 days' does exist under MCL 450.2404, but that section governs notice of MEMBER/shareholder meetings, not board meetings, so it was not selected as the governing section for this board-meeting-notice topic.) The Michigan Condominium Act (MCL 559.101 et seq.) does not itself impose a separate board-meeting notice period; commentary confirms 'Notice is not required by statute for a regular meeting of a board of directors, but is required for a special meeting, as prescribed in the bylaws.'",
+            "topic_keys": [
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.82,
+            "discovered_at": "2026-09-23T11:23:42-07:00",
+            "topic_discovery": {
+                "meetings/notice_requirement": {
+                    "confidence": 0.82,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:23:42-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:23:42-07:00",
+                        "verified_url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-450-2521",
+                        "content_hash": "f2245a6c04b5cd672393ccb6cc82d4054793991e925584c0c7dcce5a912cf8a7",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 450.2521 (Michigan Nonprofit Corporation Act, Act 162 of 1982) \u2014 'A board may hold a regular meeting with or without notice as prescribed in the bylaws. A board may hold a special meeting after giving notice as prescribed in the bylaws.'",
+                        "sections_observed": [
+                            "450.2521"
+                        ],
+                        "sections_not_on_page": [
+                            "162"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 191,
+                        "excerpt_opening": "450.2521 Regular or special meetings of board; location; notice; attendance or participation as waiver of notice; participation by means of conference telephone or other remote communication."
+                    },
+                    "candidates": [
+                        {
+                            "host": "legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 450.2405 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2405",
+            "last_verified": "2026-09-23T11:24:29-07:00",
+            "last_change_check": "2026-09-23T11:24:29-07:00",
+            "last_verified_method": "",
+            "content_hash": "e75ecf9ebe2312a76dd3a4ea927df1cbd2ff077361aa4769a5d5c07ca840af65",
+            "notes": "Michigan has no standalone condominium-meeting or planned-community act provision on virtual meetings; HOAs and condominium associations are typically organized as nonprofit corporations and thus governed by the Nonprofit Corporation Act. MCL 450.2405(1) provides that 'a shareholder, member, or proxy holder may participate in a meeting of shareholders or members by a conference telephone or other means of remote communication that permits all persons that participate in the meeting to communicate with all the other participants,' unless the articles or bylaws restrict this. Subsection (4) further sets conditions under which members not physically present may participate by remote communication and be 'considered present in person and may vote at the meeting,' including that the corporation 'implements reasonable measures to verify' identity and provides 'a reasonable opportunity to participate in the meeting and to vote.' The related notice section, MCL 450.2404, requires that if remote participation is permitted, the meeting notice describe the means of remote communication. The Condominium Act (MCL 559.101 et seq.) does not separately address remote meeting participation, so the Nonprofit Corporation Act provision is the most directly applicable governing authority for both condominium associations and other community associations organized as nonprofit corporations in Michigan.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.9,
+            "discovered_at": "2026-09-23T11:24:29-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.9,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:24:29-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:24:29-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2405",
+                        "content_hash": "e75ecf9ebe2312a76dd3a4ea927df1cbd2ff077361aa4769a5d5c07ca840af65",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 450.2405 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+                        "sections_observed": [
+                            "450.2405"
+                        ],
+                        "sections_not_on_page": [
+                            "162"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 244,
+                        "excerpt_opening": "450.2405 Shareholder, member, or proxy holder participation in meeting by conference telephone or other means of remote communication; conditions; participation as presence in person at meeting; participating and voting by remote communication."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 559.184a (Michigan Condominium Act, Act 59 of 1978), implemented by Mich. Admin. Code R. 559.901 and R. 559.903",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-184a",
+            "last_verified": "2026-09-23T11:25:43-07:00",
+            "last_change_check": "2026-09-23T11:25:43-07:00",
+            "last_verified_method": "",
+            "content_hash": "9940d1db47a79c28949258e573978d4d5cebac175c5d0829d5dca39bc9a52930",
+            "notes": "Michigan's Condominium Act does not contain a dedicated 'reserve disclosure' statute comparable to those in some other states. MCL 559.205 simply requires that a reserve fund be maintained by the association; it does not itself impose any disclosure duty. The closest current governing framework is the developer pre-sale disclosure regime: MCL 559.184a requires a developer to furnish a prospective purchaser of a condominium unit with a disclosure statement, and the implementing rule, Mich. Admin. Code R. 559.903(2)(c), requires that statement to address 'the condominium project budget and assessments.' However, this disclosure obligation runs only from a developer to a prospective purchaser of a new unit at the time of original sale (see R. 559.901, requiring delivery at least 9 business days before a binding purchase agreement) -- it does not clearly mandate disclosure of the actual reserve fund balance, does not apply to resale transactions, and imposes no ongoing disclosure duty to existing members. Multiple secondary sources note that Michigan has no statutory resale certificate/disclosure package and no requirement to disclose reserve fund balances to existing co-owners or resale buyers. Pending legislation (e.g., 2023 HB 5019 and 2025 HB 5784) would add explicit reserve study and reserve-balance disclosure requirements, but these are bills, not codified law, and were excluded per instructions. Given this gap, MCL 559.184a/R 559.903 is reported as the most directly relevant current provision, but it only partially matches the described topic.",
+            "topic_keys": [
+                "reserves/disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.45,
+            "discovered_at": "2026-09-23T11:25:43-07:00",
+            "topic_discovery": {
+                "reserves/disclosures": {
+                    "confidence": 0.45,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: This section covers developer disclosure documents to prospective purchasers (master deed, purchase agreement, buyer's handbook), not reserve fund disclosures specifically; it doesn't address reserve study or reserve fund disclosure requirements."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:25:43-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:25:43-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-184a",
+                        "content_hash": "9940d1db47a79c28949258e573978d4d5cebac175c5d0829d5dca39bc9a52930",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 559.184a (Michigan Condominium Act, Act 59 of 1978), implemented by Mich. Admin. Code R. 559.901 and R. 559.903",
+                        "sections_observed": [
+                            "559.184a"
+                        ],
+                        "sections_not_on_page": [
+                            "559.901",
+                            "559.903"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "559.184a Providing copies of listed documents to prospective purchaser of condominium unit; amendment to purchase agreement and condominium documents; signature on form as evidence; providing prospective purchaser of business condominium unit copy of recorded master deed; misleading statements; violation. Sec. 84a. (1) The developer shall provide copies of all of the following documents to a prosp"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Mich. Admin. Code R 559.511(1)-(2) (implementing MCL 559.205, Condominium Act, Act 59 of 1978, Sec. 105)",
+            "url": "https://legislature.mi.gov/Laws/MCL?objectName=MCL-559-205",
+            "last_verified": "2026-09-23T11:27:10-07:00",
+            "last_change_check": "2026-09-23T11:27:10-07:00",
+            "last_verified_method": "",
+            "content_hash": "072be11fb4ee96823399a8e7d1b2b08197ccfe590450bcaf3251d9f912f45ff9",
+            "notes": "The Michigan Condominium Act (MCL 559.205, Sec. 105) requires associations of co-owners to maintain a reserve fund for major repairs and replacement of common elements and authorizes the state administrator to set minimum standards by rule. The actual funding percentage is set by Mich. Admin. Code R 559.511(1), which requires the reserve fund to equal at least 10% of the association's current annual budget on a noncumulative basis, usable only for major repairs and replacement of common elements. I was able to retrieve the official Michigan Legislature page for MCL 559.205 itself, but could not retrieve an official state government or LARA page displaying the text of R 559.511 directly within the search results obtained; the rule text is instead reported here via law-firm sources (Meisner Law Group, Hirzel Law, MiCondoLaw) that quote the rule verbatim with its rule number, and these are offered as the best available reproductions. Michigan's reserve-fund mandate and 10% funding rule apply to condominium associations under the Condominium Act; Michigan does not impose an equivalent statutory reserve funding percentage on non-condominium HOAs, and there is no statutory requirement for a professional reserve study (a bill, HB 5019, to require reserve studies was pending but is not yet law).",
+            "topic_keys": [
+                "reserves/funding_standard"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.72,
+            "discovered_at": "2026-09-23T11:27:10-07:00",
+            "topic_discovery": {
+                "reserves/funding_standard": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "The section text on the page does not appear to address this topic: The fetched text is MCL 559.205 itself, not the claimed Admin Code R 559.511(1)-(2), and it only requires a reserve fund without specifying any required funding level or percentage."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:27:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:27:10-07:00",
+                        "verified_url": "https://legislature.mi.gov/Laws/MCL?objectName=MCL-559-205",
+                        "content_hash": "072be11fb4ee96823399a8e7d1b2b08197ccfe590450bcaf3251d9f912f45ff9",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Mich. Admin. Code R 559.511(1)-(2) (implementing MCL 559.205, Condominium Act, Act 59 of 1978, Sec. 105)",
+                        "sections_observed": [
+                            "559.205",
+                            "105"
+                        ],
+                        "sections_not_on_page": [
+                            "559.511"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 1400,
+                        "excerpt_opening": "559.205 Reserve fund. Sec. 105. A reserve fund for major repairs and replacement of common elements shall be maintained by the associations of co-owners. The administrator may by rule establish minimum standards for reserve funds. History: 1978, Act 59, Eff. July 1, 1978 Acceptable Use Policy Privacy Policy DMCA Policy Comment Form Legislative Directory Accessibility Site Map Bills Meetings Laws T"
+                    },
+                    "candidates": [
+                        {
+                            "host": "legislature.mi.gov",
+                            "origin": "model_alternate",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL 450.2304(7) (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2304",
+            "last_verified": "2026-09-23T11:28:50-07:00",
+            "last_change_check": "2026-09-23T11:28:50-07:00",
+            "last_verified_method": "",
+            "content_hash": "e3434731b18f5a5ba7c0e8c157efab2654f698828ac77e206e566bdd437672ec",
+            "notes": "Michigan has no single comprehensive HOA statute; most HOAs are organized as nonprofit corporations under the Nonprofit Corporation Act (Act 162 of 1982), and the section heading for MCL 450.2304 expressly references 'homeowners or property owners association.' Subsection (7) provides that a corporation may adopt rules of qualification and government of its members only if such rules are 'reasonable, germane to the purposes of the corporation, and equally enforced as to all members.' This is the clearest statutory codification in Michigan law of a uniform/non-arbitrary enforcement standard for association rules. It is framed specifically around rules of membership qualification, admission, retention, and expulsion, rather than a generalized covenant-enforcement provision, so it only partially covers the full scope of 'uniform enforcement of all rules' contemplated by the topic. For condominiums, Michigan courts (not a codified statute) have separately imposed a duty of consistent, non-selective bylaw enforcement, but this duty does not appear to be set out in the Condominium Act (MCL 559.101 et seq.) itself based on the sources retrieved; secondary sources describe it as case law rather than statutory text. No comparable 'equally enforced' statutory language was found in the Condominium Act during this search.",
+            "topic_keys": [
+                "rules/enforcement_consistency"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.72,
+            "discovered_at": "2026-09-23T11:28:50-07:00",
+            "topic_discovery": {
+                "rules/enforcement_consistency": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched section header covers membership classes, voting rights, and general rules of qualification/government, not a specific requirement for uniform, non-arbitrary, non-capricious enforcement of rules."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T11:28:50-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T11:28:50-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2304",
+                        "content_hash": "e3434731b18f5a5ba7c0e8c157efab2654f698828ac77e206e566bdd437672ec",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL 450.2304(7) (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+                        "sections_observed": [
+                            "450.2304"
+                        ],
+                        "sections_not_on_page": [
+                            "162"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 356,
+                        "excerpt_opening": "450.2304 Corporation organized on membership basis; provisions of articles or bylaws; rights, preferences, and limitations of or on members; classes of members; voting rights; condominium association; homeowners or property owners association; transferability and termination of membership; rules of qualification and government; limitations on membership."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legislature.mi.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "authority_tier": "official"
         }
     ],
     "topic_status": {
         "architectural/appeal_rights": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "Michigan has no standalone statute governing homeowners associations generally, and neither the Michigan Condominium Act (MCL 559.101 et seq.) nor the Michigan Nonprofit Corporation Act (MCL 450.2101 et seq.) contains a provision requiring a specific appeal procedure for a member whose architectural/design-review application has been denied. The closest related Condominium Act provision, MCL 559.154(8)-(11), only requires condominium bylaws to contain an optional arbitration mechanism for 'disputes, claims, and grievances' generally, and even that mechanism (a) applies only if invoked by written election of the parties, and (b) applies only to condominium projects established after the 2000 amendment took effect: 'Subsections (8), (9), and (10) apply only to condominium projects established on or after the effective date of the amendatory act that added this subsection.' (https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-559-154). This is a general, opt-in dispute-arbitration clause rather than a mandated appeal-of-denial right specific to architectural review decisions, so it does not govern the architectural-appeal topic as described. Multiple secondary sources confirm that in Michigan, architectural control committees and any appeal rights from their decisions are purely a matter of each association's own recorded governing documents/bylaws, not state statute: 'Most HOAs operate as nonprofit corporations, which means they fall under the Michigan Nonprofit Corporation Act... Beyond that, HOAs rely heavily on their own governing documents' (ipropertymanagement.com) and 'Additionally, there is no specific statute governing homeowners associations in particular' (hoamanagement.com). No LARA administrative rule or other Michigan authority imposing an architectural-denial appeal requirement was located.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: MCL 559.147a addresses disability-related modifications to units, not member appeal rights for denied architectural applications.",
+            "citation_proposed": "MCL 559.147a (Michigan Condominium Act, Act 59 of 1978)",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T13:47:24-07:00",
-            "recheck_after": "2027-09-22T13:47:24-07:00",
+            "checked_at": "2026-09-23T11:05:20-07:00",
+            "recheck_after": "2026-10-23T11:05:20-07:00",
             "attempts": 1
         },
         "architectural/approval_authority": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
             "citation_proposed": "MCL 559.147 (Michigan Condominium Act, Act 59 of 1978)",
-            "authority_tier": "",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T13:47:59-07:00",
-            "recheck_after": "2026-10-22T13:47:59-07:00",
+            "checked_at": "2026-09-23T11:05:49-07:00",
+            "recheck_after": "2026-10-23T11:05:49-07:00",
             "attempts": 1
         },
         "architectural/decision_timeline": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "MCL § 559.311 (Homeowners' Energy Policy Act, Act 68 of 2024)",
-            "authority_tier": "",
-            "fallback_recommendation": "",
-            "candidates_tried": 8,
-            "regime": "",
-            "acts_searched": [],
-            "checked_at": "2026-09-22T13:48:50-07:00",
-            "recheck_after": "2026-10-22T13:48:50-07:00",
-            "attempts": 1
-        },
-        "assessments/general_and_notices": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "MCL 559.169 (Michigan Condominium Act, Assessment of Common Expenses; Contribution of Co-Owner)",
-            "authority_tier": "secondary",
+            "detail": "The section text on the page does not appear to address this topic: This section addresses accessibility modifications for persons with disabilities, not a required decision timeframe for architectural submissions.",
+            "citation_proposed": "MCL 559.147a(2) (Michigan Condominium Act) \u2013 Persons with disabilities; improvements or modifications by co-owner to facilitate access or movement; alleviation of hazardous conditions",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T13:49:11-07:00",
-            "recheck_after": "2026-10-22T13:49:11-07:00",
+            "checked_at": "2026-09-23T11:06:21-07:00",
+            "recheck_after": "2026-10-23T11:06:21-07:00",
             "attempts": 1
         },
         "assessments/regular_assessment_procedures": {
-            "status": "no_authority_found",
-            "reason_code": "topic_not_governed",
-            "detail": "Michigan has no general Homeowners' Association Act. Multiple sources confirm this: 'Michigan does not have a specific statute governing homeowners' associations' and non-condo HOAs are governed instead by the Michigan Nonprofit Corporation Act and each association's own recorded declaration/bylaws. The only Michigan statute that directly addresses regular assessment procedures is the Michigan Condominium Act (MCL 559.101 et seq.), which applies solely to condominium associations of co-owners — not to standard subdivision/planned-community HOAs. Within that Act, MCL 559.169 sets the basic rule that common expenses not specially assessed 'shall be assessed against the condominium units in proportion to the percentages of value ... contained in the master deed,' and related Administrative Rule R 559.513 requires the board to establish an annual budget. However, neither MCL 559.169 nor any other Michigan statute imposes a percentage cap on assessment increases or a mandatory member-vote/ratification trigger for budget increases — sources agree that 'there is no specific guideline on how often and by how much an HOA can increase annual fees' under Michigan law, leaving such limits (if any) to the governing documents. Because the statutory assessment-procedure duty exists only for condominium associations and not for general (non-condo) homeowners associations, and even for condos it does not address increase caps or vote triggers, governs_topic is marked 'no' for the general HOA assessment-procedures topic, though MCL 559.169 is reported as the closest directly relevant statutory provision.",
-            "citation_proposed": "MCL 559.169 (Michigan Condominium Act, Sec. 69) — assessment of common expenses",
-            "authority_tier": "",
-            "fallback_recommendation": "",
-            "candidates_tried": 0,
-            "regime": "",
-            "acts_searched": [],
-            "checked_at": "2026-09-22T13:50:03-07:00",
-            "recheck_after": "2027-09-22T13:50:03-07:00",
-            "attempts": 1
-        },
-        "assessments/special_assessment_procedures": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "MCL § 559.169 (Michigan Condominium Act, Sec. 69 — Assessment of common expenses; contribution of co-owner)",
-            "authority_tier": "secondary",
+            "detail": "The section text on the page does not appear to address this topic: This section addresses special assessments for limited common elements and unusual expenses, not the general annual regular assessment authority, process, or increase limits/vote triggers.",
+            "citation_proposed": "MCL 559.169 (Michigan Condominium Act, Act 59 of 1978, Sec. 69) \u2014 Assessment of common expenses; contribution of co-owner.",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T13:50:29-07:00",
-            "recheck_after": "2026-10-22T13:50:29-07:00",
+            "checked_at": "2026-09-23T11:06:50-07:00",
+            "recheck_after": "2026-10-23T11:06:50-07:00",
             "attempts": 1
         },
         "corp_structure/entity_type": {
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Mich. Admin. Code R. 559.502 (Michigan Condominium Act Rules, Rule 502 - Administration and membership provisions)",
+            "citation_proposed": "Mich. Admin. Code R. 559.502 (Condominium Rules, Part 5 - Bylaws in a Master Deed)",
             "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 9,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T13:50:54-07:00",
-            "recheck_after": "2026-10-22T13:50:54-07:00",
+            "checked_at": "2026-09-23T11:07:24-07:00",
+            "recheck_after": "2026-10-23T11:07:24-07:00",
             "attempts": 1
         },
         "corp_structure/governing_hierarchy": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "MCL 559.165 (Compliance with master deed, bylaws, rules, and regulations) and MCL 559.156(a) (Bylaws; permissible provisions, requiring bylaws not inconsistent with the Act)",
+            "status": "blocked",
+            "reason_code": "unreadable_response",
+            "detail": "AI response did not include a readable source proposal.",
+            "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 9,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T13:51:49-07:00",
-            "recheck_after": "2026-10-22T13:51:49-07:00",
+            "checked_at": "2026-09-23T11:08:18-07:00",
+            "recheck_after": "2026-09-24T11:08:18-07:00",
             "attempts": 1
         },
         "corp_structure/quasi_government": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: MCL 559.206 addresses remedies for co-owner default, not the quasi-governmental nature or dual business/government-like obligations of the association.",
             "citation_proposed": "MCL 559.206 (Michigan Condominium Act, Act 59 of 1978)",
-            "authority_tier": "",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 2,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T13:52:18-07:00",
-            "recheck_after": "2026-10-22T13:52:18-07:00",
+            "checked_at": "2026-09-23T11:09:10-07:00",
+            "recheck_after": "2026-10-23T11:09:10-07:00",
             "attempts": 1
         },
         "disclosures/general_disclosures": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "MCL 559.157 (Michigan Condominium Act, Section 57)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: This section covers mandatory bylaw provisions for administration, record-keeping, and destruction procedures, not disclosure requirements to members.",
+            "citation_proposed": "MCL 559.154(5) (Michigan Condominium Act, Act 59 of 1978)",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T13:53:17-07:00",
-            "recheck_after": "2026-10-22T13:53:17-07:00",
+            "checked_at": "2026-09-23T11:09:34-07:00",
+            "recheck_after": "2026-10-23T11:09:34-07:00",
             "attempts": 1
         },
         "disclosures/resale_disclosure": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "Michigan's Condominium Act disclosure requirements (MCL 559.184a) apply only to a 'developer' selling to a 'prospective purchaser' of a new condominium unit — they do not apply to resales by unit owners. A secondary source confirms this gap directly: 'Michigan has no statutory resale certificate or status-letter regime and no statutory resale rescission period.' The general Michigan Seller Disclosure Act (MCL 565.951 et seq.) only covers the physical condition of the property, not HOA/condo association financial or governance disclosures, as noted in the same source: 'The general Seller Disclosure Act covers the unit's physical condition, not association finances.' No Michigan statute imposes a resale-certificate/resale-disclosure-package duty on condominium or homeowners associations comparable to other states' resale certificate laws; resale buyers must obtain such documents by private contract rather than by statutory right.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "MCL 559.211",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T13:53:31-07:00",
-            "recheck_after": "2027-09-22T13:53:31-07:00",
+            "checked_at": "2026-09-23T11:10:06-07:00",
+            "recheck_after": "2026-10-23T11:10:06-07:00",
             "attempts": 1
         },
         "election/ballot_requirements": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "MCL 450.2408 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "MCL 450.2408 (Michigan Nonprofit Corporation Act) - Taking corporate action without meeting; shareholder or member action by ballot; requirements",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T13:54:23-07:00",
-            "recheck_after": "2026-10-22T13:54:23-07:00",
+            "checked_at": "2026-09-23T11:10:36-07:00",
+            "recheck_after": "2026-10-23T11:10:36-07:00",
             "attempts": 1
         },
         "election/candidate_eligibility": {
-            "status": "blocked",
-            "reason_code": "search_failed",
-            "detail": "cURL error: Connection timed out after 300000 milliseconds",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "MCL 450.2501 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T13:59:25-07:00",
-            "recheck_after": "2026-09-23T13:59:25-07:00",
+            "checked_at": "2026-09-23T11:11:00-07:00",
+            "recheck_after": "2026-10-23T11:11:00-07:00",
             "attempts": 1
         },
         "election/inspector": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "MCL 450.2431 (Michigan Nonprofit Corporation Act) - Inspectors at shareholders' or members' meeting; waiver; appointment and duties; failure to appoint; vacancy; report; evidence",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "MCL \u00a7 450.2431 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 9,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:01:11-07:00",
-            "recheck_after": "2026-10-22T14:01:11-07:00",
+            "checked_at": "2026-09-23T11:11:32-07:00",
+            "recheck_after": "2026-10-23T11:11:32-07:00",
             "attempts": 1
         },
         "election/quorum": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "MCL 450.2415(1)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "MCL 450.2415 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 9,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:01:31-07:00",
-            "recheck_after": "2026-10-22T14:01:31-07:00",
+            "checked_at": "2026-09-23T11:12:23-07:00",
+            "recheck_after": "2026-10-23T11:12:23-07:00",
             "attempts": 1
         },
         "election/timeline": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: This section is general meeting notice requirements for shareholders/members under Michigan Nonprofit Corporation Act, not a specific election timeline provision for HOA governance.",
             "citation_proposed": "MCL 450.2404 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
-            "authority_tier": "",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 9,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:01:54-07:00",
-            "recheck_after": "2026-10-22T14:01:54-07:00",
+            "checked_at": "2026-09-23T11:13:02-07:00",
+            "recheck_after": "2026-10-23T11:13:02-07:00",
             "attempts": 1
         },
         "enforcement/adrs": {
             "status": "no_authority_found",
             "reason_code": "topic_not_governed",
-            "detail": "Michigan's Condominium Act requires that condominium bylaws contain an arbitration provision, but submission to arbitration is only triggered 'upon the election and written consent of the parties' — it is not a mandatory prelitigation ADR requirement. The statute retrieved states: 'The bylaws shall contain a provision providing that arbitration of disputes... shall be submitted to arbitration... upon the election and written consent of the parties to the disputes.' There is no Michigan statutory scheme (comparable to those with certificates of compliance, mandatory service of a request for resolution, tolling of limitations periods, or court consideration of refusal to participate) requiring ADR as a prerequisite to filing suit for condominium, cooperative, or homeowners associations. A 2016 bill (HB 5980) proposed to add a mandatory pre-suit mediation requirement to MCL 559.154, but it was not enacted. No comparable Michigan Nonprofit Corporation Act or Michigan homeowners association statute imposes a mandatory prefiling ADR requirement either. Accordingly, while MCL 559.154 is the most closely related provision, it does not impose the type of mandatory prelitigation ADR duty described in the topic.",
-            "citation_proposed": "MCL 559.154(8)-(10) (Michigan Condominium Act)",
+            "detail": "Michigan's Condominium Act does not impose a mandatory pre-litigation ADR/certificate-of-compliance regime of the kind described in the topic (no requirement for a request for resolution, service on the opposing party, tolling of the statute of limitations, or court consideration of a refusal to participate). The only relevant provision, MCL 559.154(8)-(10), requires condominium bylaws to contain an arbitration clause, but arbitration under it is triggered only 'upon the election and written consent of the parties' \u2014 i.e., it is consent-based, not a mandatory prerequisite to filing suit. A 2016 bill (HB 5980) that would have required mandatory pre-suit mediation under MCL 559.154 was proposed but did not become law. Michigan Admin. Rule 559.512 similarly states bylaws 'may' (not must) provide for arbitration or other dispute-resolution methods. Accordingly, no Michigan statute or regulation imposes the mandatory pre-filing ADR duty the topic describes; MCL 559.154 is reported as the closest related provision only.",
+            "citation_proposed": "MCL 559.154 (Michigan Condominium Act, Section 54)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:02:15-07:00",
-            "recheck_after": "2027-09-22T14:02:15-07:00",
+            "checked_at": "2026-09-23T11:13:34-07:00",
+            "recheck_after": "2027-09-23T11:13:34-07:00",
             "attempts": 1
         },
         "enforcement/due_process": {
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Mich. Comp. Laws § 559.206(c)",
+            "citation_proposed": "MCL 559.206(c) \u2014 Michigan Condominium Act, Act 59 of 1978, Default by co-owner; relief",
             "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 9,
+            "candidates_tried": 8,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:02:29-07:00",
-            "recheck_after": "2026-10-22T14:02:29-07:00",
+            "checked_at": "2026-09-23T11:15:13-07:00",
+            "recheck_after": "2026-10-23T11:15:13-07:00",
             "attempts": 1
         },
         "enforcement/fine_schedule": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
             "citation_proposed": "MCL 559.206(c) (Michigan Condominium Act, Act 59 of 1978)",
-            "authority_tier": "",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 9,
+            "candidates_tried": 3,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:02:56-07:00",
-            "recheck_after": "2026-10-22T14:02:56-07:00",
+            "checked_at": "2026-09-23T11:16:28-07:00",
+            "recheck_after": "2026-10-23T11:16:28-07:00",
             "attempts": 1
         },
         "enforcement/idrs": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "MCL 559.154(8)-(11) (Michigan Condominium Act, Act 59 of 1978)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is the beginning of the Michigan Condominium Act's definitions section, not R. 559.512 or any provision on internal dispute resolution requirements.",
+            "citation_proposed": "Mich. Admin. Code R. 559.512 (Condominium Rules promulgated under the Michigan Condominium Act, MCL 559.101 et seq.)",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 9,
+            "candidates_tried": 2,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:03:30-07:00",
-            "recheck_after": "2026-10-22T14:03:30-07:00",
+            "checked_at": "2026-09-23T11:18:09-07:00",
+            "recheck_after": "2026-10-23T11:18:09-07:00",
             "attempts": 1
         },
         "fiduciary/business_judgment": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "MCL 450.2541 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Mich. Comp. Laws \u00a7 450.2541 (Michigan Nonprofit Corporation Act, Act 162 of 1982, Sec. 541)",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:03:47-07:00",
-            "recheck_after": "2026-10-22T14:03:47-07:00",
+            "checked_at": "2026-09-23T11:18:39-07:00",
+            "recheck_after": "2026-10-23T11:18:39-07:00",
             "attempts": 1
         },
         "fiduciary/due_diligence": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Mich. Comp. Laws § 450.2541",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "MCL 450.2541 (Michigan Nonprofit Corporation Act, Act 162 of 1982, Sec. 541)",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:04:01-07:00",
-            "recheck_after": "2026-10-22T14:04:01-07:00",
+            "checked_at": "2026-09-23T11:19:01-07:00",
+            "recheck_after": "2026-10-23T11:19:01-07:00",
             "attempts": 1
         },
         "fiduciary/duty_of_loyalty": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Mich. Comp. Laws § 450.2545a",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "MCL 450.2545a (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:04:21-07:00",
-            "recheck_after": "2026-10-22T14:04:21-07:00",
+            "checked_at": "2026-09-23T11:19:43-07:00",
+            "recheck_after": "2026-10-23T11:19:43-07:00",
             "attempts": 1
         },
         "fiduciary/liability_exposure": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "MCL 450.2209 (Michigan Nonprofit Corporation Act, Act 162 of 1982), 'Articles of incorporation; additional provisions; liability of director or volunteer officer'",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "MCL 450.2209 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:04:44-07:00",
-            "recheck_after": "2026-10-22T14:04:44-07:00",
+            "checked_at": "2026-09-23T11:20:05-07:00",
+            "recheck_after": "2026-10-23T11:20:05-07:00",
             "attempts": 1
         },
         "fiduciary/standard_of_care": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "MCL 450.2541 (Michigan Nonprofit Corporation Act, Act 162 of 1982, Sec. 541)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "MCL 450.2541(1)(a)-(c) (Michigan Nonprofit Corporation Act)",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 9,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:04:59-07:00",
-            "recheck_after": "2026-10-22T14:04:59-07:00",
+            "checked_at": "2026-09-23T11:20:39-07:00",
+            "recheck_after": "2026-10-23T11:20:39-07:00",
             "attempts": 1
         },
         "meetings/executive_session": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Michigan has no statute prescribing permitted topics or procedures for closed/executive sessions of community association (condominium or HOA) boards. The Michigan Open Meetings Act (MCL 15.261 et seq.), which does define and regulate closed sessions with specific permitted purposes, applies only to public bodies and does not reach private condominium or homeowner associations. Michigan Nonprofit Corporation Act sources confirm this gap: 'Unless a community association were construed in some way be a \"public body,\" it is unlikely that either the OMA or the FOIA would apply to a private condominium or homeowner's association' and that boards are 'generally constrained only by the corporation's bylaws, the fiduciary duties owed by each director to the corporation, and the Michigan Nonprofit Corporation Act.' Neither the Nonprofit Corporation Act (MCL 450.2101 et seq.) nor the Condominium Act (MCL 559.101 et seq.) contains a provision governing executive/closed sessions for board meetings; a Michigan condo law commentary notes 'Notice is not required by statute for a regular meeting of a board of directors' and that the Act does not require open meetings to members, but this is silence rather than an affirmative statutory scheme for closed sessions. Because no Michigan statute or regulation prescribes permitted topics or procedures for HOA/condo board executive sessions, this topic is governed (if at all) solely by each association's bylaws, not by state law.",
+            "detail": "Michigan has no HOA-specific statute, and the Michigan Condominium Act (MCL 559.101 et seq.) and Michigan Nonprofit Corporation Act (Act 162 of 1982) contain no provisions addressing permitted topics or procedures for closed 'executive sessions' of a community association board. Michigan's Open Meetings Act (MCL 15.261 et seq., including the closed-session provisions at MCL 15.267-15.268) does govern executive-session procedure in detail, but multiple legal sources confirm it applies only to 'public bodies' and does not extend to private condominium or homeowners associations. As one source states, 'Unless a community association were construed in some way be a \u2018public body,\u2019 it is unlikely that either the OMA or the FOIA would apply to a private condominium or homeowner\u2019s association.' Board meeting procedure for community associations in Michigan is therefore left to the corporation's bylaws and general fiduciary-duty principles under the Nonprofit Corporation Act, not to a statute specifically authorizing or regulating closed executive sessions.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:05:14-07:00",
-            "recheck_after": "2027-09-22T14:05:14-07:00",
+            "checked_at": "2026-09-23T11:21:07-07:00",
+            "recheck_after": "2027-09-23T11:21:07-07:00",
             "attempts": 1
         },
         "meetings/member_participation": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Michigan has no condominium- or HOA-specific statute granting members a right to attend and speak at association meetings. The Michigan Condominium Act (MCL 559.101 et seq.) requires bylaws to address administration of the project (MCL 559.153, 559.154) and gives co-owners a right to examine books, records, and meeting minutes (MCL 559.157), but does not itself mandate that meetings be open to co-owners or provide a right to be heard. Michigan's Open Meetings Act (MCL 15.261 et seq.) applies only to public bodies and does not extend to private condominium or homeowners' associations. Non-condominium HOAs are governed by the Nonprofit Corporation Act (MCL 450.2101 et seq.) and their own bylaws/CC&Rs, which similarly contain no statutory open-meeting/right-to-speak mandate comparable to states like Florida (MCL 720.303) or California. Whether members may attend or speak at meetings in Michigan is therefore left to the association's own bylaws rather than dictated by statute.",
+            "detail": "Michigan has no statute establishing a general member right to attend and speak at homeowners association or condominium board/membership meetings. Michigan's 'Open Meetings Act' (MCL 15.261 et seq.) applies only to public governmental bodies, not private community associations. Legal commentary confirms this directly: one source states 'There is no Open Meetings Act as it relates to Community Association in Michigan' (CAI Michigan FAQ, MCL 559.101 et seq. cited generally), and another Michigan condo-law blog states plainly that under Michigan law community association board meetings 'are not subject to the Open Meetings Act,' meaning non-board members have no statutory entitlement to be present, let alone speak, absent bylaw provisions. The Michigan Condominium Act's mandatory-bylaw section, MCL 559.154, requires bylaws to address matters such as administration, indemnification, insurance, destruction of the project, and arbitration of disputes, but contains no requirement that meetings be open to members or that members be given an opportunity to speak. MCL 559.157 addresses only inspection of books/records/financial statements, not meeting attendance or participation. Where condominium associations are also organized as nonprofit corporations, general meeting notice/quorum rules from the Michigan Nonprofit Corporation Act (MCL 450.2101 et seq.) may apply, but that Act likewise does not impose a specific right to speak at meetings \u2014 the matter is left to the association's bylaws. Because no Michigan statute or regulation imposes the duty described in this topic, source_found is 'no.'",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:05:49-07:00",
-            "recheck_after": "2027-09-22T14:05:49-07:00",
+            "checked_at": "2026-09-23T11:21:39-07:00",
+            "recheck_after": "2027-09-23T11:21:39-07:00",
             "attempts": 1
         },
         "meetings/minutes_requirement": {
-            "status": "blocked",
-            "reason_code": "search_failed",
-            "detail": "cURL error: Operation timed out after 333734 milliseconds with 0 bytes received",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "MCL 450.2485 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
+            "candidates_tried": 5,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:11:23-07:00",
-            "recheck_after": "2026-09-23T14:11:23-07:00",
+            "checked_at": "2026-09-23T11:22:56-07:00",
+            "recheck_after": "2026-10-23T11:22:56-07:00",
             "attempts": 1
         },
         "meetings/notice_requirement": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "MCL 450.2521(2) - Nonprofit Corporation Act, Act 162 of 1982, governing regular and special meetings of the board of directors of a nonprofit corporation (applicable to most Michigan condominium associations and HOAs organized as nonprofit corporations)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "MCL 450.2521 (Michigan Nonprofit Corporation Act, Act 162 of 1982) \u2014 'A board may hold a regular meeting with or without notice as prescribed in the bylaws. A board may hold a special meeting after giving notice as prescribed in the bylaws.'",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 10,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:11:53-07:00",
-            "recheck_after": "2026-10-22T14:11:53-07:00",
+            "checked_at": "2026-09-23T11:23:42-07:00",
+            "recheck_after": "2026-10-23T11:23:42-07:00",
             "attempts": 1
         },
         "meetings/virtual_meetings": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
             "citation_proposed": "MCL 450.2405 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
-            "authority_tier": "",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 9,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:12:29-07:00",
-            "recheck_after": "2026-10-22T14:12:29-07:00",
+            "checked_at": "2026-09-23T11:24:29-07:00",
+            "recheck_after": "2026-10-23T11:24:29-07:00",
             "attempts": 1
         },
         "reserves/disclosures": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "Michigan's Condominium Act (MCL 559.205) mandates that condominium associations maintain a reserve fund for major repairs/replacement of common elements, but this section only creates the substantive funding duty and does not itself require disclosure of reserve balances or reserve status to current members or prospective buyers. MCL 559.184a requires a developer to give a 'disclosure statement' to prospective purchasers of a NEW condominium unit, but the enumerated contents retrieved (association liability under sec. 58, developer/management background) do not include a statement of current reserve fund balance or funding percentage. For resale transactions, a secondary source (CondoSignal) states that Michigan has no statutory resale certificate and 'resale buyers get no statutory resale certificate and no statutor[y]...' reserve disclosure, meaning reserve information must be obtained by private contract rather than by operation of statute. No Michigan statute or administrative rule was located that specifically requires disclosure of reserve fund balances, funding percentage, or reserve study results to members or prospective buyers (resale or new-construction). Because the topic specifically concerns reserve *disclosure* to members/buyers (not merely the duty to fund reserves), and no such disclosure mandate was found, governs_topic is marked 'no' notwithstanding the existence of the underlying reserve-funding statute (MCL 559.205) and general new-buyer disclosure statute (MCL 559.184a).",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: This section covers developer disclosure documents to prospective purchasers (master deed, purchase agreement, buyer's handbook), not reserve fund disclosures specifically; it doesn't address reserve study or reserve fund disclosure requirements.",
+            "citation_proposed": "MCL 559.184a (Michigan Condominium Act, Act 59 of 1978), implemented by Mich. Admin. Code R. 559.901 and R. 559.903",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:13:03-07:00",
-            "recheck_after": "2027-09-22T14:13:03-07:00",
+            "checked_at": "2026-09-23T11:25:43-07:00",
+            "recheck_after": "2026-10-23T11:25:43-07:00",
             "attempts": 1
         },
         "reserves/funding_standard": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Mich. Admin. Code R. 559.511(1)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is MCL 559.205 itself, not the claimed Admin Code R 559.511(1)-(2), and it only requires a reserve fund without specifying any required funding level or percentage.",
+            "citation_proposed": "Mich. Admin. Code R 559.511(1)-(2) (implementing MCL 559.205, Condominium Act, Act 59 of 1978, Sec. 105)",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:13:51-07:00",
-            "recheck_after": "2026-10-22T14:13:51-07:00",
+            "checked_at": "2026-09-23T11:27:10-07:00",
+            "recheck_after": "2026-10-23T11:27:10-07:00",
             "attempts": 1
         },
         "reserves/study_requirement": {
             "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "Michigan's governing condominium reserve statute, MCL 559.205 (Michigan Condominium Act), only requires that 'a reserve fund for major repairs and replacement of common elements shall be maintained by the associations of co-owners' and lets the administrator set minimum funding standards; it does not mandate that a reserve study be performed, nor does it specify any study frequency or scope. Michigan Administrative Rule R 559.511 fills in only a 10% noncumulative minimum funding standard, again without requiring a study. Multiple independent legal-practitioner sources confirm there is currently no Michigan statute requiring condominium associations (or HOAs, which are not separately regulated) to conduct a reserve study at all, let alone at a set interval or with defined scope. Pending legislation (e.g., House Bill 5019 and its successor House Bill 5784) would create such a reserve-study mandate with specific frequency/scope/qualification requirements, but as of the current codified law these are only introduced bills, not enacted statute, and per instructions bills cannot be reported as the governing law. Therefore no current Michigan statute or regulation governs mandatory reserve study frequency and scope.",
-            "citation_proposed": "",
+            "reason_code": "topic_not_governed",
+            "detail": "MCL 559.205 only requires that condominium co-owner associations maintain a 'reserve fund for major repairs and replacement of common elements' and authorizes the state administrator to set minimum standards (fleshed out in Mich. Admin. Code R 559.511's 10% minimum funding rule). Neither the statute nor its implementing rule imposes any mandatory reserve *study* \u2014 i.e., no requirement for a periodic, scoped physical/financial assessment of components by a qualified preparer. Multiple secondary sources confirm Michigan currently has no statutory reserve study requirement for condominiums or HOAs, though a pending bill (HB 5019/HB 5784) would add such a requirement if enacted; per instructions, pending bills are not reported as current law. This is the closest existing statutory provision on reserves, but it does not govern the 'study frequency and scope' topic.",
+            "citation_proposed": "MCL 559.205 (Michigan Condominium Act, Act 59 of 1978, Sec. 105)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:14:06-07:00",
-            "recheck_after": "2027-09-22T14:14:06-07:00",
+            "checked_at": "2026-09-23T11:27:37-07:00",
+            "recheck_after": "2027-09-23T11:27:37-07:00",
             "attempts": 1
         },
         "rules/amendment_procedures": {
             "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "MCL 450.2304(7) (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
-            "authority_tier": "",
-            "fallback_recommendation": "",
-            "candidates_tried": 9,
-            "regime": "",
-            "acts_searched": [],
-            "checked_at": "2026-09-22T14:14:51-07:00",
-            "recheck_after": "2026-10-22T14:14:51-07:00",
-            "attempts": 1
-        },
-        "rules/enforcement_consistency": {
-            "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "The Michigan Condominium Act (MCL 559.101 et seq.) does not contain a statutory provision expressly requiring that an association's enforcement of its bylaws or rules be uniform, non-arbitrary, and non-discriminatory across similarly situated co-owners. The closest statutory provisions are MCL 559.206 (governing an association's remedies for a co-owner's default, including fines after notice and hearing) and MCL 559.165 (requiring co-owners to comply with the master deed, bylaws, rules, and the Act), but neither imposes a uniform/consistent-enforcement duty on the association itself. The reasonableness/non-arbitrary standard applied to condominium rule enforcement in Michigan (e.g., that an association 'is not at liberty to adopt arbitrary or capricious rules') and the 'selective enforcement' defense are products of Michigan case law interpreting the Act and the parties' governing documents, not a codified statute or administrative rule. Because the task requires a codified statute or regulation rather than case law, and no such provision exists, source_found is reported as 'no'.",
+            "detail": "Michigan's Condominium Act (MCL 559.101 et seq.) does not prescribe a statutory rule-making procedure (e.g., a mandatory notice period before a rule takes effect, or a member-petition right to reverse a board-adopted rule) of the kind described in the topic. MCL 559.165 (Sec. 65) only requires that co-owners, tenants, and occupants comply with rules and regulations once adopted; it does not govern how rules are adopted or amended. Sources confirm that in Michigan, rule-adoption authority and procedure (notice to co-owners, method of delivery, effective date) come from the condominium's own bylaws/master deed and, where a meeting or written-consent action is used, from generally applicable nonprofit corporation law (e.g., MCL 450.2525 for board action without a meeting), not from a dedicated statutory rulemaking procedure in the Condominium Act itself. No Michigan statute was found imposing a mandatory notice-and-petition rulemaking scheme comparable to that described in the topic.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-22T14:15:17-07:00",
-            "recheck_after": "2027-09-22T14:15:17-07:00",
+            "checked_at": "2026-09-23T11:28:24-07:00",
+            "recheck_after": "2027-09-23T11:28:24-07:00",
+            "attempts": 1
+        },
+        "rules/enforcement_consistency": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched section header covers membership classes, voting rights, and general rules of qualification/government, not a specific requirement for uniform, non-arbitrary, non-capricious enforcement of rules.",
+            "citation_proposed": "MCL 450.2304(7) (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T11:28:50-07:00",
+            "recheck_after": "2026-10-23T11:28:50-07:00",
             "attempts": 1
         }
     },

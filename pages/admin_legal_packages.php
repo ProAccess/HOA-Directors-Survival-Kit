@@ -11492,9 +11492,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const retryLine = retryBits.length ?
                 '<span class="source-discovery-progress-retries text-muted">' + escapeHtml(retryBits.join(' · ')) + '</span>' : '';
             const stopLabel = _sourceDiscoveryStopRequested ? 'Stopping…' : 'Stop';
+            const last = (progress && progress.last_result && typeof progress.last_result === 'object') ? progress.last_result : null;
+            const lastStyle = {
+                admitted: ['#1e7e34', '✓'],
+                none: ['#725b00', '–'],
+                failed: ['#a5231a', '✗'],
+                skipped: ['#5d6870', '↷'],
+            } [String(last && last.outcome || '')] || ['#5d6870', '•'];
+            const lastLine = (last && last.text) ?
+                '<span class="source-discovery-progress-last" style="display:block;margin-top:2px;font-size:0.82rem;font-weight:600;color:' + lastStyle[0] + '">' +
+                'Previous: ' + escapeHtml(String(last.topic_key || '')) + ' — ' + lastStyle[1] + ' ' + escapeHtml(String(last.text)) +
+                (Number(last.candidates || 0) > 0 ? ' <span style="font-weight:500;opacity:0.8">(' + Number(last.candidates) + ' page' + (Number(last.candidates) === 1 ? '' : 's') + ' tried)</span>' : '') +
+                '</span>' : '';
             return '<span class="source-discovery-progress" role="status" aria-live="polite">' +
                 '<img src="<?php echo $url_path_kit_images; ?>processing.gif" alt="">' +
                 '<span><span>Searching for proposed sources</span>' +
+                lastLine +
                 '<span class="source-discovery-progress-detail">' + detail + '</span>' +
                 activityLine + retryLine +
                 '<span class="source-discovery-progress-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span></span>' +
