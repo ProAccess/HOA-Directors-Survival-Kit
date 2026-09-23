@@ -2454,6 +2454,76 @@ function verifyCandidateContainsSection(string $url, string $citation, int $time
 }
 
 /**
+ * Finds same-site links for a cited section on a table-of-contents page.
+ *
+ * The TOC is only a locator: callers must still pass every returned URL through
+ * verifyCandidateContainsSection() before accepting it as evidence.
+ */
+function sourceDiscoveryExtractSectionLinks(string $html, string $baseUrl, string $sectionToken): array
+{
+    if (trim($html) === '' || trim($sectionToken) === '' || !class_exists('DOMDocument')) return [];
+
+    $previousErrorState = libxml_use_internal_errors(true);
+    $doc = new DOMDocument();
+    $loaded = $doc->loadHTML(
+        '<meta http-equiv="Content-Type" content="text/html; charset=utf-8">' . $html,
+        LIBXML_NOWARNING | LIBXML_NOERROR
+    );
+    libxml_clear_errors();
+    libxml_use_internal_errors($previousErrorState);
+    if (!$loaded) return [];
+
+    $base = parse_url($baseUrl);
+    $baseHost = strtolower((string)($base['host'] ?? ''));
+    $basePath = (string)($base['path'] ?? '/');
+    $baseDir = rtrim(str_replace('\\', '/', dirname($basePath)), '/');
+    $token = normalizeLegalTextWhitespace(trim($sectionToken));
+    $tokenPattern = preg_quote($token, '/');
+    $links = [];
+
+    foreach ($doc->getElementsByTagName('a') as $anchor) {
+        $href = trim((string)$anchor->getAttribute('href'));
+        if ($href === '' || str_starts_with($href, '#') || preg_match('/^(?:mailto|javascript):/i', $href)) continue;
+
+        $label = normalizeLegalTextWhitespace(domNodePlainText($anchor));
+        $hrefWithoutFragment = preg_replace('/#.*/', '', $href) ?: $href;
+        if (!preg_match('/(?:^|[^0-9A-Za-z])' . $tokenPattern . '(?:[^0-9A-Za-z]|$)/i', $label . ' ' . $href)) continue;
+
+        if (preg_match('~^https?://~i', $hrefWithoutFragment)) {
+            $resolved = $hrefWithoutFragment;
+            if (strtolower((string)(parse_url($resolved, PHP_URL_HOST) ?: '')) !== $baseHost) continue;
+        } else {
+            $resolvedPath = str_starts_with($hrefWithoutFragment, '/')
+                ? $hrefWithoutFragment
+                : $baseDir . '/' . $hrefWithoutFragment;
+            $parts = [];
+            foreach (explode('/', $resolvedPath) as $part) {
+                if ($part === '' || $part === '.') continue;
+                if ($part === '..') {
+                    array_pop($parts);
+                    continue;
+                }
+                $parts[] = $part;
+            }
+            $resolved = (string)($base['scheme'] ?? 'https') . '://' . $baseHost . '/' . implode('/', $parts);
+        }
+
+        if ($resolved !== '' && strcasecmp($resolved, $baseUrl) !== 0) $links[$resolved] = true;
+    }
+
+    return array_keys($links);
+}
+
+/** Returns section links discovered from a live TOC page, without accepting the TOC itself. */
+function sourceDiscoveryTocSectionLinks(string $url, string $sectionToken, int $timeoutSecs = 0): array
+{
+    if ($timeoutSecs <= 0) $timeoutSecs = sourceValidationPolicy()['fetch_timeout_secs'];
+    $document = fetchUrlDocument($url, $timeoutSecs);
+    if (empty($document['ok'])) return [];
+    return sourceDiscoveryExtractSectionLinks((string)($document['html'] ?? ''), $url, $sectionToken);
+}
+
+/**
  * Is this excerpt a section HEADING with no law under it?
  *
  * Containment proves the cited section number appears on the page. It does not prove the page
@@ -3412,7 +3482,8 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
         }
     }
 
-    foreach ($candidates as $candidate) {
+    for ($candidateIndex = 0; $candidateIndex < count($candidates); $candidateIndex++) {
+        $candidate = $candidates[$candidateIndex];
         if ($tried >= (int)$policy['max_candidates_per_topic']) break;
         // Only the stable address is tried; if it fails, the next candidate is, rather than
         // storing a session-bound link that works today and expires later.
@@ -3456,7 +3527,24 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
             'reason' => (string)($check['reason'] ?? ''),
         ];
 
-        if (empty($check['contains'])) continue;
+        if (empty($check['contains'])) {
+            // A chapter index can be the only reachable page. Use it as a locator for the
+            // section page, but never admit the index itself: the linked page must pass the
+            // same deterministic containment test below.
+            if (str_contains((string)($check['reason'] ?? ''), 'table of contents')) {
+                $sectionTokens = extractCitedSectionTokens($claimedCitation);
+                if (count($sectionTokens) === 1) {
+                    $tocLinks = sourceDiscoveryTocSectionLinks($url, (string)$sectionTokens[0]);
+                    foreach (array_reverse($tocLinks) as $tocLink) {
+                        array_splice($candidates, $candidateIndex + 1, 0, [[
+                            'url' => $tocLink,
+                            'origin' => 'toc_section_link',
+                        ]]);
+                    }
+                }
+            }
+            continue;
+        }
 
         // A citation this jurisdiction already rejected is not re-admitted. Rejection makes
         // the subject look uncovered, so without this the next search proposes the same
@@ -7373,6 +7461,13 @@ function extractSectionExcerptsByDom(string $html, array $sectionTokens, int $ma
 
             $text = domNodePlainText($node);
             if ($text === '' || !preg_match($pattern, $text)) continue;
+
+            // Some publishers render a chapter navigator as a large non-anchor
+            // container. It can contain the requested citation and be longer than
+            // the real section, especially for short provisions such as a title.
+            // Treat that container as navigation and keep looking for the operative
+            // text later in the document.
+            if (excerptLooksLikeContentsListing($text)) continue;
 
             // Longest match wins so a platform that wraps the whole section in one
             // container yields the entire section; >= keeps the LAST equally-sized
@@ -13207,6 +13302,7 @@ switch ($action) {
             $spentInputTokens = 0;
             $spentOutputTokens = 0;
             $spentSearches = 0;
+            $savedSources = 0;
             // Loaded here rather than at the top of the file: regime_registry.php requires
             // legal_maint.php, so a top-level include would be circular.
             require_once __DIR__ . '/regime_registry.php';
@@ -13241,6 +13337,7 @@ switch ($action) {
                 &$spentInputTokens,
                 &$spentOutputTokens,
                 &$spentSearches,
+                &$savedSources,
                 &$lastResult
             ): void {
                 if ($activity !== null) {
@@ -13256,9 +13353,10 @@ switch ($action) {
                     'processed' => min($totalRequested, $processed + 1),
                     'total' => $totalRequested,
                     'jurisdiction' => $jKey,
-                    'topic_key' => (string)$topic['topic_key'],
+                    'topic_key' => (string)(is_array($topic ?? null) ? ($topic['topic_key'] ?? '') : ''),
                     'activity' => $lastActivity,
                     'last_result' => (array)($lastResult ?? []),
+                    'saved_so_far' => $savedSources,
                     // Shown continuously so a slow run reads as deliberate courtesy rather
                     // than as the system having stalled.
                     'pacing_note' => 'Requests to each government website are deliberately spaced out so this search does not slow the site down for anyone else. This makes the run take longer on purpose.',
@@ -13371,6 +13469,7 @@ switch ($action) {
                         $spendText = ' Cost so far: ' . formatApproxSpend(estimateAiSpendUsd($spentInputTokens, $spentOutputTokens, $spentSearches, (string)($GLOBALS['ai_discovery_model'] ?? ''))) . '.';
                         if ($status === 'admitted') {
                             $summary['admitted']++;
+                            $savedSources++;
                             $reportDiscoveryProgress('Verified ' . (string)$found['citation'] . '. ' . $position . '.' . $spendText);
                         } elseif ($status === 'no_authority_found') {
                             $summary['no_authority_found']++;
@@ -13421,6 +13520,7 @@ switch ($action) {
                 'jurisdiction' => '',
                 'topic_key' => '',
                 'activity' => '',
+                'saved_so_far' => $savedSources,
                 'parse_retries' => $parseRetries,
                 'url_retries' => $urlRetries,
             ]);

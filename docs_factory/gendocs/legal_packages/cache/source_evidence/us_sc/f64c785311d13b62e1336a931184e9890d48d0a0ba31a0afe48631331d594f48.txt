@@ -1,0 +1,26 @@
+SECTION 33-8-102.
+Qualifications of directors.
+The articles of incorporation or bylaws may prescribe qualifications for directors. A director need not be a resident of this State or a shareholder of the corporation unless the articles of incorporation or bylaws so prescribe.
+HISTORY: Derived from 1976 Code SECTION 33-13-20 [1962 Code SECTION 12-18.2; 1962 (52) 1996; 1981 Act No. 146, SECTION 2; Repealed, 1988 Act No. 444, SECTION 2]; 1988 Act No. 444, SECTION 2.
+SECTION 33-8-103.
+Number and election of directors.
+(a) A board of directors consists of one or more individuals with the number specified in or fixed in accordance with the articles of incorporation or bylaws.
+(b) In the case of a corporation which is not a public corporation, if a board of directors has power under the articles of incorporation or under a bylaw provision to fix or change the number of directors, the board may increase or decrease by thirty percent or less the number of directors last approved by the shareholders, but only the shareholders may increase or decrease by more than thirty percent the number of directors last approved by the shareholders.
+(c) The articles of incorporation or bylaws may establish a variable range for the size of the board of directors by fixing a minimum and maximum number of directors. If a variable range is established, the number of directors may be fixed or changed within the minimum and maximum by the shareholders or the board of directors. After shares are issued, only the shareholders may change the range for the size of the board or change from a fixed to a variable-range size board or vice versa.
+(d) Directors are elected at the first annual shareholders' meeting and at each annual meeting thereafter unless their terms are staggered under Section 33-8-106.
+HISTORY: Derived from 1976 Code SECTION 33-13-30 [1962 Code SECTION 12-18.3; 1962 (52) 1996; 1981 Act No. 146, SECTION 2; Repealed, 1988 Act No. 444, SECTION 2], and SECTION 33-13-40 [1962 Code SECTION 12-18.4; 1962 (52) 1996; 1981 Act No. 146, SECTION 2; Repealed, 1988 Act No. 444, SECTION 2]; 1988 Act No. 444, SECTION 2; 1998 Act No. 328, SECTION 4.
+SECTION 33-8-104.
+Election of directors by certain classes of shareholders.
+If the articles of incorporation authorize dividing the shares into classes, the articles also may authorize the election of all or a specified number of directors by the holders of one or more authorized classes of shares. A class of shares entitled to elect one or more directors is a separate voting group for purposes of the election of directors.
+HISTORY: Derived from 1976 Code SECTION 33-13-50 [1962 Code SECTION 12-18.5; 1962 (52) 1996; 1963 (53) 327; 1981 Act No. 146, SECTION 2; Repealed, 1988 Act No. 444, SECTION 2]; 1988 Act No. 444, SECTION 2.
+SECTION 33-8-105.
+Terms of directors generally.
+(a) The terms of the initial directors of a corporation expire at the first shareholders' meeting at which directors are elected.
+(b) The terms of all other directors expire at the next annual shareholders' meeting following their election unless their terms are staggered under Section 33-8-106.
+(c) A decrease in the number of directors does not shorten an incumbent director's term.
+(d) The term of a director elected to fill a vacancy expires at the next shareholders' meeting at which directors are elected.
+(e) Despite the expiration of a director's term, he continues to serve until his successor is elected and qualifies or until there is a decrease in the number of directors.
+HISTORY: Derived from 1976 Code SECTION 33-13-40 [1962 Code SECTION 12-18.4; 1962 (52) 1996; 1981 Act No. 146, SECTION 2; Repealed 1988 Act No. 444, SECTION 2], and SECTION 33-13-50 [1962 Code SECTION 12-18.5; 1962 (52) 1996; 1963 (53) 327; 1981 Act No. 146, SECTION 2; Repealed, 1988 Act No. 444, SECTION 2]; 1988 Act No. 444, SECTION 2.
+SECTION 33-8-106.
+Staggered terms for directors.
+If there are six or more directors, the articles of incorporation may provide for staggering

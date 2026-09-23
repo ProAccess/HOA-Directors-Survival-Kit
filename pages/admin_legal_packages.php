@@ -29,6 +29,13 @@ include_once("../docs_factory/config.php");
 include_once("../hoa_kit_db.php");
 require_once("../vendor/autoload.php");
 
+// These values are normally supplied by config.php; initialize local fallbacks so
+// static analysis and partially configured CLI/page loads have a defined value.
+$source_review_schedule = isset($source_review_schedule) && is_array($source_review_schedule)
+    ? $source_review_schedule
+    : [];
+$url_path_kit_images = isset($url_path_kit_images) ? (string)$url_path_kit_images : '';
+
 use HOAKit\Db;
 
 // ---- Auth: admin role, OR any user with legal-maint or system-legal-maint ----
@@ -72,7 +79,7 @@ if ($current_user_state_abbr === '' && !empty($_SESSION['uid'])) {
 // the checklist notes near the Coverage pane + tab wiring are completed.
 $show_coverage_matrix_tab = false;
 
-$source_review_schedule_cfg = is_array($source_review_schedule ?? null) ? $source_review_schedule : [];
+$source_review_schedule_cfg = $source_review_schedule;
 $srAnchorMonth = (int)($source_review_schedule_cfg['anchor_month'] ?? 1);
 $srAnchorDay = (int)($source_review_schedule_cfg['anchor_day'] ?? 1);
 $srWindowStartMonth = (int)($source_review_schedule_cfg['window_start_month'] ?? 10);
@@ -11507,6 +11514,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<span class="source-discovery-progress-last" style="display:block;margin-top:2px;font-size:0.82rem;font-weight:600;color:' + lastStyle[0] + '">' +
                 'Previous: ' + escapeHtml(String(last.topic_key || '')) + ' — ' + lastStyle[1] + ' ' + escapeHtml(String(last.text)) +
                 (Number(last.candidates || 0) > 0 ? ' <span style="font-weight:500;opacity:0.8">(' + Number(last.candidates) + ' page' + (Number(last.candidates) === 1 ? '' : 's') + ' tried)</span>' : '') +
+                ' <span style="font-weight:500;opacity:0.8">Saved so far: ' + Number(progress && progress.saved_so_far || 0) + '</span>' +
                 '</span>' : '';
             return '<span class="source-discovery-progress" role="status" aria-live="polite">' +
                 '<img src="<?php echo $url_path_kit_images; ?>processing.gif" alt="">' +

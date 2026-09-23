@@ -1,0 +1,1588 @@
+{
+    "jurisdiction": "us/sc",
+    "jurisdiction_label": "United States — South Carolina",
+    "version": "0.1",
+    "effective_date": "",
+    "last_verified": "2026-09-23",
+    "next_review_due": "",
+    "sources": [
+        {
+            "citation": "S.C. Code Ann. § 27-30-120(7) (definitions of 'Rules and regulations' under the South Carolina Homeowners Association Act)",
+            "url": "https://www.scstatehouse.gov/code/t27c030.php",
+            "last_verified": "2026-09-23T14:09:51-07:00",
+            "last_change_check": "2026-09-23T14:09:51-07:00",
+            "last_verified_method": "",
+            "content_hash": "cabd0b0213068be41940295232622ddc66cd69d95bae7853dc4eac391caf2614",
+            "notes": "South Carolina has no standalone statute creating or empowering an architectural review board/committee or a formal approval procedure for exterior modifications. The South Carolina Homeowners Association Act (Title 27, Chapter 30) only touches the topic indirectly: § 27-30-120 defines 'rules and regulations' as provisions 'adopted by the board pursuant to the authority of the governing documents' that 'create or impose obligations upon the ownership, occupancy, or use of a homeowner's unit including, but not limited to, architectural requirements' (per the retrieved statehouse.gov chapter text and the 2021 archived version). This confirms the statute presupposes but does not itself grant architectural approval authority — that authority is derived from, and governed by, the recorded declaration/CC&Rs, with the Act mainly layering on recording (§27-30-130) and disclosure requirements. Because the actual approval authority/process is a matter of the governing documents rather than a legislative grant, this is reported as 'partial' rather than 'yes' for governs_topic.",
+            "topic_keys": [
+                "architectural/approval_authority"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-09-23T14:09:51-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: This is a general definitions section that does not define 'Rules and regulations' (text cuts off before item 7) nor does it establish architectural approval authority."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:09:51-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:09:51-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                        "content_hash": "cabd0b0213068be41940295232622ddc66cd69d95bae7853dc4eac391caf2614",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 27-30-120(7) (definitions of 'Rules and regulations' under the South Carolina Homeowners Association Act)",
+                        "sections_observed": [
+                            "27-30-120"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2307,
+                        "excerpt_opening": "SECTION 27-30-120. Definitions. As used in this article: (1) \"Board\" means the representative body, regardless of name, designated in the governing documents to act on behalf of a homeowners association and govern the association. (2) \"Declarant\" means a person or group of persons acting in concert who: (a) as part of a common promotional plan, subdivide and offer to dispose of an interest the per"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.C. Code Ann. § 27-30-140 (Annual budget increases; notice requirements)",
+            "url": "https://www.scstatehouse.gov/code/t27c030.php",
+            "last_verified": "2026-09-23T14:10:39-07:00",
+            "last_change_check": "2026-09-23T14:25:24-07:00",
+            "last_verified_method": "",
+            "content_hash": "e09b4b4da0f6dfd10603869669a54c63fea298633d0e346d52c0d0da1b419060",
+            "notes": "South Carolina's Homeowners Association Act (Title 27, Chapter 30) does not contain a comprehensive statute on assessment purpose, allocation, or general billing notice like the Uniform Common Interest Ownership Act. The closest directly governing provision is § 27-30-140, which provides that 'Before a homeowners association may take action to increase an annual budget in any single year, the homeowners association must provide notice to homeowners at least forty-eight hours in advance of the meeting in which a decision to raise the annual budget is made' (retrieved from https://www.scstatehouse.gov/code/t27c030.php, matching text also found on Justia's section-specific page). This section addresses notice for budget/assessment increases but does not separately state an 'assessments purpose' clause or general delinquency-notice regime found in other states' statutes. Note also that § 27-30-140(2) exempts associations incorporated under the S.C. Nonprofit Corporation Act from this notice requirement (per Justia text), meaning the duty does not apply universally to all HOAs in the state. A related but narrower provision, § 27-30-145, requires an association to furnish a unit owner a statement of unpaid assessments upon request, but that section was found in bill text (H.3568/S.118) and could not be confirmed as codified on the official site during this search, so it was not used as the primary citation.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures",
+                "disclosures/general_disclosures",
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-09-23T14:25:24-07:00",
+            "topic_discovery": {
+                "assessments/general_and_notices": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:10:39-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:10:39-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                        "content_hash": "e09b4b4da0f6dfd10603869669a54c63fea298633d0e346d52c0d0da1b419060",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 27-30-140 (Annual budget increases; notice requirements)",
+                        "sections_observed": [
+                            "27-30-140"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 27-30-140. Annual budget increases; notice requirements. (1) Before a homeowners association may take action to increase an annual budget in any single year, the homeowners association must provide notice to homeowners at least forty-eight hours in advance of the meeting in which a decision to raise the annual budget is made. Notice of the meeting may be through posting notice: (a) in a co"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.82,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:11:12-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:11:12-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                        "content_hash": "e09b4b4da0f6dfd10603869669a54c63fea298633d0e346d52c0d0da1b419060",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 27-30-140 (South Carolina Homeowners Association Act, Annual budget increases; notice requirements)",
+                        "sections_observed": [
+                            "27-30-140"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 27-30-140. Annual budget increases; notice requirements. (1) Before a homeowners association may take action to increase an annual budget in any single year, the homeowners association must provide notice to homeowners at least forty-eight hours in advance of the meeting in which a decision to raise the annual budget is made. Notice of the meeting may be through posting notice: (a) in a co"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.45,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: This section covers notice requirements for annual budget increases, not special assessment authority, process, limits, or member-vote triggers."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:11:57-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:11:57-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                        "content_hash": "e09b4b4da0f6dfd10603869669a54c63fea298633d0e346d52c0d0da1b419060",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 27-30-140 (Annual budget increases; notice requirements), S.C. Homeowners Association Act",
+                        "sections_observed": [
+                            "27-30-140"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 27-30-140. Annual budget increases; notice requirements. (1) Before a homeowners association may take action to increase an annual budget in any single year, the homeowners association must provide notice to homeowners at least forty-eight hours in advance of the meeting in which a decision to raise the annual budget is made. Notice of the meeting may be through posting notice: (a) in a co"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "disclosures/general_disclosures": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: This section covers notice requirements for annual budget increases, not general disclosure requirements to members like annual reports or requested disclosures."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:15:04-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:15:04-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                        "content_hash": "e09b4b4da0f6dfd10603869669a54c63fea298633d0e346d52c0d0da1b419060",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 27-30-140 (Annual budget increases; notice requirements)",
+                        "sections_observed": [
+                            "27-30-140"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 27-30-140. Annual budget increases; notice requirements. (1) Before a homeowners association may take action to increase an annual budget in any single year, the homeowners association must provide notice to homeowners at least forty-eight hours in advance of the meeting in which a decision to raise the annual budget is made. Notice of the meeting may be through posting notice: (a) in a co"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "meetings/notice_requirement": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: §27-30-140 covers notice requirements for annual budget increases, not general board meeting notice periods and delivery methods."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:25:24-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:25:24-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                        "content_hash": "e09b4b4da0f6dfd10603869669a54c63fea298633d0e346d52c0d0da1b419060",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 27-30-140",
+                        "sections_observed": [
+                            "27-30-140"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 27-30-140. Annual budget increases; notice requirements. (1) Before a homeowners association may take action to increase an annual budget in any single year, the homeowners association must provide notice to homeowners at least forty-eight hours in advance of the meeting in which a decision to raise the annual budget is made. Notice of the meeting may be through posting notice: (a) in a co"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.C. Code Ann. § 27-30-170",
+            "url": "https://www.scstatehouse.gov/code/t27c030.php",
+            "last_verified": "2026-09-23T14:13:33-07:00",
+            "last_change_check": "2026-09-23T14:13:33-07:00",
+            "last_verified_method": "",
+            "content_hash": "d6250ef45339737d3369262cf989a2af5fc9320839c924707bfa588beecffd84",
+            "notes": "South Carolina's Homeowners Association Act (Title 27, Chapter 30) does not set out a comprehensive statutory hierarchy of Statutes > Declaration/CC&Rs > Bylaws > Rules the way some other states' common-interest-ownership acts do. The only provision addressing precedence/conflict within the Act is § 27-30-170, 'Construction of article,' which states that no provision of the Homeowners Association Act 'may be construed to be in conflict with the provisions of the South Carolina Nonprofit Corporation Act,' establishing that the Nonprofit Corporation Act (Title 33, Chapter 31) controls over the HOA Act in case of conflict. Section 27-30-130 separately addresses recording/enforceability of declarations, bylaws, and rules but does not state a priority order among them. No section found in Chapter 30 or the Horizontal Property Act (Chapter 31) expressly ranks statute > declaration > bylaws > rules for HOAs generally, so this is reported as only a partial match to the topic.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-23T14:13:33-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: This section only states the article doesn't conflict with the Nonprofit Corporation Act and provides definitions; it does not establish a priority order among statutes, CC&Rs, bylaws, and rules."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:13:33-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:13:33-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                        "content_hash": "d6250ef45339737d3369262cf989a2af5fc9320839c924707bfa588beecffd84",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 27-30-170",
+                        "sections_observed": [
+                            "27-30-170"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 27-30-170. Construction of article. No provision of this article may be construed to be in conflict with the provisions of the South Carolina Nonprofit Corporation Act. HISTORY: 2018 Act No. 245 (H.3886), SECTION 1, eff May 17, 2018. ARTICLE 3 Department of Consumer Affairs Services for Homeowners and Homeowners Associations SECTION 27-30-310. Short title. This article must be known and ma"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.C. Code Ann. § 27-30-130 (South Carolina Homeowners Association Act, Article 1, Title 27, Chapter 30)",
+            "url": "https://www.scstatehouse.gov/code/t27c030.php",
+            "last_verified": "2026-09-23T14:14:30-07:00",
+            "last_change_check": "2026-09-23T14:28:24-07:00",
+            "last_verified_method": "",
+            "content_hash": "662ac9fa5850defef2200256896f9cf319dc4606b0db572cfb80e9d641ff6c9e",
+            "notes": "South Carolina's Homeowners Association Act (Title 27, Ch. 30) is comparatively thin relative to other states' 'mini-government' statutes for common-interest communities. Section 27-30-130 is the core provision governing the association's rule-making/enforcement authority: it provides that <cite index=\"10-2,10-3\">a homeowners association's governing documents must be recorded in the clerk of court's, Register of Mesne Conveyance (RMC), or register of deeds office in the county where the property is located, and any governing document not recorded prior to the effective date must be recorded by January tenth of the year following</cite> to remain enforceable, and it requires that rules, regulations, and amendments <cite index=\"18-5\">must be made accessible to a homeowners association member upon the request of that member... unless they are posted in a conspicuous place in a common area in the community; or available on an Internet website maintained by the homeowners association</cite>. However, unlike condominium/co-op 'mini-government' statutes in many other states, current SC HOA Act does not itself set out a general enumerated-powers list, a statutory notice-and-hearing procedure before fines, a uniform-enforcement mandate, open-meeting requirements for all member meetings, or sign-display restriction procedures within Chapter 30 (other than a narrow 48-hour budget-increase notice rule in §27-30-140 and a solar-restriction limit in §27-30-145). Secondary compliance sites disagree on whether a hearing-before-fine requirement exists in this chapter, and the official chapter table of contents (§§27-30-110 through 170) confirms no such section is currently codified there; one such site expressly states the Act 'does not contain a statutory section that caps HOA fine amounts or specifies fine procedures.' Given the dispersed and incomplete statutory coverage, §27-30-130 (the enforceability/rule-making section) is reported as the single most directly applicable provision, but it only partially addresses the full quasi-government topic described.",
+            "topic_keys": [
+                "corp_structure/quasi_government",
+                "enforcement/fine_schedule",
+                "rules/amendment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.75,
+            "discovered_at": "2026-09-23T14:28:24-07:00",
+            "topic_discovery": {
+                "corp_structure/quasi_government": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: This section covers recording and enforceability of governing documents and rules/regulations, not the quasi-governmental nature or business-vs-governance duality of HOAs."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:14:30-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:14:30-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                        "content_hash": "662ac9fa5850defef2200256896f9cf319dc4606b0db572cfb80e9d641ff6c9e",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 27-30-130 (South Carolina Homeowners Association Act, Article 1, Title 27, Chapter 30)",
+                        "sections_observed": [
+                            "27-30-130"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 27-30-130. Enforceability of governing documents; recording requirements; rules, regulations, and amendments. (A)(1) Except as otherwise provided in this section, in order to be enforceable, a homeowners association's governing documents must be recorded in the clerk of court's, Register of Mesne Conveyance (RMC), or register of deeds office in the county where the property is located. (2)"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "enforcement/fine_schedule": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: This section covers recording requirements and enforceability of governing documents, not statutory limits or guidance on fine amounts."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:20:33-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:20:33-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                        "content_hash": "662ac9fa5850defef2200256896f9cf319dc4606b0db572cfb80e9d641ff6c9e",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 27-30-130 (Enforceability of governing documents; recording requirements; rules, regulations, and amendments)",
+                        "sections_observed": [
+                            "27-30-130"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 27-30-130. Enforceability of governing documents; recording requirements; rules, regulations, and amendments. (A)(1) Except as otherwise provided in this section, in order to be enforceable, a homeowners association's governing documents must be recorded in the clerk of court's, Register of Mesne Conveyance (RMC), or register of deeds office in the county where the property is located. (2)"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "rules/amendment_procedures": {
+                    "confidence": 0.75,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:28:24-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:28:24-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                        "content_hash": "662ac9fa5850defef2200256896f9cf319dc4606b0db572cfb80e9d641ff6c9e",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 27-30-130 (Enforceability of governing documents; recording requirements; rules, regulations, and amendments)",
+                        "sections_observed": [
+                            "27-30-130"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 27-30-130. Enforceability of governing documents; recording requirements; rules, regulations, and amendments. (A)(1) Except as otherwise provided in this section, in order to be enforceable, a homeowners association's governing documents must be recorded in the clerk of court's, Register of Mesne Conveyance (RMC), or register of deeds office in the county where the property is located. (2)"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.C. Code Ann. § 33-8-102 (Qualifications of directors)",
+            "url": "https://www.scstatehouse.gov/code/t33c008.php",
+            "last_verified": "2026-09-23T14:17:28-07:00",
+            "last_change_check": "2026-09-23T14:17:28-07:00",
+            "last_verified_method": "",
+            "content_hash": "f64c785311d13b62e1336a931184e9890d48d0a0ba31a0afe48631331d594f48",
+            "notes": "South Carolina's HOA-specific statute (Title 27, Chapter 30, the S.C. Homeowners Association Act) contains no provision addressing director/candidate eligibility, disqualification, term limits, or felony-conviction bars; a review of its section index (27-30-110 through 27-30-170) shows only short title, definitions, enforceability of governing documents, budget-increase notice, document access, and magistrates-court jurisdiction provisions. Because most SC HOAs are organized as nonprofit corporations, the closest generally applicable statutory rule is S.C. Code Ann. § 33-8-102, which was retrieved from the official Legislature site and states that 'the articles of incorporation or bylaws may prescribe qualifications for directors' and that 'a director need not be a resident of this State or a shareholder of the corporation unless the articles of incorporation or bylaws so prescribe.' This section is codified in Title 33, Chapters 1-20 (the Business Corporation Act); I could not confirm during this search whether the separate Nonprofit Corporation Act (Title 33, Chapter 31, which more directly governs HOAs organized as nonprofits) contains its own parallel qualifications section, so applicability to nonprofit HOA corporations is inferred rather than directly confirmed. In substance, South Carolina imposes no statutory candidate-eligibility or disqualification rules of its own (no felony bar, no co-owner restriction, no mandatory term limits) and instead delegates that authority entirely to each association's articles/bylaws, which is why governs_topic is marked 'partial' rather than 'yes.'",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.4,
+            "discovered_at": "2026-09-23T14:17:28-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.4,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:17:28-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:17:28-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t33c008.php",
+                        "content_hash": "f64c785311d13b62e1336a931184e9890d48d0a0ba31a0afe48631331d594f48",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 33-8-102 (Qualifications of directors)",
+                        "sections_observed": [
+                            "33-8-102"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 33-8-102. Qualifications of directors. The articles of incorporation or bylaws may prescribe qualifications for directors. A director need not be a resident of this State or a shareholder of the corporation unless the articles of incorporation or bylaws so prescribe. HISTORY: Derived from 1976 Code SECTION 33-13-20 [1962 Code SECTION 12-18.2; 1962 (52) 1996; 1981 Act No. 146, SECTION 2; Re"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.C. Code Ann. § 33-31-722(a): \"Unless this chapter, the articles, or bylaws provide for a higher or lower quorum, ten percent of the votes entitled to be cast on a matter must be represented at a meeting of members to constitute a quorum on that matter.\"",
+            "url": "https://www.scstatehouse.gov/code/t33c031.php",
+            "last_verified": "2026-09-23T14:18:11-07:00",
+            "last_change_check": "2026-09-23T14:18:11-07:00",
+            "last_verified_method": "",
+            "content_hash": "a26790bfb67ca444042e05efd5214a0db70e65c88c468bc84a992a8d222cb0bb",
+            "notes": "South Carolina's Homeowners Association Act (Title 27, Ch. 30) does not itself set quorum rules for member meetings/elections; because most HOAs are organized as nonprofit corporations, the default quorum threshold for member votes (including director elections held at the annual/member meeting) comes from the South Carolina Nonprofit Corporation Act of 1994, § 33-31-722, which sets a default 10% quorum unless articles/bylaws set a higher or lower threshold. The official South Carolina Legislature site (scstatehouse.gov) publishes this section only within the full Chapter 31 text page (no standalone per-section URL is offered by the Statehouse site), so the chapter page is cited as the official source; Justia and Lawserver reproduce the identical section text as alternates. A separate provision, § 33-31-824, sets quorum specifically for board-of-directors meetings (majority of directors in office, with a floor of the greater of one-third or two directors), which may also be relevant depending on whether the question concerns board meetings versus membership/election meetings.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.85,
+            "discovered_at": "2026-09-23T14:18:11-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:18:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:18:11-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t33c031.php",
+                        "content_hash": "a26790bfb67ca444042e05efd5214a0db70e65c88c468bc84a992a8d222cb0bb",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 33-31-722(a): \"Unless this chapter, the articles, or bylaws provide for a higher or lower quorum, ten percent of the votes entitled to be cast on a matter must be represented at a meeting of members to constitute a quorum on that matter.\"",
+                        "sections_observed": [
+                            "33-31-722"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 33-31-722. Quorum requirements. (a) Unless this chapter, the articles, or bylaws provide for a higher or lower quorum, ten percent of the votes entitled to be cast on a matter must be represented at a meeting of members to constitute a quorum on that matter. (b) A bylaw amendment to change the quorum for a member action may be approved by the members and, if required, be approved as provid"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.C. Code Ann. § 33-31-830 (General standards for directors), South Carolina Nonprofit Corporation Act",
+            "url": "https://www.scstatehouse.gov/code/t33c031.php",
+            "last_verified": "2026-09-23T14:21:06-07:00",
+            "last_change_check": "2026-09-23T14:22:55-07:00",
+            "last_verified_method": "",
+            "content_hash": "a946ff466e9f282dc1e5114492af904084940b86dd6a2cf8f0e59c4f99fa1cfa",
+            "notes": "South Carolina's Nonprofit Corporation Act (Title 33, Chapter 31), which governs South Carolina HOAs incorporated as nonprofit corporations, codifies the business-judgment standard in § 33-31-830. The statute requires a director to discharge duties in good faith, with the care an ordinarily prudent person in a like position would exercise, and in a manner reasonably believed to be in the corporation's best interests; it also sets out permissible reliance on officers, counsel, accountants, and committees, states that a director acting in compliance with the section is not liable, and specifies limits/exceptions (e.g., a director is not acting in good faith if he has knowledge making reliance unwarranted, and there is a statute-of-limitations provision in subsection (f)). The official scstatehouse.gov page publishes the full text of Chapter 31 (including § 33-31-830) as a single continuous chapter page rather than isolated per-section URLs, which is why the same URL is used for the whole chapter; the Justia mirror is provided as an alternate that isolates the specific section text.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.9,
+            "discovered_at": "2026-09-23T14:22:55-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.9,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:21:06-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:21:06-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t33c031.php",
+                        "content_hash": "a946ff466e9f282dc1e5114492af904084940b86dd6a2cf8f0e59c4f99fa1cfa",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 33-31-830 (General standards for directors), South Carolina Nonprofit Corporation Act",
+                        "sections_observed": [
+                            "33-31-830"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "SECTION 33-31-830. General standards for directors. (a) A director shall discharge his duties as a director, including his duties as a member of a committee: (1) in good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner the director reasonably believes to be in the best interests of the corporation. (b) In disch"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:21:33-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:21:33-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t33c031.php",
+                        "content_hash": "a946ff466e9f282dc1e5114492af904084940b86dd6a2cf8f0e59c4f99fa1cfa",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 33-31-830 (South Carolina Nonprofit Corporation Act — General standards for directors)",
+                        "sections_observed": [
+                            "33-31-830"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "SECTION 33-31-830. General standards for directors. (a) A director shall discharge his duties as a director, including his duties as a member of a committee: (1) in good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner the director reasonably believes to be in the best interests of the corporation. (b) In disch"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_alternate",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.9,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:22:55-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:22:55-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t33c031.php",
+                        "content_hash": "a946ff466e9f282dc1e5114492af904084940b86dd6a2cf8f0e59c4f99fa1cfa",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 33-31-830 (General standards for directors)",
+                        "sections_observed": [
+                            "33-31-830"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "SECTION 33-31-830. General standards for directors. (a) A director shall discharge his duties as a director, including his duties as a member of a committee: (1) in good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner the director reasonably believes to be in the best interests of the corporation. (b) In disch"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.C. Code Ann. § 33-31-831 (South Carolina Nonprofit Corporation Act, Director Conflict of Interest)",
+            "url": "https://www.scstatehouse.gov/code/t33c031.php",
+            "last_verified": "2026-09-23T14:21:54-07:00",
+            "last_change_check": "2026-09-23T14:21:54-07:00",
+            "last_verified_method": "",
+            "content_hash": "3cef577c431173b696f3ca1c72872e96647288125a9d9b08701b750cb924c750",
+            "notes": "South Carolina has no HOA-specific fiduciary/conflict-of-interest statute; South Carolina homeowners associations are typically organized as nonprofit corporations under Title 33, Chapter 31 (the South Carolina Nonprofit Corporation Act), and director conflict-of-interest/self-dealing is governed by S.C. Code § 33-31-831, which defines 'conflict of interest transactions,' requires disclosure of the director's interest, and sets procedures (disinterested board or member approval, or fairness to the corporation) for such transactions not to be voidable or a basis for director liability. The official South Carolina Legislature site (scstatehouse.gov) publishes this section as part of the full chapter text of Title 33, Chapter 31; the Justia mirror was used as an alternate source displaying the isolated section text. No section-specific anchored URL was found on the official site, so the chapter-level official page (which contains the full current text of §33-31-831) is cited as the primary source.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.88,
+            "discovered_at": "2026-09-23T14:21:54-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.88,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:21:54-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:21:54-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t33c031.php",
+                        "content_hash": "3cef577c431173b696f3ca1c72872e96647288125a9d9b08701b750cb924c750",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 33-31-831 (South Carolina Nonprofit Corporation Act, Director Conflict of Interest)",
+                        "sections_observed": [
+                            "33-31-831"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 33-31-831. Director conflict of interest. (a) A conflict of interest transaction is a transaction with the corporation in which a director of the corporation has a direct or indirect interest. A conflict of interest transaction is not voidable or the basis for imposing liability on the director if the transaction was fair to the corporation at the time it was entered into or is approved as"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.C. Code Ann. § 33-31-834 (Immunity from suit)",
+            "url": "https://www.scstatehouse.gov/code/t33c031.php",
+            "last_verified": "2026-09-23T14:22:33-07:00",
+            "last_change_check": "2026-09-23T14:22:33-07:00",
+            "last_verified_method": "",
+            "content_hash": "fd71ed1912edbdb7056df20f0380771ff2c2a373bc3e277dc8de9f76b9fb59e4",
+            "notes": "South Carolina has no HOA-specific statute addressing director/officer personal liability; SC HOAs are almost always organized as nonprofit corporations under the South Carolina Nonprofit Corporation Act of 1994 (Title 33, Ch. 31), so this Act's liability/immunity provisions govern. Section 33-31-834(a) provides that directors, trustees, or governing-body members of qualifying not-for-profit corporations 'are immune from suit arising from the conduct of the affairs of these cooperatives, corporations, associations, or organizations,' but this immunity is removed for willful, wanton, or gross negligence, and the immunity does not extend to the organization itself. A related complementary provision, § 33-31-830(b), separately limits directors' personal monetary-damages liability for breach of duty absent contrary articles language, and §§ 33-31-850 to -858 govern indemnification and D&O insurance authority; § 33-31-834 was selected as the single most directly applicable section because it is titled 'Immunity from suit' and squarely addresses personal liability exposure. The South Carolina Legislature's official site (scstatehouse.gov) publishes the whole chapter as one page rather than a per-section URL, so the Justia mirror displaying only the specific section text was used as the primary citation, with the official chapter page listed as an alternate.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.85,
+            "discovered_at": "2026-09-23T14:22:33-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:22:33-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:22:33-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t33c031.php",
+                        "content_hash": "fd71ed1912edbdb7056df20f0380771ff2c2a373bc3e277dc8de9f76b9fb59e4",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 33-31-834 (Immunity from suit)",
+                        "sections_observed": [
+                            "33-31-834"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 33-31-834. Immunity from suit. (a) All directors, trustees, or members of the governing bodies of not-for-profit cooperatives, corporations, associations, and organizations described in subsection (b) are immune from suit arising from the conduct of the affairs of these cooperatives, corporations, associations, or organizations. This immunity from suit is removed when the conduct amounts t"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_alternate",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.C. Code Ann. § 33-31-1601 (South Carolina Nonprofit Corporation Act, Corporate Records)",
+            "url": "https://www.scag.gov/wp-content/uploads/2016/02/Davis-T.-OS-9885-FINAL-Opinion-1-26-2016-00852084xD2C78.pdf",
+            "last_verified": "2026-09-23T14:24:57-07:00",
+            "last_change_check": "2026-09-23T14:24:57-07:00",
+            "last_verified_method": "",
+            "content_hash": "78a4a9ca3b24456a2b245243d829c169db87098c6e68e51d8526dc5f7b646188",
+            "notes": "South Carolina's Homeowners Association Act (Title 27, Chapter 30, Article 1, §§27-30-110 to 170) as currently codified contains no minutes-recording or minutes-availability provision; a 2025-2026 bill (H.4006) would add such a requirement (new §27-30-350) but it is pending legislation, not yet codified law, so it cannot be cited as the current statute. Because most South Carolina HOAs are organized as nonprofit corporations, the applicable current statute is the South Carolina Nonprofit Corporation Act's records provision, §33-31-1601(a), which requires a corporation to 'keep as permanent records minutes of all meetings of its members and board of directors, a record of all actions taken by the members or directors without a meeting.' Subsection (e)(4) further requires keeping copies of members'-meeting minutes for the past three years at the principal office, which relates to availability, while member inspection/copying rights are separately detailed in §33-31-1602. This section governs recording obligations directly but only partially addresses 'availability,' and only applies to associations organized as nonprofit corporations (not unincorporated associations).",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.72,
+            "discovered_at": "2026-09-23T14:24:57-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:24:57-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:24:57-07:00",
+                        "verified_url": "https://www.scag.gov/wp-content/uploads/2016/02/Davis-T.-OS-9885-FINAL-Opinion-1-26-2016-00852084xD2C78.pdf",
+                        "content_hash": "78a4a9ca3b24456a2b245243d829c169db87098c6e68e51d8526dc5f7b646188",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 33-31-1601 (South Carolina Nonprofit Corporation Act, Corporate Records)",
+                        "sections_observed": [
+                            "33-31-1601"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "January 26, 2016",
+                        "excerpt_chars": 3995,
+                        "excerpt_opening": "33-31-1601(e) with written notice. Section (b) gives a member the ability to review the records of the corporation that are listed if he meets the requirements of subsection (c) and gives written notice. In SenatorTom Davis Page 10 January 26, 2016 either circumstance, a member is only allowed to review the records ofthe corporation. He is not allowed to review the records ofany other corporation."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scag.gov",
+                            "origin": "model_alternate",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.C. Code Ann. § 33-31-701(g) (South Carolina Nonprofit Corporation Act of 1994, as amended)",
+            "url": "https://www.scstatehouse.gov/code/t33c031.php",
+            "last_verified": "2026-09-23T14:26:00-07:00",
+            "last_change_check": "2026-09-23T14:26:00-07:00",
+            "last_verified_method": "",
+            "content_hash": "adccb9d3618efbe6279145acebe4bec43e4955b4b28795cc1eead6ff4447e22a",
+            "notes": "Most South Carolina HOAs are organized as nonprofit corporations and are therefore governed by the South Carolina Nonprofit Corporation Act of 1994 for corporate-governance matters such as meeting format; the standalone SC Homeowners Association Act (Title 27, Ch. 30) does not itself address virtual/hybrid meetings. Section 33-31-701(g), as amended in 2023 (H.4049), provides that <cite index=\"11-2\">if authorized by the board of directors, and subject to the guidelines and procedures the board of directors may adopt, members not physically present at annual or regular membership meetings may, by means of remote communication: (1) participate in an annual or regular membership meeting; (2) be deemed present in person and vote at an annual or regular membership meeting, whether such meeting is to be held at a designated place or solely by means of remote communication, provided that the corporation implements reasonable measures to verify that each person deemed present and permitted to vote at the annual or regular membership meeting is a member of the corporation or proxy holder.</cite> A related provision, Section 33-31-820(c), separately allows directors to participate in board meetings by any means of communication by which all directors can hear each other simultaneously, deeming them present in person, per <cite index=\"10-5,10-6\">(c) Unless the articles or bylaws provide otherwise, a board may permit any or all directors to participate in a regular or special meeting by, or conduct the meeting through the use of, any means of communication by which all directors participating may hear each other simultaneously during the meeting. A director participating in a meeting by this means is deemed to be present in person at the meeting.</cite> The official scstatehouse.gov page displays the full chapter text (including §33-31-701) rather than a single-section URL, but is the authoritative government source; the citation above also derives from a South Carolina legal-update source confirming that <cite index=\"14-9\">the South Carolina Legislature also amended the South Carolina Nonprofit Corporation Act of 1994 to allow for a virtual meeting of members of SC-chartered nonprofit corporations</cite>. Applicability depends on the association being organized under the Nonprofit Corporation Act rather than solely under the HOA Act; associations should confirm entity type and that their bylaws do not restrict remote participation.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.85,
+            "discovered_at": "2026-09-23T14:26:00-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "The section text on the page does not appear to address this topic: The fetched § 33-31-701 text concerns annual and regular meeting timing/location/notice requirements, not authority for virtual or hybrid meetings; subsection (g) content is not shown and the section topic doesn't match."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:26:00-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-23T14:26:00-07:00",
+                        "verified_url": "https://www.scstatehouse.gov/code/t33c031.php",
+                        "content_hash": "adccb9d3618efbe6279145acebe4bec43e4955b4b28795cc1eead6ff4447e22a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.C. Code Ann. § 33-31-701(g) (South Carolina Nonprofit Corporation Act of 1994, as amended)",
+                        "sections_observed": [
+                            "33-31-701"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2146,
+                        "excerpt_opening": "SECTION 33-31-701. Annual and regular meetings. (a) A corporation with members shall hold a membership meeting annually at a time stated in or fixed in accordance with the bylaws. (b) A corporation with members may hold regular membership meetings at the times stated in or fixed in accordance with the bylaws. (c) Annual and regular membership meetings may be held in or out of this State at the pla"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.scstatehouse.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
+        }
+    ],
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The South Carolina Homeowners Association Act (S.C. Code Ann. Title 27, Chapter 30, Article 1) does not contain a provision granting members a statutory right to appeal a denied architectural review application. The Article's substantive sections are limited to: § 27-30-110 (short title), § 27-30-120 (definitions), § 27-30-130 (enforceability/recording of governing documents), § 27-30-140 (notice for annual budget increases), § 27-30-150 (document access), § 27-30-160 (magistrates court jurisdiction), and § 27-30-170 (construction of article) — confirmed via the official South Carolina Legislature code page (scstatehouse.gov/code/t27c030.php) and Justia's reproduction of the same chapter index. None of these address architectural decisions, denials, or an appeal/reconsideration procedure. A separate statute, S.C. Code § 6-29-900, does create an appeal right from a municipal/county 'Board of Architectural Review' to circuit court, but that provision governs appeals from a local government historic-district/architectural review board created under the Comprehensive Planning Enabling Act — it is a land-use/zoning statute directed at governmental BAR decisions, not private homeowners association architectural committees, so it does not govern this HOA topic. No provision in the SC HOA Act requires an association to provide an internal appeal, hearing, or written decision process for a denied architectural modification request; any such right must come from the association's own declaration or bylaws rather than state statute.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:09:24-07:00",
+            "recheck_after": "2027-09-23T14:09:24-07:00",
+            "attempts": 1
+        },
+        "architectural/approval_authority": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: This is a general definitions section that does not define 'Rules and regulations' (text cuts off before item 7) nor does it establish architectural approval authority.",
+            "citation_proposed": "S.C. Code Ann. § 27-30-120(7) (definitions of 'Rules and regulations' under the South Carolina Homeowners Association Act)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:09:51-07:00",
+            "recheck_after": "2026-10-23T14:09:51-07:00",
+            "attempts": 1
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The South Carolina Homeowners Association Act (S.C. Code Title 27, Chapter 30, Article 1) was reviewed via the official South Carolina Legislature site (scstatehouse.gov/code/t27c030.php). The Act addresses annual budget increase notice (§27-30-140), document access, and other governance topics, but contains no provision establishing a mandatory decision timeframe for architectural review applications or a 'deemed approved' rule for HOA boards/committees. Secondary sources confirm the Act does not set a statutory deadline for architectural decisions, leaving this matter to each association's governing documents (CC&Rs/bylaws), which commonly (but not by statute) require responses within 30-45 days. No other South Carolina statute (e.g., the Horizontal Property Act for condominiums) was found to impose such a timeline either. Therefore no governing statute exists for this topic in this jurisdiction.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:10:05-07:00",
+            "recheck_after": "2027-09-23T14:10:05-07:00",
+            "attempts": 1
+        },
+        "assessments/general_and_notices": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.C. Code Ann. § 27-30-140 (Annual budget increases; notice requirements)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:10:39-07:00",
+            "recheck_after": "2026-10-23T14:10:39-07:00",
+            "attempts": 1
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.C. Code Ann. § 27-30-140 (South Carolina Homeowners Association Act, Annual budget increases; notice requirements)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:11:12-07:00",
+            "recheck_after": "2026-10-23T14:11:12-07:00",
+            "attempts": 1
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: This section covers notice requirements for annual budget increases, not special assessment authority, process, limits, or member-vote triggers.",
+            "citation_proposed": "S.C. Code Ann. § 27-30-140 (Annual budget increases; notice requirements), S.C. Homeowners Association Act",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:11:57-07:00",
+            "recheck_after": "2026-10-23T14:11:57-07:00",
+            "attempts": 1
+        },
+        "corp_structure/entity_type": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "The current codified South Carolina Homeowners Association Act (Title 27, Ch. 30, Art. 1, enacted 2018 Act No. 245) does not mandate any particular legal entity form for homeowners associations. Section 27-30-120(6) defines a 'homeowners association' generically as 'an entity developed to manage and maintain a planned community or horizontal property regime,' without specifying corporate structure. Other sections (e.g., 27-30-140(2) and 27-30-150) expressly carve out associations that happen to be 'incorporated under the South Carolina Nonprofit Corporation Act' from certain provisions, confirming incorporation as a nonprofit is optional, not required, for HOAs under this chapter. Section 27-30-170 only states that the article must not be construed to conflict with the separate, general South Carolina Nonprofit Corporation Act (Title 33, Ch. 31, § 33-31-101 et seq.), which supplies default corporate-governance rules only for those associations that voluntarily incorporate as nonprofit corporations; it does not itself impose a mandatory entity classification on all HOAs. An earlier bill (S.860, 2015-2016) would have required mandatory nonprofit incorporation for all owners' associations, but that mandatory-incorporation language does not appear in the currently codified chapter, so it cannot be reported as the law of record. Because South Carolina imposes no general statutory duty that homeowners associations be organized as a particular entity type, governs_topic is marked 'no,' though the closest related/definitional provision is cited.",
+            "citation_proposed": "S.C. Code Ann. § 27-30-120 (2018 Act No. 245, § 1, eff. May 17, 2018), South Carolina Homeowners Association Act, Definitions",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:13:00-07:00",
+            "recheck_after": "2027-09-23T14:13:00-07:00",
+            "attempts": 1
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: This section only states the article doesn't conflict with the Nonprofit Corporation Act and provides definitions; it does not establish a priority order among statutes, CC&Rs, bylaws, and rules.",
+            "citation_proposed": "S.C. Code Ann. § 27-30-170",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:13:33-07:00",
+            "recheck_after": "2026-10-23T14:13:33-07:00",
+            "attempts": 1
+        },
+        "corp_structure/quasi_government": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: This section covers recording and enforceability of governing documents and rules/regulations, not the quasi-governmental nature or business-vs-governance duality of HOAs.",
+            "citation_proposed": "S.C. Code Ann. § 27-30-130 (South Carolina Homeowners Association Act, Article 1, Title 27, Chapter 30)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:14:30-07:00",
+            "recheck_after": "2026-10-23T14:14:30-07:00",
+            "attempts": 1
+        },
+        "disclosures/general_disclosures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: This section covers notice requirements for annual budget increases, not general disclosure requirements to members like annual reports or requested disclosures.",
+            "citation_proposed": "S.C. Code Ann. § 27-30-140 (Annual budget increases; notice requirements)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:15:04-07:00",
+            "recheck_after": "2026-10-23T14:15:04-07:00",
+            "attempts": 1
+        },
+        "disclosures/resale_disclosure": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The currently codified South Carolina Homeowners Association Act (S.C. Code Title 27, Chapter 30, Article 1) runs only from § 27-30-110 through § 27-30-170 (Short title, Definitions, Enforceability/recording, Annual budget increase notice, Access-to-documents, Magistrates court jurisdiction, and Construction of article) as confirmed on the official South Carolina Legislature site (scstatehouse.gov/code/t27c030.php) and mirrored on Justia and vLex. There is no codified section imposing a resale certificate/resale disclosure package requirement (no § 27-30-180 or similar exists in the current Code). Some secondary/marketing sites (e.g., gethoabase.com, doorloop.com) reference a § 27-30-180 'resale certificate' provision or a 'seller packet' duty, but the only source containing such language that I could retrieve is 2025-2026 Session Bill 5204 (scstatehouse.gov/sess126_2025-2026/bills/5204.htm), which would add new sections such as §§ 27-30-590 and 27-30-630 covering a seller/resale packet — this is a pending bill, not yet enacted or codified law, so per instructions it cannot be reported as the governing statute. I was unable to verify (with remaining searches) whether the separate South Carolina Horizontal Property Act (Title 27, Chapter 31, condominiums) contains a resale certificate requirement; if the topic is limited to homeowners associations (non-condo), no current South Carolina statute of record imposes this disclosure duty.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:15:31-07:00",
+            "recheck_after": "2027-09-23T14:15:31-07:00",
+            "attempts": 1
+        },
+        "election/ballot_requirements": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
+            "citation_proposed": "S.C. Code Ann. § 33-31-708 (Action by written or electronic ballot), South Carolina Nonprofit Corporation Act of 1994",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:16:44-07:00",
+            "recheck_after": "2026-10-23T14:16:44-07:00",
+            "attempts": 1
+        },
+        "election/candidate_eligibility": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.C. Code Ann. § 33-8-102 (Qualifications of directors)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:17:28-07:00",
+            "recheck_after": "2026-10-23T14:17:28-07:00",
+            "attempts": 1
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The current codified South Carolina Homeowners Association Act (S.C. Code Ann. § 27-30-101 et seq.) and the South Carolina Nonprofit Corporation Act (Title 33, Chapter 31, which governs incorporated HOAs) contain no provision establishing an 'inspector of elections' role, qualifications, or duties (e.g., certifying results, custody of ballots, verifying voter eligibility). The Nonprofit Corporation Act addresses written/electronic ballots generally (Section 33-31-708) but assigns no inspector function. A pending 2025-2026 bill (H.5204) would add detailed election-company/inspector-like provisions (e.g., prohibiting board access to ballots, requiring an independent election company) to a new Section 27-30-140 area, but as a pending bill it is not yet codified law and per instructions cannot be reported as the current statute. No South Carolina statute currently imposes an inspector-of-elections requirement for community associations of any type (HOA, condominium, or cooperative).",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:17:49-07:00",
+            "recheck_after": "2027-09-23T14:17:49-07:00",
+            "attempts": 1
+        },
+        "election/quorum": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.C. Code Ann. § 33-31-722(a): \"Unless this chapter, the articles, or bylaws provide for a higher or lower quorum, ten percent of the votes entitled to be cast on a matter must be represented at a meeting of members to constitute a quorum on that matter.\"",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:18:11-07:00",
+            "recheck_after": "2026-10-23T14:18:11-07:00",
+            "attempts": 1
+        },
+        "election/timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The South Carolina Homeowners Association Act (S.C. Code Title 27, Chapter 30) does not contain the detailed election-notice/preparation timeline scheme described in the topic (e.g., separate first and second notices of election, a candidate nomination period, a mandated deadline before the election for delivering a candidate list, or a ballot-receipt deadline). The currently codified sections of Chapter 30 address recording of governing documents (Section 27-30-130), annual budget increase notice (Section 27-30-140), records access (Section 27-30-150), and jurisdiction (Section 27-30-160), none of which govern election notice timing. General meeting notice under the South Carolina Nonprofit Corporation Act (Title 33, Chapter 31) only imposes a basic meeting-notice requirement, not the multi-stage election notice/nomination/ballot-deadline scheme described. Bills such as H.4006 (adding Section 27-30-350 on open board meetings) and H.5204 (adding an Article 5 with independent election companies/committees) were pending in the 2025-2026 legislative session and, even if later enacted, do not establish the specific first/second-notice-and-nomination-period timeline the topic describes. No currently codified South Carolina statute matching this topic could be located on official sources.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:18:44-07:00",
+            "recheck_after": "2027-09-23T14:18:44-07:00",
+            "attempts": 1
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The currently codified South Carolina Homeowners Association Act (Title 27, Chapter 30) contains no mandatory pre-litigation ADR requirement (no certificate of compliance, no request-for-resolution procedure, no tolling of the statute of limitations). The Act only authorizes the Department of Consumer Affairs to optionally 'investigate the complaints received and, if meritorious and appropriate, provide meetings, mediation, or other forms of alternative dispute resolution to those parties involved' (scstatehouse.gov, S.C. Code §27-30-320 area), and separately the Act expressly bars the Department from 'serving as an arbiter in disputes between the homeowner and homeowners association' (law.justia.com, §27-30-340(E)(2)). Neither provision imposes a mandatory pre-suit ADR procedure on litigants. A pending 2025-2026 bill (H.3350/companion S. bill) would add a new Section 27-30-155 requiring HOAs to establish an 'internal dispute resolution process,' but as an uncodified, unenacted bill it is not the law of record and per the task instructions cannot be reported as the governing statute. Accordingly, no current South Carolina statute or regulation governs a pre-litigation ADR requirement of the kind described in the topic.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:18:59-07:00",
+            "recheck_after": "2027-09-23T14:18:59-07:00",
+            "attempts": 1
+        },
+        "enforcement/due_process": {
+            "status": "blocked",
+            "reason_code": "unreadable_response",
+            "detail": "AI response did not include a readable source proposal.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:19:56-07:00",
+            "recheck_after": "2026-09-24T14:19:56-07:00",
+            "attempts": 1
+        },
+        "enforcement/fine_schedule": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: This section covers recording requirements and enforceability of governing documents, not statutory limits or guidance on fine amounts.",
+            "citation_proposed": "S.C. Code Ann. § 27-30-130 (Enforceability of governing documents; recording requirements; rules, regulations, and amendments)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:20:33-07:00",
+            "recheck_after": "2026-10-23T14:20:33-07:00",
+            "attempts": 1
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "South Carolina's current codified Homeowners Association Act (S.C. Code Title 27, Chapter 30) does not contain an internal dispute resolution requirement. A bill, H.3350 (2025-2026 session), would add a new Section 27-30-155 establishing a mandatory internal dispute resolution process, but as of this search it remains pending in the House Judiciary/Labor committee and has not been enacted into law, so it is not part of the current codified statute. The existing Act only provides for magistrates court jurisdiction over monetary disputes (Section 27-30-160) and voluntary mediation through the Department of Consumer Affairs complaint process, neither of which constitutes a codified internal dispute resolution requirement of the kind described in the topic. The South Carolina Horizontal Property Act (Title 27, Chapter 31) governing condominiums likewise does not appear to contain a codified IDR mandate based on retrieved sources.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:20:45-07:00",
+            "recheck_after": "2027-09-23T14:20:45-07:00",
+            "attempts": 1
+        },
+        "fiduciary/business_judgment": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.C. Code Ann. § 33-31-830 (General standards for directors), South Carolina Nonprofit Corporation Act",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:21:06-07:00",
+            "recheck_after": "2026-10-23T14:21:06-07:00",
+            "attempts": 1
+        },
+        "fiduciary/due_diligence": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.C. Code Ann. § 33-31-830 (South Carolina Nonprofit Corporation Act — General standards for directors)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:21:33-07:00",
+            "recheck_after": "2026-10-23T14:21:33-07:00",
+            "attempts": 1
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.C. Code Ann. § 33-31-831 (South Carolina Nonprofit Corporation Act, Director Conflict of Interest)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:21:54-07:00",
+            "recheck_after": "2026-10-23T14:21:54-07:00",
+            "attempts": 1
+        },
+        "fiduciary/liability_exposure": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.C. Code Ann. § 33-31-834 (Immunity from suit)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:22:33-07:00",
+            "recheck_after": "2026-10-23T14:22:33-07:00",
+            "attempts": 1
+        },
+        "fiduciary/standard_of_care": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.C. Code Ann. § 33-31-830 (General standards for directors)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:22:55-07:00",
+            "recheck_after": "2026-10-23T14:22:55-07:00",
+            "attempts": 1
+        },
+        "meetings/executive_session": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The current codified South Carolina Homeowners Association Act (S.C. Code Title 27, Chapter 30) does not contain any executive-session or closed-meeting provision. The official chapter page (scstatehouse.gov/code/t27c030.php) shows only sections on definitions, notice of meetings, access to documents, magistrate court jurisdiction, and construction — no meetings-must-be-open or executive-session section currently exists. A third-party site (gethoabase.com) claims '§ 27-30-130 establishes South Carolina's open-meeting requirements,' but the actual text of § 27-30-130 per Justia's reproduction of the official code is titled 'Enforceability of governing documents; recording requirements; rules, regulations, and amendments' and does not address meetings. A pending 2025-2026 legislative bill (H.4006/related S.5204) would add new Sections 27-30-350 (and later 27-30-630) requiring open board meetings and, in some versions, addressing executive session procedure, but as of the search date these remain uncodified bills, not enacted law. Consistent with this, an industry legal source states that South Carolina currently has 'no statutory requirement for open board meetings.' Since there is no statutory open-meeting mandate for HOAs, there is likewise no statutory executive-session carve-out; the topic is presently governed only by an association's own governing documents/bylaws, not by state statute.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:23:25-07:00",
+            "recheck_after": "2027-09-23T14:23:25-07:00",
+            "attempts": 1
+        },
+        "meetings/member_participation": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "South Carolina's current codified Homeowners Association Act (S.C. Code Ann. Title 27, Chapter 30) does not presently contain a statute granting members a right to attend and speak at HOA board or membership meetings. The official Code of Laws page for Title 27, Chapter 30 (scstatehouse.gov/code/t27c030.php) — current through the 2025 Session — lists Section 27-30-130 ('Enforceability of governing documents; recording requirements; rules, regulations, and amendments') and the Department of Consumer Affairs article beginning at 27-30-310, but does not display any section establishing open meetings or a member-comment requirement. Secondary commentary confirms this gap: one source states plainly that 'South Carolina has no statutory requirement for open board meetings, though it's considered a best practice' and that 'There is no statutory requirement for open meetings by boards in South Carolina,' with associations relying instead on their own governing documents. A pending bill in the 2025-2026 General Assembly session, H.4006, would add a new Section 27-30-350 requiring that board meetings 'must be open to all members of record' and that the board 'shall provide a designated period during each meeting to allow members an opportunity to comment,' subject to reasonable board rules, but as retrieved this remains bill text on the Legislature's website rather than an enacted, codified provision, so it cannot be reported as the current statute of record. If H.4006 is subsequently signed into law and codified, Section 27-30-350 would become the governing provision for this topic.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:24:12-07:00",
+            "recheck_after": "2027-09-23T14:24:12-07:00",
+            "attempts": 1
+        },
+        "meetings/minutes_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.C. Code Ann. § 33-31-1601 (South Carolina Nonprofit Corporation Act, Corporate Records)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:24:57-07:00",
+            "recheck_after": "2026-10-23T14:24:57-07:00",
+            "attempts": 1
+        },
+        "meetings/notice_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: §27-30-140 covers notice requirements for annual budget increases, not general board meeting notice periods and delivery methods.",
+            "citation_proposed": "S.C. Code Ann. § 27-30-140",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:25:24-07:00",
+            "recheck_after": "2026-10-23T14:25:24-07:00",
+            "attempts": 1
+        },
+        "meetings/virtual_meetings": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched § 33-31-701 text concerns annual and regular meeting timing/location/notice requirements, not authority for virtual or hybrid meetings; subsection (g) content is not shown and the section topic doesn't match.",
+            "citation_proposed": "S.C. Code Ann. § 33-31-701(g) (South Carolina Nonprofit Corporation Act of 1994, as amended)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:26:00-07:00",
+            "recheck_after": "2026-10-23T14:26:00-07:00",
+            "attempts": 1
+        },
+        "reserves/disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "S.C. Code Ann. § 27-30-180 (South Carolina Homeowners Association Act, resale certificate)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:27:02-07:00",
+            "recheck_after": "2026-10-23T14:27:02-07:00",
+            "attempts": 1
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "South Carolina has no statute establishing a required funding level or percentage for HOA or condominium reserve accounts. The South Carolina Homeowners Association Act (S.C. Code Title 27, Chapter 30, reviewed at the official code page https://www.scstatehouse.gov/code/t27c030.php) addresses budget notice requirements (Section 27-30-140), document access, and assessment liens, but contains no reserve-funding mandate, minimum percentage, or reserve study requirement. The South Carolina Horizontal Property Act (Title 27, Chapter 31), governing condominiums, is likewise silent on reserve funding levels. Multiple secondary legal sources confirm this gap, e.g. a legal guide stating 'South Carolina does not require HOAs to conduct reserve studies or maintain any minimum level of reserve funding,' and another confirming neither the HOA Act nor the Horizontal Property Act 'requires reserve studies' or minimum reserve funding. A pending 2025-2026 legislative bill (H.5204) would add a new Section 27-30-640 requiring a 'one hundred percent-funded reserve account,' but as an uncodified bill it is not reported here per instructions to exclude bills/session laws as the governing source. Because no current statute imposes a reserve funding-level requirement, source_found is set to 'no' per the guidance for jurisdictions lacking such authority.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:27:26-07:00",
+            "recheck_after": "2027-09-23T14:27:26-07:00",
+            "attempts": 1
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "South Carolina's two governing community-association statutes — the Homeowners Association Act (S.C. Code § 27-30-110 et seq.) and the Horizontal Property Act (condominiums, Title 27, Chapter 31) — do not currently mandate reserve studies or specify their frequency/scope. Multiple secondary sources confirm this gap, e.g. 'Neither law explicitly requires boards to conduct reserve studies or maintain HOA reserve funds' and 'The South Carolina Code of Laws Title 27, Chapter 31, which governs condominiums, is similarly silent on reserve study requirements.' A pending 2025-2026 legislative bill (H.5204) would add a new Section 27-30-640 requiring reserve studies at least every three years for new HOAs, but as of the search date this is only a bill and not yet codified law, so it cannot be reported as the current statute of record. Because no current South Carolina statute imposes a mandatory reserve study requirement, source_found is 'no' and governs_topic is 'no'.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:27:36-07:00",
+            "recheck_after": "2027-09-23T14:27:36-07:00",
+            "attempts": 1
+        },
+        "rules/amendment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.C. Code Ann. § 27-30-130 (Enforceability of governing documents; recording requirements; rules, regulations, and amendments)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:28:24-07:00",
+            "recheck_after": "2026-10-23T14:28:24-07:00",
+            "attempts": 1
+        },
+        "rules/enforcement_consistency": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The current codified South Carolina Homeowners Association Act (S.C. Code Title 27, Chapter 30), as retrieved from scstatehouse.gov/code/t27c030.php and Justia's reproduction of Section 27-30-130, does not contain a provision requiring that HOA rules be enforced uniformly, reasonably, or without arbitrariness. Section 27-30-130 addresses only recording requirements and enforceability of governing documents, rules, and amendments. A pending 2025-2026 legislative bill (Bill 5204, retrieved at scstatehouse.gov/sess126_2025-2026/bills/5204.htm) would add a new subsection stating that 'Every covenant must be reasonable, apply, and be enforced equally to all members,' but per instructions a bill is not reported as codified law. Secondary sources (law firm blogs, management company sites) discuss consistent/non-discriminatory enforcement as a general legal principle and reference South Carolina Department of Consumer Affairs guidance, but none cite a specific currently-effective statute imposing this duty. Therefore no current South Carolina statute or regulation directly governs this topic.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:28:44-07:00",
+            "recheck_after": "2027-09-23T14:28:44-07:00",
+            "attempts": 1
+        }
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-09-23",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    }
+}
