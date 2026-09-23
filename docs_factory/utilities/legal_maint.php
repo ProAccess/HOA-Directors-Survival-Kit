@@ -1649,7 +1649,7 @@ function sourceUrlStripSessionToken(string $url): string
     $query = (string)(parse_url($clean, PHP_URL_QUERY) ?? '');
     if ($query !== '') {
         $kept = array_filter(explode('&', $query), static fn(string $pair): bool =>
-            !preg_match('~^(?:phpsessid|jsessionid|sessionid|aspsessionid[a-z]*)=~i', $pair));
+        !preg_match('~^(?:phpsessid|jsessionid|sessionid|aspsessionid[a-z]*)=~i', $pair));
         $rebuilt = implode('&', $kept);
         if ($rebuilt !== $query) {
             $clean = (string)preg_replace('~\?' . preg_quote($query, '~') . '~', $rebuilt === '' ? '' : '?' . $rebuilt, $clean, 1);
