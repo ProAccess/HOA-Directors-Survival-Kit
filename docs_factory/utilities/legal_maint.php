@@ -1633,6 +1633,32 @@ function sourceValidationPolicy(): array
     ];
 }
 
+/**
+ * Removes a session token from a URL, leaving the stable address underneath.
+ *
+ * A token like ASP.NET's cookieless "/(S(abc))/" works today and expires later, so a source
+ * stored with one breaks at a future screening. Measured on us/mi MCL 559.206: stripping it
+ * gave the same PDF with the same statutory text. "sid" is deliberately not treated as a
+ * session key because some code sites use it for a section id.
+ */
+function sourceUrlStripSessionToken(string $url): string
+{
+    $clean = (string)preg_replace('~/(?:\([A-Za-z]\([^()]*\)\))+(?=/|$)~', '', $url);
+    $clean = (string)preg_replace('~;jsessionid=[^?#]*~i', '', $clean);
+
+    $query = (string)(parse_url($clean, PHP_URL_QUERY) ?? '');
+    if ($query !== '') {
+        $kept = array_filter(explode('&', $query), static fn(string $pair): bool =>
+            !preg_match('~^(?:phpsessid|jsessionid|sessionid|aspsessionid[a-z]*)=~i', $pair));
+        $rebuilt = implode('&', $kept);
+        if ($rebuilt !== $query) {
+            $clean = (string)preg_replace('~\?' . preg_quote($query, '~') . '~', $rebuilt === '' ? '' : '?' . $rebuilt, $clean, 1);
+        }
+    }
+
+    return $clean;
+}
+
 /** 'official' or 'secondary' from a source's primary URL; '' when it has none. */
 function sourceAuthorityTierForUrl(string $url): string
 {
@@ -2523,8 +2549,16 @@ function screenSourceLink(array $source, int $timeout): array
     // converges to nothing rather than repeating on every run.
     $previousPerUrl = is_array($source['link_url_status'] ?? null) ? $source['link_url_status'] : [];
     $perUrl = [];
+    $rewrites = [];
 
     foreach ($urls as $url) {
+        // Screen the stable address when it holds up, so the stored link stops depending on a token.
+        $clean = sourceUrlStripSessionToken($url);
+        if ($clean !== $url && !empty(verifyCandidateContainsSection($clean, $citation, $timeout)['contains'])) {
+            $rewrites[$url] = $clean;
+            $url = $clean;
+        }
+
         if ($best !== null && $best['status'] === 'ok' && !empty($previousPerUrl[$url]['status'])) {
             $perUrl[$url] = $previousPerUrl[$url];
             continue;
@@ -2616,7 +2650,10 @@ function screenSourceLink(array $source, int $timeout): array
         $perUrl[$url] = ['status' => $verdict, 'detail' => $detail, 'checked_at' => date('c')];
     }
 
-    if ($best !== null) $best['url_status'] = $perUrl;
+    if ($best !== null) {
+        $best['url_status'] = $perUrl;
+        $best['url_rewrites'] = $rewrites;
+    }
 
     return $best;
 }
@@ -2630,6 +2667,14 @@ function screenSourceLink(array $source, int $timeout): array
  */
 function applySourceLinkVerdict(array &$source, array $verdict, string $checkedAt, string $jKey, string $layer = 'system'): void
 {
+    $rewrites = (array)($verdict['url_rewrites'] ?? []);
+    if ($rewrites) {
+        $urls = array_map('trim', explode('|', (string)($source['url'] ?? '')));
+        $source['url'] = implode('|', array_values(array_unique(array_map(static fn(string $u): string => $rewrites[$u] ?? $u, $urls))));
+        $source['url_rewritten_at'] = $checkedAt;
+        $source['url_rewritten_reason'] = 'A session token was removed from the stored address; the stable address was verified to show the same section.';
+    }
+
     $source['link_status'] = $verdict['status'];
     $source['link_status_detail'] = $verdict['detail'];
     $source['link_checked_at'] = $checkedAt;
@@ -3307,7 +3352,9 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
 
     foreach ($candidates as $candidate) {
         if ($tried >= (int)$policy['max_candidates_per_topic']) break;
-        $url = (string)$candidate['url'];
+        // Only the stable address is tried; if it fails, the next candidate is, rather than
+        // storing a session-bound link that works today and expires later.
+        $url = sourceUrlStripSessionToken((string)$candidate['url']);
 
         // Candidates are already ordered official-host-first, so an official source
         // always gets tried before a commercial one. A commercial publisher (Justia,
@@ -4585,11 +4632,13 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'consolidated_citations' => is_array($s['consolidated_citations'] ?? null) ? $s['consolidated_citations'] : [],
                     'consolidated_notes'     => is_array($s['consolidated_notes'] ?? null) ? $s['consolidated_notes'] : [],
                     'consolidated_at'        => (string)($s['consolidated_at'] ?? ''),
+                    'url_rewritten_at'       => (string)($s['url_rewritten_at'] ?? ''),
+                    'url_rewritten_reason'   => (string)($s['url_rewritten_reason'] ?? ''),
                     // Always derived: a stored value goes stale whenever any path rewrites the URL.
                     'authority_tier'         => sourceAuthorityTierForUrl((string)($s['url'] ?? '')),
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'authority_tier' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'authority_tier' => ''];
         }, $data['sources']);
     }
 
