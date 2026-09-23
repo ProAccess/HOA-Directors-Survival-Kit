@@ -1715,6 +1715,27 @@ function sourceDiscoveryCheckUrl(string $url, int $timeoutSecs): array
     $error = curl_error($ch);
     curl_close($ch);
 
+    // Some servers never answer HEAD (www.oregonlegislature.gov hangs for the full timeout)
+    // while serving GET normally, so a silent HEAD is not evidence the page is down.
+    if ($status === 0) {
+        $ch = curl_init($url);
+        if ($ch !== false) {
+            curl_setopt_array($ch, [
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => $timeoutSecs,
+                CURLOPT_RANGE => '0-1023',
+                CURLOPT_USERAGENT => 'HOA-Directors-Survival-Kit/1.0',
+            ]);
+            curl_exec($ch);
+            $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $error = curl_error($ch);
+            curl_close($ch);
+            // A ranged GET answered 206 is the page being there.
+            if ($status === 206) $status = 200;
+        }
+    }
+
     return [
         'valid' => true,
         'reachable' => $status >= 200 && $status < 400,
@@ -2363,6 +2384,9 @@ function verifyCandidateContainsSection(string $url, string $citation, int $time
     $excerpt = fetchSourceExcerptForRecommendation($source, $policy['excerpt_chars_per_url'], $policy['excerpt_chars_total'], $unreachable, $unanchored, $timeoutSecs);
 
     if (!empty($unreachable)) {
+        if (sourceFetchTlsFailed($url)) {
+            return ['contains' => false, 'reason' => 'The site\'s security certificate could not be verified, even after completing its certificate chain.', 'excerpt' => '', 'found_sections' => [], 'missing_sections' => $tokens];
+        }
         return ['contains' => false, 'reason' => 'Page could not be retrieved.', 'excerpt' => '', 'found_sections' => [], 'missing_sections' => $tokens];
     }
     if (empty($tokens)) {
@@ -2519,10 +2543,12 @@ const SOURCE_LINK_STATUS_RANK = [
     // Ranked below 'blocked': the page is served, it just could not be turned into text.
     'unreadable_content' => 5,
     'blocked' => 6,
-    'not_found' => 7,
-    'unreachable' => 8,
-    'no_section_token' => 9,
-    'no_url' => 10,
+    // A certificate problem on the site's side: permanent until they fix it, unlike a timeout.
+    'tls_untrusted' => 7,
+    'not_found' => 8,
+    'unreachable' => 9,
+    'no_section_token' => 10,
+    'no_url' => 11,
 ];
 
 /**
@@ -2588,6 +2614,9 @@ function screenSourceLink(array $source, int $timeout): array
         if (!empty($check['contains'])) {
             $verdict = 'ok';
             $detail = 'Cited section is still displayed on this page.';
+        } elseif (str_contains((string)$check['reason'], 'security certificate')) {
+            $verdict = 'tls_untrusted';
+            $detail = 'The site\'s security certificate could not be verified, even after fetching its missing chain certificate. This will not fix itself: the site\'s operator has to correct the certificate, or a different publisher is needed.';
         } elseif (str_contains((string)$check['reason'], 'could not be retrieved')) {
             $status = $probeStatus;
             if (in_array($status, [404, 410], true)) {
@@ -7067,6 +7096,20 @@ function extractPdfTextFromBytes(string $pdfBytes): string
  *
  * @return array{ok:bool,status:int,content_type:string,html:string,text:string}
  */
+/**
+ * Whether the last fetch of $url failed certificate verification even after chain repair.
+ *
+ * Kept apart from ordinary fetch failures because it is permanent until the site's operator
+ * fixes their certificate; reporting it as "could not be retrieved" made it read as a network
+ * blip, which is how Michigan quietly fell back to law-firm sources for a whole run.
+ */
+function sourceFetchTlsFailed(string $url, ?bool $failed = null): bool
+{
+    static $failures = [];
+    if ($failed !== null) $failures[$url] = $failed;
+    return !empty($failures[$url]);
+}
+
 function fetchUrlDocument(string $url, int $timeoutSecs = 0): array
 {
     if ($timeoutSecs <= 0) $timeoutSecs = sourceValidationPolicy()['fetch_timeout_secs'];
@@ -7111,6 +7154,7 @@ function fetchUrlDocument(string $url, int $timeoutSecs = 0): array
             $result = $attempt($url, $timeoutSecs, $bundle);
         }
     }
+    sourceFetchTlsFailed($url, in_array($result['errno'], [60, 51], true));
 
     $body = $result['body'];
     $status = $result['status'];

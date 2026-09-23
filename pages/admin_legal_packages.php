@@ -1142,6 +1142,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         .lp-source-link-badge.blocked,
+        .lp-source-link-badge.tls_untrusted,
         .lp-source-link-badge.unreadable_content,
         .lp-source-link-badge.heading_only,
         .lp-source-link-badge.citation_list,
@@ -8300,6 +8301,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             unreachable: 'Unreachable',
             unreadable_content: 'Text not readable',
             blocked: 'Blocked by site',
+            tls_untrusted: 'Certificate not trusted',
             bill_not_statute: 'Bill, not statute',
             no_section_token: 'No section number',
             no_url: 'No web address',
