@@ -2433,6 +2433,16 @@ function verifyCandidateContainsSection(string $url, string $citation, int $time
         ];
     }
 
+    if (excerptLooksLikeContentsListing($excerpt)) {
+        return [
+            'contains' => false,
+            'reason' => 'Page shows a table of contents listing section titles rather than statutory text.',
+            'excerpt' => '',
+            'found_sections' => [],
+            'missing_sections' => $tokens,
+        ];
+    }
+
     return [
         'contains' => true,
         'reason' => '',
@@ -2529,6 +2539,25 @@ function excerptLooksLikeCitationList(string $excerpt): bool
     return str_word_count(trim((string)preg_replace('/\s+/', ' ', $prose))) < $words * 0.60;
 }
 
+/**
+ * Is this excerpt a table of contents, a run of "18-13-102 Definitions." headings?
+ *
+ * The citation-list rule misses these because the entries carry no section signs. Measured
+ * over all 128 stored passages on 2026-09-23: the known-bad hopb.co listing for Ark. Code
+ * 18-13-101 has 19 such headings (14.4 per 100 words), while the most any sound passage has
+ * is 5 (0.9 per 100). Both bars are required, because density alone condemns a one-sentence
+ * statute (a 9-word Michigan section scores 11.1 on one heading).
+ */
+function excerptLooksLikeContentsListing(string $excerpt): bool
+{
+    $text = (string)preg_replace('/\s+/', ' ', $excerpt);
+    $words = str_word_count($text);
+    if ($words === 0) return false;
+
+    $headings = (int)preg_match_all('/\b\d{1,3}[A-Za-z]?[-.]\d+(?:[-.]\d+)*[A-Za-z]?\.?\s+[A-Z][A-Za-z,;\' -]{2,70}\./', $text);
+    return $headings >= 8 && ($headings * 100.0 / $words) >= 5.0;
+}
+
 /** Verdict precedence when a source lists several URLs: best wins, 'ok' short-circuits. */
 const SOURCE_LINK_STATUS_RANK = [
     'ok' => 0,
@@ -2538,17 +2567,18 @@ const SOURCE_LINK_STATUS_RANK = [
     // Ranked beside 'heading_only' for the same reason, and above 'section_missing' because
     // the document does discuss the cited section; the read landed on its apparatus.
     'citation_list' => 2,
-    'section_missing' => 3,
-    'bill_not_statute' => 4,
+    'contents_listing' => 3,
+    'section_missing' => 4,
+    'bill_not_statute' => 5,
     // Ranked below 'blocked': the page is served, it just could not be turned into text.
-    'unreadable_content' => 5,
-    'blocked' => 6,
+    'unreadable_content' => 6,
+    'blocked' => 7,
     // A certificate problem on the site's side: permanent until they fix it, unlike a timeout.
-    'tls_untrusted' => 7,
-    'not_found' => 8,
-    'unreachable' => 9,
-    'no_section_token' => 10,
-    'no_url' => 11,
+    'tls_untrusted' => 8,
+    'not_found' => 9,
+    'unreachable' => 10,
+    'no_section_token' => 11,
+    'no_url' => 12,
 ];
 
 /**
@@ -2646,6 +2676,9 @@ function screenSourceLink(array $source, int $timeout): array
             $detail = (string)$check['reason'];
         } elseif (str_contains((string)$check['reason'], 'list of citations')) {
             $verdict = 'citation_list';
+            $detail = (string)$check['reason'];
+        } elseif (str_contains((string)$check['reason'], 'table of contents')) {
+            $verdict = 'contents_listing';
             $detail = (string)$check['reason'];
         } elseif (str_contains((string)$check['reason'], 'no section number')) {
             $verdict = 'no_section_token';
