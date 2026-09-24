@@ -1,9 +1,7 @@
-Due diligence is the work that happens before the vote: identify what we do not know, get it from a competent source, and weigh realistic alternatives.
+Due diligence happens before the vote: identify what we do not know, get it from a competent source, and weigh realistic alternatives. Alaska's corporations code calls this "reasonable inquiry," meaning the care an ordinarily prudent person in a like position would use under similar circumstances (AS 10.06.450(b)).
 
-Scale the effort to the stakes. A routine landscaping contract does not require what a roof replacement, an insurance placement, or a defect claim requires — those warrant competitive proposals, a written scope, and a qualified technical or legal opinion.
+Scale the effort to the stakes. A routine landscaping renewal needs little. A roof replacement, insurance placement, or defect claim warrants competitive proposals, a written scope, and qualified technical or legal advice.
 
-Reliance on our manager, engineer, reserve analyst, accountant, or counsel is part of diligence, not a substitute for it. It fails where we ignore contrary information, the question sits outside that person's competence, or we never framed the question clearly.
-
-Budget work deserves particular care: under Alaska's Uniform Common Interest Ownership Act the board adopts the proposed budget and submits it to owners for ratification (AS 34.08.330(b)), and common expense assessments follow from it (AS 34.08.470). Complete the cost and reserve analysis before that vote.
+We may rely on reports and opinions from officers, employees, counsel, accountants, other experts, and board committees we reasonably believe competent in the matter. That reliance fails when we already know something that makes it unwarranted (AS 10.06.450(c)), when the question lies outside the adviser's expertise, or when we never framed the question clearly.
 
 Minutes should show the information before us, the alternatives weighed, and the reason for the choice.

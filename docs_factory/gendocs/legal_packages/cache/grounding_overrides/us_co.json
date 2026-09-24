@@ -1,0 +1,22 @@
+{
+    "architectural/approval_authority": {
+        "sources_signature": "252fa92d306fe62726dd85feb7266834845dd749ec60095dc1e94126b3dd11f0",
+        "approved_at": "2026-09-23T16:19:18-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "meetings/notice_requirement": {
+        "sources_signature": "0baf142cc026d4f85bb43b3717825a3832293e7e61f73496606b0735517b2b3d",
+        "approved_at": "2026-09-23T17:40:30-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    }
+}

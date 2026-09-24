@@ -1,0 +1,5 @@
+Alaska's Common Interest Ownership Act requires our directors and officers, in performing their duties, to "exercise the care required of fiduciaries of the unit owners" (AS 34.08.330(a)). A fiduciary is someone trusted to look after other people's interests. Our duty runs to the owners as a whole, not to a faction or only to the neighbors who elected us.
+
+As a best practice, we meet that standard by acting in good faith, with the diligence a prudent person would use in our position, and after reasonable inquiry. That means reading materials before meetings and asking questions rather than deferring to the most confident voice. It also means understanding our budget and reserves well enough to spot an unaffordable proposal, and attending consistently.
+
+The standard does not demand expertise. Relying on qualified professionals, such as engineers, attorneys, or reserve specialists, is part of meeting it. Read the statute alongside any standard stated in our {docs_abbrev} or bylaws.

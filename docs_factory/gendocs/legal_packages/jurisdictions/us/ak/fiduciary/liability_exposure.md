@@ -1,17 +1,23 @@
-Volunteer directors who do the job carefully are rarely the ones who end up personally exposed — and knowing what earns that protection is part of the job.
+Volunteer directors who do the job carefully are rarely the ones who end up personally exposed. Knowing what earns that protection is part of the job.
 
-Exposure seldom arises from an honest judgment call made on reasonable information. It arises from acting outside our authority, ignoring our {docs_abbrev} or the Alaska Uniform Common Interest Ownership Act (AS 34.08.010–34.08.995), deciding a matter under an undisclosed conflict, failing to address a known safety hazard, allowing insurance to lapse, or enforcing rules selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.
+Exposure seldom comes from an honest judgment call made on reasonable information. It comes from:
 
-Assessment and budget work deserves particular care, because defects there are easy to challenge. Levy common expense assessments as AS 34.08.470 and our {docs_abbrev} require, and follow the budget process in AS 34.08.330(b): the executive board adopts the proposed budget, then summarizes it to the members for ratification. Do not skip or compress those steps to save time.
+- acting outside our authority
+- ignoring our {docs_abbrev} or Alaska law
+- deciding a matter under an undisclosed conflict
+- neglecting a known safety hazard
+- letting insurance lapse
+- enforcing rules selectively
 
-Practical protective habits:
+Discrimination claims, mishandled member records, and shortcuts in assessment or budget procedures are also recurring sources.
 
-— Confirm each year that our directors-and-officers policy is in force, and understand its exclusions; construction-defect, discrimination, and claims arising before or after the policy period are commonly excluded.
+{ifThen(incorporated, "The Alaska Nonprofit Corporation Act lets articles of incorporation eliminate or limit a director's personal liability to the association for money damages for breach of fiduciary duty (AS 10.20.151(d)). We should check whether our articles include such a provision. Even if they do, it cannot protect a director who breaches the duty of loyalty, acts in bad faith, commits intentional misconduct or a knowing violation of law, or takes an improper personal benefit. It also does not reach acts that occurred before the provision took effect (AS 10.20.151(e)). It limits only liability to the association itself, not claims brought by others.
 
-— Review the indemnification provisions in our {ifThen(incorporated, "articles and ")}bylaws so we know what the association owes a director who is sued for board service.
+")}Practical protective habits:
 
-— Disclose conflicts, recuse, and record the recusal in the minutes.
-
-— Document the information and reasoning behind consequential decisions while it is fresh.
+- Confirm each year that our directors-and-officers insurance policy is in force, and understand its exclusions.
+- Review the indemnification provisions in our {ifThen(incorporated, "articles and ")}bylaws. These tell us what the association owes a director who is sued for board service.
+- Disclose conflicts, recuse, and record the recusal in the minutes.
+- Document the information and reasoning behind consequential decisions while it is fresh.
 
 Involve counsel before decisions involving litigation, employment, collection escalation, or major construction. Prudent process, honestly followed and well documented, is the strongest protection any of us has.

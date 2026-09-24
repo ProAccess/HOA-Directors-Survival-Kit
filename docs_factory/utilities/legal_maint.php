@@ -8762,7 +8762,7 @@ function countDistinctTopicsWithEvidence(array $records, string $topicKeyFilter 
     return count($topics);
 }
 
-function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = '', string $runMode = 'full', array $supersededRecords = [], ?string $progressCategoryFilter = null): array
+function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = '', string $runMode = 'full', array $supersededRecords = [], ?string $progressCategoryFilter = null, bool $onlyMissingOrStale = false): array
 {
     // A "verify all" request calls this function once PER CATEGORY, with $category set to
     // that single category each time. Progress markers must scope to the request's OVERALL
@@ -9060,6 +9060,31 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
                 'checked_at' => (string)($topicStatus['checked_at'] ?? ''),
             ];
             continue;
+        }
+
+        // 'Missing' = no local file yet (resolved from a parent tier despite having its
+        // own sources). 'Stale' = a linked source's cited text changed since this topic's
+        // text was accepted - the same per-topic signal source_integrity.php surfaces as
+        // "The law changed", not merely a source being re-verified with no text change.
+        if ($onlyMissingOrStale && !$resolvedFromParentTier) {
+            $isStale = false;
+            foreach ((array)($rules['sources'] ?? []) as $ruleSource) {
+                if (!is_array($ruleSource)) continue;
+                if (!in_array($itemTopicKey, array_map('strtolower', (array)($ruleSource['topic_keys'] ?? [])), true)) continue;
+                if (!empty($ruleSource['topic_discovery'][$itemTopicKey]['verification']['change'])) {
+                    $isStale = true;
+                    break;
+                }
+            }
+            if (!$isStale) {
+                $skippedTopics[] = [
+                    'topic_key' => (string)($item['topic_key'] ?? ''),
+                    'reason_code' => 'not_missing_or_stale',
+                    'detail' => 'This jurisdiction\'s text already exists and no linked source has changed since it was accepted.',
+                    'checked_at' => '',
+                ];
+                continue;
+            }
         }
 
         $recommendationContext = buildRecommendationContext($item, $rules, $jKey, $layer);
@@ -10159,6 +10184,7 @@ switch ($action) {
             $forceRun = !empty($params['force']);
             $requireAi = !empty($params['require_ai']);
             $verifyAllRequested = !empty($params['verify_all']);
+            $onlyMissingOrStale = !empty($params['only_missing_or_stale']);
 
             if ($layer === 'system') requireSystemLegalMaint();
             if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
@@ -10176,6 +10202,28 @@ switch ($action) {
                 if ($catFromTopic !== '') $category = $catFromTopic;
             }
             $rules = loadRulesJson($jKey, $layer);
+
+            // One screening pass up front, before any topic's staleness is judged - so
+            // "out of date" reflects each source's CURRENT text rather than whatever a
+            // separate, possibly stale, prior check last recorded. Free (page fetches
+            // only, no AI) and reuses the same per-host pacing as discovery.
+            if ($onlyMissingOrStale) {
+                $screenTimeout = max(5, (int)(sourceDiscoveryPolicy()['request_timeout_secs'] ?? 15));
+                $screenedAt = date('c');
+                $sourcesToScreen = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+                foreach ($sourcesToScreen as $screenIdx => $sourceToScreen) {
+                    if (!is_array($sourceToScreen) || (string)($sourceToScreen['admission_status'] ?? '') === 'rejected') continue;
+                    if (trim((string)($sourceToScreen['url'] ?? '')) === '') continue;
+                    $verdict = screenSourceLink($sourceToScreen, $screenTimeout);
+                    applySourceLinkVerdict($sourcesToScreen[$screenIdx], $verdict, $screenedAt, $jKey, $layer);
+                }
+                $rules['sources'] = $sourcesToScreen;
+                $rulesBase = $layer === 'system' ? systemBase() : authorBase();
+                if ($rulesBase !== '') {
+                    @file_put_contents($rulesBase . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                }
+            }
+
             $sourcesForRequest = normalizeSourcesForCheck($rules);
             $sourcesForRequest = enrichSourcesForCheck($jKey, $layer, $sourcesForRequest);
             $sourceContext = '';
@@ -10362,7 +10410,8 @@ switch ($action) {
                         $contextKey,
                         $runMode,
                         $supersededRecords,
-                        $scopeCategory
+                        $scopeCategory,
+                        $onlyMissingOrStale
                     );
                     $records = $result['records'] ?? $records;
                     $totalCount += (int)($result['total_count'] ?? 0);

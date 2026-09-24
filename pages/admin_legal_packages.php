@@ -2160,6 +2160,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     <input class="form-check-input position-static m-0" type="checkbox" id="ecForceSynthesis" title="Force AI regeneration of text using guidance editable by clicking subtopic in first column.">
                                     <span class="small">Force regenerate</span>
                                 </label>
+                                <label class="form-check mb-0 d-flex align-items-center" for="ecOnlyMissingOrStale" style="gap:4px" title="Generate only topics with no local text yet, or whose linked source text changed since this text was accepted. Screens all active sources once before generating, so this check reflects each source's current page.">
+                                    <input class="form-check-input position-static m-0" type="checkbox" id="ecOnlyMissingOrStale" title="Generate only topics with no local text yet, or whose linked source text changed since this text was accepted. Screens all active sources once before generating, so this check reflects each source's current page.">
+                                    <span class="small">Only missing or out of date</span>
+                                </label>
                                 <button class="btn btn-sm btn-outline-primary" id="ecBtnGenerateLanguage" title="Generate text for selected jurisdiction's topic(s), unless current text substantially meets previously specified guidance. Guidance can be edited by clicking subtopic in first column." onclick="_ecRunSynthesisForCurrentJurisdiction()">
                                     <i class="fa fa-magic"></i> Generate Jurisdiction-aligned Language
                                 </button>
@@ -9452,7 +9456,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        async function _runSynthesisPass(jKey, synthesisScope = 'all', synthesisTarget = '', forceRegenerate = false, skipConfirm = false, suppressAlert = false) {
+        async function _runSynthesisPass(jKey, synthesisScope = 'all', synthesisTarget = '', forceRegenerate = false, skipConfirm = false, suppressAlert = false, onlyMissingOrStale = false) {
             const bail = (reasonCode, message, severity = 'warning') => {
                 console.warn('[synthesis] bailed for', jKey, '->', message);
                 _ecSetSynthesisOutcome(jKey, {
@@ -9625,7 +9629,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     force: forceRegenerate,
                     require_ai: forceRegenerate,
                     run_mode: 'synthesis_only',
-                    verify_all: synthesisScope === 'all'
+                    verify_all: synthesisScope === 'all',
+                    only_missing_or_stale: onlyMissingOrStale
                 };
                 if (synthesisScope === 'topic' && synthesisTarget) {
                     payload.category = synthesisTarget;
@@ -9660,9 +9665,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const skippedTopics = Array.isArray(r && r.skipped_topics) ? r.skipped_topics : [];
                 const noAuthorityTopics = skippedTopics.filter(t => t && (t.reason_code === 'no_authority_found' || t.reason_code === 'topic_not_governed'));
                 const noSourceTopics = skippedTopics.filter(t => t && t.reason_code === 'no_local_source');
+                const notStaleTopics = skippedTopics.filter(t => t && t.reason_code === 'not_missing_or_stale');
                 if (count > 0) {
                     postRunMessage = 'Synthesis pass complete for ' + scopeSummary + '. ' + count + ' topic-level synthesis record(s) ready for review.';
-                } else if (noAuthorityTopics.length > 0 || noSourceTopics.length > 0) {
+                } else if (noAuthorityTopics.length > 0 || noSourceTopics.length > 0 || notStaleTopics.length > 0) {
                     const parts = [];
                     if (noAuthorityTopics.length > 0) {
                         parts.push('No synthesis record(s) were generated for the following ' + noAuthorityTopics.length + ' topic(s) because no state-level law on this for ' + jKey + ' was found: ' +
@@ -9671,6 +9677,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     if (noSourceTopics.length > 0) {
                         parts.push('No synthesis record(s) were generated for the following ' + noSourceTopics.length + ' topic(s) because no source has been registered yet: ' +
                             noSourceTopics.map(t => t.topic_key).join(', ') + '. Run "Search for Official Sources" for these topics, then generate again.');
+                    }
+                    if (notStaleTopics.length > 0) {
+                        parts.push(notStaleTopics.length + ' topic(s) already have local text with no source change detected, so "Only missing or out of date" skipped them: ' +
+                            notStaleTopics.map(t => t.topic_key).join(', ') + '.');
                     }
                     postRunMessage = parts.join('\n\n');
                 } else {
@@ -15481,6 +15491,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!sourceVerificationReady) return;
 
             const forceRegenerate = !!document.getElementById('ecForceSynthesis')?.checked;
+            const onlyMissingOrStale = !!document.getElementById('ecOnlyMissingOrStale')?.checked;
             const scopeSummary = _ecSynthesisScopeLabel(scope, targets);
             const levelLabels = _ecAllLevelDefs(jKey)
                 .filter(level => levelKeys.includes(level.key))
@@ -15531,7 +15542,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         console.log('[synthesis] --- run start ---', tag, runIndex + '/' + runCount);
                         // Each run is isolated: a failure on one must not abandon the runs after it.
                         try {
-                            const outcome = await _runSynthesisPass(levelKey, scope, target, forceRegenerate, true, true);
+                            const outcome = await _runSynthesisPass(levelKey, scope, target, forceRegenerate, true, true, onlyMissingOrStale);
                             const message = outcome && outcome.message ? outcome.message : 'No result message returned.';
                             console.log('[synthesis] --- run done ---', tag, '-> outcome:', outcome);
                             levelMessages.push('[' + tag + '] ' + message);

@@ -1,14 +1,14 @@
 {
-    "run_id": "run_e5d1fa2a46bf7354",
-    "checked_at": "2026-09-17T15:27:39-07:00",
+    "run_id": "run_47d9ffd09271fed2",
+    "checked_at": "2026-09-23T17:39:03-07:00",
     "jurisdiction": "us/co",
     "level": "system",
     "category": "all",
     "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 315,
-    "completed_count": 35,
+    "record_count": 316,
+    "completed_count": 1,
     "total_count": 35,
     "status": "completed",
     "records": [
@@ -21116,7 +21116,109 @@
                     "notes": "Evidence relevance scoring record generated during source verification."
                 }
             ]
+        },
+        {
+            "record_id": "chk_648f6856d9b8e9b1914b",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-23T17:39:27-07:00",
+            "jurisdiction": "us/co",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/co/meetings/notice_requirement.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Colo. Rev. Stat. \u00a7 38-33.3-308 (Colorado Common Interest Ownership Act \u2014 Meetings)",
+                    "consulted_at": "2026-09-23T17:39:04-07:00",
+                    "source_index": 2,
+                    "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/1998a_sl_164.pdf",
+                    "change_effective_date": "2026-05-30",
+                    "snapshot_hash": "aa4e78493737f19be676c32f094b72fc241606ebde08a50501970c6cdd95e359",
+                    "notes": "C.R.S. \u00a7 38-33.3-308 is the primary CCIOA statute governing HOA meetings and notice. For member (owner) meetings (annual or special), written notice must be given not less than 10 days nor more than 50 days in advance, delivered by hand or sent prepaid by U.S. mail to each unit owner's mailing address; physical posting in a conspicuous place is also required. The notice must state the time, place, and agenda. For executive board (board of directors) meetings, the statute requires meetings to be open to all members, but does not mandate a specific advance-notice period to owners \u2014 governing documents typically supply a 'reasonable notice' standard (commonly 3\u20137 days). The Colorado Division of Real Estate (dre.colorado.gov/hoa-meetings) confirms these requirements. Note: the Justia URL reflects a prior year's codification; the authoritative current text is published by the Colorado General Assembly at leg.colorado.gov (CRS 2024 Title 38 PDF).",
+                    "topic_keys": [
+                        "meetings/notice_requirement"
+                    ]
+                },
+                {
+                    "citation": "Colo. Rev. Stat. \u00a7 38-33.3-308",
+                    "consulted_at": "2026-09-23T17:39:04-07:00",
+                    "source_index": 3,
+                    "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
+                    "change_effective_date": "2026-05-30",
+                    "snapshot_hash": "921ee1000de84239a13a531b3806175e9ea0322f07c766a42647b5dea524a1ad",
+                    "notes": "CCIOA \u00a7 38-33.3-308 governs meetings of common interest community associations. Subsection (1) sets the 10-to-50-day advance notice window for meetings of unit owners, requiring hand delivery or U.S. mail, with physical posting and permitted electronic/email notice under subsection (2)(b). Subsection (2)(a) requires that board (executive board) meetings be open to members and agendas made reasonably available; CCIOA itself does not set a specific advance-notice period for board meetings (that is generally left to bylaws), though subsection (2)(b) addresses electronic notice of board meetings. Retrieved from Justia's publication of the Colorado Revised Statutes; the official Colorado General Assembly page was not directly retrieved in this search.",
+                    "topic_keys": [
+                        "meetings/notice_requirement"
+                    ]
+                },
+                {
+                    "citation": "C.R.S. 38-33.3-308",
+                    "consulted_at": "2026-09-23T17:39:04-07:00",
+                    "source_index": 5,
+                    "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf|https://colorado.public.law/statutes/crs_38-33.3-308",
+                    "change_effective_date": "2026-05-30",
+                    "snapshot_hash": "c86fd9472a8a08056545ad56957986faff7a06a2ff90c248a7856865586eb44d",
+                    "notes": "Section 38-33.3-308 establishes meeting notice requirements for Colorado common interest communities (homeowners associations). The section requires notice to be hand-delivered or sent prepaid by United States mail at least 10 but not more than 50 days in advance of unit owner meetings. The notice must state the time, place, and agenda items. Electronic notice by email must be given at least 24 hours before special meetings. Physical posting of notice in a conspicuous place is also required.",
+                    "topic_keys": [
+                        "meetings/notice_requirement"
+                    ]
+                }
+            ],
+            "previous_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and identify the agenda items the board expects to consider, so owners can decide whether to attend.\n\nTwo details cause most problems. The first is the delivery method: posting in a conspicuous place, mail, email, or website posting may each be required or merely permitted, and the method that is most convenient for us is not automatically sufficient. The second is the deadline, which is counted in days before the meeting and does not bend for scheduling pressure.\n\nColorado's Common Interest Ownership Act addresses board and owner meetings and owner participation at C.R.S. \u00a7\u00a7 38-33.3-308 and 38-33.3-310, and \u00a7 38-33.3-209.5 requires associations to adopt written responsible governance policies, including one covering the conduct of meetings. Our adopted meeting policy, read together with our {docs_abbrev}, should state exactly how and when we give notice \u2014 and we should follow it consistently rather than improvising meeting to meeting.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency means a circumstance requiring immediate action that could not reasonably have been foreseen \u2014 not a decision we would simply prefer to make quickly. When we use that route, record the nature of the emergency in the minutes and ratify the action at the next regular meeting.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Before scheduling, confirm the current notice period, agenda, and delivery requirements, and follow our {docs_abbrev} wherever it demands more than the statute.",
+            "canonical_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and identify the agenda items the board expects to consider, so owners can decide whether to attend.\n\nTwo details cause most problems. The first is the delivery method: posting in a conspicuous place, mail, email, or website posting may each be required or merely permitted, and the method that is most convenient for us is not automatically sufficient. The second is the deadline, which is counted in days before the meeting and does not bend for scheduling pressure.\n\nColorado's Common Interest Ownership Act addresses board and owner meetings and owner participation at C.R.S. \u00a7\u00a7 38-33.3-308 and 38-33.3-310, and \u00a7 38-33.3-209.5 requires associations to adopt written responsible governance policies, including one covering the conduct of meetings. Our adopted meeting policy, read together with our {docs_abbrev}, should state exactly how and when we give notice \u2014 and we should follow it consistently rather than improvising meeting to meeting.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency means a circumstance requiring immediate action that could not reasonably have been foreseen \u2014 not a decision we would simply prefer to make quickly. When we use that route, record the nature of the emergency in the minutes and ratify the action at the next regular meeting.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Before scheduling, confirm the current notice period, agenda, and delivery requirements, and follow our {docs_abbrev} wherever it demands more than the statute.",
+            "superseded_record_id": "",
+            "recommended_text": "Colorado's Common Interest Ownership Act (the Act) treats board meetings and owner meetings differently when it comes to notice. Confusing the two causes much of the trouble.\n\n*Board meetings.* C.R.S. \u00a7 38-33.3-308 requires that all regular and special meetings of our board, and of any board committee, be open to every owner or an owner's designated representative. This applies regardless of anything to the contrary in our governing documents. The board must also make agendas reasonably available for owners to examine. Before the board votes on an issue under discussion, owners must be allowed to speak on it, subject to reasonable time limits. If there are opposing views, a reasonable number of speakers on each side must be heard.\n\nThe statute does not set a fixed number of days' notice for board meetings. Our {docs_abbrev} and adopted meeting policy should fill that gap, and we should follow them consistently rather than improvising from meeting to meeting. As a best practice, each notice should:\n\n- state the date, time, and place (or electronic access information)\n- include the agenda\n- go out early enough that owners can realistically attend and prepare comments\n\n*Owner meetings.* Here the Act is specific:\n\n- Notice must go out at least 10 and no more than 50 days before the meeting.\n- It must be hand-delivered or sent by prepaid U.S. mail to each unit's mailing address, or to another address the owner designated in writing.\n- It must also be physically posted in a conspicuous place, where that is feasible and practicable.\n- It must state the time, place, and agenda items. This includes the general nature of any proposed amendment to the declaration or bylaws, any budget changes, and any proposal to remove an officer or director.\n\nThe Act encourages us to post notices and agendas electronically, such as on a website, in addition to printed form. If we have electronic means available, we must email notice of owner meetings to every owner who requests it and gives us an email address. Electronic notice of a special owners' meeting must go out as soon as possible, and at least 24 hours in advance. These electronic-notice and owner-speaking provisions do not apply to associations that include time-share units.\n\n*Urgent situations.* The excerpted statute does not create a special emergency-meeting procedure. If our {docs_abbrev} allow one, use it only for true emergencies, not for decisions we would simply prefer to make quickly. Record the nature of the emergency in the minutes, and consider ratifying the action at the next regular meeting.\n\n*Keep proof.* A dated copy of each notice and agenda, plus a record of how and when it was delivered or posted, resolves most later challenges. Where our {docs_abbrev} demand more than the statute, follow our documents.",
+            "accepted_text": "Colorado's Common Interest Ownership Act (the Act) treats board meetings and owner meetings differently when it comes to notice. Confusing the two causes much of the trouble.\n\n*Board meetings.* C.R.S. \u00a7 38-33.3-308 requires that all regular and special meetings of our board, and of any board committee, be open to every owner or an owner's designated representative. This applies regardless of anything to the contrary in our governing documents. The board must also make agendas reasonably available for owners to examine. Before the board votes on an issue under discussion, owners must be allowed to speak on it, subject to reasonable time limits. If there are opposing views, a reasonable number of speakers on each side must be heard.\n\nThe statute does not set a fixed number of days' notice for board meetings. Our {docs_abbrev} and adopted meeting policy should fill that gap, and we should follow them consistently rather than improvising from meeting to meeting. As a best practice, each notice should:\n\n- state the date, time, and place (or electronic access information)\n- include the agenda\n- go out early enough that owners can realistically attend and prepare comments\n\n*Owner meetings.* Here the Act is specific:\n\n- Notice must go out at least 10 and no more than 50 days before the meeting.\n- It must be hand-delivered or sent by prepaid U.S. mail to each unit's mailing address, or to another address the owner designated in writing.\n- It must also be physically posted in a conspicuous place, where that is feasible and practicable.\n- It must state the time, place, and agenda items. This includes the general nature of any proposed amendment to the declaration or bylaws, any budget changes, and any proposal to remove an officer or director.\n\nThe Act encourages us to post notices and agendas electronically, such as on a website, in addition to printed form. If we have electronic means available, we must email notice of owner meetings to every owner who requests it and gives us an email address. Electronic notice of a special owners' meeting must go out as soon as possible, and at least 24 hours in advance. These electronic-notice and owner-speaking provisions do not apply to associations that include time-share units.\n\n*Urgent situations.* The excerpted statute does not create a special emergency-meeting procedure. If our {docs_abbrev} allow one, use it only for true emergencies, not for decisions we would simply prefer to make quickly. Record the nature of the emergency in the minutes, and consider ratifying the action at the next regular meeting.\n\n*Keep proof.* A dated copy of each notice and agenda, plus a record of how and when it was delivered or posted, resolves most later challenges. Where our {docs_abbrev} demand more than the statute, follow our documents.",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "notice of the meeting",
+                    "notice of a board meeting",
+                    "at least ten days before the meeting",
+                    "days before the meeting",
+                    "hand delivery or first-class mail",
+                    "notice by electronic mail",
+                    "posted on the association website",
+                    "time date and location of the meeting",
+                    "emergency meeting without notice",
+                    "notice shall state",
+                    "affidavit of mailing or posting"
+                ],
+                "topic_description_reference": "Required advance notice period and delivery method for board meetings"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.78,
+            "ai_self_confidence_reason": "Owner-meeting notice, open-meeting, agenda, and owner-comment rules are directly supported by the supplied \u00a7 38-33.3-308 excerpts; unsupported claims about \u00a7\u00a7 209.5, 310, and emergency meetings were removed or reframed as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-09-23T17:40:30-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
         }
     ],
-    "updated_at": "2026-09-17T15:27:42-07:00"
+    "updated_at": "2026-09-23T17:39:27-07:00"
 }
