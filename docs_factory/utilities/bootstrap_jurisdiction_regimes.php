@@ -672,13 +672,24 @@ $document = json_decode((string)file_get_contents($registryPath), true);
  * would manufacture the very regime ambiguity this registry exists to remove.
  */
 $byAct = [];
+$place = bootstrapPlaceName($jurisdiction);
 foreach ($findings as $f) {
     if (in_array((string)$f['type'], bootstrapOverlayProbeTypes(), true)) continue;
     if (($f['status'] ?? '') === 'reported_absent' || empty($f['citation_range'])) continue;
 
-    $actKey = regimeNormalizeForQuote((string)($f['act_name'] ?: $f['citation_range']));
-    if (!isset($byAct[$actKey])) {
-        $byAct[$actKey] = ['finding' => $f, 'types' => [], 'all' => []];
+    // Same act if the names agree once decoration is removed, or the ranges share sections.
+    $name = regimeActNameKey((string)($f['act_name'] ?: $f['citation_range']), $place);
+    $range = regimeParseCitationRange((string)$f['citation_range']);
+    $actKey = null;
+    foreach ($byAct as $key => $group) {
+        if ($group['name'] === $name || ($range && $group['range'] && regimeRangesOverlap($range, $group['range']))) {
+            $actKey = $key;
+            break;
+        }
+    }
+    if ($actKey === null) {
+        $actKey = count($byAct);
+        $byAct[$actKey] = ['name' => $name, 'range' => $range, 'finding' => $f, 'types' => [], 'all' => []];
     }
     $byAct[$actKey]['types'][] = (string)$f['type'];
     $byAct[$actKey]['all'][] = $f;
@@ -708,7 +719,7 @@ foreach ($byAct as $group) {
 
     $widest = null;
     foreach ($ranges as $r) {
-        if ($widest === null || ($r['max'] - $r['min']) > ($widest['max'] - $widest['min'])) $widest = $r;
+        if ($widest === null || regimeRangeWidth($r) > regimeRangeWidth($widest)) $widest = $r;
     }
 
     $match = $widest

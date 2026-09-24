@@ -88,13 +88,80 @@ function declaredRegimes(string $jKey): array
  */
 function regimeParseCitationRange(string $citation): ?array
 {
+    // A hyphenated section ("47-200") must never reach the numeric parser below, which reads
+    // "Conn. Gen. Stat. §§ 47-200 to 47-295" as the range 47-200 and matched no CT citation.
+    $section = '\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)*-\d+[A-Za-z]?';
+    if (preg_match('/\b' . $section . '\b/u', $citation)) {
+        if (!preg_match('/\b(' . $section . ')\b(?:\s+(?:to|through|thru)\s+|\s*[\x{2013}\x{2014}]\s*|\s+-\s+)(?:§+\s*)?(' . $section . ')\b/iu', $citation, $h)) return null;
+        $range = ['min' => $h[1], 'max' => $h[2]];
+        return regimeRangeIsValid($range) ? $range : null;
+    }
+
     // The section symbol may be repeated on the upper bound ("Civil Code §4000-§4795"), and
     // requiring digits immediately after the dash silently fails to parse that form.
-    if (!preg_match('/(\d+(?:\.\d+)?)\s*[-\x{2010}-\x{2015}]\s*§?\s*(\d+(?:\.\d+)?)/u', $citation, $m)) return null;
+    if (!preg_match('/(\d+(?:\.\d+)?)\s*(?:[-\x{2010}-\x{2015}]|\s(?:to|through|thru)\s)\s*§?\s*(\d+(?:\.\d+)?)/u', $citation, $m)) return null;
 
     $min = (float)$m[1];
     $max = (float)$m[2];
     return $min <= $max ? ['min' => $min, 'max' => $max] : null;
+}
+
+/**
+ * A hyphenated section split into its chapter stem and final number: "27-31-100" becomes
+ * stem "27-31", number 100. Null for flat or dotted numbers, which compare as plain numbers.
+ */
+function regimeSectionParts(string $section): ?array
+{
+    $bare = (string)preg_replace('/(?:\s*\([0-9a-zA-Z]{1,4}\))+$/', '', trim($section));
+    if (!preg_match('/^(.+)-(\d+)([A-Za-z]?)$/', $bare, $m)) return null;
+    return ['stem' => strtolower($m[1]), 'num' => (int)$m[2], 'suffix' => strtolower($m[3])];
+}
+
+function regimeRangeIsNumeric(array $range): bool
+{
+    return is_numeric($range['min'] ?? null) && is_numeric($range['max'] ?? null);
+}
+
+/** A range is either two plain numbers, or two hyphenated sections sharing one chapter stem. */
+function regimeRangeIsValid(array $range): bool
+{
+    if (!isset($range['min'], $range['max'])) return false;
+    if (regimeRangeIsNumeric($range)) return (float)$range['min'] <= (float)$range['max'];
+
+    $lo = regimeSectionParts((string)$range['min']);
+    $hi = regimeSectionParts((string)$range['max']);
+    return $lo !== null && $hi !== null && $lo['stem'] === $hi['stem']
+        && ([$lo['num'], $lo['suffix']] <=> [$hi['num'], $hi['suffix']]) <= 0;
+}
+
+/** Number of sections a range spans, for choosing the widest of several probe answers. */
+function regimeRangeWidth(array $range): float
+{
+    if (!regimeRangeIsValid($range)) return 0.0;
+    if (regimeRangeIsNumeric($range)) return (float)$range['max'] - (float)$range['min'];
+    return (float)(regimeSectionParts((string)$range['max'])['num'] - regimeSectionParts((string)$range['min'])['num']);
+}
+
+/**
+ * Whether two ranges share any section. Ranges in the same chapter that do not overlap are
+ * different acts: Georgia's Condominium Act (44-3-70 to 117) and Property Owners' Association
+ * Act (44-3-220 to 235) share a chapter stem and nothing else.
+ */
+function regimeRangesOverlap(array $a, array $b): bool
+{
+    if (!regimeRangeIsValid($a) || !regimeRangeIsValid($b)) return false;
+    if (regimeRangeIsNumeric($a) !== regimeRangeIsNumeric($b)) return false;
+    if (regimeRangeIsNumeric($a)) {
+        return (float)$a['min'] <= (float)$b['max'] && (float)$b['min'] <= (float)$a['max'];
+    }
+
+    $aLo = regimeSectionParts((string)$a['min']);
+    $aHi = regimeSectionParts((string)$a['max']);
+    $bLo = regimeSectionParts((string)$b['min']);
+    $bHi = regimeSectionParts((string)$b['max']);
+    if ($aLo['stem'] !== $bLo['stem']) return false;
+    return ([$aLo['num'], $aLo['suffix']] <=> [$bHi['num'], $bHi['suffix']]) <= 0
+        && ([$bLo['num'], $bLo['suffix']] <=> [$aHi['num'], $aHi['suffix']]) <= 0;
 }
 
 /**
@@ -115,6 +182,19 @@ function regimeSectionInRange(string $section, array $range): bool
     // failed the purely-numeric check below. Multi-segment codes like "47F-3-102" have no
     // trailing "(...)" group, so they are unaffected and still correctly fail this check.
     $bare = (string)preg_replace('/(?:\s*\([0-9a-zA-Z]{1,4}\))+$/', '', $section);
+
+    // Hyphenated ranges compare within one chapter stem, so "47F-3-102" can only ever fall
+    // inside a "47F-3-..." range and never inside a numeric one.
+    if (!regimeRangeIsNumeric($range)) {
+        if (!regimeRangeIsValid($range)) return false;
+        $parts = regimeSectionParts($bare);
+        $lo = regimeSectionParts((string)$range['min']);
+        $hi = regimeSectionParts((string)$range['max']);
+        if ($parts === null || $parts['stem'] !== $lo['stem']) return false;
+        $key = [$parts['num'], $parts['suffix']];
+        return ($key <=> [$lo['num'], $lo['suffix']]) >= 0 && ($key <=> [$hi['num'], $hi['suffix']]) <= 0;
+    }
+
     if (!preg_match('/^\d+(?:\.\d+)?$/', $bare)) return false;
 
     $value = (float)$bare;
@@ -227,6 +307,20 @@ function regimeNormalizeForQuote(string $text): string
 {
     $text = str_replace(["\u{2018}", "\u{2019}", "\u{201C}", "\u{201D}", "\u{2013}", "\u{2014}", "\u{00A0}"], ["'", "'", '"', '"', '-', '-', ' '], $text);
     return strtolower(trim((string)preg_replace('/\s+/', ' ', $text)));
+}
+
+/**
+ * An act's name reduced to what identifies it. Probes decorate the same act differently -
+ * "Common Interest Ownership Act" and "Common Interest Ownership Act (Connecticut General
+ * Statutes Chapter 828)" - and comparing them verbatim wrote one act as two regimes.
+ */
+function regimeActNameKey(string $name, string $place = ''): string
+{
+    $key = regimeNormalizeForQuote((string)preg_replace('/\([^)]*\)/', ' ', $name));
+    $place = regimeNormalizeForQuote($place);
+    if ($place !== '') $key = (string)preg_replace('/^' . preg_quote($place, '/') . "(?:'s)?\s+/", '', $key);
+    $key = (string)preg_replace('/^the\s+/', '', $key);
+    return trim((string)preg_replace('/[\s,.;:]+/', ' ', $key));
 }
 
 /**
@@ -820,8 +914,8 @@ function validateRegimeRegistry(): int
 
             foreach ($ranges as $range) {
                 $range = (array)$range;
-                if (!isset($range['min'], $range['max']) || (float)$range['min'] > (float)$range['max']) {
-                    $errors[] = "$where/$key has a malformed section_range (needs numeric min <= max)";
+                if (!regimeRangeIsValid($range)) {
+                    $errors[] = "$where/$key has a malformed section_range (needs min <= max, both numeric or both in one hyphenated chapter)";
                     continue;
                 }
                 if ($corpusSections) {

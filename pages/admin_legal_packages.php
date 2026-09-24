@@ -8908,7 +8908,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             let progressStopped = false;
             if (status) {
                 status.innerHTML = withSearch ?
-                    ('<i class="fa fa-spinner fa-spin lp-status-spinner-xl"></i> <span class="lp-long-op-status">Searching official sources\u2026</span>') :
+                    ('<img src="<?php echo $url_path_kit_images; ?>processing.gif" width="32" height="32" alt="" style="vertical-align:middle;margin-right:12px"> <span class="lp-long-op-status">Searching official sources\u2026</span>') :
                     ('<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Checking the proof already on file…');
             }
             if (progressId) {
@@ -8923,7 +8923,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         const total = Number(progress.total || 0);
                         const processed = Number(progress.processed || 0);
                         const countText = total > 0 ? (' (' + processed + ' of ' + total + ')') : '';
-                        status.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner-xl"></i> ' +
+                        status.innerHTML = '<img src="<?php echo $url_path_kit_images; ?>processing.gif" width="32" height="32" alt="" style="vertical-align:middle;margin-right:12px"> ' +
                             '<span class="lp-long-op-status">' + escapeHtml(String(progress.activity)) + countText + '</span>';
                     } catch (_) {}
                 }, 1200);
@@ -9013,6 +9013,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     jurisdiction: jKey
                 }]);
             }
+            return state.integrityResult || null;
         }
 
         // The single "Check saved sources for problems" button an admin actually clicks: runs
@@ -12394,6 +12395,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     // save mid-flight; results must be durable before the run is reported done.
                     const resultsSaved = await _saveSourceDiscoveryResult(data, jurisdictions, topicKeys);
                     await _screenSourceDiscoveryDuplicates(jurisdictions, data.layer || 'system');
+                    // Free and read-only, so newly saved sources never need a separate manual health check.
+                    let healthNeedsLook = 0;
+                    let healthChecked = 0;
+                    for (const j of jurisdictions) {
+                        const health = await _runSourceIntegrityCheck(j);
+                        if (!health) continue;
+                        healthChecked++;
+                        healthNeedsLook += Number((health.counts || {}).blocking || 0) + Number((health.counts || {}).review || 0);
+                    }
                     if (status) {
                         const wasCanceled = String(data.run_status || '') === 'canceled';
                         const truncated = Number(data.topics_truncated || 0);
@@ -12404,10 +12414,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             msg += ' Note: ' + truncated + ' of ' + Number(data.topics_available || 0) +
                                 ' Topic/Subtopics were not searched because of the per-run topic limit.';
                         }
+                        if (healthChecked > 0) {
+                            msg += healthNeedsLook > 0 ?
+                                ' Saved sources were checked automatically: ' + healthNeedsLook + ' item(s) need a look. See "Check saved sources for problems" in the Sources tab.' :
+                                ' Saved sources were checked automatically: no problems found.';
+                        }
                         if (!resultsSaved) {
                             msg += ' Warning: these results could not be saved for later restore — reloading this page now will lose them.';
                         }
-                        status.className = (!resultsSaved || wasCanceled || truncated > 0) ? 'text-warning-readable' : 'text-success';
+                        status.className = (!resultsSaved || wasCanceled || truncated > 0 || healthNeedsLook > 0) ? 'text-warning-readable' : 'text-success';
                         status.textContent = msg;
                     }
                     await loadReviewStatus();

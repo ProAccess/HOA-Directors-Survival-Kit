@@ -1769,8 +1769,8 @@
                     "match": {
                         "section_ranges": [
                             {
-                                "min": 27,
-                                "max": 31
+                                "min": "27-31-10",
+                                "max": "27-31-550"
                             }
                         ]
                     },
@@ -1803,8 +1803,8 @@
                     "match": {
                         "section_ranges": [
                             {
-                                "min": 27,
-                                "max": 30
+                                "min": "27-30-110",
+                                "max": "27-30-170"
                             }
                         ]
                     },
@@ -1940,8 +1940,11 @@
                     "label": "Georgia Condominium Act",
                     "citation_prefix": "O.C.G.A. §§ 44-3-70 through 44-3-117",
                     "match": {
-                        "section_prefixes": [
-                            "44-3"
+                        "section_ranges": [
+                            {
+                                "min": "44-3-70",
+                                "max": "44-3-117"
+                            }
                         ]
                     },
                     "covers_association_types": [
@@ -1971,8 +1974,11 @@
                     "label": "Georgia Property Owners' Association Act",
                     "citation_prefix": "O.C.G.A. §§ 44-3-220 through 44-3-235 (Title 44, Chapter 3, Article 6)",
                     "match": {
-                        "section_prefixes": [
-                            "44-3"
+                        "section_ranges": [
+                            {
+                                "min": "44-3-220",
+                                "max": "44-3-235"
+                            }
                         ]
                     },
                     "covers_association_types": [
@@ -2300,6 +2306,204 @@
                     }
                 ]
             }
+        },
+        "us/ct": {
+            "label": "Connecticut",
+            "model": "unified",
+            "verified": true,
+            "regimes": [
+                {
+                    "key": "common_interest",
+                    "label": "Common Interest Ownership Act",
+                    "citation_prefix": "Conn. Gen. Stat. §§ 47-200 to 47-295",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": "47-200",
+                                "max": "47-295"
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium",
+                        "planned_community",
+                        "cooperative"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Applies to condominiums and other common interest communities created in Connecticut on or after January 1, 1984; certain CIOA provisions also extend to communities created before that date under §47-216, and communities created before 1984 pursuant to a special legislative act are exempt unless owners vote to opt in under §47-217.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.9,
+                    "range_disagreement": {
+                        "47-200-47-295": "planned_community",
+                        "47-200-47-293": "cooperative"
+                    },
+                    "range_note": "Probes disagreed on the act's extent. The widest span was used; confirm the true end section before relying on this.",
+                    "note": "One act reported for condominium, planned_community, cooperative. Confirm no separate act governs any of them before relying on this.",
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "Conn. Gen. Stat. § 47-214 (Applicability of chapter and amendments thereto to common interest communities)",
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "quote": "the provisions of this chapter apply to all common interest communities created within this state",
+                            "checked_on": "2026-09-23",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Connecticut Revised Nonstock Corporation Act",
+                    "citation_prefix": "Conn. Gen. Stat. §§ 33-1000 to 33-1290",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": "33-1000",
+                                "max": "33-1290"
+                            }
+                        ]
+                    },
+                    "applies_when": "PROPOSED — requires review. Added by hand because the bootstrap's nonprofit-corporation probe returned no answer. Association is incorporated as a Connecticut nonstock corporation."
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-09-23T18:52:51-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Common Interest Ownership Act",
+                        "citation_range": "Conn. Gen. Stat. §§ 47-200 to 47-295",
+                        "scope_section": "Conn. Gen. Stat. § 47-214 (Applicability of chapter and amendments thereto to common interest communities)",
+                        "scope_url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                        "claimed_quote": "the provisions of this chapter apply to all common interest communities created within this state",
+                        "effective_date_note": "Applies to condominiums and other common interest communities created in Connecticut on or after January 1, 1984; certain CIOA provisions also extend to communities created before that date under §47-216, and communities created before 1984 pursuant to a special legislative act are exempt unless owners vote to opt in under §47-217.",
+                        "confidence": 0.9,
+                        "notes": "Condominiums created in Connecticut before January 1, 1984 (roughly 1977–1983) are instead primarily governed by the separate Condominium Act, Chapter 825 (CGS §§47-68a to 47-90c), which no longer applies to condominiums created on or after that date.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "Conn. Gen. Stat. § 47-214 (Applicability of chapter and amendments thereto to common interest communities)",
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "quote": "the provisions of this chapter apply to all common interest communities created within this state",
+                            "checked_on": "2026-09-23",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "yes",
+                        "act_name": "Common Interest Ownership Act (Connecticut General Statutes Chapter 828)",
+                        "citation_range": "Conn. Gen. Stat. §§ 47-200 to 47-295",
+                        "scope_section": "Conn. Gen. Stat. § 47-214",
+                        "scope_url": "https://www.cga.ct.gov/2023/pub/chap_828.htm#sec_47-214",
+                        "claimed_quote": "the provisions of this chapter apply to all common interest communities created within this state on or after January 1, 1984",
+                        "effective_date_note": "CIOA fully applies to common interest communities (including planned communities) created on or after January 1, 1984; only limited enumerated provisions of CIOA (see §§47-216 to 47-219) automatically apply to communities created before that date.",
+                        "confidence": 0.7,
+                        "notes": "In Connecticut the same statute (CIOA, Chapter 828) governs BOTH condominiums and planned communities/detached-lot common interest communities — there is no separate freestanding 'Planned Community Act.' The verbatim scope_quote is drawn from the operative text of §47-214 as enacted by a 2009/2010 public act; I was unable to load the live current-codified page to re-verify the exact phrasing has not since changed, so confidence is not higher.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "Conn. Gen. Stat. § 47-214",
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm#sec_47-214",
+                            "quote": "the provisions of this chapter apply to all common interest communities created within this state on or after January 1, 1984",
+                            "checked_on": "2026-09-23",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "yes",
+                        "act_name": "Common Interest Ownership Act",
+                        "citation_range": "Conn. Gen. Stat. §§ 47-200 to 47-293",
+                        "scope_section": "Conn. Gen. Stat. § 47-214 (Applicability of chapter and amendments thereto to common interest communities)",
+                        "scope_url": "https://cga.ct.gov/ps95/Act/pa/1995PA-00187-R00HB-06988-PA.htm",
+                        "claimed_quote": "Except as provided in section 47-215, the provisions of this chapter apply to all common interest communities created within this state on or after January 1, 1984.",
+                        "effective_date_note": "Applies to common interest communities (including cooperatives) created on or after January 1, 1984; pre-1984 communities are covered only by certain enumerated provisions (Conn. Gen. Stat. §§ 47-216 to 47-218) unless they opt in.",
+                        "confidence": 0.72,
+                        "notes": "Cooperatives are NOT governed by a separate act in Connecticut; they are covered by the same Common Interest Ownership Act (Chapter 828) that governs condominiums and planned communities, as confirmed by the chapter's own definitions section distinguishing cooperative, condominium, and planned-community unit types. The quoted § 47-214 text was retrieved from the 1995 Public Act that last substituted this section's language (per the chapter's official history notes showing no subsequent amendment), rather than from a section-specific current-codification page, so the scope_url is a session-law page whose text is stated by the current chapter index to remain the codified language.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "Conn. Gen. Stat. § 47-214 (Applicability of chapter and amendments thereto to common interest communities)",
+                            "url": "https://cga.ct.gov/ps95/Act/pa/1995PA-00187-R00HB-06988-PA.htm",
+                            "quote": "Except as provided in section 47-215, the provisions of this chapter apply to all common interest communities created within this state on or after January 1, 1984.",
+                            "checked_on": "2026-09-23",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "uncertain",
+                        "act_name": "Common Interest Ownership Act (Connecticut General Statutes, Chapter 828)",
+                        "citation_range": "Conn. Gen. Stat. § 47-200 et seq. (exact terminal section not independently confirmed)",
+                        "scope_section": "Conn. Gen. Stat. § 47-245(a) - Executive board members and officers. Duties.",
+                        "scope_url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.35,
+                        "notes": "Section 47-245(a) sets a care/loyalty standard for executive board members that appears modeled on nonstock-corporation director duties (a 2010 amendment shows language beginning 'officers and members of the executive board not appointed by a declarant shall exercise the degree of care and loyalty ...'), but I could not retrieve a currently codified page displaying the full sentence to confirm whether it contains an express 'regardless of whether incorporated' clause, so scope_quote is left empty per instructions and confidence is lowered. A follow-up direct retrieval of the full current text of Conn. Gen. Stat. § 47-245(a) is needed to verify the exact incorporation-status language.",
+                        "official_host": true,
+                        "detail": "the cited section states no scope for the act, and no scope provision was found in the act's opening sections; the act itself may be wrong",
+                        "verification": {
+                            "status": "incomplete",
+                            "detail": "evidence record needs both url and quote"
+                        },
+                        "status": "unverified_incomplete",
+                        "evidence": {
+                            "claim": "Nonprofit corporation duty import",
+                            "authority": "Conn. Gen. Stat. § 47-245(a) - Executive board members and officers. Duties.",
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "quote": "",
+                            "checked_on": "2026-09-23",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "incomplete",
+                                "detail": "evidence record needs both url and quote"
+                            }
+                        }
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "status": "parse_error",
+                        "detail": "empty response"
+                    }
+                ]
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-23T18:52:53-07:00"
         }
     }
 }

@@ -1,0 +1,60 @@
+<?php
+
+/**
+ * Hyphenated statute ranges ("47-200 to 47-295") and act identity. The old numeric parser read
+ * Connecticut's range as 47-200 and South Carolina's as 27-31, so neither state's own citations
+ * matched its declared act, and differently-decorated names wrote one act as two regimes.
+ */
+
+chdir(dirname(__DIR__, 2));
+require_once 'docs_factory/config.php';
+require_once 'docs_factory/utilities/regime_registry.php';
+
+$pass = 0;
+$fail = 0;
+$check = function (string $label, bool $ok) use (&$pass, &$fail): void {
+    echo ($ok ? '  PASS  ' : '  FAIL  ') . $label . "\n";
+    $ok ? $pass++ : $fail++;
+};
+
+echo "A: parsing citation ranges\n";
+$check('CT hyphenated "to" range', regimeParseCitationRange('Conn. Gen. Stat. §§ 47-200 to 47-295') === ['min' => '47-200', 'max' => '47-295']);
+$check('SC three-part "through" range', regimeParseCitationRange('S.C. Code Ann. §§ 27-31-10 through 27-31-550 (Title 27, Chapter 31)') === ['min' => '27-31-10', 'max' => '27-31-550']);
+$check('GA range', regimeParseCitationRange('O.C.G.A. §§ 44-3-70 through 44-3-117') === ['min' => '44-3-70', 'max' => '44-3-117']);
+$check('et seq. is not a range', regimeParseCitationRange('Conn. Gen. Stat. § 47-200 et seq.') === null);
+$check('flat numeric range unchanged', regimeParseCitationRange('California Civil Code §§ 4000–6150') === ['min' => 4000.0, 'max' => 6150.0]);
+$check('dotted numeric range unchanged', regimeParseCitationRange('MCL 559.101 - 559.276') === ['min' => 559.101, 'max' => 559.276]);
+
+echo "\nB: sections inside ranges\n";
+$ct = ['min' => '47-200', 'max' => '47-295'];
+$check('47-257 is in CIOA', regimeSectionInRange('47-257', $ct));
+$check('47-261e is in CIOA', regimeSectionInRange('47-261e', $ct));
+$check('47-222(c) is in CIOA', regimeSectionInRange('47-222(c)', $ct));
+$check('47-20 is not in CIOA', !regimeSectionInRange('47-20', $ct));
+$check('47-296 is not in CIOA', !regimeSectionInRange('47-296', $ct));
+$nonstock = ['min' => '33-1000', 'max' => '33-1290'];
+$check('33-1104 is in the Nonstock Act', regimeSectionInRange('33-1104', $nonstock));
+$check('33-600 is not in the Nonstock Act', !regimeSectionInRange('33-600', $nonstock));
+$check('a hyphenated section never falls in a numeric range', !regimeSectionInRange('47F-3-102', ['min' => 47, 'max' => 200]));
+$check('a numeric section still falls in a numeric range', regimeSectionInRange('4765(a)(4)', ['min' => 4000, 'max' => 6150]));
+
+echo "\nC: act identity\n";
+$check('decorated CT act names match', regimeActNameKey('Common Interest Ownership Act (Connecticut General Statutes Chapter 828)', 'Connecticut') === regimeActNameKey('Common Interest Ownership Act', 'Connecticut'));
+$check('a leading state name is ignored', regimeActNameKey('South Carolina Homeowners Association Act', 'South Carolina') === 'homeowners association act');
+$check('CT probe ranges overlap', regimeRangesOverlap($ct, ['min' => '47-200', 'max' => '47-293']));
+$check('GA condominium and POA ranges do not overlap', !regimeRangesOverlap(['min' => '44-3-70', 'max' => '44-3-117'], ['min' => '44-3-220', 'max' => '44-3-235']));
+$check('ranges in different chapters do not overlap', !regimeRangesOverlap(['min' => '27-31-10', 'max' => '27-31-550'], ['min' => '27-30-110', 'max' => '27-30-170']));
+$check('a malformed range is rejected', !regimeRangeIsValid(['min' => '47-295', 'max' => '47-200']));
+
+echo "\nD: the declared registry\n";
+$check('GA condominium section is filed under the Condominium Act only', matchDeclaredRegimes('us/ga', 'O.C.G.A. § 44-3-80') === ['condominium']);
+$check('GA POA section is filed under the POA Act only', matchDeclaredRegimes('us/ga', 'O.C.G.A. § 44-3-225') === ['planned_community']);
+$check('GA still declares two acts', count(declaredRegimes('us/ga')) === 2);
+$check('CT declares one act', count(declaredRegimes('us/ct')) === 1);
+$check('CT CIOA citation matches it', matchDeclaredRegimes('us/ct', 'Conn. Gen. Stat. § 47-257') === ['common_interest']);
+$check('CT nonstock citation matches the overlay', matchDeclaredRegimes('us/ct', 'Conn. Gen. Stat. § 33-1104') === ['nonprofit_corp']);
+$check('CT stock-corporation section matches nothing', matchDeclaredRegimes('us/ct', 'Conn. Gen. Stat. § 33-600') === []);
+$check('SC condominium citation matches its act', matchDeclaredRegimes('us/sc', 'S.C. Code Ann. § 27-31-100') === ['condominium']);
+
+echo "\n$pass passed, $fail failed\n";
+exit($fail === 0 ? 0 : 1);

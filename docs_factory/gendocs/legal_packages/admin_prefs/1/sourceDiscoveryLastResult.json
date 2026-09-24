@@ -1,41 +1,41 @@
 {
     "value": {
-        "saved_at": "2026-09-23T23:29:35.265Z",
+        "saved_at": "2026-09-24T01:43:49.224Z",
         "data": {
             "ok": true,
             "layer": "system",
-            "run_status": "canceled",
-            "processed": 1,
+            "run_status": "completed",
+            "processed": 35,
             "total_requested": 35,
             "topics_used": 35,
             "topics_available": 35,
             "topics_truncated": 0,
             "summary": {
                 "requested": 35,
-                "admitted": 0,
+                "admitted": 28,
                 "needs_review": 0,
-                "blocked": 0,
-                "no_authority_found": 1,
-                "request_errors": 0,
+                "blocked": 1,
+                "no_authority_found": 6,
+                "request_errors": 1,
                 "skipped_already_reliable": 0,
                 "skipped_recently_searched": 0
             },
             "outcomes": [
                 {
-                    "jurisdiction": "us/ar",
+                    "jurisdiction": "us/ct",
                     "topic_key": "architectural/appeal_rights",
                     "registered": false,
                     "registered_reliable": false,
                     "regime": "",
                     "candidates_tried": [],
                     "search_requests": 3,
-                    "input_tokens": 51401,
-                    "output_tokens": 1224,
-                    "query": "Arkansas community association condominium or cooperative statute architectural review design review committee denial of application appeal hearing before the board written decision reconsideration right to appeal notice of disapproval appeal procedure",
+                    "input_tokens": 46326,
+                    "output_tokens": 1614,
+                    "query": "Connecticut community association condominium or cooperative statute architectural review design review committee denial of application appeal hearing before the board written decision reconsideration right to appeal notice of disapproval appeal procedure",
                     "search_queries": [
-                        "Arkansas Horizontal Property Act architectural review committee appeal denial",
-                        "Arkansas homeowners association statute architectural committee appeal board decision",
-                        "Arkansas Code 18-13-104 OR \"property owners association\" architectural control appeal statute"
+                        "Connecticut Common Interest Ownership Act architectural review denial appeal",
+                        "Connecticut General Statutes 47-2 architectural review committee appeal decision",
+                        "\"47-260\" Connecticut architectural approval denial records unit owners"
                     ],
                     "legs": 1,
                     "model": "claude-sonnet-5",
@@ -43,15 +43,1662 @@
                     "reason_code": "no_authority_found",
                     "fallback_recommendation": "",
                     "reasons": [
-                        "Arkansas's principal common-interest-community statute, the Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), governs formation, master deed content, bylaws, and additional-unit construction for horizontal property regimes, but contains no provision requiring architectural review committees to issue written denials with explanations or affording members a statutory right to appeal/reconsideration by the board, unlike statutes in states such as California (Civ. Code \u00a7 4765) or Florida (Fla. Stat. \u00a7 720). No separate Arkansas Planned Community Act or Common Interest Ownership Act addressing architectural appeal rights was found. Architectural appeal procedures in Arkansas communities (e.g., Hot Springs Village) appear to arise solely from private declarations/bylaws rather than state statute. Confidence reflects that while the Horizontal Property Act was reviewed, an exhaustive search of every subsection (e.g., 18-13-116 as amended by SB323 2025) was not fully retrievable in full text to rule out a narrow relevant clause with absolute certainty."
+                        "Connecticut's Common Interest Ownership Act (Conn. Gen. Stat. Title 47, Chapter 828) does not contain a statute creating a member right to appeal or seek board reconsideration of a denied architectural/design application. The only related provision located, Conn. Gen. Stat. \u00a7 47-260(a)(10), merely requires the association to retain 'Records of executive board or committee actions to approve or deny any requests for design or architectural approval from unit owners' and make them available for owner inspection under \u00a7 47-260(b) \u2014 it imposes a recordkeeping/disclosure duty, not an appeal or reconsideration procedure. CIOA's hearing/notice protections (e.g., before fines) are tied to enforcement actions, not architectural review denials, and no CGS section analogous to statutes in other states (e.g., California Civ. Code \u00a7 4765, which mandates board reconsideration of ARC denials) was found for Connecticut. Because no CT statute establishes the specific appeal right described in this topic, source_found is reported as 'no.'"
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "architectural/approval_authority",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2024/sup/chap_828.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2015/TOB/S/2015SB-01121-R00-SB.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 46363,
+                    "output_tokens": 1135,
+                    "query": "Connecticut community association condominium or cooperative statute architectural control architectural review committee design guidelines design criteria approval of plans prior written approval exterior modification improvement to a unit alteration",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act architectural control approval statute",
+                        "Connecticut General Statutes 47-71 architectural approval declarant control",
+                        "cga.ct.gov 47-261b Rules construction and design criteria aesthetic standards"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-261b(c)-(d)",
+                    "url": "https://www.cga.ct.gov/2015/TOB/S/2015SB-01121-R00-SB.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.88,
+                    "governs_topic": "yes",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "47-261b"
+                    ],
+                    "content_hash": "2ba9c42fd3b9c0ecdaf06c2e84424487e14b625ed681672723a629709c4a8ac2",
+                    "notes": "Section 47-261b is part of the Connecticut Common Interest Ownership Act (CIOA), Title 47, Chapter 828. Subsection (c) provides that, subject to the declaration, an association may adopt rules to establish and enforce construction and design criteria and aesthetic standards, and must adopt procedures for enforcement and for approval of construction applications, including a reasonable time to act and consequences for failure to act. This is the direct statutory basis for architectural approval authority for common interest communities (condominiums, cooperatives, and planned communities) created after Jan 1, 1984, and for certain pre-1984 communities per \u00a7 47-216. Could not retrieve the exact official cga.ct.gov page displaying this specific section (only the chapter table of contents and a related section 47-260 page were retrieved from cga.ct.gov); Justia and FindLaw are code-publisher reproductions of the official statute.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: The fetched text is a legislative statement of purpose about solar panel installation and liability, not the actual statutory text granting architectural approval authority."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "architectural/decision_timeline",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 47563,
+                    "output_tokens": 1086,
+                    "query": "Connecticut community association condominium or cooperative statute architectural review days after receipt of application deemed approved failure to act written notice of decision time for approval expeditious procedure approve or disapprove within response deadline",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act architectural review approval within days",
+                        "Connecticut statute architectural review committee \"deemed approved\" days association",
+                        "\"Connecticut General Statutes\" 47- architectural application decision \"within\" days notify owner"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. Title 47, Chapter 828 (\u00a7\u00a747-200 to 47-299), does not contain a provision imposing a specific decision timeframe (e.g., a deemed-approved rule or a mandatory number of days to approve/disapprove) for architectural or design modification requests. The only architecture-related provision located is \u00a747-260(a), which requires associations to retain records of executive board or committee actions approving or denying design/architectural requests, but this is a recordkeeping duty, not a decision-timeline requirement. Searches of the official CGA site (cga.ct.gov) and Justia/FindLaw reproductions of CIOA sections (e.g., \u00a747-250 on meetings, \u00a747-278 on enforcement/hearings) did not surface any section directly analogous to statutes like California Civil Code \u00a74765 that impose a required decision timeframe after submission of an architectural application. Accordingly, no single CT statute appears to govern this specific topic; any such timeline in Connecticut common interest communities would derive from the association's own declaration or bylaws rather than from CIOA itself."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "assessments/general_and_notices",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 54426,
+                    "output_tokens": 2203,
+                    "query": "Connecticut community association condominium or cooperative statute assessment liability begins common expense liability allocated statement of assessments due assessments payable in installments surplus funds common expenses delivery of notice to unit owners assessment for common expenses shall be common expense assessment notice of assessment assessments levied allocated interests",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act 47-257 common expense assessments",
+                        "Connecticut General Statutes 47-257 common expense liability",
+                        "cga.ct.gov current chapter 828 sec 47-257 statutes.ct.gov"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-257 (Common Interest Ownership Act, Chapter 828) - Assessments for common expenses",
+                    "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.9,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-257"
+                    ],
+                    "content_hash": "a4fd75400becf87115e9647a75e0bfb1c66ff97b0254033727a7940d69676a7a",
+                    "notes": "Section 47-257 of the Connecticut Common Interest Ownership Act (Title 47, Chapter 828) is the governing provision for common expense assessments. Subsection (a) provides that until the association makes a common expense assessment the declarant pays all common expenses, and that after an assessment is made, assessments must be made at least annually based on an adopted budget. Subsection (b) requires that, except for assessments under subsections (c),(d) and (e), all common expenses be assessed against all units per the allocations in the declaration under section 47-226, and allows interest up to 18% per year on past-due assessments. Subsections (c)-(g) address limited common element expense allocation, judgment assessments, wilful-misconduct/negligence assessments, recalculation upon reallocation, and prohibition on owners exempting themselves from liability. This section applies to condominiums, planned communities, and cooperatives created on or after Jan. 1, 1984, and (per \u00a747-216) key subsections including \u00a747-257 are also extended to pre-1984 common interest communities. The official CGA chapter page (cga.ct.gov) was retrieved and contains the full chapter text including \u00a747-257; per-section anchors are not separately indexed on the government site, so the chapter-level official page is used as the primary URL, with code-publisher pages (Justia, FindLaw, PocketLaw) that isolate the specific section provided as alternates. Note: Connecticut's assessment statute does not contain a distinct 'notice of assessment' requirement beyond the annual-budget/assessment mechanism described above, so the 'notice requirements' portion of the topic is only partially addressed by this section (notice is addressed elsewhere for foreclosure demands under \u00a747-258 and for board meetings under \u00a747-250, but not as a general assessment notice requirement).",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "assessments/regular_assessment_procedures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2011/rpt/2011-R-0315.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2009/SUM/2009SUM00225-R01HB-06672-SUM.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.jud.ct.gov/lawlib/law/condominiums.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2010/ACT/PA/2010PA-00186-R00HB-05434-PA.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2024/sup/chap_828.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 60989,
+                    "output_tokens": 1039,
+                    "query": "Connecticut community association condominium or cooperative statute adopt annual budget summary of the budget budget ratification meeting annual assessment increase limit percentage increase over previous fiscal year fiscal year assessment levied budget rejected by owners reserve study budget regular assessment ratify the budget assessment increase",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act budget assessment ratification statute",
+                        "Connecticut General Statutes 47-260 budget assessments common interest ownership",
+                        "cga.ct.gov 47-261e adoption of budgets special assessments"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-261e (Adoption of budgets. Special assessments. Loan agreements.)",
+                    "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.9,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-261e"
+                    ],
+                    "content_hash": "34ccc90b0745845c9d8a5d2ecbbf9fadcbfa29948164e04fa165ca1af3c901b5",
+                    "notes": "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-261e, requires the executive board to adopt a proposed annual budget at least once a year, provide unit owners a summary within 30 days, and set a vote (meeting or ballot) within 10-60 days; the budget is approved unless a majority of all unit owners (or a larger number set in the declaration) votes to reject it. The same section separately governs special assessments, including a 15% aggregate-of-last-budget threshold below which board-approved special assessments take effect without owner vote, and a two-thirds board vote mechanism for emergency assessments. There is no statutory cap on the percentage increase for the regular annual budget itself \u2014 the control mechanism is procedural (owner ratification/rejection right), not a numeric cap. This section applies to condominiums, cooperatives, and planned communities created on or after Jan. 1, 1984, and by cross-reference in \u00a7 47-216 to many pre-1984 communities as well.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "origin": "model_alternate",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 50117,
+                    "output_tokens": 1704,
+                    "query": "Connecticut community association condominium or cooperative statute capital improvement assessment assessment in excess of emergency special assessment vote of owners required for assessment one-time assessment extraordinary expense assessment special assessment notice and meeting special assessment levy a special assessment unbudgeted expense",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act special assessment statute",
+                        "Connecticut General Statutes 47-257 assessment budget",
+                        "cga.ct.gov statutes 47-261e \"Special assessments\""
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-261e \u2014 Adoption of budgets. Special assessments. Loan agreements.",
+                    "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.9,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-261e"
+                    ],
+                    "content_hash": "34ccc90b0745845c9d8a5d2ecbbf9fadcbfa29948164e04fa165ca1af3c901b5",
+                    "notes": "Conn. Gen. Stat. \u00a7 47-261e (part of the Common Interest Ownership Act, Title 47, Chapter 828) is the section directly governing special assessment procedure for Connecticut common interest communities (condominiums, planned communities, and cooperatives created on or after Jan. 1, 1984). It provides that the executive board may propose a special assessment at any time, and unless the declaration/bylaws provide otherwise, a special assessment (together with other special/emergency assessments in the same year) that does not exceed 15% of the last adopted annual budget is effective without owner approval; larger assessments require the board to set a meeting or ballot vote, and the assessment is rejected only if a majority of unit owners actually voting (or a larger number if specified in the declaration) votes to reject it \u2014 otherwise it is deemed approved. A related provision, \u00a7 47-261e(a)(2), creates a narrow carve-out allowing the executive board of very large pre-1991 communities (over 2,400 units) to propose special assessments at any time under a similar procedure. General assessment/lien mechanics (not special-assessment-specific) are separately addressed in \u00a7 47-257 (assessments for common expenses) and \u00a7 47-258 (lien priority).",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "corp_structure/entity_type",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 51088,
+                    "output_tokens": 1277,
+                    "query": "Connecticut community association condominium or cooperative statute mutual benefit corporation articles of incorporation shall nonstock corporation membership corporation corporate existence of the association profit or nonprofit corporation trust or limited liability company status as a corporation does not affect",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act association organized as nonstock corporation trust partnership",
+                        "Connecticut General Statutes 47-243 unit owners association corporation",
+                        "cga.ct.gov \"Sec. 47-243\" current statutes"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-243 (Organization of unit owners' association)",
+                    "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.92,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-243"
+                    ],
+                    "content_hash": "3672d8496f5c88dceeccab15dc58a6de545b3728d69ddd65fedfc6ddb0331455",
+                    "notes": "Section 47-243 of the Connecticut Common Interest Ownership Act (CIOA), Title 47, Chapter 828, provides that a unit owners' association 'shall be organized as a business or nonstock corporation, trust, partnership or unincorporated association,' expressly listing the permissible legal entity forms for community associations. This language replaced an older 'profit or nonprofit corporation' formulation via P.A. 09-225, effective July 1, 2010. The statute does not mandate incorporation or a single entity type, leaving associations free to choose among several forms, with nonstock corporation being the most common in practice according to bar association FAQs. I was unable to retrieve a cga.ct.gov page displaying the actual codified text of 47-243 itself (only its chapter table of contents/index page and definitional cross-references were retrieved from cga.ct.gov), so the cited page is Justia, a standard code-publisher mirror of the official Connecticut General Statutes.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "corp_structure/governing_hierarchy",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 50480,
+                    "output_tokens": 1218,
+                    "query": "Connecticut community association condominium or cooperative statute order of priority void to the extent inconsistent with this chapter provisions of this chapter prevail declaration, bylaws, and rules articles of incorporation control over the bylaws amendment inconsistent with this chapter rule that conflicts with the declaration is void bylaws may not conflict",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act \"provisions of this chapter prevail\" declaration bylaws",
+                        "Connecticut General Statutes 47-220 declaration bylaws inconsistent chapter prevail",
+                        "\"47-222\" Connecticut rules association conflict declaration cga.ct.gov"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-222(c) (Common Interest Ownership Act, Chapter 828)",
+                    "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.85,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "47-222"
+                    ],
+                    "content_hash": "9a01cd8f1737549079556dc149c0d1496264db0423fb88cc90864b095866b2d5",
+                    "notes": "Conn. Gen. Stat. \u00a7 47-222(c), retrieved from the official Connecticut General Assembly site, provides: 'In the event of a conflict between the provisions of the declaration and the bylaws, the declaration prevails except to the extent the declaration is inconsistent with this chapter.' This establishes the priority order of Statute (chapter) > Declaration > Bylaws. The section (titled 'Construction and validity of declaration, bylaws and rules') also references rules in subsection (b) regarding the rule against perpetuities, but the retrieved text of subsection (c) does not explicitly state where association 'rules' rank in the conflict hierarchy relative to bylaws/declaration, so the four-tier hierarchy (Statutes > CC&Rs > Bylaws > Rules) is only partially codified in the text located; the rules-vs-bylaws/declaration priority is addressed elsewhere in the Act (e.g., \u00a7 47-244 regarding rule-making powers subject to the declaration) rather than in a single express statement in \u00a7 47-222.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "corp_structure/quasi_government",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm#sec_47-244",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 47278,
+                    "output_tokens": 1653,
+                    "query": "Connecticut community association condominium or cooperative statute notice and opportunity to be heard levy reasonable fines uniformly enforced against all members adopt and amend rules regulating use meetings open to all members records available for examination reasonable restrictions on display of signs procedures for imposing sanctions powers of the association general powers",
+                    "search_queries": [
+                        "Connecticut General Statutes 47-244 powers of unit owners association",
+                        "Connecticut 47-244 notice and opportunity to be heard fines uniformly enforced",
+                        "cga.ct.gov chapter 828 sec 47-244"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-244(a)(11)",
+                    "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm#sec_47-244",
+                    "authority_tier": "official",
+                    "confidence": 0.82,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "47-244"
+                    ],
+                    "content_hash": "7f0c67e5a57a94df9409431a4d33eddaba5c9ec1a87d251b81aabb8848486920",
+                    "notes": "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-244, is the general 'powers of the association' provision that gives the association its quasi-governmental enforcement tools: it may 'adopt and may amend bylaws, and may adopt and amend rules' (subdiv. 1), and 'after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, rules and regulations of the association' (subdiv. 11), plus a broad catch-all letting it 'exercise any other powers necessary and proper for the governance and operation of the association' (subdiv. 17). Related but separate CIOA sections cover pieces of the broader 'mini-government' topic not fully consolidated in 47-244: meetings open to unit owners (\u00a747-250), records availability (\u00a747-260), rule/hearing mechanics for fines (\u00a747-278), and restrictions on associations from banning solar/certain displays (\u00a747-261b, \u00a747-261h). Because the topic bundles many distinct governance duties (notice/hearing, uniform fines, rulemaking, open meetings, records access, sign restrictions) and no single CT statute consolidates all of them, \u00a747-244 is reported as the most directly applicable 'general powers/fines' section but only partially covers the full topic bundle; a full answer would require citing several adjoining CIOA sections as well.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "disclosures/general_disclosures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.jud.ct.gov/lawlib/law/condominiums.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2022/rpt/pdf/2022-R-0183.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/current/pub/chap_828.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 54528,
+                    "output_tokens": 1765,
+                    "query": "Connecticut community association condominium or cooperative statute annual budget delivered to members financial statement made available to members notice of increase in periodic assessment reserve study summary provided annually insurance coverage summary furnished to members inspection of books and records upon written request annual report of receipts and expenditures written notice within thirty days of adoption annual disclosure financial disclosure annual report to members",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act annual budget financial statement disclosure statute",
+                        "Connecticut General Statutes 47-261 association records financial statements members",
+                        "\"47-261e\" Connecticut \"adoption of budgets\" notice unit owners statute text"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-261e(a)(1) - Adoption of budgets; disclosure of budget summary to unit owners",
+                    "url": "https://www.cga.ct.gov/current/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.85,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-261e"
+                    ],
+                    "content_hash": "34ccc90b0745845c9d8a5d2ecbbf9fadcbfa29948164e04fa165ca1af3c901b5",
+                    "notes": "Conn. Gen. Stat. \u00a7 47-261e(a)(1) requires the executive board to adopt a proposed budget at least annually, and: 'Not later than thirty days after the adoption of a proposed budget, the executive board shall provide to all unit owners a summary of the proposed budget, including a statement of the amount of any reserves, and a statement of the basis on which such reserves are calculated and funded.' The same section also governs disclosure/notice procedures for special assessments and emergency assessments (requiring prompt notice to all unit owners). This is the most directly applicable CIOA provision for mandatory annual budget and assessment-related disclosures to members. Related but distinct disclosure duties (e.g., member right to inspect/obtain copies of association records including financial statements, contracts, annual report) are separately codified at Conn. Gen. Stat. \u00a7 47-260, and resale-specific disclosures are covered under \u00a7 47-270 (excluded per topic scope). The official CGA legislative site (cga.ct.gov) chapter index page for Chapter 828 was retrieved but only lists section headings, not the full codified text of 47-261e, so the Justia code-publisher reproduction (which displays the actual current statutory text) is cited instead.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "disclosures/resale_disclosure",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2024/sup/chap_828.htm",
+                            "origin": "model_alternate",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 60602,
+                    "output_tokens": 1364,
+                    "query": "Connecticut community association condominium or cooperative statute resale certificate furnished by association documents delivered before closing of sale certificate of unpaid assessments for the unit purchaser right to cancel contract after receipt fee for preparation of resale documents association shall furnish within ten days of written request statement of pending litigation and violations transfer of title to prospective purchaser resale certificate resale disclosure package information required before sale seller disclosure",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act resale certificate statute 47-270",
+                        "cga.ct.gov statute 47-270 resales of units",
+                        "\"47-270\" site:cga.ct.gov \"Resales of units\""
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-270 (Resales of units)",
+                    "url": "https://www.cga.ct.gov/2024/sup/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.95,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-270"
+                    ],
+                    "content_hash": "45f96a8c836cf1ef940ae732cbcb0da35da5c6ba27ed92ea0d88851bc433ac7d",
+                    "notes": "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-270, governs resale disclosures. Subsection (a) requires a unit owner, before the earlier of conveyance or transfer of possession, to furnish the purchaser (or purchaser's attorney) a copy of the declaration (excluding surveys/plans), the bylaws, rules/regulations, and a resale certificate disclosing items such as any right of first refusal or other alienability restraints, and the amount of periodic common expense assessments and any unpaid assessments due. Subsection (b)(1) requires the association, within ten business days of a written request and payment of a statutory fee (currently $185, adjusted per \u00a747-213, plus copying costs), to furnish the certificate and required documents. The section also addresses voidability of the purchase contract if the certificate is not timely delivered, and requires annual filing with the town clerk of the officer/agent from whom a resale certificate may be requested. This section applies to condominiums and other common interest communities under CIOA; it does not apply where a public offering statement is instead required, or where the sale is exempt under \u00a747-262(b).",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "election/ballot_requirements",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2010/ACT/PA/2010PA-00186-R00HB-05434-PA.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://cga.ct.gov/2021/rpt/pdf/2021-R-0071.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2008/rpt/2008-R-0301.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2021/pub/chap_145.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/current/pub/chap_147.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2024/rpt/pdf/2024-R-0112.pdf?t=1722315600196",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00042-R00HB-05001-PA.PDF",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://cga.ct.gov/2025/pub/chap_147.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 48747,
+                    "output_tokens": 2057,
+                    "query": "Connecticut community association condominium or cooperative statute secret ballot double envelope written ballot voting by absentee ballot ballot shall be mailed to each member identity of the voter ballots shall not be identifiable to the voter sealed ballot deposited ballot without a meeting voting by electronic ballot",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act secret ballot statute",
+                        "Connecticut general statutes 47-261 secret ballot common interest community",
+                        "cga.ct.gov 47-252 ballot \"identity of the voter\" OR \"shall not be able to determine\""
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-252 (Voting. Proxies. Ballots.)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+                        "No code publisher carrying this state's code could be found either, so this was recorded and will not be retried."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "election/candidate_eligibility",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2024/sup/chap_828.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2010/ACT/PA/2010PA-00186-R00HB-05434-PA.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2009/act/pa/2009pa-00225-r00hb-06672-pa.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_046.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 49522,
+                    "output_tokens": 3646,
+                    "query": "Connecticut community association condominium or cooperative statute disqualified from serving eligible to serve as a director nominee for the board self-nomination convicted of a felony co-owner of the same separate interest term limits for directors not eligible for election to the board",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act director eligibility candidate board election statute",
+                        "Connecticut General Statutes 47-250 executive board qualifications candidate",
+                        "cga.ct.gov 47-245 \"Determine the qualifications\""
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-245(b)(4)",
+                    "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.55,
+                    "governs_topic": "partial",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "47-245"
+                    ],
+                    "content_hash": "bebdf0b747c36feef844da91b64d31db619b335c4ec9e9c7259f205e2aa1cee0",
+                    "notes": "Connecticut's Common Interest Ownership Act (CIOA), \u00a7 47-245(b), enumerates the executive board's powers unless otherwise provided in the declaration/bylaws, including the power to 'Determine the qualifications, powers and duties, or terms of office of executive board members.' This delegates candidate-eligibility rulemaking to the association's governing documents rather than establishing specific statutory disqualification criteria (e.g., felony convictions, co-owner limits, term limits) itself, so the statute governs the topic only indirectly/partially. Separately, CIOA also contains a related consumer-protection provision (originating from a 2009 amendment, Public Act 09-225) stating that an association may suspend a delinquent owner's rights/privileges but may not 'Prevent a unit owner from seeking election as a director or officer of the association' \u2014 this appears to be codified within the association-powers section of the Act (around \u00a7 47-244), but I was only able to confirm this text in the enrolled public act rather than in a currently retrieved codified section page, so it is not used as the primary citation per sourcing rules. No official cga.ct.gov page displaying the specific \u00a7 47-245 section text (with anchor) was successfully retrieved, so a code-publisher reproduction (FindLaw/Justia) is used instead.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: The fetched text covers executive board duties, standards of care/loyalty, and declarant control, not candidate qualification or disqualification rules for elections."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "election/inspector",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 54477,
+                    "output_tokens": 1322,
+                    "query": "Connecticut community association condominium or cooperative statute duties of the inspector sign the certification of results custody of the ballots verify eligibility to vote impartial third party retention of election materials count and tabulate inspector of elections independent third party neutral third party",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act inspector of elections statute",
+                        "Connecticut general statutes condominium association election vote count independent third party",
+                        "\"47-252\" Connecticut voting ballots statute text \"inspector\""
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "Connecticut's Common Interest Ownership Act (Conn. Gen. Stat. Chapter 828) contains the governing provisions on unit owner voting, proxies, and ballots at Conn. Gen. Stat. \u00a7 47-252, which sets requirements for meeting/ballot voting procedures, proxy execution, and vote tabulation. Retrieved text of \u00a7 47-252 (multiple years, including the official CGA supplement at cga.ct.gov/2024/sup/chap_828.htm and Justia mirrors) shows detailed rules on how ballots must be delivered, what they must contain, and how votes are counted, but none of the retrieved language creates, names, or defines a role of 'inspector of elections,' nor does it impose qualifications for such a person, require an independent/neutral third party to conduct or certify the vote, or address custody/retention of ballots by an inspector. No other CIOA section (e.g., 47-244, 47-245, 47-250, 47-251) or Condominium Act section (47-80, Chapter 825) located in these searches addresses an election-inspector role either. Based on the sections actually retrieved, Connecticut's statutory scheme for common interest communities does not appear to impose the specific 'inspector of elections' duty described in this topic; it instead relies on the association's own bylaw-based procedures for conducting and counting ballots under \u00a7 47-252."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "election/quorum",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.jud.ct.gov/lawlib/law/condominiums.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in."
+                        },
+                        {
+                            "url": "https://portal.ct.gov/dcp/knowledge-base/articles/consumer-topics/condos/condo-documents",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 58581,
+                    "output_tokens": 1222,
+                    "query": "Connecticut community association condominium or cooperative statute quorum quorum requirement present in person or by proxy members entitled to vote percentage of the voting power quorum shall consist of no quorum is required to elect directors one-third of the voting interests adjourned meeting quorum",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act quorum meetings section 47-",
+                        "Connecticut condominium association bylaws quorum statute election directors",
+                        "cga.ct.gov statute 47-251 quorum"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-251 (Common Interest Ownership Act, Chapter 828) - Quorum",
+                    "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.92,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-251"
+                    ],
+                    "content_hash": "35fcd48894d49796c722176812fd4238161df36c628562e9ccd864f1352d0652",
+                    "notes": "Section 47-251 of the Connecticut Common Interest Ownership Act (CIOA) sets quorum thresholds for meetings of unit owners and for the executive board (director) meetings. Subsection (a) provides that unless the bylaws otherwise provide, a quorum for a unit owners' meeting is 20% of the votes in the association present in person or by proxy; subsection (b) provides that unless bylaws specify a larger number, a quorum of the executive board (for validity of board actions, including elections) is a majority of votes on the board present when a vote is taken. This statute applies to CIOA communities (generally created on/after Jan. 1, 1984) and, per \u00a7 47-216(a), certain listed sections including \u00a7 47-251 also apply to pre-1984 common interest communities as to post-1984 events. The retrieved Justia page reproduces the current codified text of \u00a7 47-251; an official cga.ct.gov chapter index page for Chapter 828 was also retrieved but only lists section titles rather than displaying the full section text, so it was not included as an alternate URL.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "election/timeline",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "origin": "model_alternate",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 51193,
+                    "output_tokens": 1908,
+                    "query": "Connecticut community association condominium or cooperative statute first notice of election second notice of election not less than thirty days prior candidate nomination period date time and place of the election deadline for receipt of ballots list of candidates delivered to members notice of election days before the election",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act notice of election executive board days before election statute",
+                        "Connecticut General Statutes 47-261 election executive board",
+                        "cga.ct.gov 47-250 Meetings Rules notice unit owners days before meeting"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-250(a)(3) (2024): \"An association shall notify unit owners of the time, date and place of each annual and special meeting of unit owners not less than ten days or more than sixty days before the meeting date.\"",
+                    "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.7,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "47-250"
+                    ],
+                    "content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
+                    "notes": "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-250(a)(3), requires that unit owners be notified of the time, date and place of each annual meeting (at which executive board elections typically occur under \u00a7 47-245) not less than ten days nor more than sixty days before the meeting date. Unlike some other states' HOA/condo statutes, Connecticut's CIOA does not set out a distinct 'first notice/second notice' election procedure, a mandated candidate nomination period, or a specific pre-election ballot-receipt deadline; those matters are generally left to the association's bylaws. Section 47-252 (Voting. Proxies. Ballots.) supplements this by governing the mechanics of voting and ballots but does not itself impose an election-specific notice timeline distinct from the general meeting notice in \u00a7 47-250. Accordingly, \u00a7 47-250 is the most directly applicable statutory provision governing the timeline for notice of the meeting at which board elections occur, but it only partially covers the broader 'election notice and preparation timeline' topic (e.g., no statutory nomination-period or nomination-list-distribution requirement).",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "enforcement/adrs",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://cga.ct.gov/2022/sup/chap_828.htm",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 63091,
+                    "output_tokens": 1023,
+                    "query": "Connecticut community association condominium or cooperative statute alternative dispute resolution certificate of compliance with prefiling requirements acceptance of the request for resolution tolling of the applicable statute of limitations costs and fees of the dispute resolution proceeding service of the request on the other party refusal to participate considered by the court",
+                    "search_queries": [
+                        "Connecticut common interest ownership act alternative dispute resolution statute",
+                        "Connecticut General Statutes 47-244a alternative dispute resolution common interest",
+                        "cga.ct.gov 2023 statutes section 47-278"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-278(b)",
+                    "url": "https://cga.ct.gov/2022/sup/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.85,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "47-278"
+                    ],
+                    "content_hash": "7f3a6c1114da5f077bc6ffbdb36909eb93cfb45ba9a7877d7a6223ad2c22a9ec",
+                    "notes": "Conn. Gen. Stat. \u00a7 47-278(b) (part of the Common Interest Ownership Act, Chapter 828) allows parties to a dispute arising under the chapter, declaration, or bylaws to agree to resolve the dispute by binding or nonbinding ADR, but does not mandate ADR as a prerequisite to litigation for all associations. A related provision, \u00a7 47-244(a)(18), permits (but does not require) an association to adopt a regulation making nonbinding ADR a prerequisite to a judicial proceeding; \u00a7 47-278(a) further confirms that failure of the association to comply with related hearing procedures does not affect a unit owner's right to sue. Because CIOA's ADR scheme is opt-in/association-elective rather than a universal statutory prefiling mandate (with no state-wide certificate-of-compliance, tolling, or refusal-to-participate provisions like some other states' HOA acts), this is reported as governing only part of the topic.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "enforcement/due_process",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://cga.ct.gov/2022/sup/chap_828.htm",
+                            "origin": "model_alternate",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 50288,
+                    "output_tokens": 3362,
+                    "query": "Connecticut community association condominium or cooperative statute notice and hearing at least ten days prior to the hearing date time and place of the hearing nature of the alleged violation and the provision violated decision in writing provided to the member disciplinary action against a member suspension of rights or privileges of membership right to attend and present a defense",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act notice and hearing before imposing fine statute",
+                        "Connecticut General Statutes 47-244 fine hearing",
+                        "cga.ct.gov 47-278 sec current statutes hearings before executive board"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-278(c) (Hearings before executive board)",
+                    "url": "https://cga.ct.gov/2022/sup/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.9,
+                    "governs_topic": "yes",
+                    "topic_match": "uncertain",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-278"
+                    ],
+                    "content_hash": "7f3a6c1114da5f077bc6ffbdb36909eb93cfb45ba9a7877d7a6223ad2c22a9ec",
+                    "notes": "Connecticut's Common Interest Ownership Act (CIOA) requires notice and a hearing before an association may fine a unit owner. The enabling power to fine is in \u00a7 47-244(a)(11), which allows an association to, 'after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, rules and regulations of the association.' The detailed procedural mechanics are set out in \u00a7 47-278(c): before bringing an action or proceeding against a unit owner (including for a fine), the association must schedule a hearing before the executive board and mail written notice at least ten business days in advance stating the nature of the claim and the time and place of the hearing; the owner has the right to present testimony orally or in writing personally or through a representative; and 'the executive board shall make such decision and the association shall send such decision in writing by regular mail, to the unit owner, not later than thirty days after the date on which the hearing concludes.' Section 47-278(c)(2) exempts actions to prevent immediate irreparable harm and lien-foreclosure actions under \u00a7 47-258 from this hearing requirement. Connecticut appellate case law (156 Conn. App. 117) has held that a fine assessed without a hearing prior to imposition is invalid, confirming the mandatory nature of this notice-and-hearing procedure.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "enforcement/fine_schedule",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2024/sup/chap_828.htm",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://cga.ct.gov/PS99/rpt/olr/htm/99-R-0677.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://cga.ct.gov/2025/pub/chap_828.htm#sec_47-258",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 49534,
+                    "output_tokens": 2864,
+                    "query": "Connecticut community association condominium or cooperative statute may not exceed per violation levy reasonable fines for violations fine for each day the violation continues aggregate amount of the fines adopted and distributed schedule of fines fine may not constitute a lien increase in the amount of the fine schedule of fines monetary penalty continuing violation",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act fines schedule violation statute",
+                        "Connecticut General Statutes 47-244 fines association",
+                        "cga.ct.gov 47-244 statutes chapter 828"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-244(a)(11) (Common Interest Ownership Act, Powers and duties of unit owners' association)",
+                    "url": "https://cga.ct.gov/2025/pub/chap_828.htm#sec_47-258",
+                    "authority_tier": "official",
+                    "confidence": 0.8,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "47-244"
+                    ],
+                    "content_hash": "7f0c67e5a57a94df9409431a4d33eddaba5c9ec1a87d251b81aabb8848486920",
+                    "notes": "Connecticut's CIOA does not set a numeric statutory cap, per-day maximum, or aggregate limit on HOA/condominium fines. Instead, Conn. Gen. Stat. \u00a7 47-244(a)(11) authorizes the association to 'levy reasonable fines for violations of the declaration, bylaws, rules and regulations of the association' but only 'after notice and an opportunity to be heard.' The reasonableness standard and procedural (notice/hearing) requirement is the only statutory guidance on fine-setting; actual dollar amounts/schedules are left to the declaration and bylaws, and courts have invalidated fines imposed without a prior hearing (156 Conn. App. 117, cited in the annotations to \u00a7 47-244). No separate fine-schedule statute exists in CIOA (Conn. Gen. Stat. \u00a7\u00a7 47-200 to 47-295).",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "enforcement/idrs",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://cga.ct.gov/2022/sup/chap_828.htm",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 53609,
+                    "output_tokens": 2535,
+                    "query": "Connecticut community association condominium or cooperative statute internal dispute resolution informal procedure to resolve a dispute written agreement reached by the parties is binding no fee charged for participation in the procedure director or committee designated to meet with the member either party may refuse to participate deemed to have satisfied the procedure explanation of the internal procedure in the annual disclosure",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act alternative dispute resolution statute",
+                        "Connecticut General Statutes 47-244 alternative dispute resolution association",
+                        "cga.ct.gov 47-278 hearing before executive board unit owner request"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-278(c)-(d) (Common Interest Ownership Act \u2014 Cause of action to enforce chapter, declaration or bylaws; Alternative dispute resolution; Hearings before executive board)",
+                    "url": "https://cga.ct.gov/2022/sup/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.6,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "47-278"
+                    ],
+                    "content_hash": "7f3a6c1114da5f077bc6ffbdb36909eb93cfb45ba9a7877d7a6223ad2c22a9ec",
+                    "notes": "Connecticut's Common Interest Ownership Act does not impose a California-style formal 'internal dispute resolution' (IDR) scheme with statutory elements such as a mandatory internal meet-and-confer, no-fee participation, written binding agreements, or a designated director/committee. Instead, CIOA provides two related but distinct internal-process mechanisms: (1) Conn. Gen. Stat. \u00a7 47-278(c) requires an association, before bringing an action or proceeding against a unit owner (with narrow exceptions for irreparable harm or lien foreclosure), to schedule a hearing before the executive board with notice and an opportunity for the unit owner to testify orally or in writing, and \u00a7 47-278(d) lets a unit owner request a similar hearing when seeking to enforce rights against the association or another owner; and (2) Conn. Gen. Stat. \u00a7 47-244(a)(18), which merely permits (does not require) an association to adopt a regulation making nonbinding ADR a prerequisite to litigation between the board and owners or between owners. Because these hearing/ADR provisions overlap with, but do not fully replicate, the described IDR topic elements, this is reported as a partial match; \u00a7 47-278 was selected as the more directly applicable provision because it establishes an affirmative, non-optional internal hearing procedure tied to enforcement actions, whereas \u00a7 47-244(a)(18) is merely an enabling/permissive provision. The retrieved cga.ct.gov page is an official Connecticut General Assembly compilation of Chapter 828 (Common Interest Ownership Act) that reproduces the full current text of \u00a7 47-278; a dedicated single-section URL on the state's own statutes site was not found, so Justia and FindLaw section-specific pages (code publishers reproducing the same text) are listed as alternates.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "fiduciary/business_judgment",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2017/act/pa/2017PA-00108-R00HB-07311-PA.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://cga.ct.gov/2017/act/pa/pdf/2017PA-00108-R00HB-07311-PA.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2010/ACT/PA/2010PA-00186-R00HB-05434-PA.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_47c/gs_47c-3-103.html",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/connecticut/title-47/chapter-828/section-47-245/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-245/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.lawserver.com/law/state/connecticut/ct-laws/connecticut_statutes_47-245",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "http://ct.elaws.us/law/47-245",
+                            "origin": "model_alternate",
+                            "passed": false,
+                            "reason": "Source address is not secure (HTTPS required)."
+                        },
+                        {
+                            "url": "https://www.getpocketlaw.com/law/state_connecticut/section-47-245-executive-board-members-and-officers-duties-period-of-declarant-control-delivery-of-property-and-documents-by-declarant-current-financial-statement-prohibitions-re-elections-of-executive-board-members_90e940317ef1",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 51126,
+                    "output_tokens": 1728,
+                    "query": "Connecticut nonprofit corporation act business judgment rule director liability good faith ordinarily prudent person board of directors discharging the duties of a director reasonably believes to be in the best interests",
+                    "search_queries": [
+                        "Connecticut General Statutes nonstock corporation director standard of conduct \"ordinarily prudent person\" 33-1104",
+                        "Connecticut Common Interest Ownership Act business judgment rule executive board",
+                        "\"47-245\" Connecticut \"ordinary and reasonable care\" executive board members officers duties"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-245(a)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "fiduciary/due_diligence",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2021/pub/chap_828.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 58582,
+                    "output_tokens": 2633,
+                    "query": "Connecticut nonprofit corporation act reasonable inquiry informed decision reliance on reports reliance on experts officers and directors entitled to rely on information opinions reports or statements professional or expert competence",
+                    "search_queries": [
+                        "Connecticut General Statutes director standards of conduct reliance on information opinions reports statements nonstock corporation",
+                        "Connecticut Common Interest Ownership Act executive board reliance on information opinions reports experts",
+                        "\"47-245\" Connecticut executive board members officers duties standard of care business judgment"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-245",
+                    "url": "https://www.cga.ct.gov/2021/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.82,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-245"
+                    ],
+                    "content_hash": "bebdf0b747c36feef844da91b64d31db619b335c4ec9e9c7259f205e2aa1cee0",
+                    "notes": "Conn. Gen. Stat. \u00a7 47-245 (part of the Common Interest Ownership Act, CIOA) provides that executive board members and officers not appointed by a declarant 'shall exercise the degree of care and loyalty to the association required of an officer or director of a corporation organized under chapter 602' (the Connecticut Revised Nonstock Corporation Act), and are subject to the conflict-of-interest rules of that chapter; it further states these standards apply 'regardless of the form in which the association is organized.' This cross-reference imports the investigation/informed-decision and reliance-on-experts standards codified in Chapter 602's general standards of conduct provisions (Conn. Gen. Stat. \u00a7\u00a7 33-1104 for directors and 33-1111 for officers), which state that a director/officer 'is entitled to rely on information, opinions, reports or statements... prepared or presented by' officers/employees reasonably believed reliable and competent, or by legal counsel, accountants, or other experts as to matters within their professional competence, and is not acting in good faith if reliance is unwarranted given the person's actual knowledge. Section 47-245 is the most directly applicable HOA-specific provision because it is the operative statute that imposes this fiduciary standard on common-interest-community executive board members; the detailed content of the due-diligence/reliance rule is supplied by incorporation of Chapter 602. No provision within CIOA itself independently restates the reliance-on-experts language verbatim, so this is reported as 'yes' governing the topic via statutory incorporation rather than freestanding CIOA text.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "fiduciary/duty_of_loyalty",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2009/SUM/2009SUM00225-R01HB-06672-SUM.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/current/pub/chap_828.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 54854,
+                    "output_tokens": 2268,
+                    "query": "Connecticut nonprofit corporation act duty of loyalty conflict of interest self-dealing interested director transaction disclosure of interest",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act conflict of interest executive board member transaction",
+                        "Connecticut General Statutes 47-243 board member interest transaction",
+                        "cga.ct.gov current pub chap_828.htm 47-245"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-245(a)",
+                    "url": "https://www.cga.ct.gov/current/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.92,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-245"
+                    ],
+                    "content_hash": "bebdf0b747c36feef844da91b64d31db619b335c4ec9e9c7259f205e2aa1cee0",
+                    "notes": "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-245(a), is the governing provision. It states that officers and executive board members not appointed by a declarant must exercise the degree of care and loyalty to the association required of a corporate officer or director under chapter 602 (Connecticut's nonstock/business corporation acts), and are expressly 'subject to the conflict of interest rules governing directors and officers under chapter 602,' while declarant-appointed board members/officers owe a trustee-level standard of care and loyalty. This directly imposes conflict-of-interest avoidance and self-dealing prohibitions on HOA board members. The official Connecticut General Assembly site (cga.ct.gov/current/pub/chap_828.htm) hosts this chapter, but the retrieval only surfaced the chapter's table-of-contents/annotation content rather than the operative section text, so the Justia mirror (which reproduces the exact statutory language) is cited as the source actually retrieved and displaying the section's substantive text.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "fiduciary/liability_exposure",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2009/act/pa/2009pa-00225-r00hb-06672-pa.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 64927,
+                    "output_tokens": 2101,
+                    "query": "Connecticut nonprofit corporation act personal liability of directors indemnification volunteer immunity limitation of liability directors and officers insurance not personally liable immunity from civil liability indemnify and hold harmless",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act director officer liability insurance section",
+                        "Connecticut general statutes 47-260 officers liability common interest ownership",
+                        "cga.ct.gov 47-244 statute current"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-244(a)(13)",
+                    "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.8,
+                    "governs_topic": "yes",
+                    "topic_match": "uncertain",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-244"
+                    ],
+                    "content_hash": "7f0c67e5a57a94df9409431a4d33eddaba5c9ec1a87d251b81aabb8848486920",
+                    "notes": "This is the Connecticut Common Interest Ownership Act (CIOA) provision on association powers. Subsection (a)(13) expressly authorizes the association to indemnify its officers and executive board members and to maintain directors' and officers' liability insurance: 'May provide for the indemnification of its officers and executive board and maintain directors' and officers' liability insurance.' This is the statutory hook most directly addressing personal liability exposure/D&O insurance context for HOA (common interest community) directors/officers in Connecticut. It is permissive (association 'may' indemnify/insure) rather than a mandatory immunity or safe-harbor provision, and does not itself set a heightened standard of care or liability cap for volunteer directors \u2014 a related section, \u00a7 47-245, addresses executive board members' and officers' duties generally. Retrieved via Justia's reproduction of the current (2024/2025) Connecticut General Statutes; the official cga.ct.gov chapter file for Chapter 828 was located but only as a full-chapter document rather than a page isolating this section, so it was not used as the primary or alternate citation.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "fiduciary/standard_of_care",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2021/pub/chap_602.htm",
+                            "origin": "model_alternate",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 54203,
+                    "output_tokens": 2139,
+                    "query": "Connecticut nonprofit corporation act standard of care duty of care ordinarily prudent person in a like position good faith best interests of the corporation standards of conduct for directors under similar circumstances reasonably believes",
+                    "search_queries": [
+                        "Connecticut Revised Nonstock Corporation Act director standard of care ordinarily prudent person",
+                        "Connecticut General Statutes 33-1099 director standard of conduct",
+                        "cga.ct.gov 33-1104 \"General standards for directors\" current"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 33-1104 (General standards for directors), Connecticut Revised Nonstock Corporation Act",
+                    "url": "https://www.cga.ct.gov/2021/pub/chap_602.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.85,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "33-1104"
+                    ],
+                    "content_hash": "2519b0e5a3a6a75ad62b96539ecca6594be824653479ccbaaad2b2481d63f52f",
+                    "notes": "Connecticut homeowners associations are typically organized as nonstock corporations, so director fiduciary duties are governed by the Connecticut Revised Nonstock Corporation Act rather than the Common Interest Ownership Act. Section 33-1104(a) provides that a director must discharge duties (1) in good faith, (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and (3) in a manner reasonably believed to be in the corporation's best interests. Note that the parallel Business Corporation Act provision (Conn. Gen. Stat. \u00a7 33-756) was amended by 2005 legislation to remove the 'ordinarily prudent person' language in favor of a 'like position...similar circumstances' standard for informational/oversight functions, but current retrievable versions of \u00a7 33-1104 for nonstock corporations still show the original 'ordinarily prudent person' formulation. I could not retrieve the full section text directly from the official cga.ct.gov site (only the chapter index listing the section title was retrievable there); the cited text is from Justia and FindLaw, which reproduce the official Connecticut General Statutes.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "meetings/executive_session",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://cga.ct.gov/2022/sup/chap_828.htm",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 46969,
+                    "output_tokens": 1912,
+                    "query": "Connecticut community association condominium or cooperative statute executive session closed meeting closed session may be closed to discuss closed to the members employment and personnel matters alleged violations of the declaration collection of unpaid assessments attorney-client privileged communications reconvene in open session general subject matter noted in the minutes disciplinary hearing of a member",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act executive session statute",
+                        "Connecticut General Statutes 47-261b executive session",
+                        "cga.ct.gov chap_828.htm 47-250 executive session"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-250(b) (Common Interest Ownership Act, 'Meetings. Rules.')",
+                    "url": "https://cga.ct.gov/2022/sup/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.9,
+                    "governs_topic": "yes",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "47-250"
+                    ],
+                    "content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
+                    "notes": "CGA Chapter 828 (Common Interest Ownership Act) \u00a7 47-250(b) governs executive sessions of the executive board/committees for common interest communities (condominiums, planned communities, cooperatives). Subsection (b)(1) states meetings are open to unit owners except during executive sessions, which may be held only during a regular or special meeting, with no final vote or action taken in executive session. Subsection (b)(5) (as reproduced by publishers, corresponding to CGA's unlettered subsection) enumerates the permitted grounds for executive session: consulting with the association's attorney; discussing existing/potential litigation or ADR proceedings; labor or personnel matters; contracts/leases/commercial transactions currently being negotiated where premature disclosure would disadvantage the association; and matters where public knowledge would violate a person's privacy. Subsection (b)(6) addresses handling of materials/minutes related to executive session. The official CGA chapter page (cga.ct.gov/2022/sup/chap_828.htm) displays this statutory text directly; Justia, FindLaw, and LawServer reproduce the identical section as alternates.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: The fetched text covers unit owner meeting notice/scheduling requirements, not executive session procedures or permitted topics for closed board sessions."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "meetings/member_participation",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 79091,
+                    "output_tokens": 1195,
+                    "query": "Connecticut community association condominium or cooperative statute right to attend right to speak meetings shall be open to all members reasonable opportunity to be heard designated period for owner comment prior to a vote on an agenda item rules governing member comments subject to reasonable rules of order before board action is taken",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act meetings open to unit owners right to speak statute",
+                        "Connecticut General Statutes 47-250 meetings unit owners association",
+                        "cga.ct.gov 47-250 meetings rules text",
+                        "\"47-250\" cga.ct.gov unit owners meetings full text reasonable opportunity comment"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "blocked",
+                    "reason_code": "search_failed",
+                    "reasons": [
+                        "Web search error: max_uses_exceeded"
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "meetings/minutes_requirement",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://cga.ct.gov/2024/sup/chap_828.htm",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 50355,
+                    "output_tokens": 2258,
+                    "query": "Connecticut community association condominium or cooperative statute minutes of the meeting keep minutes minutes shall be maintained record of the votes cast action taken by the board made available within a reasonable time written record of the proceedings minute book retained for a period of request for a copy of the minutes",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act minutes of meetings board of directors statute",
+                        "Connecticut General Statutes 47-261b minutes",
+                        "cga.ct.gov 47-260 association records minutes"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-260(a)(2), (c) \u2014 Association records. Copies. Fees.",
+                    "url": "https://cga.ct.gov/2024/sup/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.88,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-260"
+                    ],
+                    "content_hash": "47f658861295fbce82ff531c201e6f91a18a16cf1258abdf1e62bd2c8be45a6b",
+                    "notes": "Conn. Gen. Stat. \u00a7 47-260(a)(2), part of the Common Interest Ownership Act (CIOA), requires an association to retain 'Minutes of all meetings of its unit owners and executive board other than executive sessions, a record of all actions taken by the unit owners or executive board without a meeting, and a record of all actions taken by a committee in place of the executive board.' The same section (subsections (b)-(f)) governs unit owners' right to inspect and obtain copies of these minutes/records, subject to reasonable fees and limited withholding grounds (e.g., executive session records, pending litigation). A related provision, \u00a7 47-250(b), separately requires that minutes of executive board meetings record how each board member voted on final actions (added by P.A. 14-215) and addresses related meeting-conduct rules, but \u00a7 47-260 is the primary section imposing the core minutes-recording and availability/inspection obligations. This official CGA page displays the full current text of Chapter 828 including \u00a7 47-260; Justia and FindLaw pages reproducing the same section text were also retrieved as alternates.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "meetings/notice_requirement",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://prdext2.cga.ct.gov/current/pub/chap_828.htm",
+                            "origin": "model_alternate",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 48736,
+                    "output_tokens": 2329,
+                    "query": "Connecticut community association condominium or cooperative statute notice of the meeting notice of a board meeting at least ten days before the meeting days before the meeting hand delivery or first-class mail notice by electronic mail posted on the association website time date and location of the meeting emergency meeting without notice notice shall state affidavit of mailing or posting",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act board meeting notice statute 47-250",
+                        "Connecticut General Statutes executive board meeting notice unit owners association",
+                        "cga.ct.gov 47-250 current statute meetings rules"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-250(b)(5)",
+                    "url": "https://prdext2.cga.ct.gov/current/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.92,
+                    "governs_topic": "yes",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "47-250"
+                    ],
+                    "content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
+                    "notes": "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-250(b), governs executive board meeting notice. Subsection (b)(5) provides that 'Unless the meeting is included in a schedule given to the unit owners or the meeting is called to deal with an emergency, the secretary or other officer specified in the bylaws shall give notice of each executive board meeting to each board member and to the unit owners,' and that 'notice shall be given at least five days before the meeting and shall state the time, date, place and agenda of the meeting,' with an exception for rule-adoption meetings governed by \u00a7 47-261b(a). Notice delivery methods are cross-referenced to \u00a7 47-261c. Separately, \u00a7 47-250(a)(3) sets a 10-60 day notice window for annual/special unit-owner meetings, which is a related but distinct requirement (member meetings, not board meetings). The statute also states in (b)(10) that noncompliant board action remains valid unless set aside by a court, subject to a 60-day challenge window. The version retrieved (2024 Justia reproduction) matches the current codification; the official Connecticut General Assembly site's chapter page (chap_828.htm) was also retrieved and lists the same section within Title 47, Chapter 828, though its specific anchored section view could not be independently confirmed live.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: \u00a747-250(a) concerns notice for unit owner meetings, not board (executive board) meetings; subsection (b)(5) as claimed is not shown and the fetched text pertains to owner meeting notice requirements, not board meeting notice."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "meetings/virtual_meetings",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2024/sup/chap_828.htm",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 52554,
+                    "output_tokens": 2502,
+                    "query": "Connecticut community association condominium or cooperative statute without a physical location deemed present in person electronic means telephonically video conference remote participation concurrently hear one another hybrid meeting designated electronic platform reasonable measures to verify identification opportunity to participate and to vote",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act meetings electronic means remote participation statute",
+                        "Connecticut general statutes 47-261 meeting electronic communication",
+                        "cga.ct.gov 47-250 \"electronically\" meeting current text 2023"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-252 (Voting. Proxies. Ballots.), subsec. (a)-(b)",
+                    "url": "https://www.cga.ct.gov/2024/sup/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.75,
+                    "governs_topic": "yes",
+                    "topic_match": "uncertain",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-252"
+                    ],
+                    "content_hash": "2b6a298e51c5b2f39c54ff4b1095e11c5e23059c474ebf400c695738b38d9883",
+                    "notes": "The Connecticut Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-252, expressly authorizes unit owner meetings to be conducted 'in person, electronically or both in person and electronically,' language added effective July 12, 2021 and further amended by P.A. 23-18 to address electronic/paper balloting at such meetings. The companion section \u00a7 47-250 (Meetings. Rules.) governs general meeting notice/quorum/agenda procedures but the specific statutory authorization for virtual/hybrid meeting format is codified in \u00a7 47-252(a)-(b). Because the retrieved cga.ct.gov supplement page displays consolidated current section text with legislative history notes rather than a single clean section URL, confidence is not higher; a companion CAI advocacy page (not used as source) quotes the same statutory text, and Justia's 2025 statutes site lists \u00a747-252 in the chapter index but a direct single-section Justia page for \u00a747-252 was not independently retrieved in this session.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "reserves/disclosures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/ofa/Documents/year/SBC/2013SBC-20130228_Analysis%20of%20Unallocated%20Balances%20and%20New%20Authorizations%20for%20the%20General%20Bonding%20Subcommittee%20March%201,%202013%20Meeting.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://cga.ct.gov/apa/reports/Comptroller%20-%20State%20Financial%20Operations_20130625_FY2012.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2024/sup/chap_828.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 49808,
+                    "output_tokens": 4101,
+                    "query": "Connecticut community association condominium or cooperative statute public offering statement reserve information resale package statement of reserves statement of the balance of reserve accounts estimated current replacement cost of components budget summary delivered to unit owners disclosure of deferred maintenance notice that reserves are not funded certificate of assessments and reserve balances reserve disclosure summary of the reserve study",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act resale certificate reserve disclosure statute",
+                        "Connecticut General Statutes 47-270 resale certificate reserves",
+                        "cga.ct.gov 47-270 statement of reserves current balance replacement reserve"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-270 (Common Interest Ownership Act, Resales of units)",
+                    "url": "https://www.cga.ct.gov/2024/sup/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.75,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "47-270"
+                    ],
+                    "content_hash": "45f96a8c836cf1ef940ae732cbcb0da35da5c6ba27ed92ea0d88851bc433ac7d",
+                    "notes": "Conn. Gen. Stat. \u00a7 47-270(a) requires a unit owner reselling a unit to furnish the purchaser (or the purchaser's attorney) with the declaration, bylaws, rules, and a certificate from the association setting out specified financial disclosures \u2014 including assessment amounts, unpaid assessments, other fees, and capital expenditure/reserve-related items \u2014 before conveyance; this is the resale-certificate mechanism that carries reserve-fund financial disclosure to prospective buyers. A related but distinct disclosure obligation running to existing members (annual budget summary including a statement of reserves and how they are funded) is imposed by \u00a7 47-261e, which was not selected here because \u00a7 47-270 is the more specific and commonly cited provision for the 'reserve disclosure to prospective buyers' portion of this topic and is the section retrieved with the clearest, verifiable text. Full enumerated subitem-by-subitem text of \u00a7 47-270(a) (all 14 subdivisions) could not be completely retrieved verbatim in this session, so confidence is moderate rather than high; users should verify that the specific reserve-balance subdivision is present in the current codified text.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "reserves/funding_standard",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                            "origin": "model_alternate",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 53701,
+                    "output_tokens": 1461,
+                    "query": "Connecticut community association condominium or cooperative statute percent funded minimum annual reserve contribution reserve fund reserve account funding plan waiver of reserve funding by vote of the members baseline funding threshold funding special assessment in lieu of reserve contributions reserves for major repair and replacement establish a reserve account for capital expenditures reduce or waive reserve contributions",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act reserve fund statute 47-257",
+                        "Connecticut General Statutes reserve fund condominium association annual budget",
+                        "cga.ct.gov chapter 828 sec 47-261e adoption of budgets reserve"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-261e(a) (Adoption of budgets. Special assessments. Loan agreements.)",
+                    "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.8,
+                    "governs_topic": "partial",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "47-261e"
+                    ],
+                    "content_hash": "34ccc90b0745845c9d8a5d2ecbbf9fadcbfa29948164e04fa165ca1af3c901b5",
+                    "notes": "Connecticut's Common Interest Ownership Act (CIOA) does not set a fixed minimum reserve-funding percentage or dollar threshold. Instead, \u00a7 47-261e(a) requires the executive board, when it adopts the annual proposed budget, to give unit owners a statement of the amount of any reserves and 'a statement of the basis on which such reserves are calculated and funded.' This creates a disclosure/adequacy obligation but leaves the actual funding level to board discretion (governed by a general 'adequate reserves' standard rather than a codified percentage), so the statute only partially matches a 'required funding level or percentage' topic. No CT statute or regulation specifies a numeric reserve-funding threshold. The main cga.ct.gov site publishes the chapter as a single long HTML page without a per-section anchor retrievable as a distinct URL, so the Justia mirror (which reproduces the identical current statutory text) is used as the primary citation.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: This section covers budget adoption procedures and reserve disclosure requirements, not a specific required funding level or percentage standard for reserves."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "reserves/study_requirement",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [],
+                    "search_requests": 3,
+                    "input_tokens": 53686,
+                    "output_tokens": 1636,
+                    "query": "Connecticut community association condominium or cooperative statute structural integrity reserve study reserve analysis reserve study study of the reserves conducted at least once every three years qualifications of the person preparing the study identification of common element components estimated cost of repair or replacement of components date of the last reserve study on-site inspection of components scope of the study",
+                    "search_queries": [
+                        "Connecticut common interest ownership act reserve study 47-257",
+                        "Connecticut statute reserve study every three years common elements estimated cost repair replacement",
+                        "\"47-261e\" Connecticut General Statutes text budget reserves capital expenditures cga.ct.gov"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "Connecticut's Common Interest Ownership Act (Conn. Gen. Stat. \u00a7 47-261e) requires the executive board to adopt an annual budget and disclose 'a statement of the amount of any reserves, and a statement of the basis on which such reserves are calculated and funded,' but neither this section nor any other CIOA provision mandates a formal reserve study, sets a required study frequency, or prescribes scope/content requirements for such a study. Multiple independent secondary-source summaries of state reserve laws (PropFusion, CPE Property Management, Reserve Advisors, and CAI's 2023 state law summary) confirm that Connecticut imposes reserve funding/disclosure obligations but has no statutory reserve-study requirement, unlike states such as California, Delaware, Hawaii, Maryland, Tennessee, Utah, or Virginia. Because this jurisdiction does not impose the specific duty described by the topic (mandatory reserve study frequency and scope), source_found is reported as 'no' per instructions, even though a related reserve-disclosure statute (\u00a7 47-261e) exists."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "rules/amendment_procedures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/2017/sum/2017SUM00224-R01HB-07305-SUM.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2022/rpt/pdf/2022-R-0189.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cga.ct.gov/2010/ACT/PA/2010PA-00186-R00HB-05434-PA.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 55538,
+                    "output_tokens": 1374,
+                    "query": "Connecticut community association condominium or cooperative statute adopt amend or repeal rules notice of proposed rule change thirty days before adoption rule becomes effective members may petition for reversal rule adopted at open meeting notice of rule change to members board authority to adopt rules operating rules rule change",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act adoption of rules notice 47-",
+                        "Connecticut general statutes 47-244 rules association board adopt",
+                        "cga.ct.gov statute 47-261b rules"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-261b (Rules)",
+                    "url": "https://www.cga.ct.gov/2010/ACT/PA/2010PA-00186-R00HB-05434-PA.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.93,
+                    "governs_topic": "yes",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "47-261b"
+                    ],
+                    "content_hash": "7505568bf99348da67871d83db6de56f8874cad1b87f62a83160bdc0f5bef8dc",
+                    "notes": "Conn. Gen. Stat. \u00a7 47-261b, part of the Connecticut Common Interest Ownership Act (CIOA, Title 47, Chapter 828), directly governs the procedure for adopting, amending, or repealing association rules. Subsection (a) requires the executive board to give unit owners at least ten days' notice of its intention to adopt, amend, or repeal a rule, including the text of the proposed rule/amendment/repeal and the date the board will act after considering owner comments. Subsection (b) requires post-adoption notice to all unit owners including a copy of the new or amended rule. The section also requires (subsection (i)/(h) depending on version) that rules be reasonable, and that internal business operating procedures need not be adopted as rules. Connecticut case law (321 Conn. 29) treats compliance with these notice-and-comment procedures as a jurisdictional requirement for valid rule adoption. Note: this CIOA section applies to condominiums and other common interest communities; it does not separately apply to traditional (non-CIOA) homeowners associations formed outside a common interest community structure, though most CT HOAs governed by declarations recorded after 1984 fall under CIOA. I could not retrieve a Connecticut General Assembly (cga.ct.gov) page displaying this specific section in isolation (only a full-chapter listing page), so a code-publisher reproduction (Justia) is used as the primary source, consistent with the instructions when an official single-section page is unavailable.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: The fetched text is about termination of common interest communities and executive board powers under \u00a7 47-244, not about procedures for adopting or amending operating rules under \u00a7 47-261b."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/ct",
+                    "topic_key": "rules/enforcement_consistency",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.cga.ct.gov/current/pub/chap_828.htm#sec_47-244",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 47541,
+                    "output_tokens": 2290,
+                    "query": "Connecticut community association condominium or cooperative statute enforced uniformly against all members reasonable and not arbitrary applied in good faith waiver of enforcement discriminatory application of rules similarly situated members failure to enforce does not waive uniform enforcement selective enforcement arbitrary and capricious",
+                    "search_queries": [
+                        "Connecticut Common Interest Ownership Act rules \"reasonable\" \"arbitrary\" enforcement association",
+                        "Connecticut General Statutes 47-244 rules and regulations reasonable uniform",
+                        "cga.ct.gov chap_828.htm 47-244"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Conn. Gen. Stat. \u00a7 47-244(h)",
+                    "url": "https://www.cga.ct.gov/current/pub/chap_828.htm#sec_47-244",
+                    "authority_tier": "official",
+                    "confidence": 0.85,
+                    "governs_topic": "yes",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "47-244"
+                    ],
+                    "content_hash": "7f0c67e5a57a94df9409431a4d33eddaba5c9ec1a87d251b81aabb8848486920",
+                    "notes": "Conn. Gen. Stat. \u00a7 47-244(h), part of the Common Interest Ownership Act (CIOA), provides that an executive board's decision not to enforce a covenant, restriction, or rule under one set of circumstances does not preclude enforcement under another set of circumstances, 'except that the executive board may not be arbitrary or capricious in taking enforcement action.' This directly establishes the non-arbitrary/non-capricious enforcement standard while also codifying that occasional non-enforcement does not waive future enforcement rights. Subsection (g) of the same section lists the grounds (legal position, inconsistency with law, immateriality, or association's best interests) on which a board may decline to enforce without breaching this duty. The primary text was verified via multiple code-publisher mirrors (Justia, FindLaw, elaws) reproducing identical statutory language; the official cga.ct.gov chapter page (which uses '#sec_XXX' anchors, confirmed for adjacent sections in this same chapter file) hosts the full chapter text including \u00a7 47-244.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: This is the general powers and duties list of the association (subsection a), not a subsection (h) provision on uniform, non-arbitrary enforcement; the fetched text does not address enforcement consistency."
                     ]
                 }
             ]
         },
         "jurisdictions": [
-            "us/ar"
+            "us/ct"
         ],
         "topic_keys": []
     },
-    "updated_at": "2026-09-23T16:29:35-07:00"
+    "updated_at": "2026-09-23T18:43:49-07:00"
 }
