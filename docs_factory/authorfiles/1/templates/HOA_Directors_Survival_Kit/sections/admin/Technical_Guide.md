@@ -682,6 +682,8 @@ Prefixes are tested **longest first, across all regimes**, not in declaration or
 
 Shortest-match-wins would file every Uniform Act citation under the superseded act it replaced. `matchDeclaredRegimes()` also returns **every** match rather than the first, so a citation drawing on two acts is reported as ambiguous instead of being filed under whichever regime happened to be declared first. That distinction is not cosmetic: filing on first match initially hid twelve ambiguous Virginia sources, because Virginia's acts all sit in title 55.1 and the Property Owners' Association Act was declared before the Condominium Act.
 
+Where two acts share a prefix, as Georgia's do in chapter 44-3, a prefix cannot tell them apart and a `section_ranges` rule must be used instead. Ranges accept hyphenated section numbers compared within one chapter stem; see 12.14.
+
 ### 11.6 Known Parser Limits
 
 `citationRegimeKey()` derives an act key from citation text and is deliberately simple. Two limits must be understood before trusting any act-level statistic:
@@ -943,6 +945,8 @@ Source rejection is a different action with a different safety property. When th
 
 `sourceIntegrityCitationLevelCodes()` intentionally holds only `uncodified_url`, `insecure_url`, and `citation_unmatched` — defects that are properties of the citation or the document type, wrong for every subject the source covers. `act_not_recorded` is deliberately excluded: it means one subject was searched without naming an act, which says nothing about whether the citation itself is sound, and rejecting the whole source over it would discard good subject mappings for a bookkeeping gap. `citation_spans_acts` is excluded for the reason in the next section.
 
+A rejected record must be **kept, not deleted**, because it is also discovery's memory. `sourceDiscoveryRejectedCitations()` builds the list of citations a jurisdiction has set aside by reading its rejected source records, and `discoverSourceForTopic()` refuses to admit any citation on that list. Deleting a rejected record removes the citation from the list, and the subject then looks uncovered: the next search proposes the same citation, verifies it on the page, and admits it again. Deletion is only appropriate for clutter — an exact duplicate or a test entry — never for a citation judged wrong.
+
 ### 12.5 One Act Can Govern Several Association Types: `citation_spans_acts` Is Informational
 
 A finding once reported "this citation covers more than one of the state's governing acts, so it cannot be matched to a single kind of association" as a defect. The inference is false in general, proven by the jurisdiction registry's own data: California declares a single act, `common_interest` (Davis-Stirling), whose `covers_association_types` lists condominium, planned_community, and cooperative together. Act count does not determine association type, so a citation naming two acts is not evidence of ambiguity — for the jurisdictions that do declare several acts, `covers_association_types` is not even recorded, so the original claim had no data behind it in either direction.
@@ -972,6 +976,8 @@ A manual "an attorney has confirmed this" override was built as the completion p
 Any status line fed by `setInterval` polling a server-side progress file has a race that `clearInterval()` alone does not close: it stops *future* ticks, but a tick already suspended on its own `await` will still resolve and repaint the DOM after the main operation's own result has been shown. The visible symptom is a spinner and a stale "in progress" message that never clears, because no later tick exists to correct it.
 
 The fix is a boolean guard (e.g. `progressStopped`) set in the main operation's `finally` block, checked immediately after the poll's own `await` resolves, before that callback touches the DOM. This is distinct from the timing bug in 11.9's "processed" counter — this one is about a callback executing after its result is no longer wanted, not about the number reported inside it. Both the confirm-acts flow and the source-discovery search in `pages/admin_legal_packages.php` had this race; both needed the same guard.
+
+A related repaint trap: a poll that rebuilds an animated element restarts its animation. The source-search status box was rebuilt every 1200 ms while its pulse ran 1600 ms, so the fade-out never finished and read as a hard cut. `_sourceDiscoveryProgressPaint()` replaces only the wrapper's contents and leaves the animated element alive. Any polled status with a CSS animation needs the same treatment.
 
 ### 12.9 PHP Does Not Allow Reference Assignment Inside A Ternary
 
@@ -1064,6 +1070,71 @@ Three details in `sourceCitationUrlTokens()` carry that result and should not be
 A learned pattern is proved before it is kept: one pair is **held out** of the inference, the template rebuilds that citation's URL, and the page must display that section. Validating against an input would be a learner grading its own homework. Nevada shows why the majority vote matters too — 12 stored links carry the section anchor and 9 point at the bare chapter page, and the deep link correctly wins.
 
 Patterns learned this way are recorded in `official_url_patterns.json` with `human_confirmed: false`, and a hand-written builder always outranks one. The verification gates do the reading that a person would otherwise do: a heading, a citation list, or the wrong section cannot pass them (sections 12.11-12.12). Where a jurisdiction has fewer than three official links on file there is nothing to learn from, and the tool says so and points at `jurisdiction_recon.php` rather than inventing a pattern from two examples that agree by coincidence.
+
+### 12.14 Act Ranges Use Hyphenated Section Numbers, And Act Identity Comes From Name Or Range
+
+Most US codes number sections as chapter-dash-section (`47-257`, `27-31-100`, `44-3-80`). The regime range parser read only plain numbers, so it took the first two numbers joined by a dash: Connecticut's `Conn. Gen. Stat. §§ 47-200 to 47-295` became the range 47 to 200, and South Carolina's `27-31-10 through 27-31-550` became 27 to 31. Neither state's citations could then match its own act, and every source reported "this citation does not fall under any act recorded for this state." Connecticut showed 51 items needing a look immediately after a clean search; after the fix it showed none.
+
+`regimeParseCitationRange()` now recognises a hyphenated section on either side of `to`, `through`, `thru`, or a spaced dash, and returns it as two strings. `regimeSectionInRange()` compares such a range within one chapter stem: `regimeSectionParts()` splits `27-31-100` into stem `27-31` and number 100, and a section in a different stem never matches. Three properties are pinned by `docs_factory/tests/regime_range_test.php`:
+
+* **A text containing hyphenated sections never falls back to the numeric parser.** `§ 47-200 et seq.` returns no range at all rather than the range 47 to 200.
+* **A letter suffix sorts after its base.** `47-261e` falls inside 47-200 to 47-295.
+* **Flat and dotted ranges are unchanged.** California's 4000 to 6150, Michigan's 559.101 to 559.276 and Oregon's 62.800 to 62.815 still parse as plain numbers.
+
+The second fault was in the bootstrap. It grouped probe answers into acts by comparing act names verbatim, so "Common Interest Ownership Act" and "Common Interest Ownership Act (Connecticut General Statutes Chapter 828)" became two regimes for one act, and the state was recorded as having two acts. It now treats two answers as the same act when `regimeActNameKey()` agrees — parentheticals, a leading place name and a leading "the" removed — or when `regimeRangesOverlap()` finds the two ranges share any section.
+
+**Never infer that two regimes are one act because their match rules coincide.** Georgia's Condominium Act (44-3-70 to 117) and Property Owners' Association Act (44-3-220 to 235) are different acts that were both recorded with the prefix `44-3`. Merging regimes by identical match rule silently filed every condominium section under the property-owners act, which is worse than the ambiguity it removed. Overlapping ranges are the evidence of one act; a shared chapter prefix is not.
+
+### 12.15 A Separate Search Per Act Needs Search Instructions For Every Act
+
+A confirmed jurisdiction declaring several acts is searched once per act, and each pass sends that act's `qualifier` to the model so the search is aimed at it. A regime with an empty qualifier cannot be searched on its own: its pass repeats the ordinary search word for word, costs a second search, and records the answer against whichever act happened to be looping. The bootstrap writes an empty qualifier, and a confirmation step can mark an entry verified, so this state was reachable for any new multi-act jurisdiction.
+
+`regimeSearchPasses()` now returns one pass per act only when the entry is verified, declares at least two acts, and every act has a qualifier; otherwise it returns a single ordinary pass. Every caller goes through `discoveryRegimePasses()`: the interactive search, the batch queue, and the repair count. When the guard was added it changed nothing in the estate: Oregon (3 acts) and Utah (2) have qualifiers and keep their passes, and every other multi-act state was unconfirmed and already searched once.
+
+The integrity report follows the same rule. In a confirmed state whose acts cannot be searched one at a time, `act_not_recorded` goes to the deferred group instead of offering "Repair using AI", because the repair could only repeat the search that left the act unrecorded.
+
+### 12.16 Checks That Run Themselves
+
+Two checks that used to need a separate operator step now run as part of the operation they serve. Both follow the principle that an operator should not be asked to perform a step the app can perform.
+
+**After a source search.** When "New Search for Official Sources" finishes, the admin page runs the same `sourceIntegrityCheck` action as the "Check saved sources for problems" button, once per searched jurisdiction, and reports in the closing message either that nothing needs a look or how many items do. The action includes the automatic settle step (`sourceIntegritySettleExhaustedSources()`) and refreshes the Review table's Health pill, so the result is identical to pressing the button. The command-line discovery worker does not run it; after a batch sweep, run the check from the page or through `source_integrity.php`.
+
+**Before "Only missing or out of date" generation.** With that option, `runSourceValidityCheck` screens every active source once (`screenSourceLink()` and `applySourceLinkVerdict()`, saved to `rules.json`) before any topic is judged, then `buildPlaceholderCheckRecords()` skips a topic unless it is missing or stale:
+
+* **Missing** — the topic resolves to a parent tier's file although this jurisdiction has a source of its own for it.
+* **Stale** — a source linked to the topic carries a `topic_discovery[topic].verification.change` record, which is written only when a re-screen finds the cited section's wording differs from the accepted baseline.
+
+Skipped topics come back with reason code `not_missing_or_stale`. The Readiness column's amber "stale" count uses a different signal and must not be reused here: it compares the later of a topic's file date and its last accepted review with the newest `last_verified` stamp of **any** source in the jurisdiction, so re-verifying one unrelated source marks every older topic stale. That is acceptable as a year-end review cue, which is why amber appears only when the review is overdue, but as a regeneration trigger it would redraft most of a jurisdiction for no change in law. Screening makes no AI calls, so the upfront pass costs page fetches only, one per distinct source.
+
+### 12.17 Tables Of Contents: Detected, Skipped, And Used Only To Find Other Pages
+
+A chapter page usually opens with a list of every section title. Because that list names the cited section, it satisfied the containment test even where the page's statute text was never read. hopb.co's Arkansas Horizontal Property Act page is the known case: it "verified" § 18-13-101 on its contents list alone.
+
+`excerptLooksLikeContentsListing()` yields a distinct `contents_listing` verdict. Measured over all 128 stored passages on 2026-09-23, that listing carried 19 section headings at 14.4 per 100 words, while no sound passage carried more than 5 headings or 0.9 per 100 words. The rule requires at least 8 headings **and** 5.0 per 100 words: density alone would condemn a one-sentence statute, since a 9-word section with one heading scores 11.1. Like `heading_only` and `citation_list`, the verdict is not condemning; the page may well hold the law further down.
+
+Two further behaviours follow from the same page:
+
+* **Extraction skips the navigator.** On that page the navigator is a large block of plain text, not a list of links, and for a short provision it is longer than the section itself, so the longest-match rule chose it. `extractSectionExcerptsByDom()` now passes over any container that looks like a contents listing, which lets the one-sentence § 18-13-101 anchor on its real text.
+* **A contents page is a locator, never evidence.** When a candidate is rejected as a table of contents, `sourceDiscoveryTocSectionLinks()` reads the page's same-host links whose text or address names the cited section and adds them to the candidate queue, where each must pass the normal containment test. The contents page itself is never admitted. Many publishers put every section on one page, as hopb.co does, and yield no links; the method helps only where sections have pages of their own.
+
+### 12.18 Reading Official Hosts That Behave Unusually
+
+Four host behaviours each made a sound official source look unreachable. Each was fixed without loosening verification.
+
+* **Missing certificate chain.** `www.legislature.mi.gov` sends only its leaf certificate. Browsers complete the chain by fetching the intermediate named in the certificate's Authority Information Access field; PHP's curl and OpenSSL do not, so Michigan read as unreachable and discovery settled for commercial republishers. `repairTlsChainForUrl()` fetches that intermediate, has OpenSSL verify it against the real root store, and caches it per host only if it chains to a trusted root. Nothing from the unverified connection used to learn the address is treated as content. Michigan went from 2 sources to 23, 21 of them official, while expired and self-signed certificates are still refused. A certificate that cannot be repaired gets its own permanent `tls_untrusted` verdict rather than a transient "unreachable".
+* **Session tokens in addresses.** An ASP.NET cookieless token such as `/(S(...))/`, or a `jsessionid` or `PHPSESSID` parameter, works today and expires later. The right response is to strip the token, not to reject the host: `sourceUrlStripSessionToken()` removes it. Discovery tries only the clean address and moves to the next candidate if that fails; screening switches a stored source to the clean address when the clean address still displays the cited section. Rejecting ASP.NET hosts would have discarded all of Michigan's official sources. `sid` is deliberately left alone because some code sites use it for a section id.
+* **Hosts that never answer HEAD.** `www.oregonlegislature.gov` holds a HEAD request for the full timeout while serving GET normally, and it hosts about 50 stored sources. `sourceDiscoveryCheckUrl()` retries a silent HEAD with a ranged GET of the first kilobyte and treats 206 as success.
+* **Capitalised section headings.** South Carolina prints `SECTION 27-30-110.`, and a case-sensitive section prefix left every section on scstatehouse.gov unanchored, so the state looked walled when it was not. `citedSectionHeadingRegex()`, which finds where a section **starts**, is case-insensitive for that prefix. `looksLikeDifferentSectionHeading()`, which decides where an excerpt **ends**, stays case-sensitive: loosening both truncated three Alaska sources to nothing and moved the estate from 244 sound sources to 241. The asymmetry is deliberate and tested.
+
+The method matters as much as the fixes. Each change was measured as a before-and-after screen of every stored source, not only on the state that prompted it; the South Carolina fix alone would have shipped a net regression.
+
+### 12.19 Walled States Get One Publisher Probe, Ever
+
+Some states publish their code where no fetch can read the statute: a portal shell, text rendered in the browser, or a host that refuses automated requests. For these, discovery tries a single "publisher probe" (`sourceDiscoveryProbePublisherGate()`): one paid search restricted to code publishers, then up to `max_candidates_per_topic` free page tests of what it returns, skipping official hosts because an official host proving out would mean the wall was never the problem.
+
+The outcome is recorded in `rules.json` under `source_discovery.publisher_probe` either way, by `sourceDiscoveryRecordPublisherProbe()`. A success also writes the gate the state needs (`authority_preference: secondary_only`, `search_domains`, `learned: true`), which is the diagnosis that previously had to be made by hand for Colorado and Texas. A failure is recorded as settled, and `sourceDiscoveryPublisherProbeAllowed()` never offers it again, so no later run pays twice for the same answer. Georgia and Arkansas are recorded failures.
+
+Request pacing was examined at the same time and is not a bottleneck. At `host_pacing_secs` 0.4, pacing accounted for 0 to 14 percent of screening time, because a fetch averages about 0.8 seconds and the pacing window has usually elapsed by the time the next request is ready. The whole estate screens in two to three minutes. Cross-host parallel fetching was considered and declined: it would save about two minutes, would break the per-source progress, Pause and Stop that screening provides, and would require rebuilding `throttleHostRequest()`'s one-request-per-host guarantee.
 
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 

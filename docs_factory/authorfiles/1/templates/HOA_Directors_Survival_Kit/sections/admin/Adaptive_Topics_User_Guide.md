@@ -144,15 +144,16 @@ Almost every jurisdiction you will ever need is already registered — the count
 1. **Add the jurisdiction — only if it is not already registered.** Click **Add Jurisdiction** at the top right of the tab bar. Pick the country, then the state/province, or use the inline **+ Add new country** / **+ Add new region** fields if it genuinely does not exist in the list yet. This step only registers the jurisdiction; it adds no legal content.
 2. **Open the Sources tab and expand the jurisdiction.** A jurisdiction with no sources yet opens with an empty source list and a **Setup** section above it.
 3. **Choose your scope.** In the Setup section, click **Select Jurisdictions…** and **Select Topic/Subtopics…** to pick which state(s) and which subjects you want sources for. Leaving topics blank means all of them.
-4. **Click "New Search for Official Sources."** This asks AI to find an official statute, regulation, or court decision for each selected subject. It costs money and can take several minutes for a full jurisdiction — the panel shows a running count and, for a longer run, an estimate before you commit.
+4. **Click "New Search for Official Sources."** This asks AI to find an official statute, regulation, or court decision for each selected subject. It costs money and can take several minutes for a full jurisdiction — the panel shows a running count and, for a longer run, an estimate before you commit. While it runs, the second line of the progress box reports how the previous subject turned out and ends with **Saved so far**, the number of sources added to this jurisdiction during the run.
 5. **Read the results.** Each row lands in one of a few states:
    * **Added** — a citation was found and its cited section was confirmed to actually appear on the linked page. Nothing more to do.
    * **Needs review** — a plausible source was found but a person should look at it before it counts as authority. Click **Review** to accept, edit, or reject it.
    * **Cannot use** — the attempt failed for a technical reason (bad link, no citation returned). Safe to try again later.
    * **Not required here** — the state genuinely imposes no requirement of this kind. This is a finding, not a gap; nothing needs to be added.
    * **Already listed** — this subject already has a source, so nothing new was searched for it. If it reads **Listed (unverified origin)** instead, the existing source predates this app's provenance tracking and has not been re-verified — treat it as worth a closer look, not as settled.
-6. **For anything you already have a citation for by hand**, use **+ Add Source** instead of the AI search. Fill in the citation, the web address, and which Topic/Subtopics it covers; save it directly.
-7. **Repeat for other topics or jurisdictions** using the same Setup section — the jurisdiction and topic pickers persist your last selection.
+6. **Read the automatic check.** When the search finishes, the app runs "Check saved sources for problems" on the searched jurisdictions by itself. The closing message says either that no problems were found or how many items need a look. There is no separate check to remember to run afterward; if items need a look, open the jurisdiction's Sources accordion, where the report is already filled in.
+7. **For anything you already have a citation for by hand**, use **+ Add Source** instead of the AI search. Fill in the citation, the web address, and which Topic/Subtopics it covers; save it directly.
+8. **Repeat for other topics or jurisdictions** using the same Setup section — the jurisdiction and topic pickers persist your last selection.
 
 None of this searching removes or overwrites an existing source. A fresh search that finds nothing better always leaves what you already had in place.
 
@@ -165,6 +166,33 @@ Once a jurisdiction has sources, three free checks keep them honest over time. A
 3. **Verify All Source Relevance.** A fast, deterministic keyword/citation match between each source and each topic — not an AI reading of the page. It tells you which subjects a source is currently matched to; it does not judge whether the source is legally correct.
 
 Run them roughly in that order: the integrity check is instant and free, so there is no reason not to run it first; link screening is the next cheapest; relevance verification is the slowest of the three.
+
+## Working In The Topics Tab
+
+The Topics tab is where source-backed language is generated, reviewed, and accepted. Three things here regularly raise questions.
+
+### Generating Only What Needs It
+
+Beside **Force regenerate** is a second checkbox, **Only missing or out of date**. With it ticked, **Generate Jurisdiction-aligned Language** skips every topic that is already current and drafts only two kinds:
+
+* **Missing** — the jurisdiction has sources for the topic but no text of its own yet.
+* **Out of date** — the wording of a law behind one of the topic's sources has changed since its text was accepted. This is the same signal the integrity report shows as "The law changed — confirm your guidance." Re-checking a source that has not changed does not count.
+
+To make that judgment against today's law rather than an old check, the app first re-reads every active source's page once, before drafting anything. That costs nothing, but it adds time in proportion to the number of sources, so expect a short pause before the first topic starts. Topics it skips are listed in the closing message, so you can see what it decided.
+
+Use **Force regenerate** instead when you want a fresh draft of topics whose text and sources are both unchanged — for example, after editing a topic's guidance.
+
+### Why Accepted Text Becomes Read-Only
+
+After you accept a recommendation, its **Accepted Text** box turns grey and the decision buttons are disabled. That is deliberate. The review is now settled: the decision, the text, and who made it are recorded in the audit trail, and the lock keeps that record from being changed by accident. It unlocks by itself when a newer check or regeneration produces a fresh recommendation for the same topic.
+
+Acceptance does not lock the topic's actual text. To revise the wording, either open the topic in the editor and change it directly, or regenerate it to get a new recommendation to review.
+
+### The Red Dot On A Topic Cell
+
+In the jurisdiction columns of the Topics table, a colored square means text exists for that topic at that level. A small **red dot** on the square's corner means the text exists but no source has been confirmed for that topic at that level. The text is not necessarily wrong, but it currently rests on general guidance or on nothing verified.
+
+To clear it, find and confirm a source for the topic in the Sources tab, then regenerate or review the topic's text against it.
 
 ## Troubleshooting Common Operator Problems
 
@@ -180,6 +208,16 @@ When a fix is offered, it is one of two kinds, and the difference matters for pl
 
 * **A free rebuild** (for example, "Rebuild these links from the citations") costs nothing and runs instantly. Always safe to try.
 * **An AI-assisted repair** ("Repair using AI") spends money and searches again. If it finds nothing that verifies, the source is not silently left broken — it is marked **Rejected**, with the reason recorded, and general guidance is used for that subject in the meantime. A rejected source is never deleted; it can be restored in one click if a reviewer disagrees.
+
+### Reject A Wrong Source; Do Not Delete It
+
+When you decide a source is wrong — for example, it cites a business-corporation statute for a subject that belongs to the association act — use **Review → Reject Source** and leave the record in place. Deleting it feels tidier, but the rejected record is doing a job:
+
+* **It stops the same mistake coming back.** Before a new search accepts a citation, it checks the jurisdiction's rejected sources and refuses any citation already set aside. That list is made from the rejected records themselves. Delete the record and its subject looks uncovered again, so the next search can find the same citation, confirm it on the page, and add it back.
+* **It has no effect on your documents.** A rejected source is not used as authority, and it is left out of the problem counts, so it will not show up as something needing a look.
+* **It can be undone.** If you later decide it was right, restore it in one click with its history intact.
+
+Delete a source only when it is clutter — an exact duplicate or a test entry — never because you judged its citation wrong.
 
 ### Reading The Review Status Table's Health Column
 
@@ -224,6 +262,10 @@ Rather than opening jurisdictions one at a time, the panel above the jurisdictio
 | "For information" pill you were not expecting | The check found a true, harmless fact, not a defect | No action needed unless the detail text says otherwise |
 | A finding sits in "not actionable right now" | Acts confirmation already failed for this state | Nothing to click today; revisit if the underlying law changes or new evidence becomes available |
 | A source is marked Rejected | An AI repair was attempted and confirmed no replacement | Review the recorded reason; restore it in one click if you disagree |
+| A source you judge to be wrong | Its citation is the wrong body of law | Reject it; do not delete it — see "Reject A Wrong Source; Do Not Delete It" |
+| A search ends with "N item(s) need a look" | The automatic check found something in the saved sources | Open that jurisdiction's Sources accordion; the report is already there |
+| Accepted text is greyed out | The review is settled and locked for the audit trail | Edit the topic directly, or regenerate it for a new recommendation |
+| A red dot on a topic cell | The topic has text but no confirmed source at that level | Confirm a source in the Sources tab, then regenerate or review the text |
 
 ## Chapter Draft Outline
 

@@ -56,5 +56,13 @@ $check('CT nonstock citation matches the overlay', matchDeclaredRegimes('us/ct',
 $check('CT stock-corporation section matches nothing', matchDeclaredRegimes('us/ct', 'Conn. Gen. Stat. § 33-600') === []);
 $check('SC condominium citation matches its act', matchDeclaredRegimes('us/sc', 'S.C. Code Ann. § 27-31-100') === ['condominium']);
 
+echo "\nE: search passes per act\n";
+$condo = ['key' => 'condominium', 'qualifier' => 'This association is a CONDOMINIUM.'];
+$hoa = ['key' => 'planned_community', 'qualifier' => 'This association is a PLANNED COMMUNITY.'];
+$check('a confirmed state with instructions for every act gets a pass per act', count(regimeSearchPasses(['verified' => true, 'regimes' => [$condo, $hoa]])) === 2);
+$check('one act without instructions means one ordinary pass', regimeSearchPasses(['verified' => true, 'regimes' => [$condo, ['key' => 'planned_community', 'qualifier' => '']]]) === [[]]);
+$check('an unconfirmed state gets one ordinary pass', regimeSearchPasses(['verified' => false, 'regimes' => [$condo, $hoa]]) === [[]]);
+$check('a single-act state gets one ordinary pass', regimeSearchPasses(['verified' => true, 'regimes' => [$condo]]) === [[]]);
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

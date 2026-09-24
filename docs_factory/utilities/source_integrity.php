@@ -643,6 +643,10 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
     // urgency the app cannot back up.
     $actsExhausted = !$canRepair && !empty(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? '');
 
+    // Settling which act a source belongs to needs a search aimed at one act, and a state whose
+    // acts cannot be searched one at a time would only repeat the search that left it unsettled.
+    $actsSearchableSeparately = count(discoveryRegimePasses($jKey)) > 1;
+
     // Grouped by problem so the operator reads one explanation rather than the same
     // sentence repeated once per affected source.
     $groups = [];
@@ -657,7 +661,8 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
         // instruction. Applying it to the rest told the operator to go and confirm
         // the acts in order to fix something confirming the acts would not fix.
         $blockedOnActs = !$canRepair && in_array($code, sourceIntegrityRepairableCodes(), true);
-        $deferred = $blockedOnActs && $actsExhausted;
+        $unsearchableAct = $canRepair && $code === 'act_not_recorded' && !$actsSearchableSeparately;
+        $deferred = ($blockedOnActs && $actsExhausted) || $unsearchableAct;
 
         if ($deferred) {
             if (!isset($deferredGroups[$code])) {
@@ -666,7 +671,9 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
                     'severity' => (string)$f['severity'],
                     'label' => sourceIntegritySeverityLabel((string)$f['severity']),
                     'detail' => (string)$f['detail'],
-                    'repair' => 'This state\'s governing acts could not be confirmed, even after searching official sources. There is currently no automated next step for this finding.',
+                    'repair' => $unsearchableAct
+                        ? 'This state\'s acts cannot yet be searched one at a time, because at least one has no search instructions recorded, so searching again would not settle which act this source belongs to. There is currently no automated next step for this finding.'
+                        : 'This state\'s governing acts could not be confirmed, even after searching official sources. There is currently no automated next step for this finding.',
                     'repairable' => false,
                     'topics' => [],
                     'count' => 0,

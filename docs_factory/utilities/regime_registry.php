@@ -46,15 +46,28 @@ function loadRegimeRegistry(): array
  */
 function discoveryRegimePasses(string $jKey): array
 {
-    $entry = loadRegimeRegistry()[$jKey] ?? [];
+    return regimeSearchPasses(loadRegimeRegistry()[$jKey] ?? []);
+}
+
+/**
+ * Search passes for one registry entry. An act with no qualifier cannot be searched on its
+ * own - its pass would repeat the ordinary search word for word - so unless every act has one,
+ * the state gets a single ordinary pass rather than paying several times for the same answer.
+ */
+function regimeSearchPasses(array $entry): array
+{
     if (empty($entry['verified'])) return [[]];
 
     $regimes = array_values(array_filter(
         (array)($entry['regimes'] ?? []),
         static fn($r): bool => is_array($r) && trim((string)($r['key'] ?? '')) !== ''
     ));
+    if (count($regimes) < 2) return [[]];
 
-    return count($regimes) > 1 ? $regimes : [[]];
+    foreach ($regimes as $regime) {
+        if (trim((string)($regime['qualifier'] ?? '')) === '') return [[]];
+    }
+    return $regimes;
 }
 
 /** Declared regimes for a jurisdiction, excluding overlays. */
