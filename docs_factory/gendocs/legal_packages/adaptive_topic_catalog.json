@@ -349,6 +349,7 @@
             "topic_description_reference": "Annual regular assessment authority, process, any dues increase percentage limits and member-vote triggers"
         },
         "assessments/special_assessment_procedures": {
+            "target_length_words_max": 400,
             "must_include": [
                 "any special assessment limits, considering both statutes and governing documents"
             ],
@@ -426,6 +427,7 @@
             "topic_description_reference": "Priority order: Statutes, CC&Rs, Bylaws, Rules"
         },
         "corp_structure/quasi_government": {
+            "target_length_words_max": 300,
             "search_terms_reference": [
                 "notice and opportunity to be heard",
                 "levy reasonable fines",
@@ -441,6 +443,7 @@
             "topic_description_reference": "Consequences of being both a business but also with requirements to operate as a mini-government"
         },
         "disclosures/resale_disclosure": {
+            "target_length_words_max": 500,
             "search_terms_reference": [
                 "resale certificate furnished by association",
                 "documents delivered before closing of sale",
@@ -473,6 +476,7 @@
             "topic_description_reference": "Secret ballot, double-envelope, and mail ballot rules"
         },
         "election/candidate_eligibility": {
+            "target_length_words_max": 300,
             "search_terms_reference": [
                 "disqualified from serving",
                 "eligible to serve as a director",
@@ -543,6 +547,7 @@
             "topic_description_reference": "Required election notice and preparation timeline"
         },
         "enforcement/adrs": {
+            "target_length_words_max": 400,
             "must_include": [
                 "jurisdiction-appropriate authority framing",
                 "plain-language, easily understood governance guidance",
@@ -567,6 +572,7 @@
             "topic_description_reference": "Alternative dispute resolution requirements before litigation"
         },
         "enforcement/due_process": {
+            "target_length_words_max": 275,
             "search_terms_reference": [
                 "notice and hearing",
                 "at least ten days prior to the hearing",
@@ -580,6 +586,7 @@
             "topic_description_reference": "Required notice and hearing procedures before imposing fines"
         },
         "enforcement/fine_schedule": {
+            "target_length_words_max": 325,
             "search_terms_reference": [
                 "may not exceed per violation",
                 "levy reasonable fines for violations",
@@ -595,6 +602,7 @@
             "topic_description_reference": "Statutory limits or guidance on setting fine amounts for infractions"
         },
         "enforcement/idrs": {
+            "target_length_words_max": 350,
             "must_include": [
                 "jurisdiction-appropriate authority framing",
                 "plain-language, easily understood governance guidance",
@@ -715,6 +723,7 @@
             "topic_description_reference": "Permitted topics and procedures for closed executive sessions"
         },
         "meetings/member_participation": {
+            "target_length_words_max": 300,
             "must_include": [
                 "Succinct description of members rights and opportunity to be heard, limits on participation."
             ],
@@ -750,6 +759,7 @@
             "topic_description_reference": "Minutes recording and availability obligations"
         },
         "meetings/notice_requirement": {
+            "target_length_words_max": 300,
             "search_terms_reference": [
                 "notice of the meeting",
                 "notice of a board meeting",
@@ -831,6 +841,7 @@
         },
         "meetings/virtual_meetings": {
             "entry_purpose": "Explain whether virtual and hybrid meetings are permitted and, if so, authority, requirements and considerations for them.",
+            "target_length_words_max": 300,
             "search_terms_reference": [
                 "without a physical location",
                 "deemed present in person",

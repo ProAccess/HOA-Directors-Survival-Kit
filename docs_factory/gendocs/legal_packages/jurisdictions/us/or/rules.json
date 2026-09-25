@@ -1,300 +1,859 @@
 {
     "jurisdiction": "us/or",
     "jurisdiction_label": "United States \u2014 Oregon",
-    "version": "0.1",
+    "version": "0.2",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-13",
+    "last_verified": "2026-09-24",
     "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "ORS \u00a7\u00a7 94.630, 94.635, 100.405, 100.415",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "architectural/appeal_rights",
                 "architectural/approval_authority"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:32-07:00",
-            "link_content_hash": "3fbdc3a8c2a2ed938f1d1d5096502709aae2a8bb569734b2f1958c59b8c8627f"
+            "link_checked_at": "2026-09-24T23:00:30-07:00",
+            "link_content_hash": "3fbdc3a8c2a2ed938f1d1d5096502709aae2a8bb569734b2f1958c59b8c8627f",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:00:33-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:00:35-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.635, 94.650, 100.407, 100.425",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "architectural/decision_timeline"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:34-07:00",
-            "link_content_hash": "01a8d9ebf8d30a9c17fe9cb9936edc02e6721da0da78992854a24b3d0dbb8ed8"
+            "link_checked_at": "2026-09-24T23:00:37-07:00",
+            "link_content_hash": "01a8d9ebf8d30a9c17fe9cb9936edc02e6721da0da78992854a24b3d0dbb8ed8",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:00:39-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:00:41-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "assessments/regular_assessment_procedures"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:35-07:00",
-            "link_content_hash": "317afe215381205669dca81dfd5b03af7053b8d54dbe1ab0876b211ab4a6bbde"
+            "link_checked_at": "2026-09-24T23:00:42-07:00",
+            "link_content_hash": "317afe215381205669dca81dfd5b03af7053b8d54dbe1ab0876b211ab4a6bbde",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:00:44-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:00:46-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.704, 94.709, 100.530, 100.450",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "assessments/special_assessment_procedures"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:37-07:00",
-            "link_content_hash": "9065894aa50de66e290ee079b9311223c842313672d8f1c07ff2bbdb16ba481c"
+            "link_checked_at": "2026-09-24T23:00:48-07:00",
+            "link_content_hash": "9065894aa50de66e290ee079b9311223c842313672d8f1c07ff2bbdb16ba481c",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:00:50-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:00:52-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.625, 94.550, 100.405",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "corp_structure/entity_type"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:39-07:00",
-            "link_content_hash": "c781dcbd9d74e1c38e61868c8ca3af068e317be9c7a64a68d9a5df7e1dd25747"
+            "link_checked_at": "2026-09-24T23:00:53-07:00",
+            "link_content_hash": "c781dcbd9d74e1c38e61868c8ca3af068e317be9c7a64a68d9a5df7e1dd25747",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:00:55-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:00:57-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.770, 94.580, 94.635, 100.122, 100.410, 100.415",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "corp_structure/governing_hierarchy"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:41-07:00",
-            "link_content_hash": "a159b626aa7f5052f7dbf7c7b7645de93da42a2a957e5e587f9ccd51c80c5872"
+            "link_checked_at": "2026-09-24T23:00:59-07:00",
+            "link_content_hash": "a159b626aa7f5052f7dbf7c7b7645de93da42a2a957e5e587f9ccd51c80c5872",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:01-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:03-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.625, 100.405",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:43-07:00",
+            "link_checked_at": "2026-09-24T23:01:05-07:00",
             "link_content_hash": "fdbbb728f03e16e7fc7ab80af6e3d4e3498cc950347684c69e608c59f84c6cbd",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_verified_method": "ai"
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:06-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:08-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.560, 94.630, 100.405",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "corp_structure/quasi_government"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:45-07:00",
-            "link_content_hash": "0ee79ab8e12f0c4d7987ec2fd044fa01edb3d01dbb63184caa2a5e8d8e6d9db7"
+            "link_checked_at": "2026-09-24T23:01:10-07:00",
+            "link_content_hash": "0ee79ab8e12f0c4d7987ec2fd044fa01edb3d01dbb63184caa2a5e8d8e6d9db7",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:12-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:13-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.644, 94.650, 94.670, 100.420, 100.407, 100.480",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:47-07:00",
-            "link_content_hash": "2cd615a3caf87b9076762a651df71930af0df84ddaceff5ac25b98ef7ffced04"
+            "link_checked_at": "2026-09-24T23:01:15-07:00",
+            "link_content_hash": "2cd615a3caf87b9076762a651df71930af0df84ddaceff5ac25b98ef7ffced04",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:18-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:20-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.670, 100.480, 100.260",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "disclosures/general_disclosures"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:49-07:00",
-            "link_content_hash": "018fab083728a4bc23c69d9e853926c4ce7554ed2be5d0181c919f90f7fc6123"
+            "link_checked_at": "2026-09-24T23:01:21-07:00",
+            "link_content_hash": "018fab083728a4bc23c69d9e853926c4ce7554ed2be5d0181c919f90f7fc6123",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:23-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:25-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.670, 94.709, 100.480, 100.450",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:51-07:00",
-            "link_content_hash": "ef8d1130cbb83533246e829ab8234bef980c766c9a229b60ad7e7b0d0330b055"
+            "link_checked_at": "2026-09-24T23:01:27-07:00",
+            "link_content_hash": "ef8d1130cbb83533246e829ab8234bef980c766c9a229b60ad7e7b0d0330b055",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:29-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:31-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.670, 100.480, 100.725",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "disclosures/resale_disclosure"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:53-07:00",
-            "link_content_hash": "018fab083728a4bc23c69d9e853926c4ce7554ed2be5d0181c919f90f7fc6123"
+            "link_checked_at": "2026-09-24T23:01:32-07:00",
+            "link_content_hash": "018fab083728a4bc23c69d9e853926c4ce7554ed2be5d0181c919f90f7fc6123",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:34-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:36-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "election/ballot_requirements"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:55-07:00",
-            "link_content_hash": "076cbc6f8d5f188c4f381c70d7886ed6a8a66326314d47c39cbbe5a79a2ac402"
+            "link_checked_at": "2026-09-24T23:01:38-07:00",
+            "link_content_hash": "076cbc6f8d5f188c4f381c70d7886ed6a8a66326314d47c39cbbe5a79a2ac402",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:40-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:42-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.639, 94.640, 100.416, 100.417",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "election/candidate_eligibility"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:57-07:00",
-            "link_content_hash": "38fb6d9df966f04eacb5567e87cb1895e7ba8a54e781461a026e32aa6bfcd234"
+            "link_checked_at": "2026-09-24T23:01:44-07:00",
+            "link_content_hash": "38fb6d9df966f04eacb5567e87cb1895e7ba8a54e781461a026e32aa6bfcd234",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:45-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:47-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.647, 100.425",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "election/inspector"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:59-07:00",
-            "link_content_hash": "0a12bb1d6a7b97fe5db771831d52f12bacfbc47975a108ab05609d50404ed6e8"
+            "link_checked_at": "2026-09-24T23:01:49-07:00",
+            "link_content_hash": "0a12bb1d6a7b97fe5db771831d52f12bacfbc47975a108ab05609d50404ed6e8",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:51-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:53-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.655, 100.408",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "election/quorum"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:03:01-07:00",
-            "link_content_hash": "d0e5353ec8bc0df200ec4c0cfe8d18a9af6024e5065695db15336a7984a9c76e"
+            "link_checked_at": "2026-09-24T23:01:54-07:00",
+            "link_content_hash": "d0e5353ec8bc0df200ec4c0cfe8d18a9af6024e5065695db15336a7984a9c76e",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:56-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:01:58-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.650, 94.647, 100.407, 100.425",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "election/timeline"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:03:03-07:00",
-            "link_content_hash": "3ad741909a5a470fb4ed6efceb5e61f47a3d50f6b29ec1c147264b92020fb36d"
+            "link_checked_at": "2026-09-24T23:01:59-07:00",
+            "link_content_hash": "3ad741909a5a470fb4ed6efceb5e61f47a3d50f6b29ec1c147264b92020fb36d",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:01-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:03-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.630(4), 100.405(11)",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "enforcement/adrs",
                 "enforcement/idrs"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:03:04-07:00",
-            "link_content_hash": "16c41c7984f4c9b972432d7468c8f8c58a43331ed2043777bb09e82fd7268941"
+            "link_checked_at": "2026-09-24T23:02:05-07:00",
+            "link_content_hash": "16c41c7984f4c9b972432d7468c8f8c58a43331ed2043777bb09e82fd7268941",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:06-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:08-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.630, 100.405",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
@@ -302,17 +861,48 @@
                 "enforcement/fine_schedule",
                 "rules/enforcement_consistency"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:03:06-07:00",
-            "link_content_hash": "16c41c7984f4c9b972432d7468c8f8c58a43331ed2043777bb09e82fd7268941"
+            "link_checked_at": "2026-09-24T23:02:10-07:00",
+            "link_content_hash": "16c41c7984f4c9b972432d7468c8f8c58a43331ed2043777bb09e82fd7268941",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:11-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:13-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.640, 100.417",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
@@ -322,94 +912,279 @@
                 "fiduciary/liability_exposure",
                 "fiduciary/standard_of_care"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:03:08-07:00",
-            "link_content_hash": "42c6e741beafa4ea4da59c50fe5edec7469bf98a875046a7ad1ee977a1e0f55e"
+            "link_checked_at": "2026-09-24T23:02:15-07:00",
+            "link_content_hash": "42c6e741beafa4ea4da59c50fe5edec7469bf98a875046a7ad1ee977a1e0f55e",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:16-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:18-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.644, 100.420",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "meetings/executive_session",
                 "meetings/minutes_requirement"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:03:10-07:00",
-            "link_content_hash": "1f87b1b47ef653350cd9bc6930b0b79362c4b3bf01986a329e463702850693b3"
+            "link_checked_at": "2026-09-24T23:02:20-07:00",
+            "link_content_hash": "1f87b1b47ef653350cd9bc6930b0b79362c4b3bf01986a329e463702850693b3",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:21-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:23-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.644, 94.650, 100.420, 100.407",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "meetings/member_participation",
                 "meetings/notice_requirement"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:03:11-07:00",
-            "link_content_hash": "238829957f11e7d55937122e73349dc8b42febe7deee19ae1911ae3ab56b442f"
+            "link_checked_at": "2026-09-24T23:02:25-07:00",
+            "link_content_hash": "238829957f11e7d55937122e73349dc8b42febe7deee19ae1911ae3ab56b442f",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:27-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:29-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.595, 94.670, 100.175, 100.480",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "reserves/disclosures"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:03:13-07:00",
-            "link_content_hash": "4356da89d747170ddb885e6fd213be298404c24c0956da95dacb024d36ab6884"
+            "link_checked_at": "2026-09-24T23:02:30-07:00",
+            "link_content_hash": "4356da89d747170ddb885e6fd213be298404c24c0956da95dacb024d36ab6884",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:32-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:34-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.595, 100.175",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "reserves/funding_standard",
                 "reserves/study_requirement"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:03:15-07:00",
-            "link_content_hash": "5c9484b0e2295cdf05077caff8f2b3ec6c25d57de1d20505b9320bd6b5b9b29f"
+            "link_checked_at": "2026-09-24T23:02:36-07:00",
+            "link_content_hash": "5c9484b0e2295cdf05077caff8f2b3ec6c25d57de1d20505b9320bd6b5b9b29f",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:38-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:39-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.630, 94.635, 100.410, 100.415",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-17T16:03:26-07:00",
-            "last_change_check": "2026-09-17T16:03:26-07:00",
+            "last_verified": "2026-09-24T23:17:40-07:00",
+            "last_change_check": "2026-09-24T23:17:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
             "topic_keys": [
                 "rules/amendment_procedures"
             ],
-            "last_verified_method": "ai",
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:03:17-07:00",
-            "link_content_hash": "3fbdc3a8c2a2ed938f1d1d5096502709aae2a8bb569734b2f1958c59b8c8627f"
+            "link_checked_at": "2026-09-24T23:02:41-07:00",
+            "link_content_hash": "3fbdc3a8c2a2ed938f1d1d5096502709aae2a8bb569734b2f1958c59b8c8627f",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:43-07:00"
+                },
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T23:02:45-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "authority_tier": "official"
         }
     ]
 }

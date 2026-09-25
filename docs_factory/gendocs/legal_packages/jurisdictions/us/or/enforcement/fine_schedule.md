@@ -1,0 +1,13 @@
+A fine holds up only if the groundwork exists first. {ifThenElse(hasText(assn_type, "ondo"), "Under ORS 100.405(4), our association may adopt and amend rules and regulations, subject to our declaration and bylaws. The same subsection also addresses late charges and fines for violations.", ifThenElse(hasText(assn_type, "ooperative"), "Our authority to adopt rules and levy fines comes from our governing documents and any Oregon law that applies to our cooperative.", "Under ORS 94.630(1), our association may adopt and amend rules and regulations, except as otherwise provided in our declaration or bylaws. Paragraph (1)(n) of that section also addresses late charges and fines for violations."))} Before we adopt or enforce a schedule, the board should read the current statutory text in full, along with our {docs_abbrev}. We should confirm every requirement for notice, hearing, adoption, and delivery to owners.
+
+Lay the groundwork before the first fine:
+
+- Adopt the schedule in writing by board resolution at a properly noticed meeting, and record the vote in the minutes.
+- Deliver the schedule to every owner before enforcing under it, and keep proof of delivery. A penalty imposed under a schedule owners never received is vulnerable from the outset.
+- Give the owner written notice of the alleged violation and an opportunity to be heard before levying any fine. Oregon's planned community statute already requires written notice and a chance to be heard before an association cuts off an owner's utility services or facility access for a rule violation (ORS 94.630(1)(m)). Treating fines the same way is sound practice.
+
+Build the schedule around violations we actually enforce. State the amount or range for each violation. Say plainly whether penalties escalate for continuing or repeated violations, and how. Vague categories invite arguments about whether a particular fine was authorized. Specific ones prevent those arguments. Keep amounts reasonable and proportionate to the harm. The goal is compliance, not revenue.
+
+Plan for collection before we need it. Oregon law lets our association bring proceedings in its own name to collect assessments and enforce our governing documents (ORS 94.630(1)(e)(A)). Still, we should not assume an unpaid fine is treated like an assessment for lien or foreclosure purposes. Confirm how our {docs_abbrev} and current Oregon law treat fines with counsel, and make sure our collection policy reflects the answer.
+
+Revise the schedule deliberately rather than adjusting amounts case by case. Adopt changes the same way we adopted the original, and deliver the updated schedule to owners before the new amounts take effect.

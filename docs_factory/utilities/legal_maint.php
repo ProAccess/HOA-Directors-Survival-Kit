@@ -7278,6 +7278,7 @@ function sourceContentFetchers(): array
             'jurisdiction' => 'us/al',
             'host' => 'alison.legislature.state.al.us',
             'path' => '/code-of-alabama',
+            'per_section' => true,
             'fetch' => static function (string $citation, string $url = ''): string {
                 $section = sourceExtractPrimarySectionToken($citation);
                 return $section !== '' ? fetchAlabamaCodeOfAlabamaSectionText($section) : '';
@@ -7295,6 +7296,7 @@ function sourceContentFetchers(): array
             'jurisdiction' => 'us/ak',
             'host' => 'www.akleg.gov',
             'path' => '/basis/statutes.asp',
+            'per_section' => true,
             'fetch' => static function (string $citation, string $url = ''): string {
                 $section = sourceExtractPrimarySectionToken($citation);
                 return $section !== '' ? fetchAlaskaStatutesSectionText($section) : '';
@@ -7328,7 +7330,7 @@ function sourceContentFetchers(): array
  * comes from a GraphQL call that never touches that URL. Treating 'ok' as evidence the link
  * is fine, for a host on this list, would be trusting a fact this mechanism cannot establish.
  */
-function sourceUrlUsesSpecializedContentFetcher(string $url): bool
+function sourceUrlUsesSpecializedContentFetcher(string $url, bool $perSectionOnly = false): bool
 {
     $parsed = parse_url(trim($url));
     if (!is_array($parsed)) return false;
@@ -7337,6 +7339,7 @@ function sourceUrlUsesSpecializedContentFetcher(string $url): bool
 
     foreach (sourceContentFetchers() as $fetcher) {
         if ($host !== strtolower((string)($fetcher['host'] ?? ''))) continue;
+        if ($perSectionOnly && empty($fetcher['per_section'])) continue;
         // Prefix, not exact match: Alabama/Alaska each have one fixed page (so a prefix
         // reduces to the same exact match), but Texas has one distinct path per chapter
         // under /Docs/, and a single entry needs to cover all of them.
@@ -7979,6 +7982,25 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
                     if (stripos($specializedText, $token) !== false) {
                         $foundTokens[$token] = true;
                     }
+                }
+            }
+            // A section-keyed reader returns only the citation's first section, so every
+            // "see also" section went unread and was reported as unmatched (us/al, 2026-09-24).
+            if (sourceUrlUsesSpecializedContentFetcher($url, true)) {
+                $pending = array_values(array_filter($sectionTokens, static fn($t): bool => !isset($foundTokens[$t])));
+                foreach ($pending as $n => $token) {
+                    if ($usedChars >= $maxTotalChars) break;
+                    $sectionKey = strtolower((string)parse_url($url, PHP_URL_HOST)) . '|' . $token;
+                    if (!array_key_exists($sectionKey, $specializedTextCache)) {
+                        $specializedTextCache[$sectionKey] = fetchSpecializedSourceContent($url, '§ ' . $token);
+                    }
+                    $sectionText = $specializedTextCache[$sectionKey];
+                    if ($sectionText === '' || stripos($sectionText, $token) === false) continue;
+                    $share = max(600, intdiv($maxTotalChars - $usedChars, count($pending) - $n));
+                    $excerpt = mb_substr($sectionText, 0, min($maxCharsPerUrl, $share, $maxTotalChars - $usedChars));
+                    $blocks[] = $excerpt;
+                    $usedChars += strlen($excerpt);
+                    $foundTokens[$token] = true;
                 }
             }
             continue;
@@ -9006,6 +9028,12 @@ function checkRunMatchesCurrentEntryText(array $run, string $topicKeyFilter = ''
     // vacuously return true — reporting "cached, nothing to do" even though NO synthesis has
     // ever actually run for this scope. $checkedAny guards against that.
     $checkedAny = false;
+    $topicOverrides = (array)(loadAdaptiveTopicCatalog()['topic_overrides'] ?? []);
+    $canonicalize = static function ($value) use (&$canonicalize) {
+        if (!is_array($value)) return $value;
+        if (!array_is_list($value)) ksort($value);
+        return array_map($canonicalize, $value);
+    };
     foreach (($run['records'] ?? []) as $record) {
         if (!is_array($record)) continue;
         if (strtolower(trim((string)($record['record_stage'] ?? 'synthesis'))) !== 'synthesis') continue;
@@ -9021,6 +9049,12 @@ function checkRunMatchesCurrentEntryText(array $run, string $topicKeyFilter = ''
             && in_array((string)($record['decision'] ?? ''), ['accepted', 'accepted_with_edits'], true)
             && $acceptedText !== '';
         $params = is_array($record['adaptive_topic_parameters'] ?? null) ? $record['adaptive_topic_parameters'] : [];
+        // The draft was written to the guidance in force then; replaying it after the guidance
+        // changed silently ignored the change (us/al: a 300-word limit saved after a 395-word draft).
+        $currentGuidance = is_array($topicOverrides[$topicKey] ?? null) ? $topicOverrides[$topicKey] : [];
+        if (json_encode($canonicalize($params)) !== json_encode($canonicalize($currentGuidance))) {
+            return false;
+        }
         $matchesCanonical = $current === $canonicalText || adaptiveTopicTextIsMinorEditOf($current, $canonicalText, $params);
         $matchesAccepted = $acceptedApplied && ($current === $acceptedText || adaptiveTopicTextIsMinorEditOf($current, $acceptedText, $params));
         $checkedAny = true;

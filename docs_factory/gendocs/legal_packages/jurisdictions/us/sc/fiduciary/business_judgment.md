@@ -1,0 +1,9 @@
+South Carolina protects directors who decide carefully, not casually. Under S.C. Code Ann. § 33-31-830, each director must act in good faith, with the care an ordinarily prudent person would use in a like position under similar circumstances, and in a manner the director reasonably believes serves the association's best interests. A director who meets that standard is not liable to the association, a member, or anyone else for action taken or not taken.{ifThenElse(incorporated, "", " Because we are not incorporated, we treat this standard as our best-practice benchmark.")}
+
+The standard rewards process, not outcome. Directors may rely on officers, employees, board committees, attorneys, accountants, and other professionals they reasonably believe are competent in the matter. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof fails early. A hallway decision leaves no record.
+
+Reliance has limits: a director who knows something that makes relying on a report unwarranted is not acting in good faith. As best practice, expect no protection for acts outside our authority, undisclosed conflicts of interest, disregard of our {docs_abbrev} or a statute, or inaction despite a known hazard.
+
+A claim that a director failed this standard must be filed within three years of the failure or two years after the harm was or should have been discovered, whichever comes first, unless the failure was fraudulently concealed.
+
+Our working rule: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on.

@@ -183,6 +183,7 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
     // acts is confusing either way, and gating on ratification hid every bundled Florida
     // citation because that entry is still awaiting review.
     $isParallel = count(declaredRegimes($jKey)) > 1;
+    $actKeys = array_map(static fn($r): string => (string)($r['key'] ?? ''), declaredRegimes($jKey));
 
     foreach ((array)($rules['sources'] ?? []) as $sourceIndex => $source) {
         if (!is_array($source)) continue;
@@ -198,6 +199,11 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
             (array)($source['topic_keys'] ?? [])
         );
         $matched = $citation === '' ? [] : matchDeclaredRegimes($jKey, $citation);
+        // An overlay (e.g. nonprofit corporation law) applies alongside whichever act governs, so
+        // it never makes a citation ambiguous between acts. Counting it did so for us/al's quorum
+        // source, which cites the HOA Act and the Nonprofit Corporation Law it imports.
+        $matchedActs = array_values(array_intersect($matched, $actKeys));
+        $reportsUnmatched = $citation !== '' && !$matched && extractCitedSectionTokens($citation);
 
         $add = static function (string $severity, string $code, string $topicKey, string $detail, string $repair, array $acts = []) use (&$findings, $citation, $url, $sourceIndex): void {
             $findings[] = [
@@ -351,14 +357,14 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
         // had no data behind it either. Nothing downstream selects sources by act in any case
         // (selection is by topic_keys), so a citation naming both acts is usually fuller
         // coverage than one naming a single act - the opposite of a fault.
-        if ($isParallel && count($matched) > 1) {
+        if ($isParallel && count($matchedActs) > 1) {
             $add(
                 'info',
                 'citation_spans_acts',
                 implode(', ', $topicKeys),
                 'This citation names sections from more than one of the state\'s acts. Where a subject is governed separately for each kind of association, citing both is usually the fuller answer rather than a mistake.',
                 'No action needed unless the cited sections actually conflict; if they do, record a separate source for each act.',
-                $matched
+                $matchedActs
             );
         }
 
@@ -367,7 +373,7 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
         // mismatches on 2026-09-20 were named bodies of guidance - CAI, UCIOA, general
         // nonprofit governance - being told they "may be the wrong body of law" for not
         // having a section number they were never going to have.
-        if ($citation !== '' && !$matched && extractCitedSectionTokens($citation)) {
+        if ($reportsUnmatched) {
             $add(
                 'review',
                 'citation_unmatched',
@@ -387,7 +393,10 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
             // search to establish a fact already on the page. What an unqualified search can
             // still leave behind is missing coverage of the OTHER act, which is reported per
             // topic below rather than per source.
-            if ($isParallel && trim((string)($entry['regime'] ?? '')) === '' && count($matched) !== 1) {
+            // A citation under no act at all is already reported as unmatched, with the same
+            // repair; saying it again here listed us/ak's AS 10.06 sources twice, with two buttons.
+            $actUnclear = count($matchedActs) > 1 || (!$matched && !$reportsUnmatched);
+            if ($isParallel && trim((string)($entry['regime'] ?? '')) === '' && $actUnclear) {
                 $add(
                     'review',
                     'act_not_recorded',

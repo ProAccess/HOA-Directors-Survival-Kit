@@ -128,8 +128,12 @@ function regimeEvidenceScanOpeningSections($client, string $jKey, array $node): 
         $excerpt = (string)(verifyCandidateContainsSection($url, '§ ' . $section)['excerpt'] ?? '');
         if ($excerpt === '') continue;
         $heading = mb_substr(trim((string)preg_replace('/\s+/', ' ', $excerpt)), 0, 140);
-        $read[] = ['section' => $section, 'url' => $url, 'excerpt' => $excerpt,
-            'scope' => (bool)preg_match('/\b(purpose\w*|scope|applicab\w*|application|coverage|creat\w*|establish\w*|submission|submit\w*)\b/i', $heading)];
+        $read[] = [
+            'section' => $section,
+            'url' => $url,
+            'excerpt' => $excerpt,
+            'scope' => (bool)preg_match('/\b(purpose\w*|scope|applicab\w*|application|coverage|creat\w*|establish\w*|submission|submit\w*)\b/i', $heading)
+        ];
     }
     if (!$read) {
         $out['notes'] = 'The act\'s opening sections could not be read through an official link pattern.';

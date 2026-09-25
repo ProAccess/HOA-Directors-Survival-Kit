@@ -1,9 +1,20 @@
 Volunteer service carries real protection, and understanding the conditions of that protection is part of the job.
 
-Alabama measures our directors against the nonprofit corporation standard of conduct: act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner reasonably believed to be in the association's best interests (Ala. Code §§ 10A-3-2.41, 10A-3-2.42). Directors may reasonably rely on financial statements, reports, and opinions prepared by officers, our manager, legal counsel, or accountants. {ifThen(hasText(assn_type, "Condo"), "Ala. Code § 35-8A-303 applies a comparable standard of care to our executive board. ")}A director who meets that standard is not liable merely because a decision later proves unpopular or turns out badly.
+Alabama's Volunteer Service Act (Ala. Code § 6-5-336) makes an unpaid director or officer immune from personal civil liability for an act or omission only if both of these are true:
 
-Alabama does not trade director immunity for a statutory insurance minimum, so our D&O coverage and indemnification rights come from our own policies and governing documents rather than from a statute.
+- The volunteer acted in good faith and within the scope of official functions and duties.
+- The harm was not caused by willful or wanton misconduct, meaning deliberate or reckless disregard of others' rights or safety.
 
-Exposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, letting insurance lapse, or enforcing selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.
+Two conditions deserve attention. First, the Act covers volunteers for nonprofit organizations and corporations that are tax-exempt under Internal Revenue Code § 501(c) or § 501(a). We should confirm our federal tax status with our accountant rather than assume the Act applies to us. Second, a "volunteer" serves without compensation other than reimbursement of actual expenses. Accepting pay can forfeit that status.
 
-Practical steps: confirm each year that our D&O policy is in force and understand its exclusions, since construction-defect, discrimination, and prior-acts claims are commonly excluded; review the indemnification provisions in our {ifThen(incorporated, "articles and ")}bylaws; disclose conflicts and recuse; document the basis for consequential decisions; and involve counsel before decisions involving litigation, employment, or major construction.
+The immunity protects individuals, not the association. Under subsection (e), proof of a volunteer's negligence establishes the association's own responsibility. Claims can still reach our budget and our insurance.
+
+Exposure rarely comes from an honest judgment call. It comes from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, ignoring a known safety hazard, letting insurance lapse, or enforcing selectively.
+
+Practical steps:
+
+- Confirm each year that our D&O and general liability policies are in force, and review their exclusions.
+- Review the indemnification provisions in our {ifThen(incorporated, "articles and ")}bylaws.
+- Disclose conflicts and recuse.
+- Document the basis for consequential decisions.
+- Involve counsel before decisions involving litigation, employment, or major construction.

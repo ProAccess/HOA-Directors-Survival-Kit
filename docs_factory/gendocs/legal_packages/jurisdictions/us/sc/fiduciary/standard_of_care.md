@@ -1,0 +1,5 @@
+South Carolina's Nonprofit Corporation Act (S.C. Code § 33-31-830) {ifThenElse(incorporated, "requires every director", "sets the standard for incorporated associations, and as a best practice we expect every director")}, including when serving on a committee, to act in good faith. Directors must also use the care an ordinarily prudent person in a like position would exercise under similar circumstances, and act in the way they reasonably believe serves the association's best interests.
+
+The standard is objective, so good intentions alone do not meet it. In practice, read materials before meetings, ask questions rather than defer to the most confident voice, understand our budget and reserves, and attend consistently.
+
+Expertise is not required. Directors may rely on officers, attorneys, accountants, other professionals, or other board committees they reasonably believe are competent. That reliance is not in good faith, however, if a director knows something that makes it unwarranted. Under the statute, a director who meets this standard is not liable for actions taken or not taken as a director.

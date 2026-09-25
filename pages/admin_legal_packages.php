@@ -4981,7 +4981,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
             }
 
-            return '<div style="text-align:right;line-height:1.25">' + lines.join('<br>') + '</div>';
+            return '<div style="text-align:left;line-height:1.25">' + lines.join('<br>') + '</div>';
         }
 
         function _resolveRunningSourceLabel(jKey, sourceIndex) {
@@ -5113,7 +5113,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 );
 
                 // Status text should read like a live progress report, not just a spinner.
-                status.innerHTML = progressDetail + '<div style="text-align:right;margin-top:6px">' + cancelBtn + '</div>';
+                status.innerHTML = progressDetail + '<div style="text-align:left;margin-top:6px">' + cancelBtn + '</div>';
 
                 if (mode === 'all') {
                     // There is no discrete "currently checking source N" step in
@@ -7346,7 +7346,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             nextBtn.disabled = (idx < 0 || idx >= (list.length - 1));
         }
 
-        function _showAdaptiveTopicNavigateConfirmDialog() {
+        function _showAdaptiveTopicNavigateConfirmDialog(title = 'Keep Changes Before Navigating?') {
             return new Promise(resolve => {
                 const modalId = 'lpAdaptiveTopicNavigateModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
                 const html =
@@ -7354,7 +7354,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<div class="modal-dialog modal-dialog-centered" role="document">' +
                     '<div class="modal-content">' +
                     '<div class="modal-header">' +
-                    '<h5 class="modal-title">Keep Changes Before Navigating?</h5>' +
+                    '<h5 class="modal-title">' + escapeHtml(title) + '</h5>' +
                     '<button type="button" class="close" data-dismiss="modal" aria-label="Close">' +
                     '<span aria-hidden="true">&times;</span></button></div>' +
                     '<div class="modal-body">' +
@@ -8519,11 +8519,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     ' <button type="button" class="btn btn-sm btn-outline-success py-0 px-1 ml-1" style="font-size:0.85em" onclick="_srcRestoreRejected(\'' + jKey + '\', ' + x.i + ')"><i class="fa fa-undo"></i> Restore</button>' +
                     '</div>').join('') +
                 '</div>') : '';
+            const repairSummary = String((_srcAccordionState[jKey] || {}).integrityRepairSummaryHtml || '');
+            const repairSummaryHtml = repairSummary ? '<div class="mt-2" style="font-size:0.85em">' + repairSummary + '</div>' : '';
             if (!groups.length && !deferredGroups.length) {
-                return '<div class="mt-2 text-success" style="font-size:0.85em"><strong>✓</strong> No problems found in the saved sources.</div>' + rejectedHtml;
+                return repairSummaryHtml + '<div class="mt-2 text-success" style="font-size:0.85em"><strong>✓</strong> No problems found in the saved sources.</div>' + rejectedHtml;
             }
 
-            let out = '<div class="mt-2" style="font-size:0.85em">';
+            let out = repairSummaryHtml + '<div class="mt-2" style="font-size:0.85em">';
             // Informational groups are not problems and must not be counted as such - doing so
             // reported "3 kinds of problem" for a state whose only real issues were two.
             // A law change is excluded for a different reason: the statute moving is the watch
@@ -8789,7 +8791,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         });
                     }
                 }
-                _srcRenderRepairSummary(status, jKey, {
+                // Held in state and drawn at the top of the report: the refresh below removes this
+                // group's own status line, which erased the summary and repainted the stale report.
+                state.integrityRepairSummaryHtml = _srcRepairSummaryHtml({
                     replaced: replaced,
                     unchanged: unchanged,
                     rejected: rejectedCount,
@@ -8800,6 +8804,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     seconds: Math.round((Date.now() - startedAt) / 1000),
                 });
                 if (replaced || rejectedCount) await _loadJurisdictionSources(jKey);
+                state.integrityRepairRunning = false;
+                await _runSourceIntegrityCheck(jKey, true);
+                // The check repaints only its own pane; the health badge beside the button needs the full redraw.
+                _renderJurisdictionBody(jKey);
             } finally {
                 state.integrityRepairRunning = false;
                 if (btn) btn.disabled = false;
@@ -8849,9 +8857,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
          * outcome rather than left to look like a failure. The per-subject reasons are grouped
          * because they repeat: twenty subjects usually share one explanation.
          */
-        function _srcRenderRepairSummary(status, jKey, s) {
-            if (!status) return;
-
+        function _srcRepairSummaryHtml(s) {
             const tone = s.replaced ? 'alert-success' : (s.rejected ? 'alert-warning' : 'alert-secondary');
             const parts = [s.replaced + ' replaced', s.unchanged + ' left as they were'];
             if (s.rejected) parts.push(s.rejected + ' source(s) rejected as unvalidated');
@@ -8875,7 +8881,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // told that will keep paying for the same run. The finding belongs to the ORIGINAL
             // record, which a repair deliberately leaves in place; a newly added source carries
             // its act, but the older one still does not, so it keeps reporting.
-            if (s.code === 'act_not_recorded') {
+            if (s.code === 'act_not_recorded' && !s.rejected) {
                 body += '<div class="mt-2" style="font-size:0.95em"><strong>Expect this count to stay the same.</strong> ' +
                     'It counts the original records, which are kept on file rather than replaced. ' +
                     'Any source added above is recorded against its act; the earlier record still is not, and it keeps reporting until someone reviews or rejects it. ' +
@@ -8907,11 +8913,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</div></div>';
             }
 
-            body += '<div class="mt-2"><a href="#" onclick="_runSourceIntegrityCheck(\'' + jKey + '\');return false;">Check saved sources again</a></div>' +
+            body += '<div class="mt-2 text-muted" style="font-size:0.95em">The report below has been refreshed to reflect this repair.</div>' +
                 '</div>';
-
-            status.className = 'd-block mt-2';
-            status.innerHTML = body;
+            return body;
         }
 
         // Free first, paid only on a second press. Re-reading the proof already on file costs
@@ -9009,12 +9013,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        async function _runSourceIntegrityCheck(jKey) {
+        async function _runSourceIntegrityCheck(jKey, keepRepairSummary = false) {
             const layer = document.getElementById('sourcesLayer').value;
             const safeId = _safeId(jKey);
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             if (state.integrityRunning) return;
             state.integrityRunning = true;
+            if (!keepRepairSummary) delete state.integrityRepairSummaryHtml;
 
             const btn = document.getElementById('integrity-check-' + safeId);
             const pane = document.getElementById('integrity-result-' + safeId);
@@ -10073,6 +10078,29 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const backdrops = document.querySelectorAll('.modal-backdrop');
             const last = backdrops[backdrops.length - 1];
             if (last) last.style.zIndex = '1055';
+        });
+
+        // Done, the close button, Escape and a backdrop click all used to discard edits silently, so a
+        // length limit typed but never saved was simply absent from the next generation run.
+        let _cepCloseConfirmed = false;
+        $('#adaptiveTopicParamsModal').on('hide.bs.modal', function(e) {
+            if (e.target !== this) return;
+            if (_cepCloseConfirmed) {
+                _cepCloseConfirmed = false;
+                return;
+            }
+            if (!_activeAdaptiveTopicParamsEditor || !(_adaptiveTopicParamsChanged() || _topicCategoryDescriptionsChanged())) return;
+            e.preventDefault();
+            const modalEl = this;
+            _showAdaptiveTopicNavigateConfirmDialog('Keep Changes Before Closing?').then(async choice => {
+                if (choice === 'cancel') return;
+                if (choice === 'save') {
+                    await _saveAdaptiveTopicParamsFromDialog();
+                    if (_adaptiveTopicParamsChanged() || _topicCategoryDescriptionsChanged()) return;
+                }
+                _cepCloseConfirmed = true;
+                $(modalEl).modal('hide');
+            });
         });
 
         $('#adaptiveTopicParamsModal').on('hidden.bs.modal', function() {

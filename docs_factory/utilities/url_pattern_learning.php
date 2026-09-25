@@ -162,8 +162,10 @@ function urlPatternProve(array $entry, array $tests, ?callable $contains = null,
     if ($allWide) {
         foreach ($built as $i => $b) {
             $listing = sourceParseChapterIndexSections($read((string)preg_replace('/#.*$/', '', $b['url'])), sourceSectionChapter($b['section']), false);
-            if (sourceSectionExistenceInIndex($listing, $b['section']) !== 'exists'
-                || ($i === 0 && sourceSectionExistenceInIndex($listing, $fake) !== 'absent')) {
+            if (
+                sourceSectionExistenceInIndex($listing, $b['section']) !== 'exists'
+                || ($i === 0 && sourceSectionExistenceInIndex($listing, $fake) !== 'absent')
+            ) {
                 $allWide = false;
                 break;
             }
@@ -177,8 +179,10 @@ function urlPatternProve(array $entry, array $tests, ?callable $contains = null,
         foreach ($built as $i => $b) {
             $indexUrl = sourceRenderChapterIndexTemplate($indexTemplate, $b['section']);
             $listing = $indexUrl === '' ? [] : sourceParseChapterIndexSections($read($indexUrl), sourceSectionChapter($b['section']), false);
-            if (sourceSectionExistenceInIndex($listing, $b['section']) !== 'exists'
-                || ($i === 0 && sourceSectionExistenceInIndex($listing, $fake) !== 'absent')) {
+            if (
+                sourceSectionExistenceInIndex($listing, $b['section']) !== 'exists'
+                || ($i === 0 && sourceSectionExistenceInIndex($listing, $fake) !== 'absent')
+            ) {
                 $indexOk = false;
                 $result['reasons'][] = 'The chapter index did not list ' . $b['section'] . ', so it is not used.';
                 break;
@@ -371,7 +375,7 @@ function urlPatternEnsure($client, string $jKey, string $layer, bool $apply, boo
         if ($learnedPassed) {
             $normalize = static fn(string $u): string => strtolower(rtrim(trim($u), '/'));
             $examples = array_values(array_filter($training, static fn(array $p): bool =>
-                $normalize(sourceRenderOfficialUrlTemplate((string)$entry['template'], (string)$p['citation'])) === $normalize((string)$p['url'])));
+            $normalize(sourceRenderOfficialUrlTemplate((string)$entry['template'], (string)$p['citation'])) === $normalize((string)$p['url'])));
         }
         $ai = urlPatternProposeWithAi($client, $jKey, $label, $examples ?: $training, $host, $learnedPassed ? (string)$entry['template'] : '');
         $aiUsed = true;

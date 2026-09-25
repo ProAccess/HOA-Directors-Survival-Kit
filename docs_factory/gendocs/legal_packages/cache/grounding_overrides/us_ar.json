@@ -1,7 +1,7 @@
 {
     "assessments/special_assessment_procedures": {
         "sources_signature": "68984d8b97d94634c4cc689c0a6d9b62a91161ee6b697f9036526f451056c3c7",
-        "approved_at": "2026-09-23T16:11:28-07:00",
+        "approved_at": "2026-09-24T19:42:12-07:00",
         "approved_by": {
             "uid": 1,
             "email": "georgemarkle@icloud.com",
@@ -11,7 +11,7 @@
     },
     "disclosures/general_disclosures": {
         "sources_signature": "e346fcf362b43376c4399ef7d1c853fdcea7e39bc55584724408d16a92327afd",
-        "approved_at": "2026-09-23T16:11:58-07:00",
+        "approved_at": "2026-09-24T19:42:18-07:00",
         "approved_by": {
             "uid": 1,
             "email": "georgemarkle@icloud.com",

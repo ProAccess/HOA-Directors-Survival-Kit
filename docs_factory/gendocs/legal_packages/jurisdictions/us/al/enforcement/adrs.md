@@ -1,16 +1,25 @@
-Alternative dispute resolution (ADR) means resolving a dispute with the help of a neutral third party rather than through a lawsuit — most often *mediation* (a neutral helps the parties negotiate their own settlement) or *arbitration* (a neutral hears the dispute and issues a decision that may be binding or non-binding).
+Alternative dispute resolution (ADR) means resolving a dispute with the help of a neutral third party instead of a lawsuit. The two most common forms are *mediation*, where a neutral helps the parties negotiate their own settlement, and *arbitration*, where a neutral hears the dispute and issues a decision that may be binding or non-binding.
 
-**Where our obligation comes from.** Unlike some states, Alabama does not impose a general statutory "request for resolution" or pre-suit mediation program on community associations, and neither the Alabama Homeowners' Association Act (Ala. Code §§ 35-20-1 to 35-20-17), the Alabama Uniform Condominium Act (Ala. Code § 35-8A-101 et seq.), nor the Alabama Nonprofit Corporation Act (Ala. Code § 10A-3-1.01 et seq.) prescribes ADR notice language for us to send. Our ADR duties at {assn_name} therefore come primarily from our own recorded governing documents. Before filing or responding to any suit, read the dispute-resolution provisions of our declaration and bylaws and confirm current requirements with counsel — a mediation or arbitration clause in the declaration is ordinarily enforceable, and bypassing it can stall or defeat a case.
+Where our obligation comes from. The Alabama statutes that govern us do not create a general pre-suit mediation or "request for resolution" program for community associations. They also prescribe no ADR notice language for us to send. This includes the Alabama Homeowners' Association Act (Ala. Code § 35-20-1 et seq.), the Alabama Uniform Condominium Act of 1991 (Ala. Code § 35-8A-101 et seq.), and the Alabama Nonprofit Corporation Law.
 
-**Start internally.** Most disagreements should first run through our internal dispute resolution process — a written complaint, a documented board or committee review, and a written response to the owner. ADR is the next step when that internal process does not resolve the matter.
+Any ADR requirements at {assn_name} therefore come from our own recorded declaration, bylaws, and contracts. Before filing or answering any lawsuit, the board should:
 
-**Deciding to mediate, arbitrate, or litigate is a board decision.** {ifThenElse(hasText(assn_type, "Condominium"), "Our executive board must exercise the standard of care required by Ala. Code § 35-8A-303, and directors of an Alabama nonprofit corporation are also held to the standards in Ala. Code §§ 10A-3-2.41 and 10A-3-2.42", "Directors are held to the standards of conduct in Ala. Code §§ 10A-3-2.41 and 10A-3-2.42")} — acting in good faith, with the care an ordinarily prudent person would use in similar circumstances, and in a manner reasonably believed to be in the association's best interests. Record in the minutes the comparison of likely cost, recovery, and community impact that supports the choice.
+- review the dispute-resolution provisions in those documents, and
+- ask counsel to confirm what steps must come first.
 
-**Practical guidance for ADR sessions:**
+Skipping a required mediation or arbitration step can delay or complicate a case.
 
-- Send the association's representative with pre-approved settlement authority within a defined range; a representative who cannot say yes wastes everyone's time.
-- Keep mediation communications confidential and route them through counsel or the mediator, not through community channels.
-- Agree in advance, in writing, on how the neutral's fees are shared.
-- Reduce any settlement to a signed written agreement; it is then enforceable as a contract. A binding arbitration award must be confirmed by a court to be enforced as a judgment.
+Start internally. Most disagreements should first go through our internal dispute resolution process. ADR is the next step when that process does not resolve the matter.
 
-Delinquent-assessment matters are normally handled under our collection policy and the lien and collection remedies available to us, rather than through ADR, unless our governing documents direct otherwise.
+Choosing to mediate, arbitrate, or litigate is a board decision. {ifThenElse(hasText(assn_type, "Condominium"), "Under Ala. Code § 35-8A-303(a), board members elected by the owners must exercise ordinary and reasonable care, and any members appointed by the declarant must exercise the care required of fiduciaries. If we are organized as a nonprofit corporation, Ala. Code § 10A-3A-8.30 also requires directors to act in good faith, in a manner they reasonably believe is in the association's best interests, and with the care a person in a like position would reasonably believe appropriate under similar circumstances.", "Under Ala. Code § 10A-3A-8.30, directors must act in good faith, in a manner they reasonably believe is in the association's best interests, and with the care a person in a like position would reasonably believe appropriate under similar circumstances.")}
+
+That same section lets directors rely on the advice of legal counsel within counsel's expertise. Record in the minutes the comparison of likely cost, likely recovery, and community impact that supports the board's choice.
+
+Practical guidance for ADR sessions:
+
+- Send an association representative with pre-approved settlement authority within a defined range. A representative who cannot say yes wastes everyone's time.
+- Keep mediation communications confidential. Route them through counsel or the mediator, not through community channels.
+- Agree in writing, before the session, on how the neutral's fees will be shared.
+- Put any settlement in a signed written agreement. Ask counsel what steps are needed to enforce it or to enforce an arbitration award.
+
+Delinquent assessments usually follow our collection policy and statutory lien remedies rather than ADR, unless our governing documents say otherwise. {ifThenElse(hasText(assn_type, "Condominium"), "Under Ala. Code § 35-8A-315(g), assessments are the personal obligation of the unit owner. Under § 35-8A-315(b), past-due assessments bear interest at the rate we set, not to exceed 18 percent per year.", "Under Ala. Code § 35-20-12, we must give at least 30 days' written notice by certified mail before recording a statement of lien, and we must record the statement within 12 months after the assessment becomes due. Under § 35-20-11(c), penalties are treated as assessments for lien purposes.")}

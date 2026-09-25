@@ -95,7 +95,7 @@ function regimeEvidenceSearchOwed(array $entry): array
             if (!empty($attempt['attempted_on']) && (int)($attempt['version'] ?? 1) >= REGIME_EVIDENCE_SEARCH_VERSION) continue;
             // A record with no page or no quote proves nothing, as us/ak's UCIOA entry showed.
             $usable = array_filter((array)($node['evidence'] ?? []), static fn($r): bool =>
-                is_array($r) && trim((string)($r['url'] ?? '')) !== '' && trim((string)($r['quote'] ?? '')) !== '');
+            is_array($r) && trim((string)($r['url'] ?? '')) !== '' && trim((string)($r['quote'] ?? '')) !== '');
             if ($usable) continue;
             $owed[] = ['bucket' => $bucket, 'index' => (int)$index, 'node' => $node];
         }
