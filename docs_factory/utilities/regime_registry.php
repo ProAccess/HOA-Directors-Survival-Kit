@@ -77,6 +77,32 @@ function declaredRegimes(string $jKey): array
     return is_array($entry['regimes'] ?? null) ? $entry['regimes'] : [];
 }
 
+/** Raised when the targeted search improves, so acts it could not settle are searched again. */
+const REGIME_EVIDENCE_SEARCH_VERSION = 3;
+
+/**
+ * Declared acts and overlays with no evidence whose targeted search has not been tried yet.
+ *
+ * @return array<int,array{bucket:string,index:int,node:array}>
+ */
+function regimeEvidenceSearchOwed(array $entry): array
+{
+    $owed = [];
+    foreach (['regimes', 'overlays'] as $bucket) {
+        foreach ((array)($entry[$bucket] ?? []) as $index => $node) {
+            if (!is_array($node)) continue;
+            $attempt = (array)($node['evidence_search'] ?? []);
+            if (!empty($attempt['attempted_on']) && (int)($attempt['version'] ?? 1) >= REGIME_EVIDENCE_SEARCH_VERSION) continue;
+            // A record with no page or no quote proves nothing, as us/ak's UCIOA entry showed.
+            $usable = array_filter((array)($node['evidence'] ?? []), static fn($r): bool =>
+                is_array($r) && trim((string)($r['url'] ?? '')) !== '' && trim((string)($r['quote'] ?? '')) !== '');
+            if ($usable) continue;
+            $owed[] = ['bucket' => $bucket, 'index' => (int)$index, 'node' => $node];
+        }
+    }
+    return $owed;
+}
+
 /**
  * Every declared regime a citation touches.
  *

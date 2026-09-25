@@ -280,6 +280,17 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
             );
         }
 
+        $missingSections = array_values(array_filter(array_map('strval', (array)($source['nonexistent_sections'] ?? []))));
+        if ($missingSections) {
+            $add(
+                'review',
+                'cited_section_not_in_code',
+                implode(', ', $topicKeys),
+                'This citation is chiefly about a section the official code does not contain (' . implode(', ', $missingSections) . '): its page is gone and the state\'s official chapter index does not list it. It could not be removed automatically because the citation rests on it.',
+                'Search again for this subject; the current source is kept unless a verified replacement is found.'
+            );
+        }
+
         // A source listing several pages reports one verdict, so a working primary hides a
         // dead alternate until the day the primary fails and the alternate is relied on.
         if ($linkStatus === 'ok') {
@@ -641,7 +652,8 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
     // Such findings are moved out of the counted, headline "problems" list below into
     // a separate, quieter bucket that still shows the citation but does not claim
     // urgency the app cannot back up.
-    $actsExhausted = !$canRepair && !empty(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? '');
+    $actsExhausted = !$canRepair && !empty(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? '')
+        && !regimeEvidenceSearchOwed((array)(loadRegimeRegistry()[$jKey] ?? []));
 
     // Settling which act a source belongs to needs a search aimed at one act, and a state whose
     // acts cannot be searched one at a time would only repeat the search that left it unsettled.
@@ -751,7 +763,7 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
         // untried option immediately after that exact search already ran and failed -
         // measured on us/al, where a search from earlier the same day is still on
         // record but the panel gave no sign of it.
-        'acts_last_search' => $canRepair ? null : (string)(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? ''),
+        'acts_last_search' => ($canRepair || !$actsExhausted) ? null : (string)(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? ''),
         'groups' => array_values(array_map($withSourceCount, $groups)),
         'deferred_groups' => array_values(array_map($withSourceCount, $deferredGroups)),
     ];
@@ -771,7 +783,7 @@ function sourceIntegritySeverityLabel(string $severity): string
 /** Defects a fresh search can fix. The rest need a person, and saying so is the honest answer. */
 function sourceIntegrityRepairableCodes(): array
 {
-    return ['uncodified_url', 'insecure_url', 'act_not_recorded', 'citation_unmatched'];
+    return ['uncodified_url', 'insecure_url', 'act_not_recorded', 'citation_unmatched', 'cited_section_not_in_code'];
 }
 
 /**
@@ -800,7 +812,7 @@ function sourceIntegrityFreeRepairableCodes(): array
  */
 function sourceIntegrityCitationLevelCodes(): array
 {
-    return ['uncodified_url', 'insecure_url', 'citation_unmatched'];
+    return ['uncodified_url', 'insecure_url', 'citation_unmatched', 'cited_section_not_in_code'];
 }
 
 /**

@@ -241,7 +241,9 @@ The reasons listed underneath say which of three situations applies to each act,
 
 Only the first means the act itself is unknown. Note that a passage failing to verify does **not** automatically mean a website is at fault — it may equally mean the law changed, which is precisely the kind of thing this check exists to catch.
 
-If a search has already been run and still could not confirm the acts, the panel says so plainly and does not invite you to spend money running the identical search again. At that point there is no further button to click — the honest state is that automated methods have been exhausted for now, and the affected findings sit in the "not actionable right now" section described above rather than in the active problem list.
+When the proof on file is not enough, the panel offers a paid search. It looks for each act that is still missing its passage by that act's own name, reading the act's opening sections first, which costs almost nothing, and searching official sources only if that fails. Every passage it finds is checked against the official page before it counts. If an act is still missing its passage afterward, the panel names it.
+
+Once a search has already looked for every act and still could not confirm them, the panel says so plainly and does not invite you to spend money running the identical search again. At that point there is no further button to click; automated methods have been exhausted for now, and the affected findings sit in the "not actionable right now" section described above rather than in the active problem list. If the app later gains a better way to search, it offers the search again by itself.
 
 ### When A Recommendation Will Not Accept
 

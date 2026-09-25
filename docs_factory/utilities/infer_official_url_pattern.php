@@ -24,14 +24,25 @@
  *   php docs_factory/utilities/infer_official_url_pattern.php
  *   php docs_factory/utilities/infer_official_url_pattern.php --jurisdictions=us/tx
  *   php docs_factory/utilities/infer_official_url_pattern.php --apply
+ *   php docs_factory/utilities/infer_official_url_pattern.php --ai [--apply]
+ *   php docs_factory/utilities/infer_official_url_pattern.php --jurisdictions=us/fl --ai --apply --force
+ *
+ * Learning and proof live in url_pattern_learning.php, shared with the source search, which
+ * runs the same step automatically. --ai allows one paid AI call per jurisdiction when the
+ * free learner cannot produce a proven pattern; like the bootstrap, a dry run still spends.
+ * --force repeats an attempt already recorded, for use after the learning itself changes.
  */
 
-require_once __DIR__ . '/legal_maint.php';
+require_once __DIR__ . '/url_pattern_learning.php';
 
 $apply = false;
+$allowAi = false;
+$force = false;
 $only = [];
 foreach (array_slice($argv, 1) as $arg) {
     if ($arg === '--apply') $apply = true;
+    elseif ($arg === '--ai') $allowAi = true;
+    elseif ($arg === '--force') $force = true;
     elseif (str_starts_with($arg, '--jurisdictions=')) {
         $only = array_values(array_filter(array_map('trim', explode(',', substr($arg, 16)))));
     }
@@ -39,9 +50,6 @@ foreach (array_slice($argv, 1) as $arg) {
 
 $layer = 'system';
 $base = systemBase();
-$timeout = sourceValidationPolicy()['fetch_timeout_secs'];
-$existingPatterns = loadSourceInferredUrlPatterns();
-$handBuilt = sourceOfficialUrlBuilders();
 
 $keys = $only;
 if (empty($keys)) {
@@ -52,113 +60,37 @@ if (empty($keys)) {
     sort($keys);
 }
 
-$learned = 0;
-$needed = 0;
-
-foreach ($keys as $jKey) {
-    $rules = loadRulesJson($jKey, $layer);
-    $sources = (array)($rules['sources'] ?? []);
-    if (empty($sources)) continue;
-
-    // Gated jurisdictions are on a mirror because their official host cannot be verified.
-    // Reporting them as "needing a pattern" every run would be a standing chore for a
-    // decision already made.
-    if (jurisdictionAuthorityPreference($jKey, $rules) === 'secondary_only') continue;
-
-    $mirrors = [];
-    $officialPairs = [];
-    foreach ($sources as $i => $source) {
-        if (!is_array($source)) continue;
-        $citation = trim((string)($source['citation'] ?? ''));
-        $urls = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))));
-        if ($citation === '' || empty($urls)) continue;
-
-        $official = '';
-        foreach ($urls as $url) {
-            if (sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($url, PHP_URL_HOST) ?: ''))) {
-                $official = $url;
-                break;
-            }
-        }
-        if ($official !== '') $officialPairs[$i] = ['citation' => $citation, 'url' => $official];
-        else $mirrors[$i] = $citation;
+$client = null;
+if ($allowAi) {
+    global $ai_discovery_model;
+    $client = makeConfiguredAiClient($ai_discovery_model ?? null, (int)sourceDiscoveryPolicy()['web_search_timeout_secs']);
+    if (!$client->isConfigured()) {
+        fwrite(STDERR, "--ai needs a configured AI service.\n");
+        exit(1);
     }
-
-    if (empty($mirrors)) continue;
-    if (isset($handBuilt[$jKey])) continue;
-
-    $needed++;
-    printf("\n%s — %d source(s) with no official URL, no pattern on file\n", $jKey, count($mirrors));
-
-    if (isset($existingPatterns[$jKey])) {
-        printf("  pattern already inferred: %s\n", (string)$existingPatterns[$jKey]['template']);
-        continue;
-    }
-    if (count($officialPairs) < 3) {
-        // Two examples can agree by coincidence; that is not a pattern, it is a pair.
-        printf("  cannot infer: only %d official link(s) on file. Needs research — see jurisdiction_recon.php\n", count($officialPairs));
-        continue;
-    }
-
-    // Hold one pair out of the inference so the check is against a link the template has
-    // never seen. Validating on an input is how a learner grades its own homework.
-    $heldOutIndex = array_key_last($officialPairs);
-    $heldOut = $officialPairs[$heldOutIndex];
-    $training = $officialPairs;
-    unset($training[$heldOutIndex]);
-
-    $inferred = sourceInferUrlTemplateFromPairs(array_values($training));
-    if ($inferred['template'] === '') {
-        printf("  cannot infer: no consistent pattern across %d official link(s)\n", count($training));
-        continue;
-    }
-
-    printf("  template : %s\n", $inferred['template']);
-    printf("  support  : %d of %d official link(s)\n", $inferred['support'], count($training));
-
-    $rebuilt = sourceRenderOfficialUrlTemplate($inferred['template'], $heldOut['citation']);
-    if ($rebuilt === '') {
-        printf("  REJECTED: template could not be filled for the held-out citation\n");
-        continue;
-    }
-
-    $check = verifyCandidateContainsSection($rebuilt, $heldOut['citation'], $timeout);
-    if (empty($check['contains'])) {
-        printf("  REJECTED: held-out check failed (%s)\n    %s\n", substr((string)$check['reason'], 0, 60), $rebuilt);
-        continue;
-    }
-
-    printf("  VERIFIED against held-out %s -> %s\n", $heldOut['citation'], $rebuilt);
-    $learned++;
-
-    if (!$apply) continue;
-
-    $existingPatterns[$jKey] = [
-        'template' => $inferred['template'],
-        'support' => $inferred['support'],
-        'inferred_at' => date('c'),
-        'method' => 'inferred_from_stored_official_urls',
-        'human_confirmed' => false,
-        'verified_against' => [
-            'source_index' => $heldOutIndex,
-            'citation' => $heldOut['citation'],
-            'url' => $rebuilt,
-        ],
-    ];
-    saveSourceInferredUrlPatterns($existingPatterns);
-    appendAuditLog('inferOfficialUrlPattern', [
-        'jurisdiction' => $jKey,
-        'template' => $inferred['template'],
-        'support' => $inferred['support'],
-    ]);
 }
 
-printf(
-    "\n%s: %d pattern(s) learned | %d jurisdiction(s) needing one\n",
-    $apply ? 'Recorded' : 'Would record (dry run - pass --apply to write)',
-    $learned,
-    $needed
-);
-if ($learned > 0) {
+$counts = [];
+foreach ($keys as $jKey) {
+    $rules = loadRulesJson($jKey, $layer);
+    if (empty($rules['sources'])) continue;
+
+    // The watcher: sources resting only on a mirror are invisible unless something says so.
+    $mirrors = 0;
+    foreach ((array)$rules['sources'] as $source) {
+        $urls = array_filter(array_map('trim', explode('|', (string)($source['url'] ?? ''))));
+        if ($urls && !array_filter($urls, static fn(string $u): bool => sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($u, PHP_URL_HOST) ?: '')))) $mirrors++;
+    }
+
+    $r = urlPatternEnsure($client, $jKey, $layer, $apply, $allowAi, $force);
+    $counts[$r['status']] = ($counts[$r['status']] ?? 0) + 1;
+    printf("\n%s — %s%s\n  %s\n", $jKey, strtoupper($r['status']), $mirrors ? " ({$mirrors} source(s) on a mirror only)" : '', $r['detail']);
+    if (!empty($r['entry']['template'])) printf("  template : %s\n", $r['entry']['template']);
+    if (!empty($r['entry']['index_template'])) printf("  index    : %s\n", $r['entry']['index_template']);
+}
+
+ksort($counts);
+printf("\n%s: %s\n", $apply ? 'Recorded' : 'Dry run, nothing written (pass --apply)', json_encode($counts));
+if (!empty($counts['passed'])) {
     printf("Follow with: php docs_factory/utilities/repoint_to_official.php%s\n", $apply ? ' --apply' : '');
 }

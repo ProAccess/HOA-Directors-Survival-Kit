@@ -1061,9 +1061,9 @@ It then answers the question rather than only asking it. **The pattern rarely ne
 
 | jurisdiction | learned template | support |
 |---|---|---|
-| us/ca | `...?lawCode={code}&sectionNum={section}.` | 18 |
+| us/ca | `...?lawCode=[code]&sectionNum=[section].` | 18 |
 | us/co | `...crs2024-title-{head_padded}.pdf` | 7 |
-| us/nv | `...NRS-{chapter}.html#NRS{chapter}Sec{tail_squashed}` | 12 |
+| us/nv | `...NRS-[chapter].html#NRS[chapter]Sec[tail_squashed]` | 12 |
 
 Three details in `sourceCitationUrlTokens()` carry that result and should not be simplified away. `{code}` exists because California keys the code into the query — without it a Corporations Code cite would be rebuilt as `CIV` and resolve to a real but **wrong** section. `{head_padded}` exists because Colorado files title 7 as `07`, and a learner that treated "38" and "07" as different shapes would report no consistent pattern and send someone to research one that was already on file. And values shorter than two characters are never substituted, because rewriting every stray `7` in a path corrupts the template silently.
 
@@ -1135,6 +1135,65 @@ Some states publish their code where no fetch can read the statute: a portal she
 The outcome is recorded in `rules.json` under `source_discovery.publisher_probe` either way, by `sourceDiscoveryRecordPublisherProbe()`. A success also writes the gate the state needs (`authority_preference: secondary_only`, `search_domains`, `learned: true`), which is the diagnosis that previously had to be made by hand for Colorado and Texas. A failure is recorded as settled, and `sourceDiscoveryPublisherProbeAllowed()` never offers it again, so no later run pays twice for the same answer. Georgia and Arkansas are recorded failures.
 
 Request pacing was examined at the same time and is not a bottleneck. At `host_pacing_secs` 0.4, pacing accounted for 0 to 14 percent of screening time, because a fetch averages about 0.8 seconds and the pacing window has usually elapsed by the time the next request is ready. The whole estate screens in two to three minutes. Cross-host parallel fetching was considered and declined: it would save about two minutes, would break the per-source progress, Pause and Stop that screening provides, and would require rebuilding `throttleHostRequest()`'s one-request-per-host guarantee.
+
+### 12.20 A Citation Can Name A Section That Does Not Exist
+
+Containment passes when **any** cited section is on the page (11.6), so a citation can be admitted while also naming a section the code does not contain. North Carolina's planned-community sources cited § 47F-4-109 and § 47F-3-107.2; chapter 47F has no Article 4, and its index goes from 107.1 straight to 108. Both appear to be condominium-act numbers (§ 47C-4-109 is real) carried across to the parallel act.
+
+Removing a section from a citation edits the law a source states, so it requires two independent signals, because a missing page alone is also what an outage, a site redesign, or a renumbering looks like:
+
+1. **The pattern is proven.** The section's own page, built by the jurisdiction's URL builder, returned HTTP 404 while another page on the same host screened `ok`.
+2. **The official index agrees.** `sourceCitedSectionExistence()` reads the chapter index from `sourceOfficialChapterIndexBuilders()`, and the index omits the section or marks it repealed or reserved. An index yielding fewer than five sections is not trusted and reports `unknown`, which never counts as absence.
+
+`sourceCorrectNonexistentCitedSections()` runs inside `applySourceLinkVerdict()`, so every screening path applies it. It removes only a **secondary** section, records the original citation in `citation_corrections` with the reason, and writes a `sourceCitationCorrected` audit entry. The section a citation rests on is never removed; it is recorded in `nonexistent_sections` and reported as `cited_section_not_in_code`, a citation-level code offered for repair and rejected if no replacement verifies.
+
+The same check runs at admission in `discoverSourceForTopic()`: a nonexistent secondary section is dropped before the source is saved, and a candidate whose primary section does not exist is refused.
+
+Where a jurisdiction has no index builder, the check reads the page its hand-written URL builder produces, when that page is the whole chapter (`sourceOfficialUrlIsChapterWide()`): Nevada's chapter HTML lists 274 sections of chapter 116 and Colorado's title PDF 1,268 of title 38. Reading such a page completely stands in for the 404, since the page is the same for every section. Two rules keep it safe:
+
+* **"Repealed" is ignored on full text.** Statute prose mentions repeal in ordinary sentences, so only a real index may mark a section repealed.
+* **A learned pattern is read as an index only once proven.** A learned template can name a page narrower than the chapter. Connecticut's, resting on one link of 22, hard-coded chapter 828 of title 47, which would have made every other 47-series section absent. Section 12.21 sets out the proof a learned or AI-proposed pattern must pass first, and the range guard that applies to it afterwards.
+
+Texas's chapter page is served empty and its text arrives through a separate fetcher, so it yields no sections and reports `unknown`. Hand-written indexes and builders protect North Carolina, Nevada and Colorado; proven patterns add Florida (chapter index) and Oregon (whole-chapter page, on the chapter it was proven on). Elsewhere existence is `unknown` and nothing is removed.
+
+### 12.21 Official Link Patterns Are Learned, Then Proven, Before Anything Relies On Them
+
+A link pattern does two jobs. Discovery uses it to try the official page first, where a wrong pattern only wastes a fetch. Existence checks (12.20) use it to decide that a cited section is not in the code, where a wrong pattern would edit a citation. The second job is why the proof is strict. The earlier single held-out test passed Oregon's `ors0[chapter]`, correct for chapter 94 and wrong for chapter 100, and Connecticut's one-link pattern. (Placeholders are written in square brackets here; in the patterns themselves they are braces.)
+
+Everything lives in [url_pattern_learning.php](../../utilities/url_pattern_learning.php). `urlPatternEnsure()` runs automatically at the end of every source search for each searched state, and [infer_official_url_pattern.php](../../utilities/infer_official_url_pattern.php) runs the same function from the command line. A state with a hand-written builder is skipped.
+
+**Proposal.** The free learner comes first. It learns separately for each official host, because Florida's links split evenly between `leg.state.fl.us`, whose paths carry a hundreds folder, and `flsenate.gov`, which does not. Among the shapes it sees, it keeps the one that rebuilds the most stored links exactly, not the most common one, and `[chapter_padded3]` exists for Oregon's zero-padded chapters. Only if the learner cannot produce a pattern usable for existence checks is one AI call made. When the learner's pattern already passed, the AI is given that pattern and only the examples it rebuilds, and asked for the chapter index alone, since Florida's mixed edition years otherwise made a proven pattern look inconsistent.
+
+**Proof** (`urlPatternProve()`, page fetches only):
+
+1. The pattern must build a page displaying the section for unseen citations, one held out from every chapter the state's links span.
+2. A made-up section in a real chapter must not display, which catches sites that echo any address.
+3. A whole-chapter page must list the tested sections and not the made-up one.
+4. A proposed chapter index must do the same.
+
+**Use.** `sourcePatternExistenceMode()` trusts only a passed proof, and only for chapters it was proven on unless it held across two or more. On a learned page or index, a section outside the span of listed sections is `unknown`, never `absent` (`sourceSectionWithinListedRange()`), and "repealed" is ignored because such a page may be full statute text. Only a hand-written index may mark a section repealed.
+
+**Recording.** Each attempt is saved in `official_url_patterns.json` with its proof and the number of official links it saw, and is repeated only when that number grows. A free-only attempt that fell short is still retried once with AI allowed. `--force` repeats an attempt after the learning itself changes; that is a developer step, not an operator one.
+
+First results, 2026-09-24: Florida gained a proven index (`/Chapter[chapter]/All`) after the AI found it; Oregon, Alabama and Alaska gained proven patterns; the proof rejected Michigan's existing learned pattern, which failed on § 559.512. Virginia, Washington, Arizona, Connecticut and Utah produced no pattern that passed. A read-only pass over all 164 cited sections in Florida and Oregon found none missing from the code.
+
+### 12.22 A Declared Act Missing Evidence Gets Its Own Search
+
+The bootstrap asks about association types, so it never looks for an act declared for another reason. North Carolina's Unit Ownership Act, the older condominium act, had no evidence for exactly that reason, which blocked confirmation of the whole state and left the operator with no next step. On 2026-09-24, thirteen states had declared acts no search had ever looked at.
+
+[regime_evidence_search.php](../../utilities/regime_evidence_search.php) closes that gap from the operator's own "Confirm this state's governing acts" button, which now runs, in order:
+
+1. **The free re-check** of evidence already on file.
+2. **For each act owing evidence** (`regimeEvidenceSearchOwed()`: no record with both a page and a quote, and no attempt by the current method):
+   * **Free scan first.** `regimeEvidenceScanOpeningSections()` builds the act's opening sections with the state's official link pattern, reads them with our own fetcher, and asks a small AI call, with no web search, for the scope sentence. Alaska's Horizontal Property Regimes Act (AS 34.07.010) was found this way after two web searches had failed, because Alaska's statute viewer cannot be read by a web search but can by our fetcher.
+   * **Then one web search** for the act by its recorded name and citation. If it names the right section but cannot quote it, the section is read with our fetcher and the sentence chosen from the real text; that recovered Alaska's UCIOA scope passage (AS 34.08.010).
+3. **The general bootstrap,** only if the acts are still unconfirmed and it has not already run for the state.
+
+The AI proposes; code disposes. `regimeEvidenceVerify()` keeps a record only when the cited section belongs to that act (`matchDeclaredRegimes()`) and the quote is on the official page (`checkRegimeEvidence()`). A verified record replaces any record lacking a page or quote, since those prove nothing and would keep the act unconfirmed.
+
+Every attempt is stored on the act as `evidence_search`, found or not, with `REGIME_EVIDENCE_SEARCH_VERSION`. An attempt by the current method is never repeated; raising the version when the method improves makes unsettled acts searchable again with no one re-running anything. The integrity report does not treat a state's acts as exhausted while any act still owes a search, and the panel names that act and offers the search.
+
+A web search costs roughly 60,000 to 70,000 input tokens per act, because search results are large; the free scan costs a few thousand. The per-act record keeps each to one attempt.
 
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 

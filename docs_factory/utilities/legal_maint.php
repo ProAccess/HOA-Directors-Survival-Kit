@@ -976,6 +976,279 @@ function sourceOfficialUrlBuilders(): array
 }
 
 /**
+ * Official chapter indexes: the page listing every section a chapter contains. It is the
+ * second of two signals that a cited section does not exist, so add a jurisdiction only after
+ * reading one of its index pages, exactly as for the URL builders above.
+ */
+function sourceOfficialChapterIndexBuilders(): array
+{
+    return [
+        'us/nc' => static function (string $chapter): string {
+            return preg_match('/^\d{1,3}[A-Za-z]?$/', $chapter)
+                ? 'https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter' . $chapter
+                : '';
+        },
+    ];
+}
+
+/** The chapter a section belongs to: "47F-3-107.2" is in 47F, "116.3102" in 116. */
+function sourceSectionChapter(string $section): string
+{
+    return preg_match('/^(\d{1,3}[A-Za-z]?)[.\-]\d/', trim($section), $m) ? $m[1] : '';
+}
+
+/** True when a section's official URL is its whole chapter, which then lists every section. */
+function sourceOfficialUrlIsChapterWide(string $url, string $section): bool
+{
+    $page = (string)preg_replace('/#.*$/', '', $url);
+    $squashed = (string)preg_replace('/[^0-9A-Za-z]/', '', $section);
+    return $page !== '' && !str_contains($page, $section) && ($squashed === '' || !str_contains($page, $squashed));
+}
+
+/**
+ * Sections a chapter index lists, keyed by lower-cased section, true when the entry itself
+ * says repealed or reserved. Empty when too few are found to trust the reading.
+ */
+function sourceParseChapterIndexSections(string $text, string $chapter, bool $markRepealed = true): array
+{
+    if ($chapter === '') return [];
+    $text = normalizeLegalTextWhitespace($text);
+    $q = preg_quote($chapter, '/');
+    if (!preg_match_all('/\b(' . $q . '[.\-]\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)*)\b((?:(?!\b' . $q . '[.\-]\d).){0,160})/s', $text, $m, PREG_SET_ORDER)) {
+        return [];
+    }
+
+    $sections = [];
+    foreach ($m as $row) {
+        $key = strtolower($row[1]);
+        $sections[$key] = !empty($sections[$key]) || ($markRepealed && (bool)preg_match('/\b(?:repealed|reserved)\b/i', $row[2]));
+    }
+    return count($sections) >= 5 ? $sections : [];
+}
+
+/** 'exists', 'repealed', 'absent', or 'unknown' when the index could not be read. */
+function sourceSectionExistenceInIndex(array $index, string $section): string
+{
+    if (!$index) return 'unknown';
+    $key = strtolower((string)preg_replace('/(?:\s*\([0-9a-zA-Z]{1,4}\))+$/', '', trim($section)));
+    if (!array_key_exists($key, $index)) return 'absent';
+    return $index[$key] ? 'repealed' : 'exists';
+}
+
+/**
+ * Orders two section numbers. Hyphen-separated parts compare as whole numbers (47F-3-10 after
+ * 47F-3-9); after a part's first dot the rest is a decimal fraction, which is how NRS 116.3102
+ * falls before 116.795 and AS 34.08.800 after 34.08.010.
+ */
+function sourceSectionCompare(string $a, string $b): int
+{
+    $parts = static function (string $s): array {
+        $out = [];
+        foreach (explode('-', strtolower(trim($s))) as $segment) {
+            $dot = explode('.', $segment);
+            preg_match('/^(\d*)([a-z]*)$/', array_shift($dot), $m);
+            $out[] = [(int)($m[1] ?? 0), (string)($m[2] ?? '')];
+            foreach ($dot as $fraction) {
+                preg_match('/^(\d*)([a-z]*)$/', $fraction, $f);
+                $out[] = [(float)('0.' . (($f[1] ?? '') === '' ? '0' : $f[1])), (string)($f[2] ?? '')];
+            }
+        }
+        return $out;
+    };
+    return $parts($a) <=> $parts($b);
+}
+
+/** The section's enclosing unit: everything before its last hyphen, or else its last dot. */
+function sourceSectionParent(string $section): string
+{
+    $bare = (string)preg_replace('/(?:\s*\([0-9a-zA-Z]{1,4}\))+$/', '', trim($section));
+    $cut = str_contains($bare, '-') ? strrpos($bare, '-') : strrpos($bare, '.');
+    return $cut === false ? '' : strtolower(substr($bare, 0, $cut));
+}
+
+/**
+ * Whether a section falls between the first and last listed sections of its own enclosing
+ * unit. A listing that only spans part of a title proves nothing outside that span:
+ * Connecticut's chapter 828 page lists 47-200 to 47-295, which says nothing about 47-68a.
+ */
+function sourceSectionWithinListedRange(array $index, string $section): bool
+{
+    $parent = sourceSectionParent($section);
+    $peers = array_values(array_filter(array_keys($index), static fn($k): bool => sourceSectionParent((string)$k) === $parent));
+    if (!$peers) return false;
+    usort($peers, 'sourceSectionCompare');
+    $bare = strtolower((string)preg_replace('/(?:\s*\([0-9a-zA-Z]{1,4}\))+$/', '', trim($section)));
+    return sourceSectionCompare($bare, (string)$peers[0]) >= 0 && sourceSectionCompare($bare, (string)end($peers)) <= 0;
+}
+
+/** Chapter index URL from a learned or proposed template, or ''. */
+function sourceRenderChapterIndexTemplate(string $template, string $section): string
+{
+    $chapter = sourceSectionChapter($section);
+    if (trim($template) === '' || $chapter === '') return '';
+    $url = strtr($template, [
+        '{chapter}' => $chapter,
+        '{chapter_padded3}' => str_pad($chapter, 3, '0', STR_PAD_LEFT),
+        '{parent}' => sourceSectionParent($section),
+    ]);
+    return !str_contains($url, '{') && filter_var($url, FILTER_VALIDATE_URL) ? $url : '';
+}
+
+/**
+ * How a learned or AI-proposed pattern may be used to judge existence: 'index', 'page' or
+ * 'none'. Only a pattern that passed the full proof counts, and only for a chapter it was
+ * proven on unless it was proven across two or more.
+ */
+function sourcePatternExistenceMode(array $entry, string $section): string
+{
+    $proof = is_array($entry['proof'] ?? null) ? $entry['proof'] : [];
+    if (empty($proof['passed'])) return 'none';
+    $proven = array_map('strtolower', (array)($proof['proven_chapters'] ?? []));
+    if (count($proven) < 2 && !in_array(strtolower(sourceSectionChapter($section)), $proven, true)) return 'none';
+    if (trim((string)($entry['index_template'] ?? '')) !== '' && !empty($proof['index_passed'])) return 'index';
+    return !empty($proof['chapter_wide']) ? 'page' : 'none';
+}
+
+/**
+ * Whether a section exists in the official code: read from a hand-written chapter index,
+ * otherwise from a hand-written builder's whole-chapter page (Nevada, Colorado), otherwise
+ * from a learned or AI-proposed pattern that passed the full proof in url_pattern_learning.php.
+ * On a full-text page "repealed" near a number is ordinary prose, so it is ignored.
+ */
+function sourceCitedSectionExistence(string $jKey, string $section, string $citation = ''): string
+{
+    static $indexes = [];
+
+    $jKey = strtolower(trim($jKey));
+    $chapter = sourceSectionChapter($section);
+    if ($chapter === '') return 'unknown';
+
+    $builder = sourceOfficialChapterIndexBuilders()[$jKey] ?? null;
+    $url = is_callable($builder) ? (string)$builder($chapter) : '';
+    $markRepealed = true;
+    $guarded = false;
+    if ($url === '' && !isset(sourceOfficialUrlBuilders()[$jKey])) {
+        // A learned or AI-proposed pattern, trusted only once proven; its listings get the range guard.
+        $entry = loadSourceInferredUrlPatterns()[$jKey] ?? [];
+        $mode = sourcePatternExistenceMode(is_array($entry) ? $entry : [], $section);
+        if ($mode === 'none') return 'unknown';
+        $guarded = true;
+        // A learned index may be full statute text, where "repealed" is ordinary prose.
+        $markRepealed = false;
+        if ($mode === 'index') {
+            $url = sourceRenderChapterIndexTemplate((string)$entry['index_template'], $section);
+        } else {
+            $page = sourceOfficialUrlForSection($jKey, $citation !== '' ? $citation : ('§ ' . $section), $section);
+            if ($page === '' || !sourceOfficialUrlIsChapterWide($page, $section)) return 'unknown';
+            $url = (string)preg_replace('/#.*$/', '', $page);
+        }
+        if ($url === '') return 'unknown';
+    } elseif ($url === '') {
+        $page = sourceOfficialUrlForSection($jKey, $citation !== '' ? $citation : ('§ ' . $section), $section);
+        if ($page === '' || !sourceOfficialUrlIsChapterWide($page, $section)) return 'unknown';
+        $url = (string)preg_replace('/#.*$/', '', $page);
+        $markRepealed = false;
+    }
+
+    $cacheKey = $url . '|' . $chapter . '|' . ($markRepealed ? 'index' : 'text');
+    if (!array_key_exists($cacheKey, $indexes)) {
+        throttleHostRequest((string)(parse_url($url, PHP_URL_HOST) ?: ''));
+        $document = fetchUrlDocument($url, sourceValidationPolicy()['fetch_retry_timeout_secs']);
+        $indexes[$cacheKey] = !empty($document['ok'])
+            ? sourceParseChapterIndexSections((string)($document['text'] ?? ''), $chapter, $markRepealed)
+            : [];
+    }
+    $state = sourceSectionExistenceInIndex($indexes[$cacheKey], $section);
+    if ($guarded && $state === 'absent' && !sourceSectionWithinListedRange($indexes[$cacheKey], $section)) return 'unknown';
+    return $state;
+}
+
+/** The citation with one section removed, or unchanged when it cannot be removed cleanly. */
+function sourceCitationWithoutSection(string $citation, string $section): string
+{
+    $q = preg_quote($section, '/');
+    $out = (string)preg_replace('/,\s*' . $q . '(?![0-9A-Za-z.\-])|(?<![0-9A-Za-z.\-])' . $q . '\s*,\s*/', '', $citation, 1);
+    if ($out === $citation || in_array($section, extractCitedSectionTokens($out), true)) return $citation;
+    if (count(extractCitedSectionTokens($out)) === 1) $out = (string)preg_replace('/§§\s*/u', '§ ', $out, 1);
+    return $out;
+}
+
+/**
+ * Removes from a screened source any secondary section the official code does not contain.
+ * Two signals are required, because a missing page alone is also what an outage or a
+ * renumbering looks like: the section's own page returned 404 while another page on the same
+ * host screened ok, and the chapter index omits the section or marks it repealed. Where the
+ * section's page is its whole chapter, reading that page completely is the first signal. A
+ * primary or sole section is never removed; it is recorded in nonexistent_sections for repair.
+ *
+ * @return array<int,array{section:string,existence:string}> the sections removed
+ */
+function sourceCorrectNonexistentCitedSections(array &$source, string $jKey, string $at, ?callable $existence = null): array
+{
+    $existence ??= 'sourceCitedSectionExistence';
+    $original = trim((string)($source['citation'] ?? ''));
+    $perUrl = is_array($source['link_url_status'] ?? null) ? $source['link_url_status'] : [];
+    $tokens = extractCitedSectionTokens($original);
+    if (!$tokens || !$perUrl) return [];
+
+    $okHosts = [];
+    foreach ($perUrl as $u => $st) {
+        if ((string)($st['status'] ?? '') === 'ok') $okHosts[strtolower((string)(parse_url((string)$u, PHP_URL_HOST) ?: ''))] = true;
+    }
+
+    $primary = sourceExtractPrimarySectionToken($original);
+    $citation = $original;
+    $urls = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))));
+    $removed = [];
+    $flagged = [];
+
+    foreach ($tokens as $token) {
+        $token = (string)$token;
+        $url = sourceOfficialUrlForSection($jKey, $original, $token);
+        if ($url === '') continue;
+        $chapterWide = sourceOfficialUrlIsChapterWide($url, $token);
+        if (!$chapterWide) {
+            if ((string)($perUrl[$url]['status'] ?? '') !== 'not_found') continue;
+            if (!isset($okHosts[strtolower((string)(parse_url($url, PHP_URL_HOST) ?: ''))])) continue;
+        }
+        $state = (string)$existence($jKey, $token, $original);
+        if ($state !== 'absent' && $state !== 'repealed') continue;
+
+        if (strcasecmp($token, $primary) === 0 || count($tokens) - count($removed) <= 1) {
+            $flagged[] = $token;
+            continue;
+        }
+        $next = sourceCitationWithoutSection($citation, $token);
+        if ($next === $citation) {
+            $flagged[] = $token;
+            continue;
+        }
+        $citation = $next;
+        $urls = array_values(array_filter($urls, static fn(string $u): bool => $u !== $url || $chapterWide));
+        if (!$chapterWide) unset($perUrl[$url]);
+        $removed[] = ['section' => $token, 'existence' => $state];
+    }
+
+    $source['nonexistent_sections'] = $flagged;
+    if (!$removed) return [];
+
+    $corrections = is_array($source['citation_corrections'] ?? null) ? $source['citation_corrections'] : [];
+    $corrections[] = [
+        'at' => $at,
+        'before' => $original,
+        'after' => $citation,
+        'removed' => array_column($removed, 'section'),
+        'reason' => 'The removed section(s) are not in the official code: each page returned HTTP 404 while another page on the same site screened ok, and the official chapter index '
+            . (in_array('repealed', array_column($removed, 'existence'), true) ? 'omits them or lists them as repealed or reserved.' : 'omits them.'),
+    ];
+    $source['citation_corrections'] = $corrections;
+    $source['citation'] = $citation;
+    $source['url'] = implode('|', $urls);
+    $source['link_url_status'] = $perUrl;
+    return $removed;
+}
+
+/**
  * The pieces of a citation a publisher might put in a URL.
  *
  * Deliberately more than just the section number: Colorado files by TITLE (38-33.3-302 lives
@@ -988,7 +1261,7 @@ function sourceOfficialUrlBuilders(): array
  * more general one wins. That is what lets Colorado's "38" and "07" produce ONE template
  * rather than two: both resolve to head_padded.
  */
-function sourceCitationUrlTokens(string $citation): array
+function sourceCitationUrlTokens(string $citation, bool $forRendering = false): array
 {
     $section = sourceExtractPrimarySectionToken($citation);
     if ($section === '') return [];
@@ -1002,6 +1275,8 @@ function sourceCitationUrlTokens(string $citation): array
     }
     if (preg_match('/^(\d+)\.(.+)$/', $section, $m)) {
         $tokens['chapter'] = $m[1];
+        // Oregon files chapter 94 as ors094.html, so an unpadded chapter builds the wrong page.
+        $tokens['chapter_padded3'] = str_pad($m[1], 3, '0', STR_PAD_LEFT);
         $tokens['tail_squashed'] = (string)preg_replace('/[^0-9A-Za-z]/', '', $m[2]);
         $tokens['tail'] = $m[2];
     }
@@ -1012,13 +1287,16 @@ function sourceCitationUrlTokens(string $citation): array
             : (str_starts_with($word, 'corp') ? 'CORP' : strtoupper(substr($word, 0, 4)));
     }
 
-    $preference = ['section', 'section_squashed', 'tail_squashed', 'tail', 'chapter', 'head_padded', 'head', 'code'];
+    $preference = ['section', 'section_squashed', 'tail_squashed', 'tail', 'chapter', 'chapter_padded3', 'head_padded', 'head', 'code'];
     $seen = [];
     $out = [];
     foreach ($preference as $name) {
         $value = (string)($tokens[$name] ?? '');
         // One-character values match far too much to be safe to substitute.
-        if ($value === '' || strlen($value) < 2 || isset($seen[$value])) continue;
+        if ($value === '' || strlen($value) < 2) continue;
+        // Deduplicate only for learning: a template may name either of two equal pieces, as
+        // {chapter_padded3} and {chapter} are both "100", and filling it needs both.
+        if (!$forRendering && isset($seen[$value])) continue;
         $seen[$value] = true;
         $out[$name] = $value;
     }
@@ -1071,18 +1349,33 @@ function sourceInferUrlTemplateFromPairs(array $pairs): array
 
     if (empty($groups)) return ['template' => '', 'support' => 0, 'groups' => []];
 
-    arsort($groups);
-    $template = (string)array_key_first($groups);
-    return ['template' => $template, 'support' => (int)$groups[$template], 'groups' => $groups];
+    // The most common shape can still be wrong: Oregon's chapter-94 links make ors0{chapter}
+    // look right, which builds ors0100.html for chapter 100. Choose the template that rebuilds
+    // the most stored links exactly, and report that count as its support.
+    $normalize = static fn(string $u): string => strtolower(rtrim(trim($u), '/'));
+    $best = '';
+    $bestScore = -1;
+    foreach ($groups as $candidate => $count) {
+        $score = 0;
+        foreach ($pairs as $pair) {
+            $rebuilt = sourceRenderOfficialUrlTemplate((string)$candidate, (string)($pair['citation'] ?? ''));
+            if ($rebuilt !== '' && $normalize($rebuilt) === $normalize((string)($pair['url'] ?? ''))) $score++;
+        }
+        if ($score > $bestScore || ($score === $bestScore && $count > ($groups[$best] ?? 0))) {
+            $best = (string)$candidate;
+            $bestScore = $score;
+        }
+    }
+    return ['template' => $best, 'support' => $bestScore, 'groups' => $groups];
 }
 
 /** Fills a learned template for one citation, or '' if the citation lacks a needed piece. */
 function sourceRenderOfficialUrlTemplate(string $template, string $citation): string
 {
     if (trim($template) === '') return '';
-    $tokens = sourceCitationUrlTokens($citation);
+    $tokens = sourceCitationUrlTokens($citation, true);
 
-    $url = (string)preg_replace_callback('/\{([a-z_]+)\}/', static function (array $m) use ($tokens): string {
+    $url = (string)preg_replace_callback('/\{([a-z0-9_]+)\}/', static function (array $m) use ($tokens): string {
         return (string)($tokens[$m[1]] ?? "\0");
     }, $template);
 
@@ -2822,6 +3115,18 @@ function applySourceLinkVerdict(array &$source, array $verdict, string $checkedA
     if (is_array($verdict['url_status'] ?? null)) $source['link_url_status'] = $verdict['url_status'];
     if (($verdict['hash'] ?? '') !== '') $source['link_content_hash'] = $verdict['hash'];
 
+    $before = (string)($source['citation'] ?? '');
+    $corrected = sourceCorrectNonexistentCitedSections($source, $jKey, $checkedAt);
+    if ($corrected) {
+        appendAuditLog('sourceCitationCorrected', [
+            'jurisdiction' => $jKey,
+            'layer' => $layer,
+            'before' => $before,
+            'after' => (string)($source['citation'] ?? ''),
+            'removed' => array_column($corrected, 'section'),
+        ]);
+    }
+
     if ($verdict['status'] !== 'ok') {
         unset($source['last_verified']);
         unset($source['last_verified_method']);
@@ -3563,6 +3868,25 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
             $base['candidates_tried'][count($base['candidates_tried']) - 1]['passed'] = false;
             $base['candidates_tried'][count($base['candidates_tried']) - 1]['reason'] =
                 'This citation was already set aside for this jurisdiction, so it was not accepted again.';
+            continue;
+        }
+
+        // Containment passes when ANY cited section is on the page, which is how citations
+        // naming sections that do not exist were admitted (us/nc 47F-4-109 and 47F-3-107.2).
+        $claimedPrimary = sourceExtractPrimarySectionToken($claimedCitation);
+        $primaryMissing = false;
+        foreach (extractCitedSectionTokens($claimedCitation) as $claimedToken) {
+            if (!in_array(sourceCitedSectionExistence($jKey, (string)$claimedToken, $claimedCitation), ['absent', 'repealed'], true)) continue;
+            if (strcasecmp((string)$claimedToken, $claimedPrimary) === 0) {
+                $primaryMissing = true;
+                break;
+            }
+            $claimedCitation = sourceCitationWithoutSection($claimedCitation, (string)$claimedToken);
+        }
+        if ($primaryMissing) {
+            $base['candidates_tried'][count($base['candidates_tried']) - 1]['passed'] = false;
+            $base['candidates_tried'][count($base['candidates_tried']) - 1]['reason'] =
+                'The section this citation is chiefly about is not in the official code, according to its official chapter index.';
             continue;
         }
 
@@ -4793,11 +5117,14 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'consolidated_at'        => (string)($s['consolidated_at'] ?? ''),
                     'url_rewritten_at'       => (string)($s['url_rewritten_at'] ?? ''),
                     'url_rewritten_reason'   => (string)($s['url_rewritten_reason'] ?? ''),
+                    // The only record of what a citation said before a section was removed from it.
+                    'citation_corrections'   => is_array($s['citation_corrections'] ?? null) ? $s['citation_corrections'] : [],
+                    'nonexistent_sections'   => is_array($s['nonexistent_sections'] ?? null) ? $s['nonexistent_sections'] : [],
                     // Always derived: a stored value goes stale whenever any path rewrites the URL.
                     'authority_tier'         => sourceAuthorityTierForUrl((string)($s['url'] ?? '')),
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'authority_tier' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'authority_tier' => ''];
         }, $data['sources']);
     }
 
@@ -12703,15 +13030,38 @@ switch ($action) {
                 if ($progressId !== '' && session_status() === PHP_SESSION_ACTIVE) {
                     session_write_close();
                 }
-                $command = escapeshellarg((string)PHP_CLI_BIN)
-                    . ' ' . escapeshellarg(__DIR__ . '/bootstrap_jurisdiction_regimes.php')
-                    . ' ' . escapeshellarg('--jurisdiction=' . $jKey)
-                    . ' --apply'
-                    . ($progressId !== '' ? ' ' . escapeshellarg('--progress-id=' . $progressId) . ' ' . escapeshellarg('--uid=' . (int)($_SESSION['uid'] ?? 0)) : '')
-                    . ' 2>&1';
-                $searchLog = (string)@shell_exec($command);
-                $searched = true;
-                $result = regimeRatifyFromEvidence($jKey, true);
+
+                // A declared act the bootstrap would never ask about gets its own search first.
+                require_once __DIR__ . '/regime_evidence_search.php';
+                $bootstrapRanBefore = !empty(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? '');
+                $targeted = ['searched' => 0, 'log' => []];
+                if ($result['outcome'] === 'blocked' && regimeEvidenceSearchOwed((array)(loadRegimeRegistry()[$jKey] ?? []))) {
+                    global $ai_discovery_model;
+                    $evidenceClient = makeConfiguredAiClient($ai_discovery_model ?? null, (int)sourceDiscoveryPolicy()['web_search_timeout_secs']);
+                    if ($evidenceClient->isConfigured()) {
+                        $targeted = regimeSearchMissingEvidence($evidenceClient, $jKey, true, static function (string $activity) use ($progressId): void {
+                            if ($progressId !== '') saveSourceDiscoveryProgress($progressId, ['status' => 'running', 'activity' => $activity]);
+                        });
+                        $searched = $targeted['searched'] > 0;
+                        $searchLog = implode("\n", $targeted['log']);
+                        $result = regimeRatifyFromEvidence($jKey, true);
+                    }
+                }
+
+                // The general search only when the targeted one has not settled it, and not again
+                // in the same click once it has already run for this state.
+                $stillBlocked = in_array($result['outcome'], ['blocked', 'unknown_jurisdiction'], true);
+                if ($stillBlocked && !($targeted['searched'] > 0 && $bootstrapRanBefore)) {
+                    $command = escapeshellarg((string)PHP_CLI_BIN)
+                        . ' ' . escapeshellarg(__DIR__ . '/bootstrap_jurisdiction_regimes.php')
+                        . ' ' . escapeshellarg('--jurisdiction=' . $jKey)
+                        . ' --apply'
+                        . ($progressId !== '' ? ' ' . escapeshellarg('--progress-id=' . $progressId) . ' ' . escapeshellarg('--uid=' . (int)($_SESSION['uid'] ?? 0)) : '')
+                        . ' 2>&1';
+                    $searchLog = trim($searchLog . "\n\n" . (string)@shell_exec($command));
+                    $searched = true;
+                    $result = regimeRatifyFromEvidence($jKey, true);
+                }
             }
 
             $confirmed = !empty(loadRegimeRegistry()[$jKey]['verified']);
@@ -12726,12 +13076,15 @@ switch ($action) {
                 // says nothing at all when no search has run yet, which is exactly when an
                 // operator needs telling that the next button spends money.
                 $lastSearch = (string)(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? '');
+                $owedActs = array_map(static fn(array $o): string => (string)($o['node']['label'] ?? $o['node']['key'] ?? ''), regimeEvidenceSearchOwed((array)(loadRegimeRegistry()[$jKey] ?? [])));
                 $message = ($result['outcome'] === 'unknown_jurisdiction'
                     ? 'No governing acts are recorded for this state yet, so there is nothing to confirm.'
                     : 'The acts could not be confirmed from the proof already on file.')
-                    . ($lastSearch === ''
-                        ? ' Searching official sources for the missing proof is the next step, and it uses paid searches.'
-                        : '');
+                    . ($owedActs
+                        ? ' No search has yet looked for where the ' . implode(' and the ', $owedActs) . ' says what it governs. Searching official sources for it is the next step, and it uses paid searches.'
+                        : ($lastSearch === ''
+                            ? ' Searching official sources for the missing proof is the next step, and it uses paid searches.'
+                            : ''));
             } else {
                 // Says "scope passages for the acts" rather than a bare passage count: the
                 // count sits directly above the source-problem groups, and a bare number there
@@ -13600,6 +13953,21 @@ switch ($action) {
                 }
             }
 
+            // Once a state has official links, its link pattern can be learned and proven, which
+            // is what lets later searches build the official page and existence checks run.
+            $urlPatterns = [];
+            if (!$canceled) {
+                require_once __DIR__ . '/url_pattern_learning.php';
+                foreach (array_keys($jurisdictionKeys) as $patternKey) {
+                    $reportDiscoveryProgress('Learning how the official site links to each section, and checking the pattern. This makes no change to any source.');
+                    $pattern = urlPatternEnsure($client, (string)$patternKey, $layer, true, true);
+                    $spentInputTokens += (int)($pattern['usage']['input_tokens'] ?? 0);
+                    $spentOutputTokens += (int)($pattern['usage']['output_tokens'] ?? 0);
+                    $spentSearches += (int)($pattern['usage']['search_requests'] ?? 0);
+                    $urlPatterns[(string)$patternKey] = ['status' => $pattern['status'], 'detail' => $pattern['detail']];
+                }
+            }
+
             clearSourceDiscoveryCancel($progressId);
             saveSourceDiscoveryProgress($progressId, [
                 'status' => $canceled ? 'canceled' : 'completed',
@@ -13639,6 +14007,7 @@ switch ($action) {
                 'topics_truncated' => max(0, count($availableTopics) - count($topics)),
                 'summary' => $summary,
                 'outcomes' => $outcomes,
+                'url_patterns' => $urlPatterns,
             ]);
         }
 

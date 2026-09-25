@@ -1341,7 +1341,7 @@
                 "incorporation"
             ],
             "default_regime": "ucioa",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "ucioa",
@@ -1356,18 +1356,24 @@
                     "qualifier": "This association is governed by the Alaska Uniform Common Interest Ownership Act, AS 34.08. Report only the AS 34.08 provision.",
                     "evidence": [
                         {
-                            "claim": "Condominium associations",
-                            "authority": "AS 34.08.010 (Applicability generally)",
-                            "url": "https://www.akleg.gov/pdf/20/Bills/all/HB0477A.pdf",
-                            "quote": "",
-                            "checked_on": "2026-09-20",
-                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "claim": "Alaska Uniform Common Interest Ownership Act",
+                            "authority": "AS 34.08.010",
+                            "url": "https://www.akleg.gov/basis/statutes.asp#34.08.010",
+                            "quote": "Except as provided in AS 34.08.030, this chapter applies to each common interest community created within the state after January 1, 1986.",
+                            "checked_on": "2026-09-24",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
                             "verification": {
-                                "status": "incomplete",
-                                "detail": "evidence record needs both url and quote"
+                                "status": "ok",
+                                "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-09-24T19:07:53-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 2
+                    }
                 },
                 {
                     "key": "horizontal_property",
@@ -1379,7 +1385,27 @@
                         ]
                     },
                     "applies_when": "Older condominium predating the Uniform Act.",
-                    "qualifier": "This association is an older Alaska condominium governed by the Horizontal Property Regimes Act, AS 34.07."
+                    "qualifier": "This association is an older Alaska condominium governed by the Horizontal Property Regimes Act, AS 34.07.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-24T19:15:06-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Horizontal Property Regimes Act",
+                            "authority": "§ 34.07.010",
+                            "url": "https://www.akleg.gov/basis/statutes.asp#34.07.010",
+                            "quote": "This chapter is applicable only to property, the sole owner or all of the owners of which submit it to the horizontal property regime by executing and recording a declaration under (c) of this section and AS 34.07.020.",
+                            "checked_on": "2026-09-24",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
             "overlays": [
@@ -1391,7 +1417,26 @@
                             "10.20"
                         ]
                     },
-                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                    "applies_when": "Association is incorporated as a nonprofit corporation.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-24T19:05:32-07:00",
+                        "found": true,
+                        "reason": ""
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Alaska Nonprofit Corporation Act",
+                            "authority": "AS 10.20.005",
+                            "url": "https://www.commerce.alaska.gov/web/Portals/5/pub/COR_NonProfit_Community_Assoc_Handbook.pdf",
+                            "quote": "Corporations may be organized under this chapter for any lawful purpose",
+                            "checked_on": "2026-09-24",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ]
                 }
             ],
             "notes": "Only 2 sources, both screening section_missing on www.akleg.gov. Needs a secondary-source gate before discovery is worth running.",
@@ -1469,7 +1514,9 @@
                         "status": "incomplete"
                     }
                 ]
-            }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-24T19:15:08-07:00"
         },
         "us/ut": {
             "label": "Utah",
