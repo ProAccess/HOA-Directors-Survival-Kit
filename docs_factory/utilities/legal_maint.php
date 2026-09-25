@@ -3479,6 +3479,15 @@ function sourceDiscoverySettledAnswer(string $jKey, string $layer, string $topic
     $recheckAfter = strtotime((string)($entry['recheck_after'] ?? ''));
     if (!$recheckAfter || $recheckAfter <= time()) return null;
 
+    // "A source was accepted" stops being an answer once that source is gone: a split, narrowing
+    // or rejection can leave the subject uncovered well inside its recheck window.
+    if (
+        (string)($entry['reason_code'] ?? '') === 'admitted'
+        && empty(sourceDiscoveryExistingRegistration($jKey, $layer, $topicKey)['registered_reliable'])
+    ) {
+        return null;
+    }
+
     $regimeKey = trim($regimeKey);
     if ($regimeKey !== '') {
         $searched = array_map('strval', (array)($entry['acts_searched'] ?? []));
@@ -6821,6 +6830,8 @@ function sourceTopicKeysForSource(array $source): array
 // where topic_keys is always []) fall back to the full list so nothing regresses.
 function filterSourcesConsultedForTopic(array $sourcesConsulted, string $topicKey): array
 {
+    // A rejected source is not authority; passing it on let split-away bundles shape topic text.
+    $sourcesConsulted = array_values(array_filter($sourcesConsulted, static fn($s): bool => !is_array($s) || empty($s['rejected'])));
     $topicKey = strtolower(trim($topicKey));
     if ($topicKey === '') {
         return $sourcesConsulted;
@@ -6835,6 +6846,109 @@ function filterSourcesConsultedForTopic(array $sourcesConsulted, string $topicKe
     }
 
     return !empty($matched) ? $matched : $sourcesConsulted;
+}
+
+/**
+ * Fingerprint of the sources a topic's text is based on: those tagged for the topic, by
+ * citation. Recorded when accepted text is applied and compared by "Only missing or out of
+ * date", so a split, narrowing, new or rejected source marks the topic out of date.
+ */
+function topicSourceBasisSignature(array $sourcesConsulted, string $topicKey): string
+{
+    $topicKey = strtolower(trim($topicKey));
+    $tagged = array_filter($sourcesConsulted, static fn($s): bool => is_array($s) && empty($s['rejected']) && in_array($topicKey, sourceTopicKeysForSource($s), true));
+    return sourcesSignatureForOverride(array_values($tagged)) ?: 'none';
+}
+
+/** Records the source basis of a topic's accepted text on the jurisdiction's rules file. */
+function recordTopicSourceBases(string $jKey, string $layer, array $bases): void
+{
+    if (!$bases) return;
+    $rules = loadRulesJson($jKey, $layer);
+    if (!$rules) return;
+    foreach ($bases as $topicKey => $signature) {
+        $rules['topic_basis'][strtolower((string)$topicKey)] = ['sources_signature' => $signature, 'recorded_at' => date('c')];
+    }
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base !== '') @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+}
+
+/** Whether a subject is supported by a source of this jurisdiction's own that is still in use. */
+function jurisdictionTopicHasOwnSource(array $rules, string $topicKey): bool
+{
+    $topicKey = strtolower(trim($topicKey));
+    foreach ((array)($rules['sources'] ?? []) as $s) {
+        if (!is_array($s) || (string)($s['admission_status'] ?? '') === 'rejected') continue;
+        if (in_array($topicKey, array_map(static fn($t): string => strtolower(trim((string)$t)), (array)($s['topic_keys'] ?? [])), true)) return true;
+    }
+    return false;
+}
+
+/** A subject once covered by a source of this jurisdiction's own, now set aside, with none still in use. */
+function jurisdictionTopicLostItsSource(array $rules, string $topicKey): bool
+{
+    if (jurisdictionTopicHasOwnSource($rules, $topicKey)) return false;
+    $topicKey = strtolower(trim($topicKey));
+    foreach ((array)($rules['sources'] ?? []) as $s) {
+        if (!is_array($s) || (string)($s['admission_status'] ?? '') !== 'rejected') continue;
+        if (in_array($topicKey, array_map(static fn($t): string => strtolower(trim((string)$t)), (array)($s['topic_keys'] ?? [])), true)) return true;
+    }
+    return false;
+}
+
+/**
+ * Takes a jurisdiction's own text for a subject out of use once the subject has lost its last
+ * source: a source of its own once covered it and has been set aside (split away, repaired or
+ * rejected), and none still does. A local file shadows every parent tier, so text written from
+ * such sources would otherwise stand as local law indefinitely (four us/or subjects after the
+ * 2026-09-25 split). A subject that never had a source is left alone: its text was written as
+ * best practice, not from sources that later failed. Archived under cache/retired_topics,
+ * outside the folders scanned for topics, and only when general guidance exists to fall back on.
+ *
+ * @return array<int,array{topic_key:string,file:string,fallback:string}>
+ */
+function retireUnsupportedTopicFiles(string $jKey, string $layer, bool $apply): array
+{
+    if ($jKey === '' || str_ends_with($jKey, '/default')) return [];
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base === '') return [];
+    $rules = loadRulesJson($jKey, $layer);
+    if (!$rules) return [];
+    $country = explode('/', $jKey)[0];
+
+    $retired = [];
+    foreach (glob($base . '/jurisdictions/' . $jKey . '/*/*.md') ?: [] as $file) {
+        $category = basename(dirname($file));
+        $topicKey = strtolower($category . '/' . basename($file, '.md'));
+        if (!jurisdictionTopicLostItsSource($rules, $topicKey)) continue;
+        $fallback = '';
+        foreach ([$country . '/default', 'global/default'] as $tier) {
+            if (is_file(systemBase() . '/jurisdictions/' . $tier . '/' . $category . '/' . basename($file))) {
+                $fallback = $tier;
+                break;
+            }
+        }
+        if ($fallback === '') continue;
+        $entry = ['topic_key' => $topicKey, 'file' => 'jurisdictions/' . $jKey . '/' . $category . '/' . basename($file), 'fallback' => $fallback];
+        if ($apply) {
+            $archiveDir = $base . '/cache/retired_topics/' . preg_replace('/[^a-z0-9_\-]/', '_', $jKey) . '/' . $category;
+            if (!is_dir($archiveDir)) @mkdir($archiveDir, 0775, true);
+            if (!@rename($file, $archiveDir . '/' . date('Ymd-His') . '-' . basename($file))) continue;
+            unset($rules['topic_basis'][$topicKey]);
+        }
+        $retired[] = $entry;
+    }
+
+    if ($apply && $retired) {
+        @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        appendAuditLog('topicTextRetired', [
+            'jurisdiction' => $jKey,
+            'layer' => $layer,
+            'retired' => $retired,
+            'reason' => 'The subject lost its last source of this jurisdiction\'s own; general guidance applies.',
+        ]);
+    }
+    return $retired;
 }
 
 // Pulls statute/code section identifiers (94.630, 100.405, 33-1817, 4765, ...) out of
@@ -7030,6 +7144,8 @@ function normalizeSourcesForCheck(array $rules): array
             'consulted_at' => date('c'),
             'source_index' => is_numeric($sourceIndex) ? (int)$sourceIndex : null,
         ];
+        // Kept in place, because callers look sources up by position; excluded where a topic's sources are chosen.
+        if (is_array($s) && (string)($s['admission_status'] ?? '') === 'rejected') $entry['rejected'] = true;
         if (!empty($s['url'])) $entry['url'] = (string)$s['url'];
         if (!empty($rules['effective_date'])) $entry['change_effective_date'] = (string)$rules['effective_date'];
         if (!empty($s['content_hash'])) $entry['snapshot_hash'] = (string)$s['content_hash'];
@@ -9352,7 +9468,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
 
         if ($runMode !== 'synthesis_only') {
             foreach ($sourcesConsulted as $consultedSource) {
-                if (!is_array($consultedSource)) continue;
+                if (!is_array($consultedSource) || !empty($consultedSource['rejected'])) continue;
                 $consultedSourceIndex = isset($consultedSource['source_index']) && is_numeric($consultedSource['source_index']) ? (int)$consultedSource['source_index'] : $sourceIndex;
                 if ($consultedSourceIndex === null) continue;
 
@@ -9471,13 +9587,19 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $resolvedFromParentTier = !str_contains($fullPath, '/jurisdictions/' . $jKey . '/');
         $itemTopicKey = strtolower(trim((string)($item['topic_key'] ?? '')));
         $hasLocalAuthority = isset($topicsWithLocalAuthority[$itemTopicKey]);
-        if ($resolvedFromParentTier && !$hasLocalAuthority) {
+        // A local file whose sources were since split away or rejected has nothing local to rest
+        // on either: drafting it fed the AI every source in the state (us/or, 2026-09-25). Fallback
+        // jurisdictions are exempt, since general guidance is what they hold.
+        $isFallbackJurisdiction = str_ends_with($jKey, '/default');
+        if (!$hasLocalAuthority && ($resolvedFromParentTier || !$isFallbackJurisdiction)) {
             $topicStatus = is_array($topicStatuses[$itemTopicKey] ?? null) ? $topicStatuses[$itemTopicKey] : [];
             $statusCode = (string)($topicStatus['status'] ?? '');
             $skippedTopics[] = [
                 'topic_key' => (string)($item['topic_key'] ?? ''),
                 'reason_code' => in_array($statusCode, ['no_authority_found', 'topic_not_governed'], true) ? $statusCode : 'no_local_source',
-                'detail' => (string)($topicStatus['detail'] ?? ''),
+                'detail' => $resolvedFromParentTier
+                    ? (string)($topicStatus['detail'] ?? '')
+                    : 'This jurisdiction has its own text for this subject, but no source of its own supports it any more, so it was not redrafted.',
                 'checked_at' => (string)($topicStatus['checked_at'] ?? ''),
             ];
             continue;
@@ -9489,6 +9611,12 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         // "The law changed", not merely a source being re-verified with no text change.
         if ($onlyMissingOrStale && !$resolvedFromParentTier) {
             $isStale = false;
+            // The sources this text was written from changed (added, split, narrowed or rejected),
+            // or were never recorded, which is every topic accepted before bases were kept.
+            $basis = (string)($rules['topic_basis'][$itemTopicKey]['sources_signature'] ?? '');
+            if ($basis === '' || $basis !== topicSourceBasisSignature(normalizeSourcesForCheck($rules), $itemTopicKey)) {
+                $isStale = true;
+            }
             foreach ((array)($rules['sources'] ?? []) as $ruleSource) {
                 if (!is_array($ruleSource)) continue;
                 if (!in_array($itemTopicKey, array_map('strtolower', (array)($ruleSource['topic_keys'] ?? [])), true)) continue;
@@ -9501,7 +9629,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
                 $skippedTopics[] = [
                     'topic_key' => (string)($item['topic_key'] ?? ''),
                     'reason_code' => 'not_missing_or_stale',
-                    'detail' => 'This jurisdiction\'s text already exists and no linked source has changed since it was accepted.',
+                    'detail' => 'This jurisdiction\'s text already exists, its sources are the ones it was written from, and none of their wording has changed since it was accepted.',
                     'checked_at' => '',
                 ];
                 continue;
@@ -11037,6 +11165,14 @@ switch ($action) {
                 return strtolower(trim((string)($r['record_stage'] ?? 'synthesis'))) === 'evidence';
             }));
             $evidenceTotal = count($evidenceRecords);
+            // Computed before the cap: the badge needs one fact per topic, and capping hid it for three
+            // us/or topics whose confirming records fell past the first 1,000 (2026-09-25).
+            $confirmedTopics = [];
+            foreach ($evidenceRecords as $er) {
+                if (!empty($er['source_evidence']['is_relevant']) && is_numeric($er['source_index'] ?? null)) {
+                    $confirmedTopics[trim((string)($er['entity']['topic_key'] ?? ''))] = true;
+                }
+            }
             $evidenceTruncated = $evidenceTotal > $limit;
             if ($evidenceTruncated) {
                 $evidenceRecords = array_slice($evidenceRecords, 0, $limit);
@@ -11046,6 +11182,7 @@ switch ($action) {
             jsonExit([
                 'exists' => true,
                 'run_id' => $run['run_id'] ?? '',
+                'confirmed_topics' => array_values(array_filter(array_keys($confirmedTopics), 'strlen')),
                 'checked_at' => $run['checked_at'] ?? '',
                 'updated_at' => $run['updated_at'] ?? ($run['checked_at'] ?? ''),
                 'status' => $run['status'] ?? 'completed',
@@ -11521,6 +11658,7 @@ switch ($action) {
             $applied = [];
             $skipped = [];
             $errors  = [];
+            $topicBases = [];
 
             $acceptedCandidates = [];
             foreach ($run['records'] as $idx => $record) {
@@ -11609,7 +11747,15 @@ switch ($action) {
 
                 $previousContent = file_exists($full) ? (string)file_get_contents($full) : '';
 
+                // Accepting would bring back text the jurisdiction no longer has a source for.
+                if (!str_ends_with($jKey, '/default') && jurisdictionTopicLostItsSource($rules, $topicKey)) {
+                    $skipped[] = ['topic_key' => $topicKey, 'context_key' => $contextKey, 'reason' => 'This subject has lost its last source here, so general guidance applies. Discard this draft, or find a new source first.'];
+                    continue;
+                }
+
                 if ($previousContent === $acceptedText) {
+                    // Already on disk, so the text now rests on the sources it was generated from.
+                    if (!$dryRun) $topicBases[$topicKey] = topicSourceBasisSignature((array)($record['sources_consulted'] ?? []), $topicKey);
                     $skipped[] = ['topic_key' => $topicKey, 'context_key' => $contextKey, 'reason' => 'Content already matches accepted text.'];
                     continue;
                 }
@@ -11661,11 +11807,13 @@ switch ($action) {
                     ];
                     // Writing accepted text to disk here is also, in effect, a save.
                     recordLastSaved($jKey, $layer, $topicKey, $contextKey);
+                    $topicBases[$topicKey] = topicSourceBasisSignature((array)($record['sources_consulted'] ?? []), $topicKey);
                 }
 
                 $applied[] = $entry;
             }
             unset($record);
+            if (!$dryRun) recordTopicSourceBases($jKey, $layer, $topicBases);
 
             if (!$dryRun && count($applied) > 0) {
                 // Bump rules.json minor version
@@ -12173,7 +12321,9 @@ switch ($action) {
                 if (array_key_exists($k, $rules)) $existing[$k] = $rules[$k];
             }
             file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
-            jsonExit(['ok' => true, 'rules' => $existing]);
+            // A manual rejection can take away a subject's last source just as a split can.
+            $retiredTopics = retireUnsupportedTopicFiles($jKey, $layer, true);
+            jsonExit(['ok' => true, 'rules' => $retiredTopics ? loadRulesJson($jKey, $layer) : $existing, 'retired_topics' => $retiredTopics]);
         }
 
         // ── AI CACHE ─────────────────────────────────────────────────────────────
@@ -13067,6 +13217,7 @@ switch ($action) {
                 ]);
             }
             $purged = sourceSplitPurgeReplacedOriginals($jKey, $layer, true);
+            $retiredTopics = retireUnsupportedTopicFiles($jKey, $layer, true);
             $report = sourceIntegrityGroupedReport($jKey, $layer);
 
             jsonExit(array_merge([
@@ -13078,6 +13229,7 @@ switch ($action) {
                 'auto_rejected' => $settled['rejected'],
                 'auto_restored' => $settled['restored'],
                 'auto_purged' => $purged,
+                'auto_retired_topics' => $retiredTopics,
                 // A repair searches once per governing act, so this is what turns a count of
                 // subjects into the number of searches the operator is about to pay for.
                 'search_passes' => count(discoveryRegimePasses($jKey)),
@@ -13743,6 +13895,56 @@ switch ($action) {
                     'us_source_research_batch_manifest.csv'
                 ], $batchFilesList),
             ]);
+        }
+
+        // Free and read-only: what "New Search for Official Sources" would do with this selection,
+        // decided by the same two skip checks the search makes, in the same order, so the preview
+        // and the run cannot disagree about what is paid for.
+    case 'previewSourceDiscovery': {
+            requireLegalMaint();
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            require_once __DIR__ . '/regime_registry.php';
+            $forceResearch = !empty($params['force_research']);
+            $known = array_flip(array_map(static fn($j): string => (string)($j['key'] ?? ''), allJurisdictions()));
+            $topics = array_column(sourceDiscoveryTopicDefinitions(is_array($params['topic_keys'] ?? null) ? $params['topic_keys'] : []), 'topic_key');
+
+            $rows = [];
+            $totals = ['searches' => 0, 'searches_if_forced' => 0, 'skipped_covered' => 0, 'skipped_answered' => 0];
+            foreach (array_unique(array_map('strval', is_array($params['jurisdictions'] ?? null) ? $params['jurisdictions'] : [])) as $jKey) {
+                $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $jKey);
+                if ($jKey === '' || !isset($known[$jKey]) || !$topics) continue;
+                $passes = discoveryRegimePasses($jKey);
+                $row = ['jurisdiction' => $jKey, 'subjects' => count($topics), 'passes' => count($passes), 'covered' => [], 'answered' => [], 'to_search' => [], 'searches' => 0];
+                foreach ($topics as $topicKey) {
+                    $covered = !empty(sourceDiscoveryExistingRegistration($jKey, $layer, $topicKey)['registered_reliable']);
+                    $searchesHere = 0;
+                    $answeredHere = false;
+                    foreach ($passes as $regime) {
+                        if ($forceResearch) {
+                            $searchesHere++;
+                            continue;
+                        }
+                        if ($covered) continue;
+                        if (sourceDiscoverySettledAnswer($jKey, $layer, $topicKey, (string)($regime['key'] ?? '')) !== null) {
+                            $answeredHere = true;
+                            continue;
+                        }
+                        $searchesHere++;
+                    }
+                    if ($searchesHere) $row['to_search'][] = $topicKey;
+                    elseif ($covered) $row['covered'][] = $topicKey;
+                    elseif ($answeredHere) $row['answered'][] = $topicKey;
+                    $row['searches'] += $searchesHere;
+                }
+                $totals['searches'] += $row['searches'];
+                $totals['searches_if_forced'] += count($topics) * count($passes);
+                $totals['skipped_covered'] += count($row['covered']);
+                $totals['skipped_answered'] += count($row['answered']);
+                $rows[] = $row;
+            }
+
+            jsonExit(['ok' => true, 'force_research' => $forceResearch, 'jurisdictions' => $rows, 'totals' => $totals]);
         }
 
     case 'runAiSourceDiscovery': {

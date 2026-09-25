@@ -1859,7 +1859,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         </div>
                                     </details>
                                     <label class="d-flex align-items-center mt-2 mb-0" style="gap:6px;font-size:0.85em;cursor:pointer">
-                                        <input type="checkbox" id="sourceDiscoveryForceResearch">
+                                        <input type="checkbox" id="sourceDiscoveryForceResearch" onchange="_discoveryRefreshPreview()">
                                         <span class="text-muted">Also re-search topics that already have a verified source (normally skipped to save cost). A source verified before the origin-checking methods now in use existed does not count as verified here, and is always re-searched.</span>
                                     </label>
                                     <div class="d-flex flex-wrap align-items-center mt-2" style="gap:8px">
@@ -1871,6 +1871,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         </button>
                                         <span id="sourceDiscoveryStatus" class="text-muted" style="font-size:0.84em"></span>
                                     </div>
+                                    <div id="sourceDiscoveryPreview" class="mt-2" style="font-size:0.85em"></div>
                                     <div id="sourceDiscoveryResultWrap" style="display:none;margin-top:8px"></div>
                                 </div>
                             </div>
@@ -7743,6 +7744,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const sources = Array.isArray(state.sources) ? state.sources : null;
             const topic = String(topicKey || '').trim();
             if (!topic) return null;
+            // Full list from the server, unaffected by the cap on evidence records sent to the page.
+            if (Array.isArray(state.checkRun && state.checkRun.confirmed_topics)) {
+                return state.checkRun.confirmed_topics.includes(topic);
+            }
             return records.some(r => {
                 if (String(r?.record_stage || 'synthesis') !== 'evidence') return false;
                 if (String(r?.entity?.topic_key || '').trim() !== topic) return false;
@@ -8491,9 +8496,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const rejected = (result && result.auto_rejected) || [];
             const restored = (result && result.auto_restored) || [];
             const purged = (result && result.auto_purged) || [];
-            if (!rejected.length && !restored.length && !purged.length) return '';
+            const retiredTopics = (result && result.auto_retired_topics) || [];
+            if (!rejected.length && !restored.length && !purged.length && !retiredTopics.length) return '';
 
             let html = '';
+            if (retiredTopics.length) {
+                html += '<div class="mt-2 mb-1 text-muted"><span class="badge badge-secondary">General guidance</span> ' +
+                    retiredTopics.length + ' subject(s) lost their last source here, so this state\'s own text for them was taken out of use (kept in an archive) and the general guidance now applies: ' +
+                    escapeHtml(retiredTopics.map(t => String(t.topic_key || '')).join(', ')) + '.</div>';
+            }
             if (purged.length) {
                 html += '<div class="mt-2 mb-1 text-muted"><span class="badge badge-secondary">Cleaned up</span> ' +
                     purged.length + ' replaced original(s) deleted. Each was replaced by narrower sources more than 30 days ago, every one of those is still in use, and the audit log keeps what each original was and what replaced it.</div>';
@@ -11968,6 +11979,64 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _discoverySyncAdvancedFields();
             _discoveryRenderSummary();
             if (options.save !== false) _discoverySaveSelection();
+            _discoveryRefreshPreview();
+        }
+
+        // Says what the next search will do before anything is paid for. Free: it counts what is on
+        // file using the same skip rules the search applies.
+        let _discoveryPreviewTimer = null;
+        let _discoveryPreviewSeq = 0;
+
+        function _discoveryRefreshPreview() {
+            clearTimeout(_discoveryPreviewTimer);
+            _discoveryPreviewTimer = setTimeout(async () => {
+                const wrap = document.getElementById('sourceDiscoveryPreview');
+                if (!wrap) return;
+                const jurisdictions = _discoverySelection.jurisdictions.slice();
+                const topics = _discoverySelection.topics.slice();
+                if (!jurisdictions.length || !topics.length) {
+                    wrap.innerHTML = '';
+                    return;
+                }
+                const seq = ++_discoveryPreviewSeq;
+                const force = !!document.getElementById('sourceDiscoveryForceResearch')?.checked;
+                wrap.innerHTML = '<span class="text-muted"><i class="fa fa-spinner fa-spin"></i> Working out what this search would do\u2026</span>';
+                try {
+                    const r = await call('previewSourceDiscovery', {
+                        jurisdictions,
+                        topic_keys: topics,
+                        force_research: force ? 1 : 0,
+                        layer: document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system'
+                    });
+                    if (seq !== _discoveryPreviewSeq) return;
+                    wrap.innerHTML = _discoveryPreviewHtml(r || {}, force);
+                } catch (e) {
+                    if (seq === _discoveryPreviewSeq) wrap.innerHTML = '<span class="text-muted">Preview unavailable: ' + escapeHtml(String((e && e.message) || e)) + '</span>';
+                }
+            }, 300);
+        }
+
+        function _discoveryPreviewHtml(r, force) {
+            const rows = r.jurisdictions || [];
+            const t = r.totals || {};
+            const searches = Number(t.searches || 0);
+            let html = '<div class="border rounded px-2 py-1" style="background:#f8f9fb">' +
+                '<div><strong>' + (searches ? 'This search would make about ' + searches + ' paid search(es).' : 'Nothing to search: every selected subject is already covered or answered.') + '</strong>' +
+                (!force && Number(t.searches_if_forced || 0) > searches ?
+                    ' <span class="text-muted">Ticking "Also re-search" would raise it to about ' + Number(t.searches_if_forced) + '.</span>' : '') + '</div>';
+            rows.forEach(function(row) {
+                const parts = [row.subjects + ' subject(s) selected'];
+                if ((row.covered || []).length) parts.push(row.covered.length + ' already have a verified source and will be skipped');
+                if ((row.answered || []).length) parts.push(row.answered.length + ' were already answered recently and will be skipped');
+                parts.push((row.to_search || []).length + ' will be searched' + (Number(row.passes) > 1 ? ', once for each of its ' + row.passes + ' acts' : ''));
+                html += '<div class="mt-1"><strong>' + escapeHtml(String(row.jurisdiction)) + ':</strong> ' + escapeHtml(parts.join('; ')) + '.';
+                if ((row.to_search || []).length) {
+                    html += ' <details style="display:inline"><summary style="cursor:pointer;display:inline" class="text-primary">Which subjects</summary>' +
+                        '<div class="text-muted pl-2">' + row.to_search.map(k => escapeHtml(String(k))).join(', ') + '</div></details>';
+                }
+                html += '</div>';
+            });
+            return html + '</div>';
         }
 
         // ---- Estate-wide health checker ------------------------------------------
@@ -12730,6 +12799,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     btnFindProposedSources.disabled = false;
                     btnFindProposedSources.innerHTML = originalHtml;
                     _discoveryLoadPresets(true); // Coverage changed, so the gap counts are now stale.
+                    _discoveryRefreshPreview();
                 }
             });
         }
