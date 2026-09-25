@@ -5023,6 +5023,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // switching this jurisdiction's accordion, or leaving the Sources tab.
         function _srcJumpToSource(jKey, sourceIndex) {
             const safeId = _safeId(jKey);
+            const state = _srcAccordionState[jKey] || {};
+            if (!document.getElementById('source-card-' + safeId + '-' + sourceIndex) &&
+                String((((state.sources || [])[sourceIndex]) || {}).admission_status || '') === 'rejected') {
+                state.showRejected = true;
+                _renderJurisdictionBody(jKey);
+            }
             const card = document.getElementById('source-card-' + safeId + '-' + sourceIndex);
             if (!card) return;
             card.scrollIntoView({
@@ -5688,9 +5694,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div>';
 
             if (sources.length > 0) {
+                const rejectedCount = sources.filter(s => String((s && s.admission_status) || '') === 'rejected').length;
                 h += '<div class="lp-bulk-bar">' +
                     '<label class="mb-0" style="font-size:0.82em;cursor:pointer">' +
                     '<input type="checkbox" class="lp-src-select" id="src-select-all-' + safeId + '" onchange="_srcToggleSelectAll(\'' + jKey + '\', this.checked)"> Select all</label>' +
+                    (rejectedCount ?
+                        '<label class="mb-0 ml-2" style="font-size:0.82em;cursor:pointer" title="Rejected sources are not used as authority. They include originals replaced by narrower sources, and each can be restored.">' +
+                        '<input type="checkbox" ' + (state.showRejected ? 'checked ' : '') + 'onchange="_srcToggleShowRejected(\'' + jKey + '\', this.checked)"> Show rejected (' + rejectedCount + ')</label>' : '') +
                     (flaggedCount ?
                         '<button class="btn btn-sm btn-outline-warning" title="Tick every source that failed screening, so they can be removed together." ' +
                         'onclick="_srcSelectFlagged(\'' + jKey + '\')"><i class="fa fa-exclamation-triangle"></i> Select failed (' + flaggedCount + ')</button>' : '') +
@@ -5743,6 +5753,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             sources.forEach((s, i) => {
+                // Not rendered at all, so "Select all" can never tick a hidden source for deletion.
+                if (!state.showRejected && String((s && s.admission_status) || '') === 'rejected') return;
                 const st = staleness(s.last_verified);
                 const hasVerifiedDate = !!String(s.last_verified || '').trim();
                 const sourceTopicKeys = Array.isArray(s.topic_keys) ? s.topic_keys.filter(Boolean) : [];
@@ -5766,7 +5778,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 })();
 
                 let stateKey = st || 'not-verified';
-                if (stateKey === 'verified' && hasVerifiedDate && !sourceHasCheckEvidence && !manuallyReviewed) {
+                // Proof recorded when the source was admitted (page confirmed, and for splits and repairs
+                // each subject checked against the text) is verification; a relevance run is not required.
+                const admissionProven = sourceTopicKeys.length > 0 && sourceTopicKeys.every(t => {
+                    const v = (((s.topic_discovery || {})[t] || {}).verification) || {};
+                    return !!String(v.verified_at || '').trim() && String(v.topic_match || '') !== 'no';
+                });
+                if (stateKey === 'verified' && hasVerifiedDate && !sourceHasCheckEvidence && !manuallyReviewed && !admissionProven) {
                     stateKey = 'timestamp-only';
                 }
                 const formId = 'src-' + safeId + '-' + i;
@@ -5776,6 +5794,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'A fast, deterministic keyword/topic match to likely-relevant topics — not an AI model, and not yet reviewed by a human.' :
                     'Manually reviewed and marked by a person.';
                 const verifiedToday = _isSameDayIso(s.last_verified);
+                // A card saying "Needs verification" must offer the verification, whatever its date stamp says.
+                const verifyBlockedToday = verifiedToday && stateKey !== 'timestamp-only';
                 const verificationStateLabel = stateKey === 'overdue' ? 'Overdue' :
                     (stateKey === 'stale' ? 'Due soon' :
                         (stateKey === 'verified' ? 'Current' :
@@ -5789,18 +5809,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</span>' :
                     (storedVerifyMethod === 'manual' && stateKey === 'verified' ?
                         '<span class="lp-source-provenance manual" title="Manually reviewed and marked by a person.">Reviewed manually</span>' :
-                        (storedVerifyMethod === 'ai' && stateKey === 'verified' ? '<span class="lp-source-provenance ai" title="A fast, deterministic keyword/topic match to likely-relevant topics — not an AI model, and not yet reviewed by a human.">Auto-matched (not reviewed)</span>' : ''));
+                        (storedVerifyMethod === 'ai' && stateKey === 'verified' ? '<span class="lp-source-provenance ai" title="A fast, deterministic keyword/topic match to likely-relevant topics — not an AI model, and not yet reviewed by a human.">Auto-matched (not reviewed)</span>' :
+                            (admissionProven && stateKey === 'verified' ? '<span class="lp-source-provenance ai" title="When this source was added, its cited section was found on the linked page and its text was checked against each subject it is filed under. Not yet reviewed by a person.">Checked on its page</span>' : '')));
                 const linkStatus = String(s.link_status || '').trim();
                 // The alarm styling says "act on this". Once a source is rejected the failure is the
                 // recorded REASON it was set aside, not an open task, so the card stops shouting.
                 const linkIsBad = linkStatus !== '' && linkStatus !== 'ok' && linkStatus !== 'no_url' &&
                     String(s.admission_status || '') !== 'rejected';
                 const linkStatusBadge = '<span id="link-badge-' + safeId + '-' + i + '">' + _srcLinkBadgeInnerHtml(s) + '</span>';
-                const disableVerifySourceButton = isRunningAll || isLinkChecking || thisSourceRunning || verifiedToday;
-                const verifySourceButtonTitle = verifiedToday ?
+                const disableVerifySourceButton = isRunningAll || isLinkChecking || thisSourceRunning || verifyBlockedToday;
+                const verifySourceButtonTitle = verifyBlockedToday ?
                     'This source was already verified today. Edit the source to clear verification stamps before running another relevance check.' :
                     'Run a fast, no-AI relevance check for only this source, matching it to the topics it likely applies to.';
-                const disableMarkReviewedButton = sessionVerified || verifiedToday;
+                const disableMarkReviewedButton = sessionVerified || verifyBlockedToday;
                 const verifySourceLabel = disableMarkReviewedButton ? 'Marked reviewed' : 'Mark reviewed (manual)';
                 const verifySourceTitle = disableMarkReviewedButton ?
                     'This source is already marked reviewed for today. Edit the source to re-enable manual marking.' :
@@ -5844,7 +5865,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</span>' +
                     '<button type="button" class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableVerifySourceButton ? 'disabled ' : '') + 'title="' + escapeHtml(verifySourceButtonTitle) + '" ' +
                     'onclick="_runSourceCheck(\'' + jKey + '\',' + i + ')">' +
-                    (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : (verifiedToday ? '<i class="fa fa-check-circle"></i> Verified today' : '<i class="fa fa-search"></i> Verify source relevance')) + '</button>' +
+                    (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : (verifyBlockedToday ? '<i class="fa fa-check-circle"></i> Verified today' : '<i class="fa fa-search"></i> Verify source relevance')) + '</button>' +
                     '<button type="button" class="btn btn-sm btn-outline-success" ' + (disableMarkReviewedButton ? 'disabled ' : '') + 'title="' + verifySourceTitle + '" ' +
                     'onclick="_srcMarkVerified(\'' + jKey + '\',' + i + ')"><i class="fa fa-check"></i> ' + verifySourceLabel + '</button>' +
                     '<button type="button" class="btn btn-sm btn-outline-primary" title="Review this source\'s citation, URL, notes, and discovery details; reject part or all of it if no longer suitable." ' +
@@ -6320,6 +6341,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 btn.disabled = count === 0;
                 btn.innerHTML = '<i class="fa fa-trash"></i> Delete selected' + (count ? ' (' + count + ')' : '');
             }
+        }
+
+        function _srcToggleShowRejected(jKey, show) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            state.showRejected = !!show;
+            _renderJurisdictionBody(jKey);
         }
 
         function _srcToggleSelectAll(jKey, checked) {
@@ -8463,9 +8490,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _srcAutoSettleHtml(result) {
             const rejected = (result && result.auto_rejected) || [];
             const restored = (result && result.auto_restored) || [];
-            if (!rejected.length && !restored.length) return '';
+            const purged = (result && result.auto_purged) || [];
+            if (!rejected.length && !restored.length && !purged.length) return '';
 
             let html = '';
+            if (purged.length) {
+                html += '<div class="mt-2 mb-1 text-muted"><span class="badge badge-secondary">Cleaned up</span> ' +
+                    purged.length + ' replaced original(s) deleted. Each was replaced by narrower sources more than 30 days ago, every one of those is still in use, and the audit log keeps what each original was and what replaced it.</div>';
+            }
             if (rejected.length) {
                 html += '<div class="mt-2 mb-1"><span class="badge badge-secondary">Settled</span> <strong>' +
                     rejected.length + ' source(s) set aside automatically.</strong> ' +
@@ -8531,16 +8563,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ' <button type="button" class="btn btn-sm btn-outline-success py-0 px-1 ml-1" style="font-size:0.85em" onclick="_srcRestoreRejected(\'' + jKey + '\', ' + x.i + ')"><i class="fa fa-undo"></i> Restore</button>' +
                 '</div>';
             const rejectedHtml = (rejectedEntries.length ? ('<div class="mt-2 mb-1">' +
-                '<span class="badge badge-danger">Rejected</span> <strong>' + rejectedEntries.length + ' source(s)</strong> currently rejected - not used as authority, kept on file, restorable in one click.' +
-                rejectedEntries.map(entryHtml).join('') +
-                '</div>') : '') +
+                    '<span class="badge badge-danger">Rejected</span> <strong>' + rejectedEntries.length + ' source(s)</strong> currently rejected - not used as authority, kept on file, restorable in one click.' +
+                    rejectedEntries.map(entryHtml).join('') +
+                    '</div>') : '') +
                 (splitEntries.length ? ('<details class="mt-2 mb-1 text-muted"><summary style="cursor:pointer">' + splitEntries.length +
                     ' source(s) were replaced by narrower ones, one section each, kept only for the subjects its own text addresses. The originals are kept on file.</summary>' +
                     splitEntries.map(entryHtml).join('') + '</details>') : '');
             const repairSummary = String((_srcAccordionState[jKey] || {}).integrityRepairSummaryHtml || '');
             const repairSummaryHtml = repairSummary ? '<div class="mt-2" style="font-size:0.85em">' + repairSummary + '</div>' : '';
             if (!groups.length && !deferredGroups.length) {
-                return repairSummaryHtml + '<div class="mt-2 text-success" style="font-size:0.85em"><strong>✓</strong> No problems found in the saved sources.</div>' + rejectedHtml;
+                return repairSummaryHtml + '<div class="mt-2 text-success" style="font-size:0.85em"><strong>✓</strong> No problems found in the saved sources.</div>' + rejectedHtml +
+                    '<div style="font-size:0.85em">' + _srcAutoSettleHtml(result) + '</div>';
             }
 
             let out = repairSummaryHtml + '<div class="mt-2" style="font-size:0.85em">';
@@ -9266,12 +9299,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 let polling = true;
                 const poll = setInterval(async () => {
                     try {
-                        const p = ((await call('getSourceDiscoveryProgress', { progress_id: progressId })) || {}).progress || {};
+                        const p = ((await call('getSourceDiscoveryProgress', {
+                            progress_id: progressId
+                        })) || {}).progress || {};
                         if (polling && p.activity) setStep('Confirming this state\'s governing acts: ' + String(p.activity));
                     } catch (_) {}
                 }, 1500);
                 try {
-                    const r = await call('confirmJurisdictionActs', { jurisdiction: jKey, search: 1, auto: 1, progress_id: progressId });
+                    const r = await call('confirmJurisdictionActs', {
+                        jurisdiction: jKey,
+                        search: 1,
+                        auto: 1,
+                        progress_id: progressId
+                    });
                     let line = '<div>' + (r && r.confirmed ? '<strong>Governing acts confirmed.</strong> ' : '<strong>Governing acts: not yet confirmed.</strong> ') +
                         escapeHtml(String((r && r.message) || '')) + '</div>';
                     if (r && r.search_log) {
@@ -9290,7 +9330,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             if (((state.integrityResult || {}).split_candidates || []).length) {
-                const html = await _runSourceSplit(jKey, { auto: true, onProgress: setStep });
+                const html = await _runSourceSplit(jKey, {
+                    auto: true,
+                    onProgress: setStep
+                });
                 if (html) done.push(html);
             }
 

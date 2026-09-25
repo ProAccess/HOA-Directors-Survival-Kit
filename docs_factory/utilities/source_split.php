@@ -316,8 +316,8 @@ function sourceSplitBundledSource($client, string $jKey, string $layer, int $ind
         $sources[$index]['admission_rejected_at'] = $now;
         $sources[$index]['admission_rejected_by'] = 'auto_split';
         $sources[$index]['admission_rejected_reason'] = ($bundled
-                ? 'This citation bundled several acts in one record, so only part of it was ever checked. '
-                : 'This source was filed under subjects its own text had never been checked against. ')
+            ? 'This citation bundled several acts in one record, so only part of it was ever checked. '
+            : 'This source was filed under subjects its own text had never been checked against. ')
             . 'Each cited section was then checked on its own page against the subjects it was filed under. '
             . ($added
                 ? 'It was replaced by ' . count($added) . ' source(s), each kept only for the subjects its own text addresses: ' . implode('; ', $added) . '.'
@@ -348,4 +348,98 @@ function sourceSplitBundledSource($client, string $jKey, string $layer, int $ind
         'uncovered' => $plan['uncovered'],
         'detail' => $retire ? '' : $plan['reason'],
     ];
+}
+
+const SOURCE_SPLIT_PURGE_AFTER_DAYS = 30;
+
+/**
+ * Deletes originals a split replaced, once they can no longer be needed. A rejected record
+ * normally earns its keep by blocking re-admission and allowing a restore; a split original does
+ * neither usefully after the grace period, since a returning bundle is split again on arrival.
+ * Deleted only when all hold: rejected by the split and never restored, older than the grace
+ * period, its split recorded in the audit log, and every piece it produced still active.
+ *
+ * Deleting shifts every later source's position, and check-run records point at sources by
+ * position, so those are renumbered in the same step; evidence about a deleted source is dropped.
+ *
+ * @return array<int,array{index:int,citation:string}> the originals deleted (or that would be)
+ */
+function sourceSplitPurgeReplacedOriginals(string $jKey, string $layer, bool $apply, ?int $now = null): array
+{
+    $now ??= time();
+    $rules = loadRulesJson($jKey, $layer);
+    $sources = (array)($rules['sources'] ?? []);
+
+    $recorded = [];
+    foreach (glob(systemBase() . '/cache/audit/*.jsonl') ?: [] as $file) {
+        foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+            $entry = json_decode($line, true);
+            if (($entry['event'] ?? '') !== 'sourceSplit' || ($entry['details']['jurisdiction'] ?? '') !== $jKey) continue;
+            $recorded[trim((string)($entry['details']['citation'] ?? ''))] = (array)($entry['details']['added'] ?? []);
+        }
+    }
+
+    $active = [];
+    foreach ($sources as $s) {
+        if (is_array($s) && (string)($s['admission_status'] ?? '') !== 'rejected') $active[trim((string)($s['citation'] ?? ''))] = true;
+    }
+
+    $purge = [];
+    foreach ($sources as $i => $s) {
+        if (!is_array($s) || (string)($s['admission_status'] ?? '') !== 'rejected') continue;
+        if ((string)($s['admission_rejected_by'] ?? '') !== 'auto_split') continue;
+        $rejectedAt = strtotime((string)($s['admission_rejected_at'] ?? ''));
+        if ($rejectedAt === false || $now - $rejectedAt < SOURCE_SPLIT_PURGE_AFTER_DAYS * 86400) continue;
+        $citation = trim((string)($s['citation'] ?? ''));
+        if (!array_key_exists($citation, $recorded)) continue;
+        // A piece set aside since means the original may be wanted again as the fallback.
+        if (array_filter($recorded[$citation], static fn($piece): bool => !isset($active[trim((string)$piece)]))) continue;
+        $purge[(int)$i] = $citation;
+    }
+    if (!$purge || !$apply) return array_map(static fn($i, $c) => ['index' => $i, 'citation' => $c], array_keys($purge), $purge);
+
+    $shift = static function (?int $old) use ($purge): ?int {
+        if ($old === null) return null;
+        return $old - count(array_filter(array_keys($purge), static fn(int $d): bool => $d < $old));
+    };
+
+    $runPath = aiChecksFile($jKey, $layer);
+    $run = is_file($runPath) ? json_decode((string)file_get_contents($runPath), true) : null;
+    if (is_array($run)) {
+        $kept = [];
+        foreach ((array)($run['records'] ?? []) as $record) {
+            $idx = isset($record['source_index']) && is_numeric($record['source_index']) ? (int)$record['source_index'] : null;
+            if ($idx !== null && isset($purge[$idx]) && (string)($record['record_stage'] ?? '') === 'evidence') continue;
+            if ($idx !== null) $record['source_index'] = isset($purge[$idx]) ? null : $shift($idx);
+            if (is_array($record['sources_consulted'] ?? null)) {
+                $consulted = [];
+                foreach ($record['sources_consulted'] as $c) {
+                    $ci = isset($c['source_index']) && is_numeric($c['source_index']) ? (int)$c['source_index'] : null;
+                    if ($ci !== null && isset($purge[$ci])) continue;
+                    if ($ci !== null) $c['source_index'] = $shift($ci);
+                    $consulted[] = $c;
+                }
+                $record['sources_consulted'] = $consulted;
+            }
+            $kept[] = $record;
+        }
+        $run['records'] = $kept;
+        $run['record_count'] = count($kept);
+        foreach (['source_index', 'last_source_index'] as $key) {
+            if (isset($run[$key]) && is_numeric($run[$key])) $run[$key] = isset($purge[(int)$run[$key]]) ? null : $shift((int)$run[$key]);
+        }
+        @file_put_contents($runPath, json_encode($run, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+    }
+
+    $rules['sources'] = array_values(array_diff_key($sources, $purge));
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base === '' || @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) return [];
+
+    appendAuditLog('sourceSplitOriginalsPurged', [
+        'jurisdiction' => $jKey,
+        'layer' => $layer,
+        'deleted' => array_values($purge),
+        'grace_days' => SOURCE_SPLIT_PURGE_AFTER_DAYS,
+    ]);
+    return array_map(static fn($i, $c) => ['index' => $i, 'citation' => $c], array_keys($purge), $purge);
 }

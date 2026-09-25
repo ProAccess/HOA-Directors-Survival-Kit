@@ -4361,6 +4361,9 @@ function buildSourceVerificationRecord(string $jKey, string $layer, array $verif
         'page_age' => (string)($verification['page_age'] ?? ''),
         'excerpt_chars' => mb_strlen($excerpt),
         'excerpt_opening' => mb_substr(trim((string)preg_replace('/\s+/', ' ', $excerpt)), 0, 400),
+        // Whether the page text addresses this subject, from the check made at admission.
+        'topic_match' => (string)($verification['topic_match'] ?? ''),
+        'topic_match_reason' => mb_substr(trim((string)($verification['topic_match_reason'] ?? '')), 0, 300),
     ];
 }
 
@@ -9047,6 +9050,23 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
 }
 
 /**
+ * Which sources a run could draw on: citation, page, subjects and status of each. Screening
+ * results are left out, so re-screening alone does not invalidate a completed run.
+ */
+function checkRunSourcesFingerprint(array $rules): string
+{
+    $rows = [];
+    foreach ((array)($rules['sources'] ?? []) as $s) {
+        if (!is_array($s)) continue;
+        $topics = array_map('strval', (array)($s['topic_keys'] ?? []));
+        sort($topics);
+        $rows[] = [trim((string)($s['citation'] ?? '')), trim((string)($s['url'] ?? '')), $topics, (string)($s['admission_status'] ?? '')];
+    }
+    sort($rows);
+    return hash('sha256', (string)json_encode($rows));
+}
+
+/**
  * A completed run may be replayed while the Adaptive Topic still matches either the
  * source text reviewed by the run, the accepted text that run already activated,
  * or a minor editorial variation that still satisfies deterministic catalog guardrails.
@@ -10683,7 +10703,10 @@ switch ($action) {
             // previously made checkRunMatchesCurrentEntryText() vacuously return true (nothing
             // to compare) and falsely report "cached, nothing to do".
             $existingSynthesisCount = countDistinctSynthesizedTopics($existingRun['records'] ?? [], $topicKey, $scopeCategory);
-            if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingSynthesisCount > 0 && checkRunMatchesCurrentEntryText($existingRun, $topicKey, $scopeCategory)) {
+            // Drafts written from sources since split, narrowed or replaced must not be handed back as current.
+            $runSourcesFingerprint = checkRunSourcesFingerprint($rules);
+            $sourcesUnchanged = (string)($existingRun['sources_fingerprint'] ?? '') === $runSourcesFingerprint;
+            if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingSynthesisCount > 0 && $sourcesUnchanged && checkRunMatchesCurrentEntryText($existingRun, $topicKey, $scopeCategory)) {
                 $stamped = stampRulesSourceVerificationDates($jKey, $layer, $sourceIndex, $verifyAll);
                 jsonExit([
                     'ok' => true,
@@ -10842,6 +10865,7 @@ switch ($action) {
             }
             $run['status'] = $aborted ? 'canceled' : 'completed';
             $run['updated_at'] = date('c');
+            $run['sources_fingerprint'] = $runSourcesFingerprint;
             if ($aborted) {
                 $run['canceled_at'] = date('c');
             }
@@ -13042,6 +13066,7 @@ switch ($action) {
                     'restored' => array_column($settled['restored'], 'citation'),
                 ]);
             }
+            $purged = sourceSplitPurgeReplacedOriginals($jKey, $layer, true);
             $report = sourceIntegrityGroupedReport($jKey, $layer);
 
             jsonExit(array_merge([
@@ -13052,6 +13077,7 @@ switch ($action) {
                 // and what came back, with the citations, not left to notice a changed count.
                 'auto_rejected' => $settled['rejected'],
                 'auto_restored' => $settled['restored'],
+                'auto_purged' => $purged,
                 // A repair searches once per governing act, so this is what turns a count of
                 // subjects into the number of searches the operator is about to pay for.
                 'search_passes' => count(discoveryRegimePasses($jKey)),

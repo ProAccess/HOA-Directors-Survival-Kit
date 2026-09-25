@@ -86,5 +86,47 @@ $check('without the guard the same piece would merge into the original', count((
 @rmdir($dir);
 @rmdir(dirname($dir));
 
+echo "\nD: replaced originals are deleted only when nothing can need them\n";
+$jKey = 'test/splitpurge';
+$dir = systemBase() . '/jurisdictions/' . $jKey;
+@mkdir($dir, 0775, true);
+$old = date('c', time() - 40 * 86400);
+$recent = date('c', time() - 5 * 86400);
+file_put_contents($dir . '/rules.json', json_encode(['sources' => [
+    ['citation' => 'Old Bundle', 'admission_status' => 'rejected', 'admission_rejected_by' => 'auto_split', 'admission_rejected_at' => $old],
+    ['citation' => 'Piece A', 'topic_keys' => ['a/one']],
+    ['citation' => 'Recent Bundle', 'admission_status' => 'rejected', 'admission_rejected_by' => 'auto_split', 'admission_rejected_at' => $recent],
+    ['citation' => 'Orphaned Bundle', 'admission_status' => 'rejected', 'admission_rejected_by' => 'auto_split', 'admission_rejected_at' => $old],
+    ['citation' => 'Person Rejected', 'admission_status' => 'rejected', 'admission_rejected_at' => $old],
+    ['citation' => 'Piece B', 'topic_keys' => ['b/one']],
+]]));
+$auditFile = systemBase() . '/cache/audit/0000-test-splitpurge.jsonl';
+file_put_contents($auditFile, implode("\n", array_map(static fn(array $d): string => json_encode(['event' => 'sourceSplit', 'details' => $d + ['jurisdiction' => $jKey]]), [
+    ['citation' => 'Old Bundle', 'added' => ['Piece A', 'Piece B']],
+    ['citation' => 'Recent Bundle', 'added' => ['Piece A']],
+    ['citation' => 'Orphaned Bundle', 'added' => ['Piece Gone']],
+])) . "\n");
+$runPath = aiChecksFile($jKey, 'system');
+file_put_contents($runPath, json_encode(['records' => [
+    ['record_stage' => 'evidence', 'source_index' => 0],
+    ['record_stage' => 'evidence', 'source_index' => 5],
+    ['record_stage' => 'synthesis', 'source_index' => null, 'sources_consulted' => [['source_index' => 0], ['source_index' => 5]]],
+]]));
+
+$would = array_column(sourceSplitPurgeReplacedOriginals($jKey, 'system', false), 'citation');
+$check('only the old original whose pieces are all active qualifies', $would === ['Old Bundle'], json_encode($would));
+sourceSplitPurgeReplacedOriginals($jKey, 'system', true);
+$left = array_column((array)(loadRulesJson($jKey, 'system')['sources'] ?? []), 'citation');
+$check('a recent, orphaned or person-rejected record is kept', $left === ['Piece A', 'Recent Bundle', 'Orphaned Bundle', 'Person Rejected', 'Piece B'], json_encode($left));
+$run = json_decode((string)file_get_contents($runPath), true);
+$check('evidence about the deleted source is dropped', count($run['records']) === 2, (string)count($run['records']));
+$check('later positions are renumbered', ($run['records'][0]['source_index'] ?? null) === 4, json_encode($run['records'][0] ?? []));
+$check('consulted-source positions are renumbered', array_column($run['records'][1]['sources_consulted'], 'source_index') === [4], json_encode($run['records'][1]['sources_consulted'] ?? []));
+@unlink($auditFile);
+@unlink($runPath);
+@unlink($dir . '/rules.json');
+@rmdir($dir);
+@rmdir(dirname($dir));
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);
