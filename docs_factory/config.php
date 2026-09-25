@@ -506,13 +506,15 @@ $ai_cost_estimates = [
     'per_web_search_usd' => (float)(getenv('AI_COST_PER_WEB_SEARCH_USD') ?: 0.01),
 ];
 
-// Jurisdiction table indicator for whether source coverage is substantial
-// enough to generate a jurisdiction-aligned document version.
+// Jurisdiction table indicator thresholds: whether source coverage (Src) is substantial
+// enough to generate a jurisdiction-aligned document version, and the matched-source
+// share at which the Authority gauge turns green (below it stays neutral gray).
 $jurisdiction_alignment_indicator = [
     'green_min_ratio' => (float)(getenv('JURISDICTION_ALIGNMENT_GREEN_MIN_RATIO') ?: 0.40),
     'dark_gray_below_ratio' => (float)(getenv('JURISDICTION_ALIGNMENT_DARK_GRAY_BELOW_RATIO') ?: 0.40),
     'light_gray_below_ratio' => (float)(getenv('JURISDICTION_ALIGNMENT_LIGHT_GRAY_BELOW_RATIO') ?: 0.20),
     'very_light_gray_below_ratio' => (float)(getenv('JURISDICTION_ALIGNMENT_VERY_LIGHT_GRAY_BELOW_RATIO') ?: 0.10),
+    'authority_green_min_ratio' => (float)(getenv('JURISDICTION_AUTHORITY_GREEN_MIN_RATIO') ?: 0.67),
 ];
 foreach ($jurisdiction_alignment_indicator as $alignmentKey => $alignmentValue) {
     if ($alignmentValue < 0.0) {

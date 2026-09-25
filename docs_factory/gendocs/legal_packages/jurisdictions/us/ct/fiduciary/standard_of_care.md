@@ -1,0 +1,5 @@
+Under Conn. Gen. Stat. § 33-1104, each director, including on committees, must act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner the director reasonably believes serves the association's best interests. {ifThenElse(incorporated, "", "Since we are not incorporated, this statute may not bind us directly, but it is our best benchmark.")}
+
+In practice, we read materials before meetings and ask questions rather than defer to the most confident voice. We understand our budget and reserves well enough to spot an unaffordable proposal, and we attend consistently.
+
+The standard does not require expertise. Directors may rely on information, reports, and financial data from officers, employees, attorneys, accountants, other professionals, or a board committee they reasonably believe competent. Reliance is not in good faith if we know something that makes it unwarranted. Directors who meet this standard are not liable for board actions or failures to act.

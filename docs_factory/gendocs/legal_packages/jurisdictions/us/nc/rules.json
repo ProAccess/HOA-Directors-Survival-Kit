@@ -8,9 +8,9 @@
     "sources": [
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-102, 47F-3-107.1, 47C-3-102",
-            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
-            "last_verified": "2026-09-17T16:02:09-07:00",
-            "last_change_check": "2026-09-17T16:02:09-07:00",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html",
+            "last_verified": "2026-09-24T17:32:10-07:00",
+            "last_change_check": "2026-09-24T17:32:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -27,8 +27,25 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-22T13:14:41-07:00",
+            "link_checked_at": "2026-09-24T17:32:02-07:00",
             "link_content_hash": "3b1f342a9fecd392f8fd9d4d2371506b101a2bddf6d1ec23bbfd1fb05d9c3c52",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:32:02-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:28-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:29-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -39,29 +56,15 @@
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
-            "link_url_status": {
-                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-22T13:14:40-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:40-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:41-07:00"
-                }
-            }
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-115, 47F-3-116, 47C-3-115",
-            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-115.html|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
-            "last_verified": "2026-09-17T16:02:09-07:00",
-            "last_change_check": "2026-09-17T16:02:09-07:00",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-115.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-116.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-115.html",
+            "last_verified": "2026-09-24T17:32:10-07:00",
+            "last_change_check": "2026-09-24T17:32:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -76,8 +79,25 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-22T13:14:41-07:00",
+            "link_checked_at": "2026-09-24T17:32:02-07:00",
             "link_content_hash": "a7cccfa4f24fd7a3b3c47160a82e4064a3fdd0b6f199ce03d6e6f7d229f967ce",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-115.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:32:03-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-116.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:30-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-115.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:30-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -88,29 +108,15 @@
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
-            "link_url_status": {
-                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-115.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-22T13:14:41-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:41-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:41-07:00"
-                }
-            }
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-103, 47C-3-103",
-            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
-            "last_verified": "2026-09-17T16:02:09-07:00",
-            "last_change_check": "2026-09-17T16:02:09-07:00",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
+            "last_verified": "2026-09-24T17:32:10-07:00",
+            "last_change_check": "2026-09-24T17:32:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -125,8 +131,20 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-22T13:14:42-07:00",
+            "link_checked_at": "2026-09-24T17:32:03-07:00",
             "link_content_hash": "7802e44479d7dea59db9dff0e44e2197a57c427c5a6d69f0a777c78e618d5130",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:32:03-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:31-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -137,29 +155,15 @@
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
-            "link_url_status": {
-                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-22T13:14:42-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:42-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:42-07:00"
-                }
-            }
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
         },
         {
-            "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-118, 47F-4-109, 47C-3-118, 47C-4-109",
-            "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F | https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
-            "last_verified": "2026-09-17T16:02:09-07:00",
-            "last_change_check": "2026-09-17T16:02:09-07:00",
+            "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-118, 47C-3-118, 47C-4-109",
+            "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-118.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-4-109.html",
+            "last_verified": "2026-09-24T17:32:10-07:00",
+            "last_change_check": "2026-09-24T17:32:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -173,9 +177,30 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T16:02:04-07:00",
+            "link_checked_at": "2026-09-24T17:36:26-07:00",
             "link_content_hash": "584a9c8ac0b23ca35106b5b75fa4031f6024a9189d2cd2df0a4c00ad66576eb8",
-            "link_url_status": [],
+            "link_url_status": {
+                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:36:27-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:32-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-118.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:33-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-4-109.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:33-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -185,13 +210,16 @@
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
             "consolidated_notes": [],
-            "consolidated_at": ""
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-108, 47F-3-110, 47C-3-108, 47C-3-110",
-            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
-            "last_verified": "2026-09-17T16:02:09-07:00",
-            "last_change_check": "2026-09-17T16:02:09-07:00",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-110.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-108.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-110.html",
+            "last_verified": "2026-09-24T17:32:10-07:00",
+            "last_change_check": "2026-09-24T17:32:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -208,8 +236,30 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-22T13:14:42-07:00",
+            "link_checked_at": "2026-09-24T17:32:04-07:00",
             "link_content_hash": "4ce88fc71f3d711cc5fa2544e8f6edfa2ade471291c44aabdc6490bd267a9835",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:32:04-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-110.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:34-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-108.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:35-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-110.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:35-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -220,29 +270,15 @@
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
-            "link_url_status": {
-                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-22T13:14:42-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:42-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:42-07:00"
-                }
-            }
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
         },
         {
-            "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-107.1, 47F-3-107.2, 47C-3-102",
-            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
-            "last_verified": "2026-09-17T16:02:09-07:00",
-            "last_change_check": "2026-09-17T16:02:09-07:00",
+            "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-107.1, 47C-3-102",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html",
+            "last_verified": "2026-09-24T17:32:10-07:00",
+            "last_change_check": "2026-09-24T17:32:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -258,8 +294,20 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-22T13:14:43-07:00",
+            "link_checked_at": "2026-09-24T17:36:26-07:00",
             "link_content_hash": "557960a69e667724542c362eea4020a32b0c5897baa32cbca934c297975a07ea",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:36:27-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:36-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -270,29 +318,15 @@
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
-            "link_url_status": {
-                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-22T13:14:43-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:43-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:43-07:00"
-                }
-            }
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-103, 47F-3-118, 47C-3-103",
-            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
-            "last_verified": "2026-09-17T16:02:09-07:00",
-            "last_change_check": "2026-09-17T16:02:09-07:00",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
+            "last_verified": "2026-09-24T17:32:10-07:00",
+            "last_change_check": "2026-09-24T17:32:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -309,8 +343,25 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-22T13:14:43-07:00",
+            "link_checked_at": "2026-09-24T17:32:05-07:00",
             "link_content_hash": "7802e44479d7dea59db9dff0e44e2197a57c427c5a6d69f0a777c78e618d5130",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:32:05-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:36-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:36-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -321,29 +372,15 @@
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
-            "link_url_status": {
-                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-22T13:14:43-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:43-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:43-07:00"
-                }
-            }
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-108, 47F-3-109, 47C-3-108",
-            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
-            "last_verified": "2026-09-17T16:02:09-07:00",
-            "last_change_check": "2026-09-17T16:02:09-07:00",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-109.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-108.html",
+            "last_verified": "2026-09-24T17:32:10-07:00",
+            "last_change_check": "2026-09-24T17:32:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -360,8 +397,25 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-22T13:14:43-07:00",
+            "link_checked_at": "2026-09-24T17:32:05-07:00",
             "link_content_hash": "4ce88fc71f3d711cc5fa2544e8f6edfa2ade471291c44aabdc6490bd267a9835",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:32:06-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-109.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:36-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-108.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:36-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -372,29 +426,15 @@
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
-            "link_url_status": {
-                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-22T13:14:43-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:43-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:43-07:00"
-                }
-            }
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-114, 47F-3-118, 47C-3-114",
-            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-114.html|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F|https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C",
-            "last_verified": "2026-09-17T16:02:09-07:00",
-            "last_change_check": "2026-09-17T16:02:09-07:00",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-114.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-114.html",
+            "last_verified": "2026-09-24T17:32:10-07:00",
+            "last_change_check": "2026-09-24T17:32:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -409,8 +449,25 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-22T13:14:44-07:00",
+            "link_checked_at": "2026-09-24T17:32:06-07:00",
             "link_content_hash": "373809ecc0d3a10cfedc4998de86168c8a01ef6673b3c040a41cee031888fa83",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-114.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:32:06-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:37-07:00"
+                },
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-114.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-24T17:31:37-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -421,23 +478,9 @@
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
-            "link_url_status": {
-                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-114.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-22T13:14:43-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:43-07:00"
-                },
-                "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47C": {
-                    "status": "citation_list",
-                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                    "checked_at": "2026-09-22T13:14:44-07:00"
-                }
-            }
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "authority_tier": "official"
         }
     ]
 }

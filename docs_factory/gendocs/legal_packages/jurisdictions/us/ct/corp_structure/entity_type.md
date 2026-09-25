@@ -1,0 +1,5 @@
+{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. Connecticut's Common Interest Ownership Act (Conn. Gen. Stat. § 47-243) requires every owners' association to be organized as a business or nonstock corporation, trust, partnership, or unincorporated association, and to exist no later than the first unit sale. Membership consists exclusively of the owners, and an executive board governs. Ours is {ifThenElse(incorporated, "incorporated, so Connecticut corporation law, the Act, and our governing documents shape how we operate", "an unincorporated association, so the Act and our governing documents shape how we operate")}.
+
+Our {num_directors} directors act only as a board, in properly noticed meetings. They put the association's interests ahead of personal preferences.
+
+As best practice, we {ifThen(incorporated, "file required annual reports, maintain a registered agent, ")}keep accurate minutes, hold funds in accounts titled to the association, and sign contracts in its name.

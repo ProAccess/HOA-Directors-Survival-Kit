@@ -1116,19 +1116,28 @@ function saveSourceInferredUrlPatterns(array $patterns): bool
 /** The official URL for this citation, or '' when this jurisdiction has no known pattern. */
 function sourceOfficialUrlForCitation(string $jKey, string $citation): string
 {
+    return sourceOfficialUrlForSection($jKey, $citation, sourceExtractPrimarySectionToken($citation));
+}
+
+/** The official URL for one section named in a citation, which may name several. */
+function sourceOfficialUrlForSection(string $jKey, string $citation, string $section): string
+{
     $jKey = strtolower(trim($jKey));
+    $section = trim($section);
+    if ($section === '') return '';
 
     $builder = sourceOfficialUrlBuilders()[$jKey] ?? null;
     if (is_callable($builder)) {
-        $section = sourceExtractPrimarySectionToken($citation);
-        if ($section === '') return '';
         $url = trim((string)$builder($citation, $section));
         return filter_var($url, FILTER_VALIDATE_URL) ? $url : '';
     }
 
     // Hand-written builders win: they were confirmed by a person reading a real section.
     $template = (string)(loadSourceInferredUrlPatterns()[$jKey]['template'] ?? '');
-    return $template === '' ? '' : sourceRenderOfficialUrlTemplate($template, $citation);
+    if ($template === '') return '';
+    $primary = sourceExtractPrimarySectionToken($citation);
+    if ($primary === '') return '';
+    return sourceRenderOfficialUrlTemplate($template, str_replace($primary, $section, $citation));
 }
 
 /**
@@ -12770,13 +12779,41 @@ switch ($action) {
             if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
 
             require_once __DIR__ . '/source_integrity.php';
-            $result = sourceIntegrityRebuildContentsPageLinks($jKey, $layer);
+            $contents = sourceIntegrityRebuildContentsPageLinks($jKey, $layer);
+            $alternates = sourceIntegrityRebuildFailedAlternateLinks($jKey, $layer);
+            $result = [
+                'fixed' => array_merge($contents['fixed'], $alternates['fixed']),
+                'unfixable' => (int)$contents['unfixable'] + (int)$alternates['unfixable'],
+            ];
+
+            // Screened here rather than left for the operator: a rebuilt link is only a proposal
+            // until its page is shown to display the cited section.
+            $screened = ['ok' => 0, 'failed' => 0];
+            if ($result['fixed']) {
+                if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+                $rules = loadRulesJson($jKey, $layer);
+                $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+                $timeout = max(5, (int)(sourceDiscoveryPolicy()['request_timeout_secs'] ?? 15));
+                $checkedAt = date('c');
+                foreach (array_unique(array_column($result['fixed'], 'index')) as $idx) {
+                    if (!is_array($sources[$idx] ?? null)) continue;
+                    $verdict = screenSourceLink($sources[$idx], $timeout);
+                    applySourceLinkVerdict($sources[$idx], $verdict, $checkedAt, $jKey, $layer);
+                    $screened[$verdict['status'] === 'ok' ? 'ok' : 'failed']++;
+                }
+                $rules['sources'] = $sources;
+                $rulesBase = $layer === 'system' ? systemBase() : authorBase();
+                if ($rulesBase !== '') {
+                    @file_put_contents($rulesBase . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                }
+            }
 
             appendAuditLog('sourceIntegrityFixContentsLinks', [
                 'jurisdiction' => $jKey,
                 'layer' => $layer,
                 'fixed' => count($result['fixed']),
                 'unfixable' => (int)$result['unfixable'],
+                'screened' => $screened,
             ]);
 
             $fixedCount = count($result['fixed']);
@@ -12785,9 +12822,11 @@ switch ($action) {
                 'jurisdiction' => $jKey,
                 'fixed' => $result['fixed'],
                 'unfixable' => (int)$result['unfixable'],
+                'screened' => $screened,
                 'message' => $fixedCount
-                    ? ($fixedCount . ' link(s) rebuilt to point at the cited section. They have not been fetched yet, so run "Screen source pages" to confirm each one opens.'
-                        . ((int)$result['unfixable'] > 0 ? ' ' . (int)$result['unfixable'] . ' could not be rebuilt automatically: no link pattern is on record for that site.' : ''))
+                    ? ($fixedCount . ' source(s) now link to the official page of each cited section, and their pages were screened: '
+                        . $screened['ok'] . ' confirmed' . ($screened['failed'] ? ', ' . $screened['failed'] . ' still failing' : '') . '.'
+                        . ((int)$result['unfixable'] > 0 ? ' ' . (int)$result['unfixable'] . ' could not be rebuilt automatically: no link pattern is on record for every section they cite.' : ''))
                     : 'No links could be rebuilt automatically: no link pattern is on record for these sites. They need a fresh search instead.',
             ]);
         }

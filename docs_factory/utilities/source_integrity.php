@@ -783,7 +783,7 @@ function sourceIntegrityRepairableCodes(): array
  */
 function sourceIntegrityFreeRepairableCodes(): array
 {
-    return ['url_is_contents_page'];
+    return ['url_is_contents_page', 'alternate_link_failed'];
 }
 
 /**
@@ -967,6 +967,69 @@ function sourceIntegrityRebuildContentsPageLinks(string $jKey, string $layer): a
         $sources[$i]['link_content_hash'] = '';
 
         $fixed[] = ['index' => $i, 'citation' => $citation, 'url' => $rebuilt];
+    }
+
+    if ($fixed) {
+        $rules['sources'] = $sources;
+        if (@file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+            return ['fixed' => [], 'unfixable' => $unfixable];
+        }
+    }
+
+    return ['fixed' => $fixed, 'unfixable' => $unfixable];
+}
+
+/**
+ * Replaces a working source's failing extra pages with the official page of each section it
+ * cites. Chapter indexes stored beside a section link (all nine us/nc sources, 2026-09-24)
+ * screen as citation lists, so they carried no law for the sections they stood in for.
+ * Applied only when every cited section gets a page, so no section loses its only address.
+ *
+ * @return array{fixed:array<int,array{index:int,citation:string,url:string}>,unfixable:int}
+ */
+function sourceIntegrityRebuildFailedAlternateLinks(string $jKey, string $layer): array
+{
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base === '') return ['fixed' => [], 'unfixable' => 0];
+    $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+
+    $rules = loadRulesJson($jKey, $layer);
+    $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+
+    $fixed = [];
+    $unfixable = 0;
+
+    foreach ($sources as $i => $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+        if ((string)($source['link_status'] ?? '') !== 'ok') continue;
+
+        $perUrl = is_array($source['link_url_status'] ?? null) ? $source['link_url_status'] : [];
+        $urls = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))));
+        $failing = array_values(array_filter($urls, static function (string $u) use ($perUrl): bool {
+            $status = trim((string)($perUrl[$u]['status'] ?? ''));
+            return $status !== '' && $status !== 'ok';
+        }));
+        if (!$failing) continue;
+
+        $citation = trim((string)($source['citation'] ?? ''));
+        $tokens = extractCitedSectionTokens($citation);
+        $built = [];
+        foreach ($tokens as $token) {
+            $url = sourceOfficialUrlForSection($jKey, $citation, (string)$token);
+            if ($url !== '') $built[] = $url;
+        }
+        if (!$tokens || count($built) !== count($tokens)) {
+            $unfixable++;
+            continue;
+        }
+
+        $kept = array_values(array_diff($urls, $failing));
+        $merged = array_values(array_unique(array_merge($kept, $built)));
+        foreach ($failing as $url) unset($perUrl[$url]);
+
+        $sources[$i]['url'] = implode('|', $merged);
+        $sources[$i]['link_url_status'] = $perUrl;
+        $fixed[] = ['index' => $i, 'citation' => $citation, 'url' => $sources[$i]['url']];
     }
 
     if ($fixed) {

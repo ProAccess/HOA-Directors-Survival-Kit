@@ -1,0 +1,9 @@
+Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.
+
+Eligibility should come from our declaration and bylaws. These may require, for example, that a candidate be an owner of record, be current on assessments, or not be a co-owner of a {dwelling_type} already represented on the board. The board should not create new qualifications by resolution. Connecticut law bars the executive board from acting on the association's behalf to determine board members' qualifications (Conn. Gen. Stat. § 47-245(b)). Changes belong in the governing documents, adopted through the owner approval process those documents require.
+
+Directors deciding eligibility questions owe our association the care and loyalty required of a corporate director. They are also subject to the conflict-of-interest rules that govern directors of Connecticut nonstock corporations (Conn. Gen. Stat. § 47-245(a)). In practice, a director who is also a candidate, or who is closely tied to one, should step aside from ruling on a rival's eligibility.
+
+Handle disqualification carefully. Notify the candidate in writing, state the specific provision relied on, and give a real opportunity to cure where cure is possible, such as paying a delinquent balance. Record the decision and its basis in the minutes.
+
+Before rejecting any nomination, have our attorney confirm that the qualification is permitted under current Connecticut law and our governing documents.

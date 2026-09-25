@@ -905,7 +905,7 @@
                 "incorporation"
             ],
             "default_regime": "planned_community",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "planned_community",
@@ -918,7 +918,21 @@
                     },
                     "effective": "1999-01-01",
                     "applies_when": "Planned community created on or after 1 January 1999.",
-                    "qualifier": "This association is a PLANNED COMMUNITY governed by the North Carolina Planned Community Act, N.C.G.S. chapter 47F. Report only the chapter 47F provision."
+                    "qualifier": "This association is a PLANNED COMMUNITY governed by the North Carolina Planned Community Act, N.C.G.S. chapter 47F. Report only the chapter 47F provision.",
+                    "evidence": [
+                        {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "N.C. Gen. Stat. § 47F-1-102 (Applicability)",
+                            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-1-102.html",
+                            "quote": "This Chapter applies to all planned communities created within this State on or after January 1, 1999, except as otherwise provided in this section",
+                            "checked_on": "2026-09-24",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "condominium",
@@ -931,7 +945,21 @@
                     },
                     "effective": "1986-10-01",
                     "applies_when": "Condominium created on or after 1 October 1986.",
-                    "qualifier": "This association is a CONDOMINIUM governed by the North Carolina Condominium Act, N.C.G.S. chapter 47C. Report only the chapter 47C provision."
+                    "qualifier": "This association is a CONDOMINIUM governed by the North Carolina Condominium Act, N.C.G.S. chapter 47C. Report only the chapter 47C provision.",
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "N.C. Gen. Stat. § 47C-1-102 (Applicability)",
+                            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_47C/Article_1.html",
+                            "quote": "This Chapter applies to all condominiums created within this State after October 1, 1986.",
+                            "checked_on": "2026-09-24",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "unit_ownership",
@@ -943,7 +971,17 @@
                         ]
                     },
                     "applies_when": "Condominium created before 1 October 1986.",
-                    "qualifier": "This association is a North Carolina condominium created before October 1986 and governed by the Unit Ownership Act, N.C.G.S. chapter 47A."
+                    "qualifier": "This association is a North Carolina condominium created before October 1986 and governed by the Unit Ownership Act, N.C.G.S. chapter 47A.",
+                    "evidence": [
+                        {
+                            "claim": "Condominiums submitted to the Unit Ownership Act",
+                            "authority": "N.C. Gen. Stat. § 47A-2 (Declaration creating unit ownership; recordation)",
+                            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47A/GS_47A-2.html",
+                            "quote": "Unit ownership may be created by an owner or the co-owners of a building by an express declaration of their intention to submit such property to the provisions of the Article",
+                            "checked_on": "2026-09-24",
+                            "proposed_by": "manual: quote copied from the official page, requires review"
+                        }
+                    ]
                 }
             ],
             "overlays": [
@@ -955,10 +993,165 @@
                             "55A"
                         ]
                     },
-                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                    "applies_when": "Association is incorporated as a nonprofit corporation.",
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "G.S. 55A-17-01 (Applicability of Chapter)",
+                            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_55A/GS_55A-17-01.html",
+                            "quote": "All nonprofit corporations without capital stock heretofore or hereafter organized under any other act",
+                            "checked_on": "2026-09-24",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
-            "notes": "All 9 stored sources are regime-spanning. Link health is good (9/9 ok), so the ambiguity is in the citations rather than the pages."
+            "notes": "All 9 stored sources are regime-spanning. Link health is good (9/9 ok), so the ambiguity is in the citations rather than the pages.",
+            "bootstrap": {
+                "generated_on": "2026-09-24T17:20:26-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "North Carolina Condominium Act",
+                        "citation_range": "N.C. Gen. Stat. §§ 47C-1-101 through 47C-4-117 (Chapter 47C)",
+                        "scope_section": "N.C. Gen. Stat. § 47C-1-102 (Applicability)",
+                        "scope_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_47C/Article_1.html",
+                        "claimed_quote": "This Chapter applies to all condominiums created within this State after October 1, 1986.",
+                        "effective_date_note": "The Act applies fully to condominiums created after October 1, 1986; a specified list of sections (e.g., 47C-1-105, 47C-1-106, 47C-1-107, 47C-2-103, 47C-2-104, 47C-2-121, portions of 47C-3-102, 47C-3-103, 47C-3-107.1, 47C-3-108, 47C-3-111, 47C-3-112, 47C-3-116, 47C-3-118, 47C-3-121, and 47C-4-117) also apply retroactively to condominiums created on or before that date, but only to events/circumstances occurring after October 1, 1986. Condominiums created before that date remain otherwise governed by Chapter 47A (Unit Ownership Act) except as modified by these carve-outs.",
+                        "confidence": 0.94,
+                        "notes": "Chapter 47A (Unit Ownership Act) remains the governing act for older condominiums not covered by 47C's retroactive sections, but new condominiums since Oct. 1, 1986 fall under Chapter 47C. The chapter's table of contents lists sections through at least 47C-4-115, with cross-references confirming existence of at least 47C-4-117.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "N.C. Gen. Stat. § 47C-1-102 (Applicability)",
+                            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_47C/Article_1.html",
+                            "quote": "This Chapter applies to all condominiums created within this State after October 1, 1986.",
+                            "checked_on": "2026-09-24",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "yes",
+                        "act_name": "North Carolina Planned Community Act",
+                        "citation_range": "N.C. Gen. Stat. §§ 47F-1-101 through 47F-3-122",
+                        "scope_section": "N.C. Gen. Stat. § 47F-1-102 (Applicability)",
+                        "scope_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-1-102.html",
+                        "claimed_quote": "This Chapter applies to all planned communities created within this State on or after January 1, 1999, except as otherwise provided in this section",
+                        "effective_date_note": "Applies to planned communities created on or after January 1, 1999; certain enumerated sections (e.g., variation, declaration/bylaws construction, amendment, specified owners'-association powers, executive board provisions, transfer of declarant rights, upkeep/assessments, fines/suspension procedures, meetings, common-expense assessments, liens, records, flags/political signs, and attorneys'-fee limits) also apply retroactively to planned communities created before that date, subject to declaration/articles opt-out where allowed.",
+                        "confidence": 0.95,
+                        "notes": "Chapter 47F governs detached-lot 'planned communities'/HOA lot regimes; the separate Condominium Act (Chapter 47C) governs condominiums, so the two are distinct acts in North Carolina. Chapter 47F excludes communities with 20 or fewer lots and all-nonresidential communities unless the declaration opts in.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "N.C. Gen. Stat. § 47F-1-102 (Applicability)",
+                            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-1-102.html",
+                            "quote": "This Chapter applies to all planned communities created within this State on or after January 1, 1999, except as otherwise provided in this section",
+                            "checked_on": "2026-09-24",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "yes",
+                        "act_name": "Chapter 54, Subchapter IV \"Cooperative Associations\" (North Carolina General Statutes) — no separate act specifically titled a \"Housing Cooperative Act\" exists; housing cooperatives are organized under this general cooperative-association subchapter",
+                        "citation_range": "G.S. 54-111 through 54-165",
+                        "scope_section": "G.S. 54-111 (Nature of the association)",
+                        "scope_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByArticle/Chapter_54/Article_16.pdf",
+                        "claimed_quote": "may associate themselves as a mutual association, society, company, or exchange, for the purpose of conducting any agricultural, housing",
+                        "effective_date_note": "none known; G.S. 54-111 contains no vintage cut-off and applies regardless of when the association was organized, subject to amendments over time (most recently 1985, c. 542)",
+                        "confidence": 0.55,
+                        "notes": "North Carolina has no dedicated stock/housing-cooperative statute like its Condominium Act (Ch. 47C) or Planned Community Act (Ch. 47F); those two acts expressly exclude cooperatives from their scope, stating 'neither a cooperative nor a condominium is a planned community.' Housing cooperatives (including apartment housing, per G.S. 54-111) are instead organized as mutual, nonprofit-style cooperative corporations under Chapter 54, Subchapter IV, with Chapter 55 (NC Business Corporation Act) applying supplementally to those with capital stock under G.S. 54-142.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in PDF text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "G.S. 54-111 (Nature of the association)",
+                            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByArticle/Chapter_54/Article_16.pdf",
+                            "quote": "may associate themselves as a mutual association, society, company, or exchange, for the purpose of conducting any agricultural, housing",
+                            "checked_on": "2026-09-24",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "",
+                        "confidence": 0.75,
+                        "notes": "G.S. 47F-3-103(a) (North Carolina Planned Community Act) applies nonprofit-corporation officer/director standards (G.S. 55A-8-42, 55A-8-30) to executive board members, but contains no 'whether or not incorporated' or similar regardless-of-incorporation clause; instead, G.S. 47F-3-101 affirmatively requires that a lot owners' association 'shall be incorporated no later than the date the first lot in the planned community is conveyed' and organized as a nonprofit corporation, so the statute presumes incorporation rather than covering unincorporated associations. A 2017 bill draft (H814/DRH10255) would have added an option for an association to organize 'as an unincorporated nonprofit association,' but this search did not confirm that language was enacted into the current codified Chapter 47F text; the currently codified G.S. 47F-3-101 retrieved does not contain it.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "North Carolina Nonprofit Corporation Act",
+                        "citation_range": "G.S. 55A-1-01 through 55A-18-07",
+                        "scope_section": "G.S. 55A-17-01 (Applicability of Chapter)",
+                        "scope_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_55A/GS_55A-17-01.html",
+                        "claimed_quote": "All nonprofit corporations without capital stock heretofore or hereafter organized under any other act",
+                        "effective_date_note": "none known; Section 55A-17-01 applies to all qualifying nonprofit corporations without capital stock regardless of formation date, subject to a carve-out for hospital/medical service corporations incorporated prior to July 1, 1957",
+                        "confidence": 0.8,
+                        "notes": "Short title is at 55A-1-01, but the actual applicability/scope provision defining which corporations the Chapter governs is 55A-17-01, titled 'Applicability of Chapter.' Chapter 55A also contains Article 18 (Personal Privacy Protection Act, 55A-18-01 to 55A-18-07) as its final article, so the chapter's citation range runs through 55A-18-07.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "G.S. 55A-17-01 (Applicability of Chapter)",
+                            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_55A/GS_55A-17-01.html",
+                            "quote": "All nonprofit corporations without capital stock heretofore or hereafter organized under any other act",
+                            "checked_on": "2026-09-24",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    }
+                ]
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-24T17:31:22-07:00"
         },
         "us/al": {
             "label": "Alabama",
@@ -2115,7 +2308,7 @@
         "us/mi": {
             "label": "us/mi",
             "model": "parallel",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -2305,7 +2498,9 @@
                         }
                     }
                 ]
-            }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-24T14:29:12-07:00"
         },
         "us/ct": {
             "label": "Connecticut",

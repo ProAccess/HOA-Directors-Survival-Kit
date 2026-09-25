@@ -116,5 +116,19 @@ $check(
     implode(',', array_keys(sourceOfficialUrlBuilders()))
 );
 
+echo "\nE: every section a citation names gets its own page\n";
+$ncCitation = 'N.C. Gen. Stat. §§ 47F-3-102, 47F-3-107.1, 47C-3-102';
+$check(
+    'a later section in the citation is built, not only the first',
+    sourceOfficialUrlForSection('us/nc', $ncCitation, '47C-3-102') === 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html',
+    sourceOfficialUrlForSection('us/nc', $ncCitation, '47C-3-102')
+);
+$check(
+    'the primary section still matches the citation-level builder',
+    sourceOfficialUrlForSection('us/nc', $ncCitation, '47F-3-102') === sourceOfficialUrlForCitation('us/nc', $ncCitation),
+    sourceOfficialUrlForSection('us/nc', $ncCitation, '47F-3-102')
+);
+$check('an empty section is refused', sourceOfficialUrlForSection('us/nc', $ncCitation, '') === '', 'built something');
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

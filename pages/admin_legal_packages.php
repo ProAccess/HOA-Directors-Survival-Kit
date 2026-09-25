@@ -281,8 +281,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         /* Health is a separate fact from Review (the review schedule): whether the sources
            already on file have a known problem. Fixed pill width regardless of digit count,
            unlike Review's text label, so the column does not jump around as counts change.
-           OK deliberately has NO pill background (just the same bare checkmark used in
-           Topics, .lp-ready-done) so the problem pills are what draws the eye. */
+           OK deliberately has NO pill background (just a bare green checkmark)
+           so the problem pills are what draws the eye. */
         .lp-health-ok {
             color: #27ae60;
             font-size: 1.05em;
@@ -371,24 +371,48 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             background: #dee2e6;
         }
 
-        /* Authority = share of manifest topics with a source matched to them by the
-           deterministic keyword/tag matcher (not a model, not yet human-reviewed).
-           Deliberately neutral/muted - a low share is expected for jurisdictions that
-           lean on nation/global fallback text, not a defect. */
-        .lp-authority-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            height: 22px;
-            padding: 2px 7px;
-            border-radius: 999px;
-            font-size: 0.82em;
-            font-weight: 600;
-            line-height: 1;
+        /* Semicircular 0-100% gauge (design reference: docs_factory/images/gauge.svg).
+           Gray by default, never a warning color: a low value is not a defect. */
+        .lp-gauge {
+            display: inline-block;
+            width: 48px;
+            height: 24px;
             vertical-align: middle;
-            background: #eef1f3;
-            color: #495057;
-            border: 1px solid #dee2e6;
+            fill: currentColor;
+            color: #6c757d;
+        }
+
+        .lp-gauge-track {
+            opacity: .2;
+        }
+
+        .lp-gauge-band {
+            opacity: .4;
+        }
+
+        .lp-gauge-green {
+            color: #27ae60;
+        }
+
+        .lp-gauge-tick {
+            stroke: #fff;
+            stroke-width: 16;
+        }
+
+        .lp-gauge-hub {
+            fill: #fff;
+        }
+
+        .lp-gauge-base {
+            stroke: currentColor;
+            stroke-width: 16;
+        }
+
+        /* SVG user units (viewBox is ~8.5 units per rendered px), not screen px. */
+        .lp-gauge-value {
+            fill: #343a40;
+            font-size: 84px;
+            font-weight: 700;
         }
 
         /* Readiness = per-topic Adaptive Topic lifecycle, shown as counts so the states
@@ -399,16 +423,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             align-items: center;
             gap: 5px;
             white-space: nowrap;
-        }
-
-        .lp-readiness-count {
-            font-size: 0.82em;
-            font-weight: 700;
-            color: #343a40;
-        }
-
-        .lp-ready-done {
-            color: #27ae60;
         }
 
         .lp-ready-tag {
@@ -429,16 +443,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             background: #e8f1fc;
             color: #1f5c9e;
             border-color: #c3d9f2;
-        }
-
-        .lp-ready-tag-inherited {
-            background: #eef6f0;
-            color: #2f6b45;
-            border-color: #cfe4d7;
-        }
-
-        .lp-ready-inherited-done {
-            color: #7fae90;
         }
 
         .lp-ready-tag-gray {
@@ -3190,6 +3194,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         let _activeReferencePreview = null;
         let _activeDependencyLinkKey = '';
         let _previewJurisdiction = '';
+        // The jurisdiction whose sources the Sources tab is showing; '' when it shows the list.
+        let _srcDetailJurisdiction = '';
+        // Chosen in Sources, applied to Topics when that tab is next shown.
+        let _ecPendingJurisdiction = '';
+        // Set when the user picks a jurisdiction in Topics, so Sources follows on return.
+        let _ecJurisdictionPickedInTopics = false;
         let _activeAdaptiveTopicParamsEditor = null;
         const _previewLevelExistsCache = new Map();
         const PREVIEW_LEVEL_EXISTS_TTL_MS = 5000;
@@ -3877,20 +3887,44 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '">' + escapeHtml(String(count)) + '</span>';
             }
 
+            function _authorityGreenMinRatio() {
+                return Number((JURISDICTION_ALIGNMENT_THRESHOLDS || {}).authority_green_min_ratio ?? 0.67);
+            }
+
+            // Value half-disc starts below the viewBox (hidden) and rotates up; 180deg = 100%.
+            // Optional bandRatio (>= ratio) draws a lighter secondary fill beyond the main one.
+            function gaugeSvgHtml(ratio, title, extraClass, bandRatio) {
+                const clamp = v => Math.max(0, Math.min(1, Number(v) || 0));
+                const r = clamp(ratio);
+                const pct = Math.round(r * 100);
+                const halfDisc = deg => '<path d="M0.8,204.7a204,204 0 0 0 408,0z" transform="rotate(' + deg.toFixed(1) + ' 204.8 204.7)"';
+                return '<svg class="lp-gauge' + (extraClass ? ' ' + extraClass : '') + '" viewBox="0 0 409.3 204.7" role="img" aria-label="' + pct + '%">' +
+                    (title ? '<title>' + escapeHtml(title) + '</title>' : '') +
+                    '<circle class="lp-gauge-track" cx="204.8" cy="204.7" r="204"/>' +
+                    (bandRatio !== undefined && clamp(bandRatio) > r ? halfDisc(clamp(bandRatio) * 180) + ' class="lp-gauge-band"/>' : '') +
+                    halfDisc(r * 180) + '/>' +
+                    [45, 90, 135].map(deg => '<line class="lp-gauge-tick" x1="0.8" y1="204.7" x2="45" y2="204.7" transform="rotate(' + deg + ' 204.8 204.7)"/>').join('') +
+                    '<path class="lp-gauge-hub" d="M92.8,204.7a112,112 0 0 1 224,0z"/>' +
+                    // Stroke is centred on y, so inset by half the width to keep it inside the viewBox.
+                    '<line class="lp-gauge-base" x1="0.8" y1="196.7" x2="408.8" y2="196.7"/>' +
+                    '<text class="lp-gauge-value" x="204.8" y="180" text-anchor="middle">' + pct + '</text>' +
+                    '</svg>';
+            }
+
             // Authority: share of manifest topics with at least one source matched to them.
             // Matching is scoreInventoryItemAgainstSource() - deterministic keyword/tag
             // scoring, NOT a model - and carries no human review, so the copy must not
-            // imply either. Intentionally neutral styling - low authority usually means this
-            // jurisdiction relies on nation/global fallback text, not that setup is missing.
+            // imply either. Green above the config threshold; below it stays neutral gray, never
+            // a warning - low authority usually means this jurisdiction relies on nation/global
+            // fallback text, not that setup is missing.
             // Shown for every review status - it's a coverage fact, not a review-cycle one.
             function authorityIndicatorHtml(r) {
                 const total = Number(r.topic_count || 0);
                 const authority = Number(r.authority_count || 0);
                 if (!Number.isFinite(total) || total <= 0) return '';
-                const pct = Math.round((authority / total) * 100);
-                return '<span class="lp-authority-pill" title="' +
-                    escapeHtml(authority + ' of ' + total + ' Topic/Subtopics have a source matched to them. Matching is automatic and not yet reviewed by a person. A low share usually means this jurisdiction relies on nation/global fallback guidance rather than jurisdiction-specific authority.') +
-                    '">' + pct + '%</span>';
+                const ratio = authority / total;
+                const greenMin = _authorityGreenMinRatio();
+                return gaugeSvgHtml(ratio, Math.round(ratio * 100) + '%: ' + authority + ' of ' + total + ' Topic/Subtopics have a source matched to them (green from ' + Math.round(greenMin * 100) + '%). Matching is automatic and not yet reviewed by a person. A low share usually means this jurisdiction relies on nation/global fallback guidance rather than jurisdiction-specific authority.', ratio >= greenMin ? 'lp-gauge-green' : '');
             }
 
             // Readiness: per-topic Adaptive Topic lifecycle as a stacked bar, so proportion
@@ -3908,39 +3942,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const blue = Number(r.ready_blue || 0);
                 const inherited = Number(r.ready_inherited || 0);
                 const gray = Math.max(0, total - green - amber - blue - inherited);
-                const title = escapeHtml(_readinessTooltipText(r));
+                const tooltip = _readinessTooltipText(r);
+                const title = escapeHtml(tooltip);
 
-                if (green === total) {
-                    return '<span class="lp-readiness-wrap" title="' + title + '">' +
-                        '<i class="fa fa-check-circle lp-ready-done"></i>' +
-                        '<span class="lp-readiness-count">' + total + '</span></span>';
-                }
+                // Number/solid fill = written here; lighter band = also served by the parent tier.
+                // Inherited is a finished state, but counting it in the number made nearly every
+                // row read 100 because global/default covers almost every topic.
+                const gauge = gaugeSvgHtml(green / total, tooltip, green === total ? 'lp-gauge-green' : '', (green + inherited) / total);
 
                 const parts = [];
                 if (amber) parts.push('<span class="lp-ready-tag lp-ready-tag-amber">' + amber + ' stale</span>');
                 if (blue) parts.push('<span class="lp-ready-tag lp-ready-tag-blue">' + blue + ' to apply</span>');
-                // Inheriting the parent tier is a finished state, so it gets a check of its
-                // own rather than being lumped in with work that has not been done.
-                if (inherited) parts.push('<span class="lp-ready-tag lp-ready-tag-inherited">' + inherited + ' inherited</span>');
-                // Only worth stating when something else competes for the remainder; with no
-                // stale or pending entries it is just total minus ready, which the fraction
-                // already shows, and most jurisdictions are 0/total.
-                if (gray && (amber || blue || inherited)) parts.push('<span class="lp-ready-tag lp-ready-tag-gray">' + gray + ' not started</span>');
-
-                const allAccountedFor = (green + inherited) === total && inherited > 0;
-                const lead = allAccountedFor ?
-                    '<i class="fa fa-check-circle lp-ready-inherited-done" title="Every topic is covered, wholly or partly by inherited guidance."></i>' :
-                    '<span class="lp-readiness-count">' + green + '/' + total + '</span>';
+                // Only worth stating when something else competes for the remainder; otherwise
+                // the gauge already shows it, and most jurisdictions have nothing started.
+                if (gray && (amber || blue)) parts.push('<span class="lp-ready-tag lp-ready-tag-gray">' + gray + ' not started</span>');
 
                 return '<span class="lp-readiness-wrap" title="' + title + '">' +
-                    lead + parts.join('') + '</span>';
+                    gauge + parts.join('') + '</span>';
             }
 
             let h = '<table class="table table-sm table-hover lp-admin-table"><thead class="thead-light">' +
                 '<tr>' +
                 '<th>Jurisdiction</th><th>Layer</th><th>Version</th><th>Last verified</th>' +
                 '<th>Next review</th><th>Days</th><th style="text-align:center">Review <i class="fa fa-info-circle text-muted" title="Review may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th>' +
-                '<th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with a source matched to them. Matching is automatic and not yet reviewed by a person. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Adaptive Topic status, shown as written-here/total. A green check means every topic has text written for this jurisdiction. Inherited topics are complete too: the nation or global guidance already serves them, and writing a local copy would permanently shadow that guidance. Tags show topics that need action: stale (only flagged once Review is Overdue), accepted but not yet written to file, and not generated at any level.">Topics</th>' +
+                '<th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with a source matched to them. Turns green at ' + Math.round(_authorityGreenMinRatio() * 100) + '% or more. Matching is automatic and not yet reviewed by a person. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Adaptive Topic status. The gauge\'s number and solid fill show the share of topics written for this jurisdiction; it turns green when every topic is. The lighter band beyond it shows topics inherited from the nation or global guidance. Inherited topics are complete too: that guidance already serves them, and writing a local copy would permanently shadow it. Tags show topics that need action: stale (only flagged once Review is Overdue), accepted but not yet written to file, and not generated at any level.">Topics</th>' +
                 '<th style="text-align:center">Health <i class="fa fa-info-circle text-muted" title="Health reports problems already found among this jurisdiction\'s saved sources: broken or unreachable links, un-screened pages, source relevance never verified, or citations spanning more than one governing act. The number is how many sources are affected by the most serious problem found, not how many kinds of problem exist; a + means other, less serious problems exist too (hover the pill for all of them). A checkmark means checked with nothing wrong; a dash means no sources are on file yet, which is not the same thing. It is a snapshot of what the source checks have already recorded, not a live check — use the checker above the table, or the Sources tab, to run them."></i></th>' +
                 '<th style="text-align:center" title="Most recent date \'Check saved sources for problems\' or one of its sub-checks (Screen source pages, Verify All Source Relevance) actually ran for this jurisdiction.">Health Check</th>' +
                 '<th colspan="2" style="text-align:center">Verified By&hellip;</th></tr></thead><tbody>';
@@ -4012,6 +4037,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _returnToJurisdictionReviewList() {
+            _srcDetailJurisdiction = '';
             const reviewPane = document.getElementById('tab-review');
             const sourcesPane = document.getElementById('tab-sources');
             if (sourcesPane) {
@@ -4028,6 +4054,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function openJurisdictionInSources(jKey) {
+            _srcDetailJurisdiction = String(jKey || '');
+            _ecPendingJurisdiction = _srcDetailJurisdiction;
+            if (_srcDetailJurisdiction) _setAdminPref('ecJurisdiction', _srcDetailJurisdiction);
             showSourcesDetailPane();
             setTimeout(() => {
                 document.getElementById('sourcesFilter').value = jKey;
@@ -5413,6 +5442,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (_srcActiveJumpTarget && _srcActiveJumpTarget.jKey !== jKey) _srcClearJumpHighlight();
             if (!isOpen && _srcActiveJumpTarget && _srcActiveJumpTarget.jKey === jKey) _srcClearJumpHighlight();
             if (isOpen) {
+                _srcDetailJurisdiction = jKey;
+                _ecPendingJurisdiction = jKey;
+                _setAdminPref('ecJurisdiction', jKey);
                 _loadJurisdictionSources(jKey);
             }
         }
@@ -6762,7 +6794,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const decisionDisplay = (showDecisionCheck ? '<span class="text-success mr-1" title="Text changed">✓</span>' : '') + escapeHtml(decLabel);
                     const changeBadge = changed ?
                         (isActivatedDecision ? '<span class="badge badge-success border">Activated</span>' :
-                            (isAcceptedDecision ? '<span class="badge badge-light border">Accepted</span>' : '<span class="badge badge-warning">Change recommended</span>')) :
+                            (isAcceptedDecision ? '<span class="badge badge-light border">Accepted</span>' :
+                                (dec === 'rejected' ? '<span class="badge badge-light border text-muted">Rejected</span>' : '<span class="badge badge-warning">Change recommended</span>'))) :
                         '<span class="badge badge-secondary">Unchanged</span>';
                     const recordId = r.record_id || '';
                     const sourceLabel = sourceLabelForRecord(r);
@@ -8576,10 +8609,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
                 // Offered before the paid repair below, because it costs nothing and fixes
                 // the common case where only the link, not the citation, was wrong.
-                if (g.code === 'url_is_contents_page' && jKey) {
+                if ((g.code === 'url_is_contents_page' || g.code === 'alternate_link_failed') && jKey) {
                     out += '<div class="mt-1">' +
                         '<button class="btn btn-sm btn-outline-success" id="integrity-fixlinks-' + safeId + '-' + gi + '" ' +
-                        'title="Rebuilds each link from its citation using the link pattern already on record for that site. Free: no AI and no searches. The rebuilt links are not fetched, so screen the pages afterwards to confirm each one opens." ' +
+                        'title="Rebuilds each link from its citation using the link pattern already on record for that site, pointing it at the official page of every section it cites. Free: no AI and no searches. The rebuilt pages are screened straight away to confirm each one shows its section." ' +
                         'onclick="_runFixContentsLinks(\'' + jKey + '\', ' + gi + ')">' +
                         '<i class="fa fa-link"></i> Rebuild these links from the citations (free)</button>' +
                         '<span id="integrity-fixlinks-status-' + safeId + '-' + gi + '" class="text-muted ml-2" style="font-size:0.95em"></span>' +
@@ -9913,7 +9946,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (_srcAccordionState[j].open) _loadJurisdictionSources(j);
             }
         });
-        document.getElementById('sourcesFilter').addEventListener('input', renderSourcesAccordion);
+        document.getElementById('sourcesFilter').addEventListener('input', () => {
+            const typed = String(document.getElementById('sourcesFilter').value || '').trim().toLowerCase();
+            _srcDetailJurisdiction = _allJurisdictions.some(j => String(j).toLowerCase() === typed) ? typed : '';
+            if (_srcDetailJurisdiction) {
+                _ecPendingJurisdiction = _srcDetailJurisdiction;
+                _setAdminPref('ecJurisdiction', _srcDetailJurisdiction);
+            }
+            renderSourcesAccordion();
+        });
         document.getElementById('btnAIRefreshStatus').addEventListener('click', () => loadAIPhase0Status(true));
         document.getElementById('btnAITestConnection').addEventListener('click', testAIPhase0Connection);
         document.getElementById('coverageMode').addEventListener('change', refreshCoverageView);
@@ -9922,14 +9963,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('coverageCategoryFilter').addEventListener('change', refreshCoverageView);
         document.getElementById('coverageTopicFilter').addEventListener('input', refreshCoverageView);
         document.getElementById('ecJurisdiction').addEventListener('change', (e) => {
-            const next = String(e.target.value || '').trim();
-            if (!next || next === _ecState.jurisdiction) return;
-            _ecState.jurisdiction = next;
-            _previewJurisdiction = next;
-            _ecSyncLevelLabels(next);
-            _ecSyncSynthesisLevelCheckboxes(next);
-            ecLoadContentGrid(next);
-            _ecRenderLanguageSynthesisHost();
+            _ecPendingJurisdiction = '';
+            if (_ecSelectJurisdiction(e.target.value)) _ecJurisdictionPickedInTopics = true;
         });
         document.getElementById('ecCategoryFilter').addEventListener('change', _renderEcGrid);
         document.getElementById('ecTopicFilter').addEventListener('input', _renderEcGrid);
@@ -11160,6 +11195,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (layerSelect && ['system', 'author'].includes(String(proposal.layer))) {
                 layerSelect.value = proposal.layer;
             }
+            // This view hides the jurisdiction list, so returning here must not reopen it.
+            _srcDetailJurisdiction = '';
             showSourcesDetailPane();
             document.getElementById('sourcesWrap').style.display = 'none';
             _renderSourceDiscoveryReviewPanel(proposal);
@@ -13043,6 +13080,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return false;
             }
 
+            _srcDetailJurisdiction = '';
             showSourcesDetailPane();
 
             const layerSel = document.getElementById('sourcesLayer');
@@ -14803,8 +14841,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             else if (target === '#tab-review') {
                 loadAIPhase0Status();
                 loadReviewStatus();
-            } else if (target === '#tab-edit-content') ecInitTab();
-            else if (target === '#tab-cache') {
+                const pickedInTopics = _ecJurisdictionPickedInTopics ? String(_ecState.jurisdiction || '') : '';
+                _ecJurisdictionPickedInTopics = false;
+                const resume = pickedInTopics || _srcDetailJurisdiction;
+                if (resume) openJurisdictionInSources(resume);
+            } else if (target === '#tab-edit-content') {
+                ecInitTab();
+                if (_ecPendingJurisdiction && _ecSelectJurisdiction(_ecPendingJurisdiction)) _ecPendingJurisdiction = '';
+            } else if (target === '#tab-cache') {
                 if (!cacheLoaded) loadCacheStats();
                 if (!occurrenceCacheLoaded) loadOccurrenceCacheList();
             } else if (target === '#tab-audit') loadAudit();
@@ -14944,6 +14988,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (firstSpecific && firstSpecific.key) return String(firstSpecific.key);
 
             return (list && list.length && list[0].key) ? String(list[0].key) : '';
+        }
+
+        // Applies a jurisdiction to the Topics tab. False when Topics has not loaded its list yet
+        // or the key is not in it; ecLoadJurisdictions() then picks it up from the saved preference.
+        function _ecSelectJurisdiction(jKey) {
+            const next = String(jKey || '').trim();
+            if (!next) return false;
+            if (next === _ecState.jurisdiction) return true;
+            if (!(_ecState.jurisdictions || []).some(j => String(j && j.key || '') === next)) return false;
+            _ecState.jurisdiction = next;
+            _previewJurisdiction = next;
+            _setAdminPref('ecJurisdiction', next);
+            _ecSyncLevelLabels(next);
+            _ecSyncSynthesisLevelCheckboxes(next);
+            ecLoadContentGrid(next);
+            _ecRenderLanguageSynthesisHost();
+            return true;
         }
 
         async function ecLoadJurisdictions() {
