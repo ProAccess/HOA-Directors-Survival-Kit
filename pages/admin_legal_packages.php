@@ -1258,6 +1258,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             font-style: italic;
         }
 
+        .lp-loading-spinner {
+            font-size: 1.8em;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
         #ecJurisdiction optgroup {
             color: #1f2d3d;
             font-weight: 700;
@@ -2063,7 +2069,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         Last refreshed: pending
                     </div>
                 </div>
-                <div id="reviewTableWrap" class="lp-loading">Loading…</div>
+                <div id="reviewTableWrap" class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>
             </div>
 
             <!-- ====== COVERAGE MATRIX TAB ======
@@ -2117,7 +2123,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <span class="lp-legend-item"><span class="lp-cell level-global-default"></span><span>global/default fallback</span></span>
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none.</span></span>
                 </div>
-                <div id="coverageWrap" class="lp-loading">Loading…</div>
+                <div id="coverageWrap" class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>
             </div>
 
             <!-- ====== EDIT CONTENT TAB ====== -->
@@ -2330,12 +2336,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
                 </div>
                 <div id="sourceDiscoveryReviewPanel" style="display:none"></div>
-                <div id="sourcesWrap" class="lp-loading">Loading…</div>
+                <div id="sourcesWrap" class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>
             </div>
 
             <!-- ====== CACHE TAB ====== -->
             <div class="tab-pane fade" id="tab-cache" role="tabpanel">
-                <div id="cacheStatsWrap" class="lp-loading">Loading…</div>
+                <div id="cacheStatsWrap" class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>
                 <div class="mt-3">
                     <button class="btn btn-warning btn-sm" id="btnClearCache">
                         <i class="fa fa-trash"></i> Clear All Cache Entries
@@ -2388,7 +2394,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             <!-- ====== AUDIT LOG TAB ====== -->
             <div class="tab-pane fade" id="tab-audit" role="tabpanel">
-                <div id="auditStorageStatsWrap" class="mb-3 lp-loading">Loading audit storage stats…</div>
+                <div id="auditStorageStatsWrap" class="mb-3 lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading audit storage stats…</div>
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:10px">
                     <div style="min-width:260px;max-width:340px">
                         <label for="auditJurisdiction" class="mb-1">
@@ -2411,7 +2417,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <button class="btn btn-primary btn-sm" id="btnRefreshAudit">Refresh</button>
                     </div>
                 </div>
-                <div id="auditWrap" class="lp-loading">Loading…</div>
+                <div id="auditWrap" class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>
             </div>
 
             <!-- ====== DEPENDENCIES TAB ====== -->
@@ -2458,11 +2464,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <span class="lp-legend-item"><span class="lp-cell dep-level-global-default"></span><span>global/default fallback</span></span>
                         </div>
                     </div>
-                    <div id="depsDocWrap" class="lp-loading">Loading…</div>
+                    <div id="depsDocWrap" class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>
                 </div>
                 <div>
                     <h5 class="mb-2">Resource → Documents</h5>
-                    <div id="depsResWrap" class="lp-loading">Loading…</div>
+                    <div id="depsResWrap" class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>
                 </div>
             </div>
         </div>
@@ -5332,7 +5338,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function loadAIPhase0Status(force = false) {
             if (_aiPhase0Loaded && !force) return;
             const wrap = document.getElementById('aiPhase0StatusWrap');
-            wrap.textContent = 'Loading AI status...';
+            wrap.innerHTML = '<span class="lp-loading" style="padding:0"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading AI status…</span>';
             try {
                 const data = await call('getAIPhase0Status');
                 renderAIPhase0Status(data);
@@ -5399,7 +5405,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const isRunningAll = _isCheckRunningAll(j);
                 h += '<div id="' + safeId + '" data-jurisdiction="' + escapeHtml(j) + '" style="margin-bottom:16px">' +
                     '<div id="' + safeId + '-body">' +
-                    '<div class="lp-loading">Loading…</div>' +
+                    '<div class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>' +
                     '</div></div>';
             }
             wrap.innerHTML = h;
@@ -5453,7 +5459,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const safeId = 'lp-acc-' + jKey.replace(/[^a-z0-9]/gi, '-');
             const body = document.getElementById(safeId + '-body');
             if (!body) return;
-            body.innerHTML = '<div class="lp-loading">Loading…</div>';
+            body.innerHTML = '<div class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>';
             try {
                 const data = await call('getRulesJson', {
                     jurisdiction: jKey,
@@ -5566,23 +5572,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 .filter(g => ['blocking', 'review'].includes(String(g && g.severity || '')))
                 .reduce((n, g) => n + Number(g.count || 0), 0);
             const integrityHasDetail = !!integrityResult;
-            const integrityOpenByDefault = integrityActionable > 0 || integrityDeferred > 0;
+            const integrityOpenByDefault = integrityActionable > 0 || integrityDeferred > 0 ||
+                // Pending steps are next actions, and their buttons live inside the details.
+                ((integrityResult && integrityResult.split_candidates) || []).length > 0 ||
+                !!(integrityResult && integrityResult.acts_confirmed === false) ||
+                !!state.integrityRepairSummaryHtml;
             const fullCheckRunning = !!state.fullCheckRunning;
             // Inferred from whichever sub-check is actually in flight rather than a separately
             // tracked counter, so the label can't drift out of sync with what is really running.
             const fullCheckStepLabel = isLinkChecking ? 'Step 1 of 3: screening source pages…' :
                 isRunningAll ? 'Step 2 of 3: verifying source relevance…' :
                 integrityRunning ? 'Step 3 of 3: checking stored records…' :
+                state.autoStepText ? 'Fixing what can be fixed automatically…' :
                 'Starting…';
             h += '<div class="border rounded p-2 mb-2" style="background:#fbf9f4">' +
                 '<div class="d-flex align-items-center flex-wrap" style="gap:8px">' +
                 '<button class="btn btn-sm btn-outline-dark" id="integrity-check-' + safeId + '" ' + (fullCheckRunning ? 'disabled ' : '') +
-                'title="Runs all three free checks in sequence — screens each source\'s live page, verifies topic relevance, then checks the stored records for structural problems — and ends with one clear result. No cost, no AI, nothing changed." ' +
+                'title="Screens each source\'s live page, verifies topic relevance and checks the stored records, then does on its own what the report would otherwise ask you to click: confirming the governing acts and splitting bundled sources. Paid steps run at most once per item and are recorded, so they are never repeated. Nothing is deleted." ' +
                 'onclick="_runFullSourceHealthCheck(\'' + jKey + '\')">' +
                 (fullCheckRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> ' + escapeHtml(fullCheckStepLabel) : '<i class="fa fa-clipboard-list"></i> Check saved sources for problems') + '</button>' +
                 (!fullCheckRunning ? '<span style="font-size:0.82em">' + (integrityResult ? _srcHealthBadge(integrityActionable === 0, integrityDeferred) : '<span class="text-muted">not checked yet</span>') + '</span>' : '') +
                 (!fullCheckRunning && integrityHasDetail ? _srcDetailToggleLink('integrity-result-' + safeId, integrityOpenByDefault) : '') +
-                '<span class="text-muted" style="font-size:0.82em">Free to run. Nothing is changed or deleted.</span>' +
+                '<span class="text-muted" style="font-size:0.82em">Checks every source, then does what it safely can on its own. Any paid step runs at most once per item; nothing is deleted.</span>' +
                 '</div>' +
                 '<div id="full-check-status-' + safeId + '" style="font-size:0.82em;margin-top:4px"></div>' +
                 '<div id="integrity-result-' + safeId + '" style="display:' + (integrityOpenByDefault || !integrityHasDetail ? '' : 'none') + '">' + _srcIntegrityHtml(integrityResult, jKey, safeId) + '</div>' +
@@ -7908,7 +7919,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const cacheKey = jKey + '|' + topicKey;
             if (!force && _crGuidanceLoadedFor === cacheKey) return;
 
-            body.innerHTML = '<div class="lp-loading">Loading guidance…</div>';
+            body.innerHTML = '<div class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading guidance…</div>';
             try {
                 const result = await call('getAdaptiveTopicParameters', {
                     jurisdiction: jKey,
@@ -8506,19 +8517,26 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // way to see or undo one from this panel at all. "You can restore it at any time"
             // (below) was true only if the operator already knew to open Review on that exact
             // source card; this makes it reachable from the button that surfaced the problem.
-            const rejectedEntries = (((_srcAccordionState[jKey] || {}).sources) || [])
+            const allRejected = (((_srcAccordionState[jKey] || {}).sources) || [])
                 .map((s, i) => ({
                     s,
                     i
                 }))
                 .filter(x => String((x.s || {}).admission_status || '') === 'rejected');
-            const rejectedHtml = rejectedEntries.length ? ('<div class="mt-2 mb-1">' +
+            // A split original was replaced, not found wanting, so it is not listed as a rejection.
+            const rejectedEntries = allRejected.filter(x => String((x.s || {}).admission_rejected_by || '') !== 'auto_split');
+            const splitEntries = allRejected.filter(x => String((x.s || {}).admission_rejected_by || '') === 'auto_split');
+            const entryHtml = x => '<div class="text-muted" style="font-size:0.95em">• <span style="cursor:help" title="' + escapeHtml(_srcRejectedReasonText(x.s)) + '">' + escapeHtml(_srcTruncate(String(x.s.citation || ''), 90)) + '</span>' +
+                ' <button type="button" class="btn btn-link p-0 align-baseline" style="font-size:1em" onclick="_srcJumpToSource(\'' + jKey + '\', ' + x.i + ')">Show me</button>' +
+                ' <button type="button" class="btn btn-sm btn-outline-success py-0 px-1 ml-1" style="font-size:0.85em" onclick="_srcRestoreRejected(\'' + jKey + '\', ' + x.i + ')"><i class="fa fa-undo"></i> Restore</button>' +
+                '</div>';
+            const rejectedHtml = (rejectedEntries.length ? ('<div class="mt-2 mb-1">' +
                 '<span class="badge badge-danger">Rejected</span> <strong>' + rejectedEntries.length + ' source(s)</strong> currently rejected - not used as authority, kept on file, restorable in one click.' +
-                rejectedEntries.map(x => '<div class="text-muted" style="font-size:0.95em">• <span style="cursor:help" title="' + escapeHtml(_srcRejectedReasonText(x.s)) + '">' + escapeHtml(_srcTruncate(String(x.s.citation || ''), 90)) + '</span>' +
-                    ' <button type="button" class="btn btn-link p-0 align-baseline" style="font-size:1em" onclick="_srcJumpToSource(\'' + jKey + '\', ' + x.i + ')">Show me</button>' +
-                    ' <button type="button" class="btn btn-sm btn-outline-success py-0 px-1 ml-1" style="font-size:0.85em" onclick="_srcRestoreRejected(\'' + jKey + '\', ' + x.i + ')"><i class="fa fa-undo"></i> Restore</button>' +
-                    '</div>').join('') +
-                '</div>') : '';
+                rejectedEntries.map(entryHtml).join('') +
+                '</div>') : '') +
+                (splitEntries.length ? ('<details class="mt-2 mb-1 text-muted"><summary style="cursor:pointer">' + splitEntries.length +
+                    ' source(s) were replaced by narrower ones, one section each, kept only for the subjects its own text addresses. The originals are kept on file.</summary>' +
+                    splitEntries.map(entryHtml).join('') + '</details>') : '');
             const repairSummary = String((_srcAccordionState[jKey] || {}).integrityRepairSummaryHtml || '');
             const repairSummaryHtml = repairSummary ? '<div class="mt-2" style="font-size:0.85em">' + repairSummary + '</div>' : '';
             if (!groups.length && !deferredGroups.length) {
@@ -8534,12 +8552,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // Counted separately so the headline can say "nothing to fix" without also saying
             // "nothing is wrong" when something is.
             const unresolvedKinds = deferredGroups.filter(g => ['blocking', 'review'].includes(String(g.severity || ''))).length;
+            // "No problems" beside a pending step read as "nothing to do" while buttons below said otherwise.
+            const workRemains = result.acts_confirmed === false || (result.split_candidates || []).length > 0;
             out += '<div class="mb-1">' +
                 (problemKinds > 0 ?
                     '<strong>' + problemKinds + ' kind(s) of problem found.</strong> ' :
                     (unresolvedKinds > 0 ?
                         '<strong>No problem has an automated fix available.</strong> ' :
-                        '<strong class="text-success">\u2713 No problems found in the saved sources.</strong> ')) +
+                        (workRemains ?
+                            '<strong>Nothing on file is wrong, but work remains below.</strong> ' :
+                            '<strong class="text-success">\u2713 No problems found in the saved sources.</strong> '))) +
                 ((counts.blocking || 0) > 0 ? '<span class="text-danger">' + counts.blocking + ' should not be relied on yet.</span> ' : '') +
                 ((counts.review || 0) > 0 ? '<span class="text-warning">' + counts.review + ' need a look.</span> ' : '') +
                 ((counts.changed || 0) > 0 ? '<span class="text-info">' + counts.changed + ' law change(s) to confirm.</span> ' : '') +
@@ -8626,6 +8648,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         'onclick="_runSourceIntegrityRepair(\'' + jKey + '\', ' + gi + ')">' +
                         '<i class="fa fa-search"></i> Repair these ' + groupTopics.length + ' subject(s) using AI</button>' +
                         '<span id="integrity-repair-status-' + safeId + '-' + gi + '" class="text-muted ml-2" style="font-size:0.95em"></span>' +
+                        '</div>';
+                }
+                const splitCount = Array.isArray(result.split_candidates) ? result.split_candidates.length : 0;
+                const firstCheckGroup = groups.findIndex(x => ['citation_spans_acts', 'subjects_unverified'].includes(x.code));
+                if (gi === firstCheckGroup && splitCount && jKey) {
+                    out += '<div class="mt-1">' +
+                        '<button class="btn btn-sm btn-outline-primary" id="integrity-split-' + safeId + '" ' +
+                        'title="Reads each cited section on its own official page and keeps it only for the subjects its own text addresses. Uses one small AI check per section and subject; no web searches. The original stays on file, marked Rejected, and can be restored." ' +
+                        'onclick="_runSourceSplit(\'' + jKey + '\')">' +
+                        '<i class="fa fa-code-branch"></i> Check ' + splitCount + ' source(s) against their subjects using AI</button>' +
+                        '<span id="integrity-split-status-' + safeId + '" class="d-block mt-2" style="font-size:0.95em"></span>' +
                         '</div>';
                 }
                 out += '</div>';
@@ -8808,6 +8841,97 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 await _runSourceIntegrityCheck(jKey, true);
                 // The check repaints only its own pane; the health badge beside the button needs the full redraw.
                 _renderJurisdictionBody(jKey);
+            } finally {
+                state.integrityRepairRunning = false;
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        // One source per request: each split reads several pages and makes several small AI checks.
+        async function _runSourceSplit(jKey, opts = {}) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const safeId = _safeId(jKey);
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const indexes = ((state.integrityResult || {}).split_candidates || []).slice();
+            const auto = !!opts.auto;
+            const status = document.getElementById('integrity-split-status-' + safeId);
+            if (!indexes.length || (!auto && state.integrityRepairRunning)) return '';
+
+            if (!auto) {
+                const proceed = await _showVerificationWarningDialog({
+                    title: 'Split ' + indexes.length + ' Bundled Source(s) Using AI',
+                    message: 'Each cited section is read on its own official page and checked against the subjects its source was filed under, using one small AI check per section and subject. No web searches are made.\n\n' +
+                        'A section is kept, as its own source, only for the subjects its text addresses. A subject no section addresses is no longer claimed by that source, and general guidance is used there until a better source is found.\n\n' +
+                        'Nothing is deleted: each original stays on file, marked Rejected, and can be restored.',
+                });
+                if (!proceed) return '';
+            }
+
+            state.integrityRepairRunning = true;
+            const btn = document.getElementById('integrity-split-' + safeId);
+            if (btn) btn.disabled = true;
+            const sources = state.sources || [];
+            const outcomes = [];
+            const startedAt = Date.now();
+            try {
+                for (let i = 0; i < indexes.length; i++) {
+                    const citation = String((sources[indexes[i]] || {}).citation || ('source ' + indexes[i]));
+                    const progressText = 'Checking source ' + (i + 1) + ' of ' + indexes.length + ' against its subjects: ' + _srcTruncate(citation, 80);
+                    if (auto && typeof opts.onProgress === 'function') opts.onProgress(progressText, i / indexes.length);
+                    if (!auto && status) {
+                        status.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> ' +
+                            escapeHtml(progressText) +
+                            ' \u00b7 ' + Math.round((Date.now() - startedAt) / 1000) + 's elapsed \u00b7 leave this tab open</span>' +
+                            _renderProgressBar(i / indexes.length);
+                    }
+                    try {
+                        const r = await call('sourceSplitBundled', {
+                            jurisdiction: jKey,
+                            layer,
+                            source_index: indexes[i]
+                        });
+                        outcomes.push({
+                            citation,
+                            r: r || {}
+                        });
+                    } catch (e) {
+                        outcomes.push({
+                            citation,
+                            r: {
+                                split: false,
+                                detail: _friendlyActionError('source_save', e && e.message ? e.message : String(e))
+                            }
+                        });
+                    }
+                }
+
+                const done = outcomes.filter(o => o.r.split);
+                const added = [].concat(...done.map(o => o.r.added || []));
+                let html = '<div><strong>Checked ' + outcomes.length + ' source(s) against their subjects.</strong> ' +
+                    (done.length ? done.length + ' were replaced by ' + added.length + ' narrower source(s), one section each, kept only for the subjects its own text addresses; the originals are kept on file. ' :
+                        'Every subject held up, so nothing was changed. ') +
+                    '<span class="text-muted">(' + Math.round((Date.now() - startedAt) / 1000) + 's)</span></div>' +
+                    '<details class="mt-1"><summary style="cursor:pointer">What happened to each source</summary><div class="mt-1 pl-2" style="border-left:3px solid rgba(0,0,0,.15)">';
+                outcomes.forEach(function(o) {
+                    html += '<div class="mb-2"><div><strong>' + escapeHtml(_srcTruncate(o.citation, 120)) + '</strong></div>';
+                    if (o.r.split) {
+                        html += '<div style="font-size:0.95em">' + ((o.r.added || []).length ? 'Kept as: ' + escapeHtml((o.r.added || []).join('; ')) : 'No section addresses its subjects, so it is no longer used as authority for them.') + '</div>';
+                        if ((o.r.uncovered || []).length) html += '<div class="text-muted" style="font-size:0.9em">No section addresses: ' + escapeHtml(o.r.uncovered.join(', ')) + '</div>';
+                    } else {
+                        html += '<div class="text-muted" style="font-size:0.95em">Left as it was. ' + escapeHtml(String(o.r.detail || '')) + '</div>';
+                    }
+                    html += '</div>';
+                });
+                html += '</div></details>';
+                if (auto) return html;
+                state.integrityRepairSummaryHtml = '<div class="alert ' + (done.length ? 'alert-success' : 'alert-secondary') + ' mb-0 py-2 px-3">' + html +
+                    '<div class="mt-2 text-muted" style="font-size:0.95em">The report below has been refreshed to reflect this split.</div></div>';
+
+                if (done.length) await _loadJurisdictionSources(jKey);
+                state.integrityRepairRunning = false;
+                await _runSourceIntegrityCheck(jKey, true);
+                _renderJurisdictionBody(jKey);
+                return html;
             } finally {
                 state.integrityRepairRunning = false;
                 if (btn) btn.disabled = false;
@@ -9079,7 +9203,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const mirrorStatus = () => {
                 const target = document.getElementById('full-check-status-' + safeId);
                 if (!target) return;
-                if (state.linkCheckRunning) {
+                if (state.autoStepText) {
+                    target.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> ' + escapeHtml(state.autoStepText) +
+                        ' \u00b7 leave this tab open</span>' + (state.autoStepFraction !== null ? _renderProgressBar(state.autoStepFraction) : '');
+                } else if (state.linkCheckRunning) {
                     const src = document.getElementById('link-check-status-' + safeId);
                     target.innerHTML = (src && src.innerHTML.trim()) ? src.innerHTML :
                         '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Screening source pages…</span>';
@@ -9103,6 +9230,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     suppressAlert: true
                 });
                 await _runSourceIntegrityCheck(jKey);
+                await _srcRunAutomaticFixes(jKey);
             } catch (e) {
                 const btn = document.getElementById('integrity-check-' + safeId);
                 if (btn) {
@@ -9112,9 +9240,66 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 alert('The combined health check could not finish: ' + escapeHtml(String((e && e.message) || e)));
             } finally {
                 clearInterval(mirrorTimer);
+                state.autoStepText = '';
                 state.fullCheckRunning = false;
                 _renderJurisdictionBody(jKey);
             }
+        }
+
+        /**
+         * The steps the report would otherwise ask a person to click, run as part of the check.
+         * Each paid step is recorded server-side and never repeated for unchanged inputs: the
+         * acts search runs once per act (and the general search once per state), and each
+         * bundled source is split at most once.
+         */
+        async function _srcRunAutomaticFixes(jKey) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const done = [];
+            const setStep = (text, fraction = null) => {
+                state.autoStepText = text;
+                state.autoStepFraction = fraction;
+            };
+
+            if ((state.integrityResult || {}).acts_confirmed === false) {
+                setStep('Confirming this state\'s governing acts\u2026');
+                const progressId = 'rac_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+                let polling = true;
+                const poll = setInterval(async () => {
+                    try {
+                        const p = ((await call('getSourceDiscoveryProgress', { progress_id: progressId })) || {}).progress || {};
+                        if (polling && p.activity) setStep('Confirming this state\'s governing acts: ' + String(p.activity));
+                    } catch (_) {}
+                }, 1500);
+                try {
+                    const r = await call('confirmJurisdictionActs', { jurisdiction: jKey, search: 1, auto: 1, progress_id: progressId });
+                    let line = '<div>' + (r && r.confirmed ? '<strong>Governing acts confirmed.</strong> ' : '<strong>Governing acts: not yet confirmed.</strong> ') +
+                        escapeHtml(String((r && r.message) || '')) + '</div>';
+                    if (r && r.search_log) {
+                        line += '<details class="mt-1"><summary style="cursor:pointer">What the search found</summary>' +
+                            '<pre style="white-space:pre-wrap;font-size:0.82em;background:#f8f9fa;border:1px solid #e2e2e2;border-radius:4px;padding:8px;margin-top:4px;max-height:320px;overflow:auto">' +
+                            escapeHtml(String(r.search_log)) + '</pre></details>';
+                    }
+                    done.push(line);
+                } catch (e) {
+                    done.push('<div class="text-danger">Confirming the governing acts could not finish: ' + escapeHtml(String((e && e.message) || e)) + '</div>');
+                } finally {
+                    polling = false;
+                    clearInterval(poll);
+                }
+                await _runSourceIntegrityCheck(jKey, true);
+            }
+
+            if (((state.integrityResult || {}).split_candidates || []).length) {
+                const html = await _runSourceSplit(jKey, { auto: true, onProgress: setStep });
+                if (html) done.push(html);
+            }
+
+            setStep('');
+            if (!done.length) return;
+            state.integrityRepairSummaryHtml = '<div class="alert alert-info mb-0 py-2 px-3"><div class="mb-1"><strong>Done automatically as part of this check:</strong></div>' +
+                done.map(h => '<div class="mb-2">' + h + '</div>').join('') + '</div>';
+            await _loadJurisdictionSources(jKey);
+            await _runSourceIntegrityCheck(jKey, true);
         }
 
 
@@ -10217,7 +10402,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function loadOccurrenceCacheList() {
             const wrap = document.getElementById('occurrenceCacheWrap');
             if (!wrap) return;
-            wrap.innerHTML = '<div class="lp-loading">Loading occurrence-cache entries…</div>';
+            wrap.innerHTML = '<div class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading occurrence-cache entries…</div>';
             try {
                 const params = _occCacheFilterParams();
                 const data = await call('listOccurrenceCache', params);
@@ -10277,7 +10462,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function loadAuditStorageStats() {
             const wrap = document.getElementById('auditStorageStatsWrap');
             if (!wrap) return;
-            wrap.innerHTML = '<div class="lp-loading">Loading audit storage stats…</div>';
+            wrap.innerHTML = '<div class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading audit storage stats…</div>';
             try {
                 const data = await call('getAuditStorageStats');
                 const years = Array.isArray(data.archived_years) && data.archived_years.length ?
@@ -10320,7 +10505,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const limit = parseInt(document.getElementById('auditLimit').value, 10) || 100;
             const jKey = document.getElementById('auditJurisdiction').value;
             const wrap = document.getElementById('auditWrap');
-            wrap.innerHTML = '<div class="lp-loading">Loading…</div>';
+            wrap.innerHTML = '<div class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>';
             loadAuditStorageStats();
             try {
                 const data = await call('getAuditLog', {
@@ -12208,7 +12393,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const wrap = document.getElementById('discoveryPresetButtons');
             if (!wrap) return;
             if (_discoveryGapPresets && !force) return _discoveryRenderPresets();
-            wrap.innerHTML = '<span class="text-muted">loading…</span>';
+            wrap.innerHTML = '<span class="text-muted"><i class="fa fa-spinner fa-spin"></i> loading…</span>';
             try {
                 const data = await call('getSourceCoverageGaps', {
                     layer: document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system'
@@ -13355,7 +13540,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // opening preview to avoid stale Local/Nation/Global "Show" state.
             _previewLevelExistsCache.clear();
 
-            body.innerHTML = '<div class="lp-loading px-3">Loading reference preview…</div>';
+            body.innerHTML = '<div class="lp-loading px-3"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading reference preview…</div>';
             pane.classList.add('show');
             overlay.classList.add('show');
             pane.setAttribute('aria-hidden', 'false');
@@ -13887,8 +14072,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _depsLoadInFlight = true;
             const docWrap = document.getElementById('depsDocWrap');
             const resWrap = document.getElementById('depsResWrap');
-            docWrap.innerHTML = '<div class="lp-loading">Loading…</div>';
-            resWrap.innerHTML = '<div class="lp-loading">Loading…</div>';
+            docWrap.innerHTML = '<div class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>';
+            resWrap.innerHTML = '<div class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>';
             try {
                 try {
                     _depsData = _normalizeDependencyIndexData(await _depsTimedCall(force));
@@ -17445,7 +17630,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 jSel.value = jKey;
             }
 
-            wrap.innerHTML = '<div class="lp-loading">Loading content inventory…</div>';
+            wrap.innerHTML = '<div class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading content inventory…</div>';
             try {
                 const levels = _ecAllLevelDefs(jKey);
                 const levelResults = await Promise.all(levels.map(async level => {

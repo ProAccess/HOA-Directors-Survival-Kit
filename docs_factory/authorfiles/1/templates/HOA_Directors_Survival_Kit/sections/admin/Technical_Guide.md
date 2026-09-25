@@ -1195,6 +1195,28 @@ Every attempt is stored on the act as `evidence_search`, found or not, with `REG
 
 A web search costs roughly 60,000 to 70,000 input tokens per act, because search results are large; the free scan costs a few thousand. The per-act record keeps each to one attempt.
 
+### 12.23 A Citation Bundling Several Acts Is Split, and Each Section Must Earn Its Subjects
+
+In a state with parallel acts, a search asked for "the" statute has nowhere to put the alternatives, so it bundles them. On 2026-09-25, 114 of 319 sources cited more than one act. Texas stored § 82.109 (condominium quorum), Bus. Orgs. Code § 22.153, and three chapter 209 sections as one election/quorum source linked only to chapter 82. Screening passed because § 82.109 was on that page; nothing else was ever checked. § 22.153 turned out to be the annual meeting section, and the chapter 209 sections cover notice and ballots.
+
+[source_split.php](../../utilities/source_split.php) replaces such a record:
+
+1. **Pieces.** `sourceSplitPieces()` groups the cited sections by act (declared act, overlay, or else chapter), each under the code it was cited with. Chapter references such as "ch. 209" are not sections.
+2. **Each section on its own page.** The state's official link for that section is tried first, then the original's links. A section no page displays is not carried over.
+3. **Each section against each subject.** One small AI call per section and subject (`verifyFetchedContentMatchesTopic()`), judged per section because that check reads only the opening of its text. A subject goes only to the sections whose own text addresses it. An inconclusive check keeps the section; a clear "no" drops it.
+4. **No forcing.** A subject no section addresses is not carried over. General guidance is used there until a better source is found, which is more honest than a citation with no bearing on the subject.
+5. **Repair-forward.** New records are written first, then the original is marked Rejected with `admission_rejected_by = auto_split` and a reason listing what was kept and dropped. It stays on file and can be restored. If no section could be read at all, the original is left untouched.
+
+Every attempt is recorded on the original as `split_checked` with `SOURCE_SPLIT_VERSION`, so none is paid for twice. A new source that bundles acts is split as soon as a search admits it, in `discoverSourceForTopic()`. Stored bundles are split automatically by "Check saved sources for problems": after its three checks, `_srcRunAutomaticFixes()` confirms the governing acts (`confirmJurisdictionActs` with `auto=1`, which runs the targeted evidence search once per act and the general bootstrap only if it has never run for the state) and then splits every candidate, one source per request (`sourceSplitBundled`). Its summary sits at the top of the report. Split originals are listed apart from rejections, since they were replaced, not found wanting. The relevance check reads up to 4,000 characters of each section during a split, not the 1,200 used at admission, because a long section's operative text often comes after its opening.
+
+The Texas link builder now also builds Business Organizations Code pages (`BO.22.htm`), read and confirmed on 2026-09-25.
+
+**The same check for any source filed under several subjects.** A single-act source can be padded as badly as a bundle: us/tx § 209.00505, the architectural review section, was filed under 18 subjects by a bulk import, assessments and entity type among them. `sourceSplitNeedsCheck()` therefore also selects any source filed under two or more subjects that nothing has checked. If its own text addresses every subject, it is left alone and marked `all_subjects_confirmed`; otherwise it is narrowed exactly like a bundle (§ 209.00505 kept 2 of its 18). Records a split or narrowing creates are marked `created_by_split`, since each was just checked subject by subject; one that merged into an older record with other subjects is checked itself.
+
+**Pieces never merge back into their original.** Duplicates are identified by page plus primary section, so the piece "§ 82.109" matched its own bundled original and merged into it just before that original was retired, which cost Texas its quorum source in the first run. `addAdmittedDiscoveredSource()` now takes the index of a record that may never be merged into, and the split passes the original's. Every kept section is its own record.
+
+**A fault found while building this.** `makeConfiguredAiClient('')` treated the empty string as a model name, so every "Repair using AI" run since the feature was added failed instantly: 49 runs, none successful. The repair then treated "no search ran" as "searched and found nothing" and rejected nine sources in California, Michigan and Alaska. The factory now treats an empty override as "use the configured model"; the repair rejects nothing unless a search actually ran, and tags its rejections `auto_repair`. The five still rejected were restored, each noting why.
+
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 
 Use this checklist for PR review and release readiness. If any item fails, stop and fix before merge.

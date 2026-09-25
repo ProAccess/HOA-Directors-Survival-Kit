@@ -39,6 +39,7 @@
 
 require_once __DIR__ . '/legal_maint.php';
 require_once __DIR__ . '/regime_registry.php';
+require_once __DIR__ . '/source_split.php';
 
 /**
  * Link verdicts that condemn the source rather than merely failing to reach it.
@@ -349,22 +350,26 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
             );
         }
 
-        // Information only, deliberately. This was once reported as a defect on the reasoning
-        // that one act implies one kind of association - which is false. California declares a
-        // single act (Davis-Stirling) that covers condominiums, planned communities and
-        // cooperatives alike, so act count says nothing about association type; and the states
-        // that DO declare several acts have no covers_association_types recorded, so the claim
-        // had no data behind it either. Nothing downstream selects sources by act in any case
-        // (selection is by topic_keys), so a citation naming both acts is usually fuller
-        // coverage than one naming a single act - the opposite of a fault.
-        if ($isParallel && count($matchedActs) > 1) {
+        // Information, not a defect badge: a bundle is usually real law cited too loosely. But only
+        // the section its link shows is ever checked, and sections with no bearing on its subjects
+        // ride along, so splitting is offered (source_split.php). Once tried, it is settled.
+        $splitPieces = (int)($source['split_checked']['version'] ?? 0) >= SOURCE_SPLIT_VERSION ? [] : sourceSplitPieces($jKey, $citation);
+        if ($splitPieces) {
             $add(
                 'info',
                 'citation_spans_acts',
                 implode(', ', $topicKeys),
-                'This citation names sections from more than one of the state\'s acts. Where a subject is governed separately for each kind of association, citing both is usually the fuller answer rather than a mistake.',
-                'No action needed unless the cited sections actually conflict; if they do, record a separate source for each act.',
-                $matchedActs
+                'This citation bundles sections from more than one act in a single record. Only the section its link displays is checked, and sections that do not bear on its subjects are carried along as if they did.',
+                'Split it: each cited section is checked on its own official page and kept only for the subjects its own text addresses. The original stays on file, marked Rejected, and can be restored.',
+                array_map(static fn(array $p): string => (string)preg_replace('/^chapter:/', 'ch. ', $p['act']), $splitPieces)
+            );
+        } elseif (sourceSplitNeedsCheck($jKey, $source)) {
+            $add(
+                'info',
+                'subjects_unverified',
+                implode(', ', $topicKeys),
+                'This source is filed under ' . count($topicKeys) . ' subjects, and nothing has yet checked its own text against each one. Bulk imports filed whole lists of sections under every subject in a category.',
+                'Check each subject against the section text; subjects it does not address are dropped. The original stays on file, marked Rejected, and can be restored.'
             );
         }
 
@@ -775,6 +780,7 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
         'acts_last_search' => ($canRepair || !$actsExhausted) ? null : (string)(loadRegimeRegistry()[$jKey]['bootstrap']['generated_on'] ?? ''),
         'groups' => array_values(array_map($withSourceCount, $groups)),
         'deferred_groups' => array_values(array_map($withSourceCount, $deferredGroups)),
+        'split_candidates' => sourceSplitCandidates($jKey, $layer),
     ];
 }
 
@@ -865,11 +871,29 @@ function sourceIntegrityRepairTopic($client, string $jKey, string $layer, string
     $jurisdiction = ['key' => $jKey, 'label' => (string)($rules['jurisdiction_label'] ?? $jKey)];
 
     $added = [];
+    $searchErrors = [];
+    $searched = false;
     foreach (discoveryRegimePasses($jKey) as $regime) {
         $found = discoverSourceForTopic($client, $jurisdiction, $topic, $jKey, $layer, loadRulesJson($jKey, $layer), $regime);
         if ((string)($found['status'] ?? '') === 'admitted') {
             $added[] = trim((string)($found['citation'] ?? ''));
         }
+        if ((string)($found['status'] ?? '') === 'blocked') {
+            $searchErrors[] = trim(implode(' ', (array)($found['reasons'] ?? []))) ?: (string)($found['reason_code'] ?? 'unknown');
+        } else {
+            $searched = true;
+        }
+    }
+
+    // A search that never ran has confirmed nothing. Treating it as "searched, found nothing"
+    // rejected three us/ak sources on 2026-09-24 when every call failed in about a second.
+    if (!$added && !$searched) {
+        return [
+            'repaired' => false,
+            'added' => [],
+            'rejected' => [],
+            'detail' => 'The search could not run (' . mb_strimwidth(implode('; ', array_unique($searchErrors)), 0, 200, '...') . '), so nothing was changed.',
+        ];
     }
 
     if (!$added) {
@@ -926,6 +950,7 @@ function sourceIntegrityRejectUnrepairable(string $jKey, string $layer, string $
         $sources[$sourceIndex]['admission_rejected_reason'] = (string)$f['detail']
             . ' A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.';
         $sources[$sourceIndex]['admission_rejected_at'] = date('c');
+        $sources[$sourceIndex]['admission_rejected_by'] = 'auto_repair';
         $rejected[] = [
             'index' => $sourceIndex,
             'citation' => (string)($sources[$sourceIndex]['citation'] ?? ''),

@@ -787,7 +787,9 @@ function makeConfiguredAiClient(?string $modelOverride = null, ?int $timeoutOver
     global $ai_model, $ai_model_strategy;
 
     $provider = getConfiguredAiProvider();
-    $model = trim((string)($modelOverride ?? $ai_model ?? ''));
+    // Callers pass '' to mean "no override"; treating it as a model name left the client unconfigured.
+    $model = trim((string)($modelOverride ?? ''));
+    if ($model === '') $model = trim((string)($ai_model ?? ''));
     $providerConfig = getConfiguredAiProviderConfig($provider);
 
     if ($timeoutOverride !== null && $timeoutOverride > 0) {

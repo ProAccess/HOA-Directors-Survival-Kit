@@ -67,11 +67,16 @@ $check(
     $tx === 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm',
     $tx
 );
-// The two-letter code in the path differs per code, so anything else would be a guess.
+// The two-letter code in the path differs per code, so only codes read from a real page are built.
 $check(
-    'a non-property Texas code is refused',
-    sourceOfficialUrlForCitation('us/tx', 'Tex. Bus. Orgs. Code § 22.001') === '',
+    'the Business Organizations Code builds its own chapter page',
+    sourceOfficialUrlForCitation('us/tx', 'Tex. Bus. Orgs. Code § 22.001') === 'https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm',
     sourceOfficialUrlForCitation('us/tx', 'Tex. Bus. Orgs. Code § 22.001')
+);
+$check(
+    'an unverified Texas code is refused',
+    sourceOfficialUrlForCitation('us/tx', 'Tex. Civ. Prac. & Rem. Code § 84.004') === '',
+    sourceOfficialUrlForCitation('us/tx', 'Tex. Civ. Prac. & Rem. Code § 84.004')
 );
 
 echo "\nB: whatever it builds must be an official host\n";

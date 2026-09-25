@@ -963,14 +963,20 @@ function sourceOfficialUrlBuilders(): array
             return 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_'
                 . $m[1] . '/GS_' . $section . '.html';
         },
-        // Texas — chapter page, which carries every section's text. Property Code only: the
-        // two-letter code in the path differs per code, so building another as "PR" would be
-        // a guess. Added 2026-09-22 after the recorded "client-rendered, text not in raw
-        // HTML" finding was re-tested and no longer held (3 of 3 sections verified).
+        // Texas — chapter page, which carries every section's text. The two-letter code in the
+        // path differs per code, so only codes read from a real page are built. Property Code
+        // added 2026-09-22 (3 of 3 sections verified); Business Organizations Code 2026-09-25
+        // (§§ 22.153 and 22.201 found on BO.22.htm, a made-up § 22.999 not found).
         'us/tx' => static function (string $citation, string $section): string {
-            if (!preg_match('/\bprop(?:erty)?\.?\s+code\b/i', $citation)) return '';
+            if (preg_match('/\bbus(?:iness)?\.?\s*org(?:anization)?s?\.?\s*code\b/i', $citation)) {
+                $code = 'BO';
+            } elseif (preg_match('/\bprop(?:erty)?\.?\s+code\b/i', $citation)) {
+                $code = 'PR';
+            } else {
+                return '';
+            }
             if (!preg_match('/^(\d{1,3})\./', $section, $m)) return '';
-            return 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.' . $m[1] . '.htm';
+            return 'https://statutes.capitol.texas.gov/Docs/' . $code . '/htm/' . $code . '.' . $m[1] . '.htm';
         },
     ];
 }
@@ -2054,7 +2060,7 @@ function sourceDiscoveryCheckUrl(string $url, int $timeoutSecs): array
  * admission, since this check exists to catch clear mismatches, not to add a new
  * hard requirement.
  */
-function verifyFetchedContentMatchesTopic($client, array $topic, string $citation, string $fetchedText): array
+function verifyFetchedContentMatchesTopic($client, array $topic, string $citation, string $fetchedText, int $maxChars = 1200): array
 {
     $system = implode("\n", [
         'You verify whether a fetched official legal section genuinely addresses a specific homeowners association governance topic.',
@@ -2067,7 +2073,7 @@ function verifyFetchedContentMatchesTopic($client, array $topic, string $citatio
         'topic_key' => (string)($topic['topic_key'] ?? ''),
         'topic_description' => (string)($topic['description'] ?? ''),
         'claimed_citation' => $citation,
-        'fetched_section_text' => mb_substr($fetchedText, 0, 1200),
+        'fetched_section_text' => mb_substr($fetchedText, 0, max(200, $maxChars)),
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
     // Shares the 'source_discovery' calibration bucket with the other discovery calls
@@ -3936,6 +3942,26 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
             return $base + ['status' => 'blocked', 'reason_code' => 'write_failed', 'reasons' => [(string)($write['error'] ?? 'Unable to save source.')]];
         }
 
+        // A citation bundling several acts is split on arrival, so a search cannot store one again.
+        require_once __DIR__ . '/source_split.php';
+        if (sourceSplitPieces($jKey, $claimedCitation)) {
+            $identity = sourceDuplicateGroupKey(['citation' => $claimedCitation, 'url' => $url]);
+            foreach ((array)(loadRulesJson($jKey, $layer)['sources'] ?? []) as $storedIndex => $stored) {
+                if (!is_array($stored) || !hash_equals($identity, sourceDuplicateGroupKey($stored))) continue;
+                $split = sourceSplitBundledSource($client, $jKey, $layer, (int)$storedIndex, true);
+                if (!empty($split['split']) && !$split['added']) {
+                    return $base + [
+                        'status' => 'no_authority_found',
+                        'reason_code' => 'no_relevant_section',
+                        'citation' => $claimedCitation,
+                        'reasons' => ['The citation found bundled several acts, and none of its sections, read on its own page, addresses this subject.']
+                    ];
+                }
+                if (!empty($split['split'])) $claimedCitation = implode('; ', $split['added']);
+                break;
+            }
+        }
+
         return $base + [
             'status' => 'admitted',
             'reason_code' => 'admitted',
@@ -4338,7 +4364,7 @@ function buildSourceVerificationRecord(string $jKey, string $layer, array $verif
     ];
 }
 
-function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposal, array $assessment, string $topicKey, array $verification = [], string $regimeKey = '', array $candidatesTried = []): array
+function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposal, array $assessment, string $topicKey, array $verification = [], string $regimeKey = '', array $candidatesTried = [], ?int $neverMergeIndex = null): array
 {
     $rules = loadRulesJson($jKey, $layer);
     if (empty($rules) || !is_array($rules)) {
@@ -4411,6 +4437,9 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
 
     foreach ($sources as $index => $source) {
         if (!is_array($source)) continue;
+        // A split piece shares its original's page and primary section, so it would merge back into
+        // the record being retired (us/tx lost § 82.109 for quorum that way on 2026-09-25).
+        if ($neverMergeIndex !== null && (int)$index === $neverMergeIndex) continue;
         $existingIdentity = sourceDuplicateGroupKey($source);
         if (!hash_equals($identity, $existingIdentity)) continue;
 
@@ -5120,11 +5149,13 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     // The only record of what a citation said before a section was removed from it.
                     'citation_corrections'   => is_array($s['citation_corrections'] ?? null) ? $s['citation_corrections'] : [],
                     'nonexistent_sections'   => is_array($s['nonexistent_sections'] ?? null) ? $s['nonexistent_sections'] : [],
+                    // Whether this bundled citation was already split or tried, so a paid split is never repeated.
+                    'split_checked'          => is_array($s['split_checked'] ?? null) ? $s['split_checked'] : [],
                     // Always derived: a stored value goes stale whenever any path rewrites the URL.
                     'authority_tier'         => sourceAuthorityTierForUrl((string)($s['url'] ?? '')),
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'authority_tier' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'split_checked' => [], 'authority_tier' => ''];
         }, $data['sources']);
     }
 
@@ -13043,6 +13074,8 @@ switch ($action) {
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
             $allowSearch = !empty($params['search']);
+            // Automatic runs (from the health check) never repeat the general search once it has run.
+            $automatic = !empty($params['auto']);
             $progressId = preg_replace('/[^a-zA-Z0-9_\-]/', '', (string)($params['progress_id'] ?? ''));
 
             require_once __DIR__ . '/regime_registry.php';
@@ -13085,7 +13118,7 @@ switch ($action) {
                 // The general search only when the targeted one has not settled it, and not again
                 // in the same click once it has already run for this state.
                 $stillBlocked = in_array($result['outcome'], ['blocked', 'unknown_jurisdiction'], true);
-                if ($stillBlocked && !($targeted['searched'] > 0 && $bootstrapRanBefore)) {
+                if ($stillBlocked && !($targeted['searched'] > 0 && $bootstrapRanBefore) && !($automatic && $bootstrapRanBefore)) {
                     $command = escapeshellarg((string)PHP_CLI_BIN)
                         . ' ' . escapeshellarg(__DIR__ . '/bootstrap_jurisdiction_regimes.php')
                         . ' ' . escapeshellarg('--jurisdiction=' . $jKey)
@@ -13250,6 +13283,23 @@ switch ($action) {
                 'rejected' => $result['rejected'] ?? [],
                 'detail' => (string)$result['detail'],
             ]);
+        }
+
+        // One source per request: each split is a handful of page fetches and small AI checks,
+        // and a whole state in one request would risk timing out with nothing recorded.
+    case 'sourceSplitBundled': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            $index = is_numeric($params['source_index'] ?? null) ? (int)$params['source_index'] : -1;
+            if (!$jKey || $index < 0) jsonExit(['error' => 'Missing jurisdiction or source.'], 400);
+
+            require_once __DIR__ . '/source_split.php';
+            $client = makeConfiguredAiClient('', (int)(sourceDiscoveryPolicy()['request_timeout_secs'] ?? 15));
+            $result = sourceSplitBundledSource($client, $jKey, $layer, $index, true);
+
+            jsonExit(['ok' => true, 'jurisdiction' => $jKey, 'source_index' => $index] + $result);
         }
 
         // Free, read-only: reports whatever the three per-source checks have already

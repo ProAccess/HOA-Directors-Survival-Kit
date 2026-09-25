@@ -137,6 +137,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -270,6 +273,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -284,7 +290,6 @@
                 "architectural/appeal_rights",
                 "architectural/decision_timeline"
             ],
-            "admission_status": "rejected",
             "discovery_confidence": 0.55,
             "discovered_at": "2026-09-23T11:06:21-07:00",
             "topic_discovery": {
@@ -376,11 +381,8 @@
                     "checked_at": "2026-09-24T14:28:01-07:00"
                 }
             },
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
-            "admission_rejected_at": "2026-09-24T14:29:45-07:00",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-09-25T12:38:29-07:00",
+            "admission_restored_reason": "Restored automatically: it was rejected after a repair search that never actually ran (a configuration fault made every repair call fail instantly), so the stated reason did not hold.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
@@ -388,6 +390,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -466,6 +471,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -545,6 +553,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -683,6 +694,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -762,6 +776,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -840,6 +857,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -918,6 +938,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -998,6 +1021,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -1078,6 +1104,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -1157,6 +1186,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -1238,6 +1270,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -1326,6 +1361,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -1491,6 +1529,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -1570,6 +1611,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -1650,6 +1694,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -1766,6 +1813,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -1846,6 +1896,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -1925,6 +1978,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -1938,7 +1994,6 @@
             "topic_keys": [
                 "reserves/disclosures"
             ],
-            "admission_status": "rejected",
             "discovery_confidence": 0.45,
             "discovered_at": "2026-09-23T11:25:43-07:00",
             "topic_discovery": {
@@ -1995,11 +2050,8 @@
                     "checked_at": "2026-09-24T14:28:39-07:00"
                 }
             },
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
-            "admission_rejected_at": "2026-09-24T14:29:46-07:00",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-09-25T12:38:29-07:00",
+            "admission_restored_reason": "Restored automatically: it was rejected after a repair search that never actually ran (a configuration fault made every repair call fail instantly), so the stated reason did not hold.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
@@ -2007,6 +2059,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -2088,6 +2143,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         },
         {
@@ -2169,6 +2227,9 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
             "authority_tier": "official"
         }
     ],
