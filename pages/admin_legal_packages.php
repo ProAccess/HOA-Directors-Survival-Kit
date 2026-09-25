@@ -3902,8 +3902,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     (title ? '<title>' + escapeHtml(title) + '</title>' : '') +
                     '<circle class="lp-gauge-track" cx="204.8" cy="204.7" r="204"/>' +
                     (bandRatio !== undefined && clamp(bandRatio) > r ? halfDisc(clamp(bandRatio) * 180) + ' class="lp-gauge-band"/>' : '') +
-                    halfDisc(r * 180) + '/>' +
-                    [45, 90, 135].map(deg => '<line class="lp-gauge-tick" x1="0.8" y1="204.7" x2="45" y2="204.7" transform="rotate(' + deg + ' 204.8 204.7)"/>').join('') +
+                    halfDisc(r * 180) + '/>' + [45, 90, 135].map(deg => '<line class="lp-gauge-tick" x1="0.8" y1="204.7" x2="45" y2="204.7" transform="rotate(' + deg + ' 204.8 204.7)"/>').join('') +
                     '<path class="lp-gauge-hub" d="M92.8,204.7a112,112 0 0 1 224,0z"/>' +
                     // Stroke is centred on y, so inset by half the width to keep it inside the viewBox.
                     '<line class="lp-gauge-base" x1="0.8" y1="196.7" x2="408.8" y2="196.7"/>' +
