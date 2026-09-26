@@ -902,7 +902,7 @@
                 "incorporation"
             ],
             "default_regime": "planned_community",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "planned_community",
@@ -914,7 +914,27 @@
                         ]
                     },
                     "applies_when": "Association is a planned community rather than a condominium.",
-                    "qualifier": "This association is a PLANNED COMMUNITY governed by A.R.S. 33-1801 et seq. It is not a condominium. Report only the planned communities provision."
+                    "qualifier": "This association is a PLANNED COMMUNITY governed by A.R.S. 33-1801 et seq. It is not a condominium. Report only the planned communities provision.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T15:41:30-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "33-1801",
+                            "url": "https://www.azleg.gov/ars/33/01801.htm",
+                            "quote": "This chapter applies to all planned communities.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "condominium",
@@ -926,7 +946,27 @@
                         ]
                     },
                     "applies_when": "Association is a condominium.",
-                    "qualifier": "This association is a CONDOMINIUM governed by the Arizona Condominium Act, A.R.S. 33-1201 et seq. Report only the condominium provision."
+                    "qualifier": "This association is a CONDOMINIUM governed by the Arizona Condominium Act, A.R.S. 33-1201 et seq. Report only the condominium provision.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T15:41:36-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "A.R.S. § 33-1201",
+                            "url": "https://www.azleg.gov/ars/33/01201.htm",
+                            "quote": "This chapter applies to all condominiums created within this state without regard to the date the condominium was created.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
             "overlays": [
@@ -938,10 +978,155 @@
                             "10-33"
                         ]
                     },
-                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                    "applies_when": "Association is incorporated as a nonprofit corporation.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T15:41:53-07:00",
+                        "found": false,
+                        "reason": "The proposed section A.R.S. § 10-3140(14) does not belong to this act.",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "A.R.S. § 10-3140(14)",
+                            "url": "https://www.azleg.gov/ars/10/03140.htm",
+                            "quote": "\"Corporation\" or \"domestic corporation\" means a nonprofit corporation that is not a foreign corporation and that is incorporated under or subject to chapters 24 through 40 of this title.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
-            "notes": "CORRECTED 2026-09-13. An earlier chapter-level reading reported Arizona as having ZERO condominium sources; that was an artefact of collapsing 33-12xx and 33-18xx to the single chapter key '33'. Arizona in fact holds sources for BOTH acts (33-1242, 33-1255 are Condominium Act; 33-1803, 33-1817 are Planned Communities), and many citations span both. Arizona is regime-spanning like the rest, not a unified-act control case."
+            "notes": "CORRECTED 2026-09-13. An earlier chapter-level reading reported Arizona as having ZERO condominium sources; that was an artefact of collapsing 33-12xx and 33-18xx to the single chapter key '33'. Arizona in fact holds sources for BOTH acts (33-1242, 33-1255 are Condominium Act; 33-1803, 33-1817 are Planned Communities), and many citations span both. Arizona is regime-spanning like the rest, not a unified-act control case.",
+            "bootstrap": {
+                "generated_on": "2026-09-26T15:43:37-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Arizona Condominium Act",
+                        "citation_range": "A.R.S. § 33-1201 through § 33-1270",
+                        "scope_section": "A.R.S. § 33-1201",
+                        "scope_url": "https://www.azleg.gov/ars/33/01201.htm",
+                        "claimed_quote": "This chapter applies to all condominiums created within this state without regard to the date the condominium was created.",
+                        "effective_date_note": "none known; the act expressly applies to all condominiums regardless of creation date",
+                        "confidence": 0.9,
+                        "notes": "The act is codified as Title 33, Chapter 16 of the Arizona Revised Statutes; azleg.gov's official short title reference is 'Arizona Condominium Act' per the chapter heading.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "A.R.S. § 33-1201",
+                            "url": "https://www.azleg.gov/ars/33/01201.htm",
+                            "quote": "This chapter applies to all condominiums created within this state without regard to the date the condominium was created.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "yes",
+                        "act_name": "Title 33, Chapter 16 (Planned Communities) — Arizona Revised Statutes; commonly referred to as the Planned Communities statutes (no formal statutory short title appears in the code text itself)",
+                        "citation_range": "A.R.S. §§ 33-1801 to 33-1820",
+                        "scope_section": "33-1801",
+                        "scope_url": "https://www.azleg.gov/ars/33/01801.htm",
+                        "claimed_quote": "This chapter applies to all planned communities.",
+                        "effective_date_note": "The chapter's applicability provision itself has no date cutoff, but the companion definitions section (33-1802) excludes from the term 'association' a nonprofit corporation or unincorporated association created or incorporated before January 1, 1974 that lacks authority to enforce use/appearance covenants, unless it elects to be subject to the chapter under 33-1801(D).",
+                        "confidence": 0.92,
+                        "notes": "This is a separate act from the condominium regime: condominiums in Arizona are governed by the Arizona Condominium Act, Title 33, Chapter 9 (A.R.S. §§ 33-1201 et seq.), while separately-owned-lot 'planned community' HOAs are governed by this distinct Chapter 16.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "33-1801",
+                            "url": "https://www.azleg.gov/ars/33/01801.htm",
+                            "quote": "This chapter applies to all planned communities.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "",
+                        "confidence": 0.7,
+                        "notes": "Arizona's Condominium Act (A.R.S. Title 33, Ch. 9) expressly excludes stock cooperatives from its scope: the definition of 'condominium' requires that 'the undivided interests in the common elements are vested in the unit owners,' which a share-based cooperative does not satisfy. Arizona has no separate housing-cooperative governance act analogous to the Condominium Act or Planned Community Act (Title 33, Ch. 16); the only statutory reference located treats a 'stock cooperative' merely as a category of 'subdivision' for real-estate licensing/disclosure purposes under Title 32, Ch. 20 (A.R.S. § 32-2101), not as a comprehensive association-governance act, so stock cooperatives in Arizona are otherwise organized and governed as ordinary corporations under Title 10.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "",
+                        "confidence": 0.35,
+                        "notes": "Searches of the Arizona Condominium Act (A.R.S. Title 33, Ch. 9, esp. 33-1243) and Planned Communities Act (Title 33, Ch. 16) retrieved board-of-directors power/duty provisions, but none of the retrieved statutory text contained an express clause applying Title 10 nonprofit-corporation director-duty standards to associations 'whether or not incorporated.' Director standard-of-care language for Arizona associations is instead governed generally by the incorporation status of the association (nonprofit corporation statutes in Title 10, Ch. 24-40 apply only to associations that are in fact incorporated), so no such express regardless-of-incorporation provision was located in the sections examined.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "Arizona Nonprofit Corporation Act",
+                        "citation_range": "A.R.S. §§ 10-3101 through end of Title 10, Chapters 24–40 (short title at 10-3101; last confirmed section observed in retrieval was 10-11622, exact terminal section not independently verified)",
+                        "scope_section": "A.R.S. § 10-3140(14)",
+                        "scope_url": "https://www.azleg.gov/ars/10/03140.htm",
+                        "claimed_quote": "\"Corporation\" or \"domestic corporation\" means a nonprofit corporation that is not a foreign corporation and that is incorporated under or subject to chapters 24 through 40 of this title.",
+                        "effective_date_note": "none known",
+                        "confidence": 0.6,
+                        "notes": "Short title 'Nonprofit Corporation Act' appears at A.R.S. 10-3101; no separate free-standing 'applicability' section was located, so the scope quote is drawn from the Article 4 definitions section (10-3140), which is where the act itself states which corporations are subject to Title 10, Chapters 24-40. The exact final section number terminating Chapter 40 could not be independently confirmed from retrieved pages.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "A.R.S. § 10-3140(14)",
+                            "url": "https://www.azleg.gov/ars/10/03140.htm",
+                            "quote": "\"Corporation\" or \"domestic corporation\" means a nonprofit corporation that is not a foreign corporation and that is incorporated under or subject to chapters 24 through 40 of this title.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    }
+                ]
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-26T15:43:37-07:00"
         },
         "us/co": {
             "label": "Colorado",

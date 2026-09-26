@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 Arizona",
     "version": "0.10",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-08-30",
+    "last_verified": "2026-09-26T15:46:26-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1817, 33-1242",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01242.htm",
-            "last_verified": "2026-09-17T12:21:08-07:00",
-            "last_change_check": "2026-09-17T12:21:08-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
@@ -19,20 +19,54 @@
                 "architectural/approval_authority",
                 "architectural/decision_timeline"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:37-07:00",
-            "link_content_hash": "4278039207666e831de38a5296d80fe66793c5532e5812bb989ae5d3bd11c36a"
+            "link_checked_at": "2026-09-26T15:40:07-07:00",
+            "link_content_hash": "4278039207666e831de38a5296d80fe66793c5532e5812bb989ae5d3bd11c36a",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:08-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01242.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:10-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 33-1817. Not carried over: \u00a7 33-1242 (its own text does not address architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline). No cited section addresses architectural/appeal_rights, architectural/decision_timeline, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T15:43:55-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:43:55-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1803, 33-1255",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm",
-            "last_verified": "2026-09-17T12:21:08-07:00",
-            "last_change_check": "2026-09-17T12:21:08-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
@@ -40,98 +74,288 @@
                 "assessments/regular_assessment_procedures",
                 "assessments/special_assessment_procedures"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:38-07:00",
-            "link_content_hash": "5a4ea9b301ae7b377f4252fe547b8f1c370f85aaa27d7724ecb45f90541b6277"
+            "link_checked_at": "2026-09-26T15:40:10-07:00",
+            "link_content_hash": "5a4ea9b301ae7b377f4252fe547b8f1c370f85aaa27d7724ecb45f90541b6277",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:11-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:13-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: \u00a7 33-1803; \u00a7 33-1255.",
+            "admission_rejected_at": "2026-09-26T15:44:07-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:44:07-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1241, 33-1801",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01801.htm",
-            "last_verified": "2026-09-17T12:21:08-07:00",
-            "last_change_check": "2026-09-17T12:21:08-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
                 "corp_structure/entity_type"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:39-07:00",
-            "link_content_hash": "c38804cb5e92f66e1644b419e9bcf8aea0b83b1a9bff73de2eb07f0236b9c5d0"
+            "link_checked_at": "2026-09-26T15:40:13-07:00",
+            "link_content_hash": "c38804cb5e92f66e1644b419e9bcf8aea0b83b1a9bff73de2eb07f0236b9c5d0",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:14-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01801.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:15-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 33-1241. Not carried over: \u00a7 33-1801 (its own text does not address corp_structure/entity_type).",
+            "admission_rejected_at": "2026-09-26T15:44:15-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:44:15-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1213, 33-1246, 33-1817",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01213.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01246.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm",
-            "last_verified": "2026-09-17T12:21:08-07:00",
-            "last_change_check": "2026-09-17T12:21:08-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
                 "corp_structure/governing_hierarchy"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:41-07:00",
-            "link_content_hash": "816d836df3d6ef514060d3a5ad39c8aa0487bd4ba10aeb4df6dead66c706a914"
+            "link_checked_at": "2026-09-26T15:40:15-07:00",
+            "link_content_hash": "816d836df3d6ef514060d3a5ad39c8aa0487bd4ba10aeb4df6dead66c706a914",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01213.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:16-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01246.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:18-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:19-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 33-1213. Not carried over: \u00a7 33-1246 (its own text does not address corp_structure/governing_hierarchy); \u00a7 33-1817 (its own text does not address corp_structure/governing_hierarchy).",
+            "admission_rejected_at": "2026-09-26T15:44:24-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:44:24-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1241, 33-1242, 33-1801",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01242.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01801.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
                 "corp_structure/quasi_government"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:42-07:00",
-            "link_content_hash": "c38804cb5e92f66e1644b419e9bcf8aea0b83b1a9bff73de2eb07f0236b9c5d0"
+            "link_checked_at": "2026-09-26T15:40:22-07:00",
+            "link_content_hash": "c38804cb5e92f66e1644b419e9bcf8aea0b83b1a9bff73de2eb07f0236b9c5d0",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:23-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01242.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:24-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01801.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:25-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 33-1241. Not carried over: \u00a7 33-1242 (its own text does not address corp_structure/quasi_government); \u00a7 33-1801 (its own text does not address corp_structure/quasi_government).",
+            "admission_rejected_at": "2026-09-26T15:44:34-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:44:34-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1248, 33-1258, 33-1804, 33-1805",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01258.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01804.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01805.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:44-07:00",
-            "link_content_hash": "75813d6353c41e5f52693993a1be1bf2a836c03cbbad357a41bbff64d41efd2a"
+            "link_checked_at": "2026-09-26T15:40:26-07:00",
+            "link_content_hash": "75813d6353c41e5f52693993a1be1bf2a836c03cbbad357a41bbff64d41efd2a",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:27-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01258.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:28-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01804.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:29-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01805.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:30-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 33-1248 (its own text does not address ); \u00a7 33-1258 (its own text does not address ); \u00a7 33-1804 (its own text does not address ); \u00a7 33-1805 (its own text does not address ).",
+            "admission_rejected_at": "2026-09-26T15:44:39-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:44:39-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1258, 33-1805",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01258.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01805.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
@@ -139,58 +363,170 @@
                 "disclosures/general_disclosures",
                 "reserves/disclosures"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:45-07:00",
-            "link_content_hash": "82364e87179ff02b82a4c72131a7698f3aaf64fc03d607a71049bb65fe809492"
+            "link_checked_at": "2026-09-26T15:40:30-07:00",
+            "link_content_hash": "82364e87179ff02b82a4c72131a7698f3aaf64fc03d607a71049bb65fe809492",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01258.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:32-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01805.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:33-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 33-1258 (its own text does not address disclosures/general_disclosures, reserves/disclosures); \u00a7 33-1805 (its own text does not address disclosures/general_disclosures, reserves/disclosures). No cited section addresses disclosures/general_disclosures, reserves/disclosures, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T15:44:49-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:44:49-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1258, 33-1805, 33-1255, 33-1803",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01258.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01805.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:47-07:00",
-            "link_content_hash": "82364e87179ff02b82a4c72131a7698f3aaf64fc03d607a71049bb65fe809492"
+            "link_checked_at": "2026-09-26T15:40:33-07:00",
+            "link_content_hash": "82364e87179ff02b82a4c72131a7698f3aaf64fc03d607a71049bb65fe809492",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01258.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:34-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01805.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:35-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:36-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:38-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 33-1258 (its own text does not address ); \u00a7 33-1255 (its own text does not address ); \u00a7 33-1805 (its own text does not address ); \u00a7 33-1803 (its own text does not address ).",
+            "admission_rejected_at": "2026-09-26T15:44:54-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:44:54-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1260, 33-1806",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01260.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01806.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
                 "disclosures/resale_disclosure"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:48-07:00",
-            "link_content_hash": "2051ab198a8c39d9a0b8697de31b60d46c3cf733f600bd3b1cb66682d3ff685c"
+            "link_checked_at": "2026-09-26T15:40:38-07:00",
+            "link_content_hash": "2051ab198a8c39d9a0b8697de31b60d46c3cf733f600bd3b1cb66682d3ff685c",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01260.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:39-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01806.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:40-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: \u00a7 33-1260; \u00a7 33-1806.",
+            "admission_rejected_at": "2026-09-26T15:45:01-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:45:01-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1250, 33-1812",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01250.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01812.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
@@ -198,20 +534,54 @@
                 "election/ballot_requirements",
                 "election/inspector"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:49-07:00",
-            "link_content_hash": "6db83f9f194a205c5835113700713bc3b8a7d5dd822ed34d3146034b1cb3f787"
+            "link_checked_at": "2026-09-26T15:40:40-07:00",
+            "link_content_hash": "6db83f9f194a205c5835113700713bc3b8a7d5dd822ed34d3146034b1cb3f787",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01250.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:41-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01812.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:42-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: \u00a7 33-1250; \u00a7 33-1812. No cited section addresses election/inspector, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T15:45:12-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:45:12-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1243, 33-1810",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01243.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01810.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
@@ -220,20 +590,54 @@
                 "fiduciary/due_diligence",
                 "fiduciary/standard_of_care"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:50-07:00",
-            "link_content_hash": "faeee9aad84c3822d37abca61a803587a9dd66c9dec8fc5d837b743e255a608e"
+            "link_checked_at": "2026-09-26T15:40:42-07:00",
+            "link_content_hash": "faeee9aad84c3822d37abca61a803587a9dd66c9dec8fc5d837b743e255a608e",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01243.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:44-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01810.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:45-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 33-1243 (its own text does not address election/candidate_eligibility, fiduciary/due_diligence, fiduciary/standard_of_care); \u00a7 33-1810 (its own text does not address election/candidate_eligibility, fiduciary/due_diligence, fiduciary/standard_of_care). No cited section addresses election/candidate_eligibility, fiduciary/due_diligence, fiduciary/standard_of_care, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T15:45:26-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:45:26-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7 33-1249",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01249.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
@@ -246,14 +650,38 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:52-07:00",
-            "link_content_hash": "9bf760250b758a6083b1d2b9cf4a7d8dbeba6e7c6cd5a5d78ce6363c3d3d6404"
+            "link_checked_at": "2026-09-26T15:40:45-07:00",
+            "link_content_hash": "9bf760250b758a6083b1d2b9cf4a7d8dbeba6e7c6cd5a5d78ce6363c3d3d6404",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01249.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:46-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1248, 33-1804",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01804.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
@@ -264,20 +692,54 @@
                 "meetings/minutes_requirement",
                 "meetings/notice_requirement"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:53-07:00",
-            "link_content_hash": "75813d6353c41e5f52693993a1be1bf2a836c03cbbad357a41bbff64d41efd2a"
+            "link_checked_at": "2026-09-26T15:40:46-07:00",
+            "link_content_hash": "75813d6353c41e5f52693993a1be1bf2a836c03cbbad357a41bbff64d41efd2a",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:48-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01804.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:49-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: \u00a7 33-1248; \u00a7 33-1804. No cited section addresses election/timeline, meetings/minutes_requirement, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T15:45:50-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:45:50-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7 33-1270",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01270.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
@@ -285,20 +747,49 @@
                 "enforcement/adrs",
                 "enforcement/idrs"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:54-07:00",
-            "link_content_hash": "4e2faa474bcead890d2f45a3129a70dcbe5481f42847394580086871c4434957"
+            "link_checked_at": "2026-09-26T15:40:49-07:00",
+            "link_content_hash": "4e2faa474bcead890d2f45a3129a70dcbe5481f42847394580086871c4434957",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01270.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:50-07:00"
+                }
+            },
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 33-1270 (its own text does not address enforcement/adrs, enforcement/idrs). No cited section addresses enforcement/adrs, enforcement/idrs, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T15:45:55-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:45:55-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1242, 33-1803",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01242.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
@@ -307,20 +798,54 @@
                 "enforcement/fine_schedule",
                 "rules/enforcement_consistency"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:56-07:00",
-            "link_content_hash": "3419dcb8938b0a3dcbe1ebfa062255fc5f4a6427a5fbe467d6991867dcfc40f2"
+            "link_checked_at": "2026-09-26T15:40:50-07:00",
+            "link_content_hash": "3419dcb8938b0a3dcbe1ebfa062255fc5f4a6427a5fbe467d6991867dcfc40f2",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01242.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:52-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:53-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: \u00a7 33-1242; \u00a7 33-1803. No cited section addresses rules/enforcement_consistency, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T15:46:10-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:46:10-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1243, 33-1811",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01243.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01811.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
@@ -329,74 +854,1570 @@
                 "fiduciary/duty_of_loyalty",
                 "fiduciary/liability_exposure"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:57-07:00",
-            "link_content_hash": "faeee9aad84c3822d37abca61a803587a9dd66c9dec8fc5d837b743e255a608e"
+            "link_checked_at": "2026-09-26T15:40:53-07:00",
+            "link_content_hash": "faeee9aad84c3822d37abca61a803587a9dd66c9dec8fc5d837b743e255a608e",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01243.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:54-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01811.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:56-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: \u00a7 33-1243; \u00a7 33-1811. No cited section addresses fiduciary/business_judgment, fiduciary/liability_exposure, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T15:46:26-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:46:26-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1255, 33-1803",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
                 "reserves/funding_standard"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:58-07:00",
-            "link_content_hash": "f22bda2ef13ba4280b0408faf49a03736c9f6a836e157defe5cb348bf3bf2047"
+            "link_checked_at": "2026-09-26T15:40:56-07:00",
+            "link_content_hash": "f22bda2ef13ba4280b0408faf49a03736c9f6a836e157defe5cb348bf3bf2047",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:57-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:58-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 33-1255 (its own text does not address reserves/funding_standard); \u00a7 33-1803 (its own text does not address reserves/funding_standard). No cited section addresses reserves/funding_standard, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T15:46:33-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:46:33-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1255, 33-1803, 33-1258, 33-1805",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01258.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01805.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
                 "reserves/study_requirement"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:20:59-07:00",
-            "link_content_hash": "f22bda2ef13ba4280b0408faf49a03736c9f6a836e157defe5cb348bf3bf2047"
+            "link_checked_at": "2026-09-26T15:40:58-07:00",
+            "link_content_hash": "f22bda2ef13ba4280b0408faf49a03736c9f6a836e157defe5cb348bf3bf2047",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:40:59-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:41:03-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01258.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:41:04-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01805.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:41:05-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 33-1255 (its own text does not address reserves/study_requirement); \u00a7 33-1258 (its own text does not address reserves/study_requirement); \u00a7 33-1803 (its own text does not address reserves/study_requirement); \u00a7 33-1805 (its own text does not address reserves/study_requirement). No cited section addresses reserves/study_requirement, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T15:46:45-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:46:45-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "A.R.S. \u00a7\u00a7 33-1246, 33-1817",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01246.htm | https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm",
-            "last_verified": "2026-09-17T12:21:09-07:00",
-            "last_change_check": "2026-09-17T12:21:09-07:00",
+            "last_verified": "2026-09-26T15:41:16-07:00",
+            "last_change_check": "2026-09-26T15:41:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
             "topic_keys": [
                 "rules/amendment_procedures"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T12:21:01-07:00",
-            "link_content_hash": "92e26211d0b9c147294fa8bcb505a65c136fe49e2ee354d4b677d81e4f603835"
+            "link_checked_at": "2026-09-26T15:41:05-07:00",
+            "link_content_hash": "92e26211d0b9c147294fa8bcb505a65c136fe49e2ee354d4b677d81e4f603835",
+            "link_url_status": {
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01246.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:41:07-07:00"
+                },
+                "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T15:41:08-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 33-1246 (its own text does not address rules/amendment_procedures); \u00a7 33-1817 (its own text does not address rules/amendment_procedures). No cited section addresses rules/amendment_procedures, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T15:46:51-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:46:51-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1817",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm",
+            "last_verified": "2026-09-26T15:43:55-07:00",
+            "last_change_check": "2026-09-26T15:43:55-07:00",
+            "last_verified_method": "",
+            "content_hash": "4278039207666e831de38a5296d80fe66793c5532e5812bb989ae5d3bd11c36a",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1817, 33-1242 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "architectural/approval_authority"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:43:55-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:43:55-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:43:55-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm",
+                        "content_hash": "4278039207666e831de38a5296d80fe66793c5532e5812bb989ae5d3bd11c36a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1817",
+                        "sections_observed": [
+                            "33-1817"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1817. Declaration amendment; design, architectural committees; review A. Except during the period of declarant control, or if during the period of declarant control with the written consent of the declarant in each instance, the following apply to an amendment to a declaration: 1. The declaration may be amended by the association, if any, or, if there is no association or board, the owners of t",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a733-1817 establishes statutory authority and requirements for architectural/design review committees' approval process, directly addressing architectural approval authority."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:43:55-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1803",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
+            "last_verified": "2026-09-26T15:44:07-07:00",
+            "last_change_check": "2026-09-26T15:46:10-07:00",
+            "last_verified_method": "",
+            "content_hash": "5a4ea9b301ae7b377f4252fe547b8f1c370f85aaa27d7724ecb45f90541b6277",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1803, 33-1255 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures",
+                "enforcement/due_process",
+                "enforcement/fine_schedule"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:46:10-07:00",
+            "topic_discovery": {
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:44:07-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:44:07-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
+                        "content_hash": "5a4ea9b301ae7b377f4252fe547b8f1c370f85aaa27d7724ecb45f90541b6277",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1803",
+                        "sections_observed": [
+                            "33-1803"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1803. Assessment limitation; penalties; notice to member of violation A. Unless limitations in the community documents would result in a lower limit for the assessment, the association shall not impose a regular assessment that is more than twenty percent greater than the immediately preceding fiscal year's assessment without the approval of the majority of the members of the association. Unles",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a733-1803(A) directly addresses regular assessment increase limits (20% cap) and member-vote trigger requiring majority approval to exceed that limit, matching the topic on assessment procedures and increase limits."
+                    },
+                    "candidates": []
+                },
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:44:07-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:44:07-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
+                        "content_hash": "5a4ea9b301ae7b377f4252fe547b8f1c370f85aaa27d7724ecb45f90541b6277",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1803",
+                        "sections_observed": [
+                            "33-1803"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1803. Assessment limitation; penalties; notice to member of violation A. Unless limitations in the community documents would result in a lower limit for the assessment, the association shall not impose a regular assessment that is more than twenty percent greater than the immediately preceding fiscal year's assessment without the approval of the majority of the members of the association. Unles",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a733-1803 addresses special assessment limits (20% cap without member approval) and related notice/penalty procedures, matching the topic of special assessment authority, process, limits, and member-vote triggers."
+                    },
+                    "candidates": []
+                },
+                "enforcement/due_process": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:46:10-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:46:10-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
+                        "content_hash": "5a4ea9b301ae7b377f4252fe547b8f1c370f85aaa27d7724ecb45f90541b6277",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1803",
+                        "sections_observed": [
+                            "33-1803"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1803. Assessment limitation; penalties; notice to member of violation A. Unless limitations in the community documents would result in a lower limit for the assessment, the association shall not impose a regular assessment that is more than twenty percent greater than the immediately preceding fiscal year's assessment without the approval of the majority of the members of the association. Unles",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 33-1803(B)-(E) directly addresses notice and hearing/response procedures before imposing monetary penalties for violations, matching the due process topic."
+                    },
+                    "candidates": []
+                },
+                "enforcement/fine_schedule": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:46:10-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:46:10-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
+                        "content_hash": "5a4ea9b301ae7b377f4252fe547b8f1c370f85aaa27d7724ecb45f90541b6277",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1803",
+                        "sections_observed": [
+                            "33-1803"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1803. Assessment limitation; penalties; notice to member of violation A. Unless limitations in the community documents would result in a lower limit for the assessment, the association shall not impose a regular assessment that is more than twenty percent greater than the immediately preceding fiscal year's assessment without the approval of the majority of the members of the association. Unles",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section governs monetary penalty procedures and limits on late charges for fines, directly addressing statutory guidance on fine amounts and enforcement process."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:44:07-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1255",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm",
+            "last_verified": "2026-09-26T15:44:07-07:00",
+            "last_change_check": "2026-09-26T15:44:07-07:00",
+            "last_verified_method": "",
+            "content_hash": "f22bda2ef13ba4280b0408faf49a03736c9f6a836e157defe5cb348bf3bf2047",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1803, 33-1255 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "assessments/regular_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:44:07-07:00",
+            "topic_discovery": {
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:44:07-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:44:07-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm",
+                        "content_hash": "f22bda2ef13ba4280b0408faf49a03736c9f6a836e157defe5cb348bf3bf2047",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1255",
+                        "sections_observed": [
+                            "33-1255"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "33-1255. Assessments for common expenses; commercial structures; applicability; definitions A. Until the association makes a common expense assessment, the declarant shall pay all common expenses. After any assessment has been made by the association, assessments shall be made at least annually, based on a budget adopted at least annually by the association. B. Except for assessments under subsect",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a733-1255 covers regular assessment authority and procedures for common expenses, including annual budget adoption, matching the topic of regular assessment procedures, though it lacks specific dues increase percentage caps."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:44:07-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1241",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm",
+            "last_verified": "2026-09-26T15:44:15-07:00",
+            "last_change_check": "2026-09-26T15:44:34-07:00",
+            "last_verified_method": "",
+            "content_hash": "c38804cb5e92f66e1644b419e9bcf8aea0b83b1a9bff73de2eb07f0236b9c5d0",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1241, 33-1801 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "corp_structure/entity_type",
+                "corp_structure/quasi_government"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:44:34-07:00",
+            "topic_discovery": {
+                "corp_structure/entity_type": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:44:15-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:44:15-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm",
+                        "content_hash": "c38804cb5e92f66e1644b419e9bcf8aea0b83b1a9bff73de2eb07f0236b9c5d0",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1241",
+                        "sections_observed": [
+                            "33-1241"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 964,
+                        "excerpt_opening": "33-1241. Organization of unit owners' association A unit owners' association shall be organized no later than the date the first unit in the condominium is conveyed. The membership of the association at all times shall consist exclusively of all the unit owners or, following termination of the condominium, of all former unit owners entitled to distributions of proceeds under section 33-1228, or th",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a733-1241 addresses organization of the unit owners' association and specifies it may be a profit or nonprofit corporation or unincorporated association, directly relating to entity classification."
+                    },
+                    "candidates": []
+                },
+                "corp_structure/quasi_government": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:44:34-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:44:34-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm",
+                        "content_hash": "c38804cb5e92f66e1644b419e9bcf8aea0b83b1a9bff73de2eb07f0236b9c5d0",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1241",
+                        "sections_observed": [
+                            "33-1241"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 964,
+                        "excerpt_opening": "33-1241. Organization of unit owners' association A unit owners' association shall be organized no later than the date the first unit in the condominium is conveyed. The membership of the association at all times shall consist exclusively of all the unit owners or, following termination of the condominium, of all former unit owners entitled to distributions of proceeds under section 33-1228, or th",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "This section covers formation and membership of the association but doesn't directly address the quasi-governmental vs business duality topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:44:15-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1213",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01213.htm",
+            "last_verified": "2026-09-26T15:44:24-07:00",
+            "last_change_check": "2026-09-26T15:44:24-07:00",
+            "last_verified_method": "",
+            "content_hash": "816d836df3d6ef514060d3a5ad39c8aa0487bd4ba10aeb4df6dead66c706a914",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1213, 33-1246, 33-1817 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:44:24-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:44:24-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:44:24-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01213.htm",
+                        "content_hash": "816d836df3d6ef514060d3a5ad39c8aa0487bd4ba10aeb4df6dead66c706a914",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1213",
+                        "sections_observed": [
+                            "33-1213"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1263,
+                        "excerpt_opening": "33-1213. Construction and validity of declaration and bylaws A. All provisions of the condominium documents are severable. B. The rule against perpetuities shall not be applied to defeat any provision of the condominium documents. C. Except to the extent inconsistent with this chapter: 1. If a conflict exists between the provisions of the declaration and the other condominium documents, the declar",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section establishes the priority order among condominium governing documents (declaration, articles, bylaws, rules), matching the governing hierarchy topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:44:24-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1260",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01260.htm",
+            "last_verified": "2026-09-26T15:45:01-07:00",
+            "last_change_check": "2026-09-26T15:45:01-07:00",
+            "last_verified_method": "",
+            "content_hash": "2051ab198a8c39d9a0b8697de31b60d46c3cf733f600bd3b1cb66682d3ff685c",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1260, 33-1806 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:45:01-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:45:01-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:45:01-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01260.htm",
+                        "content_hash": "2051ab198a8c39d9a0b8697de31b60d46c3cf733f600bd3b1cb66682d3ff685c",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1260",
+                        "sections_observed": [
+                            "33-1260"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1260. Sale of units; information required; fees; civil penalty; applicability; definition A. For condominiums with fewer than fifty units, a unit owner shall electronically transmit or deliver to a purchaser or a purchaser's designated agent the information required by this subsection within ten days after acceptance of the purchaser's offer to purchase. For condominiums with fifty or more unit",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a733-1260 mandates the specific disclosure documents (bylaws, rules, financials, budgets, minutes, etc.) that must be delivered upon resale of a condominium unit, matching the resale disclosure topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:45:01-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1806",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01806.htm",
+            "last_verified": "2026-09-26T15:45:01-07:00",
+            "last_change_check": "2026-09-26T15:45:01-07:00",
+            "last_verified_method": "",
+            "content_hash": "cc8413cd9b47652a8c978b5556100b09863b82e004321859c35917fc5a7b10ad",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1260, 33-1806 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:45:01-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:45:01-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:45:01-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01806.htm",
+                        "content_hash": "cc8413cd9b47652a8c978b5556100b09863b82e004321859c35917fc5a7b10ad",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1806",
+                        "sections_observed": [
+                            "33-1806"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1806. Sale of properties; information required; fees; civil penalty; applicability; definition A. For planned communities with fewer than fifty properties, a member shall electronically transmit or deliver to a purchaser or a purchaser's designated agent the information required by this subsection within ten days after acceptance of the purchaser's offer to purchase. For planned communities wit",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a7 33-1806 specifically enumerates the disclosure documents (bylaws, rules, budget, financials, assessments, violations, etc.) required to be provided at the time of resale of a unit."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:45:01-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1250",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01250.htm",
+            "last_verified": "2026-09-26T15:45:11-07:00",
+            "last_change_check": "2026-09-26T15:45:11-07:00",
+            "last_verified_method": "",
+            "content_hash": "6db83f9f194a205c5835113700713bc3b8a7d5dd822ed34d3146034b1cb3f787",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1250, 33-1812 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:45:11-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:45:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:45:11-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01250.htm",
+                        "content_hash": "6db83f9f194a205c5835113700713bc3b8a7d5dd822ed34d3146034b1cb3f787",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1250",
+                        "sections_observed": [
+                            "33-1250"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1250. Voting; proxies; absentee ballots; applicability; definition A. If only one of the multiple owners of a unit is present at a meeting of the association, the owner is entitled to cast all the votes allocated to that unit. If more than one of the multiple owners are present, the votes allocated to that unit may be cast only in accordance with the agreement of a majority in interest of the m",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a7 33-1250 covers absentee ballot requirements, secret ballot envelope provisions, and mail/other delivery voting rules for condominiums, matching the topic of ballot requirements."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:45:12-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1812",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01812.htm",
+            "last_verified": "2026-09-26T15:45:12-07:00",
+            "last_change_check": "2026-09-26T15:45:12-07:00",
+            "last_verified_method": "",
+            "content_hash": "5895843f2575a6d7ad6b47615ec5a67f8d0dd9f8c3a7b4e9b95f80af0d66c06f",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1250, 33-1812 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:45:12-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:45:12-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:45:12-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01812.htm",
+                        "content_hash": "5895843f2575a6d7ad6b47615ec5a67f8d0dd9f8c3a7b4e9b95f80af0d66c06f",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1812",
+                        "sections_observed": [
+                            "33-1812"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2835,
+                        "excerpt_opening": "33-1812. Proxies; absentee ballots; definition A. Notwithstanding any provision in the community documents, after termination of the period of declarant control, votes allocated to a unit may not be cast pursuant to a proxy. The association shall provide for votes to be cast in person and by absentee ballot and, in addition, the association may provide for voting by some other form of delivery, in",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a733-1812 covers absentee/secret ballot requirements, envelope rules, and mail ballot procedures for condominium elections, directly matching the topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:45:12-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1248",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm",
+            "last_verified": "2026-09-26T15:45:50-07:00",
+            "last_change_check": "2026-09-26T15:45:50-07:00",
+            "last_verified_method": "",
+            "content_hash": "75813d6353c41e5f52693993a1be1bf2a836c03cbbad357a41bbff64d41efd2a",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1248, 33-1804 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "meetings/executive_session",
+                "meetings/member_participation",
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:45:50-07:00",
+            "topic_discovery": {
+                "meetings/executive_session": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:45:50-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:45:50-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm",
+                        "content_hash": "75813d6353c41e5f52693993a1be1bf2a836c03cbbad357a41bbff64d41efd2a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1248",
+                        "sections_observed": [
+                            "33-1248"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1248. Open meetings; exceptions; notice; agenda; policy statement A. Notwithstanding any provision in the declaration, bylaws or other documents to the contrary, all meetings of the unit owners' association and the board of directors, and any regularly scheduled committee meetings, are open to all members of the association or any person designated by a member in writing as the member's represe",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a7 33-1248 lists the permitted topics for closed executive sessions (legal advice, litigation, personal/financial info, employee matters, violation appeals), directly matching the topic."
+                    },
+                    "candidates": []
+                },
+                "meetings/member_participation": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:45:50-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:45:50-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm",
+                        "content_hash": "75813d6353c41e5f52693993a1be1bf2a836c03cbbad357a41bbff64d41efd2a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1248",
+                        "sections_observed": [
+                            "33-1248"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1248. Open meetings; exceptions; notice; agenda; policy statement A. Notwithstanding any provision in the declaration, bylaws or other documents to the contrary, all meetings of the unit owners' association and the board of directors, and any regularly scheduled committee meetings, are open to all members of the association or any person designated by a member in writing as the member's represe",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a7 33-1248 directly addresses member rights to attend and speak at open meetings, matching the topic."
+                    },
+                    "candidates": []
+                },
+                "meetings/notice_requirement": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:45:50-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:45:50-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm",
+                        "content_hash": "75813d6353c41e5f52693993a1be1bf2a836c03cbbad357a41bbff64d41efd2a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1248",
+                        "sections_observed": [
+                            "33-1248"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1248. Open meetings; exceptions; notice; agenda; policy statement A. Notwithstanding any provision in the declaration, bylaws or other documents to the contrary, all meetings of the unit owners' association and the board of directors, and any regularly scheduled committee meetings, are open to all members of the association or any person designated by a member in writing as the member's represe",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a733-1248 addresses meeting notice timing and requirements for unit owners' meetings, directly relevant to the notice requirement topic, though it primarily covers open meeting rules broadly."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:45:50-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1804",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01804.htm",
+            "last_verified": "2026-09-26T15:45:50-07:00",
+            "last_change_check": "2026-09-26T15:45:50-07:00",
+            "last_verified_method": "",
+            "content_hash": "3a042f861de6bcd73b781478e49ed8d59614b0904ab0ea487f85acdc420279f1",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1248, 33-1804 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "meetings/executive_session",
+                "meetings/member_participation"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:45:50-07:00",
+            "topic_discovery": {
+                "meetings/executive_session": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:45:50-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:45:50-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01804.htm",
+                        "content_hash": "3a042f861de6bcd73b781478e49ed8d59614b0904ab0ea487f85acdc420279f1",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1804",
+                        "sections_observed": [
+                            "33-1804"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1804. Open meetings; exceptions; notice; agenda; policy statement A. Notwithstanding any provision in the declaration, bylaws or other documents to the contrary, all meetings of the members' association and the board of directors, and any regularly scheduled committee meetings, are open to all members of the association or any person designated by a member in writing as the member's representat",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a733-1804 explicitly lists permitted topics for closed executive sessions (legal advice, litigation, personal/financial info, employee matters, member appeals) and the procedure that such closed portions be limited to consideration without action, matching the topic."
+                    },
+                    "candidates": []
+                },
+                "meetings/member_participation": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:45:50-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:45:50-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01804.htm",
+                        "content_hash": "3a042f861de6bcd73b781478e49ed8d59614b0904ab0ea487f85acdc420279f1",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1804",
+                        "sections_observed": [
+                            "33-1804"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1804. Open meetings; exceptions; notice; agenda; policy statement A. Notwithstanding any provision in the declaration, bylaws or other documents to the contrary, all meetings of the members' association and the board of directors, and any regularly scheduled committee meetings, are open to all members of the association or any person designated by a member in writing as the member's representat",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a733-1804 grants members the right to attend and speak at open meetings, matching the topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:45:50-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1242",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01242.htm",
+            "last_verified": "2026-09-26T15:46:10-07:00",
+            "last_change_check": "2026-09-26T15:46:10-07:00",
+            "last_verified_method": "",
+            "content_hash": "3419dcb8938b0a3dcbe1ebfa062255fc5f4a6427a5fbe467d6991867dcfc40f2",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1242, 33-1803 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "enforcement/due_process"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:46:10-07:00",
+            "topic_discovery": {
+                "enforcement/due_process": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:46:10-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:46:10-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01242.htm",
+                        "content_hash": "3419dcb8938b0a3dcbe1ebfa062255fc5f4a6427a5fbe467d6991867dcfc40f2",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1242",
+                        "sections_observed": [
+                            "33-1242"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1242. Powers of unit owners' association; notice to unit owner of violation A. Subject to the provisions of the declaration, the association may: 1. Adopt and amend bylaws and rules. 2. Adopt and amend budgets for revenues, expenditures and reserves and collect assessments for common expenses from unit owners. 3. Hire and discharge managing agents and other employees, agents and independent con",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 33-1242 includes subsection A.11 requiring notice and opportunity to be heard before imposing monetary penalties, plus detailed subsections B-D on notice and response procedures for violations, directly addressing due process before fines."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:46:10-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1243",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01243.htm",
+            "last_verified": "2026-09-26T15:46:26-07:00",
+            "last_change_check": "2026-09-26T15:46:26-07:00",
+            "last_verified_method": "",
+            "content_hash": "faeee9aad84c3822d37abca61a803587a9dd66c9dec8fc5d837b743e255a608e",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1243, 33-1811 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:46:26-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:46:26-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:46:26-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01243.htm",
+                        "content_hash": "faeee9aad84c3822d37abca61a803587a9dd66c9dec8fc5d837b743e255a608e",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1243",
+                        "sections_observed": [
+                            "33-1243"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "33-1243. Board of directors and officers; conflict; powers; limitations; removal; annual audit; applicability A. Except as provided in the declaration, the bylaws, subsection B of this section or other provisions of this chapter, the board of directors may act in all instances on behalf of the association. B. The board of directors shall not act on behalf of the association to amend the declaratio",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection C directly addresses conflict-of-interest disclosure requirements for board members benefiting from association contracts/decisions, matching the duty of loyalty/self-dealing topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:46:26-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 33-1811",
+            "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01811.htm",
+            "last_verified": "2026-09-26T15:46:26-07:00",
+            "last_change_check": "2026-09-26T15:46:26-07:00",
+            "last_verified_method": "",
+            "content_hash": "49ff08da71cf687b7671c53c35ed3de0bc46ab38ab0d4e6fc9a437aaa15d9153",
+            "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1243, 33-1811 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T15:46:26-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T15:46:26-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T15:46:26-07:00",
+                        "verified_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01811.htm",
+                        "content_hash": "49ff08da71cf687b7671c53c35ed3de0bc46ab38ab0d4e6fc9a437aaa15d9153",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 33-1811",
+                        "sections_observed": [
+                            "33-1811"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1127,
+                        "excerpt_opening": "33-1811. Board of directors; contracts; conflict If any contract, decision or other action for compensation taken by or on behalf of the board of directors would benefit any member of the board of directors or any person who is a parent, grandparent, spouse, child or sibling of a member of the board of directors or a parent or spouse of any of those persons, that member of the board of directors s",
+                        "topic_match": "yes",
+                        "topic_match_reason": "\u00a733-1811 directly addresses board conflicts of interest requiring disclosure and voiding self-dealing contracts, matching the fiduciary duty of loyalty topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T15:46:26-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         }
-    ]
+    ],
+    "integrity_last_check": {
+        "checked_at": "2026-09-26T15:46:53-07:00",
+        "healthy": true
+    },
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:43:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:43:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "disclosures/general_disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:44:49-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "reserves/disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:44:49-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:45:12-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "election/candidate_eligibility": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:45:26-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "fiduciary/due_diligence": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:45:26-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "fiduciary/standard_of_care": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:45:26-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "election/timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:45:50-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "meetings/minutes_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:45:50-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:45:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:45:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "rules/enforcement_consistency": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:46:10-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "fiduciary/business_judgment": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:46:26-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "fiduciary/liability_exposure": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:46:26-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:46:33-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:46:45-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "rules/amendment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T15:46:51-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        }
+    }
 }
