@@ -335,6 +335,7 @@ function sourceSplitBundledSource($client, string $jKey, string $layer, int $ind
             . ($plan['uncovered'] ? ' No cited section addresses ' . implode(', ', $plan['uncovered']) . ', so general guidance is used there until a better source is found.' : '');
     }
     $rules['sources'] = $sources;
+    if ($retire) sourceSplitSettleUncoveredTopics($rules, $plan['uncovered'], $now);
     $base = $layer === 'system' ? systemBase() : authorBase();
     if ($base === '' || @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
         return $none('The split sources were saved, but the original could not be updated.');
@@ -360,6 +361,28 @@ function sourceSplitBundledSource($client, string $jKey, string $layer, int $ind
 }
 
 const SOURCE_SPLIT_PURGE_AFTER_DAYS = 30;
+
+/**
+ * A subject whose only source was found, then read and judged not to address it, has had its
+ * answer: another search would most likely return the same sections (us/va, 8 subjects, about 24
+ * searches re-offered on 2026-09-26). Recorded as settled for the acts already searched, and due
+ * again after the usual window; an act never searched is still offered.
+ */
+function sourceSplitSettleUncoveredTopics(array &$rules, array $topics, string $now): void
+{
+    foreach ($topics as $topicKey) {
+        $topicKey = (string)$topicKey;
+        if (jurisdictionTopicHasOwnSource($rules, $topicKey)) continue;
+        $entry = is_array($rules['topic_status'][$topicKey] ?? null) ? $rules['topic_status'][$topicKey] : [];
+        $rules['topic_status'][$topicKey] = array_merge($entry, [
+            'status' => 'no_authority_found',
+            'reason_code' => 'no_relevant_section',
+            'detail' => 'A source was found for this subject, but reading its sections showed none addresses it.',
+            'checked_at' => $now,
+            'recheck_after' => nextLawChangeRecheck((int)strtotime($now)),
+        ]);
+    }
+}
 
 /**
  * Deletes originals a split replaced, once they can no longer be needed. A rejected record

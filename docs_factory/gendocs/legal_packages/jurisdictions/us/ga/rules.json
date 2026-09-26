@@ -1,6 +1,6 @@
 {
     "jurisdiction": "us/ga",
-    "jurisdiction_label": "United States — Georgia",
+    "jurisdiction_label": "United States \u2014 Georgia",
     "version": "0.1",
     "effective_date": "",
     "last_verified": "",
@@ -11,7 +11,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
-            "citation_proposed": "O.C.G.A. § 44-3-225 (Assessment of Expenses; Exemption From Liability; Liability for Unpaid Assessments)",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-225 (Assessment of Expenses; Exemption From Liability; Liability for Unpaid Assessments)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 8,
@@ -24,15 +24,15 @@
         "meetings/notice_requirement": {
             "status": "no_authority_found",
             "reason_code": "topic_not_governed",
-            "detail": "O.C.G.A. § 44-3-230 (Georgia Property Owners' Association Act, Title 44, Ch. 3, Art. 6) sets a 21-day notice requirement for annual/regularly scheduled meetings and 7-day notice for other meetings, stating time, place, and (for special meetings) purpose, delivered personally, by U.S. mail, statutory overnight delivery, or electronically under the Uniform Electronic Transactions Act. However, this notice requirement applies expressly to 'meetings of the members of the association,' not to board of directors meetings. Secondary legal sources confirm that neither the Georgia POAA nor the Georgia Condominium Act imposes any statutory notice or open-meeting requirement specifically for board of directors' meetings; such matters are left to the association's bylaws. Because the statute of record does not govern board-meeting notice (the topic at issue), governs_topic is marked 'no,' though § 44-3-230 is reported as the closest analogous, directly on-point statutory provision within this jurisdiction's community-association meeting-notice scheme.",
-            "citation_proposed": "O.C.G.A. § 44-3-230",
+            "detail": "O.C.G.A. \u00a7 44-3-230 (Georgia Property Owners' Association Act, Title 44, Ch. 3, Art. 6) sets a 21-day notice requirement for annual/regularly scheduled meetings and 7-day notice for other meetings, stating time, place, and (for special meetings) purpose, delivered personally, by U.S. mail, statutory overnight delivery, or electronically under the Uniform Electronic Transactions Act. However, this notice requirement applies expressly to 'meetings of the members of the association,' not to board of directors meetings. Secondary legal sources confirm that neither the Georgia POAA nor the Georgia Condominium Act imposes any statutory notice or open-meeting requirement specifically for board of directors' meetings; such matters are left to the association's bylaws. Because the statute of record does not govern board-meeting notice (the topic at issue), governs_topic is marked 'no,' though \u00a7 44-3-230 is reported as the closest analogous, directly on-point statutory provision within this jurisdiction's community-association meeting-notice scheme.",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-230",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-22T11:56:50-07:00",
-            "recheck_after": "2027-09-22T11:56:50-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         }
     },

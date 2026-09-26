@@ -2441,7 +2441,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T11:13:34-07:00",
-            "recheck_after": "2027-09-23T11:13:34-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "enforcement/due_process": {
@@ -2567,7 +2567,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T11:21:07-07:00",
-            "recheck_after": "2027-09-23T11:21:07-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "meetings/member_participation": {
@@ -2581,7 +2581,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T11:21:39-07:00",
-            "recheck_after": "2027-09-23T11:21:39-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "meetings/minutes_requirement": {
@@ -2665,7 +2665,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T11:27:37-07:00",
-            "recheck_after": "2027-09-23T11:27:37-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "rules/amendment_procedures": {
@@ -2679,7 +2679,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T11:28:24-07:00",
-            "recheck_after": "2027-09-23T11:28:24-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "rules/enforcement_consistency": {

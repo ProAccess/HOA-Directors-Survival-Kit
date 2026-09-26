@@ -4520,7 +4520,7 @@
                 "planned_community"
             ],
             "checked_at": "2026-09-25T15:23:15-07:00",
-            "recheck_after": "2027-09-25T15:23:15-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "architectural/approval_authority": {
@@ -4554,7 +4554,7 @@
                 "planned_community"
             ],
             "checked_at": "2026-09-25T15:24:26-07:00",
-            "recheck_after": "2027-09-25T15:24:26-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "assessments/general_and_notices": {
@@ -4604,7 +4604,7 @@
                 "planned_community"
             ],
             "checked_at": "2026-09-25T15:26:12-07:00",
-            "recheck_after": "2027-09-25T15:26:12-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "election/timeline": {
@@ -4750,7 +4750,7 @@
                 "planned_community"
             ],
             "checked_at": "2026-09-25T15:31:06-07:00",
-            "recheck_after": "2027-09-25T15:31:06-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         }
     },

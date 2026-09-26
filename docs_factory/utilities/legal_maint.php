@@ -1978,7 +1978,26 @@ function sourceDiscoveryPolicy(): array
         'max_candidates_per_topic' => (int)$source_discovery_policy['max_candidates_per_topic'],
         'publisher_fallback_enabled' => !empty($source_discovery_policy['publisher_fallback_enabled']),
         'web_search_timeout_secs' => (int)$source_discovery_policy['web_search_timeout_secs'],
+        'law_change_recheck_dates' => (array)($source_discovery_policy['law_change_recheck_dates'] ?? ['01-01', '07-01']),
     ];
+}
+
+/**
+ * The next configured law-change date after $from, as ISO 8601. Answers that only an amendment
+ * can change wait for the dates new laws usually take effect, not for a count of days.
+ */
+function nextLawChangeRecheck(int $from): string
+{
+    $dates = sourceDiscoveryPolicy()['law_change_recheck_dates'] ?: ['01-01', '07-01'];
+    $year = (int)date('Y', $from);
+    $best = null;
+    foreach ([$year, $year + 1] as $y) {
+        foreach ($dates as $md) {
+            $t = strtotime($y . '-' . $md . ' 00:00:00');
+            if ($t !== false && $t > $from && ($best === null || $t < $best)) $best = $t;
+        }
+    }
+    return date('c', $best ?? ($from + 365 * 86400));
 }
 
 function sourceValidationPolicy(): array
@@ -3642,6 +3661,7 @@ function sourceDiscoverySettledAnswer(string $jKey, string $layer, string $topic
         'no_authority_found' => 'No official source governs this subject here — searched ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
         'no_verifiable_page' => 'A citation was found but no page displayed it — searched ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
         'admitted' => 'A source was accepted for this subject on ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
+        'no_relevant_section' => 'A source was found for this subject, but reading its sections showed none addresses it — checked ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
         default => 'Already answered on ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
     };
 
@@ -3676,12 +3696,12 @@ function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKe
 
     $reasonCode = (string)($outcome['reason_code'] ?? '');
     $now = time();
-    // Transient infrastructure failures are worth retrying soon; a settled finding that
-    // no authority exists is worth leaving alone until the next annual cycle.
+    // Transient infrastructure failures are worth retrying soon; a finding that no authority
+    // exists can only change with the law, so it waits for the next law-change date.
     $retryDays = match ($reasonCode) {
         'search_failed', 'unreadable_response', 'write_failed' => 1,
         'no_verifiable_page' => 30,
-        'no_authority_found', 'topic_not_governed' => 365,
+        'no_authority_found', 'topic_not_governed' => null,
         default => 30,
     };
 
@@ -3707,7 +3727,7 @@ function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKe
         'regime' => $regimeKey,
         'acts_searched' => $actsSearched,
         'checked_at' => date('c', $now),
-        'recheck_after' => date('c', $now + ($retryDays * 86400)),
+        'recheck_after' => $retryDays === null ? nextLawChangeRecheck($now) : date('c', $now + ($retryDays * 86400)),
         'attempts' => (int)($previous['attempts'] ?? 0) + 1,
     ];
     ksort($statuses);
@@ -4674,9 +4694,24 @@ function sourceHasReliableProvenance(array $source): bool
     return trim((string)($source['discovered_at'] ?? '')) !== '' || !empty($source['topic_discovery']);
 }
 
+/** Whether a source still in use covers this subject under this particular act. */
+function sourceDiscoveryTopicHasActSource(string $jKey, string $layer, string $topicKey, string $regimeKey): bool
+{
+    if ($regimeKey === '') return true;
+    require_once __DIR__ . '/regime_registry.php';
+    foreach ((array)(loadRulesJson($jKey, $layer)['sources'] ?? []) as $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+        if (!in_array($topicKey, (array)($source['topic_keys'] ?? []), true)) continue;
+        if ((string)($source['topic_discovery'][$topicKey]['regime'] ?? '') === $regimeKey) return true;
+        if (in_array($regimeKey, matchDeclaredRegimes($jKey, (string)($source['citation'] ?? '')), true)) return true;
+    }
+    return false;
+}
+
 function sourceDiscoveryExistingRegistration(string $jKey, string $layer, string $topicKey): array
 {
     $rules = loadRulesJson($jKey, $layer);
+    $found = null;
     foreach ((array)($rules['sources'] ?? []) as $source) {
         if (!is_array($source) || !in_array($topicKey, (array)($source['topic_keys'] ?? []), true)) continue;
         // A source the reviewer soft-rejected (admission_status set via the accepted-source
@@ -4690,14 +4725,18 @@ function sourceDiscoveryExistingRegistration(string $jKey, string $layer, string
         // so this is what lets the replacement the integrity check asks for actually run.
         $linkStatus = trim((string)($source['link_status'] ?? ''));
         $linkUsable = $linkStatus === '' || $linkStatus === 'ok' || $linkStatus === 'no_url';
-        return [
+        $entry = [
             'registered' => true,
             'registered_reliable' => $linkUsable && sourceHasReliableProvenance($source),
             'registered_citation' => (string)($source['citation'] ?? ''),
             'registered_url' => (string)($source['url'] ?? ''),
         ];
+        // Every source counts, not just the first: an old imported source listed first hid
+        // searched ones behind it, re-offering paid searches for covered us/va subjects.
+        if ($entry['registered_reliable']) return $entry;
+        $found ??= $entry;
     }
-    return ['registered' => false, 'registered_reliable' => false];
+    return $found ?? ['registered' => false, 'registered_reliable' => false];
 }
 
 function loadSourceBootstrapRows(string $dataset, ?string &$error = null): array
@@ -13367,6 +13406,16 @@ switch ($action) {
                 }
             }
             $report = sourceIntegrityGroupedReport($jKey, $layer);
+            // Kept with the rules so the status line can still say when it last ran, and how, after a reload.
+            $checkedRules = loadRulesJson($jKey, $layer);
+            if ($checkedRules) {
+                $checkedRules['integrity_last_check'] = [
+                    'checked_at' => date('c'),
+                    'healthy' => ((int)($report['counts']['blocking'] ?? 0) + (int)($report['counts']['review'] ?? 0)) === 0,
+                ];
+                $checkedBase = $layer === 'system' ? systemBase() : authorBase();
+                if ($checkedBase !== '') @file_put_contents($checkedBase . '/jurisdictions/' . $jKey . '/rules.json', json_encode($checkedRules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            }
 
             jsonExit(array_merge([
                 'ok' => true,
@@ -14055,11 +14104,12 @@ switch ($action) {
             if ($layer === 'system') requireSystemLegalMaint();
             require_once __DIR__ . '/regime_registry.php';
             $forceResearch = !empty($params['force_research']);
+            $fillActs = !empty($params['fill_missing_acts']);
             $known = array_flip(array_map(static fn($j): string => (string)($j['key'] ?? ''), allJurisdictions()));
             $topics = array_column(sourceDiscoveryTopicDefinitions(is_array($params['topic_keys'] ?? null) ? $params['topic_keys'] : []), 'topic_key');
 
             $rows = [];
-            $totals = ['searches' => 0, 'searches_if_forced' => 0, 'skipped_covered' => 0, 'skipped_answered' => 0];
+            $totals = ['searches' => 0, 'searches_if_forced' => 0, 'searches_if_fill' => 0, 'skipped_covered' => 0, 'skipped_answered' => 0];
             foreach (array_unique(array_map('strval', is_array($params['jurisdictions'] ?? null) ? $params['jurisdictions'] : [])) as $jKey) {
                 $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $jKey);
                 if ($jKey === '' || !isset($known[$jKey]) || !$topics) continue;
@@ -14068,16 +14118,23 @@ switch ($action) {
                 foreach ($topics as $topicKey) {
                     $covered = !empty(sourceDiscoveryExistingRegistration($jKey, $layer, $topicKey)['registered_reliable']);
                     $searchesHere = 0;
+                    $fillHere = 0;
                     $answeredHere = false;
                     foreach ($passes as $regime) {
+                        $regimeKey = (string)($regime['key'] ?? '');
                         if ($forceResearch) {
                             $searchesHere++;
                             continue;
                         }
-                        if ($covered) continue;
-                        if (sourceDiscoverySettledAnswer($jKey, $layer, $topicKey, (string)($regime['key'] ?? '')) !== null) {
+                        $actMissing = $covered && !sourceDiscoveryTopicHasActSource($jKey, $layer, $topicKey, $regimeKey);
+                        if ($covered && !$actMissing) continue;
+                        if (sourceDiscoverySettledAnswer($jKey, $layer, $topicKey, $regimeKey) !== null) {
                             $answeredHere = true;
                             continue;
+                        }
+                        if ($actMissing) {
+                            $fillHere++;
+                            if (!$fillActs) continue;
                         }
                         $searchesHere++;
                     }
@@ -14085,6 +14142,7 @@ switch ($action) {
                     elseif ($covered) $row['covered'][] = $topicKey;
                     elseif ($answeredHere) $row['answered'][] = $topicKey;
                     $row['searches'] += $searchesHere;
+                    $totals['searches_if_fill'] += $fillActs ? 0 : $fillHere;
                 }
                 $totals['searches'] += $row['searches'];
                 $totals['searches_if_forced'] += count($topics) * count($passes);
@@ -14107,6 +14165,8 @@ switch ($action) {
             // skip on: their origin was never checked, so leaving them unexamined would let
             // suspect citations sit unexamined forever. Set true to re-search everything anyway.
             $forceResearch = !empty($params['force_research']);
+            // Also look in an act with no source yet for a subject another act already covers.
+            $fillMissingActs = !empty($params['fill_missing_acts']);
 
             $requestedJurisdictions = is_array($params['jurisdictions'] ?? null) ? $params['jurisdictions'] : [];
             $requestedTopics = is_array($params['topic_keys'] ?? null) ? $params['topic_keys'] : [];
@@ -14305,7 +14365,10 @@ switch ($action) {
                         // never checked, so it still needs the same scrutiny as an uncovered
                         // topic. force_research overrides this for an operator who deliberately
                         // wants a second opinion even on a reliable source.
-                        if (!$forceResearch && !empty($baseOutcome['registered']) && !empty($baseOutcome['registered_reliable'])) {
+                        if (
+                            !$forceResearch && !empty($baseOutcome['registered']) && !empty($baseOutcome['registered_reliable'])
+                            && !($fillMissingActs && !sourceDiscoveryTopicHasActSource($jKey, $layer, $topicLabel, $regimeKey))
+                        ) {
                             $summary['skipped_already_reliable']++;
                             $lastResult = ['topic_key' => $topicLabel . $regimeNote, 'outcome' => 'skipped', 'text' => 'Already covered by a verified source'];
                             $reportDiscoveryProgress('Already covered by a verified source — not searched again. ' . $position . '.');

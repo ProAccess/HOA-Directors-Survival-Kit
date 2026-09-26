@@ -1223,6 +1223,24 @@ The Texas link builder now also builds Business Organizations Code pages (`BO.22
 
 **A fault found while building this.** `makeConfiguredAiClient('')` treated the empty string as a model name, so every "Repair using AI" run since the feature was added failed instantly: 49 runs, none successful. The repair then treated "no search ran" as "searched and found nothing" and rejected nine sources in California, Michigan and Alaska. The factory now treats an empty override as "use the configured model"; the repair rejects nothing unless a search actually ran, and tags its rejections `auto_repair`. The five still rejected were restored, each noting why.
 
+### 12.24 When A Subject May Be Searched Again
+
+Every source search records an answer per subject in `rules.json` under `topic_status`, with a `recheck_after` date. Nothing reruns on its own: until that date, the search skips the subject and the preview under "New Search for Official Sources" counts it as recently answered. The date decides only when paying to ask again becomes sensible, and that depends on what could change the answer.
+
+| Answer | `reason_code` | Offered again | Why |
+|---|---|---|---|
+| The search could not run | `search_failed`, `unreadable_response`, `write_failed` | After 1 day | A temporary failure, worth retrying soon. |
+| A citation was found but no page displayed it | `no_verifiable_page` | After 30 days | Depends on websites, which change often. |
+| A source was accepted | `admitted` | After 30 days | Only while a verified source still covers the subject; once it is split away or rejected, the subject is open again at once. |
+| No law governs this subject here | `no_authority_found`, `topic_not_governed` | Next law-change date | Only an amendment can change it. |
+| A source was found, but none of its sections addresses the subject | `no_relevant_section` | Next law-change date | Recorded by a split or narrowing; the same search would return the same sections. |
+
+The law-change dates are set in `docs_factory/config.php` as `law_change_recheck_dates` in `$source_discovery_policy`, default January 1 and July 1 (environment override `SOURCE_DISCOVERY_LAW_CHANGE_RECHECK_DATES`, comma-separated month-day values). Most states' new laws take effect on one of those two dates, so a subject settled in September becomes searchable again on January 1, the first day an amendment could be in force. Texas usually uses September 1, so a Texas change waits until January 1; adding April 1 and October 1 would catch it sooner but would also make every settled subject payable twice as often. `nextLawChangeRecheck()` computes the date.
+
+A settled answer covers only the acts already searched (`acts_searched`). An act never searched for a subject is a new place to look, so that pass is still offered whatever the date says. Answers recorded before this rule existed were re-dated on 2026-09-26: 82 of them moved from about September 2027 to January 1, 2027.
+
+**Searching an act a subject has no source from.** A normal search skips a subject once any verified source covers it, whichever act it comes from, while the integrity report lists acts that cover no subject ("none from Virginia Real Estate Cooperative Act") and advised searching them, which the search could not do. The opt-in `fill_missing_acts` option ("Also search each act with no source yet") runs the pass for an act only where no source still in use covers the subject under that act (`sourceDiscoveryTopicHasActSource()`: the source's recorded act, or its citation matching the act) and no settled answer exists for it. The preview and the search apply the same test; the preview reports what the option would add. For Virginia on 2026-09-26 that was 36 searches: 21 Cooperative Act, 13 Condominium Act, 2 Property Owners' Association Act.
+
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 
 Use this checklist for PR review and release readiness. If any item fails, stop and fix before merge.

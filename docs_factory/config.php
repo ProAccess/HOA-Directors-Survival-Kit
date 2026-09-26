@@ -369,6 +369,17 @@ $source_discovery_policy = [
     // A search turn runs several provider-side searches and reads the results, so it
     // takes minutes, not the seconds the recall-based path needed.
     'web_search_timeout_secs' => (int)(getenv('SOURCE_DISCOVERY_WEB_SEARCH_TIMEOUT_SECS') ?: 300),
+    // When a subject may be searched again after an answer only a change in the law can alter
+    // ("no law governs this", "not governed here", "no section found addresses it"): the next of
+    // these month-day dates. Most states' new laws take effect January 1 or July 1; Texas's
+    // usual September 1 waits until January 1. Comma-separated MM-DD.
+    'law_change_recheck_dates' => array_values(array_filter(
+        array_map('trim', explode(
+            ',',
+            (string)(getenv('SOURCE_DISCOVERY_LAW_CHANGE_RECHECK_DATES') ?: '01-01,07-01')
+        )),
+        static fn(string $d): bool => (bool)preg_match('/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/', $d)
+    )),
 ];
 if ($source_discovery_policy['web_search_timeout_secs'] < 60) {
     $source_discovery_policy['web_search_timeout_secs'] = 60;

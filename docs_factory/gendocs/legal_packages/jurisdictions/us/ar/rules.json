@@ -436,7 +436,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T16:29:35-07:00",
-            "recheck_after": "2027-09-23T16:29:35-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 4
         },
         "architectural/approval_authority": {
@@ -450,7 +450,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T14:53:54-07:00",
-            "recheck_after": "2027-09-23T14:53:54-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "architectural/decision_timeline": {
@@ -464,7 +464,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T14:54:11-07:00",
-            "recheck_after": "2027-09-23T14:54:11-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "assessments/general_and_notices": {
@@ -534,7 +534,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T14:56:21-07:00",
-            "recheck_after": "2027-09-23T14:56:21-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "corp_structure/quasi_government": {
@@ -548,7 +548,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T14:56:57-07:00",
-            "recheck_after": "2027-09-23T14:56:57-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 4
         },
         "disclosures/general_disclosures": {
@@ -576,7 +576,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T14:58:08-07:00",
-            "recheck_after": "2027-09-23T14:58:08-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "election/ballot_requirements": {
@@ -618,7 +618,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T14:59:38-07:00",
-            "recheck_after": "2027-09-23T14:59:38-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "election/quorum": {
@@ -646,7 +646,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T15:00:31-07:00",
-            "recheck_after": "2027-09-23T15:00:31-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "enforcement/adrs": {
@@ -660,7 +660,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T15:00:43-07:00",
-            "recheck_after": "2027-09-23T15:00:43-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "enforcement/due_process": {
@@ -674,7 +674,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T15:01:17-07:00",
-            "recheck_after": "2027-09-23T15:01:17-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "enforcement/fine_schedule": {
@@ -688,7 +688,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T15:01:29-07:00",
-            "recheck_after": "2027-09-23T15:01:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "enforcement/idrs": {
@@ -702,7 +702,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T15:01:46-07:00",
-            "recheck_after": "2027-09-23T15:01:46-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "fiduciary/business_judgment": {
@@ -786,7 +786,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T15:05:03-07:00",
-            "recheck_after": "2027-09-23T15:05:03-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "meetings/member_participation": {
@@ -800,7 +800,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T15:05:24-07:00",
-            "recheck_after": "2027-09-23T15:05:24-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "meetings/minutes_requirement": {
@@ -856,7 +856,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T15:06:52-07:00",
-            "recheck_after": "2027-09-23T15:06:52-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "reserves/funding_standard": {
@@ -870,7 +870,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T15:07:00-07:00",
-            "recheck_after": "2027-09-23T15:07:00-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "reserves/study_requirement": {
@@ -884,7 +884,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T15:07:08-07:00",
-            "recheck_after": "2027-09-23T15:07:08-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "rules/amendment_procedures": {
@@ -898,7 +898,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T15:07:28-07:00",
-            "recheck_after": "2027-09-23T15:07:28-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "rules/enforcement_consistency": {
@@ -912,7 +912,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T15:07:41-07:00",
-            "recheck_after": "2027-09-23T15:07:41-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         }
     },

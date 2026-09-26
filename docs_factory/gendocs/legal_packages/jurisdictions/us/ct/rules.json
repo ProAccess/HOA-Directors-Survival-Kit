@@ -2150,7 +2150,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T18:28:05-07:00",
-            "recheck_after": "2027-09-23T18:28:05-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "architectural/approval_authority": {
@@ -2178,7 +2178,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T18:28:40-07:00",
-            "recheck_after": "2027-09-23T18:28:40-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "assessments/general_and_notices": {
@@ -2332,7 +2332,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T18:33:49-07:00",
-            "recheck_after": "2027-09-23T18:33:49-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "election/quorum": {
@@ -2598,7 +2598,7 @@
             "regime": "",
             "acts_searched": [],
             "checked_at": "2026-09-23T18:42:54-07:00",
-            "recheck_after": "2027-09-23T18:42:54-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "rules/amendment_procedures": {

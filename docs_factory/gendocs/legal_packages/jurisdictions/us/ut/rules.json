@@ -1243,7 +1243,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-17T21:07:22-07:00",
-            "recheck_after": "2027-09-17T21:07:22-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "election/quorum": {
@@ -1279,7 +1279,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-17T21:08:21-07:00",
-            "recheck_after": "2027-09-17T21:08:21-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "enforcement/due_process": {
@@ -1315,7 +1315,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-17T21:09:51-07:00",
-            "recheck_after": "2027-09-17T21:09:51-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "fiduciary/business_judgment": {

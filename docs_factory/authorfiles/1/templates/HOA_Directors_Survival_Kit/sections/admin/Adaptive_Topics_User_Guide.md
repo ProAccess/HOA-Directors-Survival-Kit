@@ -167,6 +167,18 @@ Once a jurisdiction has sources, three free checks keep them honest over time. A
 
 Run them roughly in that order: the integrity check is instant and free, so there is no reason not to run it first; link screening is the next cheapest; relevance verification is the slowest of the three.
 
+### When A Subject Is Searched Again
+
+A source search remembers its answer for each subject, so you never pay twice for the same question. The preview under "New Search for Official Sources" counts those subjects as recently answered and skips them. How long an answer is kept depends on what could change it:
+
+- **The search could not run** (a network problem, an unreadable reply): offered again the next day.
+- **A citation was found, but no page displayed it:** offered again after 30 days, because websites change often.
+- **No law governs the subject here**, or **a source was found but none of its sections addresses the subject:** offered again on the next **January 1 or July 1**. Only a change in the law can alter these answers, and most states' new laws take effect on one of those two dates.
+
+One exception: if a subject has never been searched under one of the state's acts, that search is still offered, because it is a new place to look. The two dates are a setting in the app's configuration and can be changed there.
+
+A normal search skips any subject that already has a verified source, whichever act that source comes from. In a state with several acts, that can leave one act unrepresented for a subject, and the report says so ("none from the Cooperative Act", for example). To fill those gaps, tick **Also search each act with no source yet** in the search setup. The preview shows how many searches it adds before anything is spent.
+
 ## Working In The Topics Tab
 
 The Topics tab is where source-backed language is generated, reviewed, and accepted. Three things here regularly raise questions.

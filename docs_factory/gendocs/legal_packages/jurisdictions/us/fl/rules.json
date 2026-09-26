@@ -4888,7 +4888,7 @@
                 "hoa"
             ],
             "checked_at": "2026-09-25T20:07:48-07:00",
-            "recheck_after": "2027-09-25T20:07:48-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "assessments/general_and_notices": {

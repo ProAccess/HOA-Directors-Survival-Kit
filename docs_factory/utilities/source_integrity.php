@@ -541,7 +541,7 @@ function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParalle
                 'detail' => 'Nothing cites the ' . $acts[$regimeKey] . ' because no search has been aimed at it yet. '
                     . 'Nothing on file is wrong; the work has not been started. Until it is, an association governed by '
                     . 'that act is shown the other act\'s rule or nothing.',
-                'repair' => 'Search this act on its own when you are ready to spend on it. Each subject searched costs one search.',
+                'repair' => 'Search this act on its own when you are ready to spend on it: in the search setup, tick "Also search each act with no source yet" and check the cost in the preview.',
                 'source_index' => -1,
                 'acts' => [$acts[$regimeKey]],
             ];
@@ -593,7 +593,7 @@ function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParalle
                     ? 'No search has been aimed at ' . implode(' or ', array_values($unsearched)) . ' for this subject yet, so an association governed by it is shown the other act\'s rule or nothing.'
                     : 'That act was already searched for this subject and held no provision, so the other act\'s rule is the best answer available.'),
             'repair' => $unsearched
-                ? 'Search this subject in the missing act when you are ready to spend on it.'
+                ? 'Search this subject in the missing act when you are ready to spend on it: in the search setup, tick "Also search each act with no source yet" and check the cost in the preview.'
                 : 'No action. Search again only if the act itself has been amended since then.',
             'source_index' => -1,
             'acts' => array_values($missing),
@@ -928,8 +928,12 @@ function sourceIntegrityRepairTopic($client, string $jKey, string $layer, string
     $sound = array_values(array_filter($added, static fn(string $c): bool => !in_array($c, $stillFlagged, true)));
 
     if ($sound) {
-        $replaced = sourceIntegrityRejectUnrepairable($jKey, $layer, $topicKey,
-            'It was replaced by a source confirmed on an official page: ' . implode('; ', $sound) . '.');
+        $replaced = sourceIntegrityRejectUnrepairable(
+            $jKey,
+            $layer,
+            $topicKey,
+            'It was replaced by a source confirmed on an official page: ' . implode('; ', $sound) . '.'
+        );
         return [
             'repaired' => true,
             'added' => $sound,

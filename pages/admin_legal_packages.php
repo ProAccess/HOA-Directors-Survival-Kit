@@ -1863,6 +1863,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         <input type="checkbox" id="sourceDiscoveryForceResearch" onchange="_discoveryRefreshPreview()">
                                         <span class="text-muted">Also re-search topics that already have a verified source (normally skipped to save cost). A source verified before the origin-checking methods now in use existed does not count as verified here, and is always re-searched.</span>
                                     </label>
+                                    <label class="d-flex align-items-center mt-1 mb-0" style="gap:6px;font-size:0.85em;cursor:pointer">
+                                        <input type="checkbox" id="sourceDiscoveryFillActs" onchange="_discoveryRefreshPreview()">
+                                        <span class="text-muted">Also search each act with no source yet for a subject another act already covers (for example a state's Cooperative Act). Only acts never searched for that subject are included.</span>
+                                    </label>
                                     <div class="d-flex flex-wrap align-items-center mt-2" style="gap:8px">
                                         <button type="button" class="btn btn-sm btn-success" id="btnFindProposedSources" title="Ask AI to find likely official sources for the selected jurisdictions and topics.">
                                             <i class="fa fa-search"></i> New Search for Official Sources
@@ -5599,7 +5603,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 'title="Screens each source\'s live page, verifies topic relevance and checks the stored records, then does on its own what the report would otherwise ask you to click: confirming the governing acts and splitting bundled sources. Paid steps run at most once per item and are recorded, so they are never repeated. Nothing is deleted." ' +
                 'onclick="_runFullSourceHealthCheck(\'' + jKey + '\')">' +
                 (fullCheckRunning ? '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> ' + escapeHtml(fullCheckStepLabel) : '<i class="fa fa-clipboard-list"></i> Check saved sources for problems') + '</button>' +
-                (!fullCheckRunning ? '<span style="font-size:0.82em">' + (integrityResult ? _srcHealthBadge(integrityActionable === 0, integrityDeferred) : '<span class="text-muted">not checked yet</span>') + '</span>' : '') +
+                (!fullCheckRunning ? '<span style="font-size:0.82em">' + (integrityResult ? _srcHealthBadge(integrityActionable === 0, integrityDeferred) :
+                        (rules.integrity_last_check && rules.integrity_last_check.checked_at ?
+                            _srcHealthBadge(!!rules.integrity_last_check.healthy) :
+                            '<span class="text-muted">not checked yet</span>')) +
+                    ((integrityResult && integrityResult.checked_at) || (rules.integrity_last_check && rules.integrity_last_check.checked_at) ?
+                        ' <span class="text-muted">\u00b7 last checked ' + fmtDate((integrityResult && integrityResult.checked_at) || rules.integrity_last_check.checked_at) + '</span>' : '') +
+                    '</span>' : '') +
                 (!fullCheckRunning && integrityHasDetail ? _srcDetailToggleLink('integrity-result-' + safeId, integrityOpenByDefault) : '') +
                 '<span class="text-muted" style="font-size:0.82em">Checks every source, then does what it safely can on its own. Any paid step runs at most once per item; nothing is deleted.</span>' +
                 '</div>' +
@@ -12073,6 +12083,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         jurisdictions,
                         topic_keys: topics,
                         force_research: force ? 1 : 0,
+                        fill_missing_acts: document.getElementById('sourceDiscoveryFillActs')?.checked ? 1 : 0,
                         layer: document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system'
                     });
                     if (seq !== _discoveryPreviewSeq) return;
@@ -12090,7 +12101,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             let html = '<div class="border rounded px-2 py-1" style="background:#f8f9fb">' +
                 '<div><strong>' + (searches ? 'This search would make about ' + searches + ' paid search(es).' : 'Nothing to search: every selected subject is already covered or answered.') + '</strong>' +
                 (!force && Number(t.searches_if_forced || 0) > searches ?
-                    ' <span class="text-muted">Ticking "Also re-search" would raise it to about ' + Number(t.searches_if_forced) + '.</span>' : '') + '</div>';
+                    ' <span class="text-muted">Ticking "Also re-search" would raise it to about ' + Number(t.searches_if_forced) + '.</span>' : '') +
+                (Number(t.searches_if_fill || 0) > 0 ?
+                    ' <span class="text-muted">Ticking "Also search each act with no source yet" would add about ' + Number(t.searches_if_fill) + '.</span>' : '') + '</div>';
             rows.forEach(function(row) {
                 const parts = [row.subjects + ' subject(s) selected'];
                 if ((row.covered || []).length) parts.push(row.covered.length + ' already have a verified source and will be skipped');
@@ -12817,6 +12830,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         topic_keys: topicKeys,
                         progress_id: progressId,
                         force_research: !!document.getElementById('sourceDiscoveryForceResearch')?.checked,
+                        fill_missing_acts: !!document.getElementById('sourceDiscoveryFillActs')?.checked,
                     });
                     _renderSourceDiscoveryResults(data);
                     // Awaited so a reload right after the search finishes cannot abort this

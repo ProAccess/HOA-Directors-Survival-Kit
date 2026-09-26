@@ -2377,7 +2377,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-13T19:46:06-07:00",
-            "recheck_after": "2027-09-13T19:46:06-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "reserves/study_requirement": {

@@ -752,7 +752,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-15T14:19:55-07:00",
-            "recheck_after": "2027-09-15T14:19:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "architectural/approval_authority": {
@@ -764,7 +764,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-15T14:20:23-07:00",
-            "recheck_after": "2027-09-15T14:20:23-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "architectural/decision_timeline": {
@@ -776,7 +776,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-15T14:20:36-07:00",
-            "recheck_after": "2027-09-15T14:20:36-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "assessments/general_and_notices": {
@@ -812,7 +812,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-15T14:22:18-07:00",
-            "recheck_after": "2027-09-15T14:22:18-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "corp_structure/entity_type": {
@@ -884,7 +884,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-15T14:24:07-07:00",
-            "recheck_after": "2027-09-15T14:24:07-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "election/candidate_eligibility": {
@@ -908,7 +908,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-15T14:24:51-07:00",
-            "recheck_after": "2027-09-15T14:24:51-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "election/quorum": {
@@ -944,7 +944,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-15T14:25:47-07:00",
-            "recheck_after": "2027-09-15T14:25:47-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "enforcement/due_process": {
@@ -1052,7 +1052,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-15T14:30:07-07:00",
-            "recheck_after": "2027-09-15T14:30:07-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "meetings/member_participation": {
@@ -1064,7 +1064,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-15T14:30:28-07:00",
-            "recheck_after": "2027-09-15T14:30:28-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "meetings/minutes_requirement": {
@@ -1100,7 +1100,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-15T14:32:14-07:00",
-            "recheck_after": "2027-09-15T14:32:14-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "reserves/disclosures": {
@@ -1124,7 +1124,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-15T14:32:35-07:00",
-            "recheck_after": "2027-09-15T14:32:35-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "reserves/study_requirement": {
@@ -1136,7 +1136,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-15T14:32:44-07:00",
-            "recheck_after": "2027-09-15T14:32:44-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "rules/amendment_procedures": {
@@ -1160,7 +1160,7 @@
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "checked_at": "2026-09-15T14:33:29-07:00",
-            "recheck_after": "2027-09-15T14:33:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         }
     }
