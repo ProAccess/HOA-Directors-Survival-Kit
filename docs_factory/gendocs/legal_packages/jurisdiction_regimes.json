@@ -150,7 +150,7 @@
                 "incorporation"
             ],
             "default_regime": "hoa",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "hoa",
@@ -229,7 +229,27 @@
                         ]
                     },
                     "applies_when": "Association is incorporated as a not-for-profit corporation.",
-                    "note": "Measured: 6 stored sources pair chapter 617 with chapter 720. Additive, not an alternative."
+                    "note": "Measured: 6 stored sources pair chapter 617 with chapter 720. Additive, not an alternative.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-25T19:40:31-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Not For Profit Corporation Act",
+                            "authority": "617.0301, Fla. Stat.",
+                            "url": "https://www.flsenate.gov/Laws/Statutes/2025/Chapter617/All",
+                            "quote": "Corporations may be organized under this act for any lawful purpose or purposes not for pecuniary profit and not specifically prohibited to corporations under other laws of this state.",
+                            "checked_on": "2026-09-25",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
             "known_thresholds": "Fla. Stat. 720.303(7) tiers financial reporting by total annual revenue and carries a parcel-count provision. Measured: $90k revenue returned 720.303(7)(b), $2.4M returned 720.303(7)(a). The small-parcel/high-revenue interaction was NOT resolved by the model and needs a human ruling.",
@@ -332,7 +352,9 @@
                         "status": "incomplete"
                     }
                 ]
-            }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-25T19:40:32-07:00"
         },
         "us/wa": {
             "label": "Washington",
@@ -501,7 +523,7 @@
                 "incorporation"
             ],
             "default_regime": "poa",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "poa",
@@ -513,7 +535,27 @@
                         ]
                     },
                     "applies_when": "Association governs lots under a declaration other than a condominium or cooperative.",
-                    "qualifier": "This association is governed by the Virginia Property Owners' Association Act, Va. Code 55.1-1800 et seq. It is not a condominium or cooperative. Report only the Property Owners' Association Act provision."
+                    "qualifier": "This association is governed by the Virginia Property Owners' Association Act, Va. Code 55.1-1800 et seq. It is not a condominium or cooperative. Report only the Property Owners' Association Act provision.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T10:31:26-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Property Owners' Association Act",
+                            "authority": "Va. Code § 55.1-1801",
+                            "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1801/",
+                            "quote": "This chapter applies to developments subject to a declaration initially recorded after January 1, 1959, associations incorporated or otherwise organized after such date, and all subdivisions created under the Subdivided Land Sales Act",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "condominium",
@@ -525,7 +567,27 @@
                         ]
                     },
                     "applies_when": "Association is a condominium.",
-                    "qualifier": "This association is a CONDOMINIUM governed by the Virginia Condominium Act, Va. Code 55.1-1900 et seq. Report only the Condominium Act provision."
+                    "qualifier": "This association is a CONDOMINIUM governed by the Virginia Condominium Act, Va. Code 55.1-1900 et seq. Report only the Condominium Act provision.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T10:31:34-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Virginia Condominium Act",
+                            "authority": "Va. Code § 55.1-1901(A)",
+                            "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1901/",
+                            "quote": "This chapter applies to all condominiums and to all horizontal property regimes or condominium projects.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "cooperative",
@@ -537,7 +599,27 @@
                         ]
                     },
                     "applies_when": "Association is a real estate cooperative.",
-                    "qualifier": "This association is a COOPERATIVE governed by the Virginia Real Estate Cooperative Act, Va. Code 55.1-2100 et seq. Report only the Cooperative Act provision."
+                    "qualifier": "This association is a COOPERATIVE governed by the Virginia Real Estate Cooperative Act, Va. Code 55.1-2100 et seq. Report only the Cooperative Act provision.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T10:31:45-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Virginia Real Estate Cooperative Act",
+                            "authority": "Va. Code § 55.1-2101",
+                            "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter21/section55.1-2101/",
+                            "quote": "This chapter applies to all cooperatives created within the Commonwealth after July 1, 1982.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
             "overlays": [
@@ -549,10 +631,32 @@
                             "13.1-"
                         ]
                     },
-                    "applies_when": "Association is incorporated as a nonstock corporation."
+                    "applies_when": "Association is incorporated as a nonstock corporation.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T10:31:54-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Virginia Nonstock Corporation Act",
+                            "authority": "Va. Code § 13.1-937",
+                            "url": "https://law.lis.virginia.gov/vacode/title13.1/chapter10/section13.1-937/",
+                            "quote": "The charter of every corporation heretofore or hereafter organized in this Commonwealth shall be subject to the provisions of this chapter.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
-            "notes": "PRIORITY FOR REVIEW. All Virginia acts share title 55.1, so chapter-level inference collapses them and the measured 6% multi-regime figure is an artefact. Virginia is almost certainly more ambiguous than the stored data suggests. This is the jurisdiction section_prefixes matching exists for."
+            "notes": "PRIORITY FOR REVIEW. All Virginia acts share title 55.1, so chapter-level inference collapses them and the measured 6% multi-regime figure is an artefact. Virginia is almost certainly more ambiguous than the stored data suggests. This is the jurisdiction section_prefixes matching exists for.",
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-26T10:31:54-07:00"
         },
         "us/nv": {
             "label": "Nevada",

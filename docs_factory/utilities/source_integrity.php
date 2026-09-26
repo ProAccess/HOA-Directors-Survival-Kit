@@ -51,7 +51,7 @@ require_once __DIR__ . '/source_split.php';
  */
 function sourceIntegrityCondemningLinkStatuses(): array
 {
-    return ['section_missing', 'bill_not_statute'];
+    return ['section_missing', 'bill_not_statute', 'repealed'];
 }
 
 /**

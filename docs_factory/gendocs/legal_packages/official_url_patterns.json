@@ -74,7 +74,7 @@
     },
     "us/or": {
         "template": "https://www.oregonlegislature.gov/bills_laws/ors/ors{chapter_padded3}.html",
-        "support": 23,
+        "support": 29,
         "method": "inferred_from_stored_official_urls",
         "human_confirmed": false,
         "proof": {
@@ -82,28 +82,29 @@
             "reasons": [],
             "tests": [
                 {
-                    "citation": "ORS \u00a7\u00a7 94.630, 94.635, 100.410, 100.415",
+                    "citation": "ORS 94.630(1) (Powers of association) \u2014 Oregon Planned Community Act",
                     "section": "94.630",
                     "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
                     "passed": true
                 },
                 {
-                    "citation": "ORS \u00a7\u00a7 94.595, 100.175",
-                    "section": "94.595",
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
+                    "citation": "ORS \u00a7 100.415",
+                    "section": "100.415",
+                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
                     "passed": true
                 }
             ],
             "proven_chapters": [
-                94
+                94,
+                100
             ],
             "chapter_wide": true,
             "index_passed": false,
-            "checked_at": "2026-09-24T18:40:12-07:00"
+            "checked_at": "2026-09-25T19:57:23-07:00"
         },
         "attempt": {
-            "on": "2026-09-24T18:40:15-07:00",
-            "evidence": 25,
+            "on": "2026-09-25T19:57:30-07:00",
+            "evidence": 32,
             "ai_used": false
         }
     },

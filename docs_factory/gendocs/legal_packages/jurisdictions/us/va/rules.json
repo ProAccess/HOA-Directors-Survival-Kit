@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 Virginia",
     "version": "0.2",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-05",
+    "last_verified": "2026-09-26",
     "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1805, 55.1-1819, 55.1-1959",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -19,20 +19,52 @@
                 "architectural/approval_authority",
                 "architectural/decision_timeline"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:00-07:00",
-            "link_content_hash": "f5e8c9c4cf21cbc0dd715c5a72397450b34501660affafa9fde06dc5e61972e9"
+            "link_checked_at": "2026-09-26T10:30:47-07:00",
+            "link_content_hash": "f5e8c9c4cf21cbc0dd715c5a72397450b34501660affafa9fde06dc5e61972e9",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:48-07:00"
+                },
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:49-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Va. Code \u00a7 55.1-1805 (no page could be found that displays it); Va. Code \u00a7 55.1-1819 (no page could be found that displays it); Va. Code \u00a7 55.1-1959 (its own text does not address architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline). No cited section addresses architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T10:32:03-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:32:03-07:00",
+                "outcome": "no_relevant_section"
+            },
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1819, 55.1-1959, 55.1-1965",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -41,20 +73,52 @@
                 "assessments/regular_assessment_procedures",
                 "assessments/special_assessment_procedures"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:00-07:00",
-            "link_content_hash": "b5829d69764ee0de96b5861cbb6c8626eefbf66ba5e27a3460109354cc774423"
+            "link_checked_at": "2026-09-26T10:30:49-07:00",
+            "link_content_hash": "4510e0230e4cf3d3fcbdf435f665c99cdff70c937a9cd45f5af3b98e9179da76",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/": {
+                    "status": "heading_only",
+                    "detail": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                    "checked_at": "2026-09-26T10:30:50-07:00"
+                },
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:51-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Va. Code \u00a7 55.1-1819 (no page could be found that displays it); Va. Code \u00a7 55.1-1959 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures); Va. Code \u00a7 55.1-1965 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures). No cited section addresses assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T10:32:17-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:32:17-07:00",
+                "outcome": "no_relevant_section"
+            },
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1815, 55.1-1816, 55.1-1941",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -74,14 +138,46 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:01-07:00",
-            "link_content_hash": "503043964ce7d51b4c74fd31cde38487c6c05e687593660016b92b791ff6389b"
+            "link_checked_at": "2026-09-26T10:30:51-07:00",
+            "link_content_hash": "503043964ce7d51b4c74fd31cde38487c6c05e687593660016b92b791ff6389b",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:51-07:00"
+                },
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
+                    "status": "heading_only",
+                    "detail": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                    "checked_at": "2026-09-26T10:30:52-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:32:18-07:00",
+                "outcome": "nothing_verified"
+            },
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1820, 55.1-1999, 55.1-1965",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -89,20 +185,52 @@
                 "disclosures/general_disclosures",
                 "disclosures/resale_disclosure"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:01-07:00",
-            "link_content_hash": "ea28aa777cf9416296fc740c20a3ac53ffcfcfcdf0dbe7ea694257a37cd3a799"
+            "link_checked_at": "2026-09-26T10:30:52-07:00",
+            "link_content_hash": "ea28aa777cf9416296fc740c20a3ac53ffcfcfcdf0dbe7ea694257a37cd3a799",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:53-07:00"
+                },
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:53-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Va. Code \u00a7 55.1-1820 (its own text does not address disclosures/general_disclosures, disclosures/resale_disclosure); Va. Code \u00a7 55.1-1999 (no page could be found that displays it); Va. Code \u00a7 55.1-1965 (its own text does not address disclosures/general_disclosures, disclosures/resale_disclosure). No cited section addresses disclosures/general_disclosures, disclosures/resale_disclosure, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T10:32:29-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:32:29-07:00",
+                "outcome": "no_relevant_section"
+            },
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1816, 55.1-1817, 55.1-1942",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -124,14 +252,46 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:02-07:00",
-            "link_content_hash": "53673f7f8610b2ebca10b05a9eb5d972d7ede6c55b6f87806e9ca4a832733cc3"
+            "link_checked_at": "2026-09-26T10:30:54-07:00",
+            "link_content_hash": "53673f7f8610b2ebca10b05a9eb5d972d7ede6c55b6f87806e9ca4a832733cc3",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:54-07:00"
+                },
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
+                    "status": "heading_only",
+                    "detail": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                    "checked_at": "2026-09-26T10:30:55-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:32:30-07:00",
+                "outcome": "nothing_verified"
+            },
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1819, 55.1-1959, 55.1-1821",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -141,20 +301,52 @@
                 "enforcement/fine_schedule",
                 "enforcement/idrs"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:02-07:00",
-            "link_content_hash": "696eebb199c35054b4bcf5327ed0eae686ea834a8c1048ad48f9fef0a6ff442b"
+            "link_checked_at": "2026-09-26T10:30:55-07:00",
+            "link_content_hash": "696eebb199c35054b4bcf5327ed0eae686ea834a8c1048ad48f9fef0a6ff442b",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:55-07:00"
+                },
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:56-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Va. Code \u00a7 55.1-1959. Not carried over: Va. Code \u00a7 55.1-1819 (no page could be found that displays it); Va. Code \u00a7 55.1-1821 (no page could be found that displays it). No cited section addresses enforcement/adrs, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T10:32:42-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:32:42-07:00",
+                "outcome": "split"
+            },
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1826, 55.1-1965",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -163,20 +355,52 @@
                 "reserves/funding_standard",
                 "reserves/study_requirement"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:03-07:00",
-            "link_content_hash": "bb97695750c84ccf55f5fddb9403f86e1e2a387aea8860c65459931a3e426934"
+            "link_checked_at": "2026-09-26T10:30:56-07:00",
+            "link_content_hash": "bb97695750c84ccf55f5fddb9403f86e1e2a387aea8860c65459931a3e426934",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:57-07:00"
+                },
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:57-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: Va. Code \u00a7 55.1-1826; Va. Code \u00a7 55.1-1965.",
+            "admission_rejected_at": "2026-09-26T10:32:58-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:32:58-07:00",
+                "outcome": "split"
+            },
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1819, 55.1-1821, 55.1-1959",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -184,20 +408,52 @@
                 "rules/amendment_procedures",
                 "rules/enforcement_consistency"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:04-07:00",
-            "link_content_hash": "696eebb199c35054b4bcf5327ed0eae686ea834a8c1048ad48f9fef0a6ff442b"
+            "link_checked_at": "2026-09-26T10:30:58-07:00",
+            "link_content_hash": "696eebb199c35054b4bcf5327ed0eae686ea834a8c1048ad48f9fef0a6ff442b",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:58-07:00"
+                },
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:59-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Va. Code \u00a7 55.1-1959. Not carried over: Va. Code \u00a7 55.1-1819 (no page could be found that displays it); Va. Code \u00a7 55.1-1821 (no page could be found that displays it). No cited section addresses rules/amendment_procedures, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T10:33:03-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:33:03-07:00",
+                "outcome": "split"
+            },
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1805 (Property Owners' Association Act \u2014 Association charges; assessments)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1805/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Virginia's Property Owners' Association Act governs authority to levy assessments, their purposes, and related notice/collection procedures; see also \u00a7 55.1-1816 on annual meetings/budget notice and \u00a7 55.1-1957 for condominiums under the Condominium Act.",
@@ -210,14 +466,37 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:04-07:00",
-            "link_content_hash": "f110dd1bacff88184a14eaeba983cbbe9eca36056477568e3962be8d5647b16f"
+            "link_checked_at": "2026-09-26T10:30:59-07:00",
+            "link_content_hash": "f110dd1bacff88184a14eaeba983cbbe9eca36056477568e3962be8d5647b16f",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1805/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:30:59-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code Ann. \u00a7 55.1-1817 (Property Owners' Association Act \u2014 Authority to levy assessments); see also Va. Code Ann. \u00a7 55.1-1955 (Virginia Condominium Act \u2014 common expense assessments)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1817/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Virginia POA Act provision governing an association's authority to levy and collect regular annual assessments and the procedures/limits set by the declaration; condominium counterpart addresses budget and common expense assessments.",
@@ -225,20 +504,47 @@
                 "assessments/regular_assessment_procedures",
                 "election/quorum"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:05-07:00",
-            "link_content_hash": "b306d05d9abede64e299dffa7d28bd7e32f1cb28e0b598738dcf36042bf32d0d"
+            "link_checked_at": "2026-09-26T10:30:59-07:00",
+            "link_content_hash": "c45afc7840c7cb1097a449ad218d79137677e40e5c8b10df8c524b2690489c14",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1817/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:31:00-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Va. Code Ann \u00a7 55.1-1817 (its own text does not address assessments/regular_assessment_procedures, election/quorum); Va. Code Ann \u00a7 55.1-1955 (no page could be found that displays it). No cited section addresses assessments/regular_assessment_procedures, election/quorum, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T10:33:08-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:33:08-07:00",
+                "outcome": "no_relevant_section"
+            },
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code Ann. \u00a7\u00a7 55.1-1800 et seq. (Property Owners' Association Act), incl. \u00a7 55.1-1815 (association organized as nonstock corporation or unincorporated association) and \u00a7 55.1-1830 (board of directors' powers, meetings, and records)",
             "url": "https://law.lis.virginia.gov/vacodefull/title55.1/chapter18/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Virginia's POA Act governs associations' dual nature: they are typically Virginia nonstock corporations under Title 13.1 Chapter 10 while exercising quasi-governmental powers (rulemaking, assessments, enforcement) subject to statutory due-process, open-meeting, and records requirements; Condominium Act (\u00a7\u00a7 55.1-1900 et seq.) applies to condominiums.",
@@ -251,34 +557,84 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:06-07:00",
-            "link_content_hash": "b5f43f69f989dcde1bbdbc0897aebd25a8f0635eebc44e488ec0a9054c2d58c4"
+            "link_checked_at": "2026-09-26T10:31:00-07:00",
+            "link_content_hash": "b5f43f69f989dcde1bbdbc0897aebd25a8f0635eebc44e488ec0a9054c2d58c4",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacodefull/title55.1/chapter18/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:31:01-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code Ann. \u00a7 55.1-1835 (Property Owners' Association Act \u2014 books and records; annual report and disclosure requirements); see also Va. Code Ann. \u00a7 55.1-1980 (Virginia Condominium Act \u2014 books and records)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1835/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Virginia POA Act governs association record-keeping, member inspection rights and timelines for producing requested records, plus annual report filing with the Common Interest Community Board; condominium equivalent at \u00a7 55.1-1980. Resale certificate disclosures are addressed separately in \u00a7\u00a7 55.1-1808 et seq.",
             "topic_keys": [
                 "disclosures/general_disclosures"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:07-07:00",
-            "link_content_hash": "1565db0371cd493f49c0f7a3f9d895eab0eeb43df08b139b7ec8f3e65ce5245a"
+            "link_checked_at": "2026-09-26T10:31:01-07:00",
+            "link_content_hash": "1565db0371cd493f49c0f7a3f9d895eab0eeb43df08b139b7ec8f3e65ce5245a",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1835/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:31:01-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Va. Code Ann \u00a7 55.1-1835. Not carried over: Va. Code Ann \u00a7 55.1-1980 (no page could be found that displays it).",
+            "admission_rejected_at": "2026-09-26T10:33:11-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:33:11-07:00",
+                "outcome": "split"
+            },
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1809 (Virginia Property Owners' Association Act \u2014 resale certificate/association disclosure packet; contents and delivery); see also Va. Code \u00a7 55.1-1808 (contract disclosure and purchaser cancellation rights) and Va. Code \u00a7 55.1-1990 (Virginia Condominium Act \u2014 resale certificate)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1809/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Virginia's POAA specifies the documents an association must furnish to a seller for delivery to a resale purchaser (governing documents, assessments, violations, reserves, insurance, etc.), with the parallel condominium requirement at \u00a7 55.1-1990 and cancellation rights at \u00a7 55.1-1808.",
@@ -289,16 +645,43 @@
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:07-07:00",
-            "link_content_hash": "96ce0adc9c5c60462731e2f831a0aeb941d0acbc3343f12ab771d3a9584db331"
+            "link_status": "citation_list",
+            "link_status_detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
+            "link_checked_at": "2026-09-26T10:31:02-07:00",
+            "link_content_hash": "96ce0adc9c5c60462731e2f831a0aeb941d0acbc3343f12ab771d3a9584db331",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1809/": {
+                    "status": "citation_list",
+                    "detail": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
+                    "checked_at": "2026-09-26T10:31:03-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:33:12-07:00",
+                "outcome": "nothing_verified"
+            },
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1819 (Virginia Property Owners' Association Act \u2014 Compliance with declaration; charges for violations)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Governs POA rule enforcement: requires written notice of the violation, an opportunity to correct where applicable, and a hearing before the board before charges/fines may be assessed, and caps the amount of such charges. Condominium associations are governed by the parallel enforcement provisions of the Virginia Condominium Act (Va. Code tit. 55.1, ch. 19), which should be checked for condominium clients.",
@@ -312,34 +695,88 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:08-07:00",
-            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43"
+            "link_checked_at": "2026-09-26T10:31:03-07:00",
+            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:31:03-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:33:17-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 54.1-2354.4 (association complaint procedure); see also Va. Code \u00a7 55.1-1819 (POA hearing before charges/suspension) and \u00a7 55.1-1959 (condominium hearing)",
             "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter23.3/section54.1-2354.4/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "\u00a7 54.1-2354.4 requires every Virginia common interest community association to establish a written complaint procedure meeting Common Interest Community Board regulations (18 VAC 48-70), with notice of the right to file a Determination request with the CIC Ombudsman; the cited POA and condominium sections govern notice-and-hearing due process before assessing charges or suspending rights.",
             "topic_keys": [
                 "enforcement/idrs"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:09-07:00",
-            "link_content_hash": "5da10e91706b9d07908787066a5d3b183f9606fac7cf6ca2349b8bd1667f2a7b"
+            "link_checked_at": "2026-09-26T10:31:03-07:00",
+            "link_content_hash": "5da10e91706b9d07908787066a5d3b183f9606fac7cf6ca2349b8bd1667f2a7b",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title54.1/chapter23.3/section54.1-2354.4/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:31:04-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Va. Code \u00a7 54.1-2354.4. Not carried over: Va. Code \u00a7 55.1-1819 (no page could be found that displays it); Va. Code \u00a7 55.1-1959 (no page could be found that displays it).",
+            "admission_rejected_at": "2026-09-26T10:33:20-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:33:20-07:00",
+                "outcome": "split"
+            },
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code Ann. \u00a7 55.1-1819 (Property Owners' Association Act \u2014 Association charges; architectural review; hearing before the board)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Virginia POAA requires that an owner whose architectural application or other request is denied by a committee be given notice and an opportunity for a hearing/appeal before the board of directors; related complaint procedures appear in \u00a7 55.1-1833 and 18 VAC 48-70.",
@@ -352,14 +789,37 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:09-07:00",
-            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43"
+            "link_checked_at": "2026-09-26T10:31:04-07:00",
+            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:31:05-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Va. Code Ann. \u00a7 55.1-1819 (Property Owners' Association Act \u2014 Association charges; architectural review; hearing before the board)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/",
-            "last_verified": "2026-09-17T22:36:16-07:00",
-            "last_change_check": "2026-09-17T22:36:16-07:00",
+            "last_verified": "2026-09-26T10:31:12-07:00",
+            "last_change_check": "2026-09-26T10:31:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Virginia POAA requires that an owner whose architectural application or other request is denied by a committee be given notice and an opportunity for a hearing/appeal before the board of directors; related complaint procedures appear in \u00a7 55.1-1833 and 18 VAC 48-70.",
@@ -372,8 +832,596 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:36:10-07:00",
-            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43"
+            "link_checked_at": "2026-09-26T10:31:05-07:00",
+            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T10:31:05-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Va. Code \u00a7 55.1-1959",
+            "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
+            "last_verified": "2026-09-26T10:32:42-07:00",
+            "last_change_check": "2026-09-26T10:33:03-07:00",
+            "last_verified_method": "",
+            "content_hash": "8dd65aa4e738eff781944efc762874f7a455ac0b76a4ec602a3ac584b99098c0",
+            "notes": "Split on 2026-09-26 from: Va. Code \u00a7\u00a7 55.1-1819, 55.1-1959, 55.1-1821 \u2014 Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
+            "topic_keys": [
+                "enforcement/due_process",
+                "enforcement/fine_schedule",
+                "enforcement/idrs",
+                "rules/enforcement_consistency"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T10:33:03-07:00",
+            "topic_discovery": {
+                "enforcement/due_process": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T10:32:42-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T10:32:42-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
+                        "content_hash": "8dd65aa4e738eff781944efc762874f7a455ac0b76a4ec602a3ac584b99098c0",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-1959",
+                        "sections_observed": [
+                            "55.1-1959"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 190,
+                        "excerpt_opening": "\u00a7 55.1-1959 Suspension of services for failure to pay assessments; corrective action; assessment of charges for violations; notice; hearing; adoption and enforcement of rules and regulations",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section header explicitly covers assessment of charges for violations along with notice and hearing requirements, matching the due process for fines topic."
+                    },
+                    "candidates": []
+                },
+                "enforcement/fine_schedule": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T10:32:42-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T10:32:42-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
+                        "content_hash": "8dd65aa4e738eff781944efc762874f7a455ac0b76a4ec602a3ac584b99098c0",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-1959",
+                        "sections_observed": [
+                            "55.1-1959"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 190,
+                        "excerpt_opening": "\u00a7 55.1-1959 Suspension of services for failure to pay assessments; corrective action; assessment of charges for violations; notice; hearing; adoption and enforcement of rules and regulations",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched section covers suspension of services and assessment of charges for violations, which may include fine-related enforcement, but the excerpt does not clearly show statutory limits or guidance on setting specific fine amounts for infractions."
+                    },
+                    "candidates": []
+                },
+                "enforcement/idrs": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T10:32:42-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T10:32:42-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
+                        "content_hash": "8dd65aa4e738eff781944efc762874f7a455ac0b76a4ec602a3ac584b99098c0",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-1959",
+                        "sections_observed": [
+                            "55.1-1959"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 190,
+                        "excerpt_opening": "\u00a7 55.1-1959 Suspension of services for failure to pay assessments; corrective action; assessment of charges for violations; notice; hearing; adoption and enforcement of rules and regulations",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Va. Code \u00a7 55.1-1959 covers notice, hearing, and due process procedures for assessing charges and suspending services for rule violations, which constitutes the internal dispute resolution requirements for Virginia HOAs."
+                    },
+                    "candidates": []
+                },
+                "rules/enforcement_consistency": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T10:33:03-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T10:33:03-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
+                        "content_hash": "8dd65aa4e738eff781944efc762874f7a455ac0b76a4ec602a3ac584b99098c0",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-1959",
+                        "sections_observed": [
+                            "55.1-1959"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 190,
+                        "excerpt_opening": "\u00a7 55.1-1959 Suspension of services for failure to pay assessments; corrective action; assessment of charges for violations; notice; hearing; adoption and enforcement of rules and regulations",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The section title indicates it covers adoption and enforcement of rules, assessments, and hearings, which could relate to enforcement consistency, but the fetched text lacks the full substantive content needed to confirm it specifically requires uniform, non-arbitrary, non-capricious enforcement."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:32:42-07:00",
+                "outcome": "created_by_split"
+            },
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Va. Code \u00a7 55.1-1826",
+            "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/",
+            "last_verified": "2026-09-26T10:32:58-07:00",
+            "last_change_check": "2026-09-26T10:32:58-07:00",
+            "last_verified_method": "",
+            "content_hash": "bb97695750c84ccf55f5fddb9403f86e1e2a387aea8860c65459931a3e426934",
+            "notes": "Split on 2026-09-26 from: Va. Code \u00a7\u00a7 55.1-1826, 55.1-1965 \u2014 Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
+            "topic_keys": [
+                "reserves/disclosures",
+                "reserves/funding_standard",
+                "reserves/study_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T10:32:58-07:00",
+            "topic_discovery": {
+                "reserves/disclosures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T10:32:58-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "poa",
+                    "verification": {
+                        "verified_at": "2026-09-26T10:32:58-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/",
+                        "content_hash": "bb97695750c84ccf55f5fddb9403f86e1e2a387aea8860c65459931a3e426934",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-1826",
+                        "sections_observed": [
+                            "55.1-1826"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 73,
+                        "excerpt_opening": "\u00a7 55.1-1826 Annual budget; reserve study; reserves for capital components",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section title indicates it covers annual budget, reserve study, and capital reserves, which aligns with reserve disclosure requirements for members and prospective buyers under the claimed citation."
+                    },
+                    "candidates": []
+                },
+                "reserves/funding_standard": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T10:32:58-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "poa",
+                    "verification": {
+                        "verified_at": "2026-09-26T10:32:58-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/",
+                        "content_hash": "bb97695750c84ccf55f5fddb9403f86e1e2a387aea8860c65459931a3e426934",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-1826",
+                        "sections_observed": [
+                            "55.1-1826"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 73,
+                        "excerpt_opening": "\u00a7 55.1-1826 Annual budget; reserve study; reserves for capital components",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched section title indicates it covers annual budgets, reserve studies, and reserves for capital components, which is related to reserves but the actual text content specifying a required funding level or percentage is not shown, so it cannot be confirmed."
+                    },
+                    "candidates": []
+                },
+                "reserves/study_requirement": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T10:32:58-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "poa",
+                    "verification": {
+                        "verified_at": "2026-09-26T10:32:58-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/",
+                        "content_hash": "bb97695750c84ccf55f5fddb9403f86e1e2a387aea8860c65459931a3e426934",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-1826",
+                        "sections_observed": [
+                            "55.1-1826"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 73,
+                        "excerpt_opening": "\u00a7 55.1-1826 Annual budget; reserve study; reserves for capital components",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The section title indicates it covers annual budget, reserve study, and reserves for capital components, which aligns with the topic, but the actual text content detailing frequency and scope requirements is not provided to confirm substantive match."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:32:58-07:00",
+                "outcome": "created_by_split"
+            },
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Va. Code \u00a7 55.1-1965",
+            "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
+            "last_verified": "2026-09-26T10:32:58-07:00",
+            "last_change_check": "2026-09-26T10:32:58-07:00",
+            "last_verified_method": "",
+            "content_hash": "2c85a450c4c459028b43579beefd6582d756e52f02ce81a4d73a09d17dc33094",
+            "notes": "Split on 2026-09-26 from: Va. Code \u00a7\u00a7 55.1-1826, 55.1-1965 \u2014 Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
+            "topic_keys": [
+                "reserves/disclosures",
+                "reserves/funding_standard",
+                "reserves/study_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T10:32:58-07:00",
+            "topic_discovery": {
+                "reserves/disclosures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T10:32:58-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T10:32:58-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
+                        "content_hash": "2c85a450c4c459028b43579beefd6582d756e52f02ce81a4d73a09d17dc33094",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-1965",
+                        "sections_observed": [
+                            "55.1-1965"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 73,
+                        "excerpt_opening": "\u00a7 55.1-1965 Annual budget; reserve study; reserves for capital components",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section covers annual budget and reserve study/reserves for capital components, which pertains to reserve disclosure requirements matching the claimed topic."
+                    },
+                    "candidates": []
+                },
+                "reserves/funding_standard": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T10:32:58-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T10:32:58-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
+                        "content_hash": "2c85a450c4c459028b43579beefd6582d756e52f02ce81a4d73a09d17dc33094",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-1965",
+                        "sections_observed": [
+                            "55.1-1965"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 73,
+                        "excerpt_opening": "\u00a7 55.1-1965 Annual budget; reserve study; reserves for capital components",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section title indicates it addresses reserve studies and required reserves for capital components, aligning with the funding standard topic."
+                    },
+                    "candidates": []
+                },
+                "reserves/study_requirement": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T10:32:58-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T10:32:58-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
+                        "content_hash": "2c85a450c4c459028b43579beefd6582d756e52f02ce81a4d73a09d17dc33094",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-1965",
+                        "sections_observed": [
+                            "55.1-1965"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 73,
+                        "excerpt_opening": "\u00a7 55.1-1965 Annual budget; reserve study; reserves for capital components",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section title directly references reserve study and reserves for capital components, matching the reserve study requirement topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:32:58-07:00",
+                "outcome": "created_by_split"
+            },
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Va. Code Ann \u00a7 55.1-1835",
+            "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1835/",
+            "last_verified": "2026-09-26T10:33:11-07:00",
+            "last_change_check": "2026-09-26T10:33:11-07:00",
+            "last_verified_method": "",
+            "content_hash": "1565db0371cd493f49c0f7a3f9d895eab0eeb43df08b139b7ec8f3e65ce5245a",
+            "notes": "Split on 2026-09-26 from: Va. Code Ann. \u00a7 55.1-1835 (Property Owners' Association Act \u2014 books and records; annual report and disclosure requirements); see also Va. Code Ann. \u00a7 55.1-1980 (Virginia Condominium Act \u2014 books and records) \u2014 Virginia POA Act governs association record-keeping, member inspection rights and timelines for producing requested records, plus annual report filing with the Common Interest Community Board; condominium equivalent at \u00a7 55.1-1980. Resale certificate disclosures are addressed separately in \u00a7\u00a7 55.1-1808 et seq.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T10:33:11-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T10:33:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "poa",
+                    "verification": {
+                        "verified_at": "2026-09-26T10:33:11-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1835/",
+                        "content_hash": "1565db0371cd493f49c0f7a3f9d895eab0eeb43df08b139b7ec8f3e65ce5245a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code Ann \u00a7 55.1-1835",
+                        "sections_observed": [
+                            "55.1-1835"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 524,
+                        "excerpt_opening": "\u00a7 55.1-1835. Annual report by association.The association shall file an annual report in a form and at such time as prescribed by regulations of the Common Interest Community Board. The annual report shall be accompanied by a fee in an amount established by the Board, which shall be paid into the state treasury and credited to the Common Interest Community Management Information Fund established p",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section requires HOAs to file an annual report with the Common Interest Community Board, which is a required annual disclosure/filing with a deadline set by regulation, fitting the general disclosures topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:33:11-07:00",
+                "outcome": "created_by_split"
+            },
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Va. Code \u00a7 54.1-2354.4",
+            "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter23.3/section54.1-2354.4/",
+            "last_verified": "2026-09-26T10:33:20-07:00",
+            "last_change_check": "2026-09-26T10:33:20-07:00",
+            "last_verified_method": "",
+            "content_hash": "5da10e91706b9d07908787066a5d3b183f9606fac7cf6ca2349b8bd1667f2a7b",
+            "notes": "Split on 2026-09-26 from: Va. Code \u00a7 54.1-2354.4 (association complaint procedure); see also Va. Code \u00a7 55.1-1819 (POA hearing before charges/suspension) and \u00a7 55.1-1959 (condominium hearing) \u2014 \u00a7 54.1-2354.4 requires every Virginia common interest community association to establish a written complaint procedure meeting Common Interest Community Board regulations (18 VAC 48-70), with notice of the right to file a Determination request with the CIC Ombudsman; the cited POA and condominium sections govern notice-and-hearing due process before assessing charges or suspending rights.",
+            "topic_keys": [
+                "enforcement/idrs"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T10:33:20-07:00",
+            "topic_discovery": {
+                "enforcement/idrs": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T10:33:20-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-26T10:33:20-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/title54.1/chapter23.3/section54.1-2354.4/",
+                        "content_hash": "5da10e91706b9d07908787066a5d3b183f9606fac7cf6ca2349b8bd1667f2a7b",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 54.1-2354.4",
+                        "sections_observed": [
+                            "54.1-2354.4"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3673,
+                        "excerpt_opening": "\u00a7 54.1-2354.4. Association complaint procedures; final adverse decisions.A. The Board shall establish by regulation a requirement that each association shall establish reasonable procedures for the resolution of written complaints from the members of the association and other citizens. Each association shall adhere to the written procedures established pursuant to this subsection when resolving as",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section establishes the internal complaint resolution procedures associations must follow and the process for escalating unresolved adverse decisions, matching the IDR topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T10:33:20-07:00",
+                "outcome": "created_by_split"
+            },
+            "authority_tier": "official"
         }
     ]
 }

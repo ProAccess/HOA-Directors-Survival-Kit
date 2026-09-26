@@ -128,5 +128,23 @@ $check('consulted-source positions are renumbered', array_column($run['records']
 @rmdir($dir);
 @rmdir(dirname($dir));
 
+echo "\nE: duplicate detection\n";
+$check('different subsections are different provisions', sourceCitationSignature('Fla. Stat. § 720.306(9) (elections)') !== sourceCitationSignature('Fla. Stat. § 720.306(8) (remote voting)'), '');
+$check('the same subsection is the same provision', sourceCitationSignature('Fla. Stat. § 720.306(9) (elections)') === sourceCitationSignature('Fla. Stat. § 720.306(9) (director elections); see also § 718.112'), '');
+$jKey = 'test/dupes';
+$dir = systemBase() . '/jurisdictions/' . $jKey;
+@mkdir($dir, 0775, true);
+$page = 'https://www.leg.state.fl.us/statutes/0720.306.html';
+file_put_contents($dir . '/rules.json', json_encode(['sources' => [
+    ['citation' => 'Fla. Stat. § 720.306(9) bundle', 'url' => $page, 'admission_status' => 'rejected'],
+    ['citation' => 'Fla. Stat. § 720.306(9)', 'url' => $page],
+    ['citation' => 'Fla. Stat. § 720.306(9) (elections)', 'url' => $page],
+]]));
+$groups = sourceDuplicateConsolidationPlan($jKey, 'system')['duplicate_groups'] ?? [];
+$check('a rejected source is never offered as a duplicate', count($groups) === 1 && !in_array(0, array_map(static fn($r) => is_array($r) ? (int)($r['index'] ?? -1) : (int)$r, $groups[0]['records'] ?? $groups[0]['indices'] ?? []), true), json_encode($groups));
+@unlink($dir . '/rules.json');
+@rmdir($dir);
+@rmdir(dirname($dir));
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

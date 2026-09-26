@@ -786,7 +786,13 @@ function sourceDuplicateGroupKey(array $source): string
 function sourceCitationSignature(string $citation): string
 {
     $token = sourceExtractPrimarySectionToken($citation);
-    if ($token !== '') return strtolower($token);
+    if ($token !== '') {
+        // Subsections are different provisions: us/fl § 720.306(9) (director elections) and
+        // 720.306(8) (remote voting) were offered as duplicates when only the section was compared.
+        $primary = preg_split('/;\s*see also/i', normalizeSourceCitation($citation))[0] ?? '';
+        $sub = preg_match('/' . preg_quote($token, '/') . '((?:\s*\([0-9a-zA-Z]{1,4}\))*)/', $primary, $m) ? preg_replace('/\s+/', '', $m[1]) : '';
+        return strtolower($token . $sub);
+    }
 
     $normalized = normalizeSourceCitation($citation);
     if ($normalized === '') return '';
@@ -1799,7 +1805,8 @@ function sourceDuplicateConsolidationPlan(string $jKey, string $layer): array
     $groups = [];
     foreach ($sources as $index => $source) {
         if (!is_array($source)) continue;
-        $key = sourceDuplicateGroupKey($source);
+        // A rejected source is a settled decision, not a copy to fold into a live one.
+        $key = (string)($source['admission_status'] ?? '') === 'rejected' ? 'rejected:' . $index : sourceDuplicateGroupKey($source);
         $groups[$key][] = (int)$index;
     }
 
@@ -1850,12 +1857,15 @@ function applySourceDuplicateConsolidation(string $jKey, string $layer): array
     $groups = [];
     foreach ($sources as $index => $source) {
         if (!is_array($source)) continue;
-        $groups[sourceDuplicateGroupKey($source)][] = ['index' => (int)$index, 'source' => $source];
+        $key = (string)($source['admission_status'] ?? '') === 'rejected' ? 'rejected:' . $index : sourceDuplicateGroupKey($source);
+        $groups[$key][] = ['index' => (int)$index, 'source' => $source];
     }
 
     $consolidated = [];
+    $positions = [];
     foreach ($groups as $group) {
         $keeper = $group[0]['source'];
+        foreach ($group as $item) $positions[$item['index']] = count($consolidated);
         if (count($group) === 1) {
             $consolidated[] = $keeper;
             continue;
@@ -1888,6 +1898,7 @@ function applySourceDuplicateConsolidation(string $jKey, string $layer): array
     if (@file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
         return ['ok' => false, 'error' => 'Unable to save consolidated sources.'];
     }
+    renumberCheckRunSourcePositions($jKey, $layer, $positions);
 
     return [
         'ok' => true,
@@ -1896,6 +1907,49 @@ function applySourceDuplicateConsolidation(string $jKey, string $layer): array
         'records_removed' => count($sources) - count($consolidated),
         'groups_merged' => count($plan['duplicate_groups']),
     ];
+}
+
+/**
+ * Check-run records point at sources by position, so removing or merging sources must move them
+ * too, or badges, "Show me" and evidence attach to the wrong source. $map gives each old position
+ * its new one, or null when the source is gone; evidence about a removed source is dropped.
+ */
+function renumberCheckRunSourcePositions(string $jKey, string $layer, array $map): void
+{
+    $runPath = aiChecksFile($jKey, $layer);
+    $run = is_file($runPath) ? json_decode((string)file_get_contents($runPath), true) : null;
+    if (!is_array($run)) return;
+    $move = static fn(int $old) => array_key_exists($old, $map) ? $map[$old] : $old;
+
+    $kept = [];
+    foreach ((array)($run['records'] ?? []) as $record) {
+        $idx = isset($record['source_index']) && is_numeric($record['source_index']) ? (int)$record['source_index'] : null;
+        if ($idx !== null) {
+            $new = $move($idx);
+            if ($new === null && (string)($record['record_stage'] ?? '') === 'evidence') continue;
+            $record['source_index'] = $new;
+        }
+        if (is_array($record['sources_consulted'] ?? null)) {
+            $consulted = [];
+            foreach ($record['sources_consulted'] as $c) {
+                $ci = isset($c['source_index']) && is_numeric($c['source_index']) ? (int)$c['source_index'] : null;
+                if ($ci !== null) {
+                    $new = $move($ci);
+                    if ($new === null) continue;
+                    $c['source_index'] = $new;
+                }
+                $consulted[] = $c;
+            }
+            $record['sources_consulted'] = $consulted;
+        }
+        $kept[] = $record;
+    }
+    $run['records'] = $kept;
+    $run['record_count'] = count($kept);
+    foreach (['source_index', 'last_source_index'] as $key) {
+        if (isset($run[$key]) && is_numeric($run[$key])) $run[$key] = $move((int)$run[$key]);
+    }
+    @file_put_contents($runPath, json_encode($run, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 }
 
 function sourceDiscoveryPolicy(): array
@@ -2718,6 +2772,21 @@ function verifyCandidateContainsSection(string $url, string $citation, int $time
         ];
     }
 
+    // A heading like "§ 55.1-1808. Repealed" names the section, so it counted as present: Virginia's
+    // resale provisions moved to chapter 23 and were still being cited as current law (2026-09-26).
+    $primary = sourceExtractPrimarySectionToken($citation);
+    $repealed = excerptRepealedSections($excerpt, $found);
+    if ($repealed && (in_array($primary, $repealed, true) || count($repealed) === count($found))) {
+        return [
+            'contains' => false,
+            'reason' => 'The official page shows this section as repealed, so it is no longer the law (' . implode(', ', $repealed) . ').',
+            'excerpt' => '',
+            'found_sections' => [],
+            'missing_sections' => $tokens,
+            'repealed_sections' => $repealed,
+        ];
+    }
+
     // The section is named but the page carries no law, so there is nothing here to rely on
     // or to notice a later amendment in.
     if (excerptLooksHeadingOnly($excerpt)) {
@@ -2918,6 +2987,16 @@ function excerptLooksLikeCitationList(string $excerpt): bool
 }
 
 /**
+ * Cited sections whose own heading on the page marks them repealed or expired, e.g.
+ * "§ 55.1-1808. Repealed". Only a heading counts: "repealed" elsewhere is ordinary prose.
+ */
+function excerptRepealedSections(string $excerpt, array $sections): array
+{
+    return array_values(array_filter($sections, static fn($t): bool => (bool)preg_match(
+        '/' . preg_quote((string)$t, '/') . '\.?\s*[\[(]?\s*(?:repealed|expired)\b/i', $excerpt)));
+}
+
+/**
  * Is this excerpt a table of contents, a run of "18-13-102 Definitions." headings?
  *
  * The citation-list rule misses these because the entries carry no section signs. Measured
@@ -2947,16 +3026,19 @@ const SOURCE_LINK_STATUS_RANK = [
     'citation_list' => 2,
     'contents_listing' => 3,
     'section_missing' => 4,
-    'bill_not_statute' => 5,
+    // The law it cites is gone. Ranked after 'section_missing' so, across several links, the plain
+    // "this page shows the section repealed" is the verdict reported.
+    'repealed' => 5,
+    'bill_not_statute' => 6,
     // Ranked below 'blocked': the page is served, it just could not be turned into text.
-    'unreadable_content' => 6,
-    'blocked' => 7,
+    'unreadable_content' => 7,
+    'blocked' => 8,
     // A certificate problem on the site's side: permanent until they fix it, unlike a timeout.
-    'tls_untrusted' => 8,
-    'not_found' => 9,
-    'unreachable' => 10,
-    'no_section_token' => 11,
-    'no_url' => 12,
+    'tls_untrusted' => 9,
+    'not_found' => 10,
+    'unreachable' => 11,
+    'no_section_token' => 12,
+    'no_url' => 13,
 ];
 
 /**
@@ -3045,6 +3127,9 @@ function screenSourceLink(array $source, int $timeout): array
             }
         } elseif (str_contains((string)$check['reason'], 'bill or session law')) {
             $verdict = 'bill_not_statute';
+            $detail = (string)$check['reason'];
+        } elseif (str_contains((string)$check['reason'], 'as repealed')) {
+            $verdict = 'repealed';
             $detail = (string)$check['reason'];
         } elseif (str_contains((string)$check['reason'], 'no statutory text')) {
             // Distinct from section_missing on purpose: the link is not wrong, the page just
@@ -14295,6 +14380,7 @@ switch ($action) {
 
             appendAuditLog('aiSourceDiscovery', [
                 'layer' => $layer,
+                'jurisdictions' => array_keys($jurisdictionKeys),
                 'jurisdiction_count' => count($jurisdictionKeys),
                 'topic_count' => count($topics),
                 'run_status' => $canceled ? 'canceled' : 'completed',

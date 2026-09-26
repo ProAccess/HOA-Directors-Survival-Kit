@@ -1147,7 +1147,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         .lp-source-link-badge.not_found,
         .lp-source-link-badge.unreachable,
-        .lp-source-link-badge.section_missing {
+        .lp-source-link-badge.section_missing,
+        .lp-source-link-badge.repealed {
             background: #c0392b;
             color: #fff;
         }
@@ -8385,6 +8386,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // a footnote block or bibliography - so it proves nothing about what the law says.
             citation_list: 'Citations only, no text',
             contents_listing: 'Table of contents, no text',
+            repealed: 'Section repealed',
             not_found: 'Page not found',
             unreachable: 'Unreachable',
             unreadable_content: 'Text not readable',
@@ -8783,6 +8785,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // Repairs one subject per request: a group can be dozens of paid searches, and a single
         // long request would risk timing out with no feedback and no record of what was done.
         async function _runSourceIntegrityRepair(jKey, groupIndex) {
+            _discoveryFollowJurisdiction(jKey);
             const layer = document.getElementById('sourcesLayer').value;
             const safeId = _safeId(jKey);
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
@@ -8893,6 +8896,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // One source per request: each split reads several pages and makes several small AI checks.
         async function _runSourceSplit(jKey, opts = {}) {
+            _discoveryFollowJurisdiction(jKey);
             const layer = document.getElementById('sourcesLayer').value;
             const safeId = _safeId(jKey);
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
@@ -9090,6 +9094,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // nothing and finishes the job for any state that has some, so spending is never the
         // opening move, and the cost is stated before it is authorised.
         async function _runConfirmJurisdictionActs(jKey, withSearch = false) {
+            _discoveryFollowJurisdiction(jKey);
             const safeId = _safeId(jKey);
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             if (state.confirmActsRunning) return;
@@ -9227,6 +9232,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // its report reflects what the first two steps just found) and ends in one verdict,
         // instead of three separately-timestamped partial answers.
         async function _runFullSourceHealthCheck(jKey) {
+            _discoveryFollowJurisdiction(jKey);
             const safeId = _safeId(jKey);
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             if (state.fullCheckRunning) return;
@@ -9734,6 +9740,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         async function _runSynthesisPass(jKey, synthesisScope = 'all', synthesisTarget = '', forceRegenerate = false, skipConfirm = false, suppressAlert = false, onlyMissingOrStale = false) {
+            _discoveryFollowJurisdiction(jKey);
             const bail = (reasonCode, message, severity = 'warning') => {
                 console.warn('[synthesis] bailed for', jKey, '->', message);
                 _ecSetSynthesisOutcome(jKey, {
@@ -10208,6 +10215,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('ecJurisdiction').addEventListener('change', (e) => {
             _ecPendingJurisdiction = '';
             if (_ecSelectJurisdiction(e.target.value)) _ecJurisdictionPickedInTopics = true;
+            _discoveryFollowJurisdiction(e.target.value);
         });
         document.getElementById('ecCategoryFilter').addEventListener('change', _renderEcGrid);
         document.getElementById('ecTopicFilter').addEventListener('input', _renderEcGrid);
@@ -11980,6 +11988,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _discoveryRenderSummary();
             if (options.save !== false) _discoverySaveSelection();
             _discoveryRefreshPreview();
+        }
+
+        // The search setup follows the state last worked on; a remembered selection once sent a
+        // Florida search to Oregon. Fallback levels are skipped: generation touches them in passing.
+        function _discoveryFollowJurisdiction(jKey) {
+            jKey = String(jKey || '').trim();
+            if (!jKey || jKey.endsWith('/default')) return;
+            const current = _discoverySelection.jurisdictions || [];
+            if (current.length === 1 && current[0] === jKey) return;
+            _discoveryApplySelection([jKey], _discoverySelection.topics || []);
+            const status = document.getElementById('sourceDiscoveryStatus');
+            if (status) {
+                status.className = 'text-muted';
+                status.textContent = 'Search setup now targets ' + jKey + ', the jurisdiction you last worked on. Use Select Jurisdictions… to change it.';
+            }
         }
 
         // Says what the next search will do before anything is paid for. Free: it counts what is on
