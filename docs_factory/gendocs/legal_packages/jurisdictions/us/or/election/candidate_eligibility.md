@@ -5,9 +5,9 @@ Oregon law sets the baseline. Under {ifThenElse(hasText(lowerCase(assn_type), "c
 - A director appointed by the declarant (the developer) need not be an owner.
 - A corporation, LLC, or partnership may be represented if it owns a {ifThenElse(hasText(lowerCase(assn_type), "condo"), "unit", "lot")}, or owns an interest in an entity that does. Its officers, members, managers, partners, employees, or agents may serve.
 - A trustee who holds legal title for a beneficiary may serve.
-- A court-appointed fiduciary for an owner, such as an executor, guardian, or conservator, may serve.
+- A court-appointed fiduciary for an owner, such as an executor, guardian, or conservator, may serve. If the court appointed an entity, one of its officers or employees may serve.
 
-Unless our bylaws provide otherwise, the board may require these representative candidates to provide satisfactory documentation of their authority before the election. Request it early. If such a director later loses that status, the seat automatically becomes vacant.
+Unless our bylaws provide otherwise, the board may ask entity representatives, trustees, and fiduciaries to provide satisfactory documentation of their authority before the election. Request it early. If one of these directors later loses that status, the seat automatically becomes vacant.
 
 Our {docs_abbrev} and bylaws may add requirements, such as being current on assessments or limiting co-owners of the same {dwelling_type} to one seat. Before enforcing any added qualification, confirm that it is actually written in our governing documents.
 

@@ -1,6 +1,6 @@
-Our authority to review exterior modifications comes from our {docs_abbrev} and Oregon law. {ifThenElse(hasText(assn_type, "ondo"), "ORS 100.405 makes our association the means through which owners administer, manage, and operate the condominium; our declaration and bylaws define the board's review powers.", "Subject to our declaration and bylaws, ORS 94.630 lets us adopt rules, regulate modification of common property, and sue to enforce our governing documents. ORS 94.635 requires our bylaws to set the method for adopting rules.")}
+Our authority to review exterior modifications comes from our {docs_abbrev}. {ifThenElse(hasText(assn_type, "ondo"), "Our declaration and bylaws define what the board may review and how.", "Oregon law (ORS 94.580) requires a planned community's declaration to state any restrictions on what owners may do with their lots and improvements. That includes architectural controls, such as fencing, landscaping, and exterior colors and materials, and any requirement to review plans for structures placed on a lot or common property. Our declaration sets out what we may control.")}
 
-Our authority has limits. Best practice:
+Our authority reaches only as far as our documents grant it. Best practice:
 
 - Adopt written standards using our bylaws' method, and share them with owners.
 - Use a written application with decision deadlines.

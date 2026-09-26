@@ -7,7 +7,7 @@
     "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 1155,
+    "record_count": 1152,
     "completed_count": 35,
     "total_count": 35,
     "status": "completed",
@@ -76593,478 +76593,6 @@
             ]
         },
         {
-            "record_id": "chk_29c9b471b67adc5eca75",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-09-25T15:59:48-07:00",
-            "jurisdiction": "us/or",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "architectural/appeal_rights",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/or/architectural/appeal_rights.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "ORS \u00a7 94.645",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 25,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "30e76e41cff44f69948c68748ca019c22e1bb2f68b964168accb21fa45da3059",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "assessments/regular_assessment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.704",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 26,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "4d84c61fad91e9e3c20fd53636ac1f6c35b497b0d5845ecc73a4681777339db5",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.483",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 27,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "30a0163b047113c7c012b13dd28234e18a4a8f23b708d44bc738e0cbb04e05ea",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "assessments/regular_assessment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.625",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 28,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "fdbbb728f03e16e7fc7ab80af6e3d4e3498cc950347684c69e608c59f84c6cbd",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.625, 94.550, 100.405 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "corp_structure/entity_type"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.405",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 29,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "9b75a793d9ff6272a33a37fdaeada025244da4c70641a778871b60947c144e4f",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.625, 94.550, 100.405 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "corp_structure/entity_type",
-                        "corp_structure/quasi_government"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.770",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 30,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "b021ca0443c96d44fd0ca19c048dda732c9b950d1f357a1bb0d16b2799ee2451",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.770, 94.580, 94.635, 100.122, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "corp_structure/governing_hierarchy"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.122",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 31,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "59652d089c6a5e3d5606895ac9a8e7d7f6afb22bee47f751cc20d88e2ca3ca06",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.770, 94.580, 94.635, 100.122, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "corp_structure/governing_hierarchy"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.480",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 32,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "34551a438202f0d1c5f9df1accf39effd92196546d6ed00b4014728b10081ea1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.670, 100.480, 100.260 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "disclosures/general_disclosures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.647",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 33,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "0a12bb1d6a7b97fe5db771831d52f12bacfbc47975a108ab05609d50404ed6e8",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.660",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 34,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "0c8dd3c3204cce8373ef612036f8acbdea24ef625ccf677f3b053739b508b4f1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.661",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 35,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "d56f51616f52ad9389d0a555f76b9385d4ff80bc799336f569748129cff7067c",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.425",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 36,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "062dbf72a606acae2b7eb180dbede0d7049f4bd47ca3bbd06b6ac5da161bd2c7",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.427",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 37,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "f5e8c6deee3ecbb60fdfddd384f45c971243abb44d45197b6f0e5f0b3a08faad",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.428",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 38,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "cc31024a6faf026dff5658dc6dca7e66aaf07daa021ce587dbc13b45b2c4550e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.639",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 39,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "9908322f216922f43134b510cbce1be56562ff85d12a4d901e0f62ba20366d7e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.639, 94.640, 100.416, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/candidate_eligibility"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.416",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 40,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "ec6d592cb2ca916a1f0b50f28c55e06e80772aaff9d851261e467ef2672e6c2b",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.639, 94.640, 100.416, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/candidate_eligibility"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.655",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 41,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "d0e5353ec8bc0df200ec4c0cfe8d18a9af6024e5065695db15336a7984a9c76e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.655, 100.408 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/quorum"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.408",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 42,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "2e038e8daa0e3e8fd873148fee7927c62a115488926713229a6c894b942d5aa1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.655, 100.408 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/quorum"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.640",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 43,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "42c6e741beafa4ea4da59c50fe5edec7469bf98a875046a7ad1ee977a1e0f55e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.640, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/standard_of_care"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.417",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 44,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "f3c6756251ceb2599a2494cdd3336df8714a488cd16d8daffc3ae139fa2c39b1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.640, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.644",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 45,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "1f87b1b47ef653350cd9bc6930b0b79362c4b3bf01986a329e463702850693b3",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 100.420 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.420",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 46,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "c9993f1d4bea5ed2b8735de46acdb498103c606fc11cff1c3804fffabc81b68e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 100.420 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/notice_requirement"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.650",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 47,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "c86e59b76614d5d06b2ab483c9e78e60a7f8a6fa5b29909ce85da7ec8460fdd1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 94.650, 100.420, 100.407 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/timeline",
-                        "meetings/member_participation"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.407",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 48,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "e00e12794b8c1bdd48c27252dbaac6e9ec832b363c4a82aa8b675e76051116e7",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 94.650, 100.420, 100.407 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "meetings/member_participation"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.595",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 49,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "5c9484b0e2295cdf05077caff8f2b3ec6c25d57de1d20505b9320bd6b5b9b29f",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.595, 100.175 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "reserves/funding_standard",
-                        "reserves/study_requirement"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.175",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 50,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "d5661d44c7db2335988e616171c4383fdf81bcd936b271b1a0e05fef1cc7567d",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.595, 100.175 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "reserves/funding_standard",
-                        "reserves/study_requirement"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.410",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 51,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "81eb096f40779b4aaa55b685e7f29476948a3e6b17c741a37be66c4e47fbeb57",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.630, 94.635, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "rules/amendment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.415",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 52,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "7bf3bb80915ce696ee1ffd7cc87501f9058bde28cecd047889cb69f1911b4b2e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.630, 94.635, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "rules/amendment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS 94.580(3)(t)(C)-(D)",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 53,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "60b2651b99f2cba1dc40a5e7508b2ab639ff75ecaf2283fe56aa9dec4a96b0b4",
-                    "notes": "ORS 94.580 (Declaration; recordation; contents), within subsection (3)(t), authorizes a planned community's declaration to include 'The requirement for architectural controls, including but not limited to fencing, landscaping or choice of exterior colors and materials of structures to be placed on the common property or on a lot; and ... The requirement of review of any plans of any structure to be placed on the common property or a lot.' This is the statutory basis under the Oregon Planned Community Act (ORS 94.550-94.783) establishing that architectural approval/review authority derives from provisions the declarant places in the recorded declaration. Verified by retrieving the current codified text on oregon.public.law (OregonLaws, sourced from the official Oregon Legislature ORS site) and cross-checked against the official oregonlegislature.gov ORS chapter 94 page and FindLaw's reproduction of the same section. The statute does not itself create a standing 'architectural review committee'; rather it empowers the declaration to impose architectural control and plan-review requirements, which associations then implement (often via a committee) under the declaration/bylaws. Condominiums are excluded, as they fall under ORS chapter 100 (Oregon Condominium Act), consistent with the topic's scope.",
-                    "topic_keys": [
-                        "architectural/approval_authority"
-                    ]
-                },
-                {
-                    "citation": "ORS 94.670 (Association duty to keep documents and records; deposit of assessments; payment of association expenses; review of financial statement by certified public accountant; examination of records by owner)",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 54,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "018fab083728a4bc23c69d9e853926c4ce7554ed2be5d0181c919f90f7fc6123",
-                    "notes": "Oregon's Planned Community Act (ORS 94.550\u201394.783) has no single dedicated 'resale certificate' statute analogous to condominium law. ORS 94.670 is the operative provision: it obligates the association to retain documents/records and to furnish a written statement of unpaid assessments and other core governing documents to owners (and, by extension, prospective purchasers) within a set number of business days of a written request. Multiple secondary sources note Oregon 'has no single dedicated resale-certificate statute; ORS 94.670 functions as one anchor of the OR planned-community resale-disclosure regime, together with ORS 94.580 (declaration content), ORS 94.595 (reserve study + maintenance plan), and ORS 94.675 (insurance)'. Because the resale-disclosure duty in Oregon is assembled from several cross-referenced sections rather than codified in one comprehensive resale-certificate statute (unlike, e.g., the condominium provisions in ORS chapter 100), ORS 94.670 is reported as the single most directly applicable section, but coverage of the full 'resale disclosure package' concept is only partial under this section alone.",
-                    "topic_keys": [
-                        "disclosures/resale_disclosure",
-                        "meetings/minutes_requirement",
-                        "reserves/disclosures"
-                    ]
-                },
-                {
-                    "citation": "ORS 94.630(4)(a)",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 55,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/archive/2003ors094.pdf",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "1f228cb908d2b92368071382f82d39874e2253d85b1d93054cb07ee56971fcda",
-                    "notes": "ORS 94.630(4)(a) requires that, before initiating litigation or an administrative proceeding in which the association and an owner have an adversarial relationship, the party intending to initiate the action must first offer to use a county dispute resolution program that substantially complies with ORS 36.175 standards. Subsection (4)(e) exempts irreparable-harm situations and most assessment-collection actions (other than fines), and subsection (4)(b) provides the offer requirement is not grounds to set aside a resulting judgment if omitted. This is the applicable pre-litigation ADR provision of the Oregon Planned Community Act (ORS 94.550-94.783), distinct from the condominium analog at ORS chapter 100.",
-                    "topic_keys": [
-                        "enforcement/adrs"
-                    ]
-                },
-                {
-                    "citation": "ORS 94.630(1) (Powers of association) \u2014 Oregon Planned Community Act",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 56,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "16c41c7984f4c9b972432d7468c8f8c58a43331ed2043777bb09e82fd7268941",
-                    "notes": "ORS 94.630(1) authorizes a homeowners association in a planned community to 'levy reasonable fines for violations of the declaration, bylaws, rules and regulations of the association' only 'after giving written notice and an opportunity to be heard,' and requires that the fine be based on a schedule contained in the declaration/bylaws (or an amendment) that has been delivered or mailed to each lot. The statute establishes the core due-process requirement (notice + hearing opportunity) but, unlike some other states' statutes, does not itself specify a minimum number of days' notice, required contents of the notice (e.g., statement of the alleged violation and provision violated), a requirement of a written decision, or an explicit right to attend and present a defense \u2014 those particulars are left to the association's declaration/bylaws. Condominiums are excluded, being governed separately under ORS chapter 100 (e.g., ORS 100.023), consistent with the topic's scope. The provision is codified in the current ORS and was last amended by session laws through 2021 (see statutory history note), but the version retrieved reflects the currently codified text.",
-                    "topic_keys": [
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs"
-                    ]
-                }
-            ],
-            "previous_text": "Before an architectural denial becomes final, the applicant should have a meaningful chance to be heard through committee reconsideration, a board appeal, or both. Check our {docs_abbrev} and bylaws for the required route and deadlines. If they are silent, the board can adopt an appeal rule using the rulemaking method our bylaws provide.\n\nOregon's planned community law already requires written notice and an opportunity to be heard before an association cuts off an owner's services or facility access (ORS 94.630(1)(m)). Applying that same fairness to design decisions is sound best practice.\n\nA written denial is our best safeguard. It should:\n\n- identify the specific standard or provision relied on;\n- explain how the submitted plan falls short;\n- state the appeal route, the deadline, and where to send the request.\n\nA denial that says only \"denied\" invites dispute. Record the decision, any appeal, and the final outcome in our minutes and the owner's file.",
-            "canonical_text": "Before an architectural denial becomes final, the applicant should have a meaningful chance to be heard through committee reconsideration, a board appeal, or both. Check our {docs_abbrev} and bylaws for the required route and deadlines. If they are silent, the board can adopt an appeal rule using the rulemaking method our bylaws provide.\n\nOregon's planned community law already requires written notice and an opportunity to be heard before an association cuts off an owner's services or facility access (ORS 94.630(1)(m)). Applying that same fairness to design decisions is sound best practice.\n\nA written denial is our best safeguard. It should:\n\n- identify the specific standard or provision relied on;\n- explain how the submitted plan falls short;\n- state the appeal route, the deadline, and where to send the request.\n\nA denial that says only \"denied\" invites dispute. Record the decision, any appeal, and the final outcome in our minutes and the owner's file.",
-            "superseded_record_id": "",
-            "recommended_text": "Before a denial becomes final, the applicant should have a meaningful chance to be heard through committee reconsideration, a board appeal, or both. Check our {docs_abbrev} for the required route and deadlines; if silent, the board can adopt an appeal rule under our bylaws' rulemaking method.\n\n{ifThenElse(hasText(assn_type, \"Homeowners\"), \"Oregon law requires written notice and a hearing before an association cuts off owner services or facility access (ORS 94.630(1)(m)); extending that fairness to design decisions is sound best practice.\", \"Written notice and a fair hearing before a final design decision are sound best practice.\")}\n\nWritten denials should:\n\n- cite the specific standard relied on;\n- explain how the plan falls short;\n- state the appeal route, deadline, and where to send it.\n\nHear appeals in an open board meeting; executive session is limited to topics such as consulting legal counsel (ORS {ifThenElse(hasText(assn_type, \"ondo\"), \"100.420\", \"94.644\")}). Record each decision, appeal, and outcome in our minutes and the owner's file.",
-            "accepted_text": "Before a denial becomes final, the applicant should have a meaningful chance to be heard through committee reconsideration, a board appeal, or both. Check our {docs_abbrev} for the required route and deadlines; if silent, the board can adopt an appeal rule under our bylaws' rulemaking method.\n\n{ifThenElse(hasText(assn_type, \"Homeowners\"), \"Oregon law requires written notice and a hearing before an association cuts off owner services or facility access (ORS 94.630(1)(m)); extending that fairness to design decisions is sound best practice.\", \"Written notice and a fair hearing before a final design decision are sound best practice.\")}\n\nWritten denials should:\n\n- cite the specific standard relied on;\n- explain how the plan falls short;\n- state the appeal route, deadline, and where to send it.\n\nHear appeals in an open board meeting; executive session is limited to topics such as consulting legal counsel (ORS {ifThenElse(hasText(assn_type, \"ondo\"), \"100.420\", \"94.644\")}). Record each decision, appeal, and outcome in our minutes and the owner's file.",
-            "adaptive_topic_parameters": {
-                "target_length_words_max": 150,
-                "search_terms_reference": [
-                    "architectural review",
-                    "design review committee",
-                    "denial of application",
-                    "appeal",
-                    "hearing before the board",
-                    "written decision",
-                    "reconsideration",
-                    "right to appeal",
-                    "notice of disapproval",
-                    "appeal procedure"
-                ],
-                "topic_description_reference": "Member appeal rights for denied applications"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.72,
-            "ai_self_confidence": 0.72,
-            "ai_self_confidence_reason": "The supplied excerpts directly support the ORS 94.630(1)(m), 94.644, and 100.420 statements, and the appeal steps are framed as best practice.",
-            "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-09-25T15:59:48-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
             "record_id": "chk_b99842bc16c45169d462",
             "record_stage": "synthesis",
             "source_index": null,
@@ -77116,14 +76644,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "ORS 94.580 directly supports the planned-community statement, but the excerpt shows the provision at (2)(t) rather than the cited (3)(t), and no condominium authority was supplied.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:00:02-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -77132,493 +76660,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_9d2988aea630fe67371f",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-09-25T16:00:29-07:00",
-            "jurisdiction": "us/or",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "architectural/decision_timeline",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/or/architectural/decision_timeline.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "ORS \u00a7 94.645",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 25,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "30e76e41cff44f69948c68748ca019c22e1bb2f68b964168accb21fa45da3059",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "assessments/regular_assessment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.704",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 26,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "4d84c61fad91e9e3c20fd53636ac1f6c35b497b0d5845ecc73a4681777339db5",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.483",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 27,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "30a0163b047113c7c012b13dd28234e18a4a8f23b708d44bc738e0cbb04e05ea",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "assessments/regular_assessment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.625",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 28,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "fdbbb728f03e16e7fc7ab80af6e3d4e3498cc950347684c69e608c59f84c6cbd",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.625, 94.550, 100.405 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "corp_structure/entity_type"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.405",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 29,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "9b75a793d9ff6272a33a37fdaeada025244da4c70641a778871b60947c144e4f",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.625, 94.550, 100.405 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "corp_structure/entity_type",
-                        "corp_structure/quasi_government"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.770",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 30,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "b021ca0443c96d44fd0ca19c048dda732c9b950d1f357a1bb0d16b2799ee2451",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.770, 94.580, 94.635, 100.122, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "corp_structure/governing_hierarchy"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.122",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 31,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "59652d089c6a5e3d5606895ac9a8e7d7f6afb22bee47f751cc20d88e2ca3ca06",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.770, 94.580, 94.635, 100.122, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "corp_structure/governing_hierarchy"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.480",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 32,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "34551a438202f0d1c5f9df1accf39effd92196546d6ed00b4014728b10081ea1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.670, 100.480, 100.260 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "disclosures/general_disclosures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.647",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 33,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "0a12bb1d6a7b97fe5db771831d52f12bacfbc47975a108ab05609d50404ed6e8",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.660",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 34,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "0c8dd3c3204cce8373ef612036f8acbdea24ef625ccf677f3b053739b508b4f1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.661",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 35,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "d56f51616f52ad9389d0a555f76b9385d4ff80bc799336f569748129cff7067c",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.425",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 36,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "062dbf72a606acae2b7eb180dbede0d7049f4bd47ca3bbd06b6ac5da161bd2c7",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.427",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 37,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "f5e8c6deee3ecbb60fdfddd384f45c971243abb44d45197b6f0e5f0b3a08faad",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.428",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 38,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "cc31024a6faf026dff5658dc6dca7e66aaf07daa021ce587dbc13b45b2c4550e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.639",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 39,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "9908322f216922f43134b510cbce1be56562ff85d12a4d901e0f62ba20366d7e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.639, 94.640, 100.416, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/candidate_eligibility"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.416",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 40,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "ec6d592cb2ca916a1f0b50f28c55e06e80772aaff9d851261e467ef2672e6c2b",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.639, 94.640, 100.416, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/candidate_eligibility"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.655",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 41,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "d0e5353ec8bc0df200ec4c0cfe8d18a9af6024e5065695db15336a7984a9c76e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.655, 100.408 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/quorum"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.408",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 42,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "2e038e8daa0e3e8fd873148fee7927c62a115488926713229a6c894b942d5aa1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.655, 100.408 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/quorum"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.640",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 43,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "42c6e741beafa4ea4da59c50fe5edec7469bf98a875046a7ad1ee977a1e0f55e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.640, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/standard_of_care"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.417",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 44,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "f3c6756251ceb2599a2494cdd3336df8714a488cd16d8daffc3ae139fa2c39b1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.640, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.644",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 45,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "1f87b1b47ef653350cd9bc6930b0b79362c4b3bf01986a329e463702850693b3",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 100.420 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.420",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 46,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "c9993f1d4bea5ed2b8735de46acdb498103c606fc11cff1c3804fffabc81b68e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 100.420 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/notice_requirement"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.650",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 47,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "c86e59b76614d5d06b2ab483c9e78e60a7f8a6fa5b29909ce85da7ec8460fdd1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 94.650, 100.420, 100.407 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/timeline",
-                        "meetings/member_participation"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.407",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 48,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "e00e12794b8c1bdd48c27252dbaac6e9ec832b363c4a82aa8b675e76051116e7",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 94.650, 100.420, 100.407 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "meetings/member_participation"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.595",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 49,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "5c9484b0e2295cdf05077caff8f2b3ec6c25d57de1d20505b9320bd6b5b9b29f",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.595, 100.175 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "reserves/funding_standard",
-                        "reserves/study_requirement"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.175",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 50,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "d5661d44c7db2335988e616171c4383fdf81bcd936b271b1a0e05fef1cc7567d",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.595, 100.175 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "reserves/funding_standard",
-                        "reserves/study_requirement"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.410",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 51,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "81eb096f40779b4aaa55b685e7f29476948a3e6b17c741a37be66c4e47fbeb57",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.630, 94.635, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "rules/amendment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.415",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 52,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "7bf3bb80915ce696ee1ffd7cc87501f9058bde28cecd047889cb69f1911b4b2e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.630, 94.635, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "rules/amendment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS 94.580(3)(t)(C)-(D)",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 53,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "60b2651b99f2cba1dc40a5e7508b2ab639ff75ecaf2283fe56aa9dec4a96b0b4",
-                    "notes": "ORS 94.580 (Declaration; recordation; contents), within subsection (3)(t), authorizes a planned community's declaration to include 'The requirement for architectural controls, including but not limited to fencing, landscaping or choice of exterior colors and materials of structures to be placed on the common property or on a lot; and ... The requirement of review of any plans of any structure to be placed on the common property or a lot.' This is the statutory basis under the Oregon Planned Community Act (ORS 94.550-94.783) establishing that architectural approval/review authority derives from provisions the declarant places in the recorded declaration. Verified by retrieving the current codified text on oregon.public.law (OregonLaws, sourced from the official Oregon Legislature ORS site) and cross-checked against the official oregonlegislature.gov ORS chapter 94 page and FindLaw's reproduction of the same section. The statute does not itself create a standing 'architectural review committee'; rather it empowers the declaration to impose architectural control and plan-review requirements, which associations then implement (often via a committee) under the declaration/bylaws. Condominiums are excluded, as they fall under ORS chapter 100 (Oregon Condominium Act), consistent with the topic's scope.",
-                    "topic_keys": [
-                        "architectural/approval_authority"
-                    ]
-                },
-                {
-                    "citation": "ORS 94.670 (Association duty to keep documents and records; deposit of assessments; payment of association expenses; review of financial statement by certified public accountant; examination of records by owner)",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 54,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "018fab083728a4bc23c69d9e853926c4ce7554ed2be5d0181c919f90f7fc6123",
-                    "notes": "Oregon's Planned Community Act (ORS 94.550\u201394.783) has no single dedicated 'resale certificate' statute analogous to condominium law. ORS 94.670 is the operative provision: it obligates the association to retain documents/records and to furnish a written statement of unpaid assessments and other core governing documents to owners (and, by extension, prospective purchasers) within a set number of business days of a written request. Multiple secondary sources note Oregon 'has no single dedicated resale-certificate statute; ORS 94.670 functions as one anchor of the OR planned-community resale-disclosure regime, together with ORS 94.580 (declaration content), ORS 94.595 (reserve study + maintenance plan), and ORS 94.675 (insurance)'. Because the resale-disclosure duty in Oregon is assembled from several cross-referenced sections rather than codified in one comprehensive resale-certificate statute (unlike, e.g., the condominium provisions in ORS chapter 100), ORS 94.670 is reported as the single most directly applicable section, but coverage of the full 'resale disclosure package' concept is only partial under this section alone.",
-                    "topic_keys": [
-                        "disclosures/resale_disclosure",
-                        "meetings/minutes_requirement",
-                        "reserves/disclosures"
-                    ]
-                },
-                {
-                    "citation": "ORS 94.630(4)(a)",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 55,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/archive/2003ors094.pdf",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "1f228cb908d2b92368071382f82d39874e2253d85b1d93054cb07ee56971fcda",
-                    "notes": "ORS 94.630(4)(a) requires that, before initiating litigation or an administrative proceeding in which the association and an owner have an adversarial relationship, the party intending to initiate the action must first offer to use a county dispute resolution program that substantially complies with ORS 36.175 standards. Subsection (4)(e) exempts irreparable-harm situations and most assessment-collection actions (other than fines), and subsection (4)(b) provides the offer requirement is not grounds to set aside a resulting judgment if omitted. This is the applicable pre-litigation ADR provision of the Oregon Planned Community Act (ORS 94.550-94.783), distinct from the condominium analog at ORS chapter 100.",
-                    "topic_keys": [
-                        "enforcement/adrs"
-                    ]
-                },
-                {
-                    "citation": "ORS 94.630(1) (Powers of association) \u2014 Oregon Planned Community Act",
-                    "consulted_at": "2026-09-25T15:59:01-07:00",
-                    "source_index": 56,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "16c41c7984f4c9b972432d7468c8f8c58a43331ed2043777bb09e82fd7268941",
-                    "notes": "ORS 94.630(1) authorizes a homeowners association in a planned community to 'levy reasonable fines for violations of the declaration, bylaws, rules and regulations of the association' only 'after giving written notice and an opportunity to be heard,' and requires that the fine be based on a schedule contained in the declaration/bylaws (or an amendment) that has been delivered or mailed to each lot. The statute establishes the core due-process requirement (notice + hearing opportunity) but, unlike some other states' statutes, does not itself specify a minimum number of days' notice, required contents of the notice (e.g., statement of the alleged violation and provision violated), a requirement of a written decision, or an explicit right to attend and present a defense \u2014 those particulars are left to the association's declaration/bylaws. Condominiums are excluded, being governed separately under ORS chapter 100 (e.g., ORS 100.023), consistent with the topic's scope. The provision is codified in the current ORS and was last amended by session laws through 2021 (see statutory history note), but the version retrieved reflects the currently codified text.",
-                    "topic_keys": [
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs"
-                    ]
                 }
             ],
-            "previous_text": "Every architectural application at {ifThen(lengthOf(assn_name) > 2, assn_name, \"our association\")} must be decided within the period our governing documents set and any deadline applicable law imposes. Many governing documents provide that an application not acted on in time is *deemed approved*, meaning it is treated as granted by default. Check ours, and treat the deadline as binding.\n\n*Timing.* Confirm in our documents when the clock starts. Many start it when the application is *complete*, not when it is first submitted. Request missing information promptly in one consolidated notice, and never use information requests to stretch the deadline.\n\n*Process.* Date-stamp each submission and confirm receipt in writing. Decide by documented committee or board vote before the deadline. Deliver a written decision stating the outcome, any conditions, the reasons for any denial, and any appeal rights our documents provide.\n\nKeep the application, correspondence, and decision in that {dwelling_type}'s file as our record of compliance.",
-            "canonical_text": "Every architectural application at {ifThen(lengthOf(assn_name) > 2, assn_name, \"our association\")} must be decided within the period our governing documents set and any deadline applicable law imposes. Many governing documents provide that an application not acted on in time is *deemed approved*, meaning it is treated as granted by default. Check ours, and treat the deadline as binding.\n\n*Timing.* Confirm in our documents when the clock starts. Many start it when the application is *complete*, not when it is first submitted. Request missing information promptly in one consolidated notice, and never use information requests to stretch the deadline.\n\n*Process.* Date-stamp each submission and confirm receipt in writing. Decide by documented committee or board vote before the deadline. Deliver a written decision stating the outcome, any conditions, the reasons for any denial, and any appeal rights our documents provide.\n\nKeep the application, correspondence, and decision in that {dwelling_type}'s file as our record of compliance.",
-            "superseded_record_id": "",
-            "recommended_text": "Every architectural application at {ifThen(lengthOf(assn_name) > 2, assn_name, \"our association\")} must be decided within the period our governing documents set and any deadline applicable law imposes. Many governing documents provide that an application not acted on in time is *deemed approved*, meaning it is granted by default. Check ours and treat its deadline as binding.\n\n*Timing.* Confirm in our documents when the clock starts. Many start it when the application is *complete*, not when it is first submitted. Request missing information promptly in one consolidated notice, and never use information requests to stretch the deadline.\n\n*Process.* Date-stamp each submission and confirm receipt in writing. Decide by documented vote before the deadline. Board votes must take place at a properly noticed open meeting, never through chance or social gatherings. Deliver a written decision stating the outcome, any conditions, the reasons for any denial, and any appeal rights our documents provide.\n\nKeep the application, correspondence, and decision in that {dwelling_type}'s file as our record of compliance.",
-            "accepted_text": "Every architectural application at {ifThen(lengthOf(assn_name) > 2, assn_name, \"our association\")} must be decided within the period our governing documents set and any deadline applicable law imposes. Many governing documents provide that an application not acted on in time is *deemed approved*, meaning it is granted by default. Check ours and treat its deadline as binding.\n\n*Timing.* Confirm in our documents when the clock starts. Many start it when the application is *complete*, not when it is first submitted. Request missing information promptly in one consolidated notice, and never use information requests to stretch the deadline.\n\n*Process.* Date-stamp each submission and confirm receipt in writing. Decide by documented vote before the deadline. Board votes must take place at a properly noticed open meeting, never through chance or social gatherings. Deliver a written decision stating the outcome, any conditions, the reasons for any denial, and any appeal rights our documents provide.\n\nKeep the application, correspondence, and decision in that {dwelling_type}'s file as our record of compliance.",
-            "adaptive_topic_parameters": {
-                "target_length_words_max": 150,
-                "search_terms_reference": [
-                    "architectural review",
-                    "days after receipt of application",
-                    "deemed approved",
-                    "failure to act",
-                    "written notice of decision",
-                    "time for approval",
-                    "expeditious procedure",
-                    "approve or disapprove within",
-                    "response deadline"
-                ],
-                "must_include": [
-                    "legal requirements",
-                    "process",
-                    "timing"
-                ],
-                "must_avoid": [
-                    "source of authority, which is discussed elsewhere"
-                ],
-                "topic_description_reference": "Required decision timeframe after submission"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.6,
-            "ai_self_confidence": 0.6,
-            "ai_self_confidence_reason": "Excerpts support the open-meeting rule and document-based architectural review but set no statutory decision deadline, so the timing guidance rests on governing documents and best practice.",
-            "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
                 "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-09-25T16:00:29-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_6fd773af069c7a5ee663",
@@ -77681,14 +76735,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "ORS 94.704 excerpt directly supports allocation, interest-by-resolution, targeted assessments, no-waiver/no-offset, and compromise, but notice-delivery and late-fee guidance is framed as best practice without statutory excerpt support.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:00:51-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -77697,14 +76751,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_d0f96a5ccc623080cd8e",
@@ -77791,14 +76850,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Budget, reserve, summary, and planned-community allocation claims track the supplied excerpts; the unsupported ORS 100.530 citation was reframed as declaration-based practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:01:06-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -77807,14 +76866,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_2385e9f747bd3225eca6",
@@ -77877,14 +76941,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Planned-community statements track the supplied ORS 94.704 excerpt closely, while the condominium branches deliberately avoid claims the excerpt does not cover.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:01:43-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -77893,14 +76957,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_802fc06c098dac8a2de0",
@@ -77972,14 +77041,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "Entity-formation statements are directly supported by ORS 94.625 and 100.405, but the annual report and registered agent guidance relies on general knowledge of ORS chapter 65, which was not excerpted.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:02:29-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -77988,14 +77057,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_24e4170cdd5710318a9b",
@@ -78060,14 +77134,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "Both excerpts directly support declaration-over-bylaws/articles and the statutory exception, but the ranking of articles over bylaws and of rules at the bottom is not in the supplied excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:02:47-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -78076,14 +77150,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_643e8111fd3a430d461e",
@@ -78139,14 +77218,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The condominium branch is directly supported by the ORS 100.405 excerpt, but the planned-community branch lacked a supplied excerpt, so its specific statutory claims were reframed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:03:07-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -78155,14 +77234,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f2c2ae5ddd8fc7e5e417",
@@ -78218,14 +77302,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The excerpt supports only the ORS 100.480(1) retention duty, while the ORS 94.670, 100.250, and 100.260 content rests on general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:03:24-07:00",
+            "reviewed_at": "2026-09-25T19:21:39-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -78234,14 +77318,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_299220675db402defcb2",
@@ -78300,14 +77389,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The ORS 94.670 retention claim is directly supported, but owner-inspection rests on the section title alone, and the unsupported condo citations were replaced with counsel-verification language.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:03:46-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -78316,14 +77405,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_60b4704520e85fade7d0",
@@ -78437,14 +77531,14 @@
             "ai_self_confidence": 0.78,
             "ai_self_confidence_reason": "Voting, proxy, absentee, and electronic ballot claims track the supplied excerpts directly, but the written-ballot excerpts are truncated, so the meeting exclusions and (2)(b) procedures could not be verified.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:04:05-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -78453,14 +77547,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_1ec05b1724b1d288da69",
@@ -78525,14 +77624,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Statutory claims track the supplied ORS 94.639 and 100.416 excerpts closely; added-requirement and cure guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:04:25-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -78541,14 +77640,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_e986e77e2d5b7eea948d",
@@ -78996,14 +78100,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "Written-ballot, electronic-ballot, and record-retention claims are drawn directly from the supplied excerpts, but those excerpts are truncated and say nothing about inspector qualifications or duties.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:04:52-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -79098,14 +78202,14 @@
             "ai_self_confidence": 0.88,
             "ai_self_confidence_reason": "Both supplied statute excerpts directly support every legal claim, with conditionals matching condo (bylaws only) and planned community (declaration or bylaws) wording.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:05:09-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -79114,14 +78218,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_aabecd60d7a2376f6f31",
@@ -79175,14 +78284,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Every legal claim is drawn directly from the supplied ORS 94.650 excerpt, with the condominium, written-ballot, and nonprofit-law points reframed as items to confirm with counsel.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:05:35-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -79191,14 +78300,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_cc4746e97d39859850b9",
@@ -79340,14 +78454,14 @@
             "ai_self_confidence": 0.65,
             "ai_self_confidence_reason": "The planned-community claim is directly supported by ORS 94.630(1)(m), but the condominium and cooperative branches reference law not covered by the supplied excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:06:42-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -79356,14 +78470,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_ce7a866d5240f8cf44e7",
@@ -79420,14 +78539,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt directly supports the (1), (1)(e)(A), and (1)(m) claims, but paragraph (1)(n) is truncated and the condominium branch relies on general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:07:27-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -79436,14 +78555,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_8a9b563b974a86a66806",
@@ -79478,7 +78602,7 @@
             "canonical_text": "Oregon's common-interest statutes do not require a formal internal dispute resolution (IDR) procedure like those mandated in some other states. They do impose a specific pre-litigation step on our board. Under {ifThenElse(hasText(assn_type, \"ondo\"), \"ORS 100.405(11)\", \"ORS 94.630(4)\")}, before our association starts a lawsuit or administrative proceeding against an owner, the board must first offer to use a dispute resolution program.\n\n*What the statute requires*\n\n- The offer must name a dispute resolution program available in the county where {assn_name} is located. The program must substantially comply with the state standards adopted under ORS 36.175. Most Oregon counties have a community dispute resolution center that qualifies.\n- The offer must be in writing and hand-delivered or sent by certified mail, return receipt requested, to the owner's address in our association records.\n- The owner has 10 days to accept. If the owner does not accept within that time, the offer is treated as rejected and the board may proceed.\n- Certain matters, such as assessment collection, are excluded. The board should confirm the current exceptions with counsel before relying on one.\n\nThe statute prescribes the delivery method, but it does not supply mandatory wording for the offer. A clear offer names the dispute, identifies the program, states the 10-day response window, and includes contact information for scheduling.\n\n*Good practice before it gets that far*\n\nMost disagreements never need a formal program. Many boards adopt a simple internal procedure that works like this:\n\n- The owner or the board submits a written request describing the issue and the outcome sought.\n- One or two directors, or a designated committee, meet with the owner at no charge, in person or by phone or video.\n- Any agreement reached is written down and signed by both sides.\n\nEither side may decline this informal step. It does not replace the statutory offer described above. It also does not replace the notice and opportunity to be heard that our association must give before cutting off services or facility access under a rule. See ORS 94.630(1)(m) for planned communities and our governing documents generally.\n\nIf informal efforts fail, mediation or arbitration may follow, depending on our governing documents and the parties' agreement.\n\n*Board checklist*\n\n- Adopt a short written dispute resolution policy.\n- Keep a current contact for our county's dispute resolution program.\n- Use a template offer letter and keep certified-mail receipts in the owner's file.\n- Consult counsel before initiating any legal action against an owner.",
             "superseded_record_id": "",
             "recommended_text": "Oregon's common-interest statutes do not require a formal internal dispute resolution (IDR) procedure like those in some other states. They do impose a pre-litigation step on our board. Under {ifThenElse(hasText(assn_type, \"ondo\"), \"ORS 100.405(11)\", \"ORS 94.630(4)\")}, before our association starts a lawsuit or administrative proceeding against an owner, the board must first offer to use a dispute resolution program.\n\n*What the statute requires*\n\n- The offer must name a dispute resolution program available in the county where {assn_name} is located. The program must substantially comply with state standards adopted under ORS 36.175. Most Oregon counties have a qualifying community dispute resolution center.\n- The offer must be in writing and hand-delivered or sent by certified mail, return receipt requested, to the owner's address in our association records.\n- The owner has 10 days to accept. If the owner does not accept, the offer is treated as rejected and the board may proceed.\n- Some matters, such as assessment collection, are excluded. Confirm current exceptions with counsel before relying on one.\n\nThe statute does not mandate wording. A clear offer names the dispute, identifies the program, states the 10-day window, and gives scheduling contact information.\n\n*Good practice before it gets that far*\n\nMost disagreements can be settled informally. A simple internal procedure works like this:\n\n- Either side submits a written request describing the issue and the outcome sought.\n- One or two directors, or a designated committee, meet with the owner at no charge, in person, by phone, or by video.\n- Both sides sign a written record of any agreement reached.\n\nEither side may decline this step. It does not replace the statutory offer. It also does not replace the written notice and opportunity to be heard that our association must give before cutting off assessment-funded utility services or access to recreational and service facilities under a rule. {ifThenElse(hasText(assn_type, \"ondo\"), \"Our governing documents describe that process.\", \"See ORS 94.630(1)(m) and our governing documents.\")}\n\nIf informal efforts fail, mediation or arbitration may follow, depending on our governing documents and the parties' agreement.\n\n*Board checklist*\n\n- Adopt a short written dispute resolution policy.\n- Keep a current contact for our county's dispute resolution program.\n- Use a template offer letter and file certified-mail receipts in the owner's record.\n- Consult counsel before starting legal action against an owner.",
-            "accepted_text": "Oregon's common-interest statutes do not require a formal internal dispute resolution (IDR) procedure like those in some other states. They do impose a pre-litigation step on our board. Under {ifThenElse(hasText(assn_type, \"ondo\"), \"ORS 100.405(11)\", \"ORS 94.630(4)\")}, before our association starts a lawsuit or administrative proceeding against an owner, the board must first offer to use a dispute resolution program.\n\n*What the statute requires*\n\n- The offer must name a dispute resolution program available in the county where {assn_name} is located. The program must substantially comply with state standards adopted under ORS 36.175. Most Oregon counties have a qualifying community dispute resolution center.\n- The offer must be in writing and hand-delivered or sent by certified mail, return receipt requested, to the owner's address in our association records.\n- The owner has 10 days to accept. If the owner does not accept, the offer is treated as rejected and the board may proceed.\n- Some matters, such as assessment collection, are excluded. Confirm current exceptions with counsel before relying on one.\n\nThe statute does not mandate wording. A clear offer names the dispute, identifies the program, states the 10-day window, and gives scheduling contact information.\n\n*Good practice before it gets that far*\n\nMost disagreements can be settled informally. A simple internal procedure works like this:\n\n- Either side submits a written request describing the issue and the outcome sought.\n- One or two directors, or a designated committee, meet with the owner at no charge, in person, by phone, or by video.\n- Both sides sign a written record of any agreement reached.\n\nEither side may decline this step. It does not replace the statutory offer. It also does not replace the written notice and opportunity to be heard that our association must give before cutting off assessment-funded utility services or access to recreational and service facilities under a rule. {ifThenElse(hasText(assn_type, \"ondo\"), \"Our governing documents describe that process.\", \"See ORS 94.630(1)(m) and our governing documents.\")}\n\nIf informal efforts fail, mediation or arbitration may follow, depending on our governing documents and the parties' agreement.\n\n*Board checklist*\n\n- Adopt a short written dispute resolution policy.\n- Keep a current contact for our county's dispute resolution program.\n- Use a template offer letter and file certified-mail receipts in the owner's record.\n- Consult counsel before starting legal action against an owner.",
+            "accepted_text": "Oregon's common-interest statutes do not require a formal internal dispute resolution (IDR) procedure like those in some other states. They do impose a pre-litigation step on our board. Under {ifThenElse(hasText(assn_type, \"ondo\"), \"ORS 100.405(11)\", \"ORS 94.630(4)\")}, before our association starts a lawsuit or administrative proceeding against an owner, the board must first offer to use a dispute resolution program.\n\n# What the statute requires\n\n- The offer must name a dispute resolution program available in the county where {assn_name} is located. The program must substantially comply with state standards adopted under ORS 36.175. Most Oregon counties have a qualifying community dispute resolution center.\n- The offer must be in writing and hand-delivered or sent by certified mail, return receipt requested, to the owner's address in our association records.\n- The owner has 10 days to accept. If the owner does not accept, the offer is treated as rejected and the board may proceed.\n- Some matters, such as assessment collection, are excluded. Confirm current exceptions with counsel before relying on one.\n\nThe statute does not mandate wording. A clear offer names the dispute, identifies the program, states the 10-day window, and gives scheduling contact information.\n\n# Good practice before it gets that far\n\nMost disagreements can be settled informally. A simple internal procedure works like this:\n\n- Either side submits a written request describing the issue and the outcome sought.\n- One or two directors, or a designated committee, meet with the owner at no charge, in person, by phone, or by video.\n- Both sides sign a written record of any agreement reached.\n\nEither side may decline this step. It does not replace the statutory offer. It also does not replace the written notice and opportunity to be heard that our association must give before cutting off assessment-funded utility services or access to recreational and service facilities under a rule. {ifThenElse(hasText(assn_type, \"ondo\"), \"Our governing documents describe that process.\", \"See ORS 94.630(1)(m) and our governing documents.\")}\n\nIf informal efforts fail, mediation or arbitration may follow, depending on our governing documents and the parties' agreement.\n\n# Board checklist\n\n- Adopt a short written dispute resolution policy.\n- Keep a current contact for our county's dispute resolution program.\n- Use a template offer letter and file certified-mail receipts in the owner's record.\n- Consult counsel before starting legal action against an owner.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 350,
                 "must_include": [
@@ -79510,14 +78634,14 @@
             "ai_self_confidence": 0.4,
             "ai_self_confidence_reason": "Only ORS 94.630(1) was supplied, so the pre-litigation offer requirements under ORS 94.630(4) and ORS 100.405(11) rest on general knowledge rather than the excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted_with_edits",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:08:15-07:00",
+            "reviewed_at": "2026-09-25T19:23:15-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -79526,14 +78650,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f79da9bf39ae4960dcc4",
@@ -79604,14 +78733,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpts directly support the cross-reference to ORS chapter 65 and the declaration and bylaws limit, but the good-faith and prudent-person wording of ORS 65.357 comes from general knowledge, not a supplied excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:08:30-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -79620,14 +78749,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_8a9837fca773250cf7cb",
@@ -79702,14 +78836,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The excerpts confirm the ORS 65 conduct-standard cross-references, but the reliance rules come from ORS 65.357 text that was not supplied.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:08:51-07:00",
+            "reviewed_at": "2026-09-25T19:27:16-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -79718,14 +78852,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_596f7555e70f2bcb9b06",
@@ -79800,14 +78939,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpts directly support the governing-provisions statement, but disclosure, abstention, and confidentiality guidance rests on best practice rather than on quoted chapter 65 text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:09:26-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -79816,14 +78955,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_e24aa526f1086fc78312",
@@ -79880,14 +79024,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The ORS 100.417 statements are directly supported by the excerpt, but the risk sources and D&O guidance rest on general best practice, not supplied authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:09:59-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -79896,14 +79040,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_d66c77e5c08a599fbeab",
@@ -79978,14 +79127,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "Excerpts confirm the cross-reference to ORS 65.357 regardless of incorporation, but the three-part standard's wording comes from general knowledge of ORS 65.357, not a supplied excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:10:13-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -80074,14 +79223,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every statutory claim maps directly to the supplied texts of ORS 94.644 and 100.420, and the remaining points are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:10:31-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -80090,14 +79239,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_bf525ab6083e38c32257",
@@ -80199,14 +79353,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Attendance, participation limits, electronic-attendance, and executive-session claims are directly supported by ORS 94.644 and 100.420; comment-period guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:10:44-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -80215,14 +79369,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a755ef200ecafde49806",
@@ -80278,14 +79437,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The supplied excerpt supports only the ORS 94.670 retention point, while the executive session and electronic-attendance claims rely on statutes not excerpted here.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:11:05-07:00",
+            "reviewed_at": "2026-09-25T19:27:43-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -80294,14 +79453,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_6d48dd395a5250da445e",
@@ -80374,14 +79538,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every legal claim tracks the supplied text of ORS 94.644 and 100.420; the added practices are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:11:25-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -80390,14 +79554,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_22d46d36b68a4be321ed",
@@ -80457,14 +79626,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Nearly all legal claims track ORS 94.644 directly, but the governing-documents check and the recording guidance are best practice rather than statutory.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:12:07-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -80473,14 +79642,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_8621d8ef6acdbf700aa7",
@@ -80536,14 +79710,14 @@
             "ai_self_confidence": 0.4,
             "ai_self_confidence_reason": "The supplied excerpt covers only ORS 94.670 record retention, so the reserve-study and maintenance-plan claims under ORS 94.595 and ORS 100.175 rely on general knowledge, not the provided text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:12:31-07:00",
+            "reviewed_at": "2026-09-25T19:26:34-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -80552,14 +79726,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_164d19315a537b7ceeda",
@@ -80629,14 +79808,14 @@
             "ai_self_confidence": 0.78,
             "ai_self_confidence_reason": "Core claims track the supplied excerpts closely, but the excerpts are truncated before the cross-referenced subsections governing reductions and owner approval.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:12:54-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -80645,14 +79824,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_56db421cf4051c6882e5",
@@ -80721,14 +79905,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Legal claims track the supplied excerpts of ORS 94.595 and 100.175 closely, though the referenced limiting subsections were not included.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:13:17-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -80737,14 +79921,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_cc853bddfbcbbcf9fe75",
@@ -80810,14 +79999,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The condominium content is directly supported by the ORS 100.410 and 100.415 excerpts, but the ORS 94 citations for non-condo associations are not in the supplied excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-25T16:13:52-07:00",
+            "reviewed_at": "2026-09-25T19:25:06-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -80826,487 +80015,21 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_42806b99b7450a5eaead",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-09-25T16:14:35-07:00",
-            "jurisdiction": "us/or",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "rules/enforcement_consistency",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/or/rules/enforcement_consistency.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "ORS \u00a7 94.645",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 25,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "30e76e41cff44f69948c68748ca019c22e1bb2f68b964168accb21fa45da3059",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "assessments/regular_assessment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.704",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 26,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "4d84c61fad91e9e3c20fd53636ac1f6c35b497b0d5845ecc73a4681777339db5",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.483",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 27,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "30a0163b047113c7c012b13dd28234e18a4a8f23b708d44bc738e0cbb04e05ea",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "assessments/regular_assessment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.625",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 28,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "fdbbb728f03e16e7fc7ab80af6e3d4e3498cc950347684c69e608c59f84c6cbd",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.625, 94.550, 100.405 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "corp_structure/entity_type"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.405",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 29,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "9b75a793d9ff6272a33a37fdaeada025244da4c70641a778871b60947c144e4f",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.625, 94.550, 100.405 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "corp_structure/entity_type",
-                        "corp_structure/quasi_government"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.770",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 30,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "b021ca0443c96d44fd0ca19c048dda732c9b950d1f357a1bb0d16b2799ee2451",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.770, 94.580, 94.635, 100.122, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "corp_structure/governing_hierarchy"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.122",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 31,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "59652d089c6a5e3d5606895ac9a8e7d7f6afb22bee47f751cc20d88e2ca3ca06",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.770, 94.580, 94.635, 100.122, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "corp_structure/governing_hierarchy"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.480",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 32,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "34551a438202f0d1c5f9df1accf39effd92196546d6ed00b4014728b10081ea1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.670, 100.480, 100.260 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "disclosures/general_disclosures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.647",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 33,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "0a12bb1d6a7b97fe5db771831d52f12bacfbc47975a108ab05609d50404ed6e8",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.660",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 34,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "0c8dd3c3204cce8373ef612036f8acbdea24ef625ccf677f3b053739b508b4f1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.661",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 35,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "d56f51616f52ad9389d0a555f76b9385d4ff80bc799336f569748129cff7067c",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.425",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 36,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "062dbf72a606acae2b7eb180dbede0d7049f4bd47ca3bbd06b6ac5da161bd2c7",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.427",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 37,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "f5e8c6deee3ecbb60fdfddd384f45c971243abb44d45197b6f0e5f0b3a08faad",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.428",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 38,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "cc31024a6faf026dff5658dc6dca7e66aaf07daa021ce587dbc13b45b2c4550e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/ballot_requirements"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.639",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 39,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "9908322f216922f43134b510cbce1be56562ff85d12a4d901e0f62ba20366d7e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.639, 94.640, 100.416, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/candidate_eligibility"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.416",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 40,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "ec6d592cb2ca916a1f0b50f28c55e06e80772aaff9d851261e467ef2672e6c2b",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.639, 94.640, 100.416, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/candidate_eligibility"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.655",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 41,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "d0e5353ec8bc0df200ec4c0cfe8d18a9af6024e5065695db15336a7984a9c76e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.655, 100.408 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/quorum"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.408",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 42,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "2e038e8daa0e3e8fd873148fee7927c62a115488926713229a6c894b942d5aa1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.655, 100.408 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/quorum"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.640",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 43,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "42c6e741beafa4ea4da59c50fe5edec7469bf98a875046a7ad1ee977a1e0f55e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.640, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/standard_of_care"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.417",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 44,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "f3c6756251ceb2599a2494cdd3336df8714a488cd16d8daffc3ae139fa2c39b1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.640, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.644",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 45,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "1f87b1b47ef653350cd9bc6930b0b79362c4b3bf01986a329e463702850693b3",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 100.420 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.420",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 46,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "c9993f1d4bea5ed2b8735de46acdb498103c606fc11cff1c3804fffabc81b68e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 100.420 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/notice_requirement"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.650",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 47,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "c86e59b76614d5d06b2ab483c9e78e60a7f8a6fa5b29909ce85da7ec8460fdd1",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 94.650, 100.420, 100.407 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "election/timeline",
-                        "meetings/member_participation"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.407",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 48,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "e00e12794b8c1bdd48c27252dbaac6e9ec832b363c4a82aa8b675e76051116e7",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 94.650, 100.420, 100.407 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "meetings/member_participation"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 94.595",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 49,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "5c9484b0e2295cdf05077caff8f2b3ec6c25d57de1d20505b9320bd6b5b9b29f",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.595, 100.175 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "reserves/funding_standard",
-                        "reserves/study_requirement"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.175",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 50,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "d5661d44c7db2335988e616171c4383fdf81bcd936b271b1a0e05fef1cc7567d",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.595, 100.175 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "reserves/funding_standard",
-                        "reserves/study_requirement"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.410",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 51,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "81eb096f40779b4aaa55b685e7f29476948a3e6b17c741a37be66c4e47fbeb57",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.630, 94.635, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "rules/amendment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS \u00a7 100.415",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 52,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "7bf3bb80915ce696ee1ffd7cc87501f9058bde28cecd047889cb69f1911b4b2e",
-                    "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.630, 94.635, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
-                    "topic_keys": [
-                        "rules/amendment_procedures"
-                    ]
-                },
-                {
-                    "citation": "ORS 94.580(3)(t)(C)-(D)",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 53,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "60b2651b99f2cba1dc40a5e7508b2ab639ff75ecaf2283fe56aa9dec4a96b0b4",
-                    "notes": "ORS 94.580 (Declaration; recordation; contents), within subsection (3)(t), authorizes a planned community's declaration to include 'The requirement for architectural controls, including but not limited to fencing, landscaping or choice of exterior colors and materials of structures to be placed on the common property or on a lot; and ... The requirement of review of any plans of any structure to be placed on the common property or a lot.' This is the statutory basis under the Oregon Planned Community Act (ORS 94.550-94.783) establishing that architectural approval/review authority derives from provisions the declarant places in the recorded declaration. Verified by retrieving the current codified text on oregon.public.law (OregonLaws, sourced from the official Oregon Legislature ORS site) and cross-checked against the official oregonlegislature.gov ORS chapter 94 page and FindLaw's reproduction of the same section. The statute does not itself create a standing 'architectural review committee'; rather it empowers the declaration to impose architectural control and plan-review requirements, which associations then implement (often via a committee) under the declaration/bylaws. Condominiums are excluded, as they fall under ORS chapter 100 (Oregon Condominium Act), consistent with the topic's scope.",
-                    "topic_keys": [
-                        "architectural/approval_authority"
-                    ]
-                },
-                {
-                    "citation": "ORS 94.670 (Association duty to keep documents and records; deposit of assessments; payment of association expenses; review of financial statement by certified public accountant; examination of records by owner)",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 54,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "018fab083728a4bc23c69d9e853926c4ce7554ed2be5d0181c919f90f7fc6123",
-                    "notes": "Oregon's Planned Community Act (ORS 94.550\u201394.783) has no single dedicated 'resale certificate' statute analogous to condominium law. ORS 94.670 is the operative provision: it obligates the association to retain documents/records and to furnish a written statement of unpaid assessments and other core governing documents to owners (and, by extension, prospective purchasers) within a set number of business days of a written request. Multiple secondary sources note Oregon 'has no single dedicated resale-certificate statute; ORS 94.670 functions as one anchor of the OR planned-community resale-disclosure regime, together with ORS 94.580 (declaration content), ORS 94.595 (reserve study + maintenance plan), and ORS 94.675 (insurance)'. Because the resale-disclosure duty in Oregon is assembled from several cross-referenced sections rather than codified in one comprehensive resale-certificate statute (unlike, e.g., the condominium provisions in ORS chapter 100), ORS 94.670 is reported as the single most directly applicable section, but coverage of the full 'resale disclosure package' concept is only partial under this section alone.",
-                    "topic_keys": [
-                        "disclosures/resale_disclosure",
-                        "meetings/minutes_requirement",
-                        "reserves/disclosures"
-                    ]
-                },
-                {
-                    "citation": "ORS 94.630(4)(a)",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 55,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/archive/2003ors094.pdf",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "1f228cb908d2b92368071382f82d39874e2253d85b1d93054cb07ee56971fcda",
-                    "notes": "ORS 94.630(4)(a) requires that, before initiating litigation or an administrative proceeding in which the association and an owner have an adversarial relationship, the party intending to initiate the action must first offer to use a county dispute resolution program that substantially complies with ORS 36.175 standards. Subsection (4)(e) exempts irreparable-harm situations and most assessment-collection actions (other than fines), and subsection (4)(b) provides the offer requirement is not grounds to set aside a resulting judgment if omitted. This is the applicable pre-litigation ADR provision of the Oregon Planned Community Act (ORS 94.550-94.783), distinct from the condominium analog at ORS chapter 100.",
-                    "topic_keys": [
-                        "enforcement/adrs"
-                    ]
-                },
-                {
-                    "citation": "ORS 94.630(1) (Powers of association) \u2014 Oregon Planned Community Act",
-                    "consulted_at": "2026-09-25T16:13:17-07:00",
-                    "source_index": 56,
-                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "16c41c7984f4c9b972432d7468c8f8c58a43331ed2043777bb09e82fd7268941",
-                    "notes": "ORS 94.630(1) authorizes a homeowners association in a planned community to 'levy reasonable fines for violations of the declaration, bylaws, rules and regulations of the association' only 'after giving written notice and an opportunity to be heard,' and requires that the fine be based on a schedule contained in the declaration/bylaws (or an amendment) that has been delivered or mailed to each lot. The statute establishes the core due-process requirement (notice + hearing opportunity) but, unlike some other states' statutes, does not itself specify a minimum number of days' notice, required contents of the notice (e.g., statement of the alleged violation and provision violated), a requirement of a written decision, or an explicit right to attend and present a defense \u2014 those particulars are left to the association's declaration/bylaws. Condominiums are excluded, being governed separately under ORS chapter 100 (e.g., ORS 100.023), consistent with the topic's scope. The provision is codified in the current ORS and was last amended by session laws through 2021 (see statutory history note), but the version retrieved reflects the currently codified text.",
-                    "topic_keys": [
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs"
-                    ]
                 }
             ],
-            "previous_text": "Uneven enforcement can be worse than no rule at all. It supports an owner's claim that we singled them out, it weakens the rules we do enforce, and an owner facing enforcement may argue that our past tolerance or unequal treatment should excuse the violation.\n\nOur authority to adopt and amend rules comes from {ifThenElse(hasText(assn_type, \"ondo\"), \"ORS 100.405 and our \", ifThenElse(hasText(assn_type, \"ooperative\"), \"our \", \"ORS 94.630 and our \"))}{docs_abbrev}. That authority is subject to our declaration and bylaws. A rule adopted outside the procedure those documents require, or never distributed to owners, is a weak basis for enforcement.\n\nConsistency does not mean identical outcomes. It means comparable violations get comparable responses, and any difference has a reason we can state and have recorded. Common reasons include:\n\n- a first offense versus a fifth\n- an owner who fixed the problem immediately versus one who ignored notices\n- a safety hazard versus a cosmetic issue\n\nWatch for the recurring failure modes. Each of these invites a claim of arbitrary or selective enforcement:\n\n- enforcing against a member who criticized the board\n- abruptly enforcing a long-tolerated violation without announcing the change in practice\n- going easy on directors or their neighbors\n- relying on a rule that was never properly adopted or distributed\n\nPractical safeguards:\n\n- Keep a violation log so patterns are visible.\n- Use the same notice and hearing process every time.\n- Before reviving a dormant rule, announce the change and allow a reasonable cure period.\n- Periodically review enforcement decisions as a board for uniformity, and document the reasons for any differences.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"\", ifThenElse(hasText(assn_type, \"ooperative\"), \"\", \"Oregon law also requires that rules allowing us to cut off assessment-funded utility services or access to recreational and service facilities provide written notice and an opportunity to be heard before any owner's rights are terminated (ORS 94.630(1)(m)). \"))}Check our {docs_abbrev} for any additional uniform-enforcement, notice, or hearing requirements, and consult our attorney before escalating a contested enforcement matter.",
-            "canonical_text": "Uneven enforcement can be worse than no rule at all. It supports an owner's claim that we singled them out, it weakens the rules we do enforce, and an owner facing enforcement may argue that our past tolerance or unequal treatment should excuse the violation.\n\nOur authority to adopt and amend rules comes from {ifThenElse(hasText(assn_type, \"ondo\"), \"ORS 100.405 and our \", ifThenElse(hasText(assn_type, \"ooperative\"), \"our \", \"ORS 94.630 and our \"))}{docs_abbrev}. That authority is subject to our declaration and bylaws. A rule adopted outside the procedure those documents require, or never distributed to owners, is a weak basis for enforcement.\n\nConsistency does not mean identical outcomes. It means comparable violations get comparable responses, and any difference has a reason we can state and have recorded. Common reasons include:\n\n- a first offense versus a fifth\n- an owner who fixed the problem immediately versus one who ignored notices\n- a safety hazard versus a cosmetic issue\n\nWatch for the recurring failure modes. Each of these invites a claim of arbitrary or selective enforcement:\n\n- enforcing against a member who criticized the board\n- abruptly enforcing a long-tolerated violation without announcing the change in practice\n- going easy on directors or their neighbors\n- relying on a rule that was never properly adopted or distributed\n\nPractical safeguards:\n\n- Keep a violation log so patterns are visible.\n- Use the same notice and hearing process every time.\n- Before reviving a dormant rule, announce the change and allow a reasonable cure period.\n- Periodically review enforcement decisions as a board for uniformity, and document the reasons for any differences.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"\", ifThenElse(hasText(assn_type, \"ooperative\"), \"\", \"Oregon law also requires that rules allowing us to cut off assessment-funded utility services or access to recreational and service facilities provide written notice and an opportunity to be heard before any owner's rights are terminated (ORS 94.630(1)(m)). \"))}Check our {docs_abbrev} for any additional uniform-enforcement, notice, or hearing requirements, and consult our attorney before escalating a contested enforcement matter.",
-            "superseded_record_id": "",
-            "recommended_text": "Uneven enforcement can be worse than no rule at all. It supports an owner's claim that we singled them out, it weakens the rules we do enforce, and an owner facing enforcement may argue that our past tolerance or unequal treatment should excuse the violation.\n\nOur authority to adopt and amend rules comes from {ifThenElse(hasText(assn_type, \"ondo\"), \"ORS 100.405(4) and our \", ifThenElse(hasText(assn_type, \"ooperative\"), \"our \", \"ORS 94.630(1) and our \"))}{docs_abbrev}. That authority is subject to our {ifThenElse(hasText(assn_type, \"ooperative\"), \"governing documents\", \"declaration and bylaws\")}. A rule adopted outside the procedure those documents require, or never distributed to owners, is a weak basis for enforcement.\n\nConsistency does not mean identical outcomes. It means comparable violations get comparable responses, and any difference has a reason we can state and have recorded. Common reasons include:\n\n- a first offense versus a fifth\n- an owner who fixed the problem immediately versus one who ignored notices\n- a safety hazard versus a cosmetic issue\n\nWatch for these common failures. Each invites a claim of arbitrary or selective enforcement:\n\n- enforcing against a member who criticized the board\n- abruptly enforcing a long-tolerated violation without announcing the change in practice\n- going easy on directors or their neighbors\n- relying on a rule that was never properly adopted or distributed\n\nPractical safeguards:\n\n- Keep a violation log so patterns are visible.\n- Use the same notice and hearing process every time.\n- Before reviving a dormant rule, announce the change and allow a reasonable cure period.\n- Periodically review enforcement decisions as a board for uniformity, and document the reasons for any differences.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"ORS 100.417 holds our directors to the director-conduct standards of ORS 65.357 and related sections, whether or not we are incorporated. Under ORS 100.420, any action considered in executive session takes effect only after the board votes on it in an open meeting and records it in the minutes. Rule enforcement is not a listed executive-session topic, so we should expect to decide enforcement matters in open session, except when consulting legal counsel. \", ifThenElse(hasText(assn_type, \"ooperative\"), \"\", \"ORS 94.640 holds our directors to the director-conduct standards of ORS 65.357 and related sections, whether or not we are incorporated. Under ORS 94.644, any action considered in executive session takes effect only after the board votes on it in an open meeting and records it in the minutes. Rule enforcement is not a listed executive-session topic, so we should expect to decide enforcement matters in open session, except when consulting legal counsel.\n\nOregon law also requires that any fine we levy be based on a schedule in our declaration or bylaws (or an amendment to either), or on an association or board resolution, that has been delivered or mailed to each lot (ORS 94.630(1)(n)). Rules allowing us to cut off assessment-funded utility services or access to recreational and service facilities must provide written notice and an opportunity to be heard before any owner's rights are terminated (ORS 94.630(1)(m)). \"))}Check our {docs_abbrev} for any additional uniform-enforcement, notice, or hearing requirements, and consult our attorney before escalating a contested enforcement matter.",
-            "accepted_text": "Uneven enforcement can be worse than no rule at all. It supports an owner's claim that we singled them out, it weakens the rules we do enforce, and an owner facing enforcement may argue that our past tolerance or unequal treatment should excuse the violation.\n\nOur authority to adopt and amend rules comes from {ifThenElse(hasText(assn_type, \"ondo\"), \"ORS 100.405(4) and our \", ifThenElse(hasText(assn_type, \"ooperative\"), \"our \", \"ORS 94.630(1) and our \"))}{docs_abbrev}. That authority is subject to our {ifThenElse(hasText(assn_type, \"ooperative\"), \"governing documents\", \"declaration and bylaws\")}. A rule adopted outside the procedure those documents require, or never distributed to owners, is a weak basis for enforcement.\n\nConsistency does not mean identical outcomes. It means comparable violations get comparable responses, and any difference has a reason we can state and have recorded. Common reasons include:\n\n- a first offense versus a fifth\n- an owner who fixed the problem immediately versus one who ignored notices\n- a safety hazard versus a cosmetic issue\n\nWatch for these common failures. Each invites a claim of arbitrary or selective enforcement:\n\n- enforcing against a member who criticized the board\n- abruptly enforcing a long-tolerated violation without announcing the change in practice\n- going easy on directors or their neighbors\n- relying on a rule that was never properly adopted or distributed\n\nPractical safeguards:\n\n- Keep a violation log so patterns are visible.\n- Use the same notice and hearing process every time.\n- Before reviving a dormant rule, announce the change and allow a reasonable cure period.\n- Periodically review enforcement decisions as a board for uniformity, and document the reasons for any differences.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"ORS 100.417 holds our directors to the director-conduct standards of ORS 65.357 and related sections, whether or not we are incorporated. Under ORS 100.420, any action considered in executive session takes effect only after the board votes on it in an open meeting and records it in the minutes. Rule enforcement is not a listed executive-session topic, so we should expect to decide enforcement matters in open session, except when consulting legal counsel. \", ifThenElse(hasText(assn_type, \"ooperative\"), \"\", \"ORS 94.640 holds our directors to the director-conduct standards of ORS 65.357 and related sections, whether or not we are incorporated. Under ORS 94.644, any action considered in executive session takes effect only after the board votes on it in an open meeting and records it in the minutes. Rule enforcement is not a listed executive-session topic, so we should expect to decide enforcement matters in open session, except when consulting legal counsel.\n\nOregon law also requires that any fine we levy be based on a schedule in our declaration or bylaws (or an amendment to either), or on an association or board resolution, that has been delivered or mailed to each lot (ORS 94.630(1)(n)). Rules allowing us to cut off assessment-funded utility services or access to recreational and service facilities must provide written notice and an opportunity to be heard before any owner's rights are terminated (ORS 94.630(1)(m)). \"))}Check our {docs_abbrev} for any additional uniform-enforcement, notice, or hearing requirements, and consult our attorney before escalating a contested enforcement matter.",
-            "adaptive_topic_parameters": {
-                "search_terms_reference": [
-                    "enforced uniformly against all members",
-                    "reasonable and not arbitrary",
-                    "applied in good faith",
-                    "waiver of enforcement",
-                    "discriminatory application of rules",
-                    "similarly situated members",
-                    "failure to enforce does not waive",
-                    "uniform enforcement",
-                    "selective enforcement",
-                    "arbitrary and capricious"
-                ],
-                "topic_description_reference": "Requirement for uniform, non-arbitrary, non-capricious enforcement"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.72,
-            "ai_self_confidence": 0.72,
-            "ai_self_confidence_reason": "The excerpts support the rulemaking, director-conduct, executive-session, and utility/facility claims, but the fine-schedule subsection letter comes from a garbled excerpt.",
-            "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
+            "applied_at": "2026-09-25T19:33:30-07:00",
+            "applied_by": {
                 "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-09-25T16:14:35-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
-    "updated_at": "2026-09-25T16:14:35-07:00",
+    "updated_at": "2026-09-25T19:19:51-07:00",
     "sources_fingerprint": "7a991f44203f9d30b41886b44530db7ccba6b69921a9d3f364aad8747ea61996"
 }

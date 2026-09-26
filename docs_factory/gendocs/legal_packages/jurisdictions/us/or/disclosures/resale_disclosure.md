@@ -1,10 +1,17 @@
-When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A typical package includes our declaration, bylaws, and rules; the current budget and financial statements; reserve information; an insurance summary; the regular assessment and any approved increase not yet effective; any special assessment; unpaid amounts and open violations on that {dwelling_type}; and disclosure of pending litigation.
+When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A typical package includes:
 
-{ifThen(hasText(lowerCase(assn_type), "condo"), "Initial sales work differently. ORS 100.725 requires the developer, not our association, to give the purchaser the declaration, bylaws, and amendments before the sales agreement is signed. The developer must also get a signed receipt. Owner resales still rely on our records, so the practices below apply. ")}
+- Our declaration, bylaws, and rules
+- The current budget and financial statements
+- Reserve information
+- An insurance summary
+- The regular assessment and any approved increase not yet in effect
+- Any special assessment
+- Unpaid amounts and open violations on that {dwelling_type}
+- Disclosure of pending litigation
 
-Oregon law requires us to keep our records within the state for at least the retention periods in ORS 65.771 or other applicable law. The requirement appears in {ifThenElse(hasText(lowerCase(assn_type), "condo"), "ORS 100.480", "ORS 94.670")}. That same statute also gives owners the right to examine our records. A well-kept archive is what makes a fast, accurate resale response possible.
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "Oregon's condominium statutes set our record-keeping and owner-inspection duties. Have counsel confirm the retention periods and access rules that apply to us.", ifThenElse(hasText(lowerCase(assn_type), "cooperative"), "Our governing documents and applicable Oregon law set our record-keeping and owner-inspection duties. Have counsel confirm the retention periods and access rules that apply to us.", "ORS 94.670 requires us to keep our records within Oregon for at least the retention period set in ORS 65.771 or other applicable law, subject to limited exceptions in the statute. This includes the documents, information, and records delivered to us under ORS 94.616. The same statute also gives owners the right to examine our records."))} A well-kept archive is what makes a fast, accurate resale response possible.
 
-Treat every resale request as time-sensitive rather than as routine correspondence. Statutes and our own documents may set response deadlines, required contents, and fee limits. Missing a deadline can derail a closing and expose us to liability.
+Treat every resale request as time-sensitive rather than as routine correspondence. Statutes and our own documents may set response deadlines, required contents, and fee limits. As a matter of good practice, assume that a late response can derail a closing and create problems for us.
 
 Accuracy is the other half. A resale package that contradicts our annual budget or reserve report is difficult to defend once a buyer has relied on it. Verify the assessment balance and violation entries against current records before every release.
 

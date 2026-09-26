@@ -1,7 +1,7 @@
-Due diligence is the work that happens before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives. Under {ifThenElse(hasText(assn_type, "ondo"), "ORS 100.417", "ORS 94.640")}, our directors and officers are governed by the conduct standards in ORS 65.357 and related sections of Oregon's nonprofit corporation law, whether or not we are incorporated.
+Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives. Under {ifThenElse(hasText(assn_type, "ondo"), "ORS 100.417", "ORS 94.640")}, our directors and officers are held to the conduct standards of Oregon's nonprofit corporation law (ORS 65.357, 65.361, 65.367, 65.369 and 65.377), whether or not we are incorporated.
 
-Scale the effort to the stakes. A roof replacement, insurance placement, or defect claim calls for a written scope, competitive proposals, and, where the subject is technical or legal, an opinion from someone qualified to give it.
+Scale the effort to the stakes. A roof replacement, insurance placement, or defect claim calls for a written scope, competitive proposals, and, for technical or legal questions, a qualified opinion.
 
-We may rely in good faith on our manager, accountant, engineer, reserve analyst, or counsel within their competence. Reliance fails when we have reason to doubt their work or never framed a clear question.
+We may rely in good faith on our manager, accountant, engineer, reserve analyst, or counsel within their competence. That reliance is not protected if we know something that makes it unwarranted. Reliance is also only as good as the question we asked.
 
-Record in the minutes the information before the board, the alternatives weighed, and the reason for the choice. Also check our governing documents for any bidding requirements.
+Confirm that our declaration and bylaws impose no limits, such as bidding requirements. Then record in the minutes the information considered, the alternatives weighed, and the reasons for the choice.
