@@ -5300,11 +5300,13 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'nonexistent_sections'   => is_array($s['nonexistent_sections'] ?? null) ? $s['nonexistent_sections'] : [],
                     // Whether this bundled citation was already split or tried, so a paid split is never repeated.
                     'split_checked'          => is_array($s['split_checked'] ?? null) ? $s['split_checked'] : [],
+                    // A repair whose replacements shared the fault, so it is not offered again.
+                    'repair_checked'         => is_array($s['repair_checked'] ?? null) ? $s['repair_checked'] : [],
                     // Always derived: a stored value goes stale whenever any path rewrites the URL.
                     'authority_tier'         => sourceAuthorityTierForUrl((string)($s['url'] ?? '')),
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'split_checked' => [], 'authority_tier' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'split_checked' => [], 'repair_checked' => [], 'authority_tier' => ''];
         }, $data['sources']);
     }
 
@@ -13355,6 +13357,15 @@ switch ($action) {
             }
             $purged = sourceSplitPurgeReplacedOriginals($jKey, $layer, true);
             $retiredTopics = retireUnsupportedTopicFiles($jKey, $layer, true);
+            // The same section on the same page, recorded more than once (us/va § 55.1-1819 three times
+            // from a bulk import). Subsections and rejected sources are already kept apart.
+            $merged = ['groups_merged' => 0, 'records_removed' => 0];
+            if (!empty(sourceDuplicateConsolidationPlan($jKey, $layer)['duplicate_groups'])) {
+                $merged = applySourceDuplicateConsolidation($jKey, $layer);
+                if (!empty($merged['ok']) && !empty($merged['records_removed'])) {
+                    appendAuditLog('sourceDuplicatesAutoMerged', ['jurisdiction' => $jKey, 'layer' => $layer, 'groups' => (int)$merged['groups_merged'], 'removed' => (int)$merged['records_removed']]);
+                }
+            }
             $report = sourceIntegrityGroupedReport($jKey, $layer);
 
             jsonExit(array_merge([
@@ -13367,6 +13378,7 @@ switch ($action) {
                 'auto_restored' => $settled['restored'],
                 'auto_purged' => $purged,
                 'auto_retired_topics' => $retiredTopics,
+                'auto_merged' => (int)($merged['records_removed'] ?? 0),
                 // A repair searches once per governing act, so this is what turns a count of
                 // subjects into the number of searches the operator is about to pay for.
                 'search_passes' => count(discoveryRegimePasses($jKey)),

@@ -5835,8 +5835,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'title="Tick this source for bulk deletion." onchange="_srcUpdateBulkState(\'' + jKey + '\')">' +
                     '<div class="d-flex align-items-center lp-source-toggle" style="gap:8px;flex:1;cursor:pointer" title="Show or hide this source\'s verification results." onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">' +
                     '<i class="fa source-caret fa-caret-right"></i>' +
-                    '<strong>' + escapeHtml(s.citation) + '</strong>' +
-                    (_srcSectionTitle(s) ? '<span class="text-muted" style="font-weight:normal"> \u2014 ' + escapeHtml(_srcSectionTitle(s)) + '</span>' : '') +
+                    '<strong>' + escapeHtml(s.citation) + (_srcSectionTitle(s) ? ' \u2014 ' + escapeHtml(_srcSectionTitle(s)) : '') + '</strong>' +
                     _srcRejectedBadgeHtml(s) +
                     '</div>' +
                     '</div>' +
@@ -8504,9 +8503,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const restored = (result && result.auto_restored) || [];
             const purged = (result && result.auto_purged) || [];
             const retiredTopics = (result && result.auto_retired_topics) || [];
-            if (!rejected.length && !restored.length && !purged.length && !retiredTopics.length) return '';
+            const mergedCount = Number((result && result.auto_merged) || 0);
+            if (!rejected.length && !restored.length && !purged.length && !retiredTopics.length && !mergedCount) return '';
 
             let html = '';
+            if (mergedCount) {
+                html += '<div class="mt-2 mb-1 text-muted"><span class="badge badge-secondary">Merged</span> ' +
+                    mergedCount + ' duplicate record(s) folded into the record for the same section on the same page. Their subjects, wording and notes were kept on that record.</div>';
+            }
             if (retiredTopics.length) {
                 html += '<div class="mt-2 mb-1 text-muted"><span class="badge badge-secondary">General guidance</span> ' +
                     retiredTopics.length + ' subject(s) lost their last source here, so this state\'s own text for them was taken out of use (kept in an archive) and the general guidance now applies: ' +
@@ -9233,14 +9237,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     layer
                 });
                 state.integrityResult = r || null;
-                if (pane) pane.innerHTML = _srcIntegrityHtml(state.integrityResult, jKey, safeId);
+                // The check can settle, restore, clean up or merge records on the server. The page saves by
+                // sending its whole list back, so a stale copy here could quietly undo those changes.
+                const removed = Number((r && r.auto_merged) || 0) + ((r && r.auto_purged) || []).length;
+                const changed = removed > 0 || ((r && r.auto_rejected) || []).length > 0 || ((r && r.auto_restored) || []).length > 0;
+                if (removed > 0) {
+                    state.sessionVerifiedSources = {};
+                    state.sessionVerifiedSourceModes = {};
+                }
+                if (changed) {
+                    await _loadJurisdictionSources(jKey);
+                } else if (pane) {
+                    pane.innerHTML = _srcIntegrityHtml(state.integrityResult, jKey, safeId);
+                }
             } catch (e) {
                 if (pane) pane.innerHTML = '<div class="mt-2 text-danger" style="font-size:0.85em">The check could not be completed: ' + escapeHtml(String((e && e.message) || e)) + '</div>';
             } finally {
                 state.integrityRunning = false;
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fa fa-clipboard-list"></i> Check saved sources for problems';
+                // Looked up again: a reload above redraws the panel, replacing the button captured earlier.
+                const liveBtn = document.getElementById('integrity-check-' + safeId);
+                if (liveBtn) {
+                    liveBtn.disabled = false;
+                    liveBtn.innerHTML = '<i class="fa fa-clipboard-list"></i> Check saved sources for problems';
                 }
                 // Without this, the Review Status table's Health pill for this jurisdiction
                 // keeps showing whatever it said before this check ran, since that table is a

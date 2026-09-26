@@ -678,6 +678,34 @@
                             }
                         }
                     ]
+                },
+                {
+                    "key": "resale_disclosure",
+                    "label": "Virginia Resale Disclosure Act",
+                    "citation_prefix": "Va. Code 55.1-2307 et seq.",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": "55.1-2307",
+                                "max": "55.1-2316"
+                            }
+                        ]
+                    },
+                    "applies_when": "Applies when a lot or unit in a property owners', condominium or cooperative association is resold.",
+                    "evidence": [
+                        {
+                            "claim": "Virginia Resale Disclosure Act",
+                            "authority": "Va. Code § 55.1-2307",
+                            "url": "https://law.lis.virginia.gov/vacode/55.1-2307/",
+                            "quote": "\"Association\" means an association created pursuant to the Property Owners' Association Act (§ 55.1-1800 et seq.), the Virginia Condominium Act (§ 55.1-1900 et seq.), or the Virginia Real Estate Cooperative Act (§ 55.1-2100 et seq.)",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "added on request 2026-09-26; quote confirmed on the page",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
             "notes": "PRIORITY FOR REVIEW. All Virginia acts share title 55.1, so chapter-level inference collapses them and the measured 6% multi-regime figure is an artefact. Virginia is almost certainly more ambiguous than the stored data suggests. This is the jurisdiction section_prefixes matching exists for.",

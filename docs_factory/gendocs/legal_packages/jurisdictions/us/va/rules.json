@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 Virginia",
     "version": "0.2",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-26T12:15:22-07:00",
+    "last_verified": "2026-09-26T14:36:36-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1805, 55.1-1819, 55.1-1959",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1805/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-26T11:36:02-07:00",
-            "last_change_check": "2026-09-26T11:36:02-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -25,13 +25,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:41-07:00",
+            "link_checked_at": "2026-09-26T14:50:00-07:00",
             "link_content_hash": "f110dd1bacff88184a14eaeba983cbbe9eca36056477568e3962be8d5647b16f",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/55.1-1805/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:41-07:00"
+                    "checked_at": "2026-09-26T14:50:01-07:00"
                 },
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
                     "status": "heading_only",
@@ -58,13 +58,14 @@
                 "at": "2026-09-26T10:32:03-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1819, 55.1-1959, 55.1-1965",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1819/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-26T11:36:02-07:00",
-            "last_change_check": "2026-09-26T11:36:02-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -79,13 +80,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:41-07:00",
+            "link_checked_at": "2026-09-26T14:50:01-07:00",
             "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/55.1-1819/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:42-07:00"
+                    "checked_at": "2026-09-26T14:50:01-07:00"
                 },
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
                     "status": "heading_only",
@@ -112,13 +113,14 @@
                 "at": "2026-09-26T10:32:17-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1815, 55.1-1816, 55.1-1941",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1815/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-26T11:36:02-07:00",
-            "last_change_check": "2026-09-26T11:36:02-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -138,13 +140,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:42-07:00",
+            "link_checked_at": "2026-09-26T14:50:01-07:00",
             "link_content_hash": "fab291a08100e08fffd8ddb9e68d4ef0be57aa24306faf023a3f2e8adcb7b96b",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/55.1-1815/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:43-07:00"
+                    "checked_at": "2026-09-26T14:50:02-07:00"
                 },
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
                     "status": "heading_only",
@@ -172,13 +174,14 @@
                 "outcome": "no_relevant_section",
                 "had_builder": true
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1820, 55.1-1999, 55.1-1965",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1820/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-26T11:36:02-07:00",
-            "last_change_check": "2026-09-26T11:36:02-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -192,13 +195,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:43-07:00",
+            "link_checked_at": "2026-09-26T14:50:02-07:00",
             "link_content_hash": "343f0d8d7739a79c3e10f0197a52e3a3bf1f1d3e3bb0d825d6f20db2b0034809",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/55.1-1820/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:43-07:00"
+                    "checked_at": "2026-09-26T14:50:03-07:00"
                 },
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
                     "status": "heading_only",
@@ -225,13 +228,14 @@
                 "at": "2026-09-26T10:32:29-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1816, 55.1-1817, 55.1-1942",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1816/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-26T11:36:02-07:00",
-            "last_change_check": "2026-09-26T11:36:02-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -253,13 +257,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:43-07:00",
+            "link_checked_at": "2026-09-26T14:50:03-07:00",
             "link_content_hash": "6e24b1478b14490436bc175bac4d4701d39d33d143a7c21edc379210d673d523",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/55.1-1816/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:44-07:00"
+                    "checked_at": "2026-09-26T14:50:04-07:00"
                 },
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
                     "status": "heading_only",
@@ -287,13 +291,14 @@
                 "outcome": "split",
                 "had_builder": true
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1819, 55.1-1959, 55.1-1821",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1819/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-26T11:36:02-07:00",
-            "last_change_check": "2026-09-26T11:36:02-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -309,13 +314,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:44-07:00",
+            "link_checked_at": "2026-09-26T14:50:04-07:00",
             "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/55.1-1819/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:44-07:00"
+                    "checked_at": "2026-09-26T14:50:04-07:00"
                 },
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
                     "status": "heading_only",
@@ -342,13 +347,14 @@
                 "at": "2026-09-26T10:32:42-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1826, 55.1-1965",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1826/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-26T11:36:02-07:00",
-            "last_change_check": "2026-09-26T11:36:02-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -363,13 +369,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:45-07:00",
+            "link_checked_at": "2026-09-26T14:50:05-07:00",
             "link_content_hash": "b5798a1eb221fb5e6c6330f1805819d4a30ae1e707d36dc27cec1858556990a2",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/55.1-1826/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:45-07:00"
+                    "checked_at": "2026-09-26T14:50:05-07:00"
                 },
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
                     "status": "heading_only",
@@ -396,13 +402,14 @@
                 "at": "2026-09-26T10:32:58-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7\u00a7 55.1-1819, 55.1-1821, 55.1-1959",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1819/ | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -416,13 +423,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:45-07:00",
+            "link_checked_at": "2026-09-26T14:50:05-07:00",
             "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/55.1-1819/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:46-07:00"
+                    "checked_at": "2026-09-26T14:50:06-07:00"
                 },
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
                     "status": "heading_only",
@@ -449,13 +456,14 @@
                 "at": "2026-09-26T10:33:03-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1805 (Property Owners' Association Act \u2014 Association charges; assessments)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1805/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Virginia's Property Owners' Association Act governs authority to levy assessments, their purposes, and related notice/collection procedures; see also \u00a7 55.1-1816 on annual meetings/budget notice and \u00a7 55.1-1957 for condominiums under the Condominium Act.",
@@ -468,13 +476,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:46-07:00",
+            "link_checked_at": "2026-09-26T14:50:06-07:00",
             "link_content_hash": "f110dd1bacff88184a14eaeba983cbbe9eca36056477568e3962be8d5647b16f",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1805/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:47-07:00"
+                    "checked_at": "2026-09-26T14:50:07-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -492,13 +500,14 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code Ann. \u00a7 55.1-1817 (Property Owners' Association Act \u2014 Authority to levy assessments); see also Va. Code Ann. \u00a7 55.1-1955 (Virginia Condominium Act \u2014 common expense assessments)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1817/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Virginia POA Act provision governing an association's authority to levy and collect regular annual assessments and the procedures/limits set by the declaration; condominium counterpart addresses budget and common expense assessments.",
@@ -512,13 +521,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:47-07:00",
-            "link_content_hash": "b306d05d9abede64e299dffa7d28bd7e32f1cb28e0b598738dcf36042bf32d0d",
+            "link_checked_at": "2026-09-26T14:50:07-07:00",
+            "link_content_hash": "c45afc7840c7cb1097a449ad218d79137677e40e5c8b10df8c524b2690489c14",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1817/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:47-07:00"
+                    "checked_at": "2026-09-26T14:50:07-07:00"
                 }
             },
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Va. Code Ann \u00a7 55.1-1817 (its own text does not address assessments/regular_assessment_procedures, election/quorum); Va. Code Ann \u00a7 55.1-1955 (no page could be found that displays it). No cited section addresses assessments/regular_assessment_procedures, election/quorum, so general guidance is used there until a better source is found.",
@@ -540,13 +549,14 @@
                 "at": "2026-09-26T10:33:08-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code Ann. \u00a7\u00a7 55.1-1800 et seq. (Property Owners' Association Act), incl. \u00a7 55.1-1815 (association organized as nonstock corporation or unincorporated association) and \u00a7 55.1-1830 (board of directors' powers, meetings, and records)",
             "url": "https://law.lis.virginia.gov/vacodefull/title55.1/chapter18/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Virginia's POA Act governs associations' dual nature: they are typically Virginia nonstock corporations under Title 13.1 Chapter 10 while exercising quasi-governmental powers (rulemaking, assessments, enforcement) subject to statutory due-process, open-meeting, and records requirements; Condominium Act (\u00a7\u00a7 55.1-1900 et seq.) applies to condominiums.",
@@ -559,13 +569,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:47-07:00",
+            "link_checked_at": "2026-09-26T14:50:08-07:00",
             "link_content_hash": "b5f43f69f989dcde1bbdbc0897aebd25a8f0635eebc44e488ec0a9054c2d58c4",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacodefull/title55.1/chapter18/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:48-07:00"
+                    "checked_at": "2026-09-26T14:50:08-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -583,13 +593,14 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code Ann. \u00a7 55.1-1835 (Property Owners' Association Act \u2014 books and records; annual report and disclosure requirements); see also Va. Code Ann. \u00a7 55.1-1980 (Virginia Condominium Act \u2014 books and records)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1835/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Virginia POA Act governs association record-keeping, member inspection rights and timelines for producing requested records, plus annual report filing with the Common Interest Community Board; condominium equivalent at \u00a7 55.1-1980. Resale certificate disclosures are addressed separately in \u00a7\u00a7 55.1-1808 et seq.",
@@ -602,13 +613,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:48-07:00",
+            "link_checked_at": "2026-09-26T14:50:08-07:00",
             "link_content_hash": "1565db0371cd493f49c0f7a3f9d895eab0eeb43df08b139b7ec8f3e65ce5245a",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1835/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:49-07:00"
+                    "checked_at": "2026-09-26T14:50:09-07:00"
                 }
             },
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Va. Code Ann \u00a7 55.1-1835. Not carried over: Va. Code Ann \u00a7 55.1-1980 (no page could be found that displays it).",
@@ -630,17 +641,19 @@
                 "at": "2026-09-26T10:33:11-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1819 (Virginia Property Owners' Association Act \u2014 Compliance with declaration; charges for violations)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Governs POA rule enforcement: requires written notice of the violation, an opportunity to correct where applicable, and a hearing before the board before charges/fines may be assessed, and caps the amount of such charges. Condominium associations are governed by the parallel enforcement provisions of the Virginia Condominium Act (Va. Code tit. 55.1, ch. 19), which should be checked for condominium clients.",
             "topic_keys": [
+                "architectural/appeal_rights",
                 "enforcement/due_process",
                 "enforcement/fine_schedule"
             ],
@@ -650,13 +663,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:49-07:00",
+            "link_checked_at": "2026-09-26T14:50:09-07:00",
             "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:49-07:00"
+                    "checked_at": "2026-09-26T14:50:10-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -666,9 +679,15 @@
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
+            "consolidated_citations": [
+                "Va. Code \u00a7 55.1-1819 (Virginia Property Owners' Association Act \u2014 Compliance with declaration; charges for violations)",
+                "Va. Code Ann. \u00a7 55.1-1819 (Property Owners' Association Act \u2014 Association charges; architectural review; hearing before the board)"
+            ],
+            "consolidated_notes": [
+                "Governs POA rule enforcement: requires written notice of the violation, an opportunity to correct where applicable, and a hearing before the board before charges/fines may be assessed, and caps the amount of such charges. Condominium associations are governed by the parallel enforcement provisions of the Virginia Condominium Act (Va. Code tit. 55.1, ch. 19), which should be checked for condominium clients.",
+                "Virginia POAA requires that an owner whose architectural application or other request is denied by a committee be given notice and an opportunity for a hearing/appeal before the board of directors; related complaint procedures appear in \u00a7 55.1-1833 and 18 VAC 48-70."
+            ],
+            "consolidated_at": "2026-09-26T14:51:11-07:00",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
             "citation_corrections": [],
@@ -678,13 +697,14 @@
                 "at": "2026-09-26T10:33:17-07:00",
                 "outcome": "all_subjects_confirmed"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 54.1-2354.4 (association complaint procedure); see also Va. Code \u00a7 55.1-1819 (POA hearing before charges/suspension) and \u00a7 55.1-1959 (condominium hearing)",
             "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter23.3/section54.1-2354.4/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "\u00a7 54.1-2354.4 requires every Virginia common interest community association to establish a written complaint procedure meeting Common Interest Community Board regulations (18 VAC 48-70), with notice of the right to file a Determination request with the CIC Ombudsman; the cited POA and condominium sections govern notice-and-hearing due process before assessing charges or suspending rights.",
@@ -697,13 +717,13 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:49-07:00",
+            "link_checked_at": "2026-09-26T14:50:10-07:00",
             "link_content_hash": "5da10e91706b9d07908787066a5d3b183f9606fac7cf6ca2349b8bd1667f2a7b",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/title54.1/chapter23.3/section54.1-2354.4/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:50-07:00"
+                    "checked_at": "2026-09-26T14:50:11-07:00"
                 }
             },
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Va. Code \u00a7 54.1-2354.4. Not carried over: Va. Code \u00a7 55.1-1819 (no page could be found that displays it); Va. Code \u00a7 55.1-1959 (no page could be found that displays it).",
@@ -725,99 +745,14 @@
                 "at": "2026-09-26T10:33:20-07:00",
                 "outcome": "split"
             },
-            "authority_tier": "official"
-        },
-        {
-            "citation": "Va. Code Ann. \u00a7 55.1-1819 (Property Owners' Association Act \u2014 Association charges; architectural review; hearing before the board)",
-            "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "",
-            "notes": "Virginia POAA requires that an owner whose architectural application or other request is denied by a committee be given notice and an opportunity for a hearing/appeal before the board of directors; related complaint procedures appear in \u00a7 55.1-1833 and 18 VAC 48-70.",
-            "topic_keys": [
-                "architectural/appeal_rights"
-            ],
-            "admission_status": "",
-            "discovery_confidence": null,
-            "discovered_at": "",
-            "topic_discovery": [],
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:50-07:00",
-            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
-            "link_url_status": {
-                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:51-07:00"
-                }
-            },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "authority_tier": "official"
-        },
-        {
-            "citation": "Va. Code Ann. \u00a7 55.1-1819 (Property Owners' Association Act \u2014 Association charges; architectural review; hearing before the board)",
-            "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "",
-            "notes": "Virginia POAA requires that an owner whose architectural application or other request is denied by a committee be given notice and an opportunity for a hearing/appeal before the board of directors; related complaint procedures appear in \u00a7 55.1-1833 and 18 VAC 48-70.",
-            "topic_keys": [
-                "architectural/appeal_rights"
-            ],
-            "admission_status": "",
-            "discovery_confidence": null,
-            "discovered_at": "",
-            "topic_discovery": [],
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:51-07:00",
-            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
-            "link_url_status": {
-                "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1819/": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:51-07:00"
-                }
-            },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1959",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1959/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T12:00:14-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "6579ce9254da1a05eadaa67fb92cb137c1b785945b165820ff28ae79bfb0f45f",
             "notes": "Split on 2026-09-26 from: Va. Code \u00a7\u00a7 55.1-1819, 55.1-1959, 55.1-1821 \u2014 Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -858,7 +793,7 @@
                         "excerpt_opening": "\u00a7 55.1-1959. Suspension of services for failure to pay assessments; corrective action; assessment of charges for violations; notice; hearing; adoption and enforcement of rules and regulations.A. Except as otherwise provided in this chapter, the executive board shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common elements and with respect to ",
                         "topic_match": "",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-26T11:35:51-07:00"
+                        "last_change_check": "2026-09-26T14:50:12-07:00"
                     },
                     "candidates": []
                 },
@@ -887,7 +822,8 @@
                         "excerpt_chars": 3995,
                         "excerpt_opening": "\u00a7 55.1-1959. Suspension of services for failure to pay assessments; corrective action; assessment of charges for violations; notice; hearing; adoption and enforcement of rules and regulations.A. Except as otherwise provided in this chapter, the executive board shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common elements and with respect to ",
                         "topic_match": "yes",
-                        "topic_match_reason": "\u00a755.1-1959 is the Condominium Act provision governing assessment of charges for rule violations, including fine limits, matching the fine schedule topic."
+                        "topic_match_reason": "\u00a755.1-1959 is the Condominium Act provision governing assessment of charges for rule violations, including fine limits, matching the fine schedule topic.",
+                        "last_change_check": "2026-09-26T14:50:12-07:00"
                     },
                     "candidates": [
                         {
@@ -925,7 +861,7 @@
                         "excerpt_opening": "\u00a7 55.1-1959. Suspension of services for failure to pay assessments; corrective action; assessment of charges for violations; notice; hearing; adoption and enforcement of rules and regulations.A. Except as otherwise provided in this chapter, the executive board shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common elements and with respect to ",
                         "topic_match": "",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-26T11:35:51-07:00"
+                        "last_change_check": "2026-09-26T14:50:12-07:00"
                     },
                     "candidates": []
                 },
@@ -955,7 +891,7 @@
                         "excerpt_opening": "\u00a7 55.1-1959. Suspension of services for failure to pay assessments; corrective action; assessment of charges for violations; notice; hearing; adoption and enforcement of rules and regulations.A. Except as otherwise provided in this chapter, the executive board shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common elements and with respect to ",
                         "topic_match": "",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-26T11:35:51-07:00"
+                        "last_change_check": "2026-09-26T14:50:12-07:00"
                     },
                     "candidates": []
                 },
@@ -985,7 +921,8 @@
                         "excerpt_chars": 3995,
                         "excerpt_opening": "\u00a7 55.1-1959. Suspension of services for failure to pay assessments; corrective action; assessment of charges for violations; notice; hearing; adoption and enforcement of rules and regulations.A. Except as otherwise provided in this chapter, the executive board shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common elements and with respect to ",
                         "topic_match": "no",
-                        "topic_match_reason": "This section covers rule enforcement, assessment collection, and corrective actions, not the topic of the association's dual nature as a business and mini-government."
+                        "topic_match_reason": "This section covers rule enforcement, assessment collection, and corrective actions, not the topic of the association's dual nature as a business and mini-government.",
+                        "last_change_check": "2026-09-26T14:50:12-07:00"
                     },
                     "candidates": [
                         {
@@ -1000,13 +937,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:51-07:00",
+            "link_checked_at": "2026-09-26T14:50:12-07:00",
             "link_content_hash": "6579ce9254da1a05eadaa67fb92cb137c1b785945b165820ff28ae79bfb0f45f",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/55.1-1959/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:52-07:00"
+                    "checked_at": "2026-09-26T14:50:13-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1028,13 +965,14 @@
                 "at": "2026-09-26T10:32:42-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1826",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1826/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:52:07-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "b5798a1eb221fb5e6c6330f1805819d4a30ae1e707d36dc27cec1858556990a2",
             "notes": "Split on 2026-09-26 from: Va. Code \u00a7\u00a7 55.1-1826, 55.1-1965 \u2014 Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -1074,7 +1012,7 @@
                         "excerpt_opening": "\u00a7 55.1-1826. Annual budget; reserve study; reserves for capital components.A. Prior to the commencement of the fiscal year, the board of directors shall make available to lot owners either (i) the annual budget of the association or (ii) a summary of such annual budget.B. The board of directors shall:1. Conduct at least once every five years a study to determine the necessity and amount of reserve",
                         "topic_match": "",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-26T11:35:52-07:00"
+                        "last_change_check": "2026-09-26T14:50:13-07:00"
                     },
                     "candidates": []
                 },
@@ -1104,7 +1042,7 @@
                         "excerpt_opening": "\u00a7 55.1-1826. Annual budget; reserve study; reserves for capital components.A. Prior to the commencement of the fiscal year, the board of directors shall make available to lot owners either (i) the annual budget of the association or (ii) a summary of such annual budget.B. The board of directors shall:1. Conduct at least once every five years a study to determine the necessity and amount of reserve",
                         "topic_match": "",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-26T11:35:52-07:00"
+                        "last_change_check": "2026-09-26T14:50:13-07:00"
                     },
                     "candidates": []
                 },
@@ -1134,7 +1072,7 @@
                         "excerpt_opening": "\u00a7 55.1-1826. Annual budget; reserve study; reserves for capital components.A. Prior to the commencement of the fiscal year, the board of directors shall make available to lot owners either (i) the annual budget of the association or (ii) a summary of such annual budget.B. The board of directors shall:1. Conduct at least once every five years a study to determine the necessity and amount of reserve",
                         "topic_match": "",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-26T11:35:52-07:00"
+                        "last_change_check": "2026-09-26T14:50:13-07:00"
                     },
                     "candidates": []
                 },
@@ -1165,7 +1103,8 @@
                         "excerpt_chars": 1778,
                         "excerpt_opening": "\u00a7 55.1-1826. Annual budget; reserve study; reserves for capital components.A. Prior to the commencement of the fiscal year, the board of directors shall make available to lot owners either (i) the annual budget of the association or (ii) a summary of such annual budget.B. The board of directors shall:1. Conduct at least once every five years a study to determine the necessity and amount of reserve",
                         "topic_match": "no",
-                        "topic_match_reason": "This section covers annual budget disclosure and reserve studies, not the authority/process/limits for regular assessments and member-vote triggers on dues increases."
+                        "topic_match_reason": "This section covers annual budget disclosure and reserve studies, not the authority/process/limits for regular assessments and member-vote triggers on dues increases.",
+                        "last_change_check": "2026-09-26T14:50:13-07:00"
                     },
                     "candidates": [
                         {
@@ -1180,13 +1119,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:52-07:00",
+            "link_checked_at": "2026-09-26T14:50:13-07:00",
             "link_content_hash": "b5798a1eb221fb5e6c6330f1805819d4a30ae1e707d36dc27cec1858556990a2",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/55.1-1826/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:52-07:00"
+                    "checked_at": "2026-09-26T14:50:14-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1208,13 +1147,14 @@
                 "at": "2026-09-26T10:32:58-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1965",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1965/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "2c85a450c4c459028b43579beefd6582d756e52f02ce81a4d73a09d17dc33094",
             "notes": "Split on 2026-09-26 from: Va. Code \u00a7\u00a7 55.1-1826, 55.1-1965 \u2014 Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -1253,7 +1193,7 @@
                         "excerpt_opening": "\u00a7 55.1-1965. Annual budget; reserve study; reserves for capital components.A. Except to the extent provided in the condominium instruments, the executive board shall, prior to the commencement of the fiscal year, make available to unit owners either (i) the annual budget of the unit owners' association or (ii) a summary of such annual budget.B. Except to the extent otherwise provided in the condom",
                         "topic_match": "",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-26T11:35:52-07:00"
+                        "last_change_check": "2026-09-26T14:50:14-07:00"
                     },
                     "candidates": []
                 },
@@ -1283,7 +1223,7 @@
                         "excerpt_opening": "\u00a7 55.1-1965. Annual budget; reserve study; reserves for capital components.A. Except to the extent provided in the condominium instruments, the executive board shall, prior to the commencement of the fiscal year, make available to unit owners either (i) the annual budget of the unit owners' association or (ii) a summary of such annual budget.B. Except to the extent otherwise provided in the condom",
                         "topic_match": "",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-26T11:35:52-07:00"
+                        "last_change_check": "2026-09-26T14:50:14-07:00"
                     },
                     "candidates": []
                 },
@@ -1313,20 +1253,20 @@
                         "excerpt_opening": "\u00a7 55.1-1965. Annual budget; reserve study; reserves for capital components.A. Except to the extent provided in the condominium instruments, the executive board shall, prior to the commencement of the fiscal year, make available to unit owners either (i) the annual budget of the unit owners' association or (ii) a summary of such annual budget.B. Except to the extent otherwise provided in the condom",
                         "topic_match": "",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-26T11:35:52-07:00"
+                        "last_change_check": "2026-09-26T14:50:14-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:52-07:00",
+            "link_checked_at": "2026-09-26T14:50:14-07:00",
             "link_content_hash": "1b39ee2b8423cdc4e73647fc8c95fd25ecb02070f7531d36118aae630770a9d5",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/55.1-1965/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:53-07:00"
+                    "checked_at": "2026-09-26T14:50:14-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1348,13 +1288,14 @@
                 "at": "2026-09-26T10:32:58-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code Ann \u00a7 55.1-1835",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1835/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "1565db0371cd493f49c0f7a3f9d895eab0eeb43df08b139b7ec8f3e65ce5245a",
             "notes": "Split on 2026-09-26 from: Va. Code Ann. \u00a7 55.1-1835 (Property Owners' Association Act \u2014 books and records; annual report and disclosure requirements); see also Va. Code Ann. \u00a7 55.1-1980 (Virginia Condominium Act \u2014 books and records) \u2014 Virginia POA Act governs association record-keeping, member inspection rights and timelines for producing requested records, plus annual report filing with the Common Interest Community Board; condominium equivalent at \u00a7 55.1-1980. Resale certificate disclosures are addressed separately in \u00a7\u00a7 55.1-1808 et seq.",
@@ -1391,20 +1332,20 @@
                         "excerpt_opening": "\u00a7 55.1-1835. Annual report by association.The association shall file an annual report in a form and at such time as prescribed by regulations of the Common Interest Community Board. The annual report shall be accompanied by a fee in an amount established by the Board, which shall be paid into the state treasury and credited to the Common Interest Community Management Information Fund established p",
                         "topic_match": "yes",
                         "topic_match_reason": "This section requires HOAs to file an annual report with the Common Interest Community Board, which is a required annual disclosure/filing with a deadline set by regulation, fitting the general disclosures topic.",
-                        "last_change_check": "2026-09-26T11:35:53-07:00"
+                        "last_change_check": "2026-09-26T14:50:14-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:53-07:00",
+            "link_checked_at": "2026-09-26T14:50:14-07:00",
             "link_content_hash": "1565db0371cd493f49c0f7a3f9d895eab0eeb43df08b139b7ec8f3e65ce5245a",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1835/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:54-07:00"
+                    "checked_at": "2026-09-26T14:50:15-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1426,13 +1367,14 @@
                 "at": "2026-09-26T10:33:11-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 54.1-2354.4",
             "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter23.3/section54.1-2354.4/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "5da10e91706b9d07908787066a5d3b183f9606fac7cf6ca2349b8bd1667f2a7b",
             "notes": "Split on 2026-09-26 from: Va. Code \u00a7 54.1-2354.4 (association complaint procedure); see also Va. Code \u00a7 55.1-1819 (POA hearing before charges/suspension) and \u00a7 55.1-1959 (condominium hearing) \u2014 \u00a7 54.1-2354.4 requires every Virginia common interest community association to establish a written complaint procedure meeting Common Interest Community Board regulations (18 VAC 48-70), with notice of the right to file a Determination request with the CIC Ombudsman; the cited POA and condominium sections govern notice-and-hearing due process before assessing charges or suspending rights.",
@@ -1469,20 +1411,20 @@
                         "excerpt_opening": "\u00a7 54.1-2354.4. Association complaint procedures; final adverse decisions.A. The Board shall establish by regulation a requirement that each association shall establish reasonable procedures for the resolution of written complaints from the members of the association and other citizens. Each association shall adhere to the written procedures established pursuant to this subsection when resolving as",
                         "topic_match": "yes",
                         "topic_match_reason": "This section establishes the internal complaint resolution procedures associations must follow and the process for escalating unresolved adverse decisions, matching the IDR topic.",
-                        "last_change_check": "2026-09-26T11:35:54-07:00"
+                        "last_change_check": "2026-09-26T14:50:15-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:54-07:00",
+            "link_checked_at": "2026-09-26T14:50:15-07:00",
             "link_content_hash": "5da10e91706b9d07908787066a5d3b183f9606fac7cf6ca2349b8bd1667f2a7b",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/title54.1/chapter23.3/section54.1-2354.4/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:54-07:00"
+                    "checked_at": "2026-09-26T14:50:16-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1504,13 +1446,14 @@
                 "at": "2026-09-26T10:33:20-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-2182 (Annual report by associations), Virginia Real Estate Cooperative Act",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter21/section55.1-2182/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "1743ab86c990a40b2ea2d43d1cd8d735ab6055d46db65803ae983d82eb54f31c",
             "notes": "Within the Virginia Real Estate Cooperative Act (Chapter 21, Title 55.1), \u00a7 55.1-2182 is the 'Annual report by associations' provision that the Common Interest Community Board regulations (18VAC48-70-80) identify as the triggering registration/annual-report section for cooperative associations that must have 'an association complaint procedure' established, adopted, and certified with each annual filing. Retrieved regulatory text states associations filing under \u00a7 55.1-1835, 55.1-1980, or 55.1-2182 (the parallel POA Act, Condominium Act, and Cooperative Act annual-report sections) 'must certify that an association complaint procedure has been established and adopted' and must certify with each annual report that the procedure 'has been adopted and is in effect.' However, the detailed substantive internal-dispute-resolution requirements (written procedure, no-fee participation, binding written agreements, designated board/committee member, right to decline, deemed-satisfied provisions) are actually set out by regulation (18VAC48-70) and by the cross-chapter Common Interest Community Association Act (\u00a7 54.1-2354.4), not within the text of \u00a7 55.1-2182 itself. No section within Chapter 21 (55.1-2100 et seq.) independently spells out the full IDR procedural requirements; \u00a7 55.1-2182 is the closest and most directly applicable Cooperative Act provision because it is the specific statutory hook by which the Board's association-complaint-procedure mandate attaches to cooperative associations. Because the full IDR substance is regulatory rather than codified in this exact section, governs_topic is marked 'partial.'",
@@ -1549,7 +1492,7 @@
                         "excerpt_opening": "\u00a7 55.1-2182. Annual report by associations.A. The association shall file an annual report in a form and at such time as prescribed by regulations of the Common Interest Community Board. The filing of the annual report required by this section shall commence upon the termination of any declarant control period reserved pursuant to \u00a7 55.1-2134. The annual report shall be accompanied by a fee in an a",
                         "topic_match": "no",
                         "topic_match_reason": "\u00a7 55.1-2182 concerns annual reporting requirements for associations, not internal dispute resolution procedures.",
-                        "last_change_check": "2026-09-26T11:35:54-07:00"
+                        "last_change_check": "2026-09-26T14:50:16-07:00"
                     },
                     "candidates": [
                         {
@@ -1564,13 +1507,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:54-07:00",
+            "link_checked_at": "2026-09-26T14:50:16-07:00",
             "link_content_hash": "1743ab86c990a40b2ea2d43d1cd8d735ab6055d46db65803ae983d82eb54f31c",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter21/section55.1-2182/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:55-07:00"
+                    "checked_at": "2026-09-26T14:50:17-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1588,13 +1531,14 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1959 (Suspension of services for failure to pay assessments; corrective action; assessment of charges for violations; notice; hearing; adoption and enforcement of rules and regulations)",
             "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1959/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "6579ce9254da1a05eadaa67fb92cb137c1b785945b165820ff28ae79bfb0f45f",
             "notes": "Within the Virginia Condominium Act itself (Title 55.1, Chapter 19), the only provision resembling an internal dispute-resolution/due-process mechanism is \u00a7 55.1-1959, which requires that before a unit owners' association assesses charges for a rule violation or suspends services for nonpayment, the unit owner must be given written notice, a reasonable opportunity to correct the violation, and (per subsection C, further detailed in the full-text version) a hearing with at least 14 days' advance notice. This is essentially a due-process/notice-and-hearing requirement tied to enforcement actions, not the classic informal, no-fee, non-binding-unless-agreed internal dispute resolution (IDR) procedure described in the topic (e.g., a designated board member/committee meeting informally with the owner, either side free to decline, binding only if a written agreement results, disclosed annually). Virginia's true analog to that IDR model \u2014 the mandatory written 'association complaint procedure,' including owner notice, acknowledgment timeframes, appeal rights, and Common Interest Community Ombudsman referral \u2014 is imposed by \u00a7 54.1-2354.4 and its implementing regulations (18VAC48-70), which sit in Title 54.1 (the Common Interest Community Board statute) rather than in the Condominium Act (Title 55.1, Chapter 19) itself. Because the task instructs reporting only a Condominium Act provision, \u00a7 55.1-1959 is offered as the closest in-Act analog, but it only partially matches the topic's specific IDR features (no fee-free informal meeting, no explicit right of either party to decline participation, no binding-written-agreement language).",
@@ -1632,7 +1576,7 @@
                         "excerpt_opening": "\u00a7 55.1-1959. Suspension of services for failure to pay assessments; corrective action; assessment of charges for violations; notice; hearing; adoption and enforcement of rules and regulations.A. Except as otherwise provided in this chapter, the executive board shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common elements and with respect to ",
                         "topic_match": "yes",
                         "topic_match_reason": "\u00a755.1-1959 addresses the association's power to assess charges for rule violations, including notice and hearing requirements, which constitutes the Condominium Act's internal dispute resolution/due process provision for enforcement actions.",
-                        "last_change_check": "2026-09-26T11:35:55-07:00"
+                        "last_change_check": "2026-09-26T14:50:17-07:00"
                     },
                     "candidates": [
                         {
@@ -1647,13 +1591,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:55-07:00",
+            "link_checked_at": "2026-09-26T14:50:17-07:00",
             "link_content_hash": "6579ce9254da1a05eadaa67fb92cb137c1b785945b165820ff28ae79bfb0f45f",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1959/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:56-07:00"
+                    "checked_at": "2026-09-26T14:50:17-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1671,13 +1615,14 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1816",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1816/",
-            "last_verified": "2026-09-26T11:36:03-07:00",
-            "last_change_check": "2026-09-26T11:36:03-07:00",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "6e24b1478b14490436bc175bac4d4701d39d33d143a7c21edc379210d673d523",
             "notes": "Split on 2026-09-26 from: Va. Code \u00a7\u00a7 55.1-1816, 55.1-1817, 55.1-1942 \u2014 Section-level draft mapping for VA; chapter entry URLs retained as official LIS starting points for cited sections.",
@@ -1717,7 +1662,7 @@
                         "excerpt_opening": "\u00a7 55.1-1816. Meetings of the board of directors.A. All meetings of the board of directors, including any subcommittee or other committee of the board of directors, where the business of the association is discussed or transacted shall be open to all members of record. The board of directors shall not use work sessions or other informal gatherings of the board of directors to circumvent the open me",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection C of \u00a7 55.1-1816 directly specifies permitted topics for executive session (personnel, legal counsel, litigation, violations, personal liability) and the procedural requirements (motion, minutes, reconvening in open session), matching the topic.",
-                        "last_change_check": "2026-09-26T11:35:56-07:00"
+                        "last_change_check": "2026-09-26T14:50:17-07:00"
                     },
                     "candidates": []
                 },
@@ -1747,7 +1692,7 @@
                         "excerpt_opening": "\u00a7 55.1-1816. Meetings of the board of directors.A. All meetings of the board of directors, including any subcommittee or other committee of the board of directors, where the business of the association is discussed or transacted shall be open to all members of record. The board of directors shall not use work sessions or other informal gatherings of the board of directors to circumvent the open me",
                         "topic_match": "yes",
                         "topic_match_reason": "This section establishes that board meetings must be open to members, with notice and access to materials, directly addressing member rights to attend and be informed of open meetings.",
-                        "last_change_check": "2026-09-26T11:35:56-07:00"
+                        "last_change_check": "2026-09-26T14:50:17-07:00"
                     },
                     "candidates": []
                 },
@@ -1777,7 +1722,7 @@
                         "excerpt_opening": "\u00a7 55.1-1816. Meetings of the board of directors.A. All meetings of the board of directors, including any subcommittee or other committee of the board of directors, where the business of the association is discussed or transacted shall be open to all members of record. The board of directors shall not use work sessions or other informal gatherings of the board of directors to circumvent the open me",
                         "topic_match": "yes",
                         "topic_match_reason": "This section explicitly requires minutes of board meetings to be recorded and made available per \u00a7 55.1-1815(B), directly addressing minutes recording and availability obligations.",
-                        "last_change_check": "2026-09-26T11:35:56-07:00"
+                        "last_change_check": "2026-09-26T14:50:17-07:00"
                     },
                     "candidates": []
                 },
@@ -1807,20 +1752,20 @@
                         "excerpt_opening": "\u00a7 55.1-1816. Meetings of the board of directors.A. All meetings of the board of directors, including any subcommittee or other committee of the board of directors, where the business of the association is discussed or transacted shall be open to all members of record. The board of directors shall not use work sessions or other informal gatherings of the board of directors to circumvent the open me",
                         "topic_match": "yes",
                         "topic_match_reason": "\u00a7 55.1-1816(B) specifies that notice of board meetings must be published where reasonably calculated to reach a majority of lot owners and details delivery methods (mail/email) for those requesting continual notice, directly addressing notice requirements and delivery methods for board meetings.",
-                        "last_change_check": "2026-09-26T11:35:56-07:00"
+                        "last_change_check": "2026-09-26T14:50:17-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-26T11:35:56-07:00",
+            "link_checked_at": "2026-09-26T14:50:17-07:00",
             "link_content_hash": "6e24b1478b14490436bc175bac4d4701d39d33d143a7c21edc379210d673d523",
             "link_url_status": {
                 "https://law.lis.virginia.gov/vacode/55.1-1816/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-26T11:35:56-07:00"
+                    "checked_at": "2026-09-26T14:50:18-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1842,14 +1787,15 @@
                 "at": "2026-09-26T11:16:06-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1819",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1819/",
-            "last_verified": "2026-09-26T11:49:09-07:00",
-            "last_change_check": "2026-09-26T12:07:28-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
             "notes": "The Property Owners' Association Act contains no dedicated architectural-review or architectural-approval-authority statute. Architectural approval authority in Virginia POA-governed communities is instead created by the recorded declaration/CC&Rs and any architectural guidelines adopted under it; the only statutory hook in the POAA is the board's general rule adoption-and-enforcement power in \u00a7 55.1-1819, which Virginia circuit courts (e.g., Loudoun County Circuit Court in Lee's Crossing HOA v. Zinone) have construed as establishing board authority to adopt and enforce rules, including architectural guidelines, without needing separate express authority in the governing documents. Commentary sources confirm 'The POAA does not prescribe a universal architectural-review procedure; architectural authority and approval standards are set by the recorded declaration/CC&Rs and any architectural guidelines, enforced through the board's general rulemaking power (Va. Code \u00a7\u00a7 55.1-1800, 55.1-1819).' No section number like '55.1-1815' or similar establishes an architectural review board directly by statute; \u00a7 55.1-1816 (board meetings) was found irrelevant to approval authority despite being cited in some ARC guideline footnotes (it only governs meeting/executive-session procedure). Given the topic requires the single most directly applicable provision and Virginia has no dedicated statute, \u00a7 55.1-1819 is reported as the closest statutory basis, but it only partially covers the topic since it supplies general rule-making/enforcement power rather than a specific grant of architectural approval authority.",
             "topic_keys": [
@@ -1889,7 +1835,8 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "\u00a7 55.1-1819. Adoption and enforcement of rules.A. Except as otherwise provided in this chapter, the board of directors shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common areas and with respect to such other areas of responsibility assigned to the association by the declaration, except where expressly reserved by the declaration to the memb",
                         "topic_match": "no",
-                        "topic_match_reason": "\u00a755.1-1819 concerns general rulemaking and enforcement powers of the board, not architectural review/approval authority specifically."
+                        "topic_match_reason": "\u00a755.1-1819 concerns general rulemaking and enforcement powers of the board, not architectural review/approval authority specifically.",
+                        "last_change_check": "2026-09-26T14:50:18-07:00"
                     },
                     "candidates": [
                         {
@@ -1928,7 +1875,8 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "\u00a7 55.1-1819. Adoption and enforcement of rules.A. Except as otherwise provided in this chapter, the board of directors shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common areas and with respect to such other areas of responsibility assigned to the association by the declaration, except where expressly reserved by the declaration to the memb",
                         "topic_match": "no",
-                        "topic_match_reason": "This section covers rule adoption and enforcement, not the priority order/hierarchy among statutes, CC&Rs, bylaws, and rules."
+                        "topic_match_reason": "This section covers rule adoption and enforcement, not the priority order/hierarchy among statutes, CC&Rs, bylaws, and rules.",
+                        "last_change_check": "2026-09-26T14:50:18-07:00"
                     },
                     "candidates": [
                         {
@@ -1966,7 +1914,8 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "\u00a7 55.1-1819. Adoption and enforcement of rules.A. Except as otherwise provided in this chapter, the board of directors shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common areas and with respect to such other areas of responsibility assigned to the association by the declaration, except where expressly reserved by the declaration to the memb",
                         "topic_match": "no",
-                        "topic_match_reason": "This section covers rule-making and enforcement powers of the board, not the quasi-governmental nature/consequences of the association's dual role as business and mini-government."
+                        "topic_match_reason": "This section covers rule-making and enforcement powers of the board, not the quasi-governmental nature/consequences of the association's dual role as business and mini-government.",
+                        "last_change_check": "2026-09-26T14:50:18-07:00"
                     },
                     "candidates": [
                         {
@@ -2003,7 +1952,8 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "\u00a7 55.1-1819. Adoption and enforcement of rules.A. Except as otherwise provided in this chapter, the board of directors shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common areas and with respect to such other areas of responsibility assigned to the association by the declaration, except where expressly reserved by the declaration to the memb",
                         "topic_match": "yes",
-                        "topic_match_reason": "\u00a7 55.1-1819 directly addresses procedures for adopting, publishing, and amending/repealing operating rules under the POA Act, matching the topic."
+                        "topic_match_reason": "\u00a7 55.1-1819 directly addresses procedures for adopting, publishing, and amending/repealing operating rules under the POA Act, matching the topic.",
+                        "last_change_check": "2026-09-26T14:50:18-07:00"
                     },
                     "candidates": [
                         {
@@ -2016,11 +1966,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:18-07:00",
+            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1819/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:19-07:00"
+                }
+            },
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Va. Code \u00a7 55.1-1819. No cited section addresses architectural/approval_authority, corp_structure/governing_hierarchy, corp_structure/quasi_government, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T12:12:28-07:00",
             "admission_rejected_by": "auto_split",
@@ -2041,14 +1997,15 @@
                 "outcome": "split",
                 "had_builder": true
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1824",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1824/",
-            "last_verified": "2026-09-26T11:50:50-07:00",
-            "last_change_check": "2026-09-26T11:50:50-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "a54f6cd9b9af0d0fc3df96349afce6e0ec09212b2496636f85ba3ba920f55e7a",
             "notes": "This is the Property Owners' Association Act (POAA) provision titled 'Assessments; late fees' within Article 3 (Operation and Management of Association). The retrieved official text provides only that 'the board may impose a late fee that does not exceed the penalty provided in \u00a7 58.1-3915 for any assessment or installment that is not paid within 60 days of the due date for payment of such assessment,' unless the declaration provides otherwise. Unlike the Virginia Condominium Act (which has more detailed common-expense/assessment notice provisions), the POAA does not appear to contain a single dedicated section spelling out the general purpose of assessments or formal notice-of-assessment requirements to lot owners as a standalone statutory duty -- assessment authority and amounts are primarily governed by each association's recorded declaration, with \u00a7 55.1-1826 (Annual budget; reserve study) separately requiring the board to make the annual budget or a summary available to lot owners before each fiscal year. Because \u00a7 55.1-1824 addresses only the late-fee/due-date aspect of assessments rather than the full 'purpose and notice' scope, this is marked as only partially governing the topic; \u00a7 55.1-1826 is a related provision that could also be considered but was not confirmed on an official section-specific page.",
             "topic_keys": [
@@ -2085,7 +2042,8 @@
                         "excerpt_chars": 421,
                         "excerpt_opening": "\u00a7 55.1-1824. Assessments; late fees.Except to the extent that the declaration or any rules or regulations promulgated pursuant to such declaration provide otherwise, the board may impose a late fee that does not exceed the penalty provided in \u00a7 58.1-3915 for any assessment or installment that is not paid within 60 days of the due date for payment of such assessment.2013, c. 256, \u00a7 55-513.3; 2014, ",
                         "topic_match": "no",
-                        "topic_match_reason": "\u00a7 55.1-1824 addresses late fees for unpaid assessments, not the general purpose of assessments or notice requirements for assessments."
+                        "topic_match_reason": "\u00a7 55.1-1824 addresses late fees for unpaid assessments, not the general purpose of assessments or notice requirements for assessments.",
+                        "last_change_check": "2026-09-26T14:50:19-07:00"
                     },
                     "candidates": [
                         {
@@ -2098,11 +2056,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:19-07:00",
+            "link_content_hash": "a54f6cd9b9af0d0fc3df96349afce6e0ec09212b2496636f85ba3ba920f55e7a",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1824/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:20-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2118,14 +2082,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1964 (Liability for common expenses; late fees; additional assessment; authority to borrow)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1964/",
-            "last_verified": "2026-09-26T11:51:03-07:00",
-            "last_change_check": "2026-09-26T11:51:03-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "36d41da5cfad0ed3004f10cb7ae7c2c5b49f1824e423fec02e2d3efad5b6e90a",
             "notes": "Section 55.1-1964 is the core Virginia Condominium Act provision governing liability for common expenses/assessments, including allocation of general and special/limited common expense assessments, the executive board's authority to levy additional assessments, and the requirement of written notice to unit owners stating the amount, reasons, and due date of any additional assessment. Related provisions on lien enforcement (55.1-1966), annual budget/reserves (55.1-1965), and association charges (55.1-1904) touch on adjacent aspects but 55.1-1964 is the most directly applicable single section for assessment purpose and notice requirements.",
             "topic_keys": [
@@ -2160,7 +2125,8 @@
                         "excerpt_chars": 3998,
                         "excerpt_opening": "\u00a7 55.1-1964. Liability for common expenses; late fees; additional assessment; authority to borrow.A. Except to the extent that the condominium instruments provide otherwise, any common expenses associated with the maintenance, repair, renovation, restoration, or replacement of any limited common element shall be specially assessed against the condominium unit to which that limited common element w",
                         "topic_match": "yes",
-                        "topic_match_reason": "\u00a7 55.1-1964 is a Virginia Condominium Act provision addressing assessment of common expenses, aligning with the assessments/general topic and required Condominium Act citation."
+                        "topic_match_reason": "\u00a7 55.1-1964 is a Virginia Condominium Act provision addressing assessment of common expenses, aligning with the assessments/general topic and required Condominium Act citation.",
+                        "last_change_check": "2026-09-26T14:50:20-07:00"
                     },
                     "candidates": [
                         {
@@ -2173,11 +2139,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:20-07:00",
+            "link_content_hash": "36d41da5cfad0ed3004f10cb7ae7c2c5b49f1824e423fec02e2d3efad5b6e90a",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1964/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:20-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2193,14 +2165,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-2146",
             "url": "https://law.lis.virginia.gov/vacode/55.1-2146/",
-            "last_verified": "2026-09-26T11:51:28-07:00",
-            "last_change_check": "2026-09-26T11:51:28-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "5e9b5e1dbcd27483a6efd68f4b6507a9f1bd0c614d83c26affcdc6e8fa33e77d",
             "notes": "Section 55.1-2146, titled 'Assessments for common expenses,' is codified in Article 3 (Management of Cooperatives) of the Virginia Real Estate Cooperative Act, Va. Code \u00a7\u00a7 55.1-2100 et seq. The retrieved text confirms: until the association makes a common expense assessment, the declarant pays all common expenses, and after that, assessments must be made at least annually based on an annually adopted budget; all common expenses (except those specially assessed under subsections C-F) must be assessed against all cooperative interests per the allocations in the declaration under \u00a7 55.1-2118(A), and past-due assessments bear interest up to 18% per year. This section is the direct successor/renumbering (effective October 1, 2019, c. 712) of former \u00a7 55-471, and is the single most directly applicable provision governing assessment purpose, allocation, and basic procedural/notice requirements for cooperatives under Virginia law. Related sections (\u00a7 55.1-2147 annual budget/reserves; \u00a7 55.1-2148 lien/remedies for nonpayment) supplement but do not supplant this core assessments section.",
             "topic_keys": [
@@ -2235,7 +2208,8 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "\u00a7 55.1-2146. Assessments for common expenses.A. Until the association makes a common expense assessment, the declarant shall pay all common expenses. After any assessment has been made by the association, assessments must be made at least annually, based on a budget adopted at least annually by the association.B. Except for assessments under subsections C, D, E, and F, all common expenses shall be",
                         "topic_match": "yes",
-                        "topic_match_reason": "\u00a7 55.1-2146 is the Cooperative Act provision governing assessments for common expenses, matching the requested topic and legal framework."
+                        "topic_match_reason": "\u00a7 55.1-2146 is the Cooperative Act provision governing assessments for common expenses, matching the requested topic and legal framework.",
+                        "last_change_check": "2026-09-26T14:50:21-07:00"
                     },
                     "candidates": [
                         {
@@ -2248,11 +2222,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:21-07:00",
+            "link_content_hash": "5e9b5e1dbcd27483a6efd68f4b6507a9f1bd0c614d83c26affcdc6e8fa33e77d",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-2146/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:21-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2268,14 +2248,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1825 (Authority to levy additional assessments; authority to borrow)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1825/",
-            "last_verified": "2026-09-26T11:52:24-07:00",
-            "last_change_check": "2026-09-26T11:52:24-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "9a8230683915b9c1aa9691c97457037d6ecca426650e1849ca1b97756f8d7a12",
             "notes": "This is the operative POAA provision on special/additional assessments, located in Chapter 18, Article 3 (Operation and Management of Association). The retrieved page text shows subsections B and C addressing consequences of a member's failure to pay the 'additional assessment allowed by subsection A,' confirming the section authorizes such assessments and ties them to the association's lien rights under \u00a7 55.1-1833. The full text of subsection A (which would state the numeric/procedural limits and any member-vote trigger) was not fully visible in the retrieved excerpt, so the precise vote-threshold/limit language could not be directly quoted, though secondary sources confirm that under the POAA, special-assessment authority and any vote thresholds are principally set by the declaration/bylaws, with \u00a7 55.1-1825 supplying the statutory floor of authority and \u00a7 55.1-1833 supplying lien enforcement.",
             "topic_keys": [
@@ -2310,7 +2291,8 @@
                         "excerpt_chars": 1684,
                         "excerpt_opening": "\u00a7 55.1-1825. Authority to levy additional assessments; authority to borrow.A. In addition to all other assessments that are authorized in the declaration, the board of directors shall have the power to levy an additional assessment against its members if (i) the purpose in so doing is found by the board to be in the best interests of the association and (ii) the proceeds of the assessment are used",
                         "topic_match": "yes",
-                        "topic_match_reason": "Va. Code \u00a7 55.1-1825 is the POA Act provision authorizing the board to levy additional (special) assessments and outlining the required purpose, lien rights, and access restrictions for nonpayment, matching the special assessment procedures topic."
+                        "topic_match_reason": "Va. Code \u00a7 55.1-1825 is the POA Act provision authorizing the board to levy additional (special) assessments and outlining the required purpose, lien rights, and access restrictions for nonpayment, matching the special assessment procedures topic.",
+                        "last_change_check": "2026-09-26T14:50:21-07:00"
                     },
                     "candidates": [
                         {
@@ -2323,11 +2305,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:21-07:00",
+            "link_content_hash": "9a8230683915b9c1aa9691c97457037d6ecca426650e1849ca1b97756f8d7a12",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1825/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:22-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2343,14 +2331,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1800",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1800/",
-            "last_verified": "2026-09-26T11:52:41-07:00",
-            "last_change_check": "2026-09-26T11:52:41-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "a1872167987377191de5a5cf937f5cb863f8ea0606c2271c30b04283d251aabf",
             "notes": "The Property Owners' Association Act's definitions section states that a 'Property owners' association' or 'association' means an incorporated or unincorporated entity upon which responsibilities are imposed and to which authority is granted in the declaration. This confirms the Act does not itself mandate a specific corporate form (e.g., nonstock/nonprofit corporation) \u2014 it expressly permits either incorporated or unincorporated status, leaving entity-type choice to the declarant/association (which in practice is typically a Virginia nonstock corporation under Title 13.1, but that requirement, if any, arises from separate corporate law, not the POA Act). No other section of the POA Act (55.1-1800 et seq.) more directly addresses entity classification.",
             "topic_keys": [
@@ -2386,7 +2375,8 @@
                         "excerpt_chars": 3995,
                         "excerpt_opening": "\u00a7 55.1-1800. Definitions.As used in this chapter, unless the context requires a different meaning:\"Association\" means the property owners' association.\"Board of directors\" means the executive body of a property owners' association or a committee that is exercising the power of the executive body by resolution or bylaw.\"Capital components\" means those items, whether or not a part of the common area",
                         "topic_match": "yes",
-                        "topic_match_reason": "This is the definitions section of the Virginia Property Owners' Association Act, the correct statutory scheme for this HOA; it establishes the association as a property owners' association under this Act, consistent with the entity classification topic."
+                        "topic_match_reason": "This is the definitions section of the Virginia Property Owners' Association Act, the correct statutory scheme for this HOA; it establishes the association as a property owners' association under this Act, consistent with the entity classification topic.",
+                        "last_change_check": "2026-09-26T14:50:22-07:00"
                     },
                     "candidates": [
                         {
@@ -2399,11 +2389,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:22-07:00",
+            "link_content_hash": "a1872167987377191de5a5cf937f5cb863f8ea0606c2271c30b04283d251aabf",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1800/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:22-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2419,14 +2415,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-2133 (Powers of the association)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-2133/",
-            "last_verified": "2026-09-26T11:54:03-07:00",
-            "last_change_check": "2026-09-26T11:54:03-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "7e243732046588475da6d1ba18f70f4573de0882f17615b63de19390ce5af6ca",
             "notes": "Section 55.1-2133 of the Virginia Real Estate Cooperative Act is the general 'Powers of the association' provision, granting the cooperative association its quasi-governmental authority. It provides that, subject to the declaration, the association may adopt and amend bylaws and rules and regulations, adopt budgets and collect assessments, and, after notice and an opportunity to be heard, levy fines (capped at $50 per instance) for violations of the declaration, bylaws, and rules, in addition to exercising 'any other powers conferred by the declaration or bylaws' and 'all other powers that may be exercised in the Commonwealth by legal entities of the same type as the association.' This is the direct analog, within the Cooperative Act, to the general powers/enforcement sections found in the Condominium Act and Property Owners' Association Act, and is the single most directly applicable provision addressing the association's dual private-corporate/quasi-governmental regulatory powers over members.",
             "topic_keys": [
@@ -2461,7 +2458,8 @@
                         "excerpt_chars": 2738,
                         "excerpt_opening": "\u00a7 55.1-2133. Powers of the association.A. Except as provided in subsection B, and subject to the provisions of the declaration, the association, even if unincorporated, may:1. Adopt and amend bylaws and rules and regulations;2. Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from proprietary lessees;3. Hire and discharge managing agents ",
                         "topic_match": "yes",
-                        "topic_match_reason": "\u00a755.1-2133 is part of the Virginia Real Estate Cooperative Act and defines the association's powers, relevant to its quasi-governmental structure."
+                        "topic_match_reason": "\u00a755.1-2133 is part of the Virginia Real Estate Cooperative Act and defines the association's powers, relevant to its quasi-governmental structure.",
+                        "last_change_check": "2026-09-26T14:50:22-07:00"
                     },
                     "candidates": [
                         {
@@ -2474,11 +2472,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:22-07:00",
+            "link_content_hash": "7e243732046588475da6d1ba18f70f4573de0882f17615b63de19390ce5af6ca",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-2133/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:23-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2494,32 +2498,53 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-2310 (Resale Disclosure Act, Chapter 23.1, Title 55.1)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-2310/",
-            "last_verified": "2026-09-26T11:55:24-07:00",
-            "last_change_check": "2026-09-26T12:15:22-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "c1522d055dcabddbd99666e00ea0091f5f3cda0cf3ebc316d64346de5402393c",
             "notes": "Important caveat: the resale-disclosure sections formerly located inside the Virginia Condominium Act itself (old \u00a7\u00a755.1-1990 through 55.1-1995) were repealed effective July 1, 2023 and their substance was moved to a new, separate chapter of Title 55.1 \u2014 Chapter 23.1, the 'Resale Disclosure Act' (\u00a755.1-2300 et seq.), which now applies uniformly to condominium, property owners', and cooperative associations. As a result there is currently no operative resale-disclosure provision codified inside the Condominium Act (Chapter 19) itself; the governing provision specifying what documents an association must furnish on resale of a condominium unit is \u00a7 55.1-2310 ('Resale certificate; form and contents') under the Resale Disclosure Act. I am reporting \u00a7 55.1-2310 as the current law-of-record provision because it is what actually governs the topic today for condominiums, even though it is technically outside Chapter 19. Retrieved page confirms: 'The association shall include the completed resale certificate form, developed by the Common Interest Community Board... with supporting documentation set out in the following order' followed by an itemized list of required disclosures (governing documents, assessment amounts, pending litigation, etc.). Related companion sections in the same new chapter include \u00a755.1-2308 (contract disclosure/right of cancellation), \u00a755.1-2309 (delivery/timing), and \u00a755.1-2311 (updated resale certificate/financial update).",
             "topic_keys": [
                 "disclosures/resale_disclosure"
             ],
             "admission_status": "admitted",
-            "discovery_confidence": 0.72,
-            "discovered_at": "2026-09-26T12:15:22-07:00",
+            "discovery_confidence": 0.85,
+            "discovered_at": "2026-09-26T14:36:36-07:00",
             "topic_discovery": {
                 "disclosures/resale_disclosure": {
-                    "confidence": 0.72,
+                    "confidence": 0.85,
                     "reasons": [
-                        "Cited section located on the retrieved official page."
+                        "Cited section located on the retrieved official page.",
+                        "The section text on the page does not appear to address this topic: \u00a7 55.1-2310 is part of the Property Owners' Association Act, not the Virginia Condominium Act. The condominium resale certificate provision is \u00a7 55.1-1990, so this citation does not satisfy the requirement to cite the Condominium Act."
                     ],
                     "admission_status": "admitted",
-                    "discovered_at": "2026-09-26T12:15:22-07:00",
-                    "coverage": "full",
+                    "discovered_at": "2026-09-26T14:36:36-07:00",
+                    "coverage": "partial",
                     "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T14:36:36-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/55.1-2310/",
+                        "content_hash": "c1522d055dcabddbd99666e00ea0091f5f3cda0cf3ebc316d64346de5402393c",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-2310 (Resale Disclosure Act, Contents of resale certificate)",
+                        "sections_observed": [
+                            "55.1-2310"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3996,
+                        "excerpt_opening": "\u00a7 55.1-2310. Resale certificate; form and contents.A. The association shall include the completed resale certificate form, developed by the Common Interest Community Board pursuant to subdivision 3 of \u00a7 54.1-2350, with supporting documentation set out in the following order:1. The name, address, and phone numbers of the preparer of the resale certificate and any managing agent of the association;2",
+                        "topic_match": "no",
+                        "topic_match_reason": "\u00a7 55.1-2310 is part of the Property Owners' Association Act, not the Virginia Condominium Act. The condominium resale certificate provision is \u00a7 55.1-1990, so this citation does not satisfy the requirement to cite the Condominium Act.",
+                        "last_change_check": "2026-09-26T14:50:23-07:00"
+                    },
                     "candidates": [
                         {
                             "host": "law.lis.virginia.gov",
@@ -2528,34 +2553,20 @@
                             "passed": true,
                             "reason": ""
                         }
-                    ],
-                    "regime": "cooperative",
-                    "verification": {
-                        "verified_at": "2026-09-26T12:15:22-07:00",
-                        "verified_url": "https://law.lis.virginia.gov/vacode/55.1-2310/",
-                        "content_hash": "c1522d055dcabddbd99666e00ea0091f5f3cda0cf3ebc316d64346de5402393c",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Va. Code Ann. \u00a7 55.1-2310 (Resale Disclosure Act, made applicable to cooperatives created under the Virginia Real Estate Cooperative Act, Va. Code \u00a7 55.1-2100 et seq.)",
-                        "sections_observed": [
-                            "55.1-2310"
-                        ],
-                        "sections_not_on_page": [
-                            "55.1-2100"
-                        ],
-                        "page_age": "",
-                        "excerpt_chars": 3996,
-                        "excerpt_opening": "\u00a7 55.1-2310. Resale certificate; form and contents.A. The association shall include the completed resale certificate form, developed by the Common Interest Community Board pursuant to subdivision 3 of \u00a7 54.1-2350, with supporting documentation set out in the following order:1. The name, address, and phone numbers of the preparer of the resale certificate and any managing agent of the association;2",
-                        "topic_match": "uncertain",
-                        "topic_match_reason": ""
-                    }
+                    ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:23-07:00",
+            "link_content_hash": "c1522d055dcabddbd99666e00ea0091f5f3cda0cf3ebc316d64346de5402393c",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-2310/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:24-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2571,14 +2582,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1815(H)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1815/",
-            "last_verified": "2026-09-26T11:56:04-07:00",
-            "last_change_check": "2026-09-26T11:56:04-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "fab291a08100e08fffd8ddb9e68d4ef0be57aa24306faf023a3f2e8adcb7b96b",
             "notes": "The Property Owners' Association Act's provision on association meetings, \u00a7 55.1-1815, contains a subsection (H) allowing a member to vote in person, by proxy, or by absentee ballot unless expressly prohibited by the governing documents, and permits electronic voting once the board adopts guidelines. Retrieved text of \u00a7 55.1-1815 confirms it addresses records/meetings/notice, and related search snippets (e.g., a law-firm summary citing 'Va. Code \u00a7\u00a7 55.1-1815, 55.1-1953') confirm 55.1-1815 is the POA Act's absentee-ballot/electronic-voting counterpart to the Condominium Act's \u00a7 55.1-1953. Separately, \u00a7 55.1-1832(D) states that if a vote is required to be obtained by secret ballot, any electronic means used must protect the identity of the voter, but this only applies once a secret-ballot requirement already exists elsewhere (e.g., in governing documents); the POA Act itself does not appear to independently mandate secret ballots or impose double-envelope mail-ballot procedures the way some other jurisdictions' statutes do, and no such double-envelope requirement was found in the sections retrieved. By contrast, the Virginia Condominium Act, \u00a7 55.1-1949(5), explicitly states that 'Voting by secret or written ballot in an open meeting is a violation of this chapter except for the election of officers,' but that provision applies to condominiums, not property owners' associations, and per the instructions only the POA Act provision is reported here. Because no POA Act section was found that comprehensively covers secret ballot mechanics or double-envelope mail-ballot procedures, \u00a7 55.1-1815(H) is reported as the closest and most directly applicable provision (mail/absentee ballot voting), with governs_topic marked 'partial.'",
             "topic_keys": [
@@ -2615,7 +2627,8 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "\u00a7 55.1-1815. Access to association records; association meetings; notice.A. The association shall keep detailed records of receipts and expenditures affecting the operation and administration of the association. All financial books and records shall be kept in accordance with generally accepted accounting practices. The association shall maintain individual assessment account records. The associat",
                         "topic_match": "no",
-                        "topic_match_reason": "This section covers access to association records and meeting notice, not secret ballot or mail ballot voting procedures."
+                        "topic_match_reason": "This section covers access to association records and meeting notice, not secret ballot or mail ballot voting procedures.",
+                        "last_change_check": "2026-09-26T14:50:24-07:00"
                     },
                     "candidates": [
                         {
@@ -2628,11 +2641,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:24-07:00",
+            "link_content_hash": "fab291a08100e08fffd8ddb9e68d4ef0be57aa24306faf023a3f2e8adcb7b96b",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1815/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:24-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2648,14 +2667,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1939(5)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1939/",
-            "last_verified": "2026-09-26T11:56:37-07:00",
-            "last_change_check": "2026-09-26T11:56:37-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "d3118ff63f628eaeb6a3a7a56c84c8a1c50eb78a4e3f832b4e4f8ea9ab49bb82",
             "notes": "Virginia's Condominium Act does not contain a detailed statutory scheme of candidate qualification/disqualification criteria (e.g., felony convictions, delinquency, term limits) comparable to some other states. The most directly applicable provision is the Statement of Unit Owner Rights, \u00a7 55.1-1939, which provides that a unit owner has 'the right to serve on the executive board if duly elected and a member in good standing of the unit owners' association, except to the extent that the condominium instruments provide otherwise.' This establishes a baseline statutory right to board service but expressly defers specific qualification/disqualification standards to the condominium instruments (declaration/bylaws) rather than prescribing them in the statute itself. A related but narrower provision, \u00a7 55.1-1954 (Officers), addresses disqualification of an officer who ceases to be a unit owner where the instruments require officers to be unit owners, but this concerns officers/ownership status rather than general candidate eligibility for director elections. No single Condominium Act section comprehensively governs candidate qualification/disqualification for board elections; the Act largely leaves such rules to the condominium instruments, with \u00a7 55.1-1939 serving as the operative statutory anchor point and default rule.",
             "topic_keys": [
@@ -2692,7 +2712,8 @@
                         "excerpt_chars": 1565,
                         "excerpt_opening": "\u00a7 55.1-1939. Statement of unit owner rights.Every unit owner who is a member in good standing of a unit owners' association shall have the following rights:1. The right of access to all books and records kept by or on behalf of the unit owners' association according to and subject to the provisions of \u00a7 55.1-1945, including records of all financial transactions;2. The right to cast a vote on any m",
                         "topic_match": "no",
-                        "topic_match_reason": "\u00a7 55.1-1939 lists general unit owner rights (access to records, voting, meeting notice, due process), not candidate qualification or disqualification rules for elections."
+                        "topic_match_reason": "\u00a7 55.1-1939 lists general unit owner rights (access to records, voting, meeting notice, due process), not candidate qualification or disqualification rules for elections.",
+                        "last_change_check": "2026-09-26T14:50:25-07:00"
                     },
                     "candidates": [
                         {
@@ -2705,11 +2726,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:25-07:00",
+            "link_content_hash": "d3118ff63f628eaeb6a3a7a56c84c8a1c50eb78a4e3f832b4e4f8ea9ab49bb82",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1939/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:25-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2725,14 +2752,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1952 (Virginia Condominium Act)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1952/",
-            "last_verified": "2026-09-26T11:58:00-07:00",
-            "last_change_check": "2026-09-26T11:58:00-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "3566eb24de556c2467c9ab2a8eb7cca8099765ff45937de0b534258d7a172bfd",
             "notes": "Section 55.1-1952(A) provides that unless the condominium instruments provide otherwise, a quorum of the unit owners' association is deemed present if persons entitled to cast more than one-third of the votes are present at the beginning of the meeting, and this quorum persists throughout the meeting until adjourned. Subsection B sets the executive board (director) meeting quorum at one-half of the votes of that body, absent a larger majority specified in the condominium instruments. Subsection H (referenced in 55.1-1952(A)) and \u00a7 55.1-1949 address failure-to-obtain-quorum procedures for annual/director-election meetings. This is the single most directly applicable Condominium Act provision governing quorum thresholds for both director elections and owner votes.",
             "topic_keys": [
@@ -2767,7 +2795,8 @@
                         "excerpt_chars": 1868,
                         "excerpt_opening": "\u00a7 55.1-1952. Meetings of unit owners' association and executive board; quorums.A. Unless the condominium instruments otherwise provide or as specified in subsection H of \u00a7 55.1-1953, a quorum shall be deemed to be present throughout any meeting of the unit owners' association until adjourned if persons entitled to cast more than one-third of the votes are present at the beginning of such meeting. ",
                         "topic_match": "yes",
-                        "topic_match_reason": "\u00a7 55.1-1952 directly establishes quorum thresholds for unit owner and executive board meetings under the Virginia Condominium Act."
+                        "topic_match_reason": "\u00a7 55.1-1952 directly establishes quorum thresholds for unit owner and executive board meetings under the Virginia Condominium Act.",
+                        "last_change_check": "2026-09-26T14:50:25-07:00"
                     },
                     "candidates": [
                         {
@@ -2780,11 +2809,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:25-07:00",
+            "link_content_hash": "3566eb24de556c2467c9ab2a8eb7cca8099765ff45937de0b534258d7a172bfd",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1952/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:26-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2800,14 +2835,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1815(G)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1815/",
-            "last_verified": "2026-09-26T11:58:24-07:00",
-            "last_change_check": "2026-09-26T11:58:24-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "fab291a08100e08fffd8ddb9e68d4ef0be57aa24306faf023a3f2e8adcb7b96b",
             "notes": "The Property Owners' Association Act does not contain a detailed election-specific statute (e.g., separate nomination periods, first/second notice of election, or candidate-list deadlines) comparable to regulatory schemes for other common interest communities. The closest and most directly applicable POA Act provision is \u00a7 55.1-1815(G), which requires that the bylaws specify an officer or agent who must send notice of any annual or regularly scheduled meeting (the meeting at which board elections typically occur under the bylaws) at least 14 days in advance, and notice of any other meeting at least 7 days in advance. Subsection H of the same section separately addresses member voting methods (in person, proxy, or absentee ballot) at such meetings. Because the statute sets a general meeting-notice timeline rather than a dedicated multi-step 'election notice and preparation' procedure, this is reported as a partial match: it governs the timing of notice preceding the meeting at which elections occur, but does not itself prescribe a distinct election notice/preparation timeline (e.g., nomination windows or separate first/second election notices).",
             "topic_keys": [
@@ -2844,7 +2880,8 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "\u00a7 55.1-1815. Access to association records; association meetings; notice.A. The association shall keep detailed records of receipts and expenditures affecting the operation and administration of the association. All financial books and records shall be kept in accordance with generally accepted accounting practices. The association shall maintain individual assessment account records. The associat",
                         "topic_match": "no",
-                        "topic_match_reason": "\u00a755.1-1815 concerns access to association records and meeting notice generally, not the specific election notice/preparation timeline requirement."
+                        "topic_match_reason": "\u00a755.1-1815 concerns access to association records and meeting notice generally, not the specific election notice/preparation timeline requirement.",
+                        "last_change_check": "2026-09-26T14:50:27-07:00"
                     },
                     "candidates": [
                         {
@@ -2857,11 +2894,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:27-07:00",
+            "link_content_hash": "fab291a08100e08fffd8ddb9e68d4ef0be57aa24306faf023a3f2e8adcb7b96b",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1815/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:27-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2877,14 +2920,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1828(C)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1828/",
-            "last_verified": "2026-09-26T11:58:45-07:00",
-            "last_change_check": "2026-09-26T11:58:45-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "2900eeaa5dec36b705fb25548f58f276c189505006df1a8556f68d90c6620d85",
             "notes": "This is the only ADR-related provision in the Property Owners' Association Act. It is permissive, not mandatory: 'A declaration may provide for arbitration of disputes or other means of alternative dispute resolution. Any such arbitration held in accordance with this subsection shall be consistent with the provisions of this chapter and Chapter 21 (\u00a7 8.01-577 et seq.) of Title 8.01.' The POAA does not impose a statutory pre-litigation ADR requirement (e.g., no certificate of compliance, no mandatory request-for-resolution process, no tolling provision) applicable to all associations; it simply authorizes a declaration to establish arbitration/ADR procedures if the association chooses to include them. Because no jurisdiction-wide mandatory pre-suit ADR duty exists, but the statute does address ADR as an association governance option, 'partial' is the appropriate classification.",
             "topic_keys": [
@@ -2921,7 +2965,8 @@
                         "excerpt_chars": 2351,
                         "excerpt_opening": "\u00a7 55.1-1828. Compliance with declaration.A. Every lot owner, and all those entitled to occupy a lot, shall comply with all lawful provisions of this chapter and all provisions of the declaration. Any lack of such compliance shall be grounds for an action to recover sums due, for damages or injunctive relief, or for any other remedy available at law or in equity, maintainable by the association or ",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched \u00a7 55.1-1828 addresses compliance with the declaration and attorney fee recovery in enforcement actions, not alternative dispute resolution requirements before litigation."
+                        "topic_match_reason": "The fetched \u00a7 55.1-1828 addresses compliance with the declaration and attorney fee recovery in enforcement actions, not alternative dispute resolution requirements before litigation.",
+                        "last_change_check": "2026-09-26T14:50:27-07:00"
                     },
                     "candidates": [
                         {
@@ -2934,11 +2979,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:27-07:00",
+            "link_content_hash": "2900eeaa5dec36b705fb25548f58f276c189505006df1a8556f68d90c6620d85",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1828/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:28-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2954,14 +3005,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code Ann. \u00a7 55.1-1819(C) (Property Owners' Association Act, Adoption and enforcement of rules)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1819/",
-            "last_verified": "2026-09-26T11:59:00-07:00",
-            "last_change_check": "2026-09-26T11:59:00-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:53-07:00",
+            "last_change_check": "2026-09-26T14:50:53-07:00",
+            "last_verified_method": "ai",
             "content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
             "notes": "Subsection C of the Virginia Property Owners' Association Act requires that before a fine/charge action is taken, the member must receive written notice of the alleged violation and a reasonable opportunity to cure; if uncorrected, the member must be given an opportunity to be heard and represented by counsel before the board or other tribunal specified in the documents. Notice of the hearing (including possible actions) must be hand delivered or sent by registered/certified mail at least 14 days before the hearing, and the hearing result must be delivered within 7 days after the hearing. This is the single most directly applicable provision in the POAA governing pre-fine notice and hearing procedures; confirmed by retrieving the official law.lis.virginia.gov codified section text.",
             "topic_keys": [
@@ -2997,7 +3049,8 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "\u00a7 55.1-1819. Adoption and enforcement of rules.A. Except as otherwise provided in this chapter, the board of directors shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common areas and with respect to such other areas of responsibility assigned to the association by the declaration, except where expressly reserved by the declaration to the memb",
                         "topic_match": "no",
-                        "topic_match_reason": "This text covers general rulemaking authority and enforcement remedies like injunctions/damages, not the specific notice-and-hearing procedures required before imposing fines, which are addressed in \u00a7 55.1-1819(D) or related fine-specific provisions."
+                        "topic_match_reason": "This text covers general rulemaking authority and enforcement remedies like injunctions/damages, not the specific notice-and-hearing procedures required before imposing fines, which are addressed in \u00a7 55.1-1819(D) or related fine-specific provisions.",
+                        "last_change_check": "2026-09-26T14:50:28-07:00"
                     },
                     "candidates": [
                         {
@@ -3010,11 +3063,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:28-07:00",
+            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1819/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:29-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3030,14 +3089,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1959(C)-(D)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1959/",
-            "last_verified": "2026-09-26T11:59:16-07:00",
-            "last_change_check": "2026-09-26T11:59:16-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:54-07:00",
+            "last_change_check": "2026-09-26T14:50:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "6579ce9254da1a05eadaa67fb92cb137c1b785945b165820ff28ae79bfb0f45f",
             "notes": "This is the Virginia Condominium Act provision governing notice and hearing before an executive board may assess charges/fines against a unit owner for a rule or covenant violation. Subsection C requires that before any such action, the unit owner be given a reasonable opportunity to correct the violation after written notice, and if uncorrected, an opportunity to be heard and represented by counsel before the executive board or other specified tribunal; notice of the hearing (including the actions that may be taken) must be hand delivered or mailed by registered/certified U.S. mail at least 14 days in advance, and the written hearing result must be delivered within 7 days of the hearing. Subsection D caps monetary charges at $50 per single offense or $10/day for continuing violations (max 90 days).",
             "topic_keys": [
@@ -3072,7 +3132,8 @@
                         "excerpt_chars": 3995,
                         "excerpt_opening": "\u00a7 55.1-1959. Suspension of services for failure to pay assessments; corrective action; assessment of charges for violations; notice; hearing; adoption and enforcement of rules and regulations.A. Except as otherwise provided in this chapter, the executive board shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common elements and with respect to ",
                         "topic_match": "yes",
-                        "topic_match_reason": "\u00a7 55.1-1959 is the Virginia Condominium Act provision covering assessment of charges for violations with required notice and hearing procedures, matching the due process topic and claimed citation."
+                        "topic_match_reason": "\u00a7 55.1-1959 is the Virginia Condominium Act provision covering assessment of charges for violations with required notice and hearing procedures, matching the due process topic and claimed citation.",
+                        "last_change_check": "2026-09-26T14:50:29-07:00"
                     },
                     "candidates": [
                         {
@@ -3085,11 +3146,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:29-07:00",
+            "link_content_hash": "6579ce9254da1a05eadaa67fb92cb137c1b785945b165820ff28ae79bfb0f45f",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1959/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:29-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3105,14 +3172,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-2133(A)(11)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-2133/",
-            "last_verified": "2026-09-26T11:59:40-07:00",
-            "last_change_check": "2026-09-26T12:00:32-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:54-07:00",
+            "last_change_check": "2026-09-26T14:50:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "7e243732046588475da6d1ba18f70f4573de0882f17615b63de19390ce5af6ca",
             "notes": "The Virginia Real Estate Cooperative Act's 'Powers of the association' section grants the association power to 'Impose charges for late payment of assessments and, after notice and an opportunity to be heard, levy fines not to exceed $50 for each instance for violations of the declaration, bylaws, and rules and regulations of the association.' This is the only due-process-before-fines provision found in Chapter 21 (the Cooperative Act). Unlike the parallel provisions in the Property Owners' Association Act (\u00a7 55.1-1819) and the Condominium Act (\u00a7 55.1-1959), which specify detailed procedures (e.g., 14-day advance written notice, opportunity to be heard/represented by counsel, written notice of hearing result within 7 days), the Cooperative Act text located only requires generic 'notice and an opportunity to be heard' with no further procedural specifics (no stated minimum notice period, no requirement for written notice content detailing the violation, no requirement of a written decision). No separate, more detailed hearing-procedure section analogous to \u00a7 55.1-1959 was found within Chapter 21 after reviewing the chapter's table of contents and article summaries. Because the statute imposes only the bare notice-and-hearing requirement without the fuller procedural safeguards described in the topic, it is coded as governing the topic only partially.",
             "topic_keys": [
@@ -3149,7 +3217,8 @@
                         "excerpt_chars": 2738,
                         "excerpt_opening": "\u00a7 55.1-2133. Powers of the association.A. Except as provided in subsection B, and subject to the provisions of the declaration, the association, even if unincorporated, may:1. Adopt and amend bylaws and rules and regulations;2. Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from proprietary lessees;3. Hire and discharge managing agents ",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text covers general association powers but is truncated before reaching subsection (A)(11), so it cannot be confirmed to address fine notice and hearing procedures."
+                        "topic_match_reason": "The fetched text covers general association powers but is truncated before reaching subsection (A)(11), so it cannot be confirmed to address fine notice and hearing procedures.",
+                        "last_change_check": "2026-09-26T14:50:29-07:00"
                     },
                     "candidates": [
                         {
@@ -3187,7 +3256,8 @@
                         "excerpt_chars": 2738,
                         "excerpt_opening": "\u00a7 55.1-2133. Powers of the association.A. Except as provided in subsection B, and subject to the provisions of the declaration, the association, even if unincorporated, may:1. Adopt and amend bylaws and rules and regulations;2. Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from proprietary lessees;3. Hire and discharge managing agents ",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-09-26T14:50:29-07:00"
                     },
                     "candidates": [
                         {
@@ -3200,11 +3270,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:29-07:00",
+            "link_content_hash": "7e243732046588475da6d1ba18f70f4573de0882f17615b63de19390ce5af6ca",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-2133/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:30-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3224,14 +3300,15 @@
                 "at": "2026-09-26T12:12:32-07:00",
                 "outcome": "all_subjects_confirmed"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1819(D) (Adoption and enforcement of rules)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1819/",
-            "last_verified": "2026-09-26T11:59:56-07:00",
-            "last_change_check": "2026-09-26T11:59:56-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:54-07:00",
+            "last_change_check": "2026-09-26T14:50:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
             "notes": "Retrieved directly from the official Virginia legislative site (law.lis.virginia.gov). Subsection D of \u00a7 55.1-1819 (Property Owners' Association Act, Title 55.1, Ch. 18) sets the statutory cap on association charges/fines: 'The amount of any charges so assessed shall not be limited to the expense or damage to the association caused by the violation, but shall not exceed $50 for a single offense or $10 per day for any offense of a continuing nature... the total charges for any offense of a continuing nature shall not be assessed for a period exceeding 90 days.' Subsection C of the same section also imposes the required notice-and-hearing procedure that must precede any such charge. This is the single most directly applicable provision for fine-schedule limits under the POA Act; the parallel condominium-specific cap (\u00a7 55.1-1959) does not apply here since the entity is a POA, not a condominium or cooperative.",
             "topic_keys": [
@@ -3267,7 +3344,8 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "\u00a7 55.1-1819. Adoption and enforcement of rules.A. Except as otherwise provided in this chapter, the board of directors shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common areas and with respect to such other areas of responsibility assigned to the association by the declaration, except where expressly reserved by the declaration to the memb",
                         "topic_match": "no",
-                        "topic_match_reason": "This section addresses general rulemaking and enforcement authority, not statutory limits or guidance on setting fine amounts, which is covered elsewhere (e.g., \u00a7 55.1-1819(D) fine schedule specifics not shown here or in a different subsection like \u00a7 55.1-1819 charges provisions)."
+                        "topic_match_reason": "This section addresses general rulemaking and enforcement authority, not statutory limits or guidance on setting fine amounts, which is covered elsewhere (e.g., \u00a7 55.1-1819(D) fine schedule specifics not shown here or in a different subsection like \u00a7 55.1-1819 charges provisions).",
+                        "last_change_check": "2026-09-26T14:50:30-07:00"
                     },
                     "candidates": [
                         {
@@ -3280,11 +3358,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:30-07:00",
+            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1819/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:31-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3300,14 +3384,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-2134",
             "url": "https://law.lis.virginia.gov/vacode/55.1-2134/",
-            "last_verified": "2026-09-26T12:01:49-07:00",
-            "last_change_check": "2026-09-26T12:03:56-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:54-07:00",
+            "last_change_check": "2026-09-26T14:50:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "dae4be4fbc6fa0f25c97a8ab998bcda57d2fe95f52973469a94225c9a650548c",
             "notes": "The Virginia Real Estate Cooperative Act does not contain a codified 'business judgment rule' provision analogous to those found in general nonprofit or corporate statutes (e.g., no presumption of good faith, no explicit court-non-interference standard). The closest and most directly applicable provision is Va. Code \u00a7 55.1-2134, which sets the standard of care for executive board members and officers: they must exercise 'the care required of fiduciaries of the proprietary lessees if appointed by the declarant and (ii) ordinary and reasonable care if elected by the proprietary lessees' (retrieved from law.lis.virginia.gov). This establishes the duty-of-care baseline against which board conduct is judged but does not itself articulate a business-judgment-rule presumption or immunity/limits framework, so it only partially addresses the topic as described.",
             "topic_keys": [
@@ -3344,7 +3429,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a7 55.1-2134. Executive board members and officers.A. Except as provided in the declaration, the bylaws, subsection B, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise (i) the care required of fiduciaries of the proprietary lesse",
                         "topic_match": "yes",
-                        "topic_match_reason": "\u00a7 55.1-2134 establishes the standard of care for executive board members (fiduciary care if declarant-appointed, ordinary/reasonable care if elected), which is the Cooperative Act provision governing business judgment-type protection and its limits."
+                        "topic_match_reason": "\u00a7 55.1-2134 establishes the standard of care for executive board members (fiduciary care if declarant-appointed, ordinary/reasonable care if elected), which is the Cooperative Act provision governing business judgment-type protection and its limits.",
+                        "last_change_check": "2026-09-26T14:50:31-07:00"
                     },
                     "candidates": [
                         {
@@ -3381,7 +3467,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a7 55.1-2134. Executive board members and officers.A. Except as provided in the declaration, the bylaws, subsection B, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise (i) the care required of fiduciaries of the proprietary lesse",
                         "topic_match": "yes",
-                        "topic_match_reason": "\u00a7 55.1-2134 sets fiduciary/ordinary care standards for executive board members and officers, addressing duty of loyalty/self-dealing concerns under the Virginia Real Estate Cooperative Act."
+                        "topic_match_reason": "\u00a7 55.1-2134 sets fiduciary/ordinary care standards for executive board members and officers, addressing duty of loyalty/self-dealing concerns under the Virginia Real Estate Cooperative Act.",
+                        "last_change_check": "2026-09-26T14:50:31-07:00"
                     },
                     "candidates": [
                         {
@@ -3394,11 +3481,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:31-07:00",
+            "link_content_hash": "dae4be4fbc6fa0f25c97a8ab998bcda57d2fe95f52973469a94225c9a650548c",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-2134/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:31-07:00"
+                }
+            },
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Va. Code \u00a7 55.1-2134 (its own text does not address fiduciary/business_judgment, fiduciary/duty_of_loyalty). No cited section addresses fiduciary/business_judgment, fiduciary/duty_of_loyalty, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T12:12:39-07:00",
             "admission_rejected_by": "auto_split",
@@ -3419,14 +3512,15 @@
                 "outcome": "no_relevant_section",
                 "had_builder": true
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-2134(A)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-2134/",
-            "last_verified": "2026-09-26T12:02:59-07:00",
-            "last_change_check": "2026-09-26T12:02:59-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:54-07:00",
+            "last_change_check": "2026-09-26T14:50:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "dae4be4fbc6fa0f25c97a8ab998bcda57d2fe95f52973469a94225c9a650548c",
             "notes": "The Virginia Real Estate Cooperative Act's provision on executive board members and officers states: 'In the performance of their duties, the officers and members of the executive board are required to exercise (i) the care required of fiduciaries of the proprietary lessees if appointed by the declarant and (ii) ordinary and reasonable care if elected by the proprietary lessees.' This establishes the applicable standard of care for board members/officers of a cooperative association, which is the closest analog to a due-diligence/informed-decision duty within the Cooperative Act itself. However, unlike the Virginia Nonstock Corporation Act (Va. Code \u00a7 13.1-870, which is NOT part of the Cooperative Act and was excluded per instructions), the Cooperative Act's Article 3 does not contain an explicit statutory provision requiring 'reasonable inquiry' or expressly authorizing reliance on reports/experts/officers in making decisions. No more specific Cooperative Act section on investigation duties or reliance-on-experts was found in the retrieved pages of Chapter 21 (\u00a7 55.1-2100 et seq.).",
             "topic_keys": [
@@ -3462,7 +3556,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a7 55.1-2134. Executive board members and officers.A. Except as provided in the declaration, the bylaws, subsection B, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise (i) the care required of fiduciaries of the proprietary lesse",
                         "topic_match": "yes",
-                        "topic_match_reason": "\u00a755.1-2134(A) imposes fiduciary/ordinary care duties on executive board members, which requires informed decision-making, matching the due diligence topic under the Cooperative Act."
+                        "topic_match_reason": "\u00a755.1-2134(A) imposes fiduciary/ordinary care duties on executive board members, which requires informed decision-making, matching the due diligence topic under the Cooperative Act.",
+                        "last_change_check": "2026-09-26T14:50:31-07:00"
                     },
                     "candidates": [
                         {
@@ -3475,11 +3570,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:31-07:00",
+            "link_content_hash": "dae4be4fbc6fa0f25c97a8ab998bcda57d2fe95f52973469a94225c9a650548c",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-2134/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:32-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3495,14 +3596,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1964(E) (Liability for common expenses; late fees)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1964/",
-            "last_verified": "2026-09-26T12:05:29-07:00",
-            "last_change_check": "2026-09-26T12:05:29-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:54-07:00",
+            "last_change_check": "2026-09-26T14:50:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "36d41da5cfad0ed3004f10cb7ae7c2c5b49f1824e423fec02e2d3efad5b6e90a",
             "notes": "The Virginia Condominium Act (Title 55.1, Chapter 19) does not contain a freestanding, general provision limiting officer/director personal liability or addressing D&O insurance for condominium unit owners' associations. The only director/officer liability language found within Chapter 19 itself is the narrow rule in \u00a7 55.1-1964(E), which states that a director or officer is not liable for failure to perform his fiduciary duty if a necessary additional assessment is rescinded by the association, and requires the association to indemnify the director or officer against damage from any resulting claimed breach of fiduciary duty in that specific scenario. A related but likewise narrow reference appears in \u00a7 55.1-1955 (warranty review committee members insured/indemnified 'to the same extent as officers or directors under the condominium instruments or applicable law'), which points outward to 'applicable law' rather than stating a general rule itself. The substantive, general limitation-of-liability, indemnification, and insurance framework for condominium association directors and officers in Virginia is actually supplied by the Virginia Nonstock Corporation Act (Title 13.1, Chapter 10 \u2014 e.g., \u00a7\u00a7 13.1-870.1, 13.1-870.2, 13.1-876 through 13.1-880), since condominium unit owners' associations are typically organized as nonstock corporations; that source was excluded here per instructions to report only the Condominium Act provision. Because Chapter 19 itself only partially and narrowly addresses this topic, governs_topic is marked 'partial' and confidence is moderate. Also note the cited page is a Justia mirror of the 2019 codification (effective October 1, 2019); I was unable to independently retrieve the current law.lis.virginia.gov page for this exact section in this session, so the citation's currency could not be fully verified against the official site.",
             "topic_keys": [
@@ -3539,7 +3641,8 @@
                         "excerpt_chars": 3998,
                         "excerpt_opening": "\u00a7 55.1-1964. Liability for common expenses; late fees; additional assessment; authority to borrow.A. Except to the extent that the condominium instruments provide otherwise, any common expenses associated with the maintenance, repair, renovation, restoration, or replacement of any limited common element shall be specially assessed against the condominium unit to which that limited common element w",
                         "topic_match": "no",
-                        "topic_match_reason": "This section addresses assessment of common expenses and special assessments, not personal liability risks or D&O insurance for board members/officers."
+                        "topic_match_reason": "This section addresses assessment of common expenses and special assessments, not personal liability risks or D&O insurance for board members/officers.",
+                        "last_change_check": "2026-09-26T14:50:32-07:00"
                     },
                     "candidates": [
                         {
@@ -3552,11 +3655,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:32-07:00",
+            "link_content_hash": "36d41da5cfad0ed3004f10cb7ae7c2c5b49f1824e423fec02e2d3efad5b6e90a",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1964/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:33-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3572,14 +3681,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1832(F)-(G)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1832/",
-            "last_verified": "2026-09-26T12:07:11-07:00",
-            "last_change_check": "2026-09-26T12:07:11-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:54-07:00",
+            "last_change_check": "2026-09-26T14:50:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "a6237a3f8ade9f2286dfb64f5bfa3a51583690bf9b26334700cf22d17f7a2be8",
             "notes": "Section 55.1-1832, titled 'Use of technology,' is the Property Owners' Association Act provision authorizing virtual/electronic meetings. Subsection F provides that any meeting of the association, the board of directors, or any committee may be held entirely or partially by electronic means, provided the board of directors has adopted guidelines for use of electronic means for such meetings, and that such guidelines ensure persons accessing the meeting are authorized to do so and that persons entitled to participate have an opportunity to do so; the board of directors determines whether a meeting may be held entirely or partially electronically. Subsection G requires the association to provide, at its own expense, a reasonable alternative for any person lacking capability or desire to use electronic means. Subsection H excludes certain enforcement/lien/foreclosure notices from the section's coverage. This is distinct from the separate Virginia Condominium Act provisions (e.g., \u00a7 55.1-1949/1953), which do not apply because the association here is a POAA (non-condominium, non-cooperative) association.",
             "topic_keys": [
@@ -3614,7 +3724,8 @@
                         "excerpt_chars": 2693,
                         "excerpt_opening": "\u00a7 55.1-1832. Use of technology.A. Unless expressly prohibited by the declaration, (i) any notice required to be sent or received or (ii) any signature, vote, consent, or approval required to be obtained under any declaration or bylaw provision or any provision of this chapter may be accomplished using electronic means.B. The association, the lot owners, and those entitled to occupy a lot may perfo",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text covers general use of electronic means for notices, signatures, and voting under \u00a7 55.1-1832, but the excerpt is cut off before reaching subsections (F)-(G), so it cannot be confirmed whether those specific subsections address virtual/hybrid meeting authority."
+                        "topic_match_reason": "The fetched text covers general use of electronic means for notices, signatures, and voting under \u00a7 55.1-1832, but the excerpt is cut off before reaching subsections (F)-(G), so it cannot be confirmed whether those specific subsections address virtual/hybrid meeting authority.",
+                        "last_change_check": "2026-09-26T14:50:33-07:00"
                     },
                     "candidates": [
                         {
@@ -3627,11 +3738,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:33-07:00",
+            "link_content_hash": "a6237a3f8ade9f2286dfb64f5bfa3a51583690bf9b26334700cf22d17f7a2be8",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1832/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:33-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3647,14 +3764,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-1819",
             "url": "https://law.lis.virginia.gov/vacode/55.1-1819/",
-            "last_verified": "2026-09-26T12:12:28-07:00",
-            "last_change_check": "2026-09-26T12:12:28-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:54-07:00",
+            "last_change_check": "2026-09-26T14:50:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
             "notes": "Narrowed on 2026-09-26 from: Va. Code \u00a7 55.1-1819 \u2014 The Property Owners' Association Act contains no dedicated architectural-review or architectural-approval-authority statute. Architectural approval authority in Virginia POA-governed communities is instead created by the recorded declaration/CC&Rs and any architectural guidelines adopted under it; the only statutory hook in the POAA is the board's general rule adoption-and-enforcement power in \u00a7 55.1-1819, which Virginia circuit courts (e.g., Loudoun County Circuit Court in Lee's Crossing HOA v. Zinone) have construed as establishing board authority to adopt and enforce rules, including architectural guidelines, without needing separate express authority in the governing documents. Commentary sources confirm 'The POAA does not prescribe a universal architectural-review procedure; architectural authority and approval standards are set by the recorded declaration/CC&Rs and any architectural guidelines, enforced through the board's general rulemaking power (Va. Code \u00a7\u00a7 55.1-1800, 55.1-1819).' No section number like '55.1-1815' or similar establishes an architectural review board directly by statute; \u00a7 55.1-1816 (board meetings) was found irrelevant to approval authority despite being cited in some ARC guideline footnotes (it only governs meeting/executive-session procedure). Given the topic requires the single most directly applicable provision and Virginia has no dedicated statute, \u00a7 55.1-1819 is reported as the closest statutory basis, but it only partially covers the topic since it supplies general rule-making/enforcement power rather than a specific grant of architectural approval authority.",
             "topic_keys": [
@@ -3689,16 +3807,23 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "\u00a7 55.1-1819. Adoption and enforcement of rules.A. Except as otherwise provided in this chapter, the board of directors shall have the power to establish, adopt, and enforce rules and regulations with respect to use of the common areas and with respect to such other areas of responsibility assigned to the association by the declaration, except where expressly reserved by the declaration to the memb",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section directly addresses procedures for adopting, publishing, and amending/repealing rules and regulations by the board and membership, matching the amendment_procedures topic."
+                        "topic_match_reason": "This section directly addresses procedures for adopting, publishing, and amending/repealing rules and regulations by the board and membership, matching the amendment_procedures topic.",
+                        "last_change_check": "2026-09-26T14:50:33-07:00"
                     },
                     "candidates": []
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:33-07:00",
+            "link_content_hash": "630f621e27d5cfa4701606564ebb79b26f9ce06189d1498dc9e72ab157dfdd43",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1819/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:34-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3718,14 +3843,15 @@
                 "at": "2026-09-26T12:12:28-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Va. Code \u00a7 55.1-2309 (Resale Disclosure Act)",
             "url": "https://law.lis.virginia.gov/vacode/55.1-2309/",
-            "last_verified": "2026-09-26T12:14:42-07:00",
-            "last_change_check": "2026-09-26T12:14:42-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T14:50:54-07:00",
+            "last_change_check": "2026-09-26T14:50:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "206b9f0e12187f353c16cb789711c53c6e6b15be7b754976c0f2b2055fda3d43",
             "notes": "IMPORTANT: The former Virginia Condominium Act resale-certificate provisions (old \u00a7\u00a7 55.1-1990 'Resale by purchaser; contract disclosure; right of cancellation' and 55.1-1991 'Contents of resale certificate; delivery', Chapter 19) were repealed and consolidated, effective July 1, 2023 (Acts 2023, cc. 387, 388), into a new, separate Chapter 23.1, the 'Resale Disclosure Act' (\u00a7\u00a7 55.1-2307 et seq.), which now governs resale-document requirements uniformly for condominiums, property owners' associations, cooperatives, and horizontal property regimes. The official Code of Virginia site (law.lis.virginia.gov) confirms this: the Chapter 23.1 definitions section states that 'Association' means an association created pursuant to the Property Owners' Association Act (\u00a7 55.1-1800 et seq.), the Virginia Condominium Act (\u00a7 55.1-1900 et seq.), or the Virginia Real Estate Cooperative Act (\u00a7 55.1-2100 et seq.), or a council of co-owners created pursuant to the Horizontal Property Act (\u00a7 55.1-2000 et seq.). Because the task instructs reporting the statute 'as it currently stands' and not a repealed provision, \u00a7 55.1-2309 (the current, in-force provision requiring the seller to obtain and deliver a resale certificate before resale) is reported here rather than the now-repealed \u00a7 55.1-1990/1991 of the Condominium Act chapter itself, even though the underlying condominium association's resale obligations are still triggered because it is a condominium under the Condominium Act. The related section \u00a7 55.1-2310 ('Resale certificate; form and contents') specifies the itemized list of documents/information the certificate must contain and should be read together with \u00a7 55.1-2309; \u00a7 55.1-2309 was selected as the single most directly applicable section because it is the operative delivery/obtain requirement and its full current text was directly retrieved from the official site.",
             "topic_keys": [
@@ -3760,7 +3886,8 @@
                         "excerpt_chars": 1398,
                         "excerpt_opening": "\u00a7 55.1-2309. Resale certificate; delivery.A. The seller or the seller's agent shall obtain the resale certificate from the association and provide such resale certificate to the purchaser or the purchaser's agent. This requirement shall not be waived or changed by agreement.B. Unless exempt pursuant to \u00a7 55.1-2317, the association, the association's managing agent, or any third party preparing the",
                         "topic_match": "yes",
-                        "topic_match_reason": "\u00a7 55.1-2309 is part of the Virginia Condominium Act (Title 55.1, Chapter 23) and specifically governs delivery of the resale certificate required at unit resale, matching the topic."
+                        "topic_match_reason": "\u00a7 55.1-2309 is part of the Virginia Condominium Act (Title 55.1, Chapter 23) and specifically governs delivery of the resale certificate required at unit resale, matching the topic.",
+                        "last_change_check": "2026-09-26T14:50:34-07:00"
                     },
                     "candidates": [
                         {
@@ -3773,11 +3900,17 @@
                     ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:34-07:00",
+            "link_content_hash": "206b9f0e12187f353c16cb789711c53c6e6b15be7b754976c0f2b2055fda3d43",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-2309/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:35-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3793,6 +3926,90 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Va. Code \u00a7 55.1-2308",
+            "url": "https://law.lis.virginia.gov/vacode/55.1-2308/",
+            "last_verified": "2026-09-26T14:50:54-07:00",
+            "last_change_check": "2026-09-26T14:50:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "69d4e43a6b7d346dcff91e82949cbb3cbe82976cfd704a4e89e558acf2609b2f",
+            "notes": "IMPORTANT: The provision requested (former Va. Code \u00a7 55.1-1990, part of the Virginia Condominium Act, Chapter 19) was repealed effective July 1, 2023, by Acts 2023, cc. 387, 388. The Condominium Act's resale-disclosure article (former \u00a7\u00a7 55.1-1990 through -1995) was consolidated, along with the parallel Property Owners' Association Act provisions, into a single new, freestanding chapter: the Resale Disclosure Act, Va. Code Title 55.1, Chapter 23.1 (\u00a7\u00a7 55.1-2307 to -2317). This new chapter is NOT part of the Condominium Act (Chapter 19); it is a separate chapter that applies uniformly across condominiums, cooperatives, and lots governed by property owners' associations. Because the Condominium Act itself no longer contains a resale-disclosure provision, \u00a7 55.1-2308 (Contract for resale; disclosures) is the current, codified statute that actually governs resale disclosure duties for a Virginia condominium unit resale today. The retrieved official text confirms: 'Unless exempt pursuant to \u00a7 55.1-2317, any contract for the resale of a unit in a common interest community shall disclose (i) that the unit is located in a common interest community...' and cross-references the resale certificate content requirements (\u00a7 55.1-2310), delivery (\u00a7 55.1-2309), and cancellation rights (\u00a7 55.1-2312) within the same new chapter. If strict adherence to 'Condominium Act only' is required regardless of current codification, then source_found should be treated as 'no' for that narrower request, since Chapter 19 no longer contains an operative resale-disclosure section.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.75,
+            "discovered_at": "2026-09-26T14:33:22-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.75,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T14:33:22-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T14:33:22-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/55.1-2308/",
+                        "content_hash": "69d4e43a6b7d346dcff91e82949cbb3cbe82976cfd704a4e89e558acf2609b2f",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-2308",
+                        "sections_observed": [
+                            "55.1-2308"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 940,
+                        "excerpt_opening": "\u00a7 55.1-2308. Contract for resale; disclosures.Unless exempt pursuant to \u00a7 55.1-2317, any contract for the resale of a unit in a common interest community shall disclose (i) that the unit is located in a common interest community; (ii) that the seller or the seller's agent is required to obtain from the association a resale certificate and provide it to the purchaser or the purchaser's agent; (iii)",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-09-26T14:50:35-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.lis.virginia.gov",
+                            "origin": "official_pattern",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-26T14:50:35-07:00",
+            "link_content_hash": "69d4e43a6b7d346dcff91e82949cbb3cbe82976cfd704a4e89e558acf2609b2f",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-2308/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T14:50:35-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         }
     ],
@@ -4222,6 +4439,14 @@
             "checked_at": "2026-09-26T12:07:28-07:00",
             "recheck_after": "2026-10-26T12:07:28-07:00",
             "attempts": 1
+        }
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-09-26",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried)."
         }
     }
 }

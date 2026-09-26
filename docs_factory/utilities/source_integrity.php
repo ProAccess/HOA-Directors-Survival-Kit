@@ -378,7 +378,15 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
         // mismatches on 2026-09-20 were named bodies of guidance - CAI, UCIOA, general
         // nonprofit governance - being told they "may be the wrong body of law" for not
         // having a section number they were never going to have.
-        if ($reportsUnmatched) {
+        if ($reportsUnmatched && (string)($source['repair_checked']['outcome'] ?? '') === 'replacements_share_defect') {
+            $add(
+                'info',
+                'citation_outside_recorded_acts',
+                implode(', ', $topicKeys),
+                'This citation is outside the acts recorded for this state, and a repair search found only more law outside them. That usually means an act that applies here is not recorded yet, rather than that this source is wrong.',
+                'No automated step. If this law governs associations here, it belongs among the state\'s recorded acts; until then this source stays in use.'
+            );
+        } elseif ($reportsUnmatched) {
             $add(
                 'review',
                 'citation_unmatched',
@@ -908,11 +916,43 @@ function sourceIntegrityRepairTopic($client, string $jKey, string $layer, string
         ];
     }
 
+    // A replacement only counts if it does not carry the same fault. Virginia's resale repair kept
+    // finding Resale Disclosure Act sections - sound law, but outside the acts on record - so each
+    // "repair" added another flagged source and the original stayed flagged: a loop (2026-09-26).
+    $stillFlagged = [];
+    foreach (sourceIntegrityFindings($jKey, $layer) as $f) {
+        if (!in_array((string)$f['code'], sourceIntegrityCitationLevelCodes(), true)) continue;
+        if (!in_array($topicKey, array_filter(array_map('trim', explode(',', (string)$f['topic_key']))), true)) continue;
+        $stillFlagged[(int)$f['source_index']] = trim((string)$f['citation']);
+    }
+    $sound = array_values(array_filter($added, static fn(string $c): bool => !in_array($c, $stillFlagged, true)));
+
+    if ($sound) {
+        $replaced = sourceIntegrityRejectUnrepairable($jKey, $layer, $topicKey,
+            'It was replaced by a source confirmed on an official page: ' . implode('; ', $sound) . '.');
+        return [
+            'repaired' => true,
+            'added' => $sound,
+            'rejected' => [],
+            'detail' => 'Confirmed ' . count($sound) . ' replacement source(s).' . ($replaced ? ' The source(s) they replace were set aside and can be restored.' : ''),
+        ];
+    }
+
+    // Every replacement shares the fault: the acts on record are the likelier gap, so nothing is
+    // rejected and the finding is settled as information rather than offered for repair again.
+    $rules = loadRulesJson($jKey, $layer);
+    foreach (array_keys($stillFlagged) as $idx) {
+        if (!isset($rules['sources'][$idx])) continue;
+        $rules['sources'][$idx]['repair_checked'] = ['at' => date('c'), 'outcome' => 'replacements_share_defect', 'found' => $added];
+    }
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base !== '') @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
     return [
-        'repaired' => true,
-        'added' => $added,
+        'repaired' => false,
+        'added' => [],
         'rejected' => [],
-        'detail' => 'Confirmed ' . count($added) . ' replacement source(s). The previous source was left in place for review rather than deleted.',
+        'detail' => 'The search found only more law outside this state\'s recorded acts (' . implode('; ', $added) . '). That usually means an act that applies here is not recorded yet, not that the source is wrong, so nothing was rejected and this is no longer offered for repair.',
     ];
 }
 
@@ -924,7 +964,7 @@ function sourceIntegrityRepairTopic($client, string $jKey, string $layer, string
  *
  * @return array<int,array{index:int,citation:string,code:string}>
  */
-function sourceIntegrityRejectUnrepairable(string $jKey, string $layer, string $topicKey): array
+function sourceIntegrityRejectUnrepairable(string $jKey, string $layer, string $topicKey, string $replacedBy = ''): array
 {
     $condemning = [];
     foreach (sourceIntegrityFindings($jKey, $layer) as $f) {
@@ -948,7 +988,7 @@ function sourceIntegrityRejectUnrepairable(string $jKey, string $layer, string $
         if ((string)($sources[$sourceIndex]['admission_status'] ?? '') === 'rejected') continue;
         $sources[$sourceIndex]['admission_status'] = 'rejected';
         $sources[$sourceIndex]['admission_rejected_reason'] = (string)$f['detail']
-            . ' A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.';
+            . ($replacedBy !== '' ? ' ' . $replacedBy : ' A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.');
         $sources[$sourceIndex]['admission_rejected_at'] = date('c');
         $sources[$sourceIndex]['admission_rejected_by'] = 'auto_repair';
         $rejected[] = [
