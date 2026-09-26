@@ -984,6 +984,13 @@ function sourceOfficialUrlBuilders(): array
             if (!preg_match('/^(\d{1,3})\./', $section, $m)) return '';
             return 'https://statutes.capitol.texas.gov/Docs/' . $code . '/htm/' . $code . '.' . $m[1] . '.htm';
         },
+        // Virginia — per-section page. The chapter pages sources were linked to are tables of
+        // contents. Read 2026-09-26: §§ 55.1-1815, 55.1-1941, 55.1-2106, 54.1-2354.4 and 55.1-1977
+        // shown with their text; a made-up § 55.1-1899 not found.
+        'us/va' => static function (string $citation, string $section): string {
+            if (!preg_match('/^\d{1,3}(?:\.\d+)?-\d+(?:\.\d+)?$/', $section)) return '';
+            return 'https://law.lis.virginia.gov/vacode/' . $section . '/';
+        },
     ];
 }
 
@@ -2928,7 +2935,10 @@ function excerptLooksHeadingOnly(string $excerpt): bool
     $text = (string)preg_replace('/NOTICE: This online infobase.*$/s', '', $text);
     $text = (string)preg_replace('/\bReferences(?=[A-Z0-9])/', ' ', $text);
 
-    return str_word_count(trim($text)) < 8;
+    $words = str_word_count(trim($text));
+    // A long section title from a table of contents has no finished sentence, while law always
+    // does: Virginia's 25-word titles passed as text (2026-09-26). Flags only those 3 of 260 stored passages.
+    return $words < 8 || ($words < 60 && !preg_match('/[a-z)\]]\.(\s|$)/', $text));
 }
 
 /**
@@ -2993,7 +3003,9 @@ function excerptLooksLikeCitationList(string $excerpt): bool
 function excerptRepealedSections(string $excerpt, array $sections): array
 {
     return array_values(array_filter($sections, static fn($t): bool => (bool)preg_match(
-        '/' . preg_quote((string)$t, '/') . '\.?\s*[\[(]?\s*(?:repealed|expired)\b/i', $excerpt)));
+        '/' . preg_quote((string)$t, '/') . '\.?\s*[\[(]?\s*(?:repealed|expired)\b/i',
+        $excerpt
+    )));
 }
 
 /**
@@ -3192,6 +3204,46 @@ function screenSourceLink(array $source, int $timeout): array
  */
 function applySourceLinkVerdict(array &$source, array $verdict, string $checkedAt, string $jKey, string $layer = 'system'): void
 {
+    // A page naming the section without its text (a contents page, a bare heading) is replaced by
+    // the section's own official page when that page shows the text: Virginia's split pieces kept
+    // their originals' chapter links and could not be read (2026-09-26).
+    if (in_array((string)($verdict['status'] ?? ''), ['heading_only', 'contents_listing', 'citation_list'], true)) {
+        $citation = (string)($source['citation'] ?? '');
+        $official = sourceOfficialUrlForCitation($jKey, $citation);
+        $current = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))));
+        if ($official !== '' && !in_array($official, $current, true)) {
+            $check = verifyCandidateContainsSection($official, $citation);
+            if (!empty($check['contains'])) {
+                $failing = (string)($verdict['url'] ?? '');
+                $source['url'] = implode(' | ', array_values(array_unique(array_map(static fn(string $u): string => $u === $failing ? $official : $u, $current ?: [$official]))));
+                $source['url_rewritten_at'] = $checkedAt;
+                $source['url_rewritten_reason'] = 'The link showed only the section\'s heading or a contents listing; it was replaced with the section\'s own official page, which was verified to show its text.';
+                // The old passage was a heading, not law, so a fresh baseline is recorded rather than a change reported.
+                foreach ((array)($source['topic_discovery'] ?? []) as $topicKey => $entry) {
+                    if (is_array($entry)) unset($source['topic_discovery'][$topicKey]['verification']);
+                }
+                $verdict = [
+                    'status' => 'ok',
+                    'detail' => 'Cited section is displayed on its own official page.',
+                    'url' => $official,
+                    'hash' => (string)($check['content_hash'] ?? ''),
+                    'url_status' => [$official => ['status' => 'ok', 'detail' => 'Cited section is displayed on its own official page.', 'checked_at' => $checkedAt]],
+                    'proof' => [
+                        'url' => $official,
+                        'content_hash' => (string)($check['content_hash'] ?? ''),
+                        'excerpt' => (string)($check['excerpt'] ?? ''),
+                        'found_sections' => (array)($check['found_sections'] ?? []),
+                        'missing_sections' => (array)($check['missing_sections'] ?? []),
+                        'citation_claimed' => $citation,
+                        'method' => 'page_screening',
+                        'authority_tier' => 'official',
+                    ],
+                ];
+                appendAuditLog('sourceLinkRepointed', ['jurisdiction' => $jKey, 'layer' => $layer, 'citation' => $citation, 'from' => $failing, 'to' => $official]);
+            }
+        }
+    }
+
     $rewrites = (array)($verdict['url_rewrites'] ?? []);
     if ($rewrites) {
         $urls = array_map('trim', explode('|', (string)($source['url'] ?? '')));
@@ -4580,7 +4632,7 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
     // Deliberately not touching 'version' (ruleset content did not change) or
     // 'next_review_due' (a section-presence check is not an annual legal review, and
     // advancing it would let a discovery run skip a year-end cycle).
-    $rules['last_verified'] = date('Y-m-d');
+    $rules['last_verified'] = date('c');
     $base = $layer === 'system' ? systemBase() : authorBase();
     if ($base === '') {
         return ['ok' => false, 'error' => 'Unable to resolve legal package storage path.'];
@@ -11907,7 +11959,7 @@ switch ($action) {
                     $verParts = explode('.', (string)($rules['version'] ?? '1.0'));
                     $verParts[count($verParts) - 1] = (int)($verParts[count($verParts) - 1]) + 1;
                     $rules['version'] = implode('.', $verParts);
-                    $rules['last_verified'] = date('Y-m-d');
+                    $rules['last_verified'] = date('c');
                     $rBase = $layer === 'system' ? systemBase() : authorBase();
                     $rPath = $rBase . '/jurisdictions/' . $jKey . '/rules.json';
                     @file_put_contents($rPath, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
@@ -13649,7 +13701,7 @@ switch ($action) {
             if (!file_exists($path)) jsonExit(['error' => 'rules.json not found.'], 404);
 
             $existing = json_decode(file_get_contents($path), true) ?? [];
-            $existing['last_verified'] = date('Y-m-d');
+            $existing['last_verified'] = date('c');
 
             // Bump version: 1.1 → 1.2 (minor) or 1.x → 2.0 (major)
             $cur = (string)($existing['version'] ?? '1.0');

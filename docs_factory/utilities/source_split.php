@@ -89,7 +89,11 @@ function sourceSplitTopics(array $source): array
 function sourceSplitNeedsCheck(string $jKey, array $source): bool
 {
     if ((string)($source['admission_status'] ?? '') === 'rejected') return false;
-    if ((int)($source['split_checked']['version'] ?? 0) >= SOURCE_SPLIT_VERSION) return false;
+    $checked = (array)($source['split_checked'] ?? []);
+    // A page nobody could find is worth one more look once the state gains a link builder.
+    $retryWithBuilder = (string)($checked['outcome'] ?? '') === 'nothing_verified' && empty($checked['had_builder'])
+        && isset(sourceOfficialUrlBuilders()[strtolower($jKey)]);
+    if ((int)($checked['version'] ?? 0) >= SOURCE_SPLIT_VERSION && !$retryWithBuilder) return false;
     $citation = (string)($source['citation'] ?? '');
     return (bool)sourceSplitPieces($jKey, $citation, count(sourceSplitTopics($source)) > 1);
 }
@@ -309,7 +313,12 @@ function sourceSplitBundledSource($client, string $jKey, string $layer, int $ind
     }
     // Retired only when something was actually confirmed: an unreadable page proves nothing either way.
     $retire = $plan['verified_any'] && ($added || !$plan['kept']);
-    $sources[$index]['split_checked'] = ['version' => SOURCE_SPLIT_VERSION, 'at' => $now, 'outcome' => $added ? 'split' : ($retire ? 'no_relevant_section' : 'nothing_verified')];
+    $sources[$index]['split_checked'] = [
+        'version' => SOURCE_SPLIT_VERSION,
+        'at' => $now,
+        'outcome' => $added ? 'split' : ($retire ? 'no_relevant_section' : 'nothing_verified'),
+        'had_builder' => isset(sourceOfficialUrlBuilders()[strtolower($jKey)])
+    ];
     $droppedText = array_map(static fn(array $d): string => $d['citation'] . ' (' . $d['why'] . ')', $plan['dropped']);
     if ($retire) {
         $sources[$index]['admission_status'] = 'rejected';

@@ -5598,7 +5598,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<button class="btn btn-sm btn-outline-dark" id="integrity-check-' + safeId + '" ' + (fullCheckRunning ? 'disabled ' : '') +
                 'title="Screens each source\'s live page, verifies topic relevance and checks the stored records, then does on its own what the report would otherwise ask you to click: confirming the governing acts and splitting bundled sources. Paid steps run at most once per item and are recorded, so they are never repeated. Nothing is deleted." ' +
                 'onclick="_runFullSourceHealthCheck(\'' + jKey + '\')">' +
-                (fullCheckRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> ' + escapeHtml(fullCheckStepLabel) : '<i class="fa fa-clipboard-list"></i> Check saved sources for problems') + '</button>' +
+                (fullCheckRunning ? '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> ' + escapeHtml(fullCheckStepLabel) : '<i class="fa fa-clipboard-list"></i> Check saved sources for problems') + '</button>' +
                 (!fullCheckRunning ? '<span style="font-size:0.82em">' + (integrityResult ? _srcHealthBadge(integrityActionable === 0, integrityDeferred) : '<span class="text-muted">not checked yet</span>') + '</span>' : '') +
                 (!fullCheckRunning && integrityHasDetail ? _srcDetailToggleLink('integrity-result-' + safeId, integrityOpenByDefault) : '') +
                 '<span class="text-muted" style="font-size:0.82em">Checks every source, then does what it safely can on its own. Any paid step runs at most once per item; nothing is deleted.</span>' +
@@ -5836,6 +5836,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<div class="d-flex align-items-center lp-source-toggle" style="gap:8px;flex:1;cursor:pointer" title="Show or hide this source\'s verification results." onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">' +
                     '<i class="fa source-caret fa-caret-right"></i>' +
                     '<strong>' + escapeHtml(s.citation) + '</strong>' +
+                    (_srcSectionTitle(s) ? '<span class="text-muted" style="font-weight:normal"> \u2014 ' + escapeHtml(_srcSectionTitle(s)) + '</span>' : '') +
                     _srcRejectedBadgeHtml(s) +
                     '</div>' +
                     '</div>' +
@@ -6237,10 +6238,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // Same one-click restore as _restoreAcceptedSource(), reachable from the "Check saved
         // sources for problems" panel directly instead of requiring the operator to already
         // know that opening Review on that specific source card reveals a Restore button.
-        async function _srcRestoreRejected(jKey, index) {
+        async function _srcRestoreRejected(jKey, index, btn = null) {
             const state = _srcAccordionState[jKey];
             const source = state && Array.isArray(state.sources) ? state.sources[index] : null;
             if (!source) return;
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Restoring…';
+            }
             source.admission_status = 'admitted';
             await _srcPersist(jKey);
         }
@@ -6394,7 +6399,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _srcAcceptChangedText(jKey, sourceIndex, btn) {
             if (btn) {
                 btn.disabled = true;
-                btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Accepting…';
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Accepting…';
             }
             try {
                 await call('markSourceVerified', {
@@ -8545,6 +8550,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '\n\nNothing was deleted. Use Review on this card to restore it.';
         }
 
+        // A citation built from its section number alone (as splitting produces) carries no title, but
+        // the page's own heading is already on file in the proof's opening text, so it is read from there.
+        function _srcSectionTitle(s) {
+            const citation = String((s && s.citation) || '');
+            if (!citation || citation.includes('(')) return '';
+            const m = citation.match(/(\d[\dA-Za-z.\-]*[\dA-Za-z])\s*$/);
+            if (!m) return '';
+            const token = m[1];
+            for (const entry of Object.values((s && s.topic_discovery) || {})) {
+                const opening = String(((entry || {}).verification || {}).excerpt_opening || '').trim();
+                const at = opening.indexOf(token);
+                if (at < 0 || at > 20) continue;
+                const rest = opening.slice(at + token.length).replace(/^[.\s]+/, '');
+                const t = rest.match(/^(.{3,300}?)\.(?=\s*[-A-Z(\d]|\s*$)/);
+                if (!t) continue;
+                const title = t[1].trim();
+                return title === title.toUpperCase() ? title.charAt(0) + title.slice(1).toLowerCase() : title;
+            }
+            return '';
+        }
+
         function _srcRejectedBadgeHtml(s) {
             if (String((s && s.admission_status) || '') !== 'rejected') return '';
             return ' <span class="badge badge-danger" style="cursor:help" title="' + escapeHtml(_srcRejectedReasonText(s)) + '">Rejected</span>';
@@ -8573,7 +8599,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const splitEntries = allRejected.filter(x => String((x.s || {}).admission_rejected_by || '') === 'auto_split');
             const entryHtml = x => '<div class="text-muted" style="font-size:0.95em">• <span style="cursor:help" title="' + escapeHtml(_srcRejectedReasonText(x.s)) + '">' + escapeHtml(_srcTruncate(String(x.s.citation || ''), 90)) + '</span>' +
                 ' <button type="button" class="btn btn-link p-0 align-baseline" style="font-size:1em" onclick="_srcJumpToSource(\'' + jKey + '\', ' + x.i + ')">Show me</button>' +
-                ' <button type="button" class="btn btn-sm btn-outline-success py-0 px-1 ml-1" style="font-size:0.85em" onclick="_srcRestoreRejected(\'' + jKey + '\', ' + x.i + ')"><i class="fa fa-undo"></i> Restore</button>' +
+                ' <button type="button" class="btn btn-sm btn-outline-success py-0 px-1 ml-1" style="font-size:0.85em" onclick="_srcRestoreRejected(\'' + jKey + '\', ' + x.i + ', this)"><i class="fa fa-undo"></i> Restore</button>' +
                 '</div>';
             const rejectedHtml = (rejectedEntries.length ? ('<div class="mt-2 mb-1">' +
                     '<span class="badge badge-danger">Rejected</span> <strong>' + rejectedEntries.length + ' source(s)</strong> currently rejected - not used as authority, kept on file, restorable in one click.' +
@@ -8927,7 +8953,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const progressText = 'Checking source ' + (i + 1) + ' of ' + indexes.length + ' against its subjects: ' + _srcTruncate(citation, 80);
                     if (auto && typeof opts.onProgress === 'function') opts.onProgress(progressText, i / indexes.length);
                     if (!auto && status) {
-                        status.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> ' +
+                        status.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin lp-status-spinner-xl"></i> ' +
                             escapeHtml(progressText) +
                             ' \u00b7 ' + Math.round((Date.now() - startedAt) / 1000) + 's elapsed \u00b7 leave this tab open</span>' +
                             _renderProgressBar(i / indexes.length);
@@ -9198,7 +9224,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const pane = document.getElementById('integrity-result-' + safeId);
             if (btn) {
                 btn.disabled = true;
-                btn.innerHTML = '<i class="fa fa-spinner fa-spin verify-spinner"></i> Checking…';
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Checking…';
             }
 
             try {

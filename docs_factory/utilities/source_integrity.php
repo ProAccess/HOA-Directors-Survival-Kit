@@ -353,7 +353,7 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
         // Information, not a defect badge: a bundle is usually real law cited too loosely. But only
         // the section its link shows is ever checked, and sections with no bearing on its subjects
         // ride along, so splitting is offered (source_split.php). Once tried, it is settled.
-        $splitPieces = (int)($source['split_checked']['version'] ?? 0) >= SOURCE_SPLIT_VERSION ? [] : sourceSplitPieces($jKey, $citation);
+        $splitPieces = sourceSplitNeedsCheck($jKey, $source) ? sourceSplitPieces($jKey, $citation) : [];
         if ($splitPieces) {
             $add(
                 'info',

@@ -117,8 +117,13 @@ echo "\nD: a built URL is a proposal, not proof\n";
 // verifyCandidateContainsSection() still has to find the section on the page.
 $check(
     'builders are consulted per jurisdiction, not globally',
-    array_keys(sourceOfficialUrlBuilders()) === ['us/ca', 'us/co', 'us/nv', 'us/nc', 'us/tx'],
+    array_keys(sourceOfficialUrlBuilders()) === ['us/ca', 'us/co', 'us/nv', 'us/nc', 'us/tx', 'us/va'],
     implode(',', array_keys(sourceOfficialUrlBuilders()))
+);
+$check(
+    'Virginia builds the section\'s own page, not its chapter',
+    sourceOfficialUrlForCitation('us/va', 'Va. Code § 55.1-1815') === 'https://law.lis.virginia.gov/vacode/55.1-1815/',
+    sourceOfficialUrlForCitation('us/va', 'Va. Code § 55.1-1815')
 );
 
 echo "\nE: every section a citation names gets its own page\n";
