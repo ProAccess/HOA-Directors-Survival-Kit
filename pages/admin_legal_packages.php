@@ -3912,7 +3912,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }));
         }
 
-        // Takes the admin to the step and, where it costs nothing to decide, does it. Paid searches stop at the preview.
+        // Takes the admin to the step and, where it costs nothing to decide, does it. Paid searches ask once, with the live count.
         async function _runNextStep(jKey, key) {
             const onPanel = !!document.getElementById('integrity-check-' + _safeId(jKey)) && document.getElementById('tab-sources')?.classList.contains('active');
             const openState = async () => {
@@ -3968,22 +3968,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     fill.checked = true;
                     fill.dispatchEvent(new Event('change'));
                 }
-                const btn = document.getElementById('btnFindProposedSources');
-                const status = document.getElementById('sourceDiscoveryStatus');
-                if (status) {
-                    status.className = 'text-info';
-                    status.textContent = 'Search setup now targets ' + jKey + ', all topics. Check the cost in the preview, then click \'New Search for Official Sources\'.';
-                }
-                if (btn) {
-                    btn.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'center'
-                    });
-                    btn.style.boxShadow = '0 0 0 4px rgba(0,123,255,.5)';
-                    setTimeout(() => {
-                        btn.style.boxShadow = '';
-                    }, 4000);
-                }
+                document.getElementById('btnFindProposedSources')?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+                await _runSourceDiscoverySearch({
+                    confirm: true
+                });
                 return;
             }
             if (key === 'review') {
@@ -13557,127 +13548,150 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         const btnFindProposedSources = document.getElementById('btnFindProposedSources');
         if (btnFindProposedSources) {
-            btnFindProposedSources.addEventListener('click', async () => {
-                const jurisdictions = _discoverySelection.jurisdictions.slice();
-                const topicKeys = _discoverySelection.topics.slice();
-                const status = document.getElementById('sourceDiscoveryStatus');
-                const resultWrap = document.getElementById('sourceDiscoveryResultWrap');
-                const progressId = 'sd_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
-                let progressTimer = null;
-                if (!jurisdictions.length) {
-                    if (status) {
-                        status.className = 'text-danger';
-                        status.textContent = 'Choose at least one jurisdiction before searching.';
-                    }
-                    return;
-                }
+            btnFindProposedSources.addEventListener('click', () => _runSourceDiscoverySearch());
+        }
 
-                const recentDuplicate = await _sourceDiscoveryRecentDuplicateSearch(jurisdictions, topicKeys);
-                if (recentDuplicate) {
-                    const ago = fmtDateText(recentDuplicate.saved_at || '');
-                    const reuse = confirm(
-                        'These exact jurisdictions and topics were already searched ' + ago + '.\n\n' +
-                        'Click OK to view those results instead (no new search).\n' +
-                        'Click Cancel to search again anyway (this makes new AI requests).'
-                    );
-                    if (reuse) {
-                        _toggleSourcesSetupSection(true);
-                        _discoveryApplySelection(recentDuplicate.jurisdictions || [], recentDuplicate.topic_keys || []);
-                        _renderSourceDiscoveryResults(recentDuplicate.data);
-                        await _screenSourceDiscoveryDuplicates(recentDuplicate.jurisdictions || [], recentDuplicate.data.layer || 'system');
-                        setTimeout(() => document.getElementById('sourceDiscoveryResultWrap')?.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'center'
-                        }), 80);
-                        return;
-                    }
-                }
-
-                _sourceDiscoveryActiveProgressId = progressId;
-                _sourceDiscoveryStopRequested = false;
-                const originalHtml = btnFindProposedSources.innerHTML;
-                btnFindProposedSources.disabled = true;
+        // Shared by 'New Search for Official Sources' and the 'Search for missing sources' step.
+        // Whether a repeat is worth paying for is decided by the preview's count, which skips every
+        // subject already covered or answered. Matching an earlier run's selection proves nothing: a
+        // run that was stopped, or an act added since, leaves real searches owed.
+        async function _runSourceDiscoverySearch(opts = {}) {
+            if (!btnFindProposedSources || btnFindProposedSources.disabled) return;
+            const jurisdictions = _discoverySelection.jurisdictions.slice();
+            const topicKeys = _discoverySelection.topics.slice();
+            const status = document.getElementById('sourceDiscoveryStatus');
+            const resultWrap = document.getElementById('sourceDiscoveryResultWrap');
+            const progressId = 'sd_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+            const layer = document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system';
+            const forceResearch = !!document.getElementById('sourceDiscoveryForceResearch')?.checked;
+            const fillMissingActs = !!document.getElementById('sourceDiscoveryFillActs')?.checked;
+            let progressTimer = null;
+            if (!jurisdictions.length) {
                 if (status) {
-                    status.className = 'text-info';
-                    status.innerHTML = _sourceDiscoveryProgressHtml(null);
+                    status.className = 'text-danger';
+                    status.textContent = 'Choose at least one jurisdiction before searching.';
                 }
-                if (resultWrap) resultWrap.style.display = 'none';
-                progressTimer = setInterval(async () => {
-                    try {
-                        const progressData = await call('getSourceDiscoveryProgress', {
-                            progress_id: progressId
-                        });
-                        // Same in-flight-poll race as the confirm-acts status above: without
-                        // this the last progress frame repaints over the finished result.
-                        if (_sourceDiscoveryActiveProgressId !== progressId) return;
-                        const progress = progressData && progressData.progress ? progressData.progress : {};
-                        if (!status || !progress.topic_key) return;
-                        status.className = 'text-info';
-                        _sourceDiscoveryProgressPaint(status, progress);
-                    } catch (_) {}
-                }, 1200);
+                return;
+            }
 
-                try {
-                    const data = await call('runAiSourceDiscovery', {
-                        layer: document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system',
-                        jurisdictions,
-                        topic_keys: topicKeys,
-                        progress_id: progressId,
-                        force_research: !!document.getElementById('sourceDiscoveryForceResearch')?.checked,
-                        fill_missing_acts: !!document.getElementById('sourceDiscoveryFillActs')?.checked,
-                    });
-                    _renderSourceDiscoveryResults(data);
-                    // Awaited so a reload right after the search finishes cannot abort this
-                    // save mid-flight; results must be durable before the run is reported done.
-                    const resultsSaved = await _saveSourceDiscoveryResult(data, jurisdictions, topicKeys);
-                    // Free and read-only, so newly saved sources never need a separate manual health check.
-                    let healthNeedsLook = 0;
-                    let healthChecked = 0;
-                    for (const j of jurisdictions) {
-                        const health = await _runSourceIntegrityCheck(j);
-                        if (!health) continue;
-                        healthChecked++;
-                        healthNeedsLook += Number((health.counts || {}).blocking || 0) + Number((health.counts || {}).review || 0);
-                    }
-                    // After the health check, which merges duplicates itself; screening earlier offered already-merged records.
-                    await _screenSourceDiscoveryDuplicates(jurisdictions, data.layer || 'system');
-                    if (status) {
-                        const wasCanceled = String(data.run_status || '') === 'canceled';
-                        const truncated = Number(data.topics_truncated || 0);
-                        let msg = wasCanceled ?
-                            'Source search stopped after ' + Number(data.processed || 0) + ' of ' + Number(data.total_requested || 0) + ' searches. Sources found so far were saved.' :
-                            'Source search complete.';
-                        if (truncated > 0) {
-                            msg += ' Note: ' + truncated + ' of ' + Number(data.topics_available || 0) +
-                                ' Topic/Subtopics were not searched because of the per-run topic limit.';
-                        }
-                        if (healthChecked > 0) {
-                            msg += healthNeedsLook > 0 ?
-                                ' Saved sources were checked automatically: ' + healthNeedsLook + ' item(s) need a look. See \'Check Source Health\' in the Sources tab.' :
-                                ' Saved sources were checked automatically: no problems found.';
-                        }
-                        if (!resultsSaved) {
-                            msg += ' Warning: these results could not be saved for later restore — reloading this page now will lose them.';
-                        }
-                        status.className = (!resultsSaved || wasCanceled || truncated > 0 || healthNeedsLook > 0) ? 'text-warning-readable' : 'text-success';
-                        status.textContent = msg;
-                    }
-                    await loadReviewStatus();
-                } catch (e) {
-                    if (status) {
-                        status.className = 'text-danger';
-                        status.textContent = 'Source search failed: ' + (e.message || String(e));
-                    }
-                } finally {
-                    if (progressTimer) clearInterval(progressTimer);
-                    _sourceDiscoveryActiveProgressId = '';
-                    _sourceDiscoveryStopRequested = false;
-                    btnFindProposedSources.disabled = false;
-                    btnFindProposedSources.innerHTML = originalHtml;
-                    _discoveryLoadPresets(true); // Coverage changed, so the gap counts are now stale.
-                    _discoveryRefreshPreview();
+            let planned = null;
+            try {
+                const preview = await call('previewSourceDiscovery', {
+                    jurisdictions,
+                    topic_keys: topicKeys,
+                    force_research: forceResearch ? 1 : 0,
+                    fill_missing_acts: fillMissingActs ? 1 : 0,
+                    layer
+                });
+                planned = Number(((preview || {}).totals || {}).searches || 0);
+            } catch (_) {}
+
+            if (planned === 0) {
+                if (status) {
+                    status.className = 'text-success';
+                    status.textContent = 'Nothing to search: every selected subject already has a verified source or was answered by an earlier search, and nothing has changed since that could alter the answer.';
                 }
-            });
+                const previous = await _sourceDiscoveryRecentDuplicateSearch(jurisdictions, topicKeys);
+                if (previous) {
+                    _renderSourceDiscoveryResults(previous.data);
+                    await _screenSourceDiscoveryDuplicates(previous.jurisdictions || [], previous.data.layer || 'system');
+                    setTimeout(() => document.getElementById('sourceDiscoveryResultWrap')?.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    }), 80);
+                }
+                return;
+            }
+            if (opts.confirm) {
+                const count = planned === null ? 'some' : ('about ' + planned);
+                if (!confirm('Search ' + jurisdictions.join(', ') + ' for missing sources?\n\n' +
+                        'This makes ' + count + ' paid search(es). Subjects that already have a verified source, or were answered by an earlier search, are skipped.')) return;
+            }
+
+            _sourceDiscoveryActiveProgressId = progressId;
+            _sourceDiscoveryStopRequested = false;
+            const originalHtml = btnFindProposedSources.innerHTML;
+            btnFindProposedSources.disabled = true;
+            if (status) {
+                status.className = 'text-info';
+                status.innerHTML = _sourceDiscoveryProgressHtml(null);
+            }
+            if (resultWrap) resultWrap.style.display = 'none';
+            progressTimer = setInterval(async () => {
+                try {
+                    const progressData = await call('getSourceDiscoveryProgress', {
+                        progress_id: progressId
+                    });
+                    // Same in-flight-poll race as the confirm-acts status above: without
+                    // this the last progress frame repaints over the finished result.
+                    if (_sourceDiscoveryActiveProgressId !== progressId) return;
+                    const progress = progressData && progressData.progress ? progressData.progress : {};
+                    if (!status || !progress.topic_key) return;
+                    status.className = 'text-info';
+                    _sourceDiscoveryProgressPaint(status, progress);
+                } catch (_) {}
+            }, 1200);
+
+            try {
+                const data = await call('runAiSourceDiscovery', {
+                    layer,
+                    jurisdictions,
+                    topic_keys: topicKeys,
+                    progress_id: progressId,
+                    force_research: forceResearch,
+                    fill_missing_acts: fillMissingActs,
+                });
+                _renderSourceDiscoveryResults(data);
+                // Awaited so a reload right after the search finishes cannot abort this
+                // save mid-flight; results must be durable before the run is reported done.
+                const resultsSaved = await _saveSourceDiscoveryResult(data, jurisdictions, topicKeys);
+                // Free and read-only, so newly saved sources never need a separate manual health check.
+                let healthNeedsLook = 0;
+                let healthChecked = 0;
+                for (const j of jurisdictions) {
+                    const health = await _runSourceIntegrityCheck(j);
+                    if (!health) continue;
+                    healthChecked++;
+                    healthNeedsLook += Number((health.counts || {}).blocking || 0) + Number((health.counts || {}).review || 0);
+                }
+                // After the health check, which merges duplicates itself; screening earlier offered already-merged records.
+                await _screenSourceDiscoveryDuplicates(jurisdictions, data.layer || 'system');
+                if (status) {
+                    const wasCanceled = String(data.run_status || '') === 'canceled';
+                    const truncated = Number(data.topics_truncated || 0);
+                    let msg = wasCanceled ?
+                        'Source search stopped after ' + Number(data.processed || 0) + ' of ' + Number(data.total_requested || 0) + ' searches. Sources found so far were saved.' :
+                        'Source search complete.';
+                    if (truncated > 0) {
+                        msg += ' Note: ' + truncated + ' of ' + Number(data.topics_available || 0) +
+                            ' Topic/Subtopics were not searched because of the per-run topic limit.';
+                    }
+                    if (healthChecked > 0) {
+                        msg += healthNeedsLook > 0 ?
+                            ' Saved sources were checked automatically: ' + healthNeedsLook + ' item(s) need a look. See \'Check Source Health\' in the Sources tab.' :
+                            ' Saved sources were checked automatically: no problems found.';
+                    }
+                    if (!resultsSaved) {
+                        msg += ' Warning: these results could not be saved for later restore — reloading this page now will lose them.';
+                    }
+                    status.className = (!resultsSaved || wasCanceled || truncated > 0 || healthNeedsLook > 0) ? 'text-warning-readable' : 'text-success';
+                    status.textContent = msg;
+                }
+                await loadReviewStatus();
+            } catch (e) {
+                if (status) {
+                    status.className = 'text-danger';
+                    status.textContent = 'Source search failed: ' + (e.message || String(e));
+                }
+            } finally {
+                if (progressTimer) clearInterval(progressTimer);
+                _sourceDiscoveryActiveProgressId = '';
+                _sourceDiscoveryStopRequested = false;
+                btnFindProposedSources.disabled = false;
+                btnFindProposedSources.innerHTML = originalHtml;
+                _discoveryLoadPresets(true); // Coverage changed, so the gap counts are now stale.
+                _discoveryRefreshPreview();
+            }
         }
 
         const btnRestoreSourceDiscoveryResult = document.getElementById('btnRestoreSourceDiscoveryResult');

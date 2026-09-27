@@ -147,24 +147,24 @@
     },
     "us/ak": {
         "template": "https://www.akleg.gov/basis/statutes.asp#{section}",
-        "support": 8,
+        "support": 15,
         "method": "inferred_from_stored_official_urls",
-        "ai_notes": "The proven per-section template is confirmed by all examples (anchor to statutes.asp#{section}). For an index page, www.akleg.gov/basis/statutes.asp itself only returns a title-level table of contents (Titles 34-46, etc.), not chapter-level section lists. A range-query variant (statutes.asp?media=print&secStart=...&secEnd=...) was found and can return full chapter text (e.g. secStart=18&secEnd=18.",
+        "ai_notes": "Searched www.akleg.gov for a chapter-index or full-chapter-text page for Title 34, Chapter 08 (AS 34.08). The site's main statutes.asp page only returns the top-level Title list, not chapter contents. A range-based print URL pattern was found (e.g. https://www.akleg.gov/basis/statutes.asp?media=print&secStart=18&secEnd=18.30), which returns full text spanning arbitrary section ranges across a Titl",
         "human_confirmed": false,
         "proof": {
             "passed": true,
             "reasons": [],
             "tests": [
                 {
-                    "citation": "Alaska Stat. \u00a7 34.08.800 - Obligation of good faith",
-                    "section": "34.08.800",
-                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.800",
+                    "citation": "Alaska Statutes \u00a7 34.08.390 (Meetings)",
+                    "section": "34.08.390",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.390",
                     "passed": true
                 },
                 {
-                    "citation": "Alaska Stat. \u00a7 10.06.450(b)",
-                    "section": "10.06.450",
-                    "url": "https://www.akleg.gov/basis/statutes.asp#10.06.450",
+                    "citation": "Alaska Stat. \u00a7 10.20.066 (Notice of meetings)",
+                    "section": "10.20.066",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#10.20.066",
                     "passed": true
                 }
             ],
@@ -174,11 +174,11 @@
             ],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-09-24T18:40:48-07:00"
+            "checked_at": "2026-09-27T13:27:37-07:00"
         },
         "attempt": {
-            "on": "2026-09-24T18:40:49-07:00",
-            "evidence": 14,
+            "on": "2026-09-27T13:27:38-07:00",
+            "evidence": 19,
             "ai_used": true
         }
     },
@@ -236,13 +236,24 @@
         "proof": {
             "passed": false,
             "reasons": [
-                "No consistent pattern could be inferred from the stored links."
+                "The pattern did not build a page displaying 33-1817 (https://www.azleg.gov/ars/33/01242.htm)."
             ],
-            "checked_at": "2026-09-24T18:43:26-07:00"
+            "tests": [
+                {
+                    "citation": "A.R.S. \u00a7 33-1817(A)(3)",
+                    "section": "33-1817",
+                    "url": "https://www.azleg.gov/ars/33/01242.htm",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-09-27T14:12:29-07:00"
         },
         "attempt": {
-            "on": "2026-09-24T18:43:26-07:00",
-            "evidence": 19,
+            "on": "2026-09-27T14:13:36-07:00",
+            "evidence": 41,
             "ai_used": true
         }
     },

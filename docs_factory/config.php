@@ -337,9 +337,9 @@ $source_discovery_policy = [
     // Set to 0 to skip it and rely on the model's unread governs_topic self-report instead.
     'verify_topic_match' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_VERIFY_TOPIC_MATCH') ?: '1'))) !== '0',
     'request_timeout_secs' => (int)(getenv('SOURCE_DISCOVERY_REQUEST_TIMEOUT_SECS') ?: 20),
-    // Before re-running a search, offer to reuse a prior search's results if it covered
-    // the exact same jurisdictions/topics within this many hours (avoids redundant, paid
-    // AI calls). 0 disables the reuse offer entirely.
+    // When a search would make no paid searches (everything covered or already answered),
+    // the previous results are shown instead if that run covered the exact same
+    // jurisdictions/topics within this many hours. 0 never shows them.
     'recent_search_reuse_window_hours' => (int)(getenv('SOURCE_DISCOVERY_RECENT_SEARCH_REUSE_WINDOW_HOURS') ?: 24),
 
     // Retrieval-grounded discovery: the model runs a real web search and each proposed

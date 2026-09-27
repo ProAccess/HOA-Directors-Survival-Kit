@@ -1293,7 +1293,13 @@
                     },
                     "effective": "1992-07-01",
                     "applies_when": "Common interest community created on or after 1 July 1992, and in part to older communities.",
-                    "qualifier": "This association is governed by the Colorado Common Interest Ownership Act, C.R.S. 38-33.3-101 et seq. Report only the CCIOA provision."
+                    "qualifier": "This association is governed by the Colorado Common Interest Ownership Act, C.R.S. 38-33.3-101 et seq. Report only the CCIOA provision.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-27T14:34:51-07:00",
+                        "found": false,
+                        "reason": "I was unable to retrieve the verbatim text of C.R.S. 38-33.3-102 ('Applicability of article'), which is the provision of the Colorado Common Interest Ownership Act stating what common interest communities the Act governs, from an official government source (content.leg.colorado.gov) within the search attempts available. My searches returned only a legislative summary PDF noting that CCIOA is codif",
+                        "version": 3
+                    }
                 },
                 {
                     "key": "legacy_condominium",
@@ -1305,7 +1311,13 @@
                         ]
                     },
                     "applies_when": "Condominium created before CCIOA, to the extent CCIOA does not reach it.",
-                    "qualifier": "This association is a Colorado condominium created before CCIOA and governed by the Condominium Ownership Act, C.R.S. 38-33-101 et seq."
+                    "qualifier": "This association is a Colorado condominium created before CCIOA and governed by the Condominium Ownership Act, C.R.S. 38-33-101 et seq.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-27T14:35:04-07:00",
+                        "found": false,
+                        "reason": "Search results returned only summary documents describing the Condominium Ownership Act (article 33 of title 38, C.R.S.) as pre-CCIOA law for common interest communities, and separate title-38 PDF excerpts that covered article 1 (eminent domain), not article 33. None of the retrieved pages displayed the actual verbatim text of the Condominium Ownership Act's own applicability section (e.g., a prov",
+                        "version": 3
+                    }
                 }
             ],
             "overlays": [
@@ -1317,7 +1329,13 @@
                             "7-1"
                         ]
                     },
-                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                    "applies_when": "Association is incorporated as a nonprofit corporation.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-27T14:35:36-07:00",
+                        "found": false,
+                        "reason": "The AI response could not be read.",
+                        "version": 3
+                    }
                 }
             ],
             "notes": "CCIOA reaches pre-1992 communities for some provisions and not others; confirm how that partial retroactivity should be expressed, since it is a vintage axis that does not cleanly partition.",
@@ -1381,6 +1399,20 @@
                         "status": "incomplete"
                     }
                 ]
+            },
+            "ratify_last": {
+                "at": "2026-09-27T14:34:36-07:00",
+                "transient": false,
+                "blockers_plain": [
+                    "Nothing has been recorded showing where Colorado Common Interest Ownership Act says which associations it governs.",
+                    "Nothing has been recorded showing where Condominium Ownership Act says which associations it governs.",
+                    "Nothing has been recorded showing that Colorado Revised Nonprofit Corporation Act applies to associations in this state."
+                ],
+                "acts": {
+                    "ccioa": "no_evidence",
+                    "legacy_condominium": "no_evidence",
+                    "nonprofit_corp": "no_evidence"
+                }
             }
         },
         "us/nc": {
@@ -2479,7 +2511,7 @@
         "us/ar": {
             "label": "Arkansas",
             "model": "unified",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -2496,7 +2528,13 @@
                     "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known",
                     "qualifier": "",
                     "bootstrap_status": "incomplete",
-                    "bootstrap_confidence": 0.35
+                    "bootstrap_confidence": 0.35,
+                    "evidence_search": {
+                        "attempted_on": "2026-09-27T14:24:46-07:00",
+                        "found": false,
+                        "reason": "The quote was not found on https://law.justia.com/codes/arkansas/2020/title-18/subtitle-2/chapter-13/section-18-13-103/ (could not fetch https://law.justia.com/codes/arkansas/2020/title-18/subtitle-2/chapter-13/section-18-13-103/).",
+                        "version": 3
+                    }
                 }
             ],
             "bootstrap": {
@@ -2587,9 +2625,31 @@
                     "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
                     "bootstrap_status": "incomplete",
                     "bootstrap_confidence": 0.4,
-                    "evidence": []
+                    "evidence": [],
+                    "evidence_search": {
+                        "attempted_on": "2026-09-27T14:25:20-07:00",
+                        "found": false,
+                        "reason": "The quote was not found on https://law.justia.com/codes/arkansas/title-4/subtitle-3/chapter-33/subchapter-17/section-4-33-1701/ (could not fetch https://law.justia.com/codes/arkansas/title-4/subtitle-3/chapter-33/subchapter-17/section-4-33-1701/).",
+                        "version": 3
+                    }
                 }
-            ]
+            ],
+            "ratify_last": {
+                "at": "2026-09-27T14:24:25-07:00",
+                "transient": false,
+                "blockers_plain": [
+                    "Horizontal Property Act was proposed with too little certainty to accept without a person looking at it.",
+                    "Nothing has been recorded showing where Horizontal Property Act says which associations it governs.",
+                    "Arkansas Nonprofit Corporation Act of 1993 was proposed with too little certainty to accept without a person looking at it.",
+                    "Nothing has been recorded showing that Arkansas Nonprofit Corporation Act of 1993 applies to associations in this state."
+                ],
+                "acts": {
+                    "condominium": "low_confidence",
+                    "nonprofit_corp": "low_confidence"
+                }
+            },
+            "verified_by": "person:1",
+            "verified_on": "2026-09-27T14:31:47-07:00"
         },
         "us/sc": {
             "label": "us/sc",

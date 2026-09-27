@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Colorado",
     "version": "0.2",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-11T10:56:44-07:00",
+    "last_verified": "2026-09-27T14:35:52-07:00",
     "next_review_due": "2027-01-01",
     "source_discovery": {
         "authority_preference": "official_first",
@@ -16,8 +16,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-209.5(1)(b)(IX)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-23T17:39:28-07:00",
-            "last_change_check": "2026-09-23T17:39:28-07:00",
+            "last_verified": "2026-09-27T14:34:33-07:00",
+            "last_change_check": "2026-09-27T14:34:33-07:00",
             "last_verified_method": "ai",
             "content_hash": "2d3c39b1684d74628af27e8e1e4a4233601547837ecac164b59316303c5c360c",
             "notes": "Colorado's Common Interest Ownership Act does not mandate that HOAs conduct reserve studies on a fixed schedule or with a defined scope. Instead, \u00a7 38-33.3-209.5(1)(b)(IX) requires each association to adopt a written responsible-governance policy addressing when the association has a reserve study prepared, whether there is a funding plan for recommended work and its sources, and whether the study is based on a physical and financial analysis; an internally conducted reserve study is sufficient. Related board duties regarding reserve funds and studies are addressed in \u00a7 38-33.3-303. As of the search date, no statute of general application imposes a mandatory frequency or scope for reserve studies on existing associations.",
@@ -52,20 +52,20 @@
                         "page_age": "",
                         "excerpt_chars": 3997,
                         "excerpt_opening": "38-33.3-209.5 (5); and (b) Make a good-faith effort to coordinate with the unit owner to set up a payment plan that meets the requirements of this section; except that: (I) This section does not apply if the unit owner does not occupy the unit and has acquired the property as a result of: (A) A default of a security interest encumbering the unit; or (B) Foreclosure of the association's lien; and (",
-                        "last_change_check": "2026-09-23T17:38:27-07:00"
+                        "last_change_check": "2026-09-27T14:32:25-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-23T17:38:27-07:00",
+            "link_checked_at": "2026-09-27T14:32:25-07:00",
             "link_content_hash": "2d3c39b1684d74628af27e8e1e4a4233601547837ecac164b59316303c5c360c",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-23T17:38:43-07:00"
+                    "checked_at": "2026-09-27T14:32:33-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -80,20 +80,24 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Colo. Rev. Stat. \u00a7 7-128-401 \u2014 General standards of conduct for directors and officers (Colorado Revised Nonprofit Corporation Act, Title 7, Article 128, Part 4)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2015-title-07.pdf",
-            "last_verified": "2026-09-23T17:39:28-07:00",
-            "last_change_check": "2026-09-23T17:39:28-07:00",
+            "last_verified": "2026-09-27T14:34:33-07:00",
+            "last_change_check": "2026-09-27T14:34:33-07:00",
             "last_verified_method": "ai",
             "content_hash": "52db3ef1c9c2afc8771e4994dd6b8d4b9248d9cbca8bd3deddbdc4efcf63b17e",
             "notes": "C.R.S. \u00a7 7-128-401 is the codified standard of care provision of the Colorado Revised Nonprofit Corporation Act (CRNCA). It requires each director and each officer with discretionary authority to discharge duties: (a) in good faith; (b) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (c) in a manner the director or officer reasonably believes to be in the best interests of the nonprofit corporation. Because the vast majority of Colorado HOAs are organized as nonprofit corporations under the CRNCA (C.R.S. \u00a7\u00a7 7-121-101 to 7-137-301), this section is the primary statutory standard of care governing HOA board members. The companion section \u00a7 7-128-402 addresses limitation of director and officer liability, and \u00a7 7-128-403 addresses conflict-of-interest transactions.",
             "topic_keys": [
                 "fiduciary/standard_of_care"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.97,
             "discovered_at": "2026-09-10T19:47:03-07:00",
             "topic_discovery": {
@@ -122,25 +126,25 @@
                         "page_age": "",
                         "excerpt_chars": 8002,
                         "excerpt_opening": "128 cooperative association for breach or anticipatory repudiation of a marketing contract may be liquidated, but only at an amount or under a formula that is reasonable in light of the actual or anticipated harm caused by the breach or repudiation. A provision that so provides is not a penalty. (2) Upon a breach of a marketing contract, whether by anticipatory repudiation or otherwise, a limited ",
-                        "last_change_check": "2026-09-23T17:38:27-07:00"
+                        "last_change_check": "2026-09-27T14:32:41-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-23T17:38:27-07:00",
+            "link_checked_at": "2026-09-27T14:32:41-07:00",
             "link_content_hash": "52db3ef1c9c2afc8771e4994dd6b8d4b9248d9cbca8bd3deddbdc4efcf63b17e",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2015-title-07.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-23T17:38:51-07:00"
+                    "checked_at": "2026-09-27T14:32:46-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Colo. Rev. Stat \u00a7 7-128-401. Not carried over: Colo. Rev. Stat \u00a7 128 (its own text does not address fiduciary/standard_of_care).",
+            "admission_rejected_at": "2026-09-27T14:35:52-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -150,13 +154,22 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-27T14:35:52-07:00",
+                "outcome": "split",
+                "had_builder": true
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-308 (Colorado Common Interest Ownership Act \u2014 Meetings)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/1998a_sl_164.pdf",
-            "last_verified": "2026-09-23T17:39:28-07:00",
-            "last_change_check": "2026-09-23T17:39:28-07:00",
+            "last_verified": "2026-09-27T14:34:33-07:00",
+            "last_change_check": "2026-09-27T14:34:33-07:00",
             "last_verified_method": "ai",
             "content_hash": "aa4e78493737f19be676c32f094b72fc241606ebde08a50501970c6cdd95e359",
             "notes": "C.R.S. \u00a7 38-33.3-308 is the primary CCIOA statute governing HOA meetings and notice. For member (owner) meetings (annual or special), written notice must be given not less than 10 days nor more than 50 days in advance, delivered by hand or sent prepaid by U.S. mail to each unit owner's mailing address; physical posting in a conspicuous place is also required. The notice must state the time, place, and agenda. For executive board (board of directors) meetings, the statute requires meetings to be open to all members, but does not mandate a specific advance-notice period to owners \u2014 governing documents typically supply a 'reasonable notice' standard (commonly 3\u20137 days). The Colorado Division of Real Estate (dre.colorado.gov/hoa-meetings) confirms these requirements. Note: the Justia URL reflects a prior year's codification; the authoritative current text is published by the Colorado General Assembly at leg.colorado.gov (CRS 2024 Title 38 PDF).",
@@ -191,9 +204,9 @@
                         "page_age": "",
                         "excerpt_chars": 4000,
                         "excerpt_opening": "38-33.3-308. Meetings. (2) All regular and special meetings of the association's executive board, or any committee thereof, shall be open to attendance by all GENDAS FOR MEETINGS OF THE members of the association or their representatives. A EXECUTIVE BOARD SHALL BE MADE REASONABLY AVAILABLE FOR EXAMINATION BY ALL MEMBERS OF THE ASSOCIATION OR THEIR REPRESENTATIVES . Property Ch. 164 38-33.3-309 (2",
-                        "last_change_check": "2026-09-23T17:38:27-07:00",
+                        "last_change_check": "2026-09-27T14:32:52-07:00",
                         "change": {
-                            "detected_at": "2026-09-23T17:38:27-07:00",
+                            "detected_at": "2026-09-27T14:32:52-07:00",
                             "baseline_content_hash": "aa4e78493737f19be676c32f094b72fc241606ebde08a50501970c6cdd95e359",
                             "current_content_hash": "a2661556dfccae6bbc5a421b20f7febd9bf527d7c3378474de08cec5db79a362",
                             "words_added": 4,
@@ -206,13 +219,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-23T17:38:27-07:00",
+            "link_checked_at": "2026-09-27T14:32:52-07:00",
             "link_content_hash": "a2661556dfccae6bbc5a421b20f7febd9bf527d7c3378474de08cec5db79a362",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/1998a_sl_164.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-23T17:38:51-07:00"
+                    "checked_at": "2026-09-27T14:32:52-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -227,13 +240,17 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-308",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-23T17:39:28-07:00",
-            "last_change_check": "2026-09-23T17:39:28-07:00",
+            "last_verified": "2026-09-27T14:34:33-07:00",
+            "last_change_check": "2026-09-27T14:34:33-07:00",
             "last_verified_method": "ai",
             "content_hash": "921ee1000de84239a13a531b3806175e9ea0322f07c766a42647b5dea524a1ad",
             "notes": "CCIOA \u00a7 38-33.3-308 governs meetings of common interest community associations. Subsection (1) sets the 10-to-50-day advance notice window for meetings of unit owners, requiring hand delivery or U.S. mail, with physical posting and permitted electronic/email notice under subsection (2)(b). Subsection (2)(a) requires that board (executive board) meetings be open to members and agendas made reasonably available; CCIOA itself does not set a specific advance-notice period for board meetings (that is generally left to bylaws), though subsection (2)(b) addresses electronic notice of board meetings. Retrieved from Justia's publication of the Colorado Revised Statutes; the official Colorado General Assembly page was not directly retrieved in this search.",
@@ -268,7 +285,7 @@
                         "page_age": "",
                         "excerpt_chars": 3956,
                         "excerpt_opening": "38-33.3-308. Meetings. (1) Meetings of the unit owners, as the members of the association, shall be held at least once each year. Special meetings of the unit owners may be called by the president, by a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than fifty day",
-                        "last_change_check": "2026-09-23T17:38:27-07:00",
+                        "last_change_check": "2026-09-27T14:33:01-07:00",
                         "baseline_accepted_from": "921ee1000de84239a13a531b3806175e9ea0322f07c766a42647b5dea524a1ad"
                     },
                     "candidates": []
@@ -276,13 +293,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-23T17:38:27-07:00",
+            "link_checked_at": "2026-09-27T14:33:01-07:00",
             "link_content_hash": "bc316d1f28016235d33eb6596b2ca5040c9aa37d9a8d44ef60bc0e8870a8a51f",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-23T17:38:51-07:00"
+                    "checked_at": "2026-09-27T14:33:09-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -297,13 +314,17 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Colorado Revised Statutes \u00a7 38-33.3-302(3)(b)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf|https://colorado.public.law/statutes/crs_38-33.3-302",
-            "last_verified": "2026-09-23T17:39:28-07:00",
-            "last_change_check": "2026-09-23T17:39:28-07:00",
+            "last_verified": "2026-09-27T14:34:33-07:00",
+            "last_change_check": "2026-09-27T14:34:33-07:00",
             "last_verified_method": "ai",
             "content_hash": "279a0f1cb701db79a0ea6c16d2f8ef53d4e4968d9e0d6e98ef96a1c8c4293e9e",
             "notes": "Subsection (3)(b) specifically governs architectural approval decisions by HOA boards or committees. It requires that decisions concerning approval or denial of unit owner applications for architectural or landscaping changes be made in accordance with standards and procedures set forth in the declaration or duly adopted rules and regulations or bylaws, and shall not be made arbitrarily or capriciously. This is the single most directly applicable provision within the Colorado Common Interest Ownership Act that establishes the statutory basis for architectural approval authority.",
@@ -338,7 +359,7 @@
                         "page_age": "",
                         "excerpt_chars": 2163,
                         "excerpt_opening": "38-33.3-302. Powers of unit owners' association. (1) Except as provided in subsections (2) and (3) of this section, and subject to the provisions of the declaration, the association, without specific authorization in the declaration, may: (a) Adopt and amend bylaws and rules and regulations; (b) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common exp",
-                        "last_change_check": "2026-09-23T17:38:27-07:00",
+                        "last_change_check": "2026-09-27T14:33:17-07:00",
                         "baseline_accepted_from": "279a0f1cb701db79a0ea6c16d2f8ef53d4e4968d9e0d6e98ef96a1c8c4293e9e"
                     },
                     "candidates": []
@@ -346,13 +367,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-23T17:38:27-07:00",
+            "link_checked_at": "2026-09-27T14:33:17-07:00",
             "link_content_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-23T17:38:51-07:00"
+                    "checked_at": "2026-09-27T14:33:26-07:00"
                 },
                 "https://colorado.public.law/statutes/crs_38-33.3-302": {
                     "status": "ok",
@@ -372,13 +393,17 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "C.R.S. 38-33.3-308",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf|https://colorado.public.law/statutes/crs_38-33.3-308",
-            "last_verified": "2026-09-23T17:39:28-07:00",
-            "last_change_check": "2026-09-23T17:39:28-07:00",
+            "last_verified": "2026-09-27T14:34:33-07:00",
+            "last_change_check": "2026-09-27T14:34:33-07:00",
             "last_verified_method": "ai",
             "content_hash": "c86fd9472a8a08056545ad56957986faff7a06a2ff90c248a7856865586eb44d",
             "notes": "Section 38-33.3-308 establishes meeting notice requirements for Colorado common interest communities (homeowners associations). The section requires notice to be hand-delivered or sent prepaid by United States mail at least 10 but not more than 50 days in advance of unit owner meetings. The notice must state the time, place, and agenda items. Electronic notice by email must be given at least 24 hours before special meetings. Physical posting of notice in a conspicuous place is also required.",
@@ -413,7 +438,7 @@
                         "page_age": "",
                         "excerpt_chars": 2111,
                         "excerpt_opening": "38-33.3-308. Meetings. (1) Meetings of the unit owners, as the members of the association, shall be held at least once each year. Special meetings of the unit owners may be called by the president, by a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than fifty day",
-                        "last_change_check": "2026-09-23T17:38:27-07:00",
+                        "last_change_check": "2026-09-27T14:33:34-07:00",
                         "baseline_accepted_from": "c86fd9472a8a08056545ad56957986faff7a06a2ff90c248a7856865586eb44d"
                     },
                     "candidates": []
@@ -421,13 +446,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-23T17:38:27-07:00",
+            "link_checked_at": "2026-09-27T14:33:34-07:00",
             "link_content_hash": "bc316d1f28016235d33eb6596b2ca5040c9aa37d9a8d44ef60bc0e8870a8a51f",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-23T17:38:52-07:00"
+                    "checked_at": "2026-09-27T14:33:42-07:00"
                 },
                 "https://colorado.public.law/statutes/crs_38-33.3-308": {
                     "status": "ok",
@@ -447,13 +472,17 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "C.R.S. 7-128-401 \u2014 General standards of conduct for directors and officers",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf|https://colorado.public.law/statutes/crs_7-128-401",
-            "last_verified": "2026-09-23T17:39:28-07:00",
-            "last_change_check": "2026-09-23T17:39:28-07:00",
+            "last_verified": "2026-09-27T14:34:33-07:00",
+            "last_change_check": "2026-09-27T14:34:33-07:00",
             "last_verified_method": "ai",
             "content_hash": "d05a0ecd0f7dd2e42f7ae4bfb2f7a73b12800e0e536546569a700e4a1c658b9c",
             "notes": "Section identified as governing general standards of conduct for directors and officers within the Colorado Revised Nonprofit Corporation Act. Full text of the specific duty of care standard could not be fully displayed in search results, but section title and location within nonprofit corporation governance framework clearly indicate this is the applicable statute for director duty of care requirements.",
@@ -488,7 +517,7 @@
                         "page_age": "",
                         "excerpt_chars": 2192,
                         "excerpt_opening": "7-128-401. General standards of conduct for directors and officers. (1) Each director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, and each officer with discretionary authority shall discharge the officer's duties under that authority: (a) In good faith; (b) With the care an ordinarily prudent person in a like positio",
-                        "last_change_check": "2026-09-23T17:38:27-07:00",
+                        "last_change_check": "2026-09-27T14:33:50-07:00",
                         "baseline_accepted_from": "d05a0ecd0f7dd2e42f7ae4bfb2f7a73b12800e0e536546569a700e4a1c658b9c"
                     },
                     "candidates": []
@@ -496,13 +525,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-23T17:38:27-07:00",
+            "link_checked_at": "2026-09-27T14:33:50-07:00",
             "link_content_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-23T17:39:03-07:00"
+                    "checked_at": "2026-09-27T14:33:56-07:00"
                 },
                 "https://colorado.public.law/statutes/crs_7-128-401": {
                     "status": "ok",
@@ -522,13 +551,17 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "C.R.S. 7-128-401",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf|https://colorado.public.law/statutes/crs_7-128-401",
-            "last_verified": "2026-09-23T17:39:28-07:00",
-            "last_change_check": "2026-09-23T17:39:28-07:00",
+            "last_verified": "2026-09-27T14:34:33-07:00",
+            "last_change_check": "2026-09-27T14:34:33-07:00",
             "last_verified_method": "ai",
             "content_hash": "d05a0ecd0f7dd2e42f7ae4bfb2f7a73b12800e0e536546569a700e4a1c658b9c",
             "notes": "Section title confirmed as 'General standards of conduct for directors and officers' in Colorado Revised Nonprofit Corporation Act (Articles 121-137). The table of contents references this section as governing director and officer conduct standards. Full text of the section should address fiduciary duties, investigation requirements, and reliance on reports/experts for nonprofit corporation officers and directors in Colorado.",
@@ -563,7 +596,7 @@
                         "page_age": "",
                         "excerpt_chars": 2192,
                         "excerpt_opening": "7-128-401. General standards of conduct for directors and officers. (1) Each director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, and each officer with discretionary authority shall discharge the officer's duties under that authority: (a) In good faith; (b) With the care an ordinarily prudent person in a like positio",
-                        "last_change_check": "2026-09-23T17:38:27-07:00",
+                        "last_change_check": "2026-09-27T14:34:02-07:00",
                         "baseline_accepted_from": "d05a0ecd0f7dd2e42f7ae4bfb2f7a73b12800e0e536546569a700e4a1c658b9c"
                     },
                     "candidates": []
@@ -571,13 +604,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-23T17:38:27-07:00",
+            "link_checked_at": "2026-09-27T14:34:02-07:00",
             "link_content_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-23T17:39:03-07:00"
+                    "checked_at": "2026-09-27T14:34:08-07:00"
                 },
                 "https://colorado.public.law/statutes/crs_7-128-401": {
                     "status": "ok",
@@ -597,13 +630,17 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "C.R.S. 38-33.3-302 \u2014 Powers of unit owners' association",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf|https://colorado.public.law/statutes/crs_38-33.3-302",
-            "last_verified": "2026-09-23T17:39:28-07:00",
-            "last_change_check": "2026-09-23T17:39:28-07:00",
+            "last_verified": "2026-09-27T14:34:33-07:00",
+            "last_change_check": "2026-09-27T14:34:33-07:00",
             "last_verified_method": "ai",
             "content_hash": "279a0f1cb701db79a0ea6c16d2f8ef53d4e4968d9e0d6e98ef96a1c8c4293e9e",
             "notes": "Section 38-33.3-302(4) provides that decisions concerning the approval or denial of a unit owner's application for architectural or landscaping changes shall be made in accordance with standards and procedures set forth in the declaration or in duly adopted rules and regulations or bylaws of the association, and shall not be made arbitrarily or capriciously. This is part of the Colorado Common Interest Ownership Act (Article 33.3 of Title 38), which governs homeowners associations and common interest communities in Colorado.",
@@ -638,7 +675,7 @@
                         "page_age": "",
                         "excerpt_chars": 2163,
                         "excerpt_opening": "38-33.3-302. Powers of unit owners' association. (1) Except as provided in subsections (2) and (3) of this section, and subject to the provisions of the declaration, the association, without specific authorization in the declaration, may: (a) Adopt and amend bylaws and rules and regulations; (b) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common exp",
-                        "last_change_check": "2026-09-23T17:38:27-07:00",
+                        "last_change_check": "2026-09-27T14:34:14-07:00",
                         "baseline_accepted_from": "279a0f1cb701db79a0ea6c16d2f8ef53d4e4968d9e0d6e98ef96a1c8c4293e9e"
                     },
                     "candidates": []
@@ -646,13 +683,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-23T17:38:27-07:00",
+            "link_checked_at": "2026-09-27T14:34:14-07:00",
             "link_content_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-23T17:39:03-07:00"
+                    "checked_at": "2026-09-27T14:34:22-07:00"
                 },
                 "https://colorado.public.law/statutes/crs_38-33.3-302": {
                     "status": "ok",
@@ -672,6 +709,88 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Colo. Rev. Stat \u00a7 7-128-401",
+            "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
+            "last_verified": "2026-09-27T14:35:52-07:00",
+            "last_change_check": "2026-09-27T14:35:52-07:00",
+            "last_verified_method": "",
+            "content_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
+            "notes": "Split on 2026-09-27 from: Colo. Rev. Stat. \u00a7 7-128-401 \u2014 General standards of conduct for directors and officers (Colorado Revised Nonprofit Corporation Act, Title 7, Article 128, Part 4) \u2014 C.R.S. \u00a7 7-128-401 is the codified standard of care provision of the Colorado Revised Nonprofit Corporation Act (CRNCA). It requires each director and each officer with discretionary authority to discharge duties: (a) in good faith; (b) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (c) in a manner the director or officer reasonably believes to be in the best interests of the nonprofit corporation. Because the vast majority of Colorado HOAs are organized as nonprofit corporations under the CRNCA (C.R.S. \u00a7\u00a7 7-121-101 to 7-137-301), this section is the primary statutory standard of care governing HOA board members. The companion section \u00a7 7-128-402 addresses limitation of director and officer liability, and \u00a7 7-128-403 addresses conflict-of-interest transactions.",
+            "topic_keys": [
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.97,
+            "discovered_at": "2026-09-27T14:35:52-07:00",
+            "topic_discovery": {
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.97,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-27T14:35:52-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "nonprofit_corp",
+                    "verification": {
+                        "verified_at": "2026-09-27T14:35:52-07:00",
+                        "verified_url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
+                        "content_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Colo. Rev. Stat \u00a7 7-128-401",
+                        "sections_observed": [
+                            "7-128-401"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3998,
+                        "excerpt_opening": "7-128-401. General standards of conduct for directors and officers. (1) Each director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, and each officer with discretionary authority shall discharge the officer's duties under that authority: (a) In good faith; (b) With the care an ordinarily prudent person in a like positio",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section directly states the director duty of care standard (ordinarily prudent person under similar circumstances) matching the claimed citation."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-27T14:35:52-07:00",
+            "link_content_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
+            "link_url_status": {
+                "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-27T14:35:52-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-27T14:35:52-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         }
     ],
@@ -736,5 +855,9 @@
             "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 10
         }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-09-27T14:35:54-07:00",
+        "healthy": true
     }
 }

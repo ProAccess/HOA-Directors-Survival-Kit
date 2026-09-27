@@ -543,18 +543,19 @@
             "citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
             "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
             "last_verified": "2026-09-27T13:13:15-07:00",
-            "last_change_check": "2026-09-27T13:13:15-07:00",
+            "last_change_check": "2026-09-27T14:03:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "fab4cb232bc93d65e9456ff0b6bf6496750bd3510208d2576417fba94687972f",
             "notes": "Alabama's condominium act sets budget-based assessment and notice duties for condominium associations; non-condominium HOAs are governed mainly by the Homeowners' Association Act and the recorded declaration/bylaws, which control assessment amounts, increases, and notice.",
             "topic_keys": [
                 "assessments/general_and_notices",
                 "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures",
                 "reserves/funding_standard"
             ],
             "admission_status": "admitted",
-            "discovery_confidence": 0.55,
-            "discovered_at": "2026-09-27T11:44:34-07:00",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-09-27T14:03:31-07:00",
             "topic_discovery": {
                 "reserves/funding_standard": {
                     "confidence": 0.55,
@@ -593,6 +594,43 @@
                             "words_removed": 0,
                             "current_excerpt_opening": "Section 35-8A-315 Assessments for Common Expenses. (a) Until the association makes a common expense assessment, the declarant must pay all common expenses. After any assessment has been made by the association, assessments must be made at least annually, based on a budget adopted at least annually by the association.(b) Except for assessments under subsections (c), (d), and (e), all common expense"
                         }
+                    },
+                    "candidates": [
+                        {
+                            "host": "alison.legislature.state.al.us",
+                            "origin": "official_pattern",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-27T14:03:31-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-27T14:03:31-07:00",
+                        "verified_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
+                        "content_hash": "fab4cb232bc93d65e9456ff0b6bf6496750bd3510208d2576417fba94687972f",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ala. Code \u00a7 35-8A-315 (Assessments for common expenses)",
+                        "sections_observed": [
+                            "35-8A-315"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2407,
+                        "excerpt_opening": "Section 35-8A-315 Assessments for Common Expenses. (a) Until the association makes a common expense assessment, the declarant must pay all common expenses. After any assessment has been made by the association, assessments must be made at least annually, based on a budget adopted at least annually by the association.(b) Except for assessments under subsections (c), (d), and (e), all common expense",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 35-8A-315 governs assessments for common expenses, including authority, process, and allocation, directly addressing special assessment procedures under the Alabama Condominium Act."
                     },
                     "candidates": [
                         {
@@ -3080,7 +3118,7 @@
         }
     ],
     "next_review_due": "2027-01-01",
-    "last_verified": "2026-09-27T12:59:02-07:00",
+    "last_verified": "2026-09-27T14:03:31-07:00",
     "version": "1.3",
     "topic_status": {
         "architectural/appeal_rights": {
@@ -3102,21 +3140,22 @@
             "attempts": 4
         },
         "architectural/approval_authority": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "Ala. Code \u00a7 35-8A-211 (Alterations of Units)",
-            "authority_tier": "official",
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Ala. Code Title 35, Chapter 8B ('Community Development Districts') is a narrow statute (Sections 35-8B-1 through 35-8B-5) that authorizes and regulates the sale of alcoholic beverages in specially-defined 'community development districts' (large private developments in dry counties, etc.). It covers definitions, district establishment via filing with the probate judge, alcohol-sale limitations, applicability of state alcohol laws/regulations, and distribution of alcohol tax revenue. It contains no provisions creating or regulating architectural review committees, design approval processes, or authority over exterior modifications to units/lots. This chapter therefore does not govern architectural approval authority; no such duty or authority is imposed by this chapter for this entity type.",
+            "citation_proposed": "",
+            "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 1,
-            "regime": "condominium",
+            "candidates_tried": 0,
+            "regime": "community_development_district",
             "acts_searched": [
+                "community_development_district",
                 "condominium",
                 "hoa"
             ],
-            "checked_at": "2026-09-27T11:32:08-07:00",
-            "recheck_after": "2026-10-27T11:32:08-07:00",
-            "attempts": 3
+            "checked_at": "2026-09-27T14:02:26-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 4
         },
         "architectural/decision_timeline": {
             "status": "no_authority_found",
@@ -3138,43 +3177,53 @@
         },
         "assessments/general_and_notices": {
             "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ala. Code \u00a7 35-20-12 (Alabama Homeowners' Association Act)",
+            "reason_code": "no_authority_found",
+            "detail": "Ala. Code Title 35, Chapter 8B ('Community Development Districts') is not an HOA-style governance statute. It defines various types of private developments (by acreage, golf courses, marinas, restaurants, etc.) that qualify as 'community development districts' solely for purposes of authorizing the sale and distribution of alcoholic beverages within them, and it governs district establishment (\u00a735-8B-2), alcohol sale/distribution and entertainment districts (\u00a735-8B-3), applicability of state ABC laws (\u00a735-8B-4), and disposition of alcohol tax proceeds to county grant funds (\u00a735-8B-5). None of these sections address member/owner assessments, assessment purpose, or assessment notice requirements. Reviewed sections 35-8B-1 through 35-8B-5 on Justia (reproducing the Code of Alabama) confirm the chapter's scope is limited to alcoholic-beverage licensing/tax matters for these districts, with no assessment-lien or notice-of-assessment provisions comparable to those found in the Alabama Uniform Condominium Act (\u00a735-8A-315) or the original Condominium Ownership Act (\u00a735-8-13). Because this chapter does not impose or address assessment purpose/notice duties, no governing provision exists for this topic within Chapter 35-8B.",
+            "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 5,
-            "checked_at": "2026-09-15T14:21:06-07:00",
-            "recheck_after": "2026-10-15T14:21:06-07:00",
-            "attempts": 1
+            "candidates_tried": 0,
+            "regime": "community_development_district",
+            "acts_searched": [
+                "community_development_district"
+            ],
+            "checked_at": "2026-09-27T14:02:47-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 2
         },
         "assessments/regular_assessment_procedures": {
             "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ala. Code \u00a7 35-20-5(c)(7)",
+            "reason_code": "no_authority_found",
+            "detail": "Ala. Code Title 35, Chapter 8B ('Community Development Districts') is a narrow statute defining specific private golf/social-club residential developments and authorizing on-premises alcohol sales by the club (35-8B-1, 35-8B-3) and disposition of related alcohol-tax proceeds (35-8B-5). Section 35-8B-2 addresses establishment of the district and election of the board of control, but the retrieved text of the chapter contains no provision establishing annual regular assessment authority, a budget/ratification process, dues-increase percentage caps, or member-vote triggers for assessment increases. No section in Chapter 35-8B was found that governs the assessments/regular_assessment_procedures topic; the closest related section (35-8B-2, establishment/board of control) only partially touches governance but does not address assessments at all.",
+            "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 5,
-            "checked_at": "2026-09-15T14:21:45-07:00",
-            "recheck_after": "2026-10-15T14:21:45-07:00",
-            "attempts": 1
+            "candidates_tried": 0,
+            "regime": "community_development_district",
+            "acts_searched": [
+                "community_development_district"
+            ],
+            "checked_at": "2026-09-27T14:03:06-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 2
         },
         "assessments/special_assessment_procedures": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "The section text on the page does not appear to address this topic: \u00a735-20-12(a) concerns liens for unpaid assessments, not the authority, process, limits, or member-vote triggers for special assessments.",
-            "citation_proposed": "Ala. Code \u00a7 35-20-12(a)",
-            "authority_tier": "official",
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Ala. Code Title 35, Chapter 8B ('Community Development Districts') is a narrow five-section chapter (35-8B-1 through 35-8B-5) that defines specific private developments (golf clubs, lake/fishing resorts, large residential tracts, etc.) and governs the establishment of such districts and the sale/taxation of alcoholic beverages within them. Retrieved sections show 35-8B-1 (definitions/alcohol sales), 35-8B-2 (establishment of district via probate filing), and 35-8B-5 (disposition of alcohol sales tax proceeds) \u2014 none address a governing body's authority to levy special assessments against members/owners, procedures, limits, or vote triggers for such assessments. The chapter contains no analog to HOA-style special assessment authority; it is exclusively an alcoholic-beverage-sales/tax district mechanism tied to probate-court establishment, not a homeowner governance or common-expense assessment scheme. Therefore no provision in Chapter 35-8B governs special assessment procedures as described in the topic.",
+            "citation_proposed": "",
+            "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 1,
-            "regime": "hoa",
+            "candidates_tried": 0,
+            "regime": "community_development_district",
             "acts_searched": [
+                "community_development_district",
+                "condominium",
                 "hoa"
             ],
-            "checked_at": "2026-09-27T11:33:28-07:00",
-            "recheck_after": "2026-10-27T11:33:28-07:00",
-            "attempts": 2
+            "checked_at": "2026-09-27T14:03:48-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 4
         },
         "corp_structure/entity_type": {
             "status": "no_authority_found",
@@ -3629,7 +3678,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-27T13:13:24-07:00",
+        "checked_at": "2026-09-27T14:03:48-07:00",
         "healthy": true
     }
 }
