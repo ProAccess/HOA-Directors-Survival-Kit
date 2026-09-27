@@ -790,7 +790,24 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
         'deferred_groups' => array_values(array_map($withSourceCount, $deferredGroups)),
         'split_candidates' => sourceSplitCandidates($jKey, $layer),
         'auto_repair_topics' => $canRepair ? sourceIntegrityAutoRepairTopics($jKey, $layer, $findings) : [],
+        'search_blocker' => sourceIntegritySearchBlocker($jKey, $layer, $counts, $canRepair),
     ];
+}
+
+/**
+ * Why an automatic search for missing sources should wait, or '' if the sources are settled.
+ * Searching first wastes money: new sources can need narrowing, and a parallel-act state searched
+ * before its acts are confirmed silently gets one act's law presented as the state's answer.
+ */
+function sourceIntegritySearchBlocker(string $jKey, string $layer, array $counts, bool $actsConfirmed): string
+{
+    if ((int)($counts['blocking'] ?? 0) + (int)($counts['review'] ?? 0) > 0) return 'some saved sources still need a look';
+    if (sourceSplitCandidates($jKey, $layer)) return 'some saved sources still need splitting or narrowing';
+    if (!empty(sourceDuplicateConsolidationPlan($jKey, $layer)['duplicate_groups'])) return 'some saved sources are duplicates still to merge';
+    $entry = loadRegimeRegistry()[$jKey] ?? null;
+    if (!is_array($entry)) return 'this state\'s governing acts are not recorded yet';
+    if (!$actsConfirmed && count(declaredRegimes($jKey)) > 1) return 'this state has more than one governing act and they are not confirmed yet';
+    return '';
 }
 
 /** Operator-facing wording for each severity. */
@@ -1202,11 +1219,16 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
         foreach ((array)($s['topic_keys'] ?? []) as $t) $covered[normalizeSourceTopicKey((string)$t)] = true;
     }
     $searches = 0;
+    $searchesFill = 0;
     $passes = discoveryRegimePasses($jKey);
     foreach ($topics as $topicKey) {
-        if (!empty(sourceDiscoveryExistingRegistration($jKey, $layer, $topicKey)['registered_reliable'])) continue;
+        $reliable = !empty(sourceDiscoveryExistingRegistration($jKey, $layer, $topicKey)['registered_reliable']);
         foreach ($passes as $regime) {
-            if (sourceDiscoverySettledAnswer($jKey, $layer, $topicKey, (string)($regime['key'] ?? '')) === null) $searches++;
+            $regimeKey = (string)($regime['key'] ?? '');
+            if ($reliable && sourceDiscoveryTopicHasActSource($jKey, $layer, $topicKey, $regimeKey)) continue;
+            if (sourceDiscoverySettledAnswer($jKey, $layer, $topicKey, $regimeKey) !== null) continue;
+            if ($reliable) $searchesFill++;
+            else $searches++;
         }
     }
 
@@ -1221,6 +1243,8 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
         'acts_confirmed' => is_array($registry) ? !empty($registry['verified']) : null,
         'uncovered' => count(array_diff($topics, array_keys($covered))),
         'searches' => $searches,
+        // Extra searches "Also search each act with no source yet" adds, as in the search preview.
+        'searches_fill' => $searchesFill,
         // Upper bound: the free link rebuild and splitting run first and can clear some of these.
         'repair_searches' => count($repairTopics) * max(1, count($passes)),
         'last_check' => $lastAny !== '' ? $lastAny : (string)($last['checked_at'] ?? ''),

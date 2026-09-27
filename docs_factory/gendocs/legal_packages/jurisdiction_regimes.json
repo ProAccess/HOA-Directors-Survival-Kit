@@ -2679,7 +2679,13 @@
                     "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
                     "bootstrap_status": "incomplete",
                     "bootstrap_confidence": 0.35,
-                    "evidence": []
+                    "evidence": [],
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T19:08:22-07:00",
+                        "found": false,
+                        "reason": "The quote was not found on https://www.scstatehouse.gov/code/t33c031.php (could not fetch https://www.scstatehouse.gov/code/t33c031.php).",
+                        "version": 3
+                    }
                 }
             ]
         },

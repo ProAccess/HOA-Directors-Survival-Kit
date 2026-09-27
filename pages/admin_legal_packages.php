@@ -1908,6 +1908,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         <strong>Also do what the check does on its own: confirm acts, rebuild links, split and narrow sources, and repair flagged ones</strong>
                                         <span class="text-muted"> — the same automatic steps the Sources tab's Check saved sources for problems runs. Uses AI: one search per state whose acts are not yet confirmed, small AI checks for each source to split or narrow, and a search for each flagged subject never searched before. Each step runs once and is not repeated for unchanged sources. If the AI service refuses requests, the run stops and says why.</span>
                                     </label>
+                                    <label class="d-block mb-0 mt-1 ml-3" style="cursor:pointer">
+                                        <input type="checkbox" id="estateCheckSearchMissing">
+                                        <strong>Then search for missing sources</strong>
+                                        <span class="text-muted"> — once a state's sources are settled (nothing left to split, merge or look at, and its acts confirmed), runs New Search for Official Sources for that state, with the same skip rules, then checks the new sources once more. Results appear in the usual search results for review. The largest spend of these options: leave it off until the checks stop turning up new problems.</span>
+                                    </label>
+                                    <label class="d-block mb-0 ml-5" style="cursor:pointer">
+                                        <input type="checkbox" id="estateCheckSearchFillActs" disabled>
+                                        <strong>Also search each act with no source yet</strong>
+                                        <span class="text-muted"> — the same option as in the search setup: for a subject one act already covers, also look in the others.</span>
+                                    </label>
                                 </div>
                                 <div id="estateHealthEstimate" class="mt-2" style="font-size:0.85em"></div>
                                 <div id="estateHealthResumeWrap" class="mt-2" style="font-size:0.85em;display:none"></div>
@@ -12466,7 +12476,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (document.getElementById('estateCheckRelevance')?.checked) seconds += jCount * 60;
             if (document.getElementById('estateCheckAutoFixes')?.checked) {
                 const w = _estateAutoFixWork();
-                seconds += jCount * 1 + w.actSearches * 60 + w.toSplit * 20 + w.repairSearches * 8;
+                seconds += jCount * 1 + w.actSearches * 60 + w.toSplit * 20 + w.repairSearches * 8 + w.missingSearches * 8;
             }
             return seconds;
         }
@@ -12477,8 +12487,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 actSearches: 0,
                 toSplit: 0,
                 repairSearches: 0,
+                missingSearches: 0,
                 unknown: 0
             };
+            const searching = !!document.getElementById('estateCheckSearchMissing')?.checked;
+            const fill = searching && !!document.getElementById('estateCheckSearchFillActs')?.checked;
             for (const jKey of _discoverySelection.jurisdictions) {
                 const d = _reviewReadiness[jKey];
                 if (!d) {
@@ -12488,6 +12501,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (d.acts_confirmed === false) w.actSearches++;
                 w.toSplit += Number(d.to_split || 0);
                 w.repairSearches += Number(d.repair_searches || 0);
+                if (searching) w.missingSearches += Number(d.searches || 0) + (fill ? Number(d.searches_fill || 0) : 0);
             }
             return w;
         }
@@ -12510,6 +12524,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 costText = '. <i class="fa fa-coins ml-1"></i> Automatic steps use AI: <strong>' + w.actSearches + '</strong> act search' + (w.actSearches === 1 ? '' : 'es') +
                     ', <strong>' + w.toSplit + '</strong> source' + (w.toSplit === 1 ? '' : 's') + ' to split or narrow (small AI checks each)' +
                     ' and up to <strong>' + w.repairSearches + '</strong> repair search' + (w.repairSearches === 1 ? '' : 'es') +
+                    (document.getElementById('estateCheckSearchMissing')?.checked ?
+                        '; then up to <strong>' + w.missingSearches + '</strong> search' + (w.missingSearches === 1 ? '' : 'es') + ' for missing sources, only in states whose sources are settled' : '') +
                     (w.unknown ? '; ' + w.unknown + ' jurisdiction' + (w.unknown === 1 ? '' : 's') + ' not yet counted (open Review Status to count them)' : '') + '.';
             }
             wrap.innerHTML = '<span style="' + (heavy ? 'color:#725b00;font-weight:600' : 'color:#6c757d') + '">' +
@@ -12536,6 +12552,79 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _estateHealthRun.pauseRequested = true;
             _estateHealthRun.stopped = true;
             if (_estateHealthRun.controller) _estateHealthRun.controller.abort();
+            // A search runs as one long request, so it is stopped on the server rather than aborted here.
+            if (_estateHealthRun.searchProgressId) call('cancelSourceDiscovery', {
+                progress_id: _estateHealthRun.searchProgressId
+            }).catch(() => {});
+        }
+
+        // Combines each state's search into one result, so the usual results table can review them all.
+        function _mergeDiscoveryResults(a, b) {
+            if (!a) return Object.assign({}, b, {
+                summary: Object.assign({}, b.summary || {}),
+                outcomes: (b.outcomes || []).slice()
+            });
+            const summary = Object.assign({}, a.summary || {});
+            Object.entries(b.summary || {}).forEach(([k, v]) => {
+                if (typeof v === 'number') summary[k] = Number(summary[k] || 0) + v;
+            });
+            return Object.assign({}, a, {
+                summary,
+                outcomes: (a.outcomes || []).concat(b.outcomes || []),
+                processed: Number(a.processed || 0) + Number(b.processed || 0),
+                total_requested: Number(a.total_requested || 0) + Number(b.total_requested || 0),
+                run_status: b.run_status === 'canceled' ? 'canceled' : a.run_status,
+            });
+        }
+
+        // New Search for Official Sources for one settled state, then one more check of what it added.
+        async function _estateSearchMissing(run, jKey, i, total, statusEl) {
+            const progressId = 'bs_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+            run.searchProgressId = progressId;
+            const label = escapeHtml(jKey) + ': searching for missing sources (jurisdiction ' + (i + 1) + ' of ' + total + ')';
+            if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml(label + '\u2026', i / total);
+            const poll = setInterval(async () => {
+                try {
+                    const p = ((await call('getSourceDiscoveryProgress', {
+                        progress_id: progressId
+                    })) || {}).progress || {};
+                    if (run.searchProgressId !== progressId || !statusEl || !p.total) return;
+                    statusEl.innerHTML = _estateHealthStatusHtml(label + ': ' + Number(p.processed || 0) + ' of ' + Number(p.total) +
+                        (p.topic_key ? ', ' + escapeHtml(String(p.topic_key)) : '') +
+                        (p.approx_cost ? ' <span class="text-muted">\u00b7 ' + escapeHtml(String(p.approx_cost)) + ' so far</span>' : '') + '\u2026', i / total);
+                } catch (_) {}
+            }, 1500);
+            let data;
+            try {
+                data = await call('runAiSourceDiscovery', {
+                    layer: run.layer,
+                    jurisdictions: [jKey],
+                    topic_keys: [],
+                    progress_id: progressId,
+                    force_research: false,
+                    fill_missing_acts: !!run.checks.searchFillActs,
+                });
+            } finally {
+                clearInterval(poll);
+                run.searchProgressId = '';
+            }
+
+            const s = data.summary || {};
+            if (!Number(data.processed || 0)) return 'nothing left to search';
+            run.searchResults = _mergeDiscoveryResults(run.searchResults, data);
+            if (!run.searchedJurisdictions.includes(jKey)) run.searchedJurisdictions.push(jKey);
+            _renderSourceDiscoveryResults(run.searchResults);
+            // Saved after every state, so a reload or Stop cannot lose results already paid for.
+            await _saveSourceDiscoveryResult(run.searchResults, run.searchedJurisdictions, []);
+
+            // New sources can be filed under several subjects, so they get one check, not a loop.
+            if (!_aiAccountBlocked && Number(s.admitted || 0) > 0) {
+                if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey) + ': checking the new sources (jurisdiction ' + (i + 1) + ' of ' + total + ')\u2026', i / total);
+                await _runSourceIntegrityCheck(jKey);
+                await _srcRunAutomaticFixes(jKey);
+            }
+            return 'searched ' + Number(data.processed || 0) + ': ' + Number(s.admitted || 0) + ' added, ' + Number(s.needs_review || 0) + ' to review' +
+                (String(data.run_status || '') === 'canceled' ? ' (stopped partway)' : '');
         }
 
         async function _runEstateSourceChecks(options = {}) {
@@ -12553,6 +12642,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 links: !!document.getElementById('estateCheckLinks')?.checked,
                 relevance: !!document.getElementById('estateCheckRelevance')?.checked,
                 autoFixes: !!document.getElementById('estateCheckAutoFixes')?.checked,
+                searchMissing: !!document.getElementById('estateCheckSearchMissing')?.checked,
+                searchFillActs: !!document.getElementById('estateCheckSearchFillActs')?.checked,
             };
             if (!checks.integrity && !checks.links && !checks.relevance && !checks.autoFixes) {
                 alert('Choose at least one check to run.');
@@ -12568,6 +12659,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 pauseRequested: false,
                 stopped: false,
                 controller: new AbortController(),
+                searchProgressId: '',
+                searchResults: null,
+                searchedJurisdictions: [],
             };
             _estateHealthRun = run;
 
@@ -12688,6 +12782,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         if (splitBefore) parts.push(splitBefore + ' source(s) checked for splitting, ' + (after.split_candidates || []).length + ' left');
                         if (_aiAccountBlocked) parts.push('stopped: the AI service refused requests');
                     }
+
+                    if (checks.autoFixes && checks.searchMissing && !_aiAccountBlocked && !run.pauseRequested) {
+                        const blocker = String((((_srcAccordionState[jKey] || {}).integrityResult) || {}).search_blocker || '');
+                        if (blocker) {
+                            parts.push('search not run yet: ' + blocker);
+                        } else {
+                            parts.push(await _estateSearchMissing(run, jKey, i, total, statusEl));
+                            if (_aiAccountBlocked) parts.push('stopped: the AI service refused requests');
+                        }
+                    }
                 } catch (e) {
                     if (String(e && e.name || '') === 'AbortError') {
                         run.index = i;
@@ -12722,6 +12826,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const finishedAll = run.index >= total && !run.pauseRequested && !run.stoppedForAccount;
             run.running = false;
+            if (run.searchedJurisdictions.length) {
+                await _screenSourceDiscoveryDuplicates(run.searchedJurisdictions, layer);
+                _discoveryRefreshPreview();
+            }
             if (startBtn) {
                 startBtn.disabled = false;
                 startBtn.innerHTML = '<i class="fa fa-stethoscope"></i> Check Selected Sources';
@@ -13087,9 +13195,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             document.getElementById('btnEstateHealthStart')?.addEventListener('click', () => _runEstateSourceChecks());
             document.getElementById('btnEstateHealthPause')?.addEventListener('click', _pauseEstateHealthRun);
             document.getElementById('btnEstateHealthStop')?.addEventListener('click', _stopEstateHealthRun);
-            ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance', 'estateCheckAutoFixes'].forEach(id => {
+            ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance', 'estateCheckAutoFixes', 'estateCheckSearchMissing', 'estateCheckSearchFillActs'].forEach(id => {
                 document.getElementById(id)?.addEventListener('change', _estateHealthRenderEstimate);
             });
+            // Searching waits on the automatic steps, so each box keeps the other consistent.
+            const autoBox = document.getElementById('estateCheckAutoFixes');
+            const searchBox = document.getElementById('estateCheckSearchMissing');
+            const fillBox = document.getElementById('estateCheckSearchFillActs');
+            const syncSearchBoxes = () => {
+                if (fillBox) fillBox.disabled = !(searchBox && searchBox.checked);
+                if (fillBox && fillBox.disabled) fillBox.checked = false;
+            };
+            searchBox?.addEventListener('change', () => {
+                if (searchBox.checked && autoBox) autoBox.checked = true;
+                syncSearchBoxes();
+                _estateHealthRenderEstimate();
+            });
+            autoBox?.addEventListener('change', () => {
+                if (!autoBox.checked && searchBox) searchBox.checked = false;
+                syncSearchBoxes();
+                _estateHealthRenderEstimate();
+            });
+            syncSearchBoxes();
             _estateHealthRenderEstimate();
             _estateHealthShowResumeBanner();
         }

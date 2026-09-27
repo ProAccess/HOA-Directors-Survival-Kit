@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 Florida",
     "version": "0.3",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-25T20:19:37-07:00",
+    "last_verified": "2026-09-26T19:07:25-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
@@ -58,13 +58,14 @@
                 "at": "2026-09-25T19:40:48-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.308, 718.116",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308 | https://www.flsenate.gov/Laws/Statutes/2025/718.116",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
@@ -112,13 +113,14 @@
                 "at": "2026-09-25T19:41:03-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.303, 720.306, 718.111, 718.112",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/720.306 | https://www.flsenate.gov/Laws/Statutes/2025/718.111 | https://www.flsenate.gov/Laws/Statutes/2025/718.112",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
@@ -181,13 +183,14 @@
                 "at": "2026-09-25T19:42:17-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.303, 720.401, 718.111, 718.503",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/720.401 | https://www.flsenate.gov/Laws/Statutes/2025/718.111 | https://www.flsenate.gov/Laws/Statutes/2025/718.503",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
@@ -244,13 +247,14 @@
                 "at": "2026-09-25T19:42:42-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.308, 718.116, 720.401, 718.503",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308 | https://www.flsenate.gov/Laws/Statutes/2025/718.116 | https://www.flsenate.gov/Laws/Statutes/2025/720.401 | https://www.flsenate.gov/Laws/Statutes/2025/718.503",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
@@ -304,13 +308,14 @@
                 "at": "2026-09-25T19:42:45-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.306, 718.112",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.306 | https://www.flsenate.gov/Laws/Statutes/2025/718.112",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
@@ -360,13 +365,14 @@
                 "at": "2026-09-25T19:43:10-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.305, 718.303",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.305 | https://www.flsenate.gov/Laws/Statutes/2025/718.303",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
@@ -415,13 +421,14 @@
                 "at": "2026-09-25T19:43:29-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.303, 718.111",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/718.111",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
@@ -471,13 +478,14 @@
                 "at": "2026-09-25T19:43:53-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.303, 718.111, 718.112",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/718.111 | https://www.flsenate.gov/Laws/Statutes/2025/718.112",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
@@ -530,13 +538,14 @@
                 "at": "2026-09-25T19:44:16-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7\u00a7 720.303, 720.306, 718.112, 718.303",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/720.306 | https://www.flsenate.gov/Laws/Statutes/2025/718.112 | https://www.flsenate.gov/Laws/Statutes/2025/718.303",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
@@ -593,13 +602,14 @@
                 "at": "2026-09-25T19:44:36-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.3035 (Architectural control covenants; parcel owner improvements; rights and privileges)",
             "url": "https://www.flsenate.gov/Laws/Statutes/2023/720.3035",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Florida's Homeowners' Association Act provision defining the scope of an association's or architectural review committee's authority to review and approve parcel owner improvements, requiring that authority be based on objective criteria in the declaration or published guidelines.",
@@ -636,13 +646,14 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.308 (Assessments and charges); see also Fla. Stat. \u00a7 720.303(2)(c) (14-day mailed/posted notice for board meetings at which special assessments will be considered)",
             "url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.308.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Chapter 720 governs Florida homeowners' associations; \u00a7 720.308 sets the authority and manner for levying regular and special assessments, and \u00a7 720.303(2)(c) sets the special notice requirements for meetings adopting special assessments.",
@@ -679,13 +690,14 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.308 (Assessments and charges); see also Fla. Stat. \u00a7 720.303(6) (budgets) and \u00a7 720.303(2) (board meetings/notice)",
             "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.308.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Chapter 720 governs Florida homeowners' associations; \u00a7 720.308 sets assessment authority requiring assessments to be levied as provided in the governing documents, and \u00a7 720.303(6) prescribes the annual budget adoption process. Florida imposes no general statutory percentage cap or member-vote trigger on HOA dues increases, so any cap or approval requirement derives from the declaration/bylaws (condominiums are governed instead by Ch. 718).",
@@ -727,13 +739,14 @@
                 "at": "2026-09-25T19:44:46-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.301(9); see also Fla. Stat. \u00a7 720.303(1) and \u00a7 718.111(1)(a)",
             "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.301.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section 720.301(9) defines a Florida homeowners' association as a Florida corporation responsible for operation of a community with mandatory membership; \u00a7 720.303(1) makes Chapter 607 or 617 (for-profit or not-for-profit corporation law) applicable to association powers and duties, and \u00a7 718.111(1)(a) provides the parallel rule that a condominium association must be a Florida corporation for profit or not for profit. Florida uses no 'mutual benefit corporation' classification.",
@@ -774,13 +787,14 @@
                 "at": "2026-09-25T19:44:55-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.302 and \u00a7 720.303 (Homeowners' Associations Act); see also Fla. Stat. \u00a7 720.306; Fla. Stat. ch. 617 (Not for Profit Corporation Act)",
             "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/0720.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Chapter 720 governs Florida HOAs, defines 'governing documents' (declaration, articles, bylaws, and duly adopted rules) and requires association powers be exercised consistent with chapter 720, chapter 617, and the governing documents, establishing statute-over-declaration-over-bylaws-over-rules priority. Condominiums are instead governed by chapter 718.",
@@ -817,13 +831,14 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.302 (Purposes, scope, and application) and \u00a7 720.303 (Association powers and duties; meetings; official records); see also Fla. Stat. ch. 617 (Florida Not For Profit Corporation Act)",
             "url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.302.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section 720.302 states the Legislature's recognition that Florida homeowners' associations are typically not-for-profit corporations under ch. 617 that also exercise governmental-like powers over members (mandatory assessments, rule enforcement, use restrictions), and it declares the state's interest in regulating them; \u00a7 720.303 imposes mini-government style duties such as open meetings, member notice and access to official records. Condominium and cooperative associations are governed instead by chs. 718 and 719.",
@@ -860,13 +875,14 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.303 (Association powers and duties; meetings of board; official records; budgets; financial reporting; association funds; recalls)",
             "url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.303.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T20:18:19-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "b20ac511c4a58fe56174b2510ee5ec3d2c0158809953a8f7bf3d6164e473b85f",
             "notes": "Primary Florida homeowners' association statute governing member-facing disclosure duties: maintenance and inspection of official records (generally within 10 business days of a written request), annual budget delivery or notice to members, and annual financial report preparation and delivery deadlines. Related provisions include Fla. Stat. \u00a7 720.306 (meeting notices) and \u00a7 720.3085 (assessment/estoppel-related disclosures); resale disclosure under \u00a7 720.401 is excluded.",
@@ -947,13 +963,14 @@
                 "at": "2026-09-25T19:45:00-07:00",
                 "outcome": "all_subjects_confirmed"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.401 (Prospective purchasers subject to association membership requirement; disclosure required); see also Fla. Stat. \u00a7 720.30851 (estoppel certificates) and Fla. Stat. \u00a7 718.503 (condominium resale disclosure)",
             "url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.401.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section 720.401 governs mandatory pre-sale disclosure to purchasers of parcels in Florida homeowners' associations, including the required disclosure summary and buyer's cancellation right; \u00a7 720.30851 covers the estoppel certificate delivered at closing, and \u00a7 718.503 covers the parallel condominium resale document package.",
@@ -994,13 +1011,14 @@
                 "at": "2026-09-25T19:45:11-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.306(9) (HOA director elections); see also Fla. Admin. Code R. 61B-23.0021 (condominium election/inner-envelope balloting) and Fla. Stat. \u00a7 718.112(2)(d) (condominium secret ballot, double-envelope procedure)",
             "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.306.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Chapter 720 governs Florida homeowners' associations and \u00a7 720.306(9) sets election procedures, including that HOA elections are not conducted by the condominium double-envelope method unless bylaws provide otherwise; Chapter 718/Rule 61B-23.0021 supply the secret-ballot, inner-envelope framework applicable to condominium associations.",
@@ -1044,13 +1062,14 @@
                 "at": "2026-09-25T19:45:33-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.306(9) (election of directors; eligibility for board membership), with related HOA director provisions at Fla. Stat. \u00a7 720.3033",
             "url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.306.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Chapter 720 governs Florida homeowners' associations; \u00a7 720.306(9) sets the election procedure and states who may nominate and serve, including disqualification of persons delinquent in assessments and persons convicted of a felony whose civil rights have not been restored.",
@@ -1087,13 +1106,14 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.311 (Homeowners' associations \u2014 dispute resolution); see also Fla. Stat. \u00a7 718.1255 (condominium alternative dispute resolution)",
             "url": "https://www.flsenate.gov/Laws/Statutes/2024/720.311",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section 720.311 governs HOA pre-suit dispute resolution, requiring presuit mediation (or, for election/recall matters, binding arbitration through the Division) before filing certain covenant-enforcement and use-of-parcel lawsuits; \u00a7 718.1255 provides the parallel condominium mediation/arbitration process.",
@@ -1135,13 +1155,14 @@
                 "at": "2026-09-25T19:45:44-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.305(2) (homeowners' associations; fines and suspensions)",
             "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.305.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Governing Florida HOA statute: fine or suspension may not be imposed without at least 14 days' written notice and an opportunity for a hearing before a committee of at least three members appointed by the board who are not officers, directors, or employees of the association, or their relatives; if the committee does not approve the fine by majority vote, it may not be imposed. Caps fines and specifies when amounts become due. For condominiums, see Fla. Stat. \u00a7 718.303(3); for cooperatives, \u00a7 719.303(3).",
@@ -1178,13 +1199,14 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.305(2) (homeowners' associations); see also Fla. Stat. \u00a7 718.303(3)-(4) (condominiums)",
             "url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.305.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Florida HOA statute authorizes fines only if permitted by governing documents, caps fines at $100 per violation (continuing violations may be fined per day) with a $1,000 aggregate cap unless the governing documents provide otherwise, and requires 14 days' notice and a hearing before an independent committee that must approve the fine.",
@@ -1225,13 +1247,14 @@
                 "at": "2026-09-25T19:45:50-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.303(1) (fiduciary relationship of HOA officers and directors); see also Fla. Stat. \u00a7 617.0830 (general standards for directors of not-for-profit corporations); Hollywood Towers Condominium Ass'n v. Hampton, 40 So. 3d 784 (Fla. 4th DCA 2010) (business judgment rule applied to association decisions)",
             "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.303.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section 720.303(1) imposes a fiduciary duty on homeowners' association directors; because most Florida HOAs are nonprofit corporations, \u00a7 617.0830 supplies the good-faith, ordinary-care, best-interests standard of conduct, and Florida appellate decisions apply the business judgment rule to shield reasonable, authorized board decisions absent fraud, self-dealing, or acts outside the association's authority.",
@@ -1275,13 +1298,14 @@
                 "at": "2026-09-25T19:46:10-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 617.0830 (General standards for directors of not-for-profit corporations); see also Fla. Stat. \u00a7 720.303(1) (HOA officers and directors owe a fiduciary relationship to the members)",
             "url": "https://www.flsenate.gov/Laws/Statutes/2023/617.0830",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section 617.0830 sets the duty of care for nonprofit corporation directors \u2014 act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner reasonably believed to be in the corporation's best interests \u2014 and expressly permits good-faith reliance on information, opinions, reports, or statements from officers, employees, legal counsel, accountants, other experts, and committees, which is the operative informed-decision/due-diligence standard. Florida HOAs are typically Chapter 617 corporations, and \u00a7 720.303(1) makes directors fiduciaries to members.",
@@ -1322,13 +1346,14 @@
                 "at": "2026-09-25T19:46:16-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.3033(2) (Homeowners' Associations \u2014 Officers and directors; conflicts of interest); see also Fla. Stat. \u00a7 617.0832 (Not for Profit Corporations \u2014 director conflict of interest transactions)",
             "url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.3033.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section 720.3033(2) governs Florida HOA directors and officers, requiring disclosure of activities that may reasonably be construed as a conflict of interest and imposing approval/voidability rules for contracts with directors or their relatives; \u00a7 617.0832 supplies the general nonprofit corporation conflict-of-interest standard applicable to HOAs incorporated under Ch. 617.",
@@ -1369,13 +1394,14 @@
                 "at": "2026-09-25T19:46:22-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 617.0834 (immunity of officers and directors of nonprofit corporations, including homeowners' associations); see also Fla. Stat. \u00a7 720.303(1) (fiduciary relationship of HOA officers and directors to members)",
             "url": "https://www.flsenate.gov/Laws/Statutes/2023/617.0834",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Florida HOAs are typically nonprofit corporations under Ch. 617; \u00a7 617.0834 shields volunteer officers/directors from personal monetary liability absent willful misconduct, bad faith, or wanton and willful disregard of human rights/safety, while \u00a7 720.303(1) imposes the fiduciary standard that defines the underlying duty. Together they frame personal liability exposure and the risk gap that D&O coverage addresses.",
@@ -1416,13 +1442,14 @@
                 "at": "2026-09-25T19:46:28-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.303(2) (homeowners' associations); see also Fla. Stat. \u00a7 718.112(2)(c) (condominium associations)",
             "url": "https://www.flsenate.gov/Laws/Statutes/2024/720.303",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section 720.303(2) requires HOA board meetings to be open to members, with stated exceptions for meetings between the board and its attorney concerning proposed or pending litigation where the discussion is attorney-client privileged, and meetings held to discuss personnel matters; it also sets notice and minutes requirements. Parallel condominium rule appears in \u00a7 718.112(2)(c).",
@@ -1463,13 +1490,14 @@
                 "at": "2026-09-25T19:46:34-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.303(3) (minutes of member and board meetings); see also \u00a7 720.303(4)-(5) (official records retention and member inspection rights)",
             "url": "https://www.flsenate.gov/Laws/Statutes/2023/720.303",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Florida's Homeowners' Association Act requires minutes of all member and board meetings to be maintained in written form (or a form convertible to written form), with each director's vote or abstention recorded; minutes are official records that must be retained (7 years) and made available for member inspection and copying.",
@@ -1506,13 +1534,14 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 718.112(2)(f)-(g) (condominium reserves and structural integrity reserve study); see also Fla. Stat. \u00a7 720.303(6) (homeowners' association reserves)",
             "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0718/Sections/0718.112.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section 718.112(2)(f) sets the statutory reserve funding formula (based on estimated remaining useful life and estimated replacement cost or deferred maintenance expense of each item) and, for items covered by a structural integrity reserve study under 718.112(2)(g), bars waiver or reduced funding; \u00a7 720.303(6) governs reserve funding for HOAs where reserves are established.",
@@ -1554,13 +1583,14 @@
                 "at": "2026-09-25T19:46:44-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.306(8) (homeowners' associations; members may vote/attend by remote means) and Fla. Stat. \u00a7 617.0820-617.0821 (Not for Profit Corporation Act, meetings by remote communication)",
             "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.306.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Chapter 720 governs Florida HOAs and, with Chapter 617 applied to not-for-profit associations, addresses participation by telephone, real-time videoconferencing, or similar electronic means; condominium analog is Fla. Stat. \u00a7 718.112(2)(b)-(c). Verify current text for board meeting notice and remote participation requirements.",
@@ -1601,13 +1631,14 @@
                 "at": "2026-09-25T19:46:48-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.305(1) (homeowners' associations); Fla. Stat. \u00a7 718.303(1) (condominiums); see also Hidden Harbour Estates, Inc. v. Basso, 393 So. 2d 637 (Fla. 4th DCA 1981) (rules must be reasonable and not arbitrary or capricious)",
             "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.305.html",
-            "last_verified": "2026-09-25T19:39:59-07:00",
-            "last_change_check": "2026-09-25T19:39:59-07:00",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Chapter 720 authorizes HOA enforcement of governing documents and fines; Florida case law (Hidden Harbour line) imposes a reasonableness standard requiring uniform, non-arbitrary application of rules. No single Florida statute expressly codifies 'uniform enforcement,' so the duty derives from statute plus case law and selective-enforcement/estoppel defenses.",
@@ -1648,14 +1679,15 @@
                 "at": "2026-09-25T19:46:56-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 720.3035",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035",
-            "last_verified": "2026-09-25T19:40:48-07:00",
-            "last_change_check": "2026-09-25T20:19:37-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "378557d632c48abc9b6a1c305469a5d14f149e1156edc57b1b255f92f90c3629",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7\u00a7 720.3035, 718.113 \u2014 Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -1806,14 +1838,15 @@
                 "at": "2026-09-25T19:40:48-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 720.308",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308",
-            "last_verified": "2026-09-25T19:41:03-07:00",
-            "last_change_check": "2026-09-25T19:44:46-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "cedcc68256097574e1de9eca8c075905efb1b678865cf3571f2bdeaf78458449",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7\u00a7 720.308, 718.116 \u2014 Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -1907,14 +1940,15 @@
                 "at": "2026-09-25T19:41:03-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 720.303",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303",
-            "last_verified": "2026-09-25T19:42:17-07:00",
-            "last_change_check": "2026-09-25T20:18:36-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "b20ac511c4a58fe56174b2510ee5ec3d2c0158809953a8f7bf3d6164e473b85f",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7\u00a7 720.303, 720.306, 718.111, 718.112 \u2014 Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -2415,14 +2449,15 @@
                 "at": "2026-09-25T19:42:17-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 718.111",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/718.111",
-            "last_verified": "2026-09-25T19:42:17-07:00",
-            "last_change_check": "2026-09-25T20:13:31-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "262eb7101da0d5d41c09c7dbafe5447f150f851ea132ddc46419d3c838ccd14b",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7\u00a7 720.303, 720.306, 718.111, 718.112 \u2014 Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -2675,14 +2710,15 @@
                 "at": "2026-09-25T19:42:17-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 718.503",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/718.503",
-            "last_verified": "2026-09-25T19:42:42-07:00",
-            "last_change_check": "2026-09-25T19:42:42-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "cd800a5119e362e3a2cd169c82cffb3c17b9afc756cb0fb53bb18089c3935262",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7\u00a7 720.303, 720.401, 718.111, 718.503 \u2014 Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -2746,14 +2782,15 @@
                 "at": "2026-09-25T19:42:42-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 718.112",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/718.112",
-            "last_verified": "2026-09-25T19:43:10-07:00",
-            "last_change_check": "2026-09-25T20:19:09-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "d8a34324274541f8cc9b9840ea2942ad79ce7ebce232b35eb25e09c7b94fcf67",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7\u00a7 720.306, 718.112 \u2014 Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -2933,14 +2970,15 @@
                 "at": "2026-09-25T19:43:10-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 720.306",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.306",
-            "last_verified": "2026-09-25T19:43:10-07:00",
-            "last_change_check": "2026-09-25T20:17:15-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "fe165d3f3da34644d296716aca999835086f91b3213890ba60cc13fa4ec2cee4",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7\u00a7 720.306, 718.112 \u2014 Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -3074,14 +3112,15 @@
                 "at": "2026-09-25T19:43:10-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 720.305",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.305",
-            "last_verified": "2026-09-25T19:43:29-07:00",
-            "last_change_check": "2026-09-25T20:17:29-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "a76b1dea55e2aa8d795fc5904d993f15dd2b1419fa536e960eca8bf4bc7431ca",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7\u00a7 720.305, 718.303 \u2014 Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -3184,14 +3223,15 @@
                 "at": "2026-09-25T19:43:29-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 718.303",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/718.303",
-            "last_verified": "2026-09-25T19:43:29-07:00",
-            "last_change_check": "2026-09-25T20:17:45-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "57f6b59c83b0757086ec8cc61d53fc640cc8596e70f935e3ac401f60cfee1116",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7\u00a7 720.305, 718.303 \u2014 Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
             "topic_keys": [
@@ -3332,14 +3372,15 @@
                 "at": "2026-09-25T19:43:29-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 720.301",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.301",
-            "last_verified": "2026-09-25T19:44:55-07:00",
-            "last_change_check": "2026-09-25T19:44:55-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "2b85c26a3ed34e3f3162c671e952fc5a2fe8333b038102aeff2b8da116e9609a",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7 720.301(9); see also Fla. Stat. \u00a7 720.303(1) and \u00a7 718.111(1)(a) \u2014 Section 720.301(9) defines a Florida homeowners' association as a Florida corporation responsible for operation of a community with mandatory membership; \u00a7 720.303(1) makes Chapter 607 or 617 (for-profit or not-for-profit corporation law) applicable to association powers and duties, and \u00a7 718.111(1)(a) provides the parallel rule that a condominium association must be a Florida corporation for profit or not for profit. Florida uses no 'mutual benefit corporation' classification.",
             "topic_keys": [
@@ -3403,14 +3444,15 @@
                 "at": "2026-09-25T19:44:55-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 720.311",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.311",
-            "last_verified": "2026-09-25T19:45:44-07:00",
-            "last_change_check": "2026-09-25T19:45:44-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "70f485a1ccc98b343f559dfc1881d830de6620eafad369e19b3cd8d64ab444d4",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7 720.311 (Homeowners' associations \u2014 dispute resolution); see also Fla. Stat. \u00a7 718.1255 (condominium alternative dispute resolution) \u2014 Section 720.311 governs HOA pre-suit dispute resolution, requiring presuit mediation (or, for election/recall matters, binding arbitration through the Division) before filing certain covenant-enforcement and use-of-parcel lawsuits; \u00a7 718.1255 provides the parallel condominium mediation/arbitration process.",
             "topic_keys": [
@@ -3504,14 +3546,15 @@
                 "at": "2026-09-25T19:45:44-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 718.1255",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/718.1255",
-            "last_verified": "2026-09-25T19:45:44-07:00",
-            "last_change_check": "2026-09-25T19:45:44-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "3798173de83012e34a793889ec12f4745e4bb7852200b704b1f7777753d8d84d",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7 720.311 (Homeowners' associations \u2014 dispute resolution); see also Fla. Stat. \u00a7 718.1255 (condominium alternative dispute resolution) \u2014 Section 720.311 governs HOA pre-suit dispute resolution, requiring presuit mediation (or, for election/recall matters, binding arbitration through the Division) before filing certain covenant-enforcement and use-of-parcel lawsuits; \u00a7 718.1255 provides the parallel condominium mediation/arbitration process.",
             "topic_keys": [
@@ -3605,14 +3648,15 @@
                 "at": "2026-09-25T19:45:44-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 617.0830",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/617.0830",
-            "last_verified": "2026-09-25T19:46:10-07:00",
-            "last_change_check": "2026-09-25T19:46:16-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "0076335c49b0575e6967287c6a30d286138ee39892beb0d0c562af258fcc24e4",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7 720.303(1) (fiduciary relationship of HOA officers and directors); see also Fla. Stat. \u00a7 617.0830 (general standards for directors of not-for-profit corporations); Hollywood Towers Condominium Ass'n v. Hampton, 40 So. 3d 784 (Fla. 4th DCA 2010) (business judgment rule applied to association decisions) \u2014 Section 720.303(1) imposes a fiduciary duty on homeowners' association directors; because most Florida HOAs are nonprofit corporations, \u00a7 617.0830 supplies the good-faith, ordinary-care, best-interests standard of conduct, and Florida appellate decisions apply the business judgment rule to shield reasonable, authorized board decisions absent fraud, self-dealing, or acts outside the association's authority.",
             "topic_keys": [
@@ -3736,14 +3780,15 @@
                 "at": "2026-09-25T19:46:10-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 720.3033",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3033",
-            "last_verified": "2026-09-25T19:46:22-07:00",
-            "last_change_check": "2026-09-25T19:46:22-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "015fa7e8555a33597f18435c1cd68105ea5ac761f7a16b4ce6038e6b8d8ccab8",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7 720.3033(2) (Homeowners' Associations \u2014 Officers and directors; conflicts of interest); see also Fla. Stat. \u00a7 617.0832 (Not for Profit Corporations \u2014 director conflict of interest transactions) \u2014 Section 720.3033(2) governs Florida HOA directors and officers, requiring disclosure of activities that may reasonably be construed as a conflict of interest and imposing approval/voidability rules for contracts with directors or their relatives; \u00a7 617.0832 supplies the general nonprofit corporation conflict-of-interest standard applicable to HOAs incorporated under Ch. 617.",
             "topic_keys": [
@@ -3807,14 +3852,15 @@
                 "at": "2026-09-25T19:46:22-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 617.0832",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/617.0832",
-            "last_verified": "2026-09-25T19:46:22-07:00",
-            "last_change_check": "2026-09-25T19:46:22-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "d1ea088b1d845922a50ae6c528a6acf88101c9eb7b70921424a427da0e5b4f3b",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7 720.3033(2) (Homeowners' Associations \u2014 Officers and directors; conflicts of interest); see also Fla. Stat. \u00a7 617.0832 (Not for Profit Corporations \u2014 director conflict of interest transactions) \u2014 Section 720.3033(2) governs Florida HOA directors and officers, requiring disclosure of activities that may reasonably be construed as a conflict of interest and imposing approval/voidability rules for contracts with directors or their relatives; \u00a7 617.0832 supplies the general nonprofit corporation conflict-of-interest standard applicable to HOAs incorporated under Ch. 617.",
             "topic_keys": [
@@ -3878,14 +3924,15 @@
                 "at": "2026-09-25T19:46:22-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat \u00a7 617.0834",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/617.0834",
-            "last_verified": "2026-09-25T19:46:28-07:00",
-            "last_change_check": "2026-09-25T19:46:28-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "f07acf7ddd2c912b4c335a9c1fddb4f5cccb7e3d5e3300d2ddf25a5921b75716",
             "notes": "Split on 2026-09-25 from: Fla. Stat. \u00a7 617.0834 (immunity of officers and directors of nonprofit corporations, including homeowners' associations); see also Fla. Stat. \u00a7 720.303(1) (fiduciary relationship of HOA officers and directors to members) \u2014 Florida HOAs are typically nonprofit corporations under Ch. 617; \u00a7 617.0834 shields volunteer officers/directors from personal monetary liability absent willful misconduct, bad faith, or wanton and willful disregard of human rights/safety, while \u00a7 720.303(1) imposes the fiduciary standard that defines the underlying duty. Together they frame personal liability exposure and the risk gap that D&O coverage addresses.",
             "topic_keys": [
@@ -3949,14 +3996,15 @@
                 "at": "2026-09-25T19:46:28-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 718.113(2)(a) (2025)",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/718.113",
-            "last_verified": "2026-09-25T20:06:36-07:00",
-            "last_change_check": "2026-09-25T20:06:36-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "f2ae3e063db9b408946a8e2dbdd82c573dbb943d5136c114ef892507ccaa626c",
             "notes": "Fla. Stat. \u00a7 718.113(2)(a) is the Condominium Act provision governing architectural approval authority for material alterations or substantial additions to common elements or association property in a Florida condominium. It provides that no such alteration may occur except in the manner provided in the declaration as originally recorded or amended, and defaults to requiring approval of 75% of total voting interests if the declaration does not specify an approval procedure. Section 718.113(1)(h) further authorizes the association to require unit owners to comply with reasonable architectural standards adopted by the association governing dimensions, placement, or external appearance (in the context of EV charging/fuel stations, but reflecting the association's general architectural-standards authority). This is the most directly applicable Chapter 718 provision on architectural/approval authority for a Florida condominium; it does not apply to homeowners' associations (governed instead by Chapter 720) or cooperatives (Chapter 719).",
             "topic_keys": [
@@ -4025,14 +4073,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 719.106(2)(b) (2025)",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/719.106",
-            "last_verified": "2026-09-25T20:06:58-07:00",
-            "last_change_check": "2026-09-25T20:16:49-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "559d95df7eae55a485182491efc3e46ece3512c7ffe1fbdf78a400d5ca7e6866",
             "notes": "Chapter 719 (the Florida Cooperative Act) contains no dedicated 'architectural review committee/approval authority' section comparable to the HOA Act's s. 720.3035 or Condo Act's s. 718.113. The closest and most directly applicable provision is s. 719.106(2)(b), an OPTIONAL bylaws provision authorizing (but not mandating) cooperative bylaws to impose 'Restrictions on, and requirements for, the use, maintenance, and appearance of the units and the use of the common areas, not inconsistent with the cooperative documents, designed to prevent unreasonable interference with the use of the units and common areas.' This enabling clause is the statutory hook for a cooperative's architectural/appearance approval authority, but it is permissive and does not itself create an approval process, review board, or written-approval requirement -- those must be established in the cooperative documents/bylaws themselves. Section 719.1055 (alteration/amendment of cooperative documents) governs a related but distinct topic -- the supermajority vote needed to materially alter unit configuration or common areas -- and was considered but not selected because it addresses document amendment thresholds rather than day-to-day architectural approval authority.",
             "topic_keys": [
@@ -4041,7 +4090,7 @@
                 "election/candidate_eligibility",
                 "election/inspector"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.55,
             "discovered_at": "2026-09-25T20:16:49-07:00",
             "topic_discovery": {
@@ -4203,9 +4252,9 @@
             "link_checked_at": "",
             "link_content_hash": "",
             "link_url_status": [],
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Fla. Stat \u00a7 719.106. No cited section addresses architectural/approval_authority, assessments/general_and_notices, election/inspector, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T19:07:18-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -4217,15 +4266,21 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
-            "split_checked": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T19:07:18-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.308 (2025) \u2013 Assessments and charges",
             "url": "https://www.flsenate.gov/Laws/statutes/2025/720.308",
-            "last_verified": "2026-09-25T20:08:23-07:00",
-            "last_change_check": "2026-09-25T20:08:23-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "cedcc68256097574e1de9eca8c075905efb1b678865cf3571f2bdeaf78458449",
             "notes": "Fla. Stat. \u00a7720.308, titled 'Assessments and charges,' is the core Chapter 720 (Florida Homeowners' Association Act) provision governing the purpose and allocation of assessments: it requires governing documents to describe how expenses are shared and each member's proportional share, and it addresses developer assessment obligations/guarantees and the maximum level of assessments. Retrieved text confirms: '(1) ASSESSMENTS.\u2014For any community created after October 1, 1995, the governing documents must describe the manner in which expenses are shared and specify the member's proportional share thereof.' However, \u00a7720.308 itself does not contain a general 'notice of assessment' requirement to owners comparable to condominium provisions. The applicable notice element in Chapter 720 instead appears in a different section, \u00a7720.303(2)(c)2 (association powers/duties; meetings of board), which requires that when an assessment will be considered at a board meeting, the meeting notice must include a statement that assessments will be considered and the nature of the assessments \u2014 confirmed by a secondary source citing '\u00a7720.303(2)(c)2, Fla. Stat.' as the basis for that notice rule. Because the instructions call for reporting a single most-directly-applicable section and \u00a7720.308 is the substantive 'Assessments and charges' section of the Act, it is reported as primary, with governs_topic marked 'partial' since the specific notice-of-assessment-consideration requirement resides in \u00a7720.303 rather than \u00a7720.308 itself.",
             "topic_keys": [
@@ -4294,14 +4349,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.302 (2026), Purposes, scope, and application",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.302",
-            "last_verified": "2026-09-25T20:09:59-07:00",
-            "last_change_check": "2026-09-25T20:09:59-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "eb9ccc8bb8c9badb3a1e6bc2344462220ff485daa5751be444004e48b00ccc32",
             "notes": "Fla. Stat. \u00a7720.302 is the Chapter 720 (Florida Homeowners' Association Act) provision titled 'Purposes, scope, and application.' Retrieved pages confirm it states the chapter's purposes are to give statutory recognition to residential-community nonprofit corporations, provide operating procedures, and protect members' rights, and that the chapter governs mandatory HOAs while excluding associations already regulated under Chapters 718, 719, or 721 except where expressly incorporated. A secondary source (commonelements.com, an independent code reference site) describes this same section as also establishing what happens when governing documents conflict with mandatory statutory provisions, which is the operative language for the statute-over-governing-documents priority rule, but the search results retrieved did not display the verbatim conflict-of-law subsection text itself, so the exact wording of that clause could not be directly quoted here. Related support for the hierarchy appears in Fla. Stat. \u00a7720.303(1), which was directly retrieved and states that association powers and duties include those in the chapter and, except as expressly limited or restricted by the chapter, those in the governing documents -- confirming that Chapter 720 provisions override conflicting governing-document terms, with the declaration, articles of incorporation, bylaws, and rules operating beneath the statute in that order per the chapter's defined 'governing documents' term. Because the single clearest statement of the full priority ladder (statute > declaration > bylaws/articles > rules) is anchored in \u00a7720.302's scope/conflict framework, that section is reported as the governing citation, with \u00a7720.303 as directly corroborating text.",
             "topic_keys": [
@@ -4370,21 +4426,22 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 719.303 (2022) - Obligations of owners and occupants; remedies",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/719.303",
-            "last_verified": "2026-09-25T20:12:47-07:00",
-            "last_change_check": "2026-09-25T20:17:58-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "56b2e93ec7db044208be94c6de24465c7f1896b093d91bb9b65b12cc9a52314c",
             "notes": "Fla. Stat. \u00a7 719.303 is the Cooperative Act provision governing the association's quasi-governmental enforcement powers: it requires that unit owners, tenants, and the association comply with the chapter, cooperative documents, and bylaws; authorizes the board to levy reasonable fines (capped at $100 per violation/$1,000 aggregate) and to suspend use rights or voting rights for rule violations; and mandates that no fine or suspension be imposed without at least 14 days' written notice and an opportunity for a hearing before an independent committee of at least three members not affiliated with the board, whose role is limited to confirming or rejecting the board's proposed fine or suspension. This mirrors the parallel condominium provision (Fla. Stat. \u00a7 718.303) and the HOA provision (Fla. Stat. \u00a7 720.305), and is the single most directly applicable section for the 'due process/quasi-government' topic within chapter 719. Text was consistently retrieved across the 2011, 2013, 2018, 2021, and 2022 official Florida Senate statute archive pages, and the current (2024/2025) chapter compilation continues to cross-reference s. 719.303 for fines, indicating the section remains in force with this substantive content; however, the live 2025 single-section page could not be directly retrieved in this session (it returned no body text), so the citation is anchored to the most recently retrieved full-text archival year (2022).",
             "topic_keys": [
                 "corp_structure/quasi_government",
                 "enforcement/due_process"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.93,
             "discovered_at": "2026-09-25T20:17:58-07:00",
             "topic_discovery": {
@@ -4469,9 +4526,9 @@
             "link_checked_at": "",
             "link_content_hash": "",
             "link_url_status": [],
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Fla. Stat \u00a7 719.303. No cited section addresses corp_structure/quasi_government, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T19:07:25-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -4483,15 +4540,21 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
-            "split_checked": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T19:07:25-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.303(6)-(7)",
             "url": "https://www.flsenate.gov/laws/statutes/2025/720.303",
-            "last_verified": "2026-09-25T20:13:01-07:00",
-            "last_change_check": "2026-09-25T20:13:01-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "b20ac511c4a58fe56174b2510ee5ec3d2c0158809953a8f7bf3d6164e473b85f",
             "notes": "Fla. Stat. \u00a7 720.303 is the central HOA operating statute under Chapter 720 covering official records, budgets, and financial reporting. Subsection (6) requires the association to prepare an annual budget and provide each member with a copy or written notice of availability within specified time limits. Subsection (7) requires the association to prepare a financial report for the preceding fiscal year within 90 days after fiscal year end, with the report (or notice of availability) delivered to members within 21 days of completion (no later than 120 days after fiscal year end); the level of financial statement (cash report, compiled, reviewed, or audited) depends on the association's total annual revenue. Subsection (5) separately establishes members' right to inspect and copy official records upon written request within 10 business days. This section does not address resale disclosures (covered in \u00a7 720.401) or annual/periodic assessment notices which are addressed elsewhere in the chapter, but it is the primary provision governing general annual budget, financial report, and member-requested-records disclosures for Florida HOAs.",
             "topic_keys": [
@@ -4560,14 +4623,15 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 719.104(4)(a)-(b) (2025)",
             "url": "https://www.flsenate.gov/Laws/Statutes/2025/719.104",
-            "last_verified": "2026-09-25T20:13:50-07:00",
-            "last_change_check": "2026-09-25T20:13:50-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "200581a7ad3b54d22935371d52fc3b028df9e2005320e408a5de50e49e6be93a",
             "notes": "Fla. Stat. \u00a7719.104(4) is the Cooperative Act provision governing annual financial disclosures. It requires the board, within 90 days after the fiscal/calendar year end (or as set by bylaws), to prepare a financial report, and within 21 days after completion (but no later than 120 days after year end) to furnish each member either a copy of the annual financial report or written notice that a copy is available on request at no charge; the statute also directs the Division to adopt uniform accounting/reporting rules. Section 719.104(1)(a) separately requires the association to maintain copies of the declaration, bylaws, rules and year-end financial information on the property for member/purchaser access. Related cooperative disclosure duties (e.g., structural integrity reserve study distribution under 719.106(1)(k), and detailed budget line-item disclosure under 719.106) are addressed in adjoining sections, but 719.104(4) is the core general/annual-financial-disclosure provision.",
             "topic_keys": [
@@ -4635,21 +4699,22 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Stat. \u00a7 720.306(8)(b) (2025)",
             "url": "https://www.flsenate.gov/laws/statutes/2025/720.306",
-            "last_verified": "2026-09-25T20:14:07-07:00",
-            "last_change_check": "2026-09-25T20:14:35-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "fe165d3f3da34644d296716aca999835086f91b3213890ba60cc13fa4ec2cee4",
             "notes": "The Florida Legislature's official current statutes site (flsenate.gov, 2025 edition) displays 720.306(8)(b), which governs the secret ballot double-envelope procedure for HOA director elections: ballots must be placed in an inner envelope with no identifying markings, mailed or delivered inside an outer envelope bearing the member's name, lot/parcel identifier, and signature; the inner envelope is separated from the outer only after eligibility is confirmed and no duplicate ballot exists for that lot/parcel, and multiple ballots for one lot/parcel are disqualified. This is the specific Chapter 720 (Homeowners' Association Act) provision, distinct from the parallel condominium (Ch. 718) and cooperative (Ch. 719) provisions. Marked 'partial' because the statute conditions secret-ballot/double-envelope use on the governing documents permitting it (it is not a universal mandate for all mail voting), and it does not separately address 'mail ballot' voting on non-election matters (that is covered elsewhere, e.g., 720.317 for online voting or association business generally). Confidence reflects strong verification across the official Senate site and multiple independent code publishers reproducing identical text.",
             "topic_keys": [
                 "election/ballot_requirements",
                 "election/candidate_eligibility"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.93,
             "discovered_at": "2026-09-25T20:14:35-07:00",
             "topic_discovery": {
@@ -4736,9 +4801,9 @@
             "link_checked_at": "",
             "link_content_hash": "",
             "link_url_status": [],
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Fla. Stat \u00a7 720.306 (its own text does not address election/ballot_requirements, election/candidate_eligibility). No cited section addresses election/ballot_requirements, election/candidate_eligibility, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T19:07:30-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -4750,15 +4815,21 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
-            "split_checked": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T19:07:30-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "Fla. Admin. Code Ann. R. 61B-23.0021 (implementing Fla. Stat. \u00a7 718.112(2)(d) and \u00a7 718.128)",
             "url": "https://www.flsenate.gov/Laws/Statutes/2024/718.112",
-            "last_verified": "2026-09-25T20:16:10-07:00",
-            "last_change_check": "2026-09-25T20:16:10-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-26T19:07:07-07:00",
+            "last_change_check": "2026-09-26T19:07:07-07:00",
+            "last_verified_method": "ai",
             "content_hash": "d8a34324274541f8cc9b9840ea2942ad79ce7ebce232b35eb25e09c7b94fcf67",
             "notes": "The Florida Condominium Act (Fla. Stat. ch. 718) does not use the title 'inspector of elections.' Instead, condominium ballot handling, eligibility verification, and vote counting are performed by an 'impartial committee' under procedures set out in Fla. Admin. Code R. 61B-23.0021, adopted under rulemaking authority in Fla. Stat. \u00a7 718.112(2)(d)4. and \u00a7 718.501(1)(f), implementing \u00a7\u00a7 718.112 and 718.128. Secondary sources confirm that once ballots are collected, eligibility is checked and votes counted by an impartial committee excluding board members, candidates, and their family members, and that vote counts must occur at the annual meeting in a location visible to attendees. Separately, an 'election monitor' role exists but is appointed by the Ombudsman only upon a member petition to oversee a specific contested election, not as a routine per-election inspector. Because no single provision creates a formally titled 'inspector of elections' with the qualification/duty framework the topic describes, this is best treated as a partial match, with Rule 61B-23.0021 being the closest and most directly applicable provision for the underlying ballot-integrity function.",
             "topic_keys": [
@@ -4835,6 +4906,151 @@
                 "at": "2026-09-25T20:16:16-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Fla. Stat \u00a7 719.106",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/719.106",
+            "last_verified": "2026-09-26T19:07:18-07:00",
+            "last_change_check": "2026-09-26T19:07:18-07:00",
+            "last_verified_method": "",
+            "content_hash": "559d95df7eae55a485182491efc3e46ece3512c7ffe1fbdf78a400d5ca7e6866",
+            "notes": "Narrowed on 2026-09-26 from: Fla. Stat. \u00a7 719.106(2)(b) (2025) \u2014 Chapter 719 (the Florida Cooperative Act) contains no dedicated 'architectural review committee/approval authority' section comparable to the HOA Act's s. 720.3035 or Condo Act's s. 718.113. The closest and most directly applicable provision is s. 719.106(2)(b), an OPTIONAL bylaws provision authorizing (but not mandating) cooperative bylaws to impose 'Restrictions on, and requirements for, the use, maintenance, and appearance of the units and the use of the common areas, not inconsistent with the cooperative documents, designed to prevent unreasonable interference with the use of the units and common areas.' This enabling clause is the statutory hook for a cooperative's architectural/appearance approval authority, but it is permissive and does not itself create an approval process, review board, or written-approval requirement -- those must be established in the cooperative documents/bylaws themselves. Section 719.1055 (alteration/amendment of cooperative documents) governs a related but distinct topic -- the supermajority vote needed to materially alter unit configuration or common areas -- and was considered but not selected because it addresses document amendment thresholds rather than day-to-day architectural approval authority.",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.93,
+            "discovered_at": "2026-09-26T19:07:18-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.93,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T19:07:18-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "cooperative",
+                    "verification": {
+                        "verified_at": "2026-09-26T19:07:18-07:00",
+                        "verified_url": "https://www.flsenate.gov/Laws/Statutes/2025/719.106",
+                        "content_hash": "559d95df7eae55a485182491efc3e46ece3512c7ffe1fbdf78a400d5ca7e6866",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Fla. Stat \u00a7 719.106",
+                        "sections_observed": [
+                            "719.106"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3992,
+                        "excerpt_opening": "719.106 Bylaws; cooperative ownership.-(1) MANDATORY PROVISIONS.-The bylaws or other cooperative documents shall provide for the following, and if they do not, they shall be deemed to include the following:(a) Administration.-1. The form of administration of the association shall be described, indicating the titles of the officers and board of administration and specifying the powers, duties, mann",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section explicitly lists disqualification criteria for board candidacy, including suspension, delinquency, pending felony charges, and felony convictions, directly addressing candidate eligibility rules."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T19:07:18-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Fla. Stat \u00a7 719.303",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/719.303",
+            "last_verified": "2026-09-26T19:07:25-07:00",
+            "last_change_check": "2026-09-26T19:07:25-07:00",
+            "last_verified_method": "",
+            "content_hash": "56b2e93ec7db044208be94c6de24465c7f1896b093d91bb9b65b12cc9a52314c",
+            "notes": "Narrowed on 2026-09-26 from: Fla. Stat. \u00a7 719.303 (2022) - Obligations of owners and occupants; remedies \u2014 Fla. Stat. \u00a7 719.303 is the Cooperative Act provision governing the association's quasi-governmental enforcement powers: it requires that unit owners, tenants, and the association comply with the chapter, cooperative documents, and bylaws; authorizes the board to levy reasonable fines (capped at $100 per violation/$1,000 aggregate) and to suspend use rights or voting rights for rule violations; and mandates that no fine or suspension be imposed without at least 14 days' written notice and an opportunity for a hearing before an independent committee of at least three members not affiliated with the board, whose role is limited to confirming or rejecting the board's proposed fine or suspension. This mirrors the parallel condominium provision (Fla. Stat. \u00a7 718.303) and the HOA provision (Fla. Stat. \u00a7 720.305), and is the single most directly applicable section for the 'due process/quasi-government' topic within chapter 719. Text was consistently retrieved across the 2011, 2013, 2018, 2021, and 2022 official Florida Senate statute archive pages, and the current (2024/2025) chapter compilation continues to cross-reference s. 719.303 for fines, indicating the section remains in force with this substantive content; however, the live 2025 single-section page could not be directly retrieved in this session (it returned no body text), so the citation is anchored to the most recently retrieved full-text archival year (2022).",
+            "topic_keys": [
+                "enforcement/due_process"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.93,
+            "discovered_at": "2026-09-26T19:07:25-07:00",
+            "topic_discovery": {
+                "enforcement/due_process": {
+                    "confidence": 0.93,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T19:07:25-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "cooperative",
+                    "verification": {
+                        "verified_at": "2026-09-26T19:07:25-07:00",
+                        "verified_url": "https://www.flsenate.gov/Laws/Statutes/2025/719.303",
+                        "content_hash": "56b2e93ec7db044208be94c6de24465c7f1896b093d91bb9b65b12cc9a52314c",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Fla. Stat \u00a7 719.303",
+                        "sections_observed": [
+                            "719.303"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3990,
+                        "excerpt_opening": "719.303 Obligations of owners.-(1) Each unit owner, each tenant and other invitee, and each association shall be governed by, and shall comply with the provisions of, this chapter, the cooperative documents, the documents creating the association, and the association bylaws, and the provisions thereof shall be deemed expressly incorporated into any lease of a unit. Actions for damages or for injun",
+                        "topic_match": "yes",
+                        "topic_match_reason": "719.303(3)(b) specifies the required 14-day notice and hearing before an independent committee prior to imposing fines or suspensions, matching the due process topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T19:07:25-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         }
     ],
@@ -4964,9 +5180,9 @@
             "attempts": 3
         },
         "election/ballot_requirements": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "The section text on the page does not appear to address this topic: The fetched text is \u00a7 720.306(1) on quorum and amendments, not \u00a7 720.306(8)(b) covering secret ballot/mail ballot requirements.",
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
             "citation_proposed": "Fla. Stat. \u00a7 720.306(8)(b) (2025)",
             "authority_tier": "official",
             "fallback_recommendation": "",
@@ -4975,8 +5191,8 @@
             "acts_searched": [
                 "hoa"
             ],
-            "checked_at": "2026-09-25T20:14:07-07:00",
-            "recheck_after": "2026-10-25T20:14:07-07:00",
+            "checked_at": "2026-09-26T19:07:30-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "election/candidate_eligibility": {
@@ -4998,9 +5214,9 @@
             "attempts": 3
         },
         "election/inspector": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "The section text on the page does not appear to address this topic: The fetched text of \u00a7719.106(1)(a) addresses board administration and officer structure, not election inspectors; \u00a7719.106(1)(d) is not shown and does not cover inspector of elections.",
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
             "citation_proposed": "Fla. Stat. \u00a7 719.106(1)(d)",
             "authority_tier": "official",
             "fallback_recommendation": "",
@@ -5011,8 +5227,8 @@
                 "cooperative",
                 "hoa"
             ],
-            "checked_at": "2026-09-25T20:16:49-07:00",
-            "recheck_after": "2026-10-25T20:16:49-07:00",
+            "checked_at": "2026-09-26T19:07:18-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 3
         },
         "election/timeline": {
@@ -5114,5 +5330,9 @@
             "recheck_after": "2026-10-25T20:19:37-07:00",
             "attempts": 1
         }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-09-26T19:07:32-07:00",
+        "healthy": true
     }
 }
