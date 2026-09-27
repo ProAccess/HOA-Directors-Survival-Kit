@@ -98,6 +98,7 @@
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/source_readiness_survey.php [--jurisdictions=us/va,us/az]
   + Per jurisdiction: sources still to split or narrow, duplicates to merge, findings needing a look, whether the governing acts are confirmed, subjects with no source, and the paid searches New Search for Official Sources would make (same skip rules as its preview, neither extra option ticked).
   + Same figures as the Review Status table's To tidy, Acts and Gaps columns; both come from `sourceReadinessSummary()` in source_integrity.php.
+  + The last column is each state's next source step (the same list as the Review Status table's Next step column), marked "[needs a person]" when it is a decision the app cannot make.
 
 ## Source Qualification And Regime Analysis
 

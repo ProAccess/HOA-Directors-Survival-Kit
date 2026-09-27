@@ -77,6 +77,31 @@ function declaredRegimes(string $jKey): array
     return is_array($entry['regimes'] ?? null) ? $entry['regimes'] : [];
 }
 
+/**
+ * Sources in use per recorded act: how many cite it at all, and which cite ONLY it. Only the
+ * latter may be set aside when a person removes the act; a source citing another act as well
+ * still carries that act's authority.
+ *
+ * @return array<string,array{any:int,only:int,only_indexes:int[]}>
+ */
+function actsReviewSourcesByAct(string $jKey): array
+{
+    $out = [];
+    foreach ((array)(loadRulesJson($jKey, 'system')['sources'] ?? []) as $i => $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+        $acts = matchDeclaredRegimes($jKey, (string)($source['citation'] ?? ''));
+        foreach ($acts as $key) {
+            $out[$key] ??= ['any' => 0, 'only' => 0, 'only_indexes' => []];
+            $out[$key]['any']++;
+            if (count($acts) === 1) {
+                $out[$key]['only']++;
+                $out[$key]['only_indexes'][] = (int)$i;
+            }
+        }
+    }
+    return $out;
+}
+
 /** Raised when the targeted search improves, so acts it could not settle are searched again. */
 const REGIME_EVIDENCE_SEARCH_VERSION = 3;
 
@@ -1068,6 +1093,10 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
     // that never had evidence blocks PROMOTION but is not grounds for REVOKING a jurisdiction
     // that already corroborated - see regimeRatifyFromEvidence().
     $regressions = 0;
+    // A page that did not answer says nothing about the act, so it calls for another try, not a person.
+    $unreachable = 0;
+    // Each act's own result, so a person reviewing the state sees which ones already hold up.
+    $claimResults = [];
 
     $claims = [];
     foreach ((array)($entry['regimes'] ?? []) as $regime) {
@@ -1087,6 +1116,8 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
         $name = trim((string)($node['label'] ?? '')) !== ''
             ? trim((string)$node['label'])
             : trim((string)($node['key'] ?? 'this act'));
+        $plainBefore = count($plain);
+        $status = 'confirmed';
 
         // Only AI-proposed claims carry a confidence; a hand-authored claim never had one and
         // is governed by corroboration alone rather than by a score it was never given.
@@ -1095,6 +1126,7 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
             if ($confidence < (float)$policy['min_confidence']) {
                 $blockers[] = sprintf('%s confidence %.2f is below the %.2f threshold', $claim['what'], $confidence, (float)$policy['min_confidence']);
                 $plain[] = $name . ' was proposed with too little certainty to accept without a person looking at it.';
+                $status = 'low_confidence';
             }
         }
 
@@ -1104,12 +1136,15 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
                 $plain[] = $claim['kind'] === 'overlay'
                     ? 'Nothing has been recorded showing that ' . $name . ' applies to associations in this state.'
                     : 'Nothing has been recorded showing where ' . $name . ' says which associations it governs.';
+                if ($status === 'confirmed') $status = 'no_evidence';
             }
+            $claimResults[(string)($node['key'] ?? '')] = ['status' => $status, 'plain' => array_slice($plain, $plainBefore)];
             continue;
         }
         if (!empty($node['range_disagreement']) && !empty($policy['block_on_range_disagreement'])) {
             $blockers[] = $claim['what'] . ' has an unresolved range disagreement';
             $plain[] = 'Searches disagreed about which sections ' . $name . ' covers, so someone needs to settle its boundaries.';
+            if ($status === 'confirmed') $status = 'range_disagreement';
         }
 
         foreach ($evidence as $record) {
@@ -1119,10 +1154,15 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
             $checked++;
             if (($result['status'] ?? '') !== 'ok') {
                 $regressions++;
+                if (in_array((string)($result['status'] ?? ''), ['unreachable', 'inconclusive'], true)) $unreachable++;
                 $blockers[] = $claim['what'] . ' evidence does not currently verify (' . (string)($result['status'] ?? '?') . ')';
                 $plain[] = regimeEvidenceFailurePlain((string)($result['status'] ?? ''), $name);
+                if ($status === 'confirmed') {
+                    $status = in_array((string)($result['status'] ?? ''), ['unreachable', 'inconclusive'], true) ? 'unreachable' : 'not_verified';
+                }
             }
         }
+        $claimResults[(string)($node['key'] ?? '')] = ['status' => $status, 'plain' => array_slice($plain, $plainBefore)];
     }
 
     return [
@@ -1131,6 +1171,8 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
         'blockers_plain' => $plain,
         'evidence_checked' => $checked,
         'regressions' => $regressions,
+        'unreachable' => $unreachable,
+        'claims' => $claimResults,
     ];
 }
 
@@ -1386,10 +1428,22 @@ function regimeRatifyFromEvidence(string $jKey, bool $apply = true): array
         $outcome = 'blocked';
     }
 
+    // Recorded so the next-step list can tell "try again" from "a person must decide" without re-reading pages.
+    $last = $outcome === 'blocked' ? [
+        'at' => date('c'),
+        'transient' => (int)($assessment['unreachable'] ?? 0) > 0,
+        'blockers_plain' => array_values((array)$assessment['blockers_plain']),
+        'acts' => array_map(static fn(array $c): string => (string)$c['status'], (array)($assessment['claims'] ?? [])),
+    ] : null;
+    $lastChanged = $last !== null && (($entry['ratify_last']['transient'] ?? null) !== $last['transient']
+        || ($entry['ratify_last']['blockers_plain'] ?? null) !== $last['blockers_plain']
+        || ($entry['ratify_last']['acts'] ?? null) !== $last['acts']);
+    if ($last !== null) $entry['ratify_last'] = $last;
+
     // Adopted evidence is persisted even when the outcome is `blocked`, which is the case that
     // needs it most: without the write, every future run would re-derive it and keep reporting
     // a located act as though nothing had ever been recorded for it.
-    if ($apply && ($change !== null || $adoption['adopted'] > 0)) {
+    if ($apply && ($change !== null || $adoption['adopted'] > 0 || $lastChanged)) {
         $document['jurisdictions'][$jKey] = $change !== null
             ? array_merge($entry, $change, ['verified_on' => date('c')])
             : $entry;
@@ -1402,6 +1456,7 @@ function regimeRatifyFromEvidence(string $jKey, bool $apply = true): array
         'blockers_plain' => $assessment['blockers_plain'],
         'evidence_checked' => (int)$assessment['evidence_checked'],
         'evidence_adopted' => (int)$adoption['adopted'],
+        'claims' => (array)($assessment['claims'] ?? []),
     ];
 }
 

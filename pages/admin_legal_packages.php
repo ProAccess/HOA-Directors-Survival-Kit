@@ -1911,7 +1911,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     <label class="d-block mb-0 mt-1 ml-3" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckSearchMissing">
                                         <strong>Then search for missing sources</strong>
-                                        <span class="text-muted"> — once a state's sources are settled (nothing left to split, merge or look at, and its acts confirmed), runs New Search for Official Sources for that state, with the same skip rules, then checks the new sources once more. Results appear in the usual search results for review. The largest spend of these options: leave it off until the checks stop turning up new problems.</span>
+                                        <span class="text-muted"> — once a state's sources are settled (nothing left to split, merge or look at, and its acts confirmed), runs 'New Search for Official Sources' for that state, with the same skip rules, then checks the new sources once more. Results appear in the usual search results for review. The largest spend of these options: leave it off until the checks stop turning up new problems.</span>
                                     </label>
                                     <label class="d-block mb-0 ml-5" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckSearchFillActs" disabled>
@@ -3713,20 +3713,306 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             renderReviewTable(_reviewRows || []);
         }
 
+        // Every place a person might stop and think the work is done reads this one list: the source
+        // steps come from the server (sourceReadinessSummary), the topic step from the Topics column.
+        function _nextStepsFor(jKey) {
+            const d = _reviewReadiness[jKey];
+            if (!d || !Array.isArray(d.next_steps)) return null;
+            _restoreSourceDiscoveryRejectedKeys();
+            const steps = [];
+            for (const s of d.next_steps) {
+                if (s.key !== 'review') {
+                    steps.push(s);
+                    continue;
+                }
+                // A proposal the reviewer already rejected is a decision made, not work outstanding.
+                const open = (s.topics || []).filter(t => !_sourceDiscoveryRejectedKeys.has(_sourceDiscoveryOutcomeKey(jKey, t)));
+                if (open.length) steps.push(Object.assign({}, s, {
+                    text: 'Review ' + open.length + ' proposed source(s)'
+                }));
+            }
+            const row = (_reviewRows || []).find(x => x.jurisdiction === jKey);
+            // Topics are written from the sources, so they wait until the source steps are done.
+            if (row && !steps.some(s => !s.optional)) {
+                const total = Number(row.topic_count || 0);
+                const amber = Number(row.ready_amber || 0);
+                const blue = Number(row.ready_blue || 0);
+                const gray = Math.max(0, total - Number(row.ready_green || 0) - amber - blue - Number(row.ready_inherited || 0));
+                if (blue) steps.unshift({
+                    key: 'topics',
+                    text: 'Write ' + blue + ' accepted Adaptive Topic(s) to file',
+                    why: 'They were accepted in the Topics tab but are not in use until written.',
+                    needs_person: false,
+                    optional: false
+                });
+                if (gray || amber) steps.push({
+                    key: 'topics',
+                    text: 'Generate Adaptive Topics (' + [gray ? gray + ' not started' : '', amber ? amber + ' stale' : ''].filter(Boolean).join(', ') + ')',
+                    why: 'The sources are settled, so this state\'s topics can now be written from them. In the Topics tab, generate with \'Only missing or out of date\' ticked, then review.',
+                    needs_person: false,
+                    optional: false
+                });
+            }
+            return steps;
+        }
+
+        // Sort order for the Next step column: a person needed first, then work the app can do.
+        function _nextStepRank(jKey) {
+            const steps = _nextStepsFor(jKey);
+            if (!steps) return -1;
+            const required = steps.filter(s => !s.optional);
+            if (required.some(s => s.needs_person)) return 3;
+            if (required.length) return 2;
+            return steps.length ? 1 : 0;
+        }
+
+        function _nextStepsTitle(steps) {
+            return steps.map((s, i) => (i + 1) + '. ' + (s.needs_person ? '[Needs a person] ' : '') + s.text + (s.why ? ' \u2014 ' + s.why : '')).join('\n');
+        }
+
+        function _nextStepButtonHtml(jKey, step, steps) {
+            const icon = step.needs_person ? 'fa-user' : (step.optional ? 'fa-plus-circle' : 'fa-arrow-right');
+            return '<button type="button" class="btn btn-sm ' + (step.optional ? 'btn-outline-secondary' : 'btn-outline-primary') + ' py-0 px-1" style="white-space:normal;text-align:left;font-size:0.85em" ' +
+                'title="' + escapeHtml(_nextStepsTitle(steps || [step])) + '" onclick="_runNextStep(\'' + jKey + '\', \'' + step.key + '\')">' +
+                '<i class="fa ' + icon + '"></i> ' + escapeHtml(step.text) + (step.needs_person ? ' <span class="badge badge-light">needs a person</span>' : '') + '</button>';
+        }
+
+        function _nextStepCellHtml(jKey) {
+            const steps = _nextStepsFor(jKey);
+            if (!steps) return '<span class="text-muted">\u2026</span>';
+            if (!steps.length) return '<span class="text-success" title="Nothing is left to do for this state: sources are checked and settled, no search or review is owed, and its topics are written.">\u2713 Up to date</span>';
+            const first = steps.find(s => !s.optional) || steps[0];
+            return _nextStepButtonHtml(jKey, first, steps) + (steps.length > 1 ? ' <small class="text-muted" title="' + escapeHtml(_nextStepsTitle(steps)) + '">+' + (steps.length - 1) + ' more</small>' : '');
+        }
+
+        function _nextStepsPanelHtml(jKey) {
+            const steps = _nextStepsFor(jKey);
+            if (!steps) return '';
+            if (!steps.length) return '<span class="text-success"><strong>\u2713 Up to date.</strong> Nothing is left to do for this state.</span>';
+            return '<strong>Next:</strong> ' + steps.map(s => _nextStepButtonHtml(jKey, s, [s]) + (s.why ? ' <span class="text-muted">' + escapeHtml(s.why) + '</span>' : '')).join('<div class="mt-1"></div>');
+        }
+
+        function _renderNextStepsPanel(jKey) {
+            const el = document.getElementById('next-steps-' + _safeId(jKey));
+            if (el) el.innerHTML = _nextStepsPanelHtml(jKey);
+        }
+
+        // The one decision the automatic checks cannot make: whether a state's recorded acts are right.
+        async function _openActsReview(jKey) {
+            const modalId = 'lpActsReview-' + Date.now();
+            const shell = document.createElement('div');
+            shell.innerHTML = '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg" role="document"><div class="modal-content">' +
+                '<div class="modal-header"><h5 class="modal-title">Review governing acts</h5>' +
+                '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>' +
+                '<div class="modal-body"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> Re-reading each act\'s official page to see which ones hold up today. This takes a moment and costs nothing.</div>' +
+                '</div></div></div>';
+            const modalEl = shell.firstChild;
+            document.body.appendChild(modalEl);
+            $('#' + modalId).on('hidden.bs.modal', function() {
+                $(this).remove();
+            }).modal('show');
+            let data;
+            try {
+                data = await call('getActsReview', {
+                    jurisdiction: jKey
+                });
+            } catch (e) {
+                modalEl.querySelector('.modal-body').innerHTML = '<span class="text-danger">' + escapeHtml(String((e && e.message) || e)) + '</span>';
+                return;
+            }
+            // The free re-read can itself settle it; then there is nothing left for a person to decide.
+            if (data.promoted || data.verified) {
+                modalEl.querySelector('.modal-body').innerHTML = '<span class="text-success"><strong>\u2713 ' + escapeHtml(data.label || jKey) + '\'s governing acts are confirmed.</strong></span> ' +
+                    (data.promoted ? 'Every recorded passage was found on its official page just now, so they were confirmed automatically. Nothing for you to do.' : 'Nothing for you to do.');
+                await _loadSourceReadiness([{
+                    jurisdiction: jKey
+                }]);
+                return;
+            }
+            const actsSorted = (data.acts || []).slice().sort((x, y) => (x.status === 'confirmed') - (y.status === 'confirmed'));
+            data.acts = actsSorted;
+            const confirmedCount = actsSorted.filter(a => a.status === 'confirmed').length;
+            const actHtml = (a, i) => {
+                const ev = (a.evidence || [])[0];
+                return '<div class="border rounded p-2 mb-2" data-act="' + escapeHtml(a.key) + '">' +
+                    '<div><strong>' + escapeHtml(a.label) + '</strong>' + (a.citation ? ' <span class="text-muted">(' + escapeHtml(a.citation) + ')</span>' : '') +
+                    (a.kind === 'overlay' ? ' <span class="badge badge-light" title="Applies in addition to the main act, for example to incorporated associations.">applies in addition</span>' : '') + '</div>' +
+                    (a.applies_when ? '<div class="text-muted" style="font-size:0.9em">Governs: ' + escapeHtml(a.applies_when) + '</div>' : '') +
+                    (ev ? '<div class="mt-1" style="font-size:0.9em">Passage on file' + (ev.authority ? ' (' + escapeHtml(ev.authority) + ')' : '') + ': <em>\u201c' + escapeHtml(_srcTruncate(ev.quote, 300)) + '\u201d</em>' +
+                        (ev.url ? ' <a href="' + escapeHtml(ev.url) + '" target="_blank" rel="noopener noreferrer">Open the official page</a>' : '') + '</div>' :
+                        '<div class="mt-1 text-muted" style="font-size:0.9em">No passage is on file showing which associations this act governs.</div>') +
+                    '<div class="text-muted" style="font-size:0.9em">' + (a.confidence !== null ? 'Proposed by the automatic search with ' + Math.round(a.confidence * 100) + '% confidence. ' : '') +
+                    a.sources + ' saved source(s) cite this act' + (a.sources ? ' (' + a.sources_only + ' cite only this act)' : '') + '.</div>' +
+                    // Otherwise "0 sources" reads as "does not apply", when it only means nobody has looked yet.
+                    (a.status !== 'confirmed' && !a.sources ? '<div class="mt-1 text-muted" style="font-size:0.9em"><i class="fa fa-info-circle"></i> Having no sources is expected here: sources are searched one act at a time, and that waits until the acts are confirmed. Remove this act only if it does not govern associations in this state, not because nothing cites it yet.</div>' : '') +
+                    (a.status === 'confirmed' ?
+                        '<div class="mt-1 text-success" style="font-size:0.9em"><i class="fa fa-check-circle"></i> <strong>Confirmed:</strong> its passage was found on its official page just now. Nothing to decide for this act.</div>' :
+                        ((a.status_plain || []).length ? '<div class="mt-1" style="font-size:0.9em;color:#725b00"><strong>Not confirmed:</strong> ' + escapeHtml(a.status_plain.join(' ')) + '</div>' : '') +
+                        '<div class="mt-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-role="remove" data-index="' + i + '" title="Choose this if the act does not govern associations in this state. You confirm on the next step before anything changes.">Mark as inapplicable\u2026</button></div>') +
+                    '<div class="mt-1" data-role="remove-confirm" style="display:none;font-size:0.9em">' +
+                    (a.sources_only ? '<label class="d-block mb-1" style="cursor:pointer" title="Sources that cite only this act would otherwise keep presenting its rules as this state\'s law. They are marked Rejected, stay on file, and can be restored from the source list. Sources that also cite another act are kept, because they still carry that act\'s authority.">' +
+                        '<input type="checkbox" data-role="set-aside" checked> Also set aside the ' + a.sources_only + ' source(s) that cite only this act (kept on file, can be restored)</label>' : '') +
+                    '<button type="button" class="btn btn-sm btn-danger" data-role="remove-go" data-index="' + i + '">Remove this act</button> ' +
+                    '<span class="text-muted">Removing is recorded as your decision and is not undone by the automatic checks.</span></div>' +
+                    '</div>';
+            };
+            const unconfirmed = actsSorted.length - confirmedCount;
+            modalEl.querySelector('.modal-content').innerHTML =
+                '<div class="modal-header"><h5 class="modal-title">Review ' + escapeHtml(data.label || jKey) + '\'s governing acts</h5>' +
+                '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>' +
+                '<div class="modal-body" style="font-size:0.95em">' +
+                '<p>These are the laws recorded as governing associations in this state. ' +
+                (confirmedCount ? '<strong>' + confirmedCount + ' of ' + actsSorted.length + '</strong> check out against their official pages. ' : '') +
+                'The automatic checks cannot confirm the other' + (unconfirmed === 1 ? '' : 's') + ' on their own, so ' + (unconfirmed === 1 ? 'it is' : 'they are') + ' listed first for your decision.</p>' +
+                '<p>Look over each one, using the passage and the official page where one is on file. If the list is right, accept it. If an act does not govern associations here, use \'Mark as inapplicable\' to remove it. Not sure? Click \'Leave for later\'; nothing else is held up except searches and repairs that go one act at a time.</p>' +
+                actsSorted.map(actHtml).join('') +
+                '<div data-role="status" class="mt-2"></div>' +
+                '</div><div class="modal-footer">' +
+                '<button type="button" class="btn btn-secondary" data-dismiss="modal">Leave for later</button>' +
+                '<button type="button" class="btn btn-primary" data-role="accept" title="Records that you have looked at these acts and they are the ones that govern associations in this state. The automatic checks never override a person\'s confirmation.">Accept these acts</button>' +
+                '</div>';
+            const status = modalEl.querySelector('[data-role="status"]');
+            const decide = async (params) => {
+                modalEl.querySelectorAll('button').forEach(b => b.disabled = true);
+                if (status) status.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Saving\u2026';
+                try {
+                    const r = await call('reviewActsDecision', Object.assign({
+                        jurisdiction: jKey
+                    }, params));
+                    $('#' + modalId).modal('hide');
+                    alert(String((r && r.message) || 'Saved.'));
+                    await _loadSourceReadiness([{
+                        jurisdiction: jKey
+                    }]);
+                    if (document.getElementById('integrity-check-' + _safeId(jKey))) {
+                        await _loadJurisdictionSources(jKey);
+                        await _runSourceIntegrityCheck(jKey);
+                    }
+                } catch (e) {
+                    modalEl.querySelectorAll('button').forEach(b => b.disabled = false);
+                    if (status) status.innerHTML = '<span class="text-danger">' + escapeHtml(String((e && e.message) || e)) + '</span>';
+                }
+            };
+            modalEl.querySelector('[data-role="accept"]').addEventListener('click', () => decide({
+                decision: 'accept'
+            }));
+            modalEl.querySelectorAll('[data-role="remove"]').forEach(btn => btn.addEventListener('click', () => {
+                const box = btn.closest('[data-act]').querySelector('[data-role="remove-confirm"]');
+                if (box) box.style.display = box.style.display === 'none' ? '' : 'none';
+            }));
+            modalEl.querySelectorAll('[data-role="remove-go"]').forEach(btn => btn.addEventListener('click', () => {
+                const act = (data.acts || [])[Number(btn.dataset.index)];
+                const card = btn.closest('[data-act]');
+                const setAside = card.querySelector('[data-role="set-aside"]');
+                decide({
+                    decision: 'remove_act',
+                    act_key: act.key,
+                    set_aside_sources: !!(setAside && setAside.checked)
+                });
+            }));
+        }
+
+        // Takes the admin to the step and, where it costs nothing to decide, does it. Paid searches stop at the preview.
+        async function _runNextStep(jKey, key) {
+            const onPanel = !!document.getElementById('integrity-check-' + _safeId(jKey)) && document.getElementById('tab-sources')?.classList.contains('active');
+            const openState = async () => {
+                if (onPanel) return;
+                openJurisdictionInSources(jKey);
+                await new Promise(r => setTimeout(r, 500));
+            };
+            // The search setup and its results live in 'Setup & Maintenance' on the Review Status tab, under the search path.
+            const showSearchSetup = async () => {
+                // The state detail pane keeps the Sources tab link active, so clicking that link is a Bootstrap no-op.
+                if (document.getElementById('tab-sources')?.classList.contains('active')) {
+                    _returnToJurisdictionReviewList();
+                    await new Promise(r => setTimeout(r, 300));
+                } else if (!document.getElementById('tab-review')?.classList.contains('active')) {
+                    document.querySelector('#lpTabs a[data-toggle="tab"][href="#tab-review"]')?.click();
+                    await new Promise(r => setTimeout(r, 300));
+                }
+                const searchPath = document.getElementById('pathRadioSearch');
+                if (searchPath && !searchPath.checked) searchPath.click();
+                _toggleSourcesSetupSection(true);
+            };
+            if (key === 'check') {
+                await openState();
+                if (Number((_reviewReadiness[jKey] || {}).source_count || 0) > 0) {
+                    await _runFullSourceHealthCheck(jKey);
+                } else {
+                    await _runSourceIntegrityCheck(jKey);
+                    await _srcRunAutomaticFixes(jKey);
+                    _renderJurisdictionBody(jKey);
+                }
+                return;
+            }
+            if (key === 'look') {
+                await openState();
+                if (!(_srcAccordionState[jKey] || {}).integrityResult) await _srcReopenIntegrityReport(jKey, null);
+                const pane = document.getElementById('integrity-result-' + _safeId(jKey));
+                if (pane && pane.style.display === 'none') _srcToggleDetail(pane.id);
+                pane?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                return;
+            }
+            if (key === 'acts') {
+                await _openActsReview(jKey);
+                return;
+            }
+            if (key === 'search' || key === 'search_fill') {
+                await showSearchSetup();
+                _discoveryApplySelection([jKey], []);
+                const fill = document.getElementById('sourceDiscoveryFillActs');
+                if (fill && key === 'search_fill' && !fill.checked) {
+                    fill.checked = true;
+                    fill.dispatchEvent(new Event('change'));
+                }
+                const btn = document.getElementById('btnFindProposedSources');
+                const status = document.getElementById('sourceDiscoveryStatus');
+                if (status) {
+                    status.className = 'text-info';
+                    status.textContent = 'Search setup now targets ' + jKey + ', all topics. Check the cost in the preview, then click \'New Search for Official Sources\'.';
+                }
+                if (btn) {
+                    btn.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                    btn.style.boxShadow = '0 0 0 4px rgba(0,123,255,.5)';
+                    setTimeout(() => {
+                        btn.style.boxShadow = '';
+                    }, 4000);
+                }
+                return;
+            }
+            if (key === 'review') {
+                await showSearchSetup();
+                await _restoreSourceDiscoveryResult();
+                return;
+            }
+            if (key === 'topics') {
+                _ecPendingJurisdiction = jKey;
+                _setAdminPref('ecJurisdiction', jKey);
+                document.querySelector('#lpTabs a[data-toggle="tab"][href="#tab-edit-content"]')?.click();
+            }
+        }
+
         function _reviewReadinessCells(r) {
             const id = _safeId(r.jurisdiction) + '-' + escapeHtml(r.layer);
             const d = _reviewReadiness[r.jurisdiction];
             const open = 'onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')" style="text-align:center;cursor:pointer"';
-            if (String(r.jurisdiction || '').endsWith('/default')) return '<td></td><td></td><td></td>';
-            if (!d) return '<td id="ready-tidy-' + id + '" style="text-align:center" class="text-muted">\u2026</td><td id="ready-acts-' + id + '"></td><td id="ready-gaps-' + id + '"></td>';
+            if (String(r.jurisdiction || '').endsWith('/default')) return '<td></td><td></td><td></td><td></td>';
+            if (!d) return '<td id="ready-tidy-' + id + '" style="text-align:center" class="text-muted">\u2026</td><td id="ready-acts-' + id + '"></td><td id="ready-gaps-' + id + '"></td><td id="ready-next-' + id + '"></td>';
             const tidy = Number(d.to_tidy || 0);
             const tidyTitle = d.to_split + ' to split or narrow, ' + d.duplicates + ' duplicate(s) to merge' + (d.actions ? '; ' + d.actions + ' finding(s) need a look' : '') + '. Click to open.';
             const acts = d.acts_confirmed === null ? '\u2014' : (d.acts_confirmed ? '<span class="text-success" title="Governing acts confirmed.">\u2713</span>' :
-                '<span class="text-warning" style="cursor:pointer" onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')" title="Governing acts not yet confirmed. Click to open this state in the Sources tab, then click \'Check saved sources for problems\' to confirm them. For several states at once, use Check Selected Sources in Setup & Maintenance with \'Also do what the check does on its own\' ticked.">\u2717</span>');
+                '<span class="text-warning" style="cursor:pointer" onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')" title="Governing acts not yet confirmed. Click to open this state in the Sources tab, then click \'Check saved sources for problems\' to confirm them. For several states at once, use \'Check Selected Sources\' in \'Setup & Maintenance\' with \'Also do what the check does on its own\' ticked.">\u2717</span>');
             const gapsTitle = d.uncovered + ' subject(s) with no source of this jurisdiction\'s own; a new search would make about ' + d.searches + ' paid search(es). Click to open.';
             return '<td id="ready-tidy-' + id + '" ' + open + ' title="' + escapeHtml(tidyTitle) + '">' + (tidy || d.actions ? '<strong>' + tidy + '</strong>' + (d.actions ? ' <span class="text-warning">!</span>' : '') : '<span class="text-success">\u2713</span>') + '</td>' +
                 '<td id="ready-acts-' + id + '" style="text-align:center">' + acts + '</td>' +
-                '<td id="ready-gaps-' + id + '" ' + open + ' title="' + escapeHtml(gapsTitle) + '">' + d.uncovered + ' <small class="text-muted">(' + d.searches + ')</small></td>';
+                '<td id="ready-gaps-' + id + '" ' + open + ' title="' + escapeHtml(gapsTitle) + '">' + d.uncovered + ' <small class="text-muted">(' + d.searches + ')</small></td>' +
+                '<td id="ready-next-' + id + '" style="min-width:170px">' + _nextStepCellHtml(r.jurisdiction) + '</td>';
         }
 
         async function _loadSourceReadiness(rows) {
@@ -3743,6 +4029,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             _estateHealthRenderEstimate();
+            jurisdictions.forEach(_renderNextStepsPanel);
             if (_reviewSortKey) {
                 renderReviewTable(_reviewRows || rows);
                 return;
@@ -3755,7 +4042,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const tpl = document.createElement('tbody');
                 tpl.innerHTML = '<tr>' + _reviewReadinessCells(r) + '</tr>';
                 const fresh = Array.from(tpl.querySelectorAll('td'));
-                const old = [tidyCell, document.getElementById('ready-acts-' + id), document.getElementById('ready-gaps-' + id)];
+                const old = [tidyCell, document.getElementById('ready-acts-' + id), document.getElementById('ready-gaps-' + id), document.getElementById('ready-next-' + id)];
                 old.forEach((cell, i) => {
                     if (cell && fresh[i]) cell.replaceWith(fresh[i]);
                 });
@@ -3959,7 +4246,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             if (_reviewSortKey) {
-                const val = r => Number(((_reviewReadiness[r.jurisdiction] || {})[_reviewSortKey]) ?? -1);
+                const val = r => _reviewSortKey === 'next' ? _nextStepRank(r.jurisdiction) : Number(((_reviewReadiness[r.jurisdiction] || {})[_reviewSortKey]) ?? -1);
                 filteredRows = filteredRows.slice().sort((a, b) => val(b) - val(a));
             }
 
@@ -4128,7 +4415,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<th style="text-align:center" title="Most recent date \'Check saved sources for problems\' or one of its sub-checks (Screen source pages, Verify All Source Relevance) actually ran for this jurisdiction.">Health Check</th>' +
                 _reviewSortHeader('to_tidy', 'To tidy', 'Sources the check would still split or narrow, plus duplicate records it would merge. Running Check saved sources for problems for this jurisdiction clears these.') +
                 '<th style="text-align:center" title="Whether this jurisdiction\'s governing acts are confirmed. Confirmed acts are searched one at a time, so each subject costs one search per act.">Acts</th>' +
-                _reviewSortHeader('searches', 'Gaps', 'Subjects with no source of this jurisdiction\'s own, and the paid searches New Search for Official Sources would make for them, using the same rules as its preview.') +
+                _reviewSortHeader('searches', 'Gaps', 'Subjects with no source of this jurisdiction\'s own, and the paid searches \'New Search for Official Sources\' would make for them, using the same rules as its preview.') +
+                _reviewSortHeader('next', 'Next step', 'What should happen next for this state, in the order the work has to be done. Steps marked \'needs a person\' are decisions the app cannot make; the others it does when you click them (paid searches stop at the cost preview). \'Up to date\' is the only state that means nothing is left to do. Sorting puts the states that need a person first.') +
                 '<th colspan="2" style="text-align:center">Verified By&hellip;</th></tr></thead><tbody>';
             for (const r of filteredRows) {
                 const rowAuthorUid = Number.isFinite(parseInt(r.author_uid, 10)) ? parseInt(r.author_uid, 10) : null;
@@ -5768,6 +6056,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<span class="text-muted" style="font-size:0.82em">Checks every source, then does what it safely can on its own. Any paid step runs at most once per item; nothing is deleted.</span>' +
                 '</div>' +
                 '<div id="full-check-status-' + safeId + '" style="font-size:0.82em;margin-top:4px"></div>' +
+                // "Healthy" only means nothing on file is wrong; this says whether anything is still to do.
+                (!fullCheckRunning ? '<div id="next-steps-' + safeId + '" class="mt-1" style="font-size:0.85em">' + _nextStepsPanelHtml(jKey) + '</div>' : '') +
                 '<div id="integrity-result-' + safeId + '" style="display:' + (integrityOpenByDefault || !integrityHasDetail ? '' : 'none') + '">' + _srcIntegrityHtml(integrityResult, jKey, safeId) + '</div>' +
                 '</div>';
 
@@ -8778,7 +9068,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     splitEntries.map(entryHtml).join('') + '</details>') : '');
             const repairSummary = String((_srcAccordionState[jKey] || {}).integrityRepairSummaryHtml || '');
             const repairSummaryHtml = repairSummary ? '<div class="mt-2" style="font-size:0.85em">' + repairSummary + '</div>' : '';
-            if (!groups.length && !deferredGroups.length) {
+            // Unconfirmed acts still need their confirm button, even with nothing else to report.
+            if (!groups.length && !deferredGroups.length && result.acts_confirmed !== false) {
                 return repairSummaryHtml + '<div class="mt-2 text-success" style="font-size:0.85em"><strong>✓</strong> No problems found in the saved sources.</div>' + rejectedHtml +
                     '<div style="font-size:0.85em">' + _srcAutoSettleHtml(result) + '</div>';
             }
@@ -8829,6 +9120,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'title="Re-reads the passage recorded for each act on its official page. Costs nothing. If no passage is on file, you are then offered a paid search for one." ' +
                     'onclick="_runConfirmJurisdictionActs(\'' + jKey + '\')">' +
                     '<i class="fa fa-magnifying-glass"></i> Confirm this state\'s governing acts</button>' +
+                    (lastSearch ? ' <button type="button" class="btn btn-sm btn-outline-dark" ' +
+                        'title="Look over the acts recorded for this state yourself: accept them, or remove any that do not apply. For when the automatic search could not confirm them." ' +
+                        'onclick="_openActsReview(\'' + jKey + '\')"><i class="fa fa-user"></i> Review this state\'s acts</button>' : '') +
                     '</div>' +
                     '<div id="confirm-acts-status-' + safeId + '" class="mt-1"></div>' +
                     '</div>';
@@ -9155,6 +9449,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             citation,
                             r: {
                                 split: false,
+                                failed: true,
                                 detail: _friendlyActionError('source_save', e && e.message ? e.message : String(e))
                             }
                         });
@@ -9164,12 +9459,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const done = outcomes.filter(o => o.r.split);
                 const added = [].concat(...done.map(o => o.r.added || []));
                 const aiStopped = _aiAccountBlocked || outcomes.some(o => o.r.ai_unavailable);
-                const checked = outcomes.filter(o => !o.r.ai_unavailable).length;
+                const failed = outcomes.filter(o => o.r.failed).length;
+                const checked = outcomes.filter(o => !o.r.ai_unavailable && !o.r.failed).length;
                 let html = '<div><strong>Checked ' + checked + ' source(s) against their subjects.</strong> ' +
                     (done.length ? done.length + ' were replaced by ' + added.length + ' narrower source(s), one section each, kept only for the subjects its own text addresses; the originals are kept on file. ' :
-                        (aiStopped ? '' : 'Every subject held up, so nothing was changed. ')) +
+                        (aiStopped || failed ? '' : 'Every subject held up, so nothing was changed. ')) +
                     '<span class="text-muted">(' + Math.round((Date.now() - startedAt) / 1000) + 's)</span></div>' +
-                    (aiStopped ? '<div class="text-danger">Stopped early because the AI check could not run. ' + (indexes.length - checked) +
+                    (failed ? '<div class="text-danger">' + failed + ' source(s) could not be checked because the request failed, so they were left as they are. See below for the reason.</div>' : '') +
+                    (aiStopped ? '<div class="text-danger">Stopped early because the AI check could not run. ' + (indexes.length - checked - failed) +
                         ' source(s) were left as they are and will be checked again next time.</div>' : '') +
                     '<details class="mt-1"><summary style="cursor:pointer">What happened to each source</summary><div class="mt-1 pl-2" style="border-left:3px solid rgba(0,0,0,.15)">';
                 outcomes.forEach(function(o) {
@@ -11843,7 +12140,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const statusTitle = isRejected ?
                         'Reviewer rejected this proposed source. Use applicable fallback language unless a better official source is added manually.' :
                         (isSkippedReliable ?
-                            'Already covered by a source whose origin this app has checked, so it was not searched again this run. Tick "Also re-search topics that already have a verified source" to override.' :
+                            'Already covered by a source whose origin this app has checked, so it was not searched again this run. Tick \'Also re-search topics that already have a verified source\' to override.' :
                             (alreadyRegistered ? (registeredReliable ?
                                     'This topic already has a source on record whose origin this app has checked (added automatically or by a reviewer), matched independent of this search\'s own result.' :
                                     'This topic has a source on record, but it predates the methods this app now uses to check a citation\'s origin before admitting it. It was searched again anyway, and the result of that fresh attempt is shown here — the existing source is kept either way.') :
@@ -12070,7 +12367,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     jurisdiction,
                     layer
                 });
-                alert('Merged ' + Number(result.records_removed || 0) + ' duplicate source record' + (Number(result.records_removed || 0) === 1 ? '' : 's') + ' for ' + jurisdiction + '.');
+                const removed = Number(result.records_removed || 0);
+                alert(removed > 0 ?
+                    'Merged ' + removed + ' duplicate source record' + (removed === 1 ? '' : 's') + ' for ' + jurisdiction + '.' :
+                    'These duplicates for ' + jurisdiction + ' were already merged automatically. Nothing left to merge.');
                 _sourceDiscoveryDuplicatePlans = [];
                 document.getElementById('sourceDiscoveryDuplicates')?.remove();
                 await loadReviewStatus();
@@ -12318,7 +12618,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (!wrap) return;
                 const jurisdictions = _discoverySelection.jurisdictions.slice();
                 const topics = _discoverySelection.topics.slice();
-                if (!jurisdictions.length || !topics.length) {
+                // No topics selected means all topics, for the preview as for the search.
+                if (!jurisdictions.length) {
                     wrap.innerHTML = '';
                     return;
                 }
@@ -12350,7 +12651,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 (!force && Number(t.searches_if_forced || 0) > searches ?
                     ' <span class="text-muted">Ticking "Also re-search" would raise it to about ' + Number(t.searches_if_forced) + '.</span>' : '') +
                 (Number(t.searches_if_fill || 0) > 0 ?
-                    ' <span class="text-muted">Ticking "Also search each act with no source yet" would add about ' + Number(t.searches_if_fill) + '.</span>' : '') + '</div>';
+                    ' <span class="text-muted">Ticking \'Also search each act with no source yet\' would add about ' + Number(t.searches_if_fill) + '.</span>' : '') + '</div>';
             rows.forEach(function(row) {
                 const parts = [row.subjects + ' subject(s) selected'];
                 if ((row.covered || []).length) parts.push(row.covered.length + ' already have a verified source and will be skipped');
@@ -12838,8 +13139,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (stopBtn) stopBtn.style.display = 'none';
             if (statusEl) {
                 statusEl.innerHTML = finishedAll ? '' : (run.stoppedForAccount ?
-                    ('<span class="text-danger"><i class="fa fa-exclamation-triangle"></i> Stopped after ' + run.index + ' of ' + total + ' because the AI service refused requests. See the notice at the top of the page; once the account works again, Resume to continue.</span>') :
-                    ('<span class="text-warning"><i class="fa fa-pause-circle"></i> Stopped after ' + run.index + ' of ' + total + '. Resume to continue.</span>'));
+                    ('<span class="text-danger"><i class="fa fa-exclamation-triangle"></i> Stopped after ' + run.index + ' of ' + total + ' because the AI service refused requests. See the notice at the top of the page; once the account works again, \'Resume\' to continue.</span>') :
+                    ('<span class="text-warning"><i class="fa fa-pause-circle"></i> Stopped after ' + run.index + ' of ' + total + '. \'Resume\' to continue.</span>'));
             }
             if (finishedAll) {
                 _estateHealthClearProgress();
@@ -12853,6 +13154,39 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 _estateHealthSaveProgress(run);
             }
             _estateHealthShowResumeBanner();
+            // Ends every run with what remains, so a clean result is never mistaken for finished work.
+            if (logEl && run.index > 0) {
+                const done = jurisdictions.slice(0, run.index);
+                await _loadSourceReadiness(done.map(j => ({
+                    jurisdiction: j
+                })));
+                logEl.insertAdjacentHTML('afterbegin', _estateNextStepsSummaryHtml(done));
+            }
+        }
+
+        function _estateNextStepsSummaryHtml(jurisdictions) {
+            const lines = jurisdictions.map(j => {
+                const steps = _nextStepsFor(j);
+                if (!steps) return null;
+                const first = steps.find(s => !s.optional) || steps[0] || null;
+                return {
+                    j,
+                    steps,
+                    first,
+                    rank: _nextStepRank(j)
+                };
+            }).filter(Boolean).sort((a, b) => b.rank - a.rank);
+            if (!lines.length) return '';
+            const person = lines.filter(l => l.rank === 3).length;
+            const upToDate = lines.filter(l => !l.first).length;
+            return '<div class="border rounded p-2 mb-2" style="background:#f7fbff;border-color:#bdd2e8">' +
+                '<div><strong>What\'s next</strong>' +
+                (person ? ' <span class="text-muted">\u00b7 ' + person + ' state(s) need a person</span>' : '') +
+                (upToDate ? ' <span class="text-muted">\u00b7 ' + upToDate + ' up to date</span>' : '') + '</div>' +
+                lines.map(l => '<div class="mt-1"><strong>' + escapeHtml(l.j) + '</strong>: ' +
+                    (l.first ? _nextStepButtonHtml(l.j, l.first, l.steps) + (l.steps.length > 1 ? ' <small class="text-muted">+' + (l.steps.length - 1) + ' more</small>' : '') :
+                        '<span class="text-success">\u2713 Up to date</span>') + '</div>').join('') +
+                '</div>';
         }
 
         async function _discoveryRestoreSelection() {
@@ -13296,7 +13630,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     // Awaited so a reload right after the search finishes cannot abort this
                     // save mid-flight; results must be durable before the run is reported done.
                     const resultsSaved = await _saveSourceDiscoveryResult(data, jurisdictions, topicKeys);
-                    await _screenSourceDiscoveryDuplicates(jurisdictions, data.layer || 'system');
                     // Free and read-only, so newly saved sources never need a separate manual health check.
                     let healthNeedsLook = 0;
                     let healthChecked = 0;
@@ -13306,6 +13639,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         healthChecked++;
                         healthNeedsLook += Number((health.counts || {}).blocking || 0) + Number((health.counts || {}).review || 0);
                     }
+                    // After the health check, which merges duplicates itself; screening earlier offered already-merged records.
+                    await _screenSourceDiscoveryDuplicates(jurisdictions, data.layer || 'system');
                     if (status) {
                         const wasCanceled = String(data.run_status || '') === 'canceled';
                         const truncated = Number(data.topics_truncated || 0);

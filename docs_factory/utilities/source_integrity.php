@@ -541,7 +541,7 @@ function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParalle
                 'detail' => 'Nothing cites the ' . $acts[$regimeKey] . ' because no search has been aimed at it yet. '
                     . 'Nothing on file is wrong; the work has not been started. Until it is, an association governed by '
                     . 'that act is shown the other act\'s rule or nothing.',
-                'repair' => 'Search this act on its own when you are ready to spend on it: in the search setup, tick "Also search each act with no source yet" and check the cost in the preview.',
+                'repair' => 'Search this act on its own when you are ready to spend on it: in the search setup, tick \'Also search each act with no source yet\' and check the cost in the preview.',
                 'source_index' => -1,
                 'acts' => [$acts[$regimeKey]],
             ];
@@ -593,7 +593,7 @@ function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParalle
                     ? 'No search has been aimed at ' . implode(' or ', array_values($unsearched)) . ' for this subject yet, so an association governed by it is shown the other act\'s rule or nothing.'
                     : 'That act was already searched for this subject and held no provision, so the other act\'s rule is the best answer available.'),
             'repair' => $unsearched
-                ? 'Search this subject in the missing act when you are ready to spend on it: in the search setup, tick "Also search each act with no source yet" and check the cost in the preview.'
+                ? 'Search this subject in the missing act when you are ready to spend on it: in the search setup, tick \'Also search each act with no source yet\' and check the cost in the preview.'
                 : 'No action. Search again only if the act itself has been amended since then.',
             'source_index' => -1,
             'acts' => array_values($missing),
@@ -1235,7 +1235,60 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
     $registry = loadRegimeRegistry()[$jKey] ?? null;
     $last = (array)($rules['integrity_last_check'] ?? []);
     $lastAny = jurisdictionLastHealthCheckAt($jKey, $layer, $rules);
+
+    $activeSources = count(array_filter((array)($rules['sources'] ?? []), static fn($s): bool => is_array($s) && (string)($s['admission_status'] ?? '') !== 'rejected'));
+    $actsConfirmed = is_array($registry) ? !empty($registry['verified']) : null;
+    // Same test as the report's: the acts search already ran and nothing is left for it to try.
+    $actsExhausted = $actsConfirmed !== true && is_array($registry) && !empty($registry['bootstrap']['generated_on'] ?? '')
+        && !regimeEvidenceSearchOwed($registry);
+    $pendingReview = [];
+    foreach ((array)($rules['topic_status'] ?? []) as $topicKey => $entry) {
+        if (!is_array($entry) || (string)($entry['status'] ?? '') !== 'needs_review') continue;
+        if (!empty(sourceDiscoveryExistingRegistration($jKey, $layer, (string)$topicKey)['registered_reliable'])) continue;
+        $pendingReview[] = (string)$topicKey;
+    }
+    $rawCounts = ['blocking' => $actions, 'review' => 0];
+
+    // In the order the work has to happen; a step waits while an earlier one can still change its answer.
+    $steps = [];
+    $checkWhy = [];
+    // Repairs search one act at a time, so they wait for confirmed acts; offering them earlier looped forever.
+    $repairTopics = $actsConfirmed === true ? $repairTopics : [];
+    $lastRatify = is_array($registry) ? (array)($registry['ratify_last'] ?? []) : [];
+    if ($activeSources && $lastAny === '') $checkWhy[] = 'the saved sources have never been checked';
+    if ($toSplit) $checkWhy[] = $toSplit . ' source(s) to split or narrow';
+    if ($duplicates) $checkWhy[] = $duplicates . ' duplicate(s) to merge';
+    if ($repairTopics) $checkWhy[] = count($repairTopics) . ' flagged subject(s) to repair';
+    if ($actsConfirmed !== true && !$actsExhausted) $checkWhy[] = 'the governing acts are not confirmed yet';
+    if ($actsConfirmed !== true && $actsExhausted && !empty($lastRatify['transient'])) {
+        $checkWhy[] = 'a page holding the proof of this state\'s acts did not respond last time, so the free re-read should be tried again';
+    }
+    $autoWork = (bool)$checkWhy;
+    if ($autoWork) {
+        $steps[] = ['key' => 'check', 'text' => 'Run \'Check saved sources for problems\'', 'why' => ucfirst(implode('; ', $checkWhy)) . '. The check does these steps on its own.', 'needs_person' => false, 'optional' => false];
+    } else {
+        // First: confirming the acts can clear findings and unblocks the repairs for them.
+        if ($actsConfirmed !== true && $actsExhausted && is_array($registry)) {
+            $steps[] = ['key' => 'acts', 'text' => 'Review this state\'s governing acts', 'why' => 'The automatic search could not confirm them, so a person decides: accept them, or remove any that do not apply. Per-act searches and repairs wait until then.', 'needs_person' => true, 'optional' => false];
+        }
+        if ($actions) {
+            $steps[] = ['key' => 'look', 'text' => 'Look at ' . $actions . ' finding(s) in the check report', 'why' => 'The check found problems it cannot fix on its own.', 'needs_person' => true, 'optional' => false];
+        }
+        $blocker = sourceIntegritySearchBlocker($jKey, $layer, $rawCounts, $actsConfirmed === true);
+        if ($blocker === '' && $searches) {
+            $steps[] = ['key' => 'search', 'text' => 'Search for missing sources (about ' . $searches . ' search' . ($searches === 1 ? '' : 'es') . ')', 'why' => 'Some subjects have no source of this state\'s own yet. Paid: the preview shows the cost before anything is spent.', 'needs_person' => false, 'optional' => false];
+        }
+        if ($blocker === '' && $searchesFill) {
+            $steps[] = ['key' => 'search_fill', 'text' => 'Optional: search each act with no source yet (about ' . $searchesFill . ' search' . ($searchesFill === 1 ? '' : 'es') . ')', 'why' => 'Some subjects have a source from one act but none from another. Tick \'Also search each act with no source yet\' in the search setup.', 'needs_person' => false, 'optional' => true];
+        }
+    }
+    if ($pendingReview) {
+        $steps[] = ['key' => 'review', 'text' => 'Review ' . count($pendingReview) . ' proposed source(s)', 'why' => 'A search found possible sources a person must approve or reject: ' . implode(', ', array_slice($pendingReview, 0, 6)) . (count($pendingReview) > 6 ? ', ...' : '') . '.', 'needs_person' => true, 'optional' => false, 'topics' => $pendingReview];
+    }
+
     return [
+        'source_count' => $activeSources,
+        'next_steps' => $steps,
         'to_split' => $toSplit,
         'duplicates' => $duplicates,
         'to_tidy' => $toSplit + $duplicates,
@@ -1246,7 +1299,7 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
         // Extra searches "Also search each act with no source yet" adds, as in the search preview.
         'searches_fill' => $searchesFill,
         // Upper bound: the free link rebuild and splitting run first and can clear some of these.
-        'repair_searches' => count($repairTopics) * max(1, count($passes)),
+        'repair_searches' => $actsConfirmed === true ? count($repairTopics) * max(1, count($passes)) : 0,
         'last_check' => $lastAny !== '' ? $lastAny : (string)($last['checked_at'] ?? ''),
         'healthy' => isset($last['healthy']) ? (bool)$last['healthy'] : null,
     ];

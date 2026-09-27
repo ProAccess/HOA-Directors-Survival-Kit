@@ -13481,6 +13481,128 @@ switch ($action) {
         // The search half runs the bootstrap utility as a command rather than reimplementing
         // it: that utility is the tested path for spending money on this question, and it
         // writes its own results, so a request that dies mid-search still keeps what was found.
+    // What a person needs to decide about a state's governing acts. Re-reads each act's recorded
+    // passage first (free, no AI), so each act shows whether it holds up today.
+    case 'getActsReview': {
+            requireLegalMaint();
+            requireSystemLegalMaint();
+            $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            require_once __DIR__ . '/regime_registry.php';
+            if (!is_array(loadRegimeRegistry()[$jKey] ?? null)) jsonExit(['error' => 'No governing acts are recorded for this state yet. Run Check saved sources for problems first; it searches for them.'], 404);
+            $ratify = regimeRatifyFromEvidence($jKey, true);
+            $claims = (array)($ratify['claims'] ?? []);
+            $entry = json_decode((string)file_get_contents(regimeRegistryPath()), true)['jurisdictions'][$jKey] ?? [];
+
+            $citing = actsReviewSourcesByAct($jKey);
+            $acts = [];
+            foreach (['regimes' => 'act', 'overlays' => 'overlay'] as $bucket => $kind) {
+                foreach ((array)($entry[$bucket] ?? []) as $node) {
+                    if (!is_array($node)) continue;
+                    $key = (string)($node['key'] ?? '');
+                    $acts[] = [
+                        'key' => $key,
+                        'kind' => $kind,
+                        'label' => (string)($node['label'] ?? $key),
+                        'citation' => (string)($node['citation_prefix'] ?? ''),
+                        'applies_when' => (string)($node['applies_when'] ?? ''),
+                        'confidence' => array_key_exists('bootstrap_confidence', $node) ? (float)$node['bootstrap_confidence'] : null,
+                        'evidence' => array_values(array_map(static fn($r): array => [
+                            'authority' => (string)($r['authority'] ?? ''),
+                            'url' => (string)($r['url'] ?? ''),
+                            'quote' => (string)($r['quote'] ?? ''),
+                        ], array_filter((array)($node['evidence'] ?? []), 'is_array'))),
+                        'sources' => (int)($citing[$key]['any'] ?? 0),
+                        'sources_only' => (int)($citing[$key]['only'] ?? 0),
+                        'status' => (string)($claims[$key]['status'] ?? ''),
+                        'status_plain' => array_values((array)($claims[$key]['plain'] ?? [])),
+                    ];
+                }
+            }
+            jsonExit([
+                'ok' => true,
+                'jurisdiction' => $jKey,
+                'label' => (string)($entry['label'] ?? $jKey),
+                'verified' => !empty($entry['verified']),
+                'promoted' => ($ratify['outcome'] ?? '') === 'promoted',
+                'verified_by' => (string)($entry['verified_by'] ?? ''),
+                'blockers_plain' => array_values((array)($ratify['blockers_plain'] ?? [])),
+                'acts' => $acts,
+            ]);
+        }
+
+    // A person's decision about a state's acts. Never overridden by the automatic checks.
+    case 'reviewActsDecision': {
+            requireLegalMaint();
+            requireSystemLegalMaint();
+            $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $decision = (string)($params['decision'] ?? '');
+            if (!$jKey || !in_array($decision, ['accept', 'remove_act'], true)) jsonExit(['error' => 'Missing jurisdiction or decision.'], 400);
+            require_once __DIR__ . '/regime_registry.php';
+
+            $path = regimeRegistryPath();
+            $document = json_decode((string)file_get_contents($path), true);
+            if (!is_array($document['jurisdictions'][$jKey] ?? null)) jsonExit(['error' => 'No governing acts are recorded for this state.'], 404);
+            $who = 'person:' . (int)($_SESSION['uid'] ?? 0);
+
+            if ($decision === 'accept') {
+                $document['jurisdictions'][$jKey] = array_merge($document['jurisdictions'][$jKey], [
+                    'verified' => true,
+                    'verified_by' => $who,
+                    'verified_on' => date('c'),
+                ]);
+                file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+                appendAuditLog('regimeActsAcceptedByPerson', ['jurisdiction' => $jKey, 'by' => $who]);
+                jsonExit(['ok' => true, 'message' => 'This state\'s governing acts are now confirmed.']);
+            }
+
+            $actKey = preg_replace('/[^a-z0-9_\-]/', '', (string)($params['act_key'] ?? ''));
+            if ($actKey === '') jsonExit(['error' => 'Missing act.'], 400);
+            // Worked out before the act is removed: afterwards the citations no longer match it.
+            $onlyThisAct = actsReviewSourcesByAct($jKey)[$actKey]['only_indexes'] ?? [];
+
+            $removed = null;
+            foreach (['regimes', 'overlays'] as $bucket) {
+                foreach ((array)($document['jurisdictions'][$jKey][$bucket] ?? []) as $i => $node) {
+                    if ((string)($node['key'] ?? '') !== $actKey) continue;
+                    $removed = $node + ['removed_from' => $bucket, 'removed_by' => $who, 'removed_on' => date('c')];
+                    array_splice($document['jurisdictions'][$jKey][$bucket], $i, 1);
+                    break 2;
+                }
+            }
+            if ($removed === null) jsonExit(['error' => 'That act is no longer recorded for this state.'], 404);
+            // Kept, not discarded, so the decision can be reviewed or undone by hand.
+            $document['jurisdictions'][$jKey]['removed_acts'][] = $removed;
+            file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+
+            $setAside = [];
+            if (!empty($params['set_aside_sources']) && $onlyThisAct) {
+                $rules = loadRulesJson($jKey, 'system');
+                foreach ($onlyThisAct as $idx) {
+                    if (!is_array($rules['sources'][$idx] ?? null) || (string)($rules['sources'][$idx]['admission_status'] ?? '') === 'rejected') continue;
+                    $rules['sources'][$idx]['admission_status'] = 'rejected';
+                    $rules['sources'][$idx]['admission_rejected_at'] = date('c');
+                    $rules['sources'][$idx]['admission_rejected_by'] = 'person_act_removed';
+                    $rules['sources'][$idx]['admission_rejected_reason'] = 'A person decided that the ' . (string)($removed['label'] ?? $actKey)
+                        . ' does not apply to associations in this state, and this source cites only that act. Nothing was deleted; it can be restored.';
+                    $setAside[] = (string)($rules['sources'][$idx]['citation'] ?? '');
+                }
+                if ($setAside) @file_put_contents(systemBase() . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            }
+            appendAuditLog('regimeActRemovedByPerson', ['jurisdiction' => $jKey, 'act' => $actKey, 'by' => $who, 'sources_set_aside' => $setAside]);
+            // The removed act may have been the only thing holding the rest back, so they are re-checked now (free).
+            $ratify = regimeRatifyFromEvidence($jKey, true);
+            $nowConfirmed = ($ratify['outcome'] ?? '') === 'promoted';
+            jsonExit([
+                'ok' => true,
+                'set_aside' => $setAside,
+                'confirmed' => $nowConfirmed,
+                'message' => 'Removed the ' . (string)($removed['label'] ?? $actKey) . ' from this state\'s acts.'
+                    . ($setAside ? ' ' . count($setAside) . ' source(s) citing only that act were set aside; they stay on file and can be restored.' : '')
+                    . ($nowConfirmed ? ' Every remaining act checks out against its official page, so this state\'s governing acts are now confirmed.' : ''),
+            ]);
+        }
+
     case 'confirmJurisdictionActs': {
             requireLegalMaint();
             requireSystemLegalMaint();

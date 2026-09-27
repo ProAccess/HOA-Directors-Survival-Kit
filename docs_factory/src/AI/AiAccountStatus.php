@@ -91,8 +91,8 @@ final class AiAccountStatus
     {
         $who = 'Whoever manages this site\'s Anthropic account should sign in at console.anthropic.com';
         return match ($code) {
-            'no_credit' => $who . ' and add credit under Plans & Billing. Turning on automatic reload prevents this from happening again.',
-            'spend_limit' => $who . ' and raise the monthly spending limit under Limits, or wait for the limit to reset.',
+            'no_credit' => $who . ' and add credit under \'Plans & Billing\'. Turning on automatic reload prevents this from happening again.',
+            'spend_limit' => $who . ' and raise the monthly spending limit under \'Limits\', or wait for the limit to reset.',
             'key_invalid', 'key_not_permitted' => $who . ', check that the account is active, and create a new API key. Whoever hosts the site then puts that key in the site\'s AI_API_KEY setting.',
             'not_configured' => 'Whoever hosts the site needs to put an Anthropic API key in the site\'s AI_API_KEY setting. The key is created at console.anthropic.com.',
             default => $who . ' and check its billing and API keys.',
