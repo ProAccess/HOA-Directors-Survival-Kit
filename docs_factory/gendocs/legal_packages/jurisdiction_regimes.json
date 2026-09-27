@@ -1666,11 +1666,15 @@
                     "evidence": [
                         {
                             "claim": "Planned communities and homeowners associations",
-                            "authority": "Ala. Code § 35-20-3",
+                            "authority": "35-20-3",
                             "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-3",
-                            "quote": "This chapter applies to all developments subject to a declaration providing for a homeowners' association recorded in the office of the judge of probate",
-                            "checked_on": "2026-09-15",
-                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                            "quote": "This chapter applies to all developments subject to a declaration providing for a homeowners’ association recorded in the office of the judge of probate in the county in which the development, or any part thereof, is located on or after January 1, 2016, and any association formed prior to that time, provided the association, by a majority of its members, elects to be governed by this chapter.",
+                            "checked_on": "2026-09-27",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
                         }
                     ]
                 },
@@ -1689,11 +1693,15 @@
                     "evidence": [
                         {
                             "claim": "Condominium associations",
-                            "authority": "35-8A-102",
+                            "authority": "Ala. Code § 35-8A-102",
                             "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-102",
                             "quote": "This chapter applies to all condominiums created within this state after January 1, 1991.",
-                            "checked_on": "2026-09-15",
-                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                            "checked_on": "2026-09-27",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
                         }
                     ]
                 },
@@ -1772,19 +1780,19 @@
             ],
             "notes": "Only 15 of 35 topics covered. Note 35-8 and 35-8A are distinct acts whose keys differ by one character; the matcher separates them by longest-prefix-first. SOURCE DEFECT FOUND 2026-09-13: the stored source for meetings/minutes_requirement cites 'Ala. Code 35-8B-2 (Alabama Homeowners' Association Act, records)', but 35-8B-2 is 'Establishment of District' in the Community Development District chapter and the Homeowners' Association Act is 35-20. Real section, verified page, wrong act and wrong topic. Needs review.",
             "bootstrap": {
-                "generated_on": "2026-09-15T18:25:55-07:00",
+                "generated_on": "2026-09-27T09:55:53-07:00",
                 "findings": [
                     {
                         "type": "condominium",
                         "act_found": "uncertain",
-                        "act_name": "Alabama Uniform Condominium Act (Alabama Condominium Act)",
-                        "citation_range": "Ala. Code §§ 35-8A-101 to 35-8A-414 (approx.)",
-                        "scope_section": "35-8A-102",
+                        "act_name": "Alabama Uniform Condominium Act",
+                        "citation_range": "Ala. Code §§ 35-8A-101 to 35-8A-407 (Title 35, Chapter 8A)",
+                        "scope_section": "Ala. Code § 35-8A-102",
                         "scope_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-102",
                         "claimed_quote": "This chapter applies to all condominiums created within this state after January 1, 1991.",
-                        "effective_date_note": "Original act passed 1990; substantially revised by Act 2018-519, effective January 1, 2019.",
-                        "confidence": 0.35,
-                        "notes": "Confirmed via Alabama Law Institute materials that the Condominium Act is codified at Title 35, Chapter 8A, originally enacted 1990 and revised effective Jan. 1, 2019 (Act 2018-519); amendment bills reference sections through 35-8A-414. The alison.legislature.state.al.us page for §35-8A-102 (the likely applicability/scope section) did not return retrievable text content in search results, so a verbatim scope_quote could not be confirmed—act_found is set to 'uncertain' because the scope_quote is missing from a page actually retrieved.",
+                        "effective_date_note": "none known",
+                        "confidence": 0.55,
+                        "notes": "Confirmed the chapter number (35-8A, referenced repeatedly in 2023-2026 amendment bills) and located the official Alabama Legislature page for the applicability section (35-8A-102), but the page content did not render as retrievable text in search results, so a verbatim scope_quote could not be obtained. scope_quote is the missing element per instructions.",
                         "official_host": true,
                         "quote_recovered": true,
                         "verification": {
@@ -1794,26 +1802,47 @@
                         "status": "verified",
                         "evidence": {
                             "claim": "Condominium associations",
-                            "authority": "35-8A-102",
+                            "authority": "Ala. Code § 35-8A-102",
                             "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-102",
                             "quote": "This chapter applies to all condominiums created within this state after January 1, 1991.",
-                            "checked_on": "2026-09-15",
-                            "proposed_by": "bootstrap_jurisdiction_regimes.php"
+                            "checked_on": "2026-09-27",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
                         }
                     },
                     {
                         "type": "planned_community",
                         "act_found": "uncertain",
-                        "act_name": "Alabama Homeowners' Association Act (Title 35, Chapter 20, Code of Alabama 1975)",
-                        "citation_range": "Ala. Code §§ 35-20-1 through 35-20-16 (approx.)",
-                        "scope_section": "35-20-2 (likely scope/applicability section, unconfirmed)",
-                        "scope_url": "",
-                        "claimed_quote": "",
-                        "effective_date_note": "The 2015 enacting act (HB241, enrolled) indicates the law took effect for the 2016 calendar year and appears to apply only to associations/declarations recorded on or after its effective date, but the exact vintage cutoff language was not retrieved.",
-                        "confidence": 0.45,
-                        "notes": "Search results confirm Alabama has a distinct chapter for homeowners' associations of detached lots (Title 35, Chapter 20) separate from the Condominium Act (Chapter 8A) and the 'Chapter 8B' community development district provisions; a 2024 bill excerpt explicitly distinguishes association matters '​Chapters 8 or 8A of this title' from Chapter 20 associations. However, I could not retrieve the actual text of the Chapter 20 scope/applicability section (only boilerplate site content loaded for the alison.legislature.state.al.us code pages), so scope_section, scope_url, and scope_quote could not be verified verbatim and are left incomplete per instructions.",
-                        "official_host": false,
-                        "status": "incomplete"
+                        "act_name": "Alabama Homeowners' Association Act",
+                        "citation_range": "Ala. Code §§ 35-20-1 to 35-20-14",
+                        "scope_section": "35-20-3",
+                        "scope_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-3",
+                        "claimed_quote": "This chapter applies to all developments subject to a declaration providing for a homeowners’ association recorded in the office of the judge of probate in the county in which the development, or any part thereof, is located on or after January 1, 2016, and any association formed prior to that time, provided the association, by a majority of its members, elects to be governed by this chapter.",
+                        "effective_date_note": "Act applies to developments subject to a declaration recorded on or after January 1, 2016 (per 2015 enactment); some sections since amended (e.g., by 2024 SB344).",
+                        "confidence": 0.55,
+                        "notes": "Legislative bill text (2015 Act 2015-292 and 2024 SB344 amendments) confirms §35-20-3 is titled 'This chapter applies to all developments...' but the alison.legislature.state.al.us code page for §35-20-3 rendered only generic site content in search results, so a verbatim quote from the current codified page could not be retrieved. Condominiums are governed separately under the Alabama Uniform Condominium Act, Ala. Code Ch. 35-8A, so this HOA Act (Ch. 35-20) is a distinct detached-lot regime, not the same act.",
+                        "official_host": true,
+                        "quote_recovered": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "35-20-3",
+                            "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-3",
+                            "quote": "This chapter applies to all developments subject to a declaration providing for a homeowners’ association recorded in the office of the judge of probate in the county in which the development, or any part thereof, is located on or after January 1, 2016, and any association formed prior to that time, provided the association, by a majority of its members, elects to be governed by this chapter.",
+                            "checked_on": "2026-09-27",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
                     },
                     {
                         "type": "cooperative",
@@ -1825,7 +1854,7 @@
                         "claimed_quote": "",
                         "effective_date_note": "",
                         "confidence": 0.55,
-                        "notes": "No Alabama statute specifically governing housing/stock cooperatives was located. Bill text amending Title 35, Ch. 20 (Alabama Homeowners' Association Act) shows its exclusions list includes 'A real estate cooperative, time-share development, or campground,' and the Alabama Uniform Condominium Act (Title 35, Ch. 8A) is likewise limited to condominiums, so cooperatives appear to fall outside both of Alabama's main community-association acts rather than being covered by either.",
+                        "notes": "No dedicated Alabama housing/stock cooperative act was located; the Alabama Uniform Condominium Act (Title 35, Ch. 8A) governs condominiums only, and a related Title 35 provision (amendments to §§35-20-3,-5,-7) expressly lists 'a real estate cooperative, time-share development' as excluded from that chapter's coverage, indicating cooperatives are not swept into the condominium or planned-community statutes. Stock cooperatives in Alabama appear to be governed instead by general nonprofit/business corporation law (Title 10A) rather than a community-association-specific act.",
                         "official_host": false,
                         "status": "reported_absent"
                     },
@@ -1839,9 +1868,40 @@
                         "claimed_quote": "",
                         "effective_date_note": "",
                         "confidence": 0.3,
-                        "notes": "Searches of alison.legislature.state.al.us did not surface any Alabama community-association statute (condominium, common-interest, or homeowners' association act) containing express language applying nonprofit-corporation director-duty standards to associations 'whether or not incorporated.' No such provision could be located in the retrieved official sources.",
+                        "notes": "Searches of the Alabama Legislature's official code site (condominium act, Title 35 Ch. 20 homeowners' association provisions, and the Alabama Nonprofit Corporation Law in Title 10A) turned up no section stating that nonprofit-corporation director duties apply to community associations regardless of incorporation status; the retrieved pages either were landing/index pages or unrelated bill text, so no such express provision could be confirmed.",
                         "official_host": false,
                         "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "uncertain",
+                        "act_name": "Alabama Nonprofit Corporation Law",
+                        "citation_range": "Ala. Code §10A-3A-1.01 to §10A-3A-14.07",
+                        "scope_section": "10A-3A-1.01",
+                        "scope_url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3A-1.01",
+                        "claimed_quote": "The provisions of this chapter relating to nonprofit corporations shall apply to:(1) All nonprofit corporations organized hereunder; and(2) All nonprofit corporations heretofore organized under any act hereby or heretofore repealed, for a purpose or purposes for which a nonprofit corporation might be organized under this chapter.",
+                        "effective_date_note": "Chapter 3A was added by Act 2023-492 (HB267, 2023 Regular Session) to revise the prior Alabama Nonprofit Corporation Law; exact effective/vintage cutoff for which corporations fall under Chapter 3A versus the older Chapter 3 (§10A-3-1.01 to §10A-3-8.02) could not be confirmed from the pages retrieved.",
+                        "confidence": 0.5,
+                        "notes": "Section 10A-3A-1.01 is titled 'Short title and application of chapter' and is the correct scope provision, but only its short-title clause ('This chapter ... may be cited as ...') was retrievable via search snippets from legislative bill PDFs (HB267 eng/enr) rather than the actual applicability language, so scope_quote is missing and must be verified directly on the cited code page. Alabama also retains an older Chapter 3 'Nonprofit Corporations' (§10A-3-1.01 to §10A-3-8.02), which appears to remain in the code alongside the newer Chapter 3A.",
+                        "official_host": true,
+                        "quote_recovered": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "10A-3A-1.01",
+                            "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3A-1.01",
+                            "quote": "The provisions of this chapter relating to nonprofit corporations shall apply to:(1) All nonprofit corporations organized hereunder; and(2) All nonprofit corporations heretofore organized under any act hereby or heretofore repealed, for a purpose or purposes for which a nonprofit corporation might be organized under this chapter.",
+                            "checked_on": "2026-09-27",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
                     }
                 ]
             }
