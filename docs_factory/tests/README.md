@@ -112,6 +112,11 @@ field; the other scans the maintenance code for field assignments and fails if a
 is missing from the list — that second one is what catches a *new* field, since a
 round trip only tests fields someone remembered to add to the fixture.
 
+**`admission_screening_test.php`** — that a newly admitted source counts as screened.
+Admission runs the same containment test as page screening, so its pass is recorded
+as one. Without it, sources created by a split or repair after the screening step
+read "never screened" and kept a state's Health column off green (us/al, 2026-09-27).
+
 **`docs_factory/utilities/test_governs_topic_gate.php`** — the admission gate.
 Older than this folder and left where it is, because the Technical Guide links to
 it by path in several places. The runner picks it up there. It stubs the AI

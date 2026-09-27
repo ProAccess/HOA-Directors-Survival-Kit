@@ -1,11 +1,11 @@
 {
     "value": {
-        "saved_at": "2026-09-27T19:33:46.948Z",
+        "saved_at": "2026-09-27T19:59:18.671Z",
         "data": {
             "ok": true,
             "layer": "system",
-            "run_status": "canceled",
-            "processed": 84,
+            "run_status": "completed",
+            "processed": 105,
             "total_requested": 105,
             "topics_used": 35,
             "topics_available": 35,
@@ -17,8 +17,8 @@
                 "blocked": 0,
                 "no_authority_found": 0,
                 "request_errors": 0,
-                "skipped_already_reliable": 61,
-                "skipped_recently_searched": 22
+                "skipped_already_reliable": 77,
+                "skipped_recently_searched": 27
             },
             "outcomes": [
                 {
@@ -1440,12 +1440,14 @@
                 {
                     "jurisdiction": "us/al",
                     "topic_key": "meetings/minutes_requirement",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 35-8A-318 (Association Records)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-318",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -1456,47 +1458,20 @@
                 {
                     "jurisdiction": "us/al",
                     "topic_key": "meetings/minutes_requirement",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "condominium",
-                    "candidates_tried": [
-                        {
-                            "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-318",
-                            "origin": "official_pattern",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 57350,
-                    "output_tokens": 1247,
-                    "query": "Alabama Homeowners' Association Act or Alabama Uniform Condominium Act or Community Development Districts minutes of the meeting keep minutes minutes shall be maintained record of the votes cast action taken by the board made available within a reasonable time written record of the proceedings minute book retained for a period of request for a copy of the minutes",
-                    "search_queries": [
-                        "Ala. Code 35-8A-3-108 minutes meetings condominium",
-                        "Alabama Uniform Condominium Act minutes of meetings maintained available",
-                        "\"35-8A-318\" Association Records minutes Alabama"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "Ala. Code \u00a7 35-8A-318 (Association Records)",
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-318",
-                    "authority_tier": "official",
-                    "confidence": 0.55,
-                    "governs_topic": "partial",
-                    "topic_match": "no",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "35-8A-318"
-                    ],
-                    "content_hash": "7697408287c000ab1e3b2fcb9d363f1af8c04fecb17b0b83ba1c44a860d55afa",
-                    "notes": "Alabama's Uniform Condominium Act does not contain a section expressly titled or dedicated to 'minutes.' Section 35-8A-308 (Meetings) only addresses notice/calling of meetings and does not mention minutes at all. The closest applicable provision is 35-8A-318 (Association Records), which requires the association to keep financial records and states that 'all financial and other records shall be made reasonably available for examination by any unit owner and his or her authorized agents.' This 'other records' language would encompass meeting minutes, giving unit owners a right of access, but the statute does not explicitly mandate that minutes be taken, retained for a specific period, or made available within a specific timeframe \u2014 hence this is only a partial match to the topic of minutes recording and availability obligations.",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 35-8A-318 (Association Records)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-318",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "The section text on the page does not appear to address this topic: This section covers association financial records and owner access, not minutes recording or availability requirements."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
                 },
                 {
                     "jurisdiction": "us/al",
@@ -1515,14 +1490,412 @@
                     "input_tokens": 0,
                     "output_tokens": 0,
                     "regime": "community_development_district"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "meetings/notice_requirement",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "hoa",
+                    "candidates_tried": [
+                        {
+                            "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3-2.13",
+                            "origin": "official_pattern",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 51123,
+                    "output_tokens": 1849,
+                    "query": "Alabama Homeowners' Association Act or Alabama Uniform Condominium Act or Community Development Districts notice of the meeting notice of a board meeting at least ten days before the meeting days before the meeting hand delivery or first-class mail notice by electronic mail posted on the association website time date and location of the meeting emergency meeting without notice notice shall state affidavit of mailing or posting",
+                    "search_queries": [
+                        "Ala. Code 35-20 meetings notice board",
+                        "Alabama Homeowners' Association Act 35-20-9 notice",
+                        "Alabama Code 10A-3-2.13 place and notice of directors meetings text"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Ala. Code \u00a7 10A-3-2.13",
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3-2.13",
+                    "authority_tier": "official",
+                    "confidence": 0.65,
+                    "governs_topic": "partial",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "10A-3-2.13"
+                    ],
+                    "content_hash": "ed6a2b9b3076f03f7ed7772ee377474b1aeb9d92a6cafbab50699217ef087839",
+                    "notes": "The Alabama Homeowners' Association Act (Ala. Code Title 35, Ch. 20) itself contains no provision setting notice periods or delivery methods for board meetings; \u00a7 35-20-4 incorporates 'the law of nonprofit corporations in Chapter 3 of Title 10A' as the governing framework for association procedure, and HOAs formed under the Act are organized as nonprofit corporations. Within that incorporated body of law, \u00a7 10A-3-2.13 is titled 'Place and Notice of Directors' Meetings; Committee Meetings' and is the section that speaks to board (director) meeting notice. However, the section itself does not prescribe a statutory advance-notice period or delivery method \u2014 it instead defers entirely to the association's own bylaws, stating that regular board meetings 'may be held with or without notice as prescribed in the bylaws' and that special meetings 'shall be held upon the notice prescribed in the bylaws.' By contrast, member meetings have a statutory default (10-60 days) under \u00a7 10A-3-2.03. Because no Alabama statute sets a specific default advance-notice period/delivery method for HOA board meetings \u2014 the matter is left to each association's bylaws \u2014 this section only partially governs the topic (it establishes that notice is required per the bylaws framework, but supplies no default period or method itself).",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: This is a nonprofit corporation code provision (Title 10A), not Ala. Code \u00a7 35-20-1 et seq. governing homeowners associations."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "meetings/notice_requirement",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 10A-3-2.13",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3-2.13",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "meetings/notice_requirement",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 10A-3-2.13",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3-2.13",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "community_development_district"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "meetings/virtual_meetings",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 10A-2A-7.09",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-2A-7.09",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "hoa"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "meetings/virtual_meetings",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 10A-2A-7.09",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-2A-7.09",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "meetings/virtual_meetings",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 10A-2A-7.09",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-2A-7.09",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "community_development_district"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "reserves/disclosures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-13",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-13",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "hoa"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "reserves/disclosures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-13",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-13",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "reserves/disclosures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-13",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-13",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "community_development_district"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "reserves/funding_standard",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "hoa"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "reserves/funding_standard",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "reserves/funding_standard",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 35-8A-315 (Alabama Uniform Condominium Act of 1991, assessments for common expenses); see also Alabama Homeowners' Association Act, Ala. Code \u00a7\u00a7 35-20-1 et seq.",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-315",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "community_development_district"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "reserves/study_requirement",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "hoa"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "reserves/study_requirement",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "reserves/study_requirement",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "community_development_district"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "rules/amendment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-11 (Alabama Homeowners' Association Act, declaration amendment); see also Ala. Code \u00a7 10A-3-2.09 (nonprofit corporation bylaw amendment)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-11",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "hoa"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "rules/amendment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-11 (Alabama Homeowners' Association Act, declaration amendment); see also Ala. Code \u00a7 10A-3-2.09 (nonprofit corporation bylaw amendment)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-11",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "rules/amendment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Ala. Code \u00a7 35-20-11 (Alabama Homeowners' Association Act, declaration amendment); see also Ala. Code \u00a7 10A-3-2.09 (nonprofit corporation bylaw amendment)",
+                    "registered_url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-11",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "community_development_district"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "rules/enforcement_consistency",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "hoa"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "rules/enforcement_consistency",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/al",
+                    "topic_key": "rules/enforcement_consistency",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "community_development_district"
                 }
             ],
-            "url_patterns": []
+            "url_patterns": {
+                "us/al": {
+                    "status": "passed",
+                    "detail": "Proven across 2 chapter(s); usable for existence checks via: discovery only."
+                }
+            }
         },
         "jurisdictions": [
             "us/al"
         ],
         "topic_keys": []
     },
-    "updated_at": "2026-09-27T12:33:47-07:00"
+    "updated_at": "2026-09-27T12:59:18-07:00"
 }

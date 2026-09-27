@@ -110,45 +110,38 @@
     },
     "us/al": {
         "template": "https://alison.legislature.state.al.us/code-of-alabama?section={section}",
-        "support": 13,
+        "support": 18,
         "method": "inferred_from_stored_official_urls",
-        "ai_notes": "Section pages on this host include a sidebar tree that, when a chapter is expanded, lists every section in that chapter (e.g. the ?section=36-15-62.1 page enumerates all of Chapter 15's sections, and ?section=8-38-3 enumerates Chapter 38's sections). However, this listing is only reachable via a specific {section} value, not via a standalone URL built solely from {chapter}/{chapter_padded3}/{paren",
+        "ai_notes": "The alison.legislature.state.al.us site does not appear to expose a separate chapter-only table-of-contents URL keyed purely on {chapter} or {chapter_padded3}. Every code page found requires a specific section query parameter (e.g. ?section=28-8A-5), and while that page's rendered content happens to include the full chapter's section list as a sidebar/TOC, the URL itself is anchored to an individu",
         "human_confirmed": false,
         "proof": {
             "passed": true,
             "reasons": [],
             "tests": [
                 {
-                    "citation": "Ala. Code \u00a7 35-8A-302(a)(11) (Alabama Uniform Condominium Act of 1991) (association may, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules and regulations)",
-                    "section": "35-8A-302",
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302",
+                    "citation": "Ala. Code \u00a7 35-8A-303(a) (Alabama Uniform Condominium Act)",
+                    "section": "35-8A-303",
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-303",
                     "passed": true
                 },
                 {
-                    "citation": "Ala. Code \u00a7 10A-3A-8.30",
-                    "section": "10A-3A-8.30",
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3A-8.30",
-                    "passed": true
-                },
-                {
-                    "citation": "Ala. Code \u00a7 6-5-336 (Volunteer Service Act); see also Alabama Homeowners' Association Act, Ala. Code \u00a7 35-20-1 et seq.",
-                    "section": "6-5-336",
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=6-5-336",
+                    "citation": "Ala. Code \u00a7 10A-3-2.06",
+                    "section": "10A-3-2.06",
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3-2.06",
                     "passed": true
                 }
             ],
             "proven_chapters": [
                 35,
-                "10a",
-                6
+                "10a"
             ],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-09-24T18:40:34-07:00"
+            "checked_at": "2026-09-27T12:59:18-07:00"
         },
         "attempt": {
-            "on": "2026-09-24T18:40:34-07:00",
-            "evidence": 16,
+            "on": "2026-09-27T12:59:18-07:00",
+            "evidence": 21,
             "ai_used": true
         }
     },

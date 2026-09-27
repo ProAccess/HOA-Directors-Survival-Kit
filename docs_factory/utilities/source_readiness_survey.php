@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Source readiness across every jurisdiction: what "Check saved sources for problems" and
+ * Source readiness across every jurisdiction: what "Check Source Health" and
  * "New Search for Official Sources" still have to do. The same figures appear in the Review
  * Status table's To tidy / Acts / Gaps columns (sourceReadinessSummary()). Read-only and free.
  *

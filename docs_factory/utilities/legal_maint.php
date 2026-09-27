@@ -4644,12 +4644,15 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
         $topicDiscovery = is_array($sources[$index]['topic_discovery'] ?? null) ? $sources[$index]['topic_discovery'] : [];
         $topicDiscovery[$topicKey] = $topicEntry;
         $sources[$index]['topic_discovery'] = $topicDiscovery;
+        if (trim((string)($sources[$index]['link_status'] ?? '')) === '') {
+            $sources[$index] = sourceRecordAdmissionScreening($sources[$index], $verification, $now);
+        }
         $merged = true;
         break;
     }
 
     if (!$merged) {
-        $sources[] = [
+        $sources[] = sourceRecordAdmissionScreening([
             'citation' => (string)$assessment['citation'],
             'url' => (string)$assessment['url'],
             'last_verified' => $contentHash !== '' ? $now : '',
@@ -4662,7 +4665,7 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
             'discovered_at' => $now,
             'authority_tier' => sourceAuthorityTierForUrl((string)$assessment['url']),
             'topic_discovery' => [$topicKey => $topicEntry],
-        ];
+        ], $verification, $now);
     }
     $rules['sources'] = $sources;
     // Admitting a source means its cited section was just confirmed present on the live
@@ -4685,6 +4688,27 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
     }
 
     return ['ok' => true, 'created' => !$merged, 'merged' => $merged];
+}
+
+/**
+ * Admission ran the same containment test page screening runs, so its pass is recorded as a
+ * screening pass. Otherwise every newly admitted source reads "never screened" and keeps the
+ * Health column off green until someone screens a page that was checked minutes earlier.
+ */
+function sourceRecordAdmissionScreening(array $source, array $verification, string $checkedAt): array
+{
+    $url = trim((string)($verification['url'] ?? ''));
+    if ($url === '' || empty($verification['contains'])) return $source;
+    $detail = 'Cited section is still displayed on this page.';
+    $source['link_status'] = 'ok';
+    $source['link_status_detail'] = $detail;
+    $source['link_checked_at'] = $checkedAt;
+    $perUrl = is_array($source['link_url_status'] ?? null) ? $source['link_url_status'] : [];
+    $perUrl[$url] = ['status' => 'ok', 'detail' => $detail, 'checked_at' => $checkedAt];
+    $source['link_url_status'] = $perUrl;
+    $hash = trim((string)($verification['content_hash'] ?? ''));
+    if ($hash !== '') $source['link_content_hash'] = $hash;
+    return $source;
 }
 
 /**
@@ -6664,7 +6688,7 @@ function loadCheckRun(string $jKey, string $layer): array
 
 // Most recent date any of the free source checks actually ran for this jurisdiction:
 // per-source screening (link_checked_at) and the relevance run (checkRun.checked_at). The
-// structural check ("Check saved sources for problems") has no run date of its own to
+// structural check (part of "Check Source Health") has no run date of its own to
 // include - it is stateless, recomputed fresh from what is on file every time - so this is
 // the most recent of its two sub-checks, which is what the Review table's "Health Check"
 // column actually shows.
@@ -13481,15 +13505,15 @@ switch ($action) {
         // The search half runs the bootstrap utility as a command rather than reimplementing
         // it: that utility is the tested path for spending money on this question, and it
         // writes its own results, so a request that dies mid-search still keeps what was found.
-    // What a person needs to decide about a state's governing acts. Re-reads each act's recorded
-    // passage first (free, no AI), so each act shows whether it holds up today.
+        // What a person needs to decide about a state's governing acts. Re-reads each act's recorded
+        // passage first (free, no AI), so each act shows whether it holds up today.
     case 'getActsReview': {
             requireLegalMaint();
             requireSystemLegalMaint();
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
             require_once __DIR__ . '/regime_registry.php';
-            if (!is_array(loadRegimeRegistry()[$jKey] ?? null)) jsonExit(['error' => 'No governing acts are recorded for this state yet. Run Check saved sources for problems first; it searches for them.'], 404);
+            if (!is_array(loadRegimeRegistry()[$jKey] ?? null)) jsonExit(['error' => 'No governing acts are recorded for this state yet. Run \'Check Source Health\' first; it searches for them.'], 404);
             $ratify = regimeRatifyFromEvidence($jKey, true);
             $claims = (array)($ratify['claims'] ?? []);
             $entry = json_decode((string)file_get_contents(regimeRegistryPath()), true)['jurisdictions'][$jKey] ?? [];
@@ -13531,7 +13555,7 @@ switch ($action) {
             ]);
         }
 
-    // A person's decision about a state's acts. Never overridden by the automatic checks.
+        // A person's decision about a state's acts. Never overridden by the automatic checks.
     case 'reviewActsDecision': {
             requireLegalMaint();
             requireSystemLegalMaint();

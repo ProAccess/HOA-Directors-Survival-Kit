@@ -1265,7 +1265,7 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
     }
     $autoWork = (bool)$checkWhy;
     if ($autoWork) {
-        $steps[] = ['key' => 'check', 'text' => 'Run \'Check saved sources for problems\'', 'why' => ucfirst(implode('; ', $checkWhy)) . '. The check does these steps on its own.', 'needs_person' => false, 'optional' => false];
+        $steps[] = ['key' => 'check', 'text' => 'Run \'Check Source Health\'', 'why' => ucfirst(implode('; ', $checkWhy)) . '. The check does these steps on its own.', 'needs_person' => false, 'optional' => false];
     } else {
         // First: confirming the acts can clear findings and unblocks the repairs for them.
         if ($actsConfirmed !== true && $actsExhausted && is_array($registry)) {

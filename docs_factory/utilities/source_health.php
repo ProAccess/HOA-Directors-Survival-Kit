@@ -60,7 +60,7 @@ function sourceHealthSummary(string $jKey, string $layer = 'system'): array
             'severity' => 'blocking',
             'count' => $integrity['blocking'],
             'text' => $integrity['blocking'] . ' source(s) should not be relied on yet.',
-            'action' => 'Open Sources and use "Check saved sources for problems" to see which, and repair them.',
+            'action' => 'Open Sources and use \'Check Source Health\' to see which, and repair them.',
         ];
     }
     if ($integrity['review'] > 0) {
@@ -68,7 +68,7 @@ function sourceHealthSummary(string $jKey, string $layer = 'system'): array
             'severity' => 'review',
             'count' => $integrity['review'],
             'text' => $integrity['review'] . ' source(s) need a look.',
-            'action' => 'Open Sources and use "Check saved sources for problems" to review them.',
+            'action' => 'Open Sources and use \'Check Source Health\' to review them.',
         ];
     }
     // A failed link check is now one of the findings sourceIntegrityGroupedReport() itself
