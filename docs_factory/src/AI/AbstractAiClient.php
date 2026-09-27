@@ -33,6 +33,7 @@ abstract class AbstractAiClient implements AiClientInterface
     public function testConnection(): array
     {
         if (!$this->isConfigured()) {
+            AiAccountStatus::record('not_configured');
             return [
                 'ok' => false,
                 'error' => $this->getProviderDisplayName() . ' client is not configured (missing API key or model).',

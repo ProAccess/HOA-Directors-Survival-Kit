@@ -94,6 +94,10 @@
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/build_ca_rewrite_evidence_bundle.php
   + Writes dated bundle folder: docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Rewrite_Evidence_<YYYY-MM-DD>/
   + Bundle contents: index.csv, SUMMARY.md, excerpts/section_*.md
+* Source readiness survey (free, read-only; run before and after each round of source checks or searches to see what is still outstanding):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/source_readiness_survey.php [--jurisdictions=us/va,us/az]
+  + Per jurisdiction: sources still to split or narrow, duplicates to merge, findings needing a look, whether the governing acts are confirmed, subjects with no source, and the paid searches New Search for Official Sources would make (same skip rules as its preview, neither extra option ticked).
+  + Same figures as the Review Status table's To tidy, Acts and Gaps columns; both come from `sourceReadinessSummary()` in source_integrity.php.
 
 ## Source Qualification And Regime Analysis
 

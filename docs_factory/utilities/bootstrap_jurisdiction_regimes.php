@@ -662,6 +662,15 @@ if (!$options['apply']) {
     return;
 }
 
+// A probe whose request failed has answered nothing. Writing it would replace an earlier real
+// answer for that type, and stamping generated_on would stop automatic runs ever retrying.
+$failedProbes = count(array_filter($findings, static fn($f) => ($f['status'] ?? '') === 'error'));
+$findings = array_values(array_filter($findings, static fn($f) => ($f['status'] ?? '') !== 'error'));
+if (!$findings) {
+    printf("\nEvery AI request failed (%d), so nothing was recorded and this search will run again next time.\n", $failedProbes);
+    exit(1);
+}
+
 $registryPath = regimeRegistryPath();
 $document = json_decode((string)file_get_contents($registryPath), true);
 

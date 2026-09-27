@@ -1777,7 +1777,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div class="d-flex align-items-center px-3 py-2" style="cursor:pointer;border-bottom:2px solid #6f90b2;gap:10px" onclick="_toggleSourcesSetupSection()">
                         <i class="fa fa-caret-down" id="sourcesSetupCaret" style="font-size:1.35em;color:#1f5d8f;background:#e7f1fb;border:1px solid #9fc3e6;border-radius:4px;padding:2px 8px;line-height:1"></i>
                         <div style="flex:1">
-                            <strong id="sourcesSetupHeading" title="Set up the source library in this section. You can collapse it after setup is complete."><i class="fa fa-cogs"></i> Setup</strong>
+                            <strong id="sourcesSetupHeading" title="Set up and maintain jurisdiction sources: search for new sources and check saved ones across several jurisdictions at once. Click to collapse or expand."><i class="fa fa-cogs"></i> Setup &amp; Maintenance</strong>
                             <small class="text-muted d-block mt-1">Set up and maintain jurisdiction source information.</small>
                         </div>
                     </div>
@@ -1898,10 +1898,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         <strong>Screen source pages</strong>
                                         <span class="text-muted"> — free, and faster than it sounds: it fetches every saved source's web page, but that averages about a second each, so a jurisdiction of 20 sources finishes in well under a minute.</span>
                                     </label>
-                                    <label class="d-block mb-0" style="cursor:pointer">
+                                    <label class="d-block mb-1" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckRelevance">
                                         <strong>Verify All Source Relevance</strong>
                                         <span class="text-muted"> — free, no AI, but the slowest of the three (roughly 30 seconds to 2 minutes per jurisdiction).</span>
+                                    </label>
+                                    <label class="d-block mb-0" style="cursor:pointer">
+                                        <input type="checkbox" id="estateCheckAutoFixes">
+                                        <strong>Also do what the check does on its own: confirm acts, rebuild links, split and narrow sources, and repair flagged ones</strong>
+                                        <span class="text-muted"> — the same automatic steps the Sources tab's Check saved sources for problems runs. Uses AI: one search per state whose acts are not yet confirmed, small AI checks for each source to split or narrow, and a search for each flagged subject never searched before. Each step runs once and is not repeated for unchanged sources. If the AI service refuses requests, the run stops and says why.</span>
                                     </label>
                                 </div>
                                 <div id="estateHealthEstimate" class="mt-2" style="font-size:0.85em"></div>
@@ -3240,8 +3245,66 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             } catch (e) {
                 throw new Error('Bad JSON from server: ' + text.substring(0, 200));
             }
+            _aiAccountNote(data);
             if (!resp.ok) throw new Error(data.error || ('HTTP ' + resp.status));
             return data;
+        }
+
+        // Set when a request in progress was refused for an account reason; automatic steps stop on it.
+        let _aiAccountBlocked = false;
+
+        // Every response says whether the AI account currently has a problem, so this both shows and clears the notice.
+        function _aiAccountNote(data) {
+            const p = data && data.ai_account_problem;
+            let el = document.getElementById('aiAccountBanner');
+            if (!p) {
+                if (el && !el.dataset.recovered) el.remove();
+                return;
+            }
+            if (p.new) _aiAccountBlocked = true;
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'aiAccountBanner';
+                el.setAttribute('role', 'alert');
+                el.style.cssText = 'position:sticky;top:0;z-index:1050;border-radius:0;border-left:6px solid #a71d2a;margin-bottom:0';
+                document.body.prepend(el);
+            }
+            delete el.dataset.recovered;
+            el.className = 'alert alert-danger';
+            el.innerHTML = '<div class="d-flex align-items-start" style="gap:12px">' +
+                '<i class="fa fa-exclamation-triangle" style="font-size:1.6em;margin-top:2px"></i>' +
+                '<div style="flex:1">' +
+                '<div><strong>' + escapeHtml(p.title) + '.</strong> ' + escapeHtml(p.what_happened) + '</div>' +
+                '<div class="mt-1"><strong>What to do:</strong> ' + escapeHtml(p.what_to_do) + '</div>' +
+                '<div class="mt-1" style="font-size:0.92em">' + escapeHtml(p.what_still_works) + '</div>' +
+                '<details class="mt-1" style="font-size:0.85em"><summary style="cursor:pointer">Details for whoever manages the account</summary>' +
+                '<div>First refused: ' + fmtDate(p.at) + '</div>' +
+                (p.provider_message ? '<div>Message from the AI service: ' + escapeHtml(p.provider_message) + '</div>' : '') +
+                '</details></div>' +
+                '<button type="button" class="btn btn-sm btn-light" title="Sends one tiny request to the AI service to see whether it works again. Costs a fraction of a cent." onclick="_aiAccountCheckAgain(this)">Check again</button>' +
+                '</div>';
+        }
+
+        async function _aiAccountCheckAgain(btn) {
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Checking…';
+            }
+            try {
+                await call('testAIPhase0Connection');
+                const el = document.getElementById('aiAccountBanner') || document.body.insertAdjacentElement('afterbegin', Object.assign(document.createElement('div'), { id: 'aiAccountBanner' }));
+                el.dataset.recovered = '1';
+                el.className = 'alert alert-success';
+                el.style.cssText = 'position:sticky;top:0;z-index:1050;border-radius:0;margin-bottom:0';
+                el.innerHTML = '<i class="fa fa-check-circle"></i> <strong>The AI service is working again.</strong> Skipped steps will run by themselves the next time a check runs.';
+                setTimeout(() => { if (el.dataset.recovered) el.remove(); }, 8000);
+            } catch (e) {
+                if (btn && document.body.contains(btn)) {
+                    btn.disabled = false;
+                    btn.innerHTML = 'Check again';
+                }
+                if (!document.getElementById('aiAccountBanner')) alert('The check could not run: ' + String((e && e.message) || e));
+            }
         }
 
         function escapeHtml(s) {
@@ -3376,7 +3439,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             btnUsePreviewOccurrenceCache: 'Populate occurrence-cache filters from the active dependency preview context, then load matching rows.',
             btnClearOccurrenceCache: 'Delete occurrence-cache entries matching current filters. Use dry run first to preview.',
             occCacheDryRun: 'When enabled, shows what would be deleted without deleting files.',
-            sourcesSetupHeading: 'Set up source information for jurisdictions in this section.',
+            sourcesSetupHeading: 'Set up and maintain jurisdiction sources: search for new sources and check saved ones across several jurisdictions at once. Click to collapse or expand.',
             setupRefreshHeading: 'Refresh setup lists after topic or jurisdiction changes.',
             setupLoadSourcesHeading: 'Preview and import source details entered in a manual research worksheet.',
             setupAiStatusHeading: 'Check current AI connection status and run a connection test.',
@@ -3620,6 +3683,66 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return at ? fmtDate(at) : '<span class="text-muted">—</span>';
         }
 
+        // Source readiness per jurisdiction (Review Status table): how much a check or a search still
+        // has to do. Loaded after the table, like Health, because it reads every source file.
+        const _reviewReadiness = {};
+        let _reviewSortKey = '';
+
+        function _reviewSortHeader(key, label, title) {
+            const active = _reviewSortKey === key;
+            return '<th style="text-align:center;cursor:pointer;white-space:nowrap" title="' + escapeHtml(title + ' Click to sort, most first; click again to restore the usual order.') + '" ' +
+                'onclick="_reviewToggleSort(\'' + key + '\')">' + escapeHtml(label) + (active ? ' <i class="fa fa-sort-down"></i>' : ' <i class="fa fa-sort text-muted"></i>') + '</th>';
+        }
+
+        function _reviewToggleSort(key) {
+            _reviewSortKey = _reviewSortKey === key ? '' : key;
+            renderReviewTable(_reviewRows || []);
+        }
+
+        function _reviewReadinessCells(r) {
+            const id = _safeId(r.jurisdiction) + '-' + escapeHtml(r.layer);
+            const d = _reviewReadiness[r.jurisdiction];
+            const open = 'onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')" style="text-align:center;cursor:pointer"';
+            if (String(r.jurisdiction || '').endsWith('/default')) return '<td></td><td></td><td></td>';
+            if (!d) return '<td id="ready-tidy-' + id + '" style="text-align:center" class="text-muted">\u2026</td><td id="ready-acts-' + id + '"></td><td id="ready-gaps-' + id + '"></td>';
+            const tidy = Number(d.to_tidy || 0);
+            const tidyTitle = d.to_split + ' to split or narrow, ' + d.duplicates + ' duplicate(s) to merge' + (d.actions ? '; ' + d.actions + ' finding(s) need a look' : '') + '. Click to open.';
+            const acts = d.acts_confirmed === null ? '\u2014' : (d.acts_confirmed ? '<span class="text-success" title="Governing acts confirmed.">\u2713</span>' :
+                '<span class="text-warning" style="cursor:pointer" onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')" title="Governing acts not yet confirmed. Click to open this state in the Sources tab, then click \'Check saved sources for problems\' to confirm them. For several states at once, use Check Selected Sources in Setup & Maintenance with \'Also do what the check does on its own\' ticked.">\u2717</span>');
+            const gapsTitle = d.uncovered + ' subject(s) with no source of this jurisdiction\'s own; a new search would make about ' + d.searches + ' paid search(es). Click to open.';
+            return '<td id="ready-tidy-' + id + '" ' + open + ' title="' + escapeHtml(tidyTitle) + '">' + (tidy || d.actions ? '<strong>' + tidy + '</strong>' + (d.actions ? ' <span class="text-warning">!</span>' : '') : '<span class="text-success">\u2713</span>') + '</td>' +
+                '<td id="ready-acts-' + id + '" style="text-align:center">' + acts + '</td>' +
+                '<td id="ready-gaps-' + id + '" ' + open + ' title="' + escapeHtml(gapsTitle) + '">' + d.uncovered + ' <small class="text-muted">(' + d.searches + ')</small></td>';
+        }
+
+        async function _loadSourceReadiness(rows) {
+            const layer = String(document.getElementById('reviewLayer')?.value || 'system');
+            const jurisdictions = Array.from(new Set((rows || []).map(r => String(r.jurisdiction || '')).filter(j => j && !j.endsWith('/default'))));
+            if (!jurisdictions.length) return;
+            try {
+                const data = await call('getSourceReadiness', { jurisdictions, layer });
+                Object.assign(_reviewReadiness, data.readiness || {});
+            } catch (_) {
+                return;
+            }
+            _estateHealthRenderEstimate();
+            if (_reviewSortKey) {
+                renderReviewTable(_reviewRows || rows);
+                return;
+            }
+            // Patch in place, like Health, so a slow fetch doesn't reset filter, scroll or tooltips.
+            for (const r of (_reviewRows || rows)) {
+                const id = _safeId(r.jurisdiction) + '-' + escapeHtml(r.layer);
+                const tidyCell = document.getElementById('ready-tidy-' + id);
+                if (!tidyCell) continue;
+                const tpl = document.createElement('tbody');
+                tpl.innerHTML = '<tr>' + _reviewReadinessCells(r) + '</tr>';
+                const fresh = Array.from(tpl.querySelectorAll('td'));
+                const old = [tidyCell, document.getElementById('ready-acts-' + id), document.getElementById('ready-gaps-' + id)];
+                old.forEach((cell, i) => { if (cell && fresh[i]) cell.replaceWith(fresh[i]); });
+            }
+        }
+
         // Fetches the passive health snapshot for every row currently on screen, then patches
         // each Health cell in place — never a full table re-render, so an in-progress filter,
         // scroll position, or open tooltip is undone by a slow or failed fetch.
@@ -3690,6 +3813,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 populateJurisdictionDropdowns(data.rows);
                 applyControlTooltips(document.getElementById('tab-review'));
                 _loadJurisdictionHealth(data.rows);
+                _loadSourceReadiness(data.rows);
                 if (refreshStatus) {
                     const stamp = new Date().toLocaleTimeString([], {
                         hour: '2-digit',
@@ -3814,6 +3938,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 document.getElementById('reviewTableWrap').innerHTML =
                     '<p class="text-muted">No jurisdictions found for current filter.</p>';
                 return;
+            }
+            if (_reviewSortKey) {
+                const val = r => Number(((_reviewReadiness[r.jurisdiction] || {})[_reviewSortKey]) ?? -1);
+                filteredRows = filteredRows.slice().sort((a, b) => val(b) - val(a));
             }
 
             function rowTooltip(r) {
@@ -3979,6 +4107,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with a source matched to them. Turns green at ' + Math.round(_authorityGreenMinRatio() * 100) + '% or more. Matching is automatic and not yet reviewed by a person. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Adaptive Topic status. The gauge\'s number and solid fill show the share of topics written for this jurisdiction; it turns green when every topic is. The lighter band beyond it shows topics inherited from the nation or global guidance. Inherited topics are complete too: that guidance already serves them, and writing a local copy would permanently shadow it. Tags show topics that need action: stale (only flagged once Review is Overdue), accepted but not yet written to file, and not generated at any level.">Topics</th>' +
                 '<th style="text-align:center">Health <i class="fa fa-info-circle text-muted" title="Health reports problems already found among this jurisdiction\'s saved sources: broken or unreachable links, un-screened pages, source relevance never verified, or citations spanning more than one governing act. The number is how many sources are affected by the most serious problem found, not how many kinds of problem exist; a + means other, less serious problems exist too (hover the pill for all of them). A checkmark means checked with nothing wrong; a dash means no sources are on file yet, which is not the same thing. It is a snapshot of what the source checks have already recorded, not a live check — use the checker above the table, or the Sources tab, to run them."></i></th>' +
                 '<th style="text-align:center" title="Most recent date \'Check saved sources for problems\' or one of its sub-checks (Screen source pages, Verify All Source Relevance) actually ran for this jurisdiction.">Health Check</th>' +
+                _reviewSortHeader('to_tidy', 'To tidy', 'Sources the check would still split or narrow, plus duplicate records it would merge. Running Check saved sources for problems for this jurisdiction clears these.') +
+                '<th style="text-align:center" title="Whether this jurisdiction\'s governing acts are confirmed. Confirmed acts are searched one at a time, so each subject costs one search per act.">Acts</th>' +
+                _reviewSortHeader('searches', 'Gaps', 'Subjects with no source of this jurisdiction\'s own, and the paid searches New Search for Official Sources would make for them, using the same rules as its preview.') +
                 '<th colspan="2" style="text-align:center">Verified By&hellip;</th></tr></thead><tbody>';
             for (const r of filteredRows) {
                 const rowAuthorUid = Number.isFinite(parseInt(r.author_uid, 10)) ? parseInt(r.author_uid, 10) : null;
@@ -4007,6 +4138,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<td>' + readinessIndicatorHtml(r) + '</td>' +
                     '<td style="text-align:center" id="health-cell-' + _safeId(r.jurisdiction) + '-' + escapeHtml(r.layer) + '">' + healthPillHtml(_reviewHealth[r.jurisdiction]) + '</td>' +
                     '<td style="text-align:center" id="healthcheck-cell-' + _safeId(r.jurisdiction) + '-' + escapeHtml(r.layer) + '">' + healthCheckDateHtml(r.last_health_check_at, _reviewHealth[r.jurisdiction]) + '</td>' +
+                    _reviewReadinessCells(r) +
                     '<td style="white-space:nowrap">' +
                     '<button class="btn btn-sm btn-outline-success" ' +
                     'title="' + escapeHtml(actionTitle) + '" ' + disabledAttr + ' ' +
@@ -5600,7 +5732,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             h += '<div class="border rounded p-2 mb-2" style="background:#fbf9f4">' +
                 '<div class="d-flex align-items-center flex-wrap" style="gap:8px">' +
                 '<button class="btn btn-sm btn-outline-dark" id="integrity-check-' + safeId + '" ' + (fullCheckRunning ? 'disabled ' : '') +
-                'title="Screens each source\'s live page, verifies topic relevance and checks the stored records, then does on its own what the report would otherwise ask you to click: confirming the governing acts and splitting bundled sources. Paid steps run at most once per item and are recorded, so they are never repeated. Nothing is deleted." ' +
+                'title="Screens each source\'s live page, verifies topic relevance and checks the stored records, then does on its own what the report would otherwise ask you to click: confirming the governing acts, rebuilding links from their citations, splitting bundled sources and repairing flagged ones. Paid steps run at most once per item and are recorded, so they are never repeated. Nothing is deleted." ' +
                 'onclick="_runFullSourceHealthCheck(\'' + jKey + '\')">' +
                 (fullCheckRunning ? '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> ' + escapeHtml(fullCheckStepLabel) : '<i class="fa fa-clipboard-list"></i> Check saved sources for problems') + '</button>' +
                 (!fullCheckRunning ? '<span style="font-size:0.82em">' + (integrityResult ? _srcHealthBadge(integrityActionable === 0, integrityDeferred) :
@@ -5611,6 +5743,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         ' <span class="text-muted">\u00b7 last checked ' + fmtDate((integrityResult && integrityResult.checked_at) || rules.integrity_last_check.checked_at) + '</span>' : '') +
                     '</span>' : '') +
                 (!fullCheckRunning && integrityHasDetail ? _srcDetailToggleLink('integrity-result-' + safeId, integrityOpenByDefault) : '') +
+                (!fullCheckRunning && !integrityHasDetail && rules.integrity_last_check && rules.integrity_last_check.checked_at ?
+                    '<a href="javascript:void(0)" style="font-size:0.82em" title="Shows the findings for the saved sources as they are now. Does not run the check again or change anything. Free." ' +
+                    'onclick="_srcReopenIntegrityReport(\'' + jKey + '\', this)"><i class="fa fa-caret-down"></i> Details</a>' : '') +
                 '<span class="text-muted" style="font-size:0.82em">Checks every source, then does what it safely can on its own. Any paid step runs at most once per item; nothing is deleted.</span>' +
                 '</div>' +
                 '<div id="full-check-status-' + safeId + '" style="font-size:0.82em;margin-top:4px"></div>' +
@@ -8822,6 +8957,65 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        // One subject per request (a subject can be several paid searches), shared by the Repair
+        // button and the automatic step. Stops at once if the AI account starts refusing requests.
+        async function _srcRepairTopics(jKey, topics, onProgress) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const s = {
+                replaced: 0,
+                unchanged: 0,
+                rejected: 0,
+                outcomes: [],
+                stoppedForAccount: false,
+                seconds: 0
+            };
+            const startedAt = Date.now();
+            for (let i = 0; i < topics.length; i++) {
+                if (_aiAccountBlocked) {
+                    s.stoppedForAccount = true;
+                    break;
+                }
+                if (onProgress) onProgress({
+                    index: i,
+                    total: topics.length,
+                    topic: String(topics[i]),
+                    replaced: s.replaced,
+                    rejected: s.rejected,
+                    startedAt: startedAt
+                });
+                // Each pass returns its own explanation; the counts alone cannot say whether nothing
+                // was found, nothing was needed, or the search could not run.
+                try {
+                    const r = await call('sourceIntegrityRepair', {
+                        jurisdiction: jKey,
+                        layer,
+                        topic_key: topics[i]
+                    });
+                    if (r && r.repaired) s.replaced++;
+                    else s.unchanged++;
+                    s.rejected += Array.isArray(r && r.rejected) ? r.rejected.length : 0;
+                    s.outcomes.push({
+                        topic: String(topics[i]),
+                        repaired: !!(r && r.repaired),
+                        added: Array.isArray(r && r.added) ? r.added : [],
+                        rejected: Array.isArray(r && r.rejected) ? r.rejected : [],
+                        detail: String((r && r.detail) || ''),
+                    });
+                } catch (e) {
+                    s.unchanged++;
+                    s.outcomes.push({
+                        topic: String(topics[i]),
+                        repaired: false,
+                        added: [],
+                        rejected: [],
+                        detail: _friendlyActionError('source_save', e && e.message ? e.message : String(e)),
+                    });
+                }
+            }
+            s.seconds = Math.round((Date.now() - startedAt) / 1000);
+            return s;
+        }
+
         // Repairs one subject per request: a group can be dozens of paid searches, and a single
         // long request would risk timing out with no feedback and no record of what was done.
         async function _runSourceIntegrityRepair(jKey, groupIndex) {
@@ -8864,66 +9058,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const btn = document.getElementById('integrity-repair-' + safeId + '-' + groupIndex);
             if (btn) btn.disabled = true;
 
-            let replaced = 0;
-            let unchanged = 0;
-            let rejectedCount = 0;
-            // Each pass returns its own explanation of what it found. Discarding them was why a
-            // finished run looked identical to one that never started: the counts alone cannot
-            // say whether nothing was found, nothing was needed, or the search could not run.
-            const outcomes = [];
-            const startedAt = Date.now();
             try {
-                for (let i = 0; i < topics.length; i++) {
-                    _srcRenderRepairProgress(status, {
-                        index: i,
-                        total: topics.length,
-                        topic: String(topics[i]),
-                        place: place,
-                        passes: passes,
-                        replaced: replaced,
-                        rejected: rejectedCount,
-                        startedAt: startedAt,
-                    });
-                    try {
-                        const r = await call('sourceIntegrityRepair', {
-                            jurisdiction: jKey,
-                            layer,
-                            topic_key: topics[i]
-                        });
-                        if (r && r.repaired) replaced++;
-                        else unchanged++;
-                        rejectedCount += Array.isArray(r && r.rejected) ? r.rejected.length : 0;
-                        outcomes.push({
-                            topic: String(topics[i]),
-                            repaired: !!(r && r.repaired),
-                            added: Array.isArray(r && r.added) ? r.added : [],
-                            rejected: Array.isArray(r && r.rejected) ? r.rejected : [],
-                            detail: String((r && r.detail) || ''),
-                        });
-                    } catch (e) {
-                        unchanged++;
-                        outcomes.push({
-                            topic: String(topics[i]),
-                            repaired: false,
-                            added: [],
-                            rejected: [],
-                            detail: _friendlyActionError('source_save', e && e.message ? e.message : String(e)),
-                        });
-                    }
-                }
+                const s = await _srcRepairTopics(jKey, topics, p => _srcRenderRepairProgress(status, Object.assign({
+                    place: place,
+                    passes: passes
+                }, p)));
                 // Held in state and drawn at the top of the report: the refresh below removes this
                 // group's own status line, which erased the summary and repainted the stale report.
-                state.integrityRepairSummaryHtml = _srcRepairSummaryHtml({
-                    replaced: replaced,
-                    unchanged: unchanged,
-                    rejected: rejectedCount,
-                    outcomes: outcomes,
+                state.integrityRepairSummaryHtml = _srcRepairSummaryHtml(Object.assign(s, {
                     place: place,
                     passes: passes,
                     code: String((group && group.code) || ''),
-                    seconds: Math.round((Date.now() - startedAt) / 1000),
-                });
-                if (replaced || rejectedCount) await _loadJurisdictionSources(jKey);
+                }));
+                if (s.replaced || s.rejected) await _loadJurisdictionSources(jKey);
                 state.integrityRepairRunning = false;
                 await _runSourceIntegrityCheck(jKey, true);
                 // The check repaints only its own pane; the health badge beside the button needs the full redraw.
@@ -8936,12 +9083,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // One source per request: each split reads several pages and makes several small AI checks.
         async function _runSourceSplit(jKey, opts = {}) {
-            _discoveryFollowJurisdiction(jKey);
+            const auto = !!opts.auto;
+            // Auto callers follow the jurisdiction themselves, or (batch runs) must keep their selection.
+            if (!auto) _discoveryFollowJurisdiction(jKey);
             const layer = document.getElementById('sourcesLayer').value;
             const safeId = _safeId(jKey);
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             const indexes = ((state.integrityResult || {}).split_candidates || []).slice();
-            const auto = !!opts.auto;
             const status = document.getElementById('integrity-split-status-' + safeId);
             if (!indexes.length || (!auto && state.integrityRepairRunning)) return '';
 
@@ -8982,6 +9130,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             citation,
                             r: r || {}
                         });
+                        if (_aiAccountBlocked || (r && r.ai_unavailable)) break;
                     } catch (e) {
                         outcomes.push({
                             citation,
@@ -8995,10 +9144,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 const done = outcomes.filter(o => o.r.split);
                 const added = [].concat(...done.map(o => o.r.added || []));
-                let html = '<div><strong>Checked ' + outcomes.length + ' source(s) against their subjects.</strong> ' +
+                const aiStopped = _aiAccountBlocked || outcomes.some(o => o.r.ai_unavailable);
+                const checked = outcomes.filter(o => !o.r.ai_unavailable).length;
+                let html = '<div><strong>Checked ' + checked + ' source(s) against their subjects.</strong> ' +
                     (done.length ? done.length + ' were replaced by ' + added.length + ' narrower source(s), one section each, kept only for the subjects its own text addresses; the originals are kept on file. ' :
-                        'Every subject held up, so nothing was changed. ') +
+                        (aiStopped ? '' : 'Every subject held up, so nothing was changed. ')) +
                     '<span class="text-muted">(' + Math.round((Date.now() - startedAt) / 1000) + 's)</span></div>' +
+                    (aiStopped ? '<div class="text-danger">Stopped early because the AI check could not run. ' + (indexes.length - checked) +
+                        ' source(s) were left as they are and will be checked again next time.</div>' : '') +
                     '<details class="mt-1"><summary style="cursor:pointer">What happened to each source</summary><div class="mt-1 pl-2" style="border-left:3px solid rgba(0,0,0,.15)">';
                 outcomes.forEach(function(o) {
                     html += '<div class="mb-2"><div><strong>' + escapeHtml(_srcTruncate(o.citation, 120)) + '</strong></div>';
@@ -9226,6 +9379,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        async function _srcReopenIntegrityReport(jKey, link) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            if (link) link.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Details';
+            try {
+                state.integrityResult = await call('sourceIntegrityReport', {
+                    jurisdiction: jKey,
+                    layer: document.getElementById('sourcesLayer').value
+                });
+                _renderJurisdictionBody(jKey);
+                const pane = document.getElementById('integrity-result-' + _safeId(jKey));
+                if (pane && pane.style.display === 'none') _srcToggleDetail(pane.id);
+            } catch (e) {
+                if (link) link.innerHTML = '<i class="fa fa-caret-down"></i> Details';
+                alert('The report could not be opened: ' + String((e && e.message) || e));
+            }
+        }
+
         async function _runSourceIntegrityCheck(jKey, keepRepairSummary = false) {
             const layer = document.getElementById('sourcesLayer').value;
             const safeId = _safeId(jKey);
@@ -9276,6 +9446,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 _loadJurisdictionHealth([{
                     jurisdiction: jKey
                 }]);
+                _loadSourceReadiness([{
+                    jurisdiction: jKey
+                }]);
             }
             return state.integrityResult || null;
         }
@@ -9323,6 +9496,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 } else {
                     target.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Starting…</span>';
                 }
+                // Mirrored sub-check text brings its own smaller spinners; this long run gets the large one.
+                target.querySelectorAll('.fa-spinner').forEach(el => {
+                    el.classList.remove('verify-spinner', 'lp-status-spinner');
+                    el.classList.add('lp-status-spinner-xl');
+                });
             };
             mirrorStatus();
             const mirrorTimer = setInterval(mirrorStatus, 400);
@@ -9353,16 +9531,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         /**
          * The steps the report would otherwise ask a person to click, run as part of the check.
          * Each paid step is recorded server-side and never repeated for unchanged inputs: the
-         * acts search runs once per act (and the general search once per state), and each
-         * bundled source is split at most once.
+         * acts search runs once per act (and the general search once per state), each bundled
+         * source is split at most once, and each subject is repair-searched at most once.
          */
         async function _srcRunAutomaticFixes(jKey) {
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const layer = document.getElementById('sourcesLayer').value;
             const done = [];
             const setStep = (text, fraction = null) => {
                 state.autoStepText = text;
                 state.autoStepFraction = fraction;
             };
+            _aiAccountBlocked = false;
+            const stoppedForAccount = () => {
+                if (!_aiAccountBlocked) return false;
+                done.push('<div class="text-danger"><strong>Stopped: the AI service refused requests.</strong> The remaining automatic steps were skipped and nothing was recorded as done, so they run by themselves next time. See the notice at the top of the page.</div>');
+                return true;
+            };
+            let stopped = false;
 
             if ((state.integrityResult || {}).acts_confirmed === false) {
                 setStep('Confirming this state\'s governing acts\u2026');
@@ -9397,15 +9583,57 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     polling = false;
                     clearInterval(poll);
                 }
+                stopped = stoppedForAccount();
                 await _runSourceIntegrityCheck(jKey, true);
             }
 
-            if (((state.integrityResult || {}).split_candidates || []).length) {
+            // Free, and often all a flagged link needs, so it runs before anything paid.
+            const linkCodes = ['url_is_contents_page', 'alternate_link_failed'];
+            if (!stopped && ((state.integrityResult || {}).groups || []).some(g => linkCodes.includes(String(g.code || '')))) {
+                setStep('Rebuilding links from their citations (free)\u2026');
+                try {
+                    const r = await call('sourceIntegrityFixContentsLinks', {
+                        jurisdiction: jKey,
+                        layer
+                    });
+                    if (Array.isArray(r && r.fixed) && r.fixed.length) {
+                        done.push('<div><strong>Links rebuilt from their citations.</strong> ' + escapeHtml(String((r && r.message) || '')) + '</div>');
+                        await _loadJurisdictionSources(jKey);
+                        await _runSourceIntegrityCheck(jKey, true);
+                    }
+                } catch (e) {
+                    done.push('<div class="text-danger">Rebuilding links could not finish: ' + escapeHtml(String((e && e.message) || e)) + '</div>');
+                }
+            }
+
+            if (!stopped && ((state.integrityResult || {}).split_candidates || []).length) {
                 const html = await _runSourceSplit(jKey, {
                     auto: true,
                     onProgress: setStep
                 });
                 if (html) done.push(html);
+                stopped = stoppedForAccount();
+                // Splitting can clear or create repairable findings, so the repair works from fresh ones.
+                if (!stopped) {
+                    await _loadJurisdictionSources(jKey);
+                    await _runSourceIntegrityCheck(jKey, true);
+                }
+            }
+
+            const repairTopics = (state.integrityResult || {}).auto_repair_topics || [];
+            if (!stopped && repairTopics.length) {
+                const passes = Math.max(1, Number((state.integrityResult || {}).search_passes) || 1);
+                const s = await _srcRepairTopics(jKey, repairTopics, p => setStep(
+                    'Searching official sources to repair ' + p.topic + ' (' + (p.index + 1) + ' of ' + p.total + (passes > 1 ? ', once per governing act' : '') + ')\u2026',
+                    p.index / p.total
+                ));
+                if (s.outcomes.length) {
+                    done.push(_srcRepairSummaryHtml(Object.assign(s, {
+                        passes: passes,
+                        code: ''
+                    })));
+                }
+                stoppedForAccount();
             }
 
             setStep('');
@@ -11554,7 +11782,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             if (outcomes.length) {
                 html += '<div class="mt-2" style="font-size:0.9em"><strong>Located sources and search results</strong></div>' +
-                    '<div style="max-height:330px;overflow:auto;margin-top:4px"><table class="table table-sm table-bordered mb-0" style="font-size:0.84em"><thead class="thead-light"><tr><th>Jurisdiction</th><th>Topic</th><th>Status <i class="fa fa-info-circle text-muted" title="Source status shows whether the proposed authority was added, needs human review, cannot be used, was rejected by the reviewer, or should fall back to broader guidance."></i></th><th>Proposed source</th><th>Reason</th><th style="width:88px;white-space:nowrap">Review</th></tr></thead><tbody>';
+                    '<div style="max-height:330px;overflow:auto;margin-top:4px"><table class="table table-sm table-bordered mb-0" style="font-size:0.84em"><thead class="thead-light"><tr><th>Jurisdiction</th><th>Topic</th><th>Status <i class="fa fa-info-circle text-muted" title="Source status shows whether the proposed authority was added, needs human review, cannot be used, was rejected by the reviewer, or should fall back to broader guidance."></i></th><th style="min-width:280px">Proposed source</th><th>Reason</th><th style="width:88px;white-space:nowrap">Review</th></tr></thead><tbody>';
                 outcomes.forEach((item, rowIndex) => {
                     const status = String(item.status || '');
                     const writeResult = String(item.write_result || '');
@@ -12130,6 +12358,38 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return 'lp_estate_health_run';
         }
 
+        function _estateHealthLastRunKey() {
+            return 'lp_estate_health_last_run';
+        }
+
+        // messageHtml must already be escaped.
+        function _estateHealthStatusHtml(messageHtml, fraction) {
+            return '<span style="display:inline-flex;align-items:center;min-width:320px">' +
+                '<i class="fa fa-spinner fa-spin lp-status-spinner-xl"></i>' +
+                '<span style="flex:1;margin-left:8px"><span class="text-info">' + messageHtml + '</span>' + _renderProgressBar(fraction) + '</span>' +
+                '</span>';
+        }
+
+        // Shown only while the selection still matches the finished run it describes.
+        function _estateHealthRenderLastRun() {
+            const statusEl = document.getElementById('estateHealthStatus');
+            if (!statusEl || (_estateHealthRun && _estateHealthRun.running)) return;
+            let last = null;
+            try {
+                last = JSON.parse(_safeStorageGet(_estateHealthLastRunKey()) || 'null');
+            } catch (_) {}
+            const key = list => (list || []).slice().sort().join(',');
+            const layer = document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system';
+            if (last && Array.isArray(last.jurisdictions) && last.layer === layer && key(last.jurisdictions) === key(_discoverySelection.jurisdictions)) {
+                statusEl.innerHTML = '<span class="text-success"><i class="fa fa-check-circle"></i> Checked ' + last.jurisdictions.length +
+                    ' jurisdiction(s) \u00b7 ' + fmtDate(last.at) + '</span>';
+                statusEl.dataset.lastRun = '1';
+            } else if (statusEl.dataset.lastRun === '1') {
+                statusEl.innerHTML = '';
+                delete statusEl.dataset.lastRun;
+            }
+        }
+
         function _estateHealthSaveProgress(run) {
             _safeStorageSet(_estateHealthStorageKey(), JSON.stringify({
                 jurisdictions: run.jurisdictions,
@@ -12195,10 +12455,31 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 seconds += totalSources * 8;
             }
             if (document.getElementById('estateCheckRelevance')?.checked) seconds += jCount * 60;
+            if (document.getElementById('estateCheckAutoFixes')?.checked) {
+                const w = _estateAutoFixWork();
+                seconds += jCount * 1 + w.actSearches * 60 + w.toSplit * 20 + w.repairSearches * 8;
+            }
             return seconds;
         }
 
+        // Paid work the automatic steps would do, from the Review Status table's readiness figures.
+        function _estateAutoFixWork() {
+            const w = { actSearches: 0, toSplit: 0, repairSearches: 0, unknown: 0 };
+            for (const jKey of _discoverySelection.jurisdictions) {
+                const d = _reviewReadiness[jKey];
+                if (!d) {
+                    w.unknown++;
+                    continue;
+                }
+                if (d.acts_confirmed === false) w.actSearches++;
+                w.toSplit += Number(d.to_split || 0);
+                w.repairSearches += Number(d.repair_searches || 0);
+            }
+            return w;
+        }
+
         function _estateHealthRenderEstimate() {
+            _estateHealthRenderLastRun();
             const wrap = document.getElementById('estateHealthEstimate');
             if (!wrap) return;
             const jCount = _discoverySelection.jurisdictions.length;
@@ -12209,10 +12490,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const seconds = _estateHealthEstimateSeconds();
             const mins = Math.max(1, Math.round(seconds / 60));
             const heavy = seconds > 600;
+            let costText = '. <i class="fa fa-shield-alt ml-1"></i> No AI used — all three checks are free.';
+            if (document.getElementById('estateCheckAutoFixes')?.checked) {
+                const w = _estateAutoFixWork();
+                costText = '. <i class="fa fa-coins ml-1"></i> Automatic steps use AI: <strong>' + w.actSearches + '</strong> act search' + (w.actSearches === 1 ? '' : 'es') +
+                    ', <strong>' + w.toSplit + '</strong> source' + (w.toSplit === 1 ? '' : 's') + ' to split or narrow (small AI checks each)' +
+                    ' and up to <strong>' + w.repairSearches + '</strong> repair search' + (w.repairSearches === 1 ? '' : 'es') +
+                    (w.unknown ? '; ' + w.unknown + ' jurisdiction' + (w.unknown === 1 ? '' : 's') + ' not yet counted (open Review Status to count them)' : '') + '.';
+            }
             wrap.innerHTML = '<span style="' + (heavy ? 'color:#725b00;font-weight:600' : 'color:#6c757d') + '">' +
                 '<i class="fa fa-calculator"></i> ' + jCount + ' jurisdiction' + (jCount === 1 ? '' : 's') +
                 ' — estimated ' + (mins <= 1 ? 'about a minute' : ('roughly ' + mins + ' min')) +
-                '. <i class="fa fa-shield-alt ml-1"></i> No AI used — all three checks are free.' +
+                costText +
                 (heavy ? ' You can pause or stop partway and keep what was found.' : '') +
                 '</span>';
         }
@@ -12249,8 +12538,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 integrity: !!document.getElementById('estateCheckIntegrity')?.checked,
                 links: !!document.getElementById('estateCheckLinks')?.checked,
                 relevance: !!document.getElementById('estateCheckRelevance')?.checked,
+                autoFixes: !!document.getElementById('estateCheckAutoFixes')?.checked,
             };
-            if (!checks.integrity && !checks.links && !checks.relevance) {
+            if (!checks.integrity && !checks.links && !checks.relevance && !checks.autoFixes) {
                 alert('Choose at least one check to run.');
                 return;
             }
@@ -12298,15 +12588,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const jKey = jurisdictions[i];
                 const elapsed = _formatElapsed(Date.now() - started);
                 if (statusEl) {
-                    statusEl.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Checking ' +
-                        escapeHtml(jKey) + ' (' + (i + 1) + ' of ' + total + ')… <span class="text-muted">' + escapeHtml(elapsed) + '</span></span>' +
-                        _renderProgressBar(i / total);
+                    statusEl.innerHTML = _estateHealthStatusHtml('Checking ' + escapeHtml(jKey) + ' (' + (i + 1) + ' of ' + total + ')… <span class="text-muted">' + escapeHtml(elapsed) + '</span>', i / total);
                 }
 
                 const parts = [];
                 let aborted = false;
                 try {
-                    if (checks.integrity) {
+                    // With automatic steps, the integrity check runs last instead, so the steps see fresh results.
+                    if (checks.integrity && !checks.autoFixes) {
                         const r = await call('sourceIntegrityCheck', {
                             jurisdiction: jKey,
                             layer
@@ -12334,9 +12623,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 break;
                             }
                             if (statusEl) {
-                                statusEl.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> ' +
-                                    escapeHtml(jKey) + ': screening source ' + (s + 1) + ' of ' + sources.length +
-                                    ' (jurisdiction ' + (i + 1) + ' of ' + total + ')…</span>' + _renderProgressBar(i / total);
+                                statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey) + ': screening source ' + (s + 1) + ' of ' + sources.length +
+                                    ' (jurisdiction ' + (i + 1) + ' of ' + total + ')…', i / total);
                             }
                             const res = await call('checkSourceLinks', {
                                 jurisdiction: jKey,
@@ -12369,6 +12657,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         });
                         parts.push('relevance checked (' + (r.record_count || 0) + ' record(s))');
                     }
+
+                    if (checks.autoFixes && !run.pauseRequested) {
+                        if (statusEl) {
+                            statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey) + ': checking saved sources and doing the automatic steps (jurisdiction ' + (i + 1) + ' of ' + total + ')…', i / total);
+                        }
+                        const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+                        const before = (await _runSourceIntegrityCheck(jKey)) || {};
+                        const splitBefore = (before.split_candidates || []).length;
+                        await _srcRunAutomaticFixes(jKey);
+                        const after = state.integrityResult || before;
+                        const counts = after.counts || {};
+                        const found = (counts.blocking || 0) + (counts.review || 0);
+                        parts.push(found ? (found + ' integrity issue(s)') : 'integrity ok');
+                        if (before.acts_confirmed === false) parts.push(after.acts_confirmed ? 'acts confirmed' : 'acts still not confirmed');
+                        if (splitBefore) parts.push(splitBefore + ' source(s) checked for splitting, ' + (after.split_candidates || []).length + ' left');
+                        if (_aiAccountBlocked) parts.push('stopped: the AI service refused requests');
+                    }
                 } catch (e) {
                     if (String(e && e.name || '') === 'AbortError') {
                         run.index = i;
@@ -12389,11 +12694,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 _loadJurisdictionHealth([{
                     jurisdiction: jKey
                 }]);
+                _loadSourceReadiness([{
+                    jurisdiction: jKey
+                }]);
 
                 run.index = i + 1;
+                // Every later state would fail the same way; Resume continues from here once the account works.
+                if (checks.autoFixes && _aiAccountBlocked) {
+                    run.stoppedForAccount = true;
+                    break;
+                }
             }
 
-            const finishedAll = run.index >= total && !run.pauseRequested;
+            const finishedAll = run.index >= total && !run.pauseRequested && !run.stoppedForAccount;
             run.running = false;
             if (startBtn) {
                 startBtn.disabled = false;
@@ -12402,12 +12715,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (pauseBtn) pauseBtn.style.display = 'none';
             if (stopBtn) stopBtn.style.display = 'none';
             if (statusEl) {
-                statusEl.innerHTML = finishedAll ?
-                    ('<span class="text-success"><i class="fa fa-check-circle"></i> Checked ' + total + ' jurisdiction(s).</span>') :
-                    ('<span class="text-warning"><i class="fa fa-pause-circle"></i> Stopped after ' + run.index + ' of ' + total + '. Resume to continue.</span>');
+                statusEl.innerHTML = finishedAll ? '' : (run.stoppedForAccount ?
+                    ('<span class="text-danger"><i class="fa fa-exclamation-triangle"></i> Stopped after ' + run.index + ' of ' + total + ' because the AI service refused requests. See the notice at the top of the page; once the account works again, Resume to continue.</span>') :
+                    ('<span class="text-warning"><i class="fa fa-pause-circle"></i> Stopped after ' + run.index + ' of ' + total + '. Resume to continue.</span>'));
             }
             if (finishedAll) {
                 _estateHealthClearProgress();
+                _safeStorageSet(_estateHealthLastRunKey(), JSON.stringify({
+                    jurisdictions: jurisdictions,
+                    layer: layer,
+                    at: new Date().toISOString()
+                }));
+                _estateHealthRenderLastRun();
             } else {
                 _estateHealthSaveProgress(run);
             }
@@ -12754,7 +13073,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             document.getElementById('btnEstateHealthStart')?.addEventListener('click', () => _runEstateSourceChecks());
             document.getElementById('btnEstateHealthPause')?.addEventListener('click', _pauseEstateHealthRun);
             document.getElementById('btnEstateHealthStop')?.addEventListener('click', _stopEstateHealthRun);
-            ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance'].forEach(id => {
+            ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance', 'estateCheckAutoFixes'].forEach(id => {
                 document.getElementById(id)?.addEventListener('change', _estateHealthRenderEstimate);
             });
             _estateHealthRenderEstimate();

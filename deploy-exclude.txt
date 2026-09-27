@@ -61,4 +61,6 @@ docs_factory/authorfiles/
 docs_factory/gendocs/legal_packages/cache/source_discovery_progress/
 docs_factory/gendocs/legal_packages/cache/last_saved/
 dependency_index_*.json
+# Per-machine AI account state; a local one would show a false notice on the server.
+docs_factory/gendocs/legal_packages/cache/ai_account_status.json
 *.lock

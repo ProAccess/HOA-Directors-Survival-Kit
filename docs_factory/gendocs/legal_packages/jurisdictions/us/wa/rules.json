@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 Washington",
     "version": "0.1",
     "effective_date": "2026-05-30",
-    "last_verified": "",
+    "last_verified": "2026-09-26T18:14:45-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "RCW \u00a7\u00a7 64.38.020, 64.38.050, 64.90.405, 64.90.470",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
@@ -19,20 +19,54 @@
                 "architectural/approval_authority",
                 "architectural/decision_timeline"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:24-07:00",
-            "link_content_hash": "1b39be85f5edd4c7fa4497dc8b7e2ccd1e4e7334a68945def5364497a18f925c"
+            "link_checked_at": "2026-09-26T18:09:07-07:00",
+            "link_content_hash": "1b39be85f5edd4c7fa4497dc8b7e2ccd1e4e7334a68945def5364497a18f925c",
+            "link_url_status": {
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:07-07:00"
+                },
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:07-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: RCW \u00a7 64.38.020. Not carried over: RCW \u00a7 64.38.050 (its own text does not address architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline); RCW \u00a7 64.90.405 (its own text does not address architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline); RCW \u00a7 64.90.470 (its own text does not address architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline). No cited section addresses architectural/appeal_rights, architectural/decision_timeline, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:10:52-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:10:52-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "RCW \u00a7\u00a7 64.38.100, 64.90.525, 64.90.530",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
@@ -41,20 +75,54 @@
                 "assessments/regular_assessment_procedures",
                 "assessments/special_assessment_procedures"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:25-07:00",
-            "link_content_hash": "f16c48f0f5fe237d2be824acd3d0692cd7aab5408c11591b6286e7c4eae26b74"
+            "link_checked_at": "2026-09-26T18:09:08-07:00",
+            "link_content_hash": "f16c48f0f5fe237d2be824acd3d0692cd7aab5408c11591b6286e7c4eae26b74",
+            "link_url_status": {
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:08-07:00"
+                },
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:08-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: RCW \u00a7 64.90.525. Not carried over: RCW \u00a7 64.38.100 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures); RCW \u00a7 64.90.530 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures).",
+            "admission_rejected_at": "2026-09-26T18:11:15-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:11:15-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "RCW \u00a7\u00a7 64.38.025, 64.90.405, 64.90.410",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
@@ -68,20 +136,54 @@
                 "fiduciary/liability_exposure",
                 "fiduciary/standard_of_care"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:25-07:00",
-            "link_content_hash": "8205baeaec8f6d18e823ee2166b2ed39e985ce26c77c5da9095f1ba57297d324"
+            "link_checked_at": "2026-09-26T18:09:08-07:00",
+            "link_content_hash": "8205baeaec8f6d18e823ee2166b2ed39e985ce26c77c5da9095f1ba57297d324",
+            "link_url_status": {
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:09-07:00"
+                },
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:09-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 3 source(s), each kept only for the subjects its own text addresses: RCW \u00a7 64.38.025; RCW \u00a7 64.90.405; RCW \u00a7 64.90.410. No cited section addresses corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:12:10-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:12:10-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "RCW \u00a7\u00a7 64.38.045, 64.90.495, 64.90.640",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
@@ -89,20 +191,54 @@
                 "disclosures/general_disclosures",
                 "disclosures/resale_disclosure"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:25-07:00",
-            "link_content_hash": "33331946819eb683467a6717735b314b0a97dce5893999cc8dd13233ffa88c14"
+            "link_checked_at": "2026-09-26T18:09:09-07:00",
+            "link_content_hash": "33331946819eb683467a6717735b314b0a97dce5893999cc8dd13233ffa88c14",
+            "link_url_status": {
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:10-07:00"
+                },
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:10-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: RCW \u00a7 64.38.045; RCW \u00a7 64.90.640. Not carried over: RCW \u00a7 64.90.495 (its own text does not address disclosures/general_disclosures, disclosures/resale_disclosure).",
+            "admission_rejected_at": "2026-09-26T18:12:23-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:12:23-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "RCW \u00a7\u00a7 64.38.035, 64.38.040, 64.90.445, 64.90.455",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
@@ -113,20 +249,54 @@
                 "election/quorum",
                 "election/timeline"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:26-07:00",
-            "link_content_hash": "b6c56a72e5e2bb66c3f0b533df06bb830b83e8257b130cc66d9460f55c539ded"
+            "link_checked_at": "2026-09-26T18:09:10-07:00",
+            "link_content_hash": "b6c56a72e5e2bb66c3f0b533df06bb830b83e8257b130cc66d9460f55c539ded",
+            "link_url_status": {
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:11-07:00"
+                },
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:11-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: RCW \u00a7 64.38.040; RCW \u00a7 64.90.455. Not carried over: RCW \u00a7 64.38.035 (no page could be found that displays it); RCW \u00a7 64.90.445 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline). No cited section addresses election/ballot_requirements, election/candidate_eligibility, election/inspector, election/timeline, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:12:57-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:12:57-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "RCW \u00a7\u00a7 64.38.050, 64.90.470, 64.90.485",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
@@ -136,20 +306,54 @@
                 "enforcement/fine_schedule",
                 "enforcement/idrs"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:26-07:00",
-            "link_content_hash": "30a4e634b660bd0f991e6e811a6b9d2e70a8eda673a55447b25e48c15831426f"
+            "link_checked_at": "2026-09-26T18:09:11-07:00",
+            "link_content_hash": "30a4e634b660bd0f991e6e811a6b9d2e70a8eda673a55447b25e48c15831426f",
+            "link_url_status": {
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:11-07:00"
+                },
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:12-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: RCW \u00a7 64.38.050. Not carried over: RCW \u00a7 64.90.470 (its own text does not address enforcement/adrs, enforcement/due_process, enforcement/fine_schedule, enforcement/idrs); RCW \u00a7 64.90.485 (its own text does not address enforcement/adrs, enforcement/due_process, enforcement/fine_schedule, enforcement/idrs). No cited section addresses enforcement/adrs, enforcement/idrs, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:13:28-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:13:28-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "RCW \u00a7\u00a7 64.38.035, 64.38.040, 64.90.445",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
@@ -160,20 +364,54 @@
                 "meetings/notice_requirement",
                 "meetings/virtual_meetings"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:27-07:00",
-            "link_content_hash": "b6c56a72e5e2bb66c3f0b533df06bb830b83e8257b130cc66d9460f55c539ded"
+            "link_checked_at": "2026-09-26T18:09:12-07:00",
+            "link_content_hash": "b6c56a72e5e2bb66c3f0b533df06bb830b83e8257b130cc66d9460f55c539ded",
+            "link_url_status": {
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:12-07:00"
+                },
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:13-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: RCW \u00a7 64.90.445. Not carried over: RCW \u00a7 64.38.035 (no page could be found that displays it); RCW \u00a7 64.38.040 (its own text does not address meetings/executive_session, meetings/member_participation, meetings/minutes_requirement, meetings/notice_requirement, meetings/virtual_meetings). No cited section addresses meetings/executive_session, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:13:50-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:13:50-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "RCW \u00a7\u00a7 64.38.070, 64.90.525, 64.90.530",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
@@ -182,20 +420,54 @@
                 "reserves/funding_standard",
                 "reserves/study_requirement"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:28-07:00",
-            "link_content_hash": "090d6cc318fcac0b6d55ebf1599ca68a2c81370c33c5dbb9f503f6d40ec37a7a"
+            "link_checked_at": "2026-09-26T18:09:13-07:00",
+            "link_content_hash": "090d6cc318fcac0b6d55ebf1599ca68a2c81370c33c5dbb9f503f6d40ec37a7a",
+            "link_url_status": {
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:13-07:00"
+                },
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:14-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 3 source(s), each kept only for the subjects its own text addresses: RCW \u00a7 64.38.070; RCW \u00a7 64.90.525; RCW \u00a7 64.90.530.",
+            "admission_rejected_at": "2026-09-26T18:14:12-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:14:12-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "RCW \u00a7\u00a7 64.38.020, 64.38.050, 64.90.470",
             "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
@@ -203,20 +475,54 @@
                 "rules/amendment_procedures",
                 "rules/enforcement_consistency"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:28-07:00",
-            "link_content_hash": "1b39be85f5edd4c7fa4497dc8b7e2ccd1e4e7334a68945def5364497a18f925c"
+            "link_checked_at": "2026-09-26T18:09:14-07:00",
+            "link_content_hash": "1b39be85f5edd4c7fa4497dc8b7e2ccd1e4e7334a68945def5364497a18f925c",
+            "link_url_status": {
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:14-07:00"
+                },
+                "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:15-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: RCW \u00a7 64.38.050. Not carried over: RCW \u00a7 64.38.020 (its own text does not address rules/amendment_procedures, rules/enforcement_consistency); RCW \u00a7 64.90.470 (its own text does not address rules/amendment_procedures, rules/enforcement_consistency). No cited section addresses rules/amendment_procedures, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:14:27-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:14:27-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Wash. Rev. Code \u00a7 64.90.405 (Washington Uniform Common Interest Ownership Act \u2014 Powers of unit owners association); see also Wash. Rev. Code \u00a7 64.90.510 (Rules) and Wash. Rev. Code \u00a7 64.38.020 (Homeowners' associations \u2014 Powers)",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.405",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "RCW 64.90.405 grants associations power to adopt and enforce rules and to regulate the use, maintenance, repair, replacement, and modification of units and common elements, and to delegate powers to committees \u2014 the statutory basis for architectural review authority. RCW 64.90.510 sets rule adoption/notice procedures. Associations created before July 1, 2018 that have not opted in may instead be governed by RCW 64.38 (HOAs) or RCW 64.34 (condominiums); the governing declaration and CC&Rs remain the primary source of architectural approval authority.",
@@ -225,20 +531,49 @@
                 "corp_structure/entity_type",
                 "corp_structure/quasi_government"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:28-07:00",
-            "link_content_hash": "5f63ac55150ae793685df3c55adb37bcd53c45fec9bd8163c74584b4c0db5354"
+            "link_checked_at": "2026-09-26T18:09:15-07:00",
+            "link_content_hash": "5f63ac55150ae793685df3c55adb37bcd53c45fec9bd8163c74584b4c0db5354",
+            "link_url_status": {
+                "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.405": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:15-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Wash. Rev. Code \u00a7 64.90.405 (its own text does not address architectural/approval_authority, corp_structure/entity_type, corp_structure/quasi_government); Wash. Rev. Code \u00a7 64.90.510 (no page could be found that displays it); Wash. Rev. Code \u00a7 64.38.020 (no page could be found that displays it). No cited section addresses architectural/approval_authority, corp_structure/entity_type, corp_structure/quasi_government, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:14:34-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:14:34-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Wash. Rev. Code \u00a7 64.90.480 (Washington Uniform Common Interest Ownership Act \u2014 Assessments)",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.480",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "WUCIOA provision governing assessment budgets, ratification, notice to owners, and special assessments for common interest communities; RCW 64.34.360 applies to older condominiums.",
@@ -247,20 +582,49 @@
                 "assessments/regular_assessment_procedures",
                 "assessments/special_assessment_procedures"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:29-07:00",
-            "link_content_hash": "f1910bd277805b4663eb9e999b1651f705fdcf2809327df2ceb5d1ef91dc58d7"
+            "link_checked_at": "2026-09-26T18:09:15-07:00",
+            "link_content_hash": "f1910bd277805b4663eb9e999b1651f705fdcf2809327df2ceb5d1ef91dc58d7",
+            "link_url_status": {
+                "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.480": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:15-07:00"
+                }
+            },
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Wash. Rev. Code \u00a7 64.90.480. No cited section addresses assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:14:40-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:14:40-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Wash. Rev. Code \u00a7 64.90.225 (Washington Uniform Common Interest Ownership Act \u2014 Declaration, bylaws, rules; conflicts); see also RCW 64.90.080 (variation by agreement) and RCW 64.90.405 (rulemaking)",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.225",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "WUCIOA expressly resolves conflicts among governing documents: the declaration prevails over bylaws and rules, and bylaws prevail over rules, with statutory provisions controlling where the act may not be varied; older associations may instead be governed by RCW 64.34 (condominiums) or RCW 64.38 (homeowners associations).",
@@ -273,14 +637,38 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:29-07:00",
-            "link_content_hash": "5a7468b7a61b2b06bcdd2129ff3e7720544290f91062fbdad31e013109bf6931"
+            "link_checked_at": "2026-09-26T18:09:15-07:00",
+            "link_content_hash": "5a7468b7a61b2b06bcdd2129ff3e7720544290f91062fbdad31e013109bf6931",
+            "link_url_status": {
+                "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.225": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:16-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Wash. Rev. Code \u00a7 64.90.495 (Washington Uniform Common Interest Ownership Act \u2014 Association records; availability, disclosure)",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.495",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "WUCIOA governs association record availability to members, response deadlines, permitted withholding, and related disclosure duties; see also RCW 64.90.525 (reserve study/disclosure) and RCW 64.38.045 for pre-2018 associations not electing WUCIOA.",
@@ -293,34 +681,87 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:30-07:00",
-            "link_content_hash": "d09f451eab947e41ce3b234305028668f4fd59da264c263cecf875cef74e9e61"
+            "link_checked_at": "2026-09-26T18:09:16-07:00",
+            "link_content_hash": "d09f451eab947e41ce3b234305028668f4fd59da264c263cecf875cef74e9e61",
+            "link_url_status": {
+                "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.495": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:16-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Wash. Rev. Code \u00a7 64.90.640 (Resale of unit) and \u00a7 64.90.645 (Resale certificate \u2014 contents), Washington Uniform Common Interest Ownership Act; see also Wash. Rev. Code \u00a7 64.34.425 (Condominium Act resale certificate) for pre-WUCIOA condominiums",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.640",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "WUCIOA requires a unit owner reselling a unit to furnish the purchaser a resale certificate from the association with specified financial, governing-document, assessment, litigation, and insurance disclosures; older condominiums created under Ch. 64.34 RCW follow RCW 64.34.425. Verify which chapter governs the specific association based on creation date and any election to be governed by WUCIOA.",
             "topic_keys": [
                 "disclosures/resale_disclosure"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:30-07:00",
-            "link_content_hash": "c8cf0ba962bc56b29314659853fea50e1ecc762e196aad9668c4c9f4adcdc498"
+            "link_checked_at": "2026-09-26T18:09:17-07:00",
+            "link_content_hash": "c8cf0ba962bc56b29314659853fea50e1ecc762e196aad9668c4c9f4adcdc498",
+            "link_url_status": {
+                "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.640": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:17-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: Wash. Rev. Code \u00a7 64.90.640; Wash. Rev. Code \u00a7 64.90.645. Not carried over: Wash. Rev. Code \u00a7 64.34.425 (no page could be found that displays it).",
+            "admission_rejected_at": "2026-09-26T18:14:45-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:14:45-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Wash. Rev. Code \u00a7 64.90.445 (Quorums), Washington Uniform Common Interest Ownership Act; see also Wash. Rev. Code \u00a7 64.38.040 for associations governed by the older Homeowners' Associations Act",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.445",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "WUCIOA \u00a7 64.90.445 sets default quorum thresholds for association membership meetings and board meetings, including quorum requirements applicable to owner votes and director elections; RCW 64.38.040 supplies the default quorum rule for pre-WUCIOA homeowners associations not electing to be governed by chapter 64.90.",
@@ -328,20 +769,49 @@
                 "election/quorum",
                 "election/timeline"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:31-07:00",
-            "link_content_hash": "bd1d858b30c82e1ebb6725f965e40fb4b936c89d16eb8715449272605851cfd9"
+            "link_checked_at": "2026-09-26T18:09:17-07:00",
+            "link_content_hash": "bd1d858b30c82e1ebb6725f965e40fb4b936c89d16eb8715449272605851cfd9",
+            "link_url_status": {
+                "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.445": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:17-07:00"
+                }
+            },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Wash. Rev. Code \u00a7 64.90.445 (its own text does not address election/quorum, election/timeline); Wash. Rev. Code \u00a7 64.38.040 (no page could be found that displays it). No cited section addresses election/quorum, election/timeline, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:14:49-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:14:49-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Wash. Rev. Code \u00a7 64.90.510 (Washington Uniform Common Interest Ownership Act)",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.510",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "WUCIOA provision governing association enforcement: requires notice of the alleged violation and an opportunity to be heard before the board may impose fines or other sanctions; applies to common interest communities created on or after July 1, 2018, with certain provisions applied retroactively. Older associations may instead be governed by RCW 64.34 (condominiums) or RCW 64.38 (homeowners associations) plus governing documents.",
@@ -349,20 +819,49 @@
                 "enforcement/due_process",
                 "enforcement/fine_schedule"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:32-07:00",
-            "link_content_hash": "01cb186e086720dc3dd022a2f26f4bcef6be1a300c8adf62427004e6c3e63144"
+            "link_checked_at": "2026-09-26T18:09:18-07:00",
+            "link_content_hash": "01cb186e086720dc3dd022a2f26f4bcef6be1a300c8adf62427004e6c3e63144",
+            "link_url_status": {
+                "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.510": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:18-07:00"
+                }
+            },
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Wash. Rev. Code \u00a7 64.90.510 (its own text does not address enforcement/due_process, enforcement/fine_schedule). No cited section addresses enforcement/due_process, enforcement/fine_schedule, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:14:54-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:14:54-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Wash. Rev. Code \u00a7 64.90.455 (Washington Uniform Common Interest Ownership Act \u2014 Voting; proxies; ballots)",
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.455",
-            "last_verified": "2026-09-17T22:49:35-07:00",
-            "last_change_check": "2026-09-17T22:49:35-07:00",
+            "last_verified": "2026-09-26T18:09:23-07:00",
+            "last_change_check": "2026-09-26T18:09:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "WUCIOA provision governing unit owner voting, including voting by proxy, by written or electronic ballot, and absentee/ballot procedures for association elections; applies to common interest communities created after July 1, 2018 and to older communities per RCW 64.90.080. Washington law does not prescribe California-style secret double-envelope balloting, so association governing documents control those details.",
@@ -375,8 +874,1927 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-17T22:49:32-07:00",
-            "link_content_hash": "ab005ffe4ea24d4674b1fd07bca958a115d4f1037036ee2aa5138d5d9b6cb8ed"
+            "link_checked_at": "2026-09-26T18:09:18-07:00",
+            "link_content_hash": "ab005ffe4ea24d4674b1fd07bca958a115d4f1037036ee2aa5138d5d9b6cb8ed",
+            "link_url_status": {
+                "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.455": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:09:18-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "RCW \u00a7 64.38.020",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+            "last_verified": "2026-09-26T18:10:52-07:00",
+            "last_change_check": "2026-09-26T18:10:52-07:00",
+            "last_verified_method": "",
+            "content_hash": "8bd1130614a004d2ae72798107dff3dd78dba76bba4ea46b358439599d698453",
+            "notes": "Split on 2026-09-26 from: RCW \u00a7\u00a7 64.38.020, 64.38.050, 64.90.405, 64.90.470 \u2014 Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "architectural/approval_authority"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:10:52-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:10:52-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:10:52-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "8bd1130614a004d2ae72798107dff3dd78dba76bba4ea46b358439599d698453",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.020",
+                        "sections_observed": [
+                            "64.38.020"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2388,
+                        "excerpt_opening": "64.38.020 Association powers. HTMLPDF 64.38.025Board of directors-Standard of care-Restrictions-Budget-Removal from board. HTMLPDF 64.38.028Removal of discriminatory provisions in governing documents-Procedure. HTMLPDF 64.38.030Association bylaws. HTMLPDF 64.38.033Flag of the United States-Outdoor display-Governing documents. HTMLPDF 64.38.034Political yard signs-Governing documents. HTMLPDF 64.38",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is just the chapter's table of contents, not the actual text of RCW 64.38.020, so it cannot be confirmed whether that section addresses architectural approval authority."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:10:52-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "RCW \u00a7 64.90.525",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+            "last_verified": "2026-09-26T18:11:15-07:00",
+            "last_change_check": "2026-09-26T18:14:12-07:00",
+            "last_verified_method": "",
+            "content_hash": "3258e41696380b368206b3bdaa23bbca1b7ac63b86f971f6207401604760e659",
+            "notes": "Split on 2026-09-26 from: RCW \u00a7\u00a7 64.38.100, 64.90.525, 64.90.530 \u2014 Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures",
+                "reserves/disclosures",
+                "reserves/funding_standard"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:14:12-07:00",
+            "topic_discovery": {
+                "assessments/general_and_notices": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:11:15-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:11:15-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "3258e41696380b368206b3bdaa23bbca1b7ac63b86f971f6207401604760e659",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.525",
+                        "sections_observed": [
+                            "64.90.525"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2819,
+                        "excerpt_opening": "64.90.525 Budgets-Assessments-Special assessments. HTMLPDF 64.90.530Financial statements-Association funds. HTMLPDF 64.90.535Reserve accounts-Where held-Disbursements. HTMLPDF 64.90.540Reserve account-Withdrawals. HTMLPDF 64.90.545Reserve study. HTMLPDF 64.90.550Reserve study-Contents. HTMLPDF 64.90.555Reserve study-Demand-Enforcement. HTMLPDF 64.90.560Reserve account-Reserve study-Reserve disclos",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is only a table of contents listing section titles, not the actual text of RCW 64.90.525 on budgets and special assessments, so the substantive content of the notice requirements cannot be verified."
+                    },
+                    "candidates": []
+                },
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:11:15-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:11:15-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "3258e41696380b368206b3bdaa23bbca1b7ac63b86f971f6207401604760e659",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.525",
+                        "sections_observed": [
+                            "64.90.525"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2819,
+                        "excerpt_opening": "64.90.525 Budgets-Assessments-Special assessments. HTMLPDF 64.90.530Financial statements-Association funds. HTMLPDF 64.90.535Reserve accounts-Where held-Disbursements. HTMLPDF 64.90.540Reserve account-Withdrawals. HTMLPDF 64.90.545Reserve study. HTMLPDF 64.90.550Reserve study-Contents. HTMLPDF 64.90.555Reserve study-Demand-Enforcement. HTMLPDF 64.90.560Reserve account-Reserve study-Reserve disclos",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is only a table of contents listing section titles including 64.90.525 'Budgets-Assessments-Special assessments,' but the actual text of that section is not provided, so it cannot be confirmed to address regular assessment procedures and increase limits."
+                    },
+                    "candidates": []
+                },
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:11:15-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:11:15-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "3258e41696380b368206b3bdaa23bbca1b7ac63b86f971f6207401604760e659",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.525",
+                        "sections_observed": [
+                            "64.90.525"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2819,
+                        "excerpt_opening": "64.90.525 Budgets-Assessments-Special assessments. HTMLPDF 64.90.530Financial statements-Association funds. HTMLPDF 64.90.535Reserve accounts-Where held-Disbursements. HTMLPDF 64.90.540Reserve account-Withdrawals. HTMLPDF 64.90.545Reserve study. HTMLPDF 64.90.550Reserve study-Contents. HTMLPDF 64.90.555Reserve study-Demand-Enforcement. HTMLPDF 64.90.560Reserve account-Reserve study-Reserve disclos",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text is only a table of contents listing RCW 64.90.525 as 'Budgets-Assessments-Special assessments' without providing the actual statutory text, so the specific content on special assessment authority and procedures cannot be verified."
+                    },
+                    "candidates": []
+                },
+                "reserves/disclosures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:14:12-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:14:12-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "3258e41696380b368206b3bdaa23bbca1b7ac63b86f971f6207401604760e659",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.525",
+                        "sections_observed": [
+                            "64.90.525"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2819,
+                        "excerpt_opening": "64.90.525 Budgets-Assessments-Special assessments. HTMLPDF 64.90.530Financial statements-Association funds. HTMLPDF 64.90.535Reserve accounts-Where held-Disbursements. HTMLPDF 64.90.540Reserve account-Withdrawals. HTMLPDF 64.90.545Reserve study. HTMLPDF 64.90.550Reserve study-Contents. HTMLPDF 64.90.555Reserve study-Demand-Enforcement. HTMLPDF 64.90.560Reserve account-Reserve study-Reserve disclos",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": []
+                },
+                "reserves/funding_standard": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:14:12-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:14:12-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "3258e41696380b368206b3bdaa23bbca1b7ac63b86f971f6207401604760e659",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.525",
+                        "sections_observed": [
+                            "64.90.525"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2819,
+                        "excerpt_opening": "64.90.525 Budgets-Assessments-Special assessments. HTMLPDF 64.90.530Financial statements-Association funds. HTMLPDF 64.90.535Reserve accounts-Where held-Disbursements. HTMLPDF 64.90.540Reserve account-Withdrawals. HTMLPDF 64.90.545Reserve study. HTMLPDF 64.90.550Reserve study-Contents. HTMLPDF 64.90.555Reserve study-Demand-Enforcement. HTMLPDF 64.90.560Reserve account-Reserve study-Reserve disclos",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is only a table of contents listing section titles, not the actual text of RCW 64.90.525 on budgets/assessments, so it does not show whether it addresses reserve funding standards."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:11:15-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "RCW \u00a7 64.38.025",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+            "last_verified": "2026-09-26T18:12:10-07:00",
+            "last_change_check": "2026-09-26T18:12:10-07:00",
+            "last_verified_method": "",
+            "content_hash": "8205baeaec8f6d18e823ee2166b2ed39e985ce26c77c5da9095f1ba57297d324",
+            "notes": "Split on 2026-09-26 from: RCW \u00a7\u00a7 64.38.025, 64.90.405, 64.90.410 \u2014 Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/duty_of_loyalty",
+                "fiduciary/liability_exposure",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:12:10-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:10-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:10-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "8205baeaec8f6d18e823ee2166b2ed39e985ce26c77c5da9095f1ba57297d324",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.025",
+                        "sections_observed": [
+                            "64.38.025"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2351,
+                        "excerpt_opening": "64.38.025 Board of directors-Standard of care-Restrictions-Budget-Removal from board. HTMLPDF 64.38.028Removal of discriminatory provisions in governing documents-Procedure. HTMLPDF 64.38.030Association bylaws. HTMLPDF 64.38.033Flag of the United States-Outdoor display-Governing documents. HTMLPDF 64.38.034Political yard signs-Governing documents. HTMLPDF 64.38.040Quorum for meeting. HTMLPDF 64.38",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The citation heading confirms RCW 64.38.025 covers board of directors' standard of care, which is the business judgment rule topic, though only the table of contents is shown rather than full text."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:10-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "8205baeaec8f6d18e823ee2166b2ed39e985ce26c77c5da9095f1ba57297d324",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.025",
+                        "sections_observed": [
+                            "64.38.025"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2351,
+                        "excerpt_opening": "64.38.025 Board of directors-Standard of care-Restrictions-Budget-Removal from board. HTMLPDF 64.38.028Removal of discriminatory provisions in governing documents-Procedure. HTMLPDF 64.38.030Association bylaws. HTMLPDF 64.38.033Flag of the United States-Outdoor display-Governing documents. HTMLPDF 64.38.034Political yard signs-Governing documents. HTMLPDF 64.38.040Quorum for meeting. HTMLPDF 64.38",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text is only the table of contents listing section titles, not the actual text of RCW 64.38.025, so it cannot be confirmed whether the section substantively covers due diligence/informed decision-making standards, though the title 'Standard of care' suggests relevance."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:10-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "8205baeaec8f6d18e823ee2166b2ed39e985ce26c77c5da9095f1ba57297d324",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.025",
+                        "sections_observed": [
+                            "64.38.025"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2351,
+                        "excerpt_opening": "64.38.025 Board of directors-Standard of care-Restrictions-Budget-Removal from board. HTMLPDF 64.38.028Removal of discriminatory provisions in governing documents-Procedure. HTMLPDF 64.38.030Association bylaws. HTMLPDF 64.38.033Flag of the United States-Outdoor display-Governing documents. HTMLPDF 64.38.034Political yard signs-Governing documents. HTMLPDF 64.38.040Quorum for meeting. HTMLPDF 64.38",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is only the table of contents listing 64.38.025 as 'Board of directors-Standard of care-Restrictions', but the actual text of the section, which would show whether it covers conflict-of-interest/self-dealing duties, is not provided."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:10-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:10-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "8205baeaec8f6d18e823ee2166b2ed39e985ce26c77c5da9095f1ba57297d324",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.025",
+                        "sections_observed": [
+                            "64.38.025"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2351,
+                        "excerpt_opening": "64.38.025 Board of directors-Standard of care-Restrictions-Budget-Removal from board. HTMLPDF 64.38.028Removal of discriminatory provisions in governing documents-Procedure. HTMLPDF 64.38.030Association bylaws. HTMLPDF 64.38.033Flag of the United States-Outdoor display-Governing documents. HTMLPDF 64.38.034Political yard signs-Governing documents. HTMLPDF 64.38.040Quorum for meeting. HTMLPDF 64.38",
+                        "topic_match": "yes",
+                        "topic_match_reason": "RCW 64.38.025 covers board of directors' standard of care, which directly relates to personal liability exposure and fiduciary duty context for D&O insurance."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:10-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:10-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "8205baeaec8f6d18e823ee2166b2ed39e985ce26c77c5da9095f1ba57297d324",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.025",
+                        "sections_observed": [
+                            "64.38.025"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2351,
+                        "excerpt_opening": "64.38.025 Board of directors-Standard of care-Restrictions-Budget-Removal from board. HTMLPDF 64.38.028Removal of discriminatory provisions in governing documents-Procedure. HTMLPDF 64.38.030Association bylaws. HTMLPDF 64.38.033Flag of the United States-Outdoor display-Governing documents. HTMLPDF 64.38.034Political yard signs-Governing documents. HTMLPDF 64.38.040Quorum for meeting. HTMLPDF 64.38",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section title confirms RCW 64.38.025 covers 'Board of directors-Standard of care', matching the topic of director duty of care standard."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:12:10-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "RCW \u00a7 64.90.405",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+            "last_verified": "2026-09-26T18:12:10-07:00",
+            "last_change_check": "2026-09-26T18:12:10-07:00",
+            "last_verified_method": "",
+            "content_hash": "0b4222e85f103bb553d94439bfd732101c1293d735468f41db1d8d4535963a2a",
+            "notes": "Split on 2026-09-26 from: RCW \u00a7\u00a7 64.38.025, 64.90.405, 64.90.410 \u2014 Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:12:10-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:10-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "0b4222e85f103bb553d94439bfd732101c1293d735468f41db1d8d4535963a2a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.405",
+                        "sections_observed": [
+                            "64.90.405"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "64.90.405 Powers and duties. HTMLPDF 64.90.410Board members, officers, and committees. HTMLPDF 64.90.415Period of declarant control-Transition. HTMLPDF 64.90.420Transfer of association property. HTMLPDF 64.90.425Transfer of special declarant rights. HTMLPDF 64.90.430Contracts and leases-Termination. HTMLPDF 64.90.435Organizational documents. HTMLPDF 64.90.440Maintenance, repair, replacement-Liabil",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "This is only a table of contents listing; the actual text of 64.90.405 'Powers and duties' is not shown, so we cannot confirm it addresses business judgment rule protections."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:10-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "0b4222e85f103bb553d94439bfd732101c1293d735468f41db1d8d4535963a2a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.405",
+                        "sections_observed": [
+                            "64.90.405"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "64.90.405 Powers and duties. HTMLPDF 64.90.410Board members, officers, and committees. HTMLPDF 64.90.415Period of declarant control-Transition. HTMLPDF 64.90.420Transfer of association property. HTMLPDF 64.90.425Transfer of special declarant rights. HTMLPDF 64.90.430Contracts and leases-Termination. HTMLPDF 64.90.435Organizational documents. HTMLPDF 64.90.440Maintenance, repair, replacement-Liabil",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is only a table of contents listing section titles, not the actual text of RCW 64.90.405 (Powers and duties), so it cannot be confirmed whether it addresses due diligence/informed-decision requirements."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:10-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "0b4222e85f103bb553d94439bfd732101c1293d735468f41db1d8d4535963a2a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.405",
+                        "sections_observed": [
+                            "64.90.405"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "64.90.405 Powers and duties. HTMLPDF 64.90.410Board members, officers, and committees. HTMLPDF 64.90.415Period of declarant control-Transition. HTMLPDF 64.90.420Transfer of association property. HTMLPDF 64.90.425Transfer of special declarant rights. HTMLPDF 64.90.430Contracts and leases-Termination. HTMLPDF 64.90.435Organizational documents. HTMLPDF 64.90.440Maintenance, repair, replacement-Liabil",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is just a table of contents listing section titles, not the actual text of RCW 64.90.405 on board powers and duties, so it's unclear whether that section contains specific conflict-of-interest or self-dealing provisions."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:12:10-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "RCW \u00a7 64.90.410",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+            "last_verified": "2026-09-26T18:12:10-07:00",
+            "last_change_check": "2026-09-26T18:12:10-07:00",
+            "last_verified_method": "",
+            "content_hash": "ba0245dd5f35aa5d461638eb455bed3c82c454fc3fad5903d30c2baadeebefbb",
+            "notes": "Split on 2026-09-26 from: RCW \u00a7\u00a7 64.38.025, 64.90.405, 64.90.410 \u2014 Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/duty_of_loyalty",
+                "fiduciary/liability_exposure",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:12:10-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:10-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "ba0245dd5f35aa5d461638eb455bed3c82c454fc3fad5903d30c2baadeebefbb",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.410",
+                        "sections_observed": [
+                            "64.90.410"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "64.90.410 Board members, officers, and committees. HTMLPDF 64.90.415Period of declarant control-Transition. HTMLPDF 64.90.420Transfer of association property. HTMLPDF 64.90.425Transfer of special declarant rights. HTMLPDF 64.90.430Contracts and leases-Termination. HTMLPDF 64.90.435Organizational documents. HTMLPDF 64.90.440Maintenance, repair, replacement-Liability of unit owner-Inspection. HTMLPD",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is only a table of contents listing section titles, not the actual text of RCW 64.90.410 on board members/officers/committees, so I cannot verify whether it addresses the business judgment rule."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:10-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "ba0245dd5f35aa5d461638eb455bed3c82c454fc3fad5903d30c2baadeebefbb",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.410",
+                        "sections_observed": [
+                            "64.90.410"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "64.90.410 Board members, officers, and committees. HTMLPDF 64.90.415Period of declarant control-Transition. HTMLPDF 64.90.420Transfer of association property. HTMLPDF 64.90.425Transfer of special declarant rights. HTMLPDF 64.90.430Contracts and leases-Termination. HTMLPDF 64.90.435Organizational documents. HTMLPDF 64.90.440Maintenance, repair, replacement-Liability of unit owner-Inspection. HTMLPD",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text is only a table of contents listing section titles, including 64.90.410 'Board members, officers, and committees,' but does not show the actual statutory text establishing due diligence or informed-decision requirements."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:10-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "ba0245dd5f35aa5d461638eb455bed3c82c454fc3fad5903d30c2baadeebefbb",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.410",
+                        "sections_observed": [
+                            "64.90.410"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "64.90.410 Board members, officers, and committees. HTMLPDF 64.90.415Period of declarant control-Transition. HTMLPDF 64.90.420Transfer of association property. HTMLPDF 64.90.425Transfer of special declarant rights. HTMLPDF 64.90.430Contracts and leases-Termination. HTMLPDF 64.90.435Organizational documents. HTMLPDF 64.90.440Maintenance, repair, replacement-Liability of unit owner-Inspection. HTMLPD",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is only a table of contents listing section titles, not the actual text of RCW 64.90.410, so we cannot confirm it contains conflict-of-interest or self-dealing provisions."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:10-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "ba0245dd5f35aa5d461638eb455bed3c82c454fc3fad5903d30c2baadeebefbb",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.410",
+                        "sections_observed": [
+                            "64.90.410"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "64.90.410 Board members, officers, and committees. HTMLPDF 64.90.415Period of declarant control-Transition. HTMLPDF 64.90.420Transfer of association property. HTMLPDF 64.90.425Transfer of special declarant rights. HTMLPDF 64.90.430Contracts and leases-Termination. HTMLPDF 64.90.435Organizational documents. HTMLPDF 64.90.440Maintenance, repair, replacement-Liability of unit owner-Inspection. HTMLPD",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "This is a table of contents listing section titles, not the actual text of 64.90.410 on board members/officers duties and liability; cannot confirm fiduciary liability content directly."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:10-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "ba0245dd5f35aa5d461638eb455bed3c82c454fc3fad5903d30c2baadeebefbb",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.410",
+                        "sections_observed": [
+                            "64.90.410"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "64.90.410 Board members, officers, and committees. HTMLPDF 64.90.415Period of declarant control-Transition. HTMLPDF 64.90.420Transfer of association property. HTMLPDF 64.90.425Transfer of special declarant rights. HTMLPDF 64.90.430Contracts and leases-Termination. HTMLPDF 64.90.435Organizational documents. HTMLPDF 64.90.440Maintenance, repair, replacement-Liability of unit owner-Inspection. HTMLPD",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is only a table of contents listing section titles, not the actual text of RCW 64.90.410 on board members' duties, so the specific standard of care language cannot be verified."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:12:10-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "RCW \u00a7 64.38.045",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+            "last_verified": "2026-09-26T18:12:23-07:00",
+            "last_change_check": "2026-09-26T18:12:23-07:00",
+            "last_verified_method": "",
+            "content_hash": "33331946819eb683467a6717735b314b0a97dce5893999cc8dd13233ffa88c14",
+            "notes": "Split on 2026-09-26 from: RCW \u00a7\u00a7 64.38.045, 64.90.495, 64.90.640 \u2014 Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:12:23-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:23-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:23-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "33331946819eb683467a6717735b314b0a97dce5893999cc8dd13233ffa88c14",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.045",
+                        "sections_observed": [
+                            "64.38.045"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1957,
+                        "excerpt_opening": "64.38.045 Financial and other records-Property of association-Copies-Annual financial statement-Accounts-Requirements for retaining. HTMLPDF 64.38.050Violation-Remedy-Attorneys' fees. HTMLPDF 64.38.055Governing documents-Solar panels. HTMLPDF 64.38.057Governing documents-Drought resistant landscaping, pollinator habitat, wildfire ignition resistant landscaping. HTMLPDF 64.38.060Adult family homes.",
+                        "topic_match": "yes",
+                        "topic_match_reason": "RCW 64.38.045 covers financial records, annual financial statements, and account requirements, which relate to required disclosures and deadlines for HOA financial reporting."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:12:23-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "RCW \u00a7 64.90.640",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+            "last_verified": "2026-09-26T18:12:23-07:00",
+            "last_change_check": "2026-09-26T18:12:23-07:00",
+            "last_verified_method": "",
+            "content_hash": "17e86c3b885b9df1508c00cbfab0805cbec01c7511c80b667b8ea9ba64c1a2bd",
+            "notes": "Split on 2026-09-26 from: RCW \u00a7\u00a7 64.38.045, 64.90.495, 64.90.640 \u2014 Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:12:23-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:23-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:23-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "17e86c3b885b9df1508c00cbfab0805cbec01c7511c80b667b8ea9ba64c1a2bd",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.640",
+                        "sections_observed": [
+                            "64.90.640"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1546,
+                        "excerpt_opening": "64.90.640 Unit resales-Resale certificate. HTMLPDF 64.90.645Deposits-Escrow. HTMLPDF 64.90.650Liens-Release. HTMLPDF 64.90.655Conversion buildings-Tenant rights-City and county requirements-Violations. HTMLPDF 64.90.660Conversion buildings-Common interest community units-Report. HTMLPDF 64.90.665Express warranties. HTMLPDF 64.90.670Implied warranties of quality. HTMLPDF 64.90.675Implied warranties",
+                        "topic_match": "yes",
+                        "topic_match_reason": "RCW 64.90.640 is titled 'Unit resales-Resale certificate,' which directly pertains to documents required at time of unit resale."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:12:23-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "RCW \u00a7 64.38.040",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+            "last_verified": "2026-09-26T18:12:57-07:00",
+            "last_change_check": "2026-09-26T18:12:57-07:00",
+            "last_verified_method": "",
+            "content_hash": "b6c56a72e5e2bb66c3f0b533df06bb830b83e8257b130cc66d9460f55c539ded",
+            "notes": "Split on 2026-09-26 from: RCW \u00a7\u00a7 64.38.035, 64.38.040, 64.90.445, 64.90.455 \u2014 Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:12:57-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:57-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:57-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "b6c56a72e5e2bb66c3f0b533df06bb830b83e8257b130cc66d9460f55c539ded",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.040",
+                        "sections_observed": [
+                            "64.38.040"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1994,
+                        "excerpt_opening": "64.38.040 Quorum for meeting. HTMLPDF 64.38.045Financial and other records-Property of association-Copies-Annual financial statement-Accounts-Requirements for retaining. HTMLPDF 64.38.050Violation-Remedy-Attorneys' fees. HTMLPDF 64.38.055Governing documents-Solar panels. HTMLPDF 64.38.057Governing documents-Drought resistant landscaping, pollinator habitat, wildfire ignition resistant landscaping.",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The citation RCW 64.38.040 is titled 'Quorum for meeting,' directly matching the topic of quorum thresholds, though the fetched text only shows the table of contents rather than the full section text."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:12:57-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "RCW \u00a7 64.90.455",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+            "last_verified": "2026-09-26T18:12:57-07:00",
+            "last_change_check": "2026-09-26T18:12:57-07:00",
+            "last_verified_method": "",
+            "content_hash": "c4b6d98aad659a28235da43a00654de3ec9406eea579cb10e6c69c96d2164649",
+            "notes": "Split on 2026-09-26 from: RCW \u00a7\u00a7 64.38.035, 64.38.040, 64.90.445, 64.90.455 \u2014 Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:12:57-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:12:57-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:12:57-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "c4b6d98aad659a28235da43a00654de3ec9406eea579cb10e6c69c96d2164649",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.455",
+                        "sections_observed": [
+                            "64.90.455"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3884,
+                        "excerpt_opening": "64.90.455 Unit owner voting. HTMLPDF 64.90.460Liability-Tolling. HTMLPDF 64.90.465Conveyance or encumbrance of common elements. HTMLPDF 64.90.470Insurance. HTMLPDF 64.90.475Accounts and records-Reconciliation. HTMLPDF 64.90.480Assessments and capital contributions. HTMLPDF 64.90.485Liens-Enforcement-Notice of delinquency-Second notice. HTMLPDF 64.90.490Other liens. HTMLPDF 64.90.495Association rec",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text is only a table of contents listing section titles (including 64.90.455 'Unit owner voting'), without the actual statutory text, so it cannot be confirmed whether it addresses quorum thresholds specifically."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:12:57-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "RCW \u00a7 64.38.050",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+            "last_verified": "2026-09-26T18:13:28-07:00",
+            "last_change_check": "2026-09-26T18:14:27-07:00",
+            "last_verified_method": "",
+            "content_hash": "30a4e634b660bd0f991e6e811a6b9d2e70a8eda673a55447b25e48c15831426f",
+            "notes": "Split on 2026-09-26 from: RCW \u00a7\u00a7 64.38.050, 64.90.470, 64.90.485 \u2014 Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "enforcement/due_process",
+                "enforcement/fine_schedule",
+                "rules/enforcement_consistency"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:14:27-07:00",
+            "topic_discovery": {
+                "enforcement/due_process": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:13:28-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:13:28-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "30a4e634b660bd0f991e6e811a6b9d2e70a8eda673a55447b25e48c15831426f",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.050",
+                        "sections_observed": [
+                            "64.38.050"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1817,
+                        "excerpt_opening": "64.38.050 Violation-Remedy-Attorneys' fees. HTMLPDF 64.38.055Governing documents-Solar panels. HTMLPDF 64.38.057Governing documents-Drought resistant landscaping, pollinator habitat, wildfire ignition resistant landscaping. HTMLPDF 64.38.060Adult family homes. HTMLPDF 64.38.065Reserve account and study. HTMLPDF 64.38.070Reserve study-Requirements. HTMLPDF 64.38.075Reserve account-Withdrawals. HTML",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text is just a table of contents listing section titles, not the actual text of RCW 64.38.050 on violations/remedies/attorneys' fees, so it cannot be confirmed whether it details notice and hearing procedures before fines."
+                    },
+                    "candidates": []
+                },
+                "enforcement/fine_schedule": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:13:28-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:13:28-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "30a4e634b660bd0f991e6e811a6b9d2e70a8eda673a55447b25e48c15831426f",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.050",
+                        "sections_observed": [
+                            "64.38.050"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1817,
+                        "excerpt_opening": "64.38.050 Violation-Remedy-Attorneys' fees. HTMLPDF 64.38.055Governing documents-Solar panels. HTMLPDF 64.38.057Governing documents-Drought resistant landscaping, pollinator habitat, wildfire ignition resistant landscaping. HTMLPDF 64.38.060Adult family homes. HTMLPDF 64.38.065Reserve account and study. HTMLPDF 64.38.070Reserve study-Requirements. HTMLPDF 64.38.075Reserve account-Withdrawals. HTML",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is just a table of contents listing section titles, not the actual text of 64.38.050 on violations/remedies/attorneys' fees, so it's unclear if it addresses fine schedule limits."
+                    },
+                    "candidates": []
+                },
+                "rules/enforcement_consistency": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:14:27-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:14:27-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "30a4e634b660bd0f991e6e811a6b9d2e70a8eda673a55447b25e48c15831426f",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.050",
+                        "sections_observed": [
+                            "64.38.050"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1817,
+                        "excerpt_opening": "64.38.050 Violation-Remedy-Attorneys' fees. HTMLPDF 64.38.055Governing documents-Solar panels. HTMLPDF 64.38.057Governing documents-Drought resistant landscaping, pollinator habitat, wildfire ignition resistant landscaping. HTMLPDF 64.38.060Adult family homes. HTMLPDF 64.38.065Reserve account and study. HTMLPDF 64.38.070Reserve study-Requirements. HTMLPDF 64.38.075Reserve account-Withdrawals. HTML",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is only a table of contents listing section titles, not the actual text of RCW 64.38.050 regarding violation remedies and enforcement, so it cannot be confirmed to address uniform enforcement requirements."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:13:28-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "RCW \u00a7 64.90.445",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+            "last_verified": "2026-09-26T18:13:50-07:00",
+            "last_change_check": "2026-09-26T18:13:50-07:00",
+            "last_verified_method": "",
+            "content_hash": "607294d30449d3b5e3254d884a6d0d4110ccb2c097ff60ee45429b1a664d2c76",
+            "notes": "Split on 2026-09-26 from: RCW \u00a7\u00a7 64.38.035, 64.38.040, 64.90.445 \u2014 Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "meetings/member_participation",
+                "meetings/minutes_requirement",
+                "meetings/notice_requirement",
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:13:50-07:00",
+            "topic_discovery": {
+                "meetings/member_participation": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:13:50-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:13:50-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "607294d30449d3b5e3254d884a6d0d4110ccb2c097ff60ee45429b1a664d2c76",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.445",
+                        "sections_observed": [
+                            "64.90.445"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3936,
+                        "excerpt_opening": "64.90.445 Meetings. HTMLPDF 64.90.450Quorum. HTMLPDF 64.90.455Unit owner voting. HTMLPDF 64.90.460Liability-Tolling. HTMLPDF 64.90.465Conveyance or encumbrance of common elements. HTMLPDF 64.90.470Insurance. HTMLPDF 64.90.475Accounts and records-Reconciliation. HTMLPDF 64.90.480Assessments and capital contributions. HTMLPDF 64.90.485Liens-Enforcement-Notice of delinquency-Second notice. HTMLPDF 64",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is only a table of contents/index listing section titles, not the actual text of RCW 64.90.445 on Meetings, so it cannot be verified to address member participation rights."
+                    },
+                    "candidates": []
+                },
+                "meetings/minutes_requirement": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:13:50-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:13:50-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "607294d30449d3b5e3254d884a6d0d4110ccb2c097ff60ee45429b1a664d2c76",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.445",
+                        "sections_observed": [
+                            "64.90.445"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3936,
+                        "excerpt_opening": "64.90.445 Meetings. HTMLPDF 64.90.450Quorum. HTMLPDF 64.90.455Unit owner voting. HTMLPDF 64.90.460Liability-Tolling. HTMLPDF 64.90.465Conveyance or encumbrance of common elements. HTMLPDF 64.90.470Insurance. HTMLPDF 64.90.475Accounts and records-Reconciliation. HTMLPDF 64.90.480Assessments and capital contributions. HTMLPDF 64.90.485Liens-Enforcement-Notice of delinquency-Second notice. HTMLPDF 64",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text is just a table of contents listing section titles, not the actual text of 64.90.445, so it cannot be confirmed whether that section addresses minutes recording and availability."
+                    },
+                    "candidates": []
+                },
+                "meetings/notice_requirement": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:13:50-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:13:50-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "607294d30449d3b5e3254d884a6d0d4110ccb2c097ff60ee45429b1a664d2c76",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.445",
+                        "sections_observed": [
+                            "64.90.445"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3936,
+                        "excerpt_opening": "64.90.445 Meetings. HTMLPDF 64.90.450Quorum. HTMLPDF 64.90.455Unit owner voting. HTMLPDF 64.90.460Liability-Tolling. HTMLPDF 64.90.465Conveyance or encumbrance of common elements. HTMLPDF 64.90.470Insurance. HTMLPDF 64.90.475Accounts and records-Reconciliation. HTMLPDF 64.90.480Assessments and capital contributions. HTMLPDF 64.90.485Liens-Enforcement-Notice of delinquency-Second notice. HTMLPDF 64",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text is just a table of contents listing section titles, not the actual text of RCW 64.90.445 on meeting notice requirements."
+                    },
+                    "candidates": []
+                },
+                "meetings/virtual_meetings": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:13:50-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:13:50-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "607294d30449d3b5e3254d884a6d0d4110ccb2c097ff60ee45429b1a664d2c76",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.445",
+                        "sections_observed": [
+                            "64.90.445"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3936,
+                        "excerpt_opening": "64.90.445 Meetings. HTMLPDF 64.90.450Quorum. HTMLPDF 64.90.455Unit owner voting. HTMLPDF 64.90.460Liability-Tolling. HTMLPDF 64.90.465Conveyance or encumbrance of common elements. HTMLPDF 64.90.470Insurance. HTMLPDF 64.90.475Accounts and records-Reconciliation. HTMLPDF 64.90.480Assessments and capital contributions. HTMLPDF 64.90.485Liens-Enforcement-Notice of delinquency-Second notice. HTMLPDF 64",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is only a table of contents listing section titles, not the actual text of RCW 64.90.445 on meetings, so it cannot be confirmed whether it addresses virtual/hybrid meeting authority."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:13:50-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "RCW \u00a7 64.38.070",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+            "last_verified": "2026-09-26T18:14:12-07:00",
+            "last_change_check": "2026-09-26T18:14:12-07:00",
+            "last_verified_method": "",
+            "content_hash": "090d6cc318fcac0b6d55ebf1599ca68a2c81370c33c5dbb9f503f6d40ec37a7a",
+            "notes": "Split on 2026-09-26 from: RCW \u00a7\u00a7 64.38.070, 64.90.525, 64.90.530 \u2014 Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "reserves/disclosures",
+                "reserves/funding_standard",
+                "reserves/study_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:14:12-07:00",
+            "topic_discovery": {
+                "reserves/disclosures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:14:12-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:14:12-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "090d6cc318fcac0b6d55ebf1599ca68a2c81370c33c5dbb9f503f6d40ec37a7a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.070",
+                        "sections_observed": [
+                            "64.38.070"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1505,
+                        "excerpt_opening": "64.38.070 Reserve study-Requirements. HTMLPDF 64.38.075Reserve account-Withdrawals. HTMLPDF 64.38.080Reserve study-Demand for preparation and inclusion in budget. HTMLPDF 64.38.085Reserve account and study-Liability. HTMLPDF 64.38.090Reserve study-Exemptions. HTMLPDF 64.38.095Application to common interest communities. HTMLPDF 64.38.100Liens for unpaid assessments-Notice of delinquency-Second noti",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is just a table of contents listing section titles under chapter 64.38, not the actual text of RCW 64.38.070 on reserve study requirements, so it cannot be confirmed to address reserve disclosure specifically."
+                    },
+                    "candidates": []
+                },
+                "reserves/funding_standard": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:14:12-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:14:12-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "090d6cc318fcac0b6d55ebf1599ca68a2c81370c33c5dbb9f503f6d40ec37a7a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.070",
+                        "sections_observed": [
+                            "64.38.070"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1505,
+                        "excerpt_opening": "64.38.070 Reserve study-Requirements. HTMLPDF 64.38.075Reserve account-Withdrawals. HTMLPDF 64.38.080Reserve study-Demand for preparation and inclusion in budget. HTMLPDF 64.38.085Reserve account and study-Liability. HTMLPDF 64.38.090Reserve study-Exemptions. HTMLPDF 64.38.095Application to common interest communities. HTMLPDF 64.38.100Liens for unpaid assessments-Notice of delinquency-Second noti",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text is just a table of contents listing section titles, not the actual content of 64.38.070 on reserve study requirements or funding percentage, so it cannot be confirmed to address the funding standard topic."
+                    },
+                    "candidates": []
+                },
+                "reserves/study_requirement": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:14:12-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "legacy_hoa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:14:12-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
+                        "content_hash": "090d6cc318fcac0b6d55ebf1599ca68a2c81370c33c5dbb9f503f6d40ec37a7a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.38.070",
+                        "sections_observed": [
+                            "64.38.070"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1505,
+                        "excerpt_opening": "64.38.070 Reserve study-Requirements. HTMLPDF 64.38.075Reserve account-Withdrawals. HTMLPDF 64.38.080Reserve study-Demand for preparation and inclusion in budget. HTMLPDF 64.38.085Reserve account and study-Liability. HTMLPDF 64.38.090Reserve study-Exemptions. HTMLPDF 64.38.095Application to common interest communities. HTMLPDF 64.38.100Liens for unpaid assessments-Notice of delinquency-Second noti",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched text confirms RCW 64.38.070 is titled 'Reserve study\u2014Requirements,' matching the claimed citation and topic of mandatory reserve study frequency and scope, though only the table of contents/title is shown rather than full text."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:14:12-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "RCW \u00a7 64.90.530",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+            "last_verified": "2026-09-26T18:14:12-07:00",
+            "last_change_check": "2026-09-26T18:14:12-07:00",
+            "last_verified_method": "",
+            "content_hash": "56cd82d2aad84739bbd288892397c9ca82cc264fd0ef97dd126af5074cd08719",
+            "notes": "Split on 2026-09-26 from: RCW \u00a7\u00a7 64.38.070, 64.90.525, 64.90.530 \u2014 Section-level draft mapping for WA; chapter entry URLs retained as official RCW starting points for cited sections.",
+            "topic_keys": [
+                "reserves/disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:14:12-07:00",
+            "topic_discovery": {
+                "reserves/disclosures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:14:12-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:14:12-07:00",
+                        "verified_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90",
+                        "content_hash": "56cd82d2aad84739bbd288892397c9ca82cc264fd0ef97dd126af5074cd08719",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "RCW \u00a7 64.90.530",
+                        "sections_observed": [
+                            "64.90.530"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2761,
+                        "excerpt_opening": "64.90.530 Financial statements-Association funds. HTMLPDF 64.90.535Reserve accounts-Where held-Disbursements. HTMLPDF 64.90.540Reserve account-Withdrawals. HTMLPDF 64.90.545Reserve study. HTMLPDF 64.90.550Reserve study-Contents. HTMLPDF 64.90.555Reserve study-Demand-Enforcement. HTMLPDF 64.90.560Reserve account-Reserve study-Reserve disclosure-Liability. HTMLPDF 64.90.565Tenant screening. HTMLPDF ",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched content is a table of contents listing 64.90.530 as 'Financial statements-Association funds' rather than showing the actual text of that section; reserve disclosure content appears in nearby sections (e.g., 64.90.560) but the specific text of 64.90.530 is not shown to confirm it covers r"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:14:12-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Wash. Rev. Code \u00a7 64.90.480",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.480",
+            "last_verified": "2026-09-26T18:14:40-07:00",
+            "last_change_check": "2026-09-26T18:14:40-07:00",
+            "last_verified_method": "",
+            "content_hash": "f1910bd277805b4663eb9e999b1651f705fdcf2809327df2ceb5d1ef91dc58d7",
+            "notes": "Narrowed on 2026-09-26 from: Wash. Rev. Code \u00a7 64.90.480 (Washington Uniform Common Interest Ownership Act \u2014 Assessments) \u2014 WUCIOA provision governing assessment budgets, ratification, notice to owners, and special assessments for common interest communities; RCW 64.34.360 applies to older condominiums.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:14:40-07:00",
+            "topic_discovery": {
+                "assessments/general_and_notices": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:14:40-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:14:40-07:00",
+                        "verified_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.480",
+                        "content_hash": "f1910bd277805b4663eb9e999b1651f705fdcf2809327df2ceb5d1ef91dc58d7",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Wash. Rev. Code \u00a7 64.90.480",
+                        "sections_observed": [
+                            "64.90.480"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "RCW 64.90.480 Assessments and capital contributions. (1)(a) Assessments for common expenses must be made at least annually based on a budget adopted at least annually by the association in the manner provided in RCW 64.90.525.(b) Assessments for common expenses must commence on all units that have been created upon the conveyance of the first unit in the common interest community; however, the dec",
+                        "topic_match": "yes",
+                        "topic_match_reason": "RCW 64.90.480 addresses assessments for common expenses, including budget-based annual assessments and allocation methods, which pertain to assessments purpose; though notice specifics appear cut off, the section is substantially about assessments as claimed."
+                    },
+                    "candidates": []
+                },
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:14:40-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:14:40-07:00",
+                        "verified_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.480",
+                        "content_hash": "f1910bd277805b4663eb9e999b1651f705fdcf2809327df2ceb5d1ef91dc58d7",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Wash. Rev. Code \u00a7 64.90.480",
+                        "sections_observed": [
+                            "64.90.480"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "RCW 64.90.480 Assessments and capital contributions. (1)(a) Assessments for common expenses must be made at least annually based on a budget adopted at least annually by the association in the manner provided in RCW 64.90.525.(b) Assessments for common expenses must commence on all units that have been created upon the conveyance of the first unit in the common interest community; however, the dec",
+                        "topic_match": "yes",
+                        "topic_match_reason": "RCW 64.90.480 covers annual assessment authority, budget-based process, and allocation of common expenses, directly addressing regular assessment procedures under Washington's HOA/common interest community act."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:14:40-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Wash. Rev. Code \u00a7 64.90.640",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.640",
+            "last_verified": "2026-09-26T18:14:45-07:00",
+            "last_change_check": "2026-09-26T18:14:45-07:00",
+            "last_verified_method": "",
+            "content_hash": "c8cf0ba962bc56b29314659853fea50e1ecc762e196aad9668c4c9f4adcdc498",
+            "notes": "Split on 2026-09-26 from: Wash. Rev. Code \u00a7 64.90.640 (Resale of unit) and \u00a7 64.90.645 (Resale certificate \u2014 contents), Washington Uniform Common Interest Ownership Act; see also Wash. Rev. Code \u00a7 64.34.425 (Condominium Act resale certificate) for pre-WUCIOA condominiums \u2014 WUCIOA requires a unit owner reselling a unit to furnish the purchaser a resale certificate from the association with specified financial, governing-document, assessment, litigation, and insurance disclosures; older condominiums created under Ch. 64.34 RCW follow RCW 64.34.425. Verify which chapter governs the specific association based on creation date and any election to be governed by WUCIOA.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:14:45-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:14:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:14:45-07:00",
+                        "verified_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.640",
+                        "content_hash": "c8cf0ba962bc56b29314659853fea50e1ecc762e196aad9668c4c9f4adcdc498",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Wash. Rev. Code \u00a7 64.90.640",
+                        "sections_observed": [
+                            "64.90.640"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "RCW 64.90.640 Unit resales-Resale certificate. (1) Except in the case of a sale when delivery of a public offering statement is required, or unless exempt under RCW 64.90.600(2) or unless the buyer of a unit within a common interest community has expressly waived the right to receive a resale certificate because it is unavailable as provided in RCW 64.90.600(4), a unit owner must furnish to a purc",
+                        "topic_match": "yes",
+                        "topic_match_reason": "RCW 64.90.640 directly governs resale certificates and required disclosures at time of unit resale, matching the topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:14:45-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Wash. Rev. Code \u00a7 64.90.645",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.640",
+            "last_verified": "2026-09-26T18:14:45-07:00",
+            "last_change_check": "2026-09-26T18:14:45-07:00",
+            "last_verified_method": "",
+            "content_hash": "b2b5289fdafa31a8f7696926cc7c9aa81a18d97cefb69d58ecfea7a55971940f",
+            "notes": "Split on 2026-09-26 from: Wash. Rev. Code \u00a7 64.90.640 (Resale of unit) and \u00a7 64.90.645 (Resale certificate \u2014 contents), Washington Uniform Common Interest Ownership Act; see also Wash. Rev. Code \u00a7 64.34.425 (Condominium Act resale certificate) for pre-WUCIOA condominiums \u2014 WUCIOA requires a unit owner reselling a unit to furnish the purchaser a resale certificate from the association with specified financial, governing-document, assessment, litigation, and insurance disclosures; older condominiums created under Ch. 64.34 RCW follow RCW 64.34.425. Verify which chapter governs the specific association based on creation date and any election to be governed by WUCIOA.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:14:45-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:14:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "wuciowa",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:14:45-07:00",
+                        "verified_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.640",
+                        "content_hash": "b2b5289fdafa31a8f7696926cc7c9aa81a18d97cefb69d58ecfea7a55971940f",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Wash. Rev. Code \u00a7 64.90.645",
+                        "sections_observed": [
+                            "64.90.645"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "64.90.645 PDF RCW 64.90.640 Unit resales-Resale certificate. (1) Except in the case of a sale when delivery of a public offering statement is required, or unless exempt under RCW 64.90.600(2) or unless the buyer of a unit within a common interest community has expressly waived the right to receive a resale certificate because it is unavailable as provided in RCW 64.90.600(4), a unit owner must fur",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section (RCW 64.90.640, cross-referenced as 64.90.645) details the resale certificate documents required to be furnished to a purchaser at time of unit resale."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:14:45-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         }
-    ]
+    ],
+    "integrity_last_check": {
+        "checked_at": "2026-09-26T18:14:56-07:00",
+        "healthy": true
+    },
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:10:52-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:10:52-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "election/candidate_eligibility": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:12:57-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:12:57-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:13:28-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:13:28-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "meetings/executive_session": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:13:50-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "rules/amendment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:14:27-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "corp_structure/entity_type": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:14:34-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "corp_structure/quasi_government": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:14:34-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "election/timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:14:49-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        }
+    }
 }

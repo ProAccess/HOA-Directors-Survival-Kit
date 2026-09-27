@@ -365,7 +365,7 @@
                 "incorporation"
             ],
             "default_regime": "none_consistent",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "wuciowa",
@@ -378,7 +378,27 @@
                     },
                     "effective": "2018-07-01",
                     "applies_when": "Association created on or after 1 July 2018, or one that has opted in.",
-                    "qualifier": "This association is governed by WUCIOA, RCW chapter 64.90, because it was created on or after 1 July 2018 or has opted in. Report only the RCW 64.90 provision; do not report RCW 64.38."
+                    "qualifier": "This association is governed by WUCIOA, RCW chapter 64.90, because it was created on or after 1 July 2018 or has opted in. Report only the RCW 64.90 provision; do not report RCW 64.38.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T18:09:35-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Washington Uniform Common Interest Ownership Act (WUCIOA)",
+                            "authority": "RCW 64.90.360",
+                            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.360&pdf=true",
+                            "quote": "this chapter applies to all common interest communities",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "legacy_hoa",
@@ -390,7 +410,27 @@
                         ]
                     },
                     "applies_when": "Older homeowners association that has not opted into WUCIOA.",
-                    "qualifier": "This association is an older Washington homeowners association governed by the Homeowners Associations Act, RCW chapter 64.38, and has not opted into WUCIOA. Report only the RCW 64.38 provision; do not report RCW 64.90."
+                    "qualifier": "This association is an older Washington homeowners association governed by the Homeowners Associations Act, RCW chapter 64.38, and has not opted into WUCIOA. Report only the RCW 64.38 provision; do not report RCW 64.90.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T18:09:51-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Homeowners' Associations Act",
+                            "authority": "RCW 64.38.095",
+                            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.38.095&pdf=true",
+                            "quote": "This chapter does not apply to common interest communities as defined in RCW 64.90.010",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "legacy_condominium",
@@ -402,7 +442,27 @@
                         ]
                     },
                     "applies_when": "Condominium created before WUCIOA applied to it.",
-                    "qualifier": "This association is a Washington CONDOMINIUM governed by the Condominium Act, RCW chapter 64.34, and has not opted into WUCIOA. Report only the RCW 64.34 provision."
+                    "qualifier": "This association is a Washington CONDOMINIUM governed by the Condominium Act, RCW chapter 64.34, and has not opted into WUCIOA. Report only the RCW 64.34 provision.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T18:10:03-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Condominium Act",
+                            "authority": "RCW 64.34.010",
+                            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.34.010",
+                            "quote": "This chapter applies to all condominiums created within this state after July 1, 1990.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "horizontal_property",
@@ -414,7 +474,27 @@
                         ]
                     },
                     "applies_when": "Oldest condominiums predating the Condominium Act.",
-                    "qualifier": "This association is a Washington condominium governed by the Horizontal Property Regimes Act, RCW chapter 64.32. Report only the RCW 64.32 provision."
+                    "qualifier": "This association is a Washington condominium governed by the Horizontal Property Regimes Act, RCW chapter 64.32. Report only the RCW 64.32 provision.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T18:10:12-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Horizontal Property Regimes Act",
+                            "authority": "RCW 64.32.020",
+                            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.32.020",
+                            "quote": "This chapter shall be applicable only to property, the sole owner or all of the owners, lessees or possessors of which submit the same to the provisions hereof by duly executing and recording a declaration as hereinafter provided.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
             "overlays": [
@@ -426,10 +506,32 @@
                             "24.03A"
                         ]
                     },
-                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                    "applies_when": "Association is incorporated as a nonprofit corporation.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T18:10:22-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Washington Nonprofit Corporation Act",
+                            "authority": "RCW 24.03A.030",
+                            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=24.03A.030",
+                            "quote": "This chapter applies to every domestic nonprofit corporation in existence on January 1, 2022, that was incorporated under chapter 24.03 RCW or filed a statement of election through which it elected to have chapter 24.03 RCW apply to it.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
-            "notes": "Measured 2026-09-13: regime-qualified discovery returned 4/4 clean on each of WUCIOA and the legacy HOA Act. The UNQUALIFIED baseline silently flipped between 64.38 and 64.90 depending on the topic, so there is no single default to correct for."
+            "notes": "Measured 2026-09-13: regime-qualified discovery returned 4/4 clean on each of WUCIOA and the legacy HOA Act. The UNQUALIFIED baseline silently flipped between 64.38 and 64.90 depending on the topic, so there is no single default to correct for.",
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-26T18:10:22-07:00"
         },
         "us/tx": {
             "label": "Texas",
@@ -719,7 +821,7 @@
                 "incorporation"
             ],
             "default_regime": "cic",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "cic",
@@ -753,7 +855,27 @@
                         ]
                     },
                     "applies_when": "Condominium hotel, a narrow carve-out from chapter 116.",
-                    "qualifier": "This is a Nevada CONDOMINIUM HOTEL governed by NRS chapter 116B. Report only the chapter 116B provision."
+                    "qualifier": "This is a Nevada CONDOMINIUM HOTEL governed by NRS chapter 116B. Report only the chapter 116B provision.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T17:18:23-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Condominium Hotels",
+                            "authority": "NRS 116B.290",
+                            "url": "https://www.leg.state.nv.us/nrs/nrs-116b.html",
+                            "quote": "This chapter applies to all condominium hotels created within this State.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
             "overlays": [
@@ -765,7 +887,27 @@
                             "82."
                         ]
                     },
-                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                    "applies_when": "Association is incorporated as a nonprofit corporation.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T17:18:31-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit Corporations",
+                            "authority": "NRS 82.051",
+                            "url": "https://www.leg.state.nv.us/nrs/nrs-082.html",
+                            "quote": "This chapter applies to the following corporations: (a) Corporations organized in this State on or after October 1, 1991, pursuant to the provisions of this chapter.",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "residential_adr",
@@ -892,7 +1034,9 @@
                         "status": "unverified_incomplete"
                     }
                 ]
-            }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-26T17:18:32-07:00"
         },
         "us/az": {
             "label": "Arizona",
@@ -1563,7 +1707,13 @@
                         ]
                     },
                     "applies_when": "Condominium created before 1991 that has not elected the Uniform Act.",
-                    "qualifier": "This association is an Alabama condominium created before 1991 and governed by Ala. Code 35-8-1 et seq."
+                    "qualifier": "This association is an Alabama condominium created before 1991 and governed by Ala. Code 35-8-1 et seq.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T18:16:41-07:00",
+                        "found": false,
+                        "reason": "I ran three searches attempting to locate Ala. Code § 35-8-1 (the Condominium Ownership Act) on alison.legislature.state.al.us, but the retrieved search snippets for that domain only returned generic boilerplate text ('Official website of the Alabama Legislature... Search bills, acts, and resolutions...') rather than the actual statutory text, because the site apparently renders section content vi",
+                        "version": 3
+                    }
                 },
                 {
                     "key": "community_development_district",
@@ -1597,7 +1747,27 @@
                             "10A-"
                         ]
                     },
-                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                    "applies_when": "Association is incorporated as a nonprofit corporation.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-26T18:17:22-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 3
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Alabama Nonprofit Corporation Law",
+                            "authority": "§10A-3A-1.01(a), Ala. Code 1975 (\"Short title and application of chapter\")",
+                            "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3A-1.01",
+                            "quote": "This chapter and the provisions of Chapter 1 to the extent applicable to nonprofit corporations may be cited as",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
             "notes": "Only 15 of 35 topics covered. Note 35-8 and 35-8A are distinct acts whose keys differ by one character; the matcher separates them by longest-prefix-first. SOURCE DEFECT FOUND 2026-09-13: the stored source for meetings/minutes_requirement cites 'Ala. Code 35-8B-2 (Alabama Homeowners' Association Act, records)', but 35-8B-2 is 'Establishment of District' in the Community Development District chapter and the Homeowners' Association Act is 35-20. Real section, verified page, wrong act and wrong topic. Needs review.",

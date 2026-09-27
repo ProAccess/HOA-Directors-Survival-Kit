@@ -21,9 +21,11 @@ class ProviderAiClient extends AbstractAiClient
     public function createMessage(array $messages, string $system = '', int $maxTokens = 512, ?float $temperature = null): array
     {
         if (!$this->isConfigured()) {
+            AiAccountStatus::record('not_configured');
             return [
                 'ok' => false,
                 'error' => 'AI provider client is not configured (missing API key or model).',
+                'account_problem' => 'not_configured',
                 'http_status' => 0,
                 'request_id' => '',
                 'response' => null,
@@ -51,6 +53,7 @@ class ProviderAiClient extends AbstractAiClient
             'request_id' => $result['request_id'] ?? '',
             'model' => (string)($result['model'] ?? $this->model),
             'error' => $ok ? '' : ($result['error'] ?? 'AI provider call failed.'),
+            'account_problem' => (string)($result['account_problem'] ?? ''),
             'response' => $result['json'] ?? null,
         ];
     }
@@ -72,9 +75,11 @@ class ProviderAiClient extends AbstractAiClient
     public function createMessageWithTools(array $messages, string $system, int $maxTokens, array $tools, int $maxContinuations = 4): array
     {
         if (!$this->isConfigured()) {
+            AiAccountStatus::record('not_configured');
             return [
                 'ok' => false,
                 'error' => 'AI provider client is not configured (missing API key or model).',
+                'account_problem' => 'not_configured',
                 'http_status' => 0,
                 'request_id' => '',
                 'response' => null,
@@ -114,6 +119,7 @@ class ProviderAiClient extends AbstractAiClient
                     'request_id' => $result['request_id'] ?? '',
                     'model' => (string)($result['model'] ?? $this->model),
                     'error' => $result['error'] ?? 'AI provider call failed.',
+                    'account_problem' => (string)($result['account_problem'] ?? ''),
                     'response' => $result['json'] ?? null,
                     'content_blocks' => $allBlocks,
                     'web_search_requests' => $searchRequests,
@@ -165,6 +171,20 @@ class ProviderAiClient extends AbstractAiClient
     }
 
     private function postJsonWithModelFallback(string $path, array $payload): array
+    {
+        $result = $this->postJsonTryingModels($path, $payload);
+        $ok = $result['http_status'] >= 200 && $result['http_status'] < 300;
+        $result['account_problem'] = AiAccountStatus::observe(
+            $ok,
+            (int)$result['http_status'],
+            (string)($result['json']['error']['type'] ?? ''),
+            (string)($result['error'] ?? ''),
+            (string)($result['request_id'] ?? '')
+        );
+        return $result;
+    }
+
+    private function postJsonTryingModels(string $path, array $payload): array
     {
         $family = $this->inferModelFamily($this->model);
         $candidates = $this->buildModelCandidates($family);

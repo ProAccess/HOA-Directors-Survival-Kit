@@ -108,6 +108,11 @@ function requireSystemLegalMaint(): void
 
 function jsonExit(array $data, int $status = 200): never
 {
+    // Every response carries it, so the page shows the notice as soon as the account fails and drops it once a call succeeds.
+    if (class_exists(\HOAKit\AI\AiAccountStatus::class)) {
+        $problem = \HOAKit\AI\AiAccountStatus::current((float)($_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true)));
+        if ($problem !== null) $data['ai_account_problem'] = $problem;
+    }
     http_response_code($status);
     echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
     exit;
@@ -2170,12 +2175,13 @@ function verifyFetchedContentMatchesTopic($client, array $topic, string $citatio
             ['role' => 'user', 'content' => (string)$user],
         ], $system, $budget);
     } catch (Throwable $e) {
-        return ['matches' => 'uncertain', 'reason' => ''];
+        return ['matches' => 'uncertain', 'reason' => '', 'failed' => true];
     }
     $calibrator->record($baseChars, $result, $startedAt, 1);
 
+    // 'failed' separates "the AI could not be asked" from "the AI was unsure": only the latter is an answer.
     if (empty($result['ok'])) {
-        return ['matches' => 'uncertain', 'reason' => ''];
+        return ['matches' => 'uncertain', 'reason' => '', 'failed' => true];
     }
 
     $text = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null);
@@ -3631,6 +3637,8 @@ function sourceDiscoverySettledAnswer(string $jKey, string $layer, string $topic
     $rules = loadRulesJson($jKey, $layer);
     $entry = $rules['topic_status'][$topicKey] ?? null;
     if (!is_array($entry)) return null;
+    // A search that failed to run answered nothing.
+    if (in_array((string)($entry['reason_code'] ?? ''), ['search_failed', 'unreadable_response', 'write_failed'], true)) return null;
 
     $recheckAfter = strtotime((string)($entry['recheck_after'] ?? ''));
     if (!$recheckAfter || $recheckAfter <= time()) return null;
@@ -3709,9 +3717,11 @@ function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKe
     $previous = is_array($statuses[$topicKey] ?? null) ? $statuses[$topicKey] : [];
 
     $regimeKey = trim($regimeKey);
+    // A search that never ran has not searched the act; counting it settled the act as "searched, nothing found".
+    $transient = in_array($reasonCode, ['search_failed', 'unreadable_response', 'write_failed'], true);
     $actsSearched = array_values(array_unique(array_filter(array_merge(
         array_map('strval', (array)($previous['acts_searched'] ?? [])),
-        [$regimeKey]
+        $transient ? [] : [$regimeKey]
     ))));
     sort($actsSearched);
 
@@ -3730,6 +3740,14 @@ function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKe
         'recheck_after' => $retryDays === null ? nextLawChangeRecheck($now) : date('c', $now + ($retryDays * 86400)),
         'attempts' => (int)($previous['attempts'] ?? 0) + 1,
     ];
+    // A failure must not erase an earlier real answer; it is noted beside it instead.
+    $previousCode = (string)($previous['reason_code'] ?? '');
+    if ($transient && $previousCode !== '' && !in_array($previousCode, ['search_failed', 'unreadable_response', 'write_failed'], true)) {
+        $statuses[$topicKey] = array_merge($previous, [
+            'last_failed_at' => date('c', $now),
+            'last_failure' => $statuses[$topicKey]['detail'],
+        ]);
+    }
     ksort($statuses);
     $rules['topic_status'] = $statuses;
 
@@ -13376,6 +13394,25 @@ switch ($action) {
 
         // Read-only and free: inspects what is already stored, with no page fetches and no AI, so
         // unlike checkSourceLinks below it needs no chunking and returns in one request.
+    // Read-only: reopens the report without the settling and merging a real check does.
+    case 'sourceIntegrityReport': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            require_once __DIR__ . '/source_integrity.php';
+            $last = (array)(loadRulesJson($jKey, $layer)['integrity_last_check'] ?? []);
+            jsonExit(array_merge([
+                'ok' => true,
+                'jurisdiction' => $jKey,
+                'checked_at' => (string)($last['checked_at'] ?? ''),
+                'reopened' => true,
+                'search_passes' => count(discoveryRegimePasses($jKey)),
+            ], sourceIntegrityGroupedReport($jKey, $layer)));
+        }
+
     case 'sourceIntegrityCheck': {
             requireLegalMaint();
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
@@ -13699,6 +13736,26 @@ switch ($action) {
             }
 
             jsonExit(['ok' => true, 'layer' => $layer, 'health' => $health]);
+        }
+
+        // Free, read-only: how settled each jurisdiction's sources are, for the Review Status table.
+    case 'getSourceReadiness': {
+            requireLegalMaint();
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            $requested = array_values(array_filter(array_map(
+                static fn($k): string => preg_replace('/[^a-z0-9_\-\/]/', '', (string)$k),
+                (array)($params['jurisdictions'] ?? [])
+            )));
+            if (!$requested) jsonExit(['error' => 'Missing jurisdictions.'], 400);
+
+            require_once __DIR__ . '/source_integrity.php';
+            $readiness = [];
+            foreach ($requested as $jKey) {
+                if (str_ends_with($jKey, '/default')) continue;
+                $readiness[$jKey] = sourceReadinessSummary($jKey, $layer);
+            }
+            jsonExit(['ok' => true, 'layer' => $layer, 'readiness' => $readiness]);
         }
 
     case 'checkSourceLinks': {

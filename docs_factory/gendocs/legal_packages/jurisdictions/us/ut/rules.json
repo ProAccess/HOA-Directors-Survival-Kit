@@ -3,13 +3,15 @@
     "jurisdiction_label": "United States \u2014 Utah",
     "version": "0.3",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-19T12:53:59-07:00",
+    "last_verified": "2026-09-26T18:28:39-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "Utah Code \u00a7 57-8a-109",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified_method": "ai",
             "content_hash": "ca9e6942e829aea2238710ef0d07a636ec51bd39804f5b10c1a131765b8bbd2b",
             "notes": "Utah's Community Association Act (Title 57, Chapter 8a) governs HOAs formed under that act. Secondary legal sources (e.g., Counsel Our HOA's architectural-review summary) identify Utah Code \u00a7 57-8a-109 as the provision requiring that, when an association denies approval of a lot owner's architectural/design plans, it must give written notice specifying each governing document provision relied upon and the specific nonconforming aspect of the plan \u2014 the core 'appeal/denial-rights' protection for members in this context. I was unable to retrieve the full verbatim text of \u00a7 57-8a-109 directly from the Utah Legislature site in this session (the direct page returned only site-navigation boilerplate), so the specific procedural appeal mechanics (e.g., whether a further hearing before the board is separately codified) could not be independently confirmed from the statute's text itself. A separate, related provision (\u00a7 57-8a-227) concerns records availability, not architectural denials, and should not be confused with this topic despite appearing in some secondary sources' citations. Users should verify current text directly at the Utah Legislature's codified statutes site before relying on this for legal purposes, since the section has been amended in recent legislative sessions (e.g., 2025 HB 217).",
             "topic_keys": [
@@ -17,7 +19,7 @@
                 "architectural/approval_authority",
                 "architectural/decision_timeline"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.6,
             "discovered_at": "2026-09-17T21:02:30-07:00",
             "topic_discovery": {
@@ -43,8 +45,10 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-109 Approval of plans. (1) As used in this section: (a) \"Fire-resistant material\" means a material designed and tested to resist ignition, slow the spread of fire, or withstand high temperatures, including: (i) Class A roofing; Page 7 Utah Code (ii) non-combustible siding; (iii) a fiber cement product; (iv) metal roofing; or (v) fire-rated gypsum board. (b) \"Lot plans\" means plans: (i) for t"
-                    }
+                        "excerpt_opening": "57-8a-109 Approval of plans. (1) As used in this section: (a) \"Fire-resistant material\" means a material designed and tested to resist ignition, slow the spread of fire, or withstand high temperatures, including: (i) Class A roofing; Page 7 Utah Code (ii) non-combustible siding; (iii) a fiber cement product; (iv) metal roofing; or (v) fire-rated gypsum board. (b) \"Lot plans\" means plans: (i) for t",
+                        "last_change_check": "2026-09-26T18:28:16-07:00"
+                    },
+                    "candidates": []
                 },
                 "architectural/decision_timeline": {
                     "confidence": 0.5,
@@ -68,8 +72,10 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-109 Approval of plans. (1) As used in this section: (a) \"Fire-resistant material\" means a material designed and tested to resist ignition, slow the spread of fire, or withstand high temperatures, including: (i) Class A roofing; Page 7 Utah Code (ii) non-combustible siding; (iii) a fiber cement product; (iv) metal roofing; or (v) fire-rated gypsum board. (b) \"Lot plans\" means plans: (i) for t"
-                    }
+                        "excerpt_opening": "57-8a-109 Approval of plans. (1) As used in this section: (a) \"Fire-resistant material\" means a material designed and tested to resist ignition, slow the spread of fire, or withstand high temperatures, including: (i) Class A roofing; Page 7 Utah Code (ii) non-combustible siding; (iii) a fiber cement product; (iv) metal roofing; or (v) fire-rated gypsum board. (b) \"Lot plans\" means plans: (i) for t",
+                        "last_change_check": "2026-09-26T18:28:16-07:00"
+                    },
+                    "candidates": []
                 },
                 "architectural/approval_authority": {
                     "confidence": 0.6,
@@ -94,24 +100,51 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-109 Approval of plans. (1) As used in this section: (a) \"Fire-resistant material\" means a material designed and tested to resist ignition, slow the spread of fire, or withstand high temperatures, including: (i) Class A roofing; Page 7 Utah Code (ii) non-combustible siding; (iii) a fiber cement product; (iv) metal roofing; or (v) fire-rated gypsum board. (b) \"Lot plans\" means plans: (i) for t"
-                    }
+                        "excerpt_opening": "57-8a-109 Approval of plans. (1) As used in this section: (a) \"Fire-resistant material\" means a material designed and tested to resist ignition, slow the spread of fire, or withstand high temperatures, including: (i) Class A roofing; Page 7 Utah Code (ii) non-combustible siding; (iii) a fiber cement product; (iv) metal roofing; or (v) fire-rated gypsum board. (b) \"Lot plans\" means plans: (i) for t",
+                        "last_change_check": "2026-09-26T18:28:16-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:18-07:00",
+            "link_checked_at": "2026-09-26T18:28:16-07:00",
             "link_content_hash": "ca9e6942e829aea2238710ef0d07a636ec51bd39804f5b10c1a131765b8bbd2b",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_verified_method": "ai"
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:16-07:00"
+                }
+            },
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Utah Code \u00a7 57-8a-109. No cited section addresses architectural/appeal_rights, architectural/decision_timeline, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:28:39-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:28:39-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 57-8a-201 (Payment of a common expense or assessment -- Late fees)",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "0f706b8399da1a4b1a7a37b03d3d05ba0ea7d06f6d878da623af86420f107cf2",
             "notes": "Utah Code 57-8a-201, part of the Community Association Act (Title 57, Chapter 8a), establishes that an owner shall pay the owner's proportionate share of the common expenses and any other assessments levied by the association, which is the core statutory basis for assessment liability/purpose. The Act does not appear to contain a single consolidated 'notice of assessment' provision comparable to condominium-type statutes; instead, notice obligations are addressed piecemeal (e.g., 57-8a-214 'Fair and reasonable notice' governs general notice methods, and 57-8a-211 addresses budget/reserve fund notice to owners). Because the specific combination of 'assessment purpose + dedicated notice requirement' is split across multiple sections rather than unified in one section, this citation is marked as only partially governing the full topic as described.",
@@ -119,7 +152,7 @@
                 "assessments/general_and_notices",
                 "assessments/special_assessment_procedures"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.55,
             "discovered_at": "2026-09-17T21:03:54-07:00",
             "topic_discovery": {
@@ -147,8 +180,10 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-201 Payment of a common expense or assessment -- Late fees. (1) An owner shall pay the owner's proportionate share of: (a) the common expenses; and (b) any other assessments levied by the association. (2) A payment described in Subsection (1) shall be in the amount and at the time determined by the board of directors in accordance with the terms of the: (a) declaration; or (b) bylaws. (3) An"
-                    }
+                        "excerpt_opening": "57-8a-201 Payment of a common expense or assessment -- Late fees. (1) An owner shall pay the owner's proportionate share of: (a) the common expenses; and (b) any other assessments levied by the association. (2) A payment described in Subsection (1) shall be in the amount and at the time determined by the board of directors in accordance with the terms of the: (a) declaration; or (b) bylaws. (3) An",
+                        "last_change_check": "2026-09-26T18:28:17-07:00"
+                    },
+                    "candidates": []
                 },
                 "assessments/special_assessment_procedures": {
                     "confidence": 0.55,
@@ -174,22 +209,51 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-201 Payment of a common expense or assessment -- Late fees. (1) An owner shall pay the owner's proportionate share of: (a) the common expenses; and (b) any other assessments levied by the association. (2) A payment described in Subsection (1) shall be in the amount and at the time determined by the board of directors in accordance with the terms of the: (a) declaration; or (b) bylaws. (3) An"
-                    }
+                        "excerpt_opening": "57-8a-201 Payment of a common expense or assessment -- Late fees. (1) An owner shall pay the owner's proportionate share of: (a) the common expenses; and (b) any other assessments levied by the association. (2) A payment described in Subsection (1) shall be in the amount and at the time determined by the board of directors in accordance with the terms of the: (a) declaration; or (b) bylaws. (3) An",
+                        "last_change_check": "2026-09-26T18:28:17-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:19-07:00",
+            "link_checked_at": "2026-09-26T18:28:17-07:00",
             "link_content_hash": "0f706b8399da1a4b1a7a37b03d3d05ba0ea7d06f6d878da623af86420f107cf2",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:17-07:00"
+                }
+            },
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Utah Code \u00a7 57-8a-201 (its own text does not address assessments/general_and_notices, assessments/special_assessment_procedures). No cited section addresses assessments/general_and_notices, assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:28:44-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:28:44-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 57-8a-211 (Community Association Act)",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "f2786c21edcc57ea5818b41a093029b57701d552fd6d06fe547b04d8fef248a4",
             "notes": "The Utah Community Association Act (Title 57, Chapter 8a) governs non-condominium HOAs and requires the board to prepare and adopt an annual budget, present it to members at a meeting, and allows a 45-day window in which owners may call a special meeting to disapprove the budget (or, per one secondary source, specifically the reserve-fund contribution) by a 51% vote of allocated voting interests; if disapproved, the last-adopted budget continues in effect. One archived practitioner site (utahhoalaws.com) attributes this exact mechanism to former \u00a7 57-8a-215, while a homeowner-rights page (shcommunity.org) cites \u00a7 57-8a-211 for the annual budget/reserve-fund veto provision, and a 2026 legislative-update source references \u00a7 57-8a-227 in connection with budget-disapproval changes but that section's current official text (verified via FindLaw and the Utah Legislature site) actually governs 'Records -- Availability for examination,' not the budget process. This indicates the Act's provisions have been renumbered/amended across recent legislative sessions (SB 122 and related 2026 changes), and I could not directly load the current official text of \u00a7 57-8a-211 to confirm it is the present home of the budget-adoption/disapproval and reserve-fund-veto rule versus another section. The statute does NOT appear to impose a percentage cap on regular-assessment increases; it instead relies on the member disapproval-vote mechanism as the check on budget/assessment increases, which is why governs_topic is marked 'partial' (it covers assessment-setting authority and a member-vote override trigger, but not a fixed increase percentage limit). Given the conflicting section numbers found across sources, confidence in the exact current section number is moderate; the substantive rule (board adopts budget; members may disapprove by 51% vote within 45 days; last valid budget continues if disapproved) is well corroborated across multiple independent sources.",
@@ -224,22 +288,46 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-211 Reserve analysis -- Reserve fund. (1) As used in this section: (a) \"Reserve analysis\" means an analysis to determine: (i) the need for a reserve fund to accumulate reserve funds; and (ii) the appropriate amount of any reserve fund. (b) \"Reserve fund line item\" means the line item in an association's annual budget that identifies the amount to be placed into a reserve fund. (c) \"Reserve f"
-                    }
+                        "excerpt_opening": "57-8a-211 Reserve analysis -- Reserve fund. (1) As used in this section: (a) \"Reserve analysis\" means an analysis to determine: (i) the need for a reserve fund to accumulate reserve funds; and (ii) the appropriate amount of any reserve fund. (b) \"Reserve fund line item\" means the line item in an association's annual budget that identifies the amount to be placed into a reserve fund. (c) \"Reserve f",
+                        "last_change_check": "2026-09-26T18:28:17-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:20-07:00",
+            "link_checked_at": "2026-09-26T18:28:17-07:00",
             "link_content_hash": "f2786c21edcc57ea5818b41a093029b57701d552fd6d06fe547b04d8fef248a4",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:18-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 57-8a-228, Community Association Act \u2014 Organization of an association -- Governing document hierarchy -- Reorganization",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "d8ffb3beed01817f6c22776bb4512744c1bed72a925fa0c36323555b9adaa663",
             "notes": "This section provides that, if permitted, required, or acknowledged by the declaration, the board may organize an association as a nonprofit corporation under Title 16, Chapter 6a (Utah Revised Nonprofit Corporation Act), or as any other entity organized under other law, thereby governing the permissible legal entity classifications for community associations under the Utah Community Association Act. Full statutory text confirmed via a secondary legal-reference source (counselourhoa.com) reproducing the codified language, and the official le.utah.gov page for this section number was located, though its rendered search snippet only showed site navigation rather than the substantive text.",
@@ -273,8 +361,10 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-228 Organization of an association -- Governing document hierarchy -- Reorganization. (1) As used in this section, \"organizational documents\" means the documents related to the formation or operation of a nonprofit corporation or other legal entity formed by the board or the declarant. (2) If permitted, required, or acknowledged by the declaration, the board may organize an association as: ("
-                    }
+                        "excerpt_opening": "57-8a-228 Organization of an association -- Governing document hierarchy -- Reorganization. (1) As used in this section, \"organizational documents\" means the documents related to the formation or operation of a nonprofit corporation or other legal entity formed by the board or the declarant. (2) If permitted, required, or acknowledged by the declaration, the board may organize an association as: (",
+                        "last_change_check": "2026-09-26T18:28:18-07:00"
+                    },
+                    "candidates": []
                 },
                 "corp_structure/governing_hierarchy": {
                     "confidence": 0.92,
@@ -299,22 +389,50 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-228 Organization of an association -- Governing document hierarchy -- Reorganization. (1) As used in this section, \"organizational documents\" means the documents related to the formation or operation of a nonprofit corporation or other legal entity formed by the board or the declarant. (2) If permitted, required, or acknowledged by the declaration, the board may organize an association as: ("
-                    }
+                        "excerpt_opening": "57-8a-228 Organization of an association -- Governing document hierarchy -- Reorganization. (1) As used in this section, \"organizational documents\" means the documents related to the formation or operation of a nonprofit corporation or other legal entity formed by the board or the declarant. (2) If permitted, required, or acknowledged by the declaration, the board may organize an association as: (",
+                        "last_change_check": "2026-09-26T18:28:18-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:20-07:00",
+            "link_checked_at": "2026-09-26T18:28:18-07:00",
             "link_content_hash": "d8ffb3beed01817f6c22776bb4512744c1bed72a925fa0c36323555b9adaa663",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:18-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:28:49-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 57-8a-208 (Fines)",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "3a23bb4bdb0079cd0c82c770aec3d7f847e4c440839d69fd9d6d5371e0dfca9b",
             "notes": "Utah's Community Association Act (Title 57, Chapter 8a, Part 2) does not consolidate the 'quasi-governmental' duties (notice/hearing, uniform fine enforcement, rulemaking, open meetings, records access, sign restrictions, sanction procedures) into one section as some states' UCIOA-style 'powers of association' provisions do. Instead these duties are spread across several sections: \u00a7 57-8a-208 (Fines) governs the notice, cure period, informal hearing, and appeal procedure for sanctions; \u00a7 57-8a-218 (Equal treatment by rules required) requires rules to treat similarly situated owners similarly (the uniform-enforcement element); \u00a7 57-8a-217 governs rule adoption/amendment; \u00a7 57-8a-226 requires board meetings open to lot owners; \u00a7 57-8a-227 requires records be available for examination. Section 208 was selected as the single most directly applicable provision because it is the core enforcement/due-process section most sources point to for notice-and-opportunity-to-be-heard and fine procedures, but it only partially covers the full multi-part topic description (it does not itself address open meetings, records access, or sign restrictions).",
@@ -349,22 +467,46 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-208 Fines. (1) A board may assess a fine against a lot owner for a violation of the association's governing documents in accordance with the provisions of this section. (2) (a) Before assessing a fine under Subsection (1), the board shall give the lot owner a written warning that: (i) describes the violation; (ii) states the rule or provision of the association's governing documents that the"
-                    }
+                        "excerpt_opening": "57-8a-208 Fines. (1) A board may assess a fine against a lot owner for a violation of the association's governing documents in accordance with the provisions of this section. (2) (a) Before assessing a fine under Subsection (1), the board shall give the lot owner a written warning that: (i) describes the violation; (ii) states the rule or provision of the association's governing documents that the",
+                        "last_change_check": "2026-09-26T18:28:18-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:21-07:00",
+            "link_checked_at": "2026-09-26T18:28:18-07:00",
             "link_content_hash": "3a23bb4bdb0079cd0c82c770aec3d7f847e4c440839d69fd9d6d5371e0dfca9b",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:19-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 57-8a-227 (Records -- Availability for examination)",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8A/C57-8a-S227_2026050620260506.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "784b00bc940cf7e030aa1c71a9922164c73a9da5021f52ee518ccbbec9ce9035",
             "notes": "This is the currently effective version (effective 5/6/2026) of Utah's Community Association Act records/disclosure statute. It requires associations to keep and make available to lot owners copies of governing documents, most recent approved minutes, most recent annual budget and financial statement, most recent reserve analysis, certificates of insurance, board meeting minutes for the previous three years, and profit/loss statements and balance sheets for the previous three fiscal years. It also sets response deadlines (documents must be provided within two weeks of a request per companion subsection (3)) and penalties for noncompliance ($25/day beginning the 11th business day). This is the most directly applicable general-disclosure provision in Utah's Community Association Act; a separate parallel provision, \u00a7 57-8-17, governs condominiums under the Condominium Ownership Act. Annual budget presentation is separately addressed in \u00a7 57-8a-215, and reserve study specifics in \u00a7 57-8a-211, but \u00a7 57-8a-227 is the central 'required disclosures' section covering annual/on-request member disclosures.",
@@ -399,8 +541,10 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3999,
-                        "excerpt_opening": "57-8a-227 Records -- Availability for examination. (1) (a) Subject to Subsection (1)(b) and regardless of whether the association is incorporated under Title 16, Chapter 6a, Utah Revised Nonprofit Corporation Act, an association shall keep and make available to lot owners: (i) each record identified in Subsections 16-6a-1601(1) through (5), in the manner described in Sections 16-6a-1601, 16-6a-160"
-                    }
+                        "excerpt_opening": "57-8a-227 Records -- Availability for examination. (1) (a) Subject to Subsection (1)(b) and regardless of whether the association is incorporated under Title 16, Chapter 6a, Utah Revised Nonprofit Corporation Act, an association shall keep and make available to lot owners: (i) each record identified in Subsections 16-6a-1601(1) through (5), in the manner described in Sections 16-6a-1601, 16-6a-160",
+                        "last_change_check": "2026-09-26T18:28:19-07:00"
+                    },
+                    "candidates": []
                 },
                 "meetings/minutes_requirement": {
                     "confidence": 0.9,
@@ -424,22 +568,50 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3999,
-                        "excerpt_opening": "57-8a-227 Records -- Availability for examination. (1) (a) Subject to Subsection (1)(b) and regardless of whether the association is incorporated under Title 16, Chapter 6a, Utah Revised Nonprofit Corporation Act, an association shall keep and make available to lot owners: (i) each record identified in Subsections 16-6a-1601(1) through (5), in the manner described in Sections 16-6a-1601, 16-6a-160"
-                    }
+                        "excerpt_opening": "57-8a-227 Records -- Availability for examination. (1) (a) Subject to Subsection (1)(b) and regardless of whether the association is incorporated under Title 16, Chapter 6a, Utah Revised Nonprofit Corporation Act, an association shall keep and make available to lot owners: (i) each record identified in Subsections 16-6a-1601(1) through (5), in the manner described in Sections 16-6a-1601, 16-6a-160",
+                        "last_change_check": "2026-09-26T18:28:19-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:22-07:00",
+            "link_checked_at": "2026-09-26T18:28:19-07:00",
             "link_content_hash": "784b00bc940cf7e030aa1c71a9922164c73a9da5021f52ee518ccbbec9ce9035",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8A/C57-8a-S227_2026050620260506.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:19-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:28:53-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 16-6a-709 (Action by written ballot)",
             "url": "https://le.utah.gov/xcode/Title16/Chapter6a/C16-6a-S709_1800010118000101.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "68a2b490a5c670855974b243e2aae684b1d1de92b5b8c84451e207ae00d4f454",
             "notes": "Utah's Community Association Act (Title 57, Ch. 8a) does not itself contain secret-ballot, double-envelope, or mail-ballot rules for HOA elections. Instead, voting/ballot procedure for Utah nonprofit-corporation HOAs is governed by the Utah Revised Nonprofit Corporation Act. Section 16-6a-709 ('Action by written ballot') sets out requirements for taking member action by written ballot without a meeting, including mailed-notice/ballot timing rules (e.g., minimum days before the ballot return deadline depending on mailing method), and related provisions on solicitation materials. However, this section does not impose a secrecy requirement or a double-envelope (identity-concealment) mailing procedure for ballots \u2014 the Utah Department of Commerce's HOA guidance confirms that ballots/voting for both condo and non-condo associations are governed by this Nonprofit Act (and by the association's own bylaws) rather than by a dedicated HOA ballot-secrecy statute. No Utah statute found requiring a secret ballot or double-envelope mail-ballot procedure specifically for HOA elections; \u00a7 16-6a-709 is the closest and most directly applicable provision addressing ballot/voting-by-mail mechanics, but it only partially covers the topic (notice/timing, not secrecy or envelope procedure).",
@@ -473,22 +645,46 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3199,
-                        "excerpt_opening": "16-6a-709 Action by written ballot. (1) Unless otherwise provided by the bylaws, any action that may be taken at any annual, regular, or special meeting of members may be taken without a meeting if the nonprofit corporation delivers a written ballot to every member entitled to vote on the matter. (2) A written ballot described in Subsection (1) shall: (a) set forth each proposed action; and (b) pr"
-                    }
+                        "excerpt_opening": "16-6a-709 Action by written ballot. (1) Unless otherwise provided by the bylaws, any action that may be taken at any annual, regular, or special meeting of members may be taken without a meeting if the nonprofit corporation delivers a written ballot to every member entitled to vote on the matter. (2) A written ballot described in Subsection (1) shall: (a) set forth each proposed action; and (b) pr",
+                        "last_change_check": "2026-09-26T18:28:19-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:22-07:00",
+            "link_checked_at": "2026-09-26T18:28:19-07:00",
             "link_content_hash": "68a2b490a5c670855974b243e2aae684b1d1de92b5b8c84451e207ae00d4f454",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title16/Chapter6a/C16-6a-S709_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:20-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 57-8a-501",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "cbaff7c25860c1c390d28fe6d8f87c0086276f762d9eb31d971ffc1d3594b776",
             "notes": "This section of the Utah Community Association Act sets the baseline director eligibility requirements \u2014 a director shall be 'a natural person; and 18 years old or older,' and permits bylaws to add other qualifications. It also expressly allows an association to disqualify a candidate/director who 'has been convicted of a felony' or 'is a sex offender,' addressing candidate disqualification. It further clarifies that a director need not be a state resident or a unit owner unless the bylaws require it, addressing co-owner/residency-type eligibility questions.",
@@ -521,22 +717,46 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-501 Board. (1) A director shall be: (a) a natural person; and (b) 18 years old or older. (2) An association's bylaws may prescribe other qualifications for directors in addition to the requirements described in Subsection (1). (3) Without limiting the qualifications an association prescribes under Subsection (2), an association may, through governing documents or the board's internal procedu"
-                    }
+                        "excerpt_opening": "57-8a-501 Board. (1) A director shall be: (a) a natural person; and (b) 18 years old or older. (2) An association's bylaws may prescribe other qualifications for directors in addition to the requirements described in Subsection (1). (3) Without limiting the qualifications an association prescribes under Subsection (2), an association may, through governing documents or the board's internal procedu",
+                        "last_change_check": "2026-09-26T18:28:20-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:23-07:00",
+            "link_checked_at": "2026-09-26T18:28:20-07:00",
             "link_content_hash": "cbaff7c25860c1c390d28fe6d8f87c0086276f762d9eb31d971ffc1d3594b776",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:20-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 16-6a-714 (Quorum and voting requirements for voting groups)",
             "url": "https://le.utah.gov/xcode/Title16/Chapter6a/C16-6a-S714_1800010118000101.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "368d995f2f86bbf642b87a976f0c1ab7f93c6324ba2f0f12f6ec1e3948d2a449",
             "notes": "Utah HOAs are organized as nonprofit corporations, and quorum for member meetings/votes is governed by the Utah Revised Nonprofit Corporation Act (Title 16-6a), not a dedicated HOA statute. Section 16-6a-714 provides that members entitled to vote as a voting group may take action at a meeting only if a quorum exists, and expressly states the election of directors is governed separately by Section 16-6a-717 (Voting for directors -- Cumulative voting), which addresses the plurality-vote standard for director elections rather than quorum itself. Thus 16-6a-714 is the operative general quorum provision applicable to owner votes (including the vote to elect directors), but the specific director-election voting mechanics are in 16-6a-717; marked 'partial' because no single section covers both quorum and the director-election vote standard together, and Utah's Community Association Act (Title 57-8a) does not itself set a quorum threshold, deferring to the Nonprofit Corporation Act and the association's bylaws.",
@@ -570,22 +790,46 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 1379,
-                        "excerpt_opening": "16-6a-714 Quorum and voting requirements for voting groups. (1) (a) Members entitled to vote as a separate voting group may take action on a matter at a meeting only if a quorum of those members exists with respect to that matter. (b) Unless otherwise provided in this chapter or in accordance with Section 16-6a-716, at a meeting of the voting group, the members of the voting group that are represe"
-                    }
+                        "excerpt_opening": "16-6a-714 Quorum and voting requirements for voting groups. (1) (a) Members entitled to vote as a separate voting group may take action on a matter at a meeting only if a quorum of those members exists with respect to that matter. (b) Unless otherwise provided in this chapter or in accordance with Section 16-6a-716, at a meeting of the voting group, the members of the voting group that are represe",
+                        "last_change_check": "2026-09-26T18:28:20-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:24-07:00",
+            "link_checked_at": "2026-09-26T18:28:20-07:00",
             "link_content_hash": "368d995f2f86bbf642b87a976f0c1ab7f93c6324ba2f0f12f6ec1e3948d2a449",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title16/Chapter6a/C16-6a-S714_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:21-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 57-8a-214",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "8eaa3ffa47a22b312fbe8482f23588123deb98ea2a8965e6a40cd3783c3aba0a",
             "notes": "Utah's Community Association Act does not prescribe a detailed election notice/preparation timeline (no statutory 'first notice'/'second notice' of election, nomination period, or ballot-receipt-deadline scheme, unlike some other states). The only closely related statute is \u00a7 57-8a-214 (Fair and reasonable notice), which sets a general standard for notice (incorporating Title 16, Chapter 6a, the Utah Revised Nonprofit Corporation Act's notice methods as satisfying 'fair and reasonable notice') but does not itself specify election-specific timelines. A specialist Utah HOA-law commentary source states there are very few statutes governing how HOA elections are conducted, and that association governing documents are the primary source for election procedures. Because no single section directly and specifically governs an election notice/preparation timeline, \u00a7 57-8a-214 is reported as the closest applicable provision, but it only partially addresses the topic.",
@@ -620,22 +864,46 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-214 Fair and reasonable notice. (1) Notice that an association provides by a method allowed under Title 16, Chapter 6a, Utah Revised Nonprofit Corporation Act, constitutes fair and reasonable notice, regardless of whether or not the association is a nonprofit corporation. (2) Notice that an association provides by a method not referred to in Subsection (1) constitutes fair and reasonable not"
-                    }
+                        "excerpt_opening": "57-8a-214 Fair and reasonable notice. (1) Notice that an association provides by a method allowed under Title 16, Chapter 6a, Utah Revised Nonprofit Corporation Act, constitutes fair and reasonable notice, regardless of whether or not the association is a nonprofit corporation. (2) Notice that an association provides by a method not referred to in Subsection (1) constitutes fair and reasonable not",
+                        "last_change_check": "2026-09-26T18:28:21-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:24-07:00",
+            "link_checked_at": "2026-09-26T18:28:21-07:00",
             "link_content_hash": "8eaa3ffa47a22b312fbe8482f23588123deb98ea2a8965e6a40cd3783c3aba0a",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:21-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 57-8a-208",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8A/C57-8a-S208_2015051220150512.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "df8c0506e193138a24bddd3cac88ad2c5c0b7e325a800f274a7daa798c08c12c",
             "notes": "Utah Code 57-8a-208 governs fines imposed by community associations. Before assessing a fine, the board must give the lot owner a written warning stating the violation, the rule violated, and (for continuing violations) at least 48 hours to cure. After a fine is assessed, the lot owner may request an informal hearing within 30 days, at which the board must provide a reasonable opportunity to present the owner's position and allow participation by electronic communication; a civil action may be filed within 180 days of the final decision. Note that under this statute the hearing occurs after the fine is imposed (a post-deprivation hearing), rather than before, which differs from a strict pre-imposition notice-and-hearing model, hence 'partial' rather than full alignment with the topic description.",
@@ -669,22 +937,46 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3968,
-                        "excerpt_opening": "57-8a-208 Fines. (1) A board may assess a fine against a lot owner for a violation of the association's governing documents in accordance with the provisions of this section. (2) (a) Before assessing a fine under Subsection (1), the board shall give the lot owner a written warning that: (i) describes the violation; (ii) states the rule or provision of the association's governing documents that the"
-                    }
+                        "excerpt_opening": "57-8a-208 Fines. (1) A board may assess a fine against a lot owner for a violation of the association's governing documents in accordance with the provisions of this section. (2) (a) Before assessing a fine under Subsection (1), the board shall give the lot owner a written warning that: (i) describes the violation; (ii) states the rule or provision of the association's governing documents that the",
+                        "last_change_check": "2026-09-26T18:28:21-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:25-07:00",
+            "link_checked_at": "2026-09-26T18:28:21-07:00",
             "link_content_hash": "df8c0506e193138a24bddd3cac88ad2c5c0b7e325a800f274a7daa798c08c12c",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8A/C57-8a-S208_2015051220150512.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:22-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 16-6a-822",
             "url": "https://le.utah.gov/xcode/Title16/Chapter6A/C16-6a-P8_1800010118000101.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "2015057ee778bd6d64fa15b1e11d4ee5040aa06d55f7e050102fed75ce0034d8",
             "notes": "Most Utah HOAs are organized as nonprofit corporations under the Utah Revised Nonprofit Corporation Act (Title 16, Ch. 6a), and the Community Association Act (Title 57, Ch. 8a) incorporates this director-conduct standard for board members. Section 16-6a-822 codifies the core business-judgment protections: directors/officers must act in good faith, with the care an ordinarily prudent person would exercise, and in a manner reasonably believed to be in the corporation's best interests. It also sets the outer limit on that protection: a director/officer is not liable for actions taken unless the breach constitutes willful misconduct, intentional infliction of harm, or gross negligence. Secondary sources (Counsel Our HOA) confirm this section is cited as the source of a Community Association board member's 'duty to exercise business judgment on behalf of the association and the owners.' A related section, 16-6a-823 (Limitation of liability of directors), may also be relevant but 822 is the primary standard-of-conduct/business-judgment provision.",
@@ -719,8 +1011,10 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "16-6a-822 General standards of conduct for directors and officers. (1) (a) A director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, in accordance with Subsection (2). (b) An officer with discretionary authority shall discharge the officer's duties under that authority in accordance with Subsection (2). (2) A director o"
-                    }
+                        "excerpt_opening": "16-6a-822 General standards of conduct for directors and officers. (1) (a) A director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, in accordance with Subsection (2). (b) An officer with discretionary authority shall discharge the officer's duties under that authority in accordance with Subsection (2). (2) A director o",
+                        "last_change_check": "2026-09-26T18:28:22-07:00"
+                    },
+                    "candidates": []
                 },
                 "fiduciary/due_diligence": {
                     "confidence": 0.9,
@@ -744,8 +1038,10 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "16-6a-822 General standards of conduct for directors and officers. (1) (a) A director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, in accordance with Subsection (2). (b) An officer with discretionary authority shall discharge the officer's duties under that authority in accordance with Subsection (2). (2) A director o"
-                    }
+                        "excerpt_opening": "16-6a-822 General standards of conduct for directors and officers. (1) (a) A director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, in accordance with Subsection (2). (b) An officer with discretionary authority shall discharge the officer's duties under that authority in accordance with Subsection (2). (2) A director o",
+                        "last_change_check": "2026-09-26T18:28:22-07:00"
+                    },
+                    "candidates": []
                 },
                 "fiduciary/standard_of_care": {
                     "confidence": 0.85,
@@ -769,22 +1065,50 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "16-6a-822 General standards of conduct for directors and officers. (1) (a) A director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, in accordance with Subsection (2). (b) An officer with discretionary authority shall discharge the officer's duties under that authority in accordance with Subsection (2). (2) A director o"
-                    }
+                        "excerpt_opening": "16-6a-822 General standards of conduct for directors and officers. (1) (a) A director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, in accordance with Subsection (2). (b) An officer with discretionary authority shall discharge the officer's duties under that authority in accordance with Subsection (2). (2) A director o",
+                        "last_change_check": "2026-09-26T18:28:22-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:25-07:00",
+            "link_checked_at": "2026-09-26T18:28:22-07:00",
             "link_content_hash": "2015057ee778bd6d64fa15b1e11d4ee5040aa06d55f7e050102fed75ce0034d8",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title16/Chapter6A/C16-6a-P8_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:22-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:29:00-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 16-6a-823 (Limitation of liability of directors)",
             "url": "https://le.utah.gov/xcode/Title16/Chapter6A/C16-6a-S823_1800010118000101.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "1fe05dfbc0fdb57af1b11c3b764dba95ca0a23c9ea7e95db1086788aebdbdd6b",
             "notes": "Utah HOAs incorporated as nonprofit corporations are governed by the Utah Revised Nonprofit Corporation Act (Title 16, Chapter 6a). Section 16-6a-823 allows a nonprofit corporation (via articles, bylaws, or resolution) to eliminate or limit a director's personal liability for monetary damages for actions/omissions taken as a director, subject to statutory exceptions. The retrieved page confirms that such a provision may not eliminate liability for breach of the duty of loyalty, acts not in good faith, intentional misconduct, or a knowing violation of law, and cannot apply retroactively (le.utah.gov, C16-6a-S823 PDF). This section addresses the 'personal liability risk exposure' portion of the topic directly, but D&O insurance authority itself is separately codified at Utah Code \u00a7 16-6a-908 (Insurance), which was referenced in the Part 9 (Indemnification) table of contents but not independently retrieved with full text in this search. Because the task requires selecting the single most directly applicable section and 16-6a-823 is the core liability-limitation provision most closely tied to personal liability exposure for HOA directors/officers, it is reported as the primary source; it is marked 'partial' because it does not itself address D&O insurance procurement, which is covered in a separate section (16-6a-908) not fully verified here.",
@@ -818,22 +1142,46 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 1651,
-                        "excerpt_opening": "16-6a-823 Limitation of liability of directors. (1) (a) Except as provided in Subsection (1)(b), a nonprofit corporation may eliminate or limit the liability of a director to the nonprofit corporation or to its members for monetary damages for any action taken or any failure to take any action as a director, if: (i) so provided in: (A) the articles of incorporation; (B) the bylaws; or (C) a resolu"
-                    }
+                        "excerpt_opening": "16-6a-823 Limitation of liability of directors. (1) (a) Except as provided in Subsection (1)(b), a nonprofit corporation may eliminate or limit the liability of a director to the nonprofit corporation or to its members for monetary damages for any action taken or any failure to take any action as a director, if: (i) so provided in: (A) the articles of incorporation; (B) the bylaws; or (C) a resolu",
+                        "last_change_check": "2026-09-26T18:28:22-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:26-07:00",
+            "link_checked_at": "2026-09-26T18:28:22-07:00",
             "link_content_hash": "1fe05dfbc0fdb57af1b11c3b764dba95ca0a23c9ea7e95db1086788aebdbdd6b",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title16/Chapter6A/C16-6a-S823_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:23-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 57-8a-226(3)",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "0a3392bf103e04a6eeae92df8a1ae1e97e70d7650a6e4370facd310643613fd3",
             "notes": "Utah Community Association Act, Section 226(3): board meetings must be open to lot owners except that a board may close a meeting to (i) consult with an attorney for legal advice, (ii) discuss ongoing/potential litigation, mediation, arbitration, or administrative proceedings, (iii) discuss a personnel matter, (iv) discuss contract negotiations including review of a bid/proposal, (v) discuss a matter involving an individual where disclosure would cause undue embarrassment or violate privacy expectations, or (vi) discuss a delinquent assessment or fine. Matters discussed under the litigation-related closure (ii) are protected from civil discovery. The parallel condominium-specific provision is Utah Code \u00a7 57-8-57(3), which contains substantially identical executive-session language for condo associations.",
@@ -867,8 +1215,10 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-226 Board meetings -- Open board meetings. (1) Except for an action taken without a meeting in accordance with Section 16-6a-813, a board may take action only at a board meeting. (2) (a) At least 48 hours before a board meeting, the association shall give written notice of the board meeting via email to each lot owner who requests notice of a board meeting, unless: Page 30 Utah Code (i) noti"
-                    }
+                        "excerpt_opening": "57-8a-226 Board meetings -- Open board meetings. (1) Except for an action taken without a meeting in accordance with Section 16-6a-813, a board may take action only at a board meeting. (2) (a) At least 48 hours before a board meeting, the association shall give written notice of the board meeting via email to each lot owner who requests notice of a board meeting, unless: Page 30 Utah Code (i) noti",
+                        "last_change_check": "2026-09-26T18:28:23-07:00"
+                    },
+                    "candidates": []
                 },
                 "meetings/virtual_meetings": {
                     "confidence": 0.75,
@@ -893,22 +1243,50 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-226 Board meetings -- Open board meetings. (1) Except for an action taken without a meeting in accordance with Section 16-6a-813, a board may take action only at a board meeting. (2) (a) At least 48 hours before a board meeting, the association shall give written notice of the board meeting via email to each lot owner who requests notice of a board meeting, unless: Page 30 Utah Code (i) noti"
-                    }
+                        "excerpt_opening": "57-8a-226 Board meetings -- Open board meetings. (1) Except for an action taken without a meeting in accordance with Section 16-6a-813, a board may take action only at a board meeting. (2) (a) At least 48 hours before a board meeting, the association shall give written notice of the board meeting via email to each lot owner who requests notice of a board meeting, unless: Page 30 Utah Code (i) noti",
+                        "last_change_check": "2026-09-26T18:28:23-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:27-07:00",
+            "link_checked_at": "2026-09-26T18:28:23-07:00",
             "link_content_hash": "0a3392bf103e04a6eeae92df8a1ae1e97e70d7650a6e4370facd310643613fd3",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:23-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:29:05-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 57-8a-226(2)(a)-(b) \u2014 Board meetings -- Open board meetings",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8A/C57-8a-S226_2017050920170509.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "f0db04ae457c6780f4a2ce287ce6032c9468d13736bad083676066056fee993c",
             "notes": "This is the current codified version of Utah Code \u00a7 57-8a-226 (Effective 5/9/2017), part of the Utah Community Association Act, Title 57, Chapter 8a. Subsection (2)(a) requires that at least 48 hours before a board meeting, the association give written notice via email to each lot owner who requests notice of a board meeting, unless the meeting was already included in a previously provided meeting schedule, or unless it is an emergency meeting (in which case board members receive notice less than 48 hours before). Subsection (2)(b) specifies the notice must be delivered by email to the address the owner provides, and must state the time, date, and location of the meeting. This 2017-effective text was cross-verified against a 2022 Justia Utah Code reproduction and a current FindLaw reproduction, both showing identical substantive language, confirming this remains the current law. Note that the duty to give notice under this section is triggered only when a lot owner has requested notice; the statute does not impose a blanket duty to notice all owners of every board meeting absent such a request (except during periods of administrative control, where notice per subsections (1)-(5) is mandatory regardless).",
@@ -941,22 +1319,46 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-226 Board meetings -- Open board meetings. (1) Except for an action taken without a meeting in accordance with Section 16-6a-813, a board may take action only at a board meeting. (2) (a) At least 48 hours before a board meeting, the association shall give written notice of the board meeting via email to each lot owner who requests notice of a board meeting, unless: (i) notice of the board me"
-                    }
+                        "excerpt_opening": "57-8a-226 Board meetings -- Open board meetings. (1) Except for an action taken without a meeting in accordance with Section 16-6a-813, a board may take action only at a board meeting. (2) (a) At least 48 hours before a board meeting, the association shall give written notice of the board meeting via email to each lot owner who requests notice of a board meeting, unless: (i) notice of the board me",
+                        "last_change_check": "2026-09-26T18:28:23-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:28-07:00",
+            "link_checked_at": "2026-09-26T18:28:23-07:00",
             "link_content_hash": "f0db04ae457c6780f4a2ce287ce6032c9468d13736bad083676066056fee993c",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8A/C57-8a-S226_2017050920170509.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:24-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 57-8a-211",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8A/C57-8a-S211_2021050520210505.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "19a23f738ea12dfecf2622e6d13f7c9593cf086fb35b2ef7efac11fb36f4951f",
             "notes": "Utah's Community Association Act requires a board to cause a reserve analysis (reserve study) to be conducted no less frequently than every six years and reviewed/updated every three years, and that analysis must include an estimate of the total annual contribution necessary to fund replacement of components and a recommended reserve funding plan. However, the statute does not itself impose a required funding level or percentage that must actually be deposited into the reserve fund. Instead, funding decisions are left to the membership: each year lot owners must be given the opportunity at a meeting to vote on whether to fund the reserve fund at all and, if so, in what amount, meaning owners may lawfully vote to underfund or not fund reserves. A parallel provision, Utah Code \u00a7 57-8-7.5, applies specifically to condominium associations under the Condominium Ownership Act. Because Utah imposes a reserve-study/disclosure process but no mandatory minimum funding threshold or percentage, this section only partially matches a 'funding standard' topic that specifically concerns required funding levels.",
@@ -992,8 +1394,10 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3999,
-                        "excerpt_opening": "57-8a-211 Reserve analysis -- Reserve fund. (1) As used in this section: (a) \"Reserve analysis\" means an analysis to determine: (i) the need for a reserve fund to accumulate reserve funds; and (ii) the appropriate amount of any reserve fund. (b) \"Reserve fund line item\" means the line item in an association's annual budget that identifies the amount to be placed into a reserve fund. (c) \"Reserve f"
-                    }
+                        "excerpt_opening": "57-8a-211 Reserve analysis -- Reserve fund. (1) As used in this section: (a) \"Reserve analysis\" means an analysis to determine: (i) the need for a reserve fund to accumulate reserve funds; and (ii) the appropriate amount of any reserve fund. (b) \"Reserve fund line item\" means the line item in an association's annual budget that identifies the amount to be placed into a reserve fund. (c) \"Reserve f",
+                        "last_change_check": "2026-09-26T18:28:24-07:00"
+                    },
+                    "candidates": []
                 },
                 "reserves/study_requirement": {
                     "confidence": 0.9,
@@ -1017,22 +1421,50 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3999,
-                        "excerpt_opening": "57-8a-211 Reserve analysis -- Reserve fund. (1) As used in this section: (a) \"Reserve analysis\" means an analysis to determine: (i) the need for a reserve fund to accumulate reserve funds; and (ii) the appropriate amount of any reserve fund. (b) \"Reserve fund line item\" means the line item in an association's annual budget that identifies the amount to be placed into a reserve fund. (c) \"Reserve f"
-                    }
+                        "excerpt_opening": "57-8a-211 Reserve analysis -- Reserve fund. (1) As used in this section: (a) \"Reserve analysis\" means an analysis to determine: (i) the need for a reserve fund to accumulate reserve funds; and (ii) the appropriate amount of any reserve fund. (b) \"Reserve fund line item\" means the line item in an association's annual budget that identifies the amount to be placed into a reserve fund. (c) \"Reserve f",
+                        "last_change_check": "2026-09-26T18:28:24-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:28-07:00",
+            "link_checked_at": "2026-09-26T18:28:24-07:00",
             "link_content_hash": "19a23f738ea12dfecf2622e6d13f7c9593cf086fb35b2ef7efac11fb36f4951f",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8A/C57-8a-S211_2021050520210505.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:24-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:29:09-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Utah Code \u00a7 57-8a-217",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-20T14:21:39-07:00",
-            "last_change_check": "2026-09-20T14:21:39-07:00",
+            "last_verified": "2026-09-26T18:28:32-07:00",
+            "last_change_check": "2026-09-26T18:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "5af38b9f0420b352ec3127db2dc020ad4ad18781055dcdf6bc79653d1e2ce626",
             "notes": "Section 57-8a-217 of the Utah Community Association Act sets the procedure a board must follow to adopt, amend, modify, cancel, limit, create exceptions to, or expand association rules and design criteria: (a) delivering notice to lot owners at least 15 days before the board meets to consider the change, (b) providing an open forum for owners to be heard at that meeting, and (c) delivering a copy of the adopted change to all owners within 15 days after the meeting. The section also provides an owner veto/disapproval mechanism, allowing lot owners to petition for a special meeting to disapprove a board rule action within 60 days of the board's action, with the board's action stayed pending that meeting. The direct text of the statute could not be fully retrieved from the official le.utah.gov page in this session (page returned only a template), so the section's specific wording is corroborated via a PDF excerpt of Title 57 Chapter 8a and a secondary legal-practice source summarizing the statute; confidence reflects that secondary corroboration rather than a full read of the primary text.",
@@ -1065,29 +1497,125 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "57-8a-217 Association rules, including design criteria -- Requirements and limitations relating to board's action on rules and design criteria -- Vote of disapproval. (1) (a) Subject to Subsection (1)(b), a board may adopt, amend, modify, cancel, limit, create exceptions to, or expand the rules of the association. (b) A board's action under Subsection (1)(a) is subject to: (i) this section; (ii) a"
-                    }
+                        "excerpt_opening": "57-8a-217 Association rules, including design criteria -- Requirements and limitations relating to board's action on rules and design criteria -- Vote of disapproval. (1) (a) Subject to Subsection (1)(b), a board may adopt, amend, modify, cancel, limit, create exceptions to, or expand the rules of the association. (b) A board's action under Subsection (1)(a) is subject to: (i) this section; (ii) a",
+                        "last_change_check": "2026-09-26T18:28:24-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-20T14:21:28-07:00",
+            "link_checked_at": "2026-09-26T18:28:24-07:00",
             "link_content_hash": "5af38b9f0420b352ec3127db2dc020ad4ad18781055dcdf6bc79653d1e2ce626",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-26T18:28:25-07:00"
+                }
+            },
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Utah Code \u00a7 57-8a-109",
+            "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
+            "last_verified": "2026-09-26T18:28:39-07:00",
+            "last_change_check": "2026-09-26T18:28:39-07:00",
+            "last_verified_method": "",
+            "content_hash": "ca9e6942e829aea2238710ef0d07a636ec51bd39804f5b10c1a131765b8bbd2b",
+            "notes": "Narrowed on 2026-09-26 from: Utah Code \u00a7 57-8a-109 \u2014 Utah's Community Association Act (Title 57, Chapter 8a) governs HOAs formed under that act. Secondary legal sources (e.g., Counsel Our HOA's architectural-review summary) identify Utah Code \u00a7 57-8a-109 as the provision requiring that, when an association denies approval of a lot owner's architectural/design plans, it must give written notice specifying each governing document provision relied upon and the specific nonconforming aspect of the plan \u2014 the core 'appeal/denial-rights' protection for members in this context. I was unable to retrieve the full verbatim text of \u00a7 57-8a-109 directly from the Utah Legislature site in this session (the direct page returned only site-navigation boilerplate), so the specific procedural appeal mechanics (e.g., whether a further hearing before the board is separately codified) could not be independently confirmed from the statute's text itself. A separate, related provision (\u00a7 57-8a-227) concerns records availability, not architectural denials, and should not be confused with this topic despite appearing in some secondary sources' citations. Users should verify current text directly at the Utah Legislature's codified statutes site before relying on this for legal purposes, since the section has been amended in recent legislative sessions (e.g., 2025 HB 217).",
+            "topic_keys": [
+                "architectural/approval_authority"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-26T18:28:39-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:28:39-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "community_association",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:28:39-07:00",
+                        "verified_url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
+                        "content_hash": "ca9e6942e829aea2238710ef0d07a636ec51bd39804f5b10c1a131765b8bbd2b",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Utah Code \u00a7 57-8a-109",
+                        "sections_observed": [
+                            "57-8a-109"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "57-8a-109 Approval of plans. (1) As used in this section: (a) \"Fire-resistant material\" means a material designed and tested to resist ignition, slow the spread of fire, or withstand high temperatures, including: (i) Class A roofing; Page 7 Utah Code (ii) non-combustible siding; (iii) a fiber cement product; (iv) metal roofing; or (v) fire-rated gypsum board. (b) \"Lot plans\" means plans: (i) for t",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 57-8a-109 directly addresses the association's authority and limits regarding approval of lot plans (architectural approval), including fees and denial notice requirements."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:28:39-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
         }
     ],
     "topic_status": {
         "architectural/appeal_rights": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "",
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
             "citation_proposed": "Utah Code \u00a7 57-8a-109",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 2,
-            "checked_at": "2026-09-12T20:35:08-07:00",
-            "recheck_after": "2026-10-12T20:35:08-07:00",
+            "checked_at": "2026-09-26T18:28:39-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "architectural/approval_authority": {
@@ -1103,27 +1631,27 @@
             "attempts": 2
         },
         "architectural/decision_timeline": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "",
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
             "citation_proposed": "Utah Code \u00a7 57-8a-109 (Community Association Act, Part 1, General Provisions) \u2014 Approval of plans",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 2,
-            "checked_at": "2026-09-12T20:35:37-07:00",
-            "recheck_after": "2026-10-12T20:35:37-07:00",
+            "checked_at": "2026-09-26T18:28:39-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "assessments/general_and_notices": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "The section text on the page does not appear to address this topic: This section covers payment obligations and late fees for assessments, not the general purpose of assessments or notice requirements for levying them.",
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
             "citation_proposed": "Utah Code \u00a7 57-8a-201 (Payment of a common expense or assessment -- Late fees)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
-            "checked_at": "2026-09-17T21:03:00-07:00",
-            "recheck_after": "2026-10-17T21:03:00-07:00",
+            "checked_at": "2026-09-26T18:28:44-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "assessments/regular_assessment_procedures": {
@@ -1139,15 +1667,15 @@
             "attempts": 1
         },
         "assessments/special_assessment_procedures": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "The section text on the page does not appear to address this topic: 57-8a-201 covers general assessment payment obligations and late fees, not special assessment authority, process, limits, or member-vote triggers.",
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
             "citation_proposed": "Utah Code \u00a7 57-8a-201",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 2,
-            "checked_at": "2026-09-17T21:03:54-07:00",
-            "recheck_after": "2026-10-17T21:03:54-07:00",
+            "checked_at": "2026-09-26T18:28:44-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "corp_structure/entity_type": {
@@ -1498,5 +2026,9 @@
             "recheck_after": "2026-09-18T21:15:22-07:00",
             "attempts": 1
         }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-09-26T18:29:09-07:00",
+        "healthy": true
     }
 }

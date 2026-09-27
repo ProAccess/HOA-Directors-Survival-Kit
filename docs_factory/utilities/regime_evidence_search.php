@@ -67,7 +67,7 @@ function regimeEvidenceProposeWithAi($client, string $place, array $node, array 
     try {
         $result = $client->createMessageWithTools([['role' => 'user', 'content' => (string)$user]], $system, $calibrator->maxTokens($baseChars, 2.0, 1500, 4000), [$tool]);
     } catch (Throwable $e) {
-        return ['section' => '', 'url' => '', 'quote' => '', 'notes' => 'The AI request failed: ' . $e->getMessage(), 'input_tokens' => 0, 'output_tokens' => 0, 'search_requests' => 0];
+        return ['section' => '', 'url' => '', 'quote' => '', 'notes' => 'The AI request failed: ' . $e->getMessage(), 'ai_failed' => true, 'input_tokens' => 0, 'output_tokens' => 0, 'search_requests' => 0];
     }
     $calibrator->record($baseChars, $result, $startedAt, 1);
 
@@ -79,7 +79,7 @@ function regimeEvidenceProposeWithAi($client, string $place, array $node, array 
     $text = !empty($result['ok']) ? \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null) : '';
     $decoded = preg_match('/\{.*\}/s', (string)$text, $m) ? json_decode($m[0], true) : null;
     if (!is_array($decoded)) {
-        return ['section' => '', 'url' => '', 'quote' => '', 'notes' => empty($result['ok']) ? 'The AI request failed.' : 'The AI response could not be read.'] + $usage;
+        return ['section' => '', 'url' => '', 'quote' => '', 'notes' => empty($result['ok']) ? 'The AI request failed.' : 'The AI response could not be read.', 'ai_failed' => empty($result['ok'])] + $usage;
     }
     return [
         'section' => trim((string)($decoded['section'] ?? '')),
@@ -283,6 +283,11 @@ function regimeSearchMissingEvidence($client, string $jKey, bool $apply, ?callab
         }
 
         $found = !empty($verified['record']);
+        // A search that could not reach the AI has answered nothing; recording it would stop it being owed.
+        if (!$found && !empty($proposal['ai_failed'])) {
+            $out['log'][] = $label . ': the AI request failed, so nothing was recorded and it will be searched again next time.';
+            continue;
+        }
         $attempt = ['attempted_on' => date('c'), 'found' => $found, 'reason' => $found ? '' : (string)$verified['reason'], 'version' => REGIME_EVIDENCE_SEARCH_VERSION];
         $document['jurisdictions'][$jKey][$item['bucket']][$item['index']]['evidence_search'] = $attempt;
         if ($found) {

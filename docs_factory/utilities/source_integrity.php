@@ -757,8 +757,8 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
             static fn($e): bool => (int)($e['source_index'] ?? -1) === $sourceIndex
         );
         if (!$alreadyShown && count($bucket['examples']) < 5) {
-            $example = (string)($f['citation'] !== '' ? $f['citation'] : $f['url']);
-            if (!empty($f['acts'])) $example .= '  (' . implode(' and ', (array)$f['acts']) . ')';
+            $example = (string)($f['citation'] !== '' ? $f['citation'] : ($f['url'] !== '' ? $f['url'] : $f['topic_key']));
+            if (!empty($f['acts'])) $example .= $example === '' ? implode(' and ', (array)$f['acts']) : '  (' . implode(' and ', (array)$f['acts']) . ')';
             $bucket['examples'][] = [
                 'text' => $example,
                 'source_index' => (int)($f['source_index'] ?? -1),
@@ -789,6 +789,7 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
         'groups' => array_values(array_map($withSourceCount, $groups)),
         'deferred_groups' => array_values(array_map($withSourceCount, $deferredGroups)),
         'split_candidates' => sourceSplitCandidates($jKey, $layer),
+        'auto_repair_topics' => $canRepair ? sourceIntegrityAutoRepairTopics($jKey, $layer, $findings) : [],
     ];
 }
 
@@ -807,6 +808,45 @@ function sourceIntegritySeverityLabel(string $severity): string
 function sourceIntegrityRepairableCodes(): array
 {
     return ['uncodified_url', 'insecure_url', 'act_not_recorded', 'citation_unmatched', 'cited_section_not_in_code'];
+}
+
+/** Marks the subject's flagged sources as repair-searched, so an automatic repair never buys it twice. */
+function sourceIntegrityNoteRepairSearched(string $jKey, string $layer, string $topicKey): void
+{
+    $indexes = [];
+    foreach (sourceIntegrityFindings($jKey, $layer) as $f) {
+        if ((int)$f['source_index'] < 0 || !in_array((string)$f['code'], sourceIntegrityRepairableCodes(), true)) continue;
+        if (in_array($topicKey, array_filter(array_map('trim', explode(',', (string)$f['topic_key']))), true)) $indexes[(int)$f['source_index']] = true;
+    }
+    if (!$indexes) return;
+    $rules = loadRulesJson($jKey, $layer);
+    foreach (array_keys($indexes) as $i) {
+        if (!is_array($rules['sources'][$i] ?? null)) continue;
+        $checked = (array)($rules['sources'][$i]['repair_checked'] ?? []);
+        $checked['searched'][$topicKey] = date('c');
+        $rules['sources'][$i]['repair_checked'] = $checked;
+    }
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base !== '') @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+}
+
+/**
+ * Subjects with a repairable finding on a source never repair-searched for that subject: what an
+ * automatic repair may spend on. Anything already searched is left to a person's Repair button.
+ */
+function sourceIntegrityAutoRepairTopics(string $jKey, string $layer, ?array $findings = null): array
+{
+    $sources = (array)(loadRulesJson($jKey, $layer)['sources'] ?? []);
+    $topics = [];
+    foreach ($findings ?? sourceIntegrityFindings($jKey, $layer) as $f) {
+        $i = (int)($f['source_index'] ?? -1);
+        if ($i < 0 || !in_array((string)$f['code'], sourceIntegrityRepairableCodes(), true)) continue;
+        $searched = (array)($sources[$i]['repair_checked']['searched'] ?? []);
+        foreach (array_filter(array_map('trim', explode(',', (string)$f['topic_key']))) as $t) {
+            if (!isset($searched[$t])) $topics[$t] = true;
+        }
+    }
+    return array_keys($topics);
 }
 
 /**
@@ -903,6 +943,7 @@ function sourceIntegrityRepairTopic($client, string $jKey, string $layer, string
             'detail' => 'The search could not run (' . mb_strimwidth(implode('; ', array_unique($searchErrors)), 0, 200, '...') . '), so nothing was changed.',
         ];
     }
+    sourceIntegrityNoteRepairSearched($jKey, $layer, $topicKey);
 
     if (!$added) {
         $rejected = sourceIntegrityRejectUnrepairable($jKey, $layer, $topicKey);
@@ -1132,6 +1173,61 @@ function sourceIntegrityRebuildFailedAlternateLinks(string $jKey, string $layer)
     return ['fixed' => $fixed, 'unfixable' => $unfixable];
 }
 
+/**
+ * How settled a jurisdiction's sources are, for the Review Status table and the command-line
+ * survey (source_readiness_survey.php), so both report the same figures. Read-only and free.
+ * "searches" uses the same skip rules as the search and its preview, with neither option ticked.
+ *
+ * @return array{to_split:int,duplicates:int,to_tidy:int,actions:int,acts_confirmed:?bool,uncovered:int,searches:int,last_check:string,healthy:?bool}
+ */
+function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
+{
+    $rules = loadRulesJson($jKey, $layer);
+    $toSplit = count(sourceSplitCandidates($jKey, $layer));
+    $duplicates = 0;
+    foreach ((array)(sourceDuplicateConsolidationPlan($jKey, $layer)['duplicate_groups'] ?? []) as $group) {
+        $duplicates += max(0, count((array)($group['records'] ?? $group['indices'] ?? [])) - 1);
+    }
+    $actions = 0;
+    $findings = sourceIntegrityFindings($jKey, $layer);
+    foreach ($findings as $f) {
+        if (in_array((string)$f['severity'], ['blocking', 'review'], true)) $actions++;
+    }
+    $repairTopics = sourceIntegrityAutoRepairTopics($jKey, $layer, $findings);
+
+    $topics = array_column(sourceDiscoveryTopicDefinitions([]), 'topic_key');
+    $covered = [];
+    foreach ((array)($rules['sources'] ?? []) as $s) {
+        if (!is_array($s) || (string)($s['admission_status'] ?? '') === 'rejected') continue;
+        foreach ((array)($s['topic_keys'] ?? []) as $t) $covered[normalizeSourceTopicKey((string)$t)] = true;
+    }
+    $searches = 0;
+    $passes = discoveryRegimePasses($jKey);
+    foreach ($topics as $topicKey) {
+        if (!empty(sourceDiscoveryExistingRegistration($jKey, $layer, $topicKey)['registered_reliable'])) continue;
+        foreach ($passes as $regime) {
+            if (sourceDiscoverySettledAnswer($jKey, $layer, $topicKey, (string)($regime['key'] ?? '')) === null) $searches++;
+        }
+    }
+
+    $registry = loadRegimeRegistry()[$jKey] ?? null;
+    $last = (array)($rules['integrity_last_check'] ?? []);
+    $lastAny = jurisdictionLastHealthCheckAt($jKey, $layer, $rules);
+    return [
+        'to_split' => $toSplit,
+        'duplicates' => $duplicates,
+        'to_tidy' => $toSplit + $duplicates,
+        'actions' => $actions,
+        'acts_confirmed' => is_array($registry) ? !empty($registry['verified']) : null,
+        'uncovered' => count(array_diff($topics, array_keys($covered))),
+        'searches' => $searches,
+        // Upper bound: the free link rebuild and splitting run first and can clear some of these.
+        'repair_searches' => count($repairTopics) * max(1, count($passes)),
+        'last_check' => $lastAny !== '' ? $lastAny : (string)($last['checked_at'] ?? ''),
+        'healthy' => isset($last['healthy']) ? (bool)$last['healthy'] : null,
+    ];
+}
+
 if (PHP_SAPI !== 'cli' || !isset($argv[0]) || realpath($argv[0]) !== __FILE__) {
     return;
 }
@@ -1194,8 +1290,8 @@ foreach ($keys as $jKey) {
         printf("      %s\n", $first['detail']);
         printf("      What to do: %s\n", $first['repair']);
         foreach (array_slice($group, 0, 3) as $f) {
-            $label = $f['citation'] !== '' ? $f['citation'] : $f['url'];
-            if (!empty($f['acts'])) $label .= '  (' . implode(' and ', $f['acts']) . ')';
+            $label = $f['citation'] !== '' ? $f['citation'] : ($f['url'] !== '' ? $f['url'] : $f['topic_key']);
+            if (!empty($f['acts'])) $label .= $label === '' ? implode(' and ', $f['acts']) : '  (' . implode(' and ', $f['acts']) . ')';
             printf("      - %s\n", mb_strimwidth($label, 0, 88, '..'));
         }
         if (count($group) > 3) printf("      - ...and %d more\n", count($group) - 3);

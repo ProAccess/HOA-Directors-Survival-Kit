@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 North Carolina",
     "version": "0.3",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-24T22:49:54-07:00",
+    "last_verified": "2026-09-26T18:22:37-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-102, 47F-3-107.1, 47C-3-102",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html",
-            "last_verified": "2026-09-24T22:49:54-07:00",
-            "last_change_check": "2026-09-24T22:49:54-07:00",
+            "last_verified": "2026-09-26T18:19:27-07:00",
+            "last_change_check": "2026-09-26T18:19:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -21,7 +21,7 @@
                 "rules/amendment_procedures",
                 "rules/enforcement_consistency"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
@@ -46,9 +46,9 @@
                     "checked_at": "2026-09-24T17:31:29-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: N.C. Gen. Stat \u00a7 47F-3-102 (its own text does not address architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline, rules/amendment_procedures, rules/enforcement_consistency); N.C. Gen. Stat \u00a7 47F-3-107.1 (its own text does not address architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline, rules/amendment_procedures, rules/enforcement_consistency); N.C. Gen. Stat \u00a7 47C-3-102 (its own text does not address architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline, rules/amendment_procedures, rules/enforcement_consistency). No cited section addresses architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline, rules/amendment_procedures, rules/enforcement_consistency, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:19:58-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -60,13 +60,20 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:19:58-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": true
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-115, 47F-3-116, 47C-3-115",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-115.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-116.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-115.html",
-            "last_verified": "2026-09-24T22:49:54-07:00",
-            "last_change_check": "2026-09-24T22:49:54-07:00",
+            "last_verified": "2026-09-26T18:19:27-07:00",
+            "last_change_check": "2026-09-26T18:19:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -75,7 +82,7 @@
                 "assessments/regular_assessment_procedures",
                 "assessments/special_assessment_procedures"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
@@ -100,9 +107,9 @@
                     "checked_at": "2026-09-24T17:31:30-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: N.C. Gen. Stat \u00a7 47C-3-115; N.C. Gen. Stat \u00a7 47F-3-115. Not carried over: N.C. Gen. Stat \u00a7 47F-3-116 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures). No cited section addresses assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:20:17-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -114,13 +121,20 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:20:17-07:00",
+                "outcome": "split",
+                "had_builder": true
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-103, 47C-3-103",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
-            "last_verified": "2026-09-24T22:49:54-07:00",
-            "last_change_check": "2026-09-24T22:49:54-07:00",
+            "last_verified": "2026-09-26T18:19:27-07:00",
+            "last_change_check": "2026-09-26T18:19:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -129,7 +143,7 @@
                 "corp_structure/governing_hierarchy",
                 "corp_structure/quasi_government"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
@@ -149,9 +163,9 @@
                     "checked_at": "2026-09-24T17:31:31-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: N.C. Gen. Stat \u00a7 47F-3-103 (its own text does not address corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government); N.C. Gen. Stat \u00a7 47C-3-103 (its own text does not address corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government). No cited section addresses corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:20:29-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -163,13 +177,20 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:20:29-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": true
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-118, 47C-3-118, 47C-4-109",
             "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-118.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-4-109.html",
-            "last_verified": "2026-09-24T22:49:54-07:00",
-            "last_change_check": "2026-09-24T22:49:54-07:00",
+            "last_verified": "2026-09-26T18:19:27-07:00",
+            "last_change_check": "2026-09-26T18:19:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -177,7 +198,7 @@
                 "disclosures/general_disclosures",
                 "disclosures/resale_disclosure"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
@@ -207,9 +228,9 @@
                     "checked_at": "2026-09-24T17:31:33-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 3 source(s), each kept only for the subjects its own text addresses: N.C. Gen. Stat \u00a7 47F-3-118; N.C. Gen. Stat \u00a7 47C-3-118; N.C. Gen. Stat \u00a7 47C-4-109.",
+            "admission_rejected_at": "2026-09-26T18:20:42-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -221,13 +242,20 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:20:42-07:00",
+                "outcome": "split",
+                "had_builder": true
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-108, 47F-3-110, 47C-3-108, 47C-3-110",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-110.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-108.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-110.html",
-            "last_verified": "2026-09-24T22:49:54-07:00",
-            "last_change_check": "2026-09-24T22:49:54-07:00",
+            "last_verified": "2026-09-26T18:19:27-07:00",
+            "last_change_check": "2026-09-26T18:19:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -238,7 +266,7 @@
                 "election/quorum",
                 "election/timeline"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
@@ -268,9 +296,9 @@
                     "checked_at": "2026-09-24T17:31:35-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: N.C. Gen. Stat \u00a7 47F-3-108 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline); N.C. Gen. Stat \u00a7 47F-3-110 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline); N.C. Gen. Stat \u00a7 47C-3-108 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline); N.C. Gen. Stat \u00a7 47C-3-110 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline). No cited section addresses election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:21:19-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -282,13 +310,20 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:21:19-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": true
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-107.1, 47C-3-102",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html",
-            "last_verified": "2026-09-24T22:49:54-07:00",
-            "last_change_check": "2026-09-24T22:49:54-07:00",
+            "last_verified": "2026-09-26T18:19:27-07:00",
+            "last_change_check": "2026-09-26T18:19:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -298,7 +333,7 @@
                 "enforcement/fine_schedule",
                 "enforcement/idrs"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
@@ -318,9 +353,9 @@
                     "checked_at": "2026-09-24T17:31:36-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: N.C. Gen. Stat \u00a7 47F-3-107.1; N.C. Gen. Stat \u00a7 47C-3-102. No cited section addresses enforcement/adrs, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:21:36-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -332,13 +367,20 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:21:36-07:00",
+                "outcome": "split",
+                "had_builder": true
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-103, 47F-3-118, 47C-3-103",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
-            "last_verified": "2026-09-24T22:49:54-07:00",
-            "last_change_check": "2026-09-24T22:49:54-07:00",
+            "last_verified": "2026-09-26T18:19:27-07:00",
+            "last_change_check": "2026-09-26T18:19:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -349,7 +391,7 @@
                 "fiduciary/liability_exposure",
                 "fiduciary/standard_of_care"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
@@ -374,9 +416,9 @@
                     "checked_at": "2026-09-24T17:31:36-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: N.C. Gen. Stat \u00a7 47F-3-103; N.C. Gen. Stat \u00a7 47C-3-103. Not carried over: N.C. Gen. Stat \u00a7 47F-3-118 (its own text does not address fiduciary/business_judgment, fiduciary/due_diligence, fiduciary/duty_of_loyalty, fiduciary/liability_exposure, fiduciary/standard_of_care).",
+            "admission_rejected_at": "2026-09-26T18:22:09-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -388,13 +430,20 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:22:09-07:00",
+                "outcome": "split",
+                "had_builder": true
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-108, 47F-3-109, 47C-3-108",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-109.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-108.html",
-            "last_verified": "2026-09-24T22:49:54-07:00",
-            "last_change_check": "2026-09-24T22:49:54-07:00",
+            "last_verified": "2026-09-26T18:19:27-07:00",
+            "last_change_check": "2026-09-26T18:19:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -405,7 +454,7 @@
                 "meetings/notice_requirement",
                 "meetings/virtual_meetings"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
@@ -430,9 +479,9 @@
                     "checked_at": "2026-09-24T17:31:36-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: N.C. Gen. Stat \u00a7 47F-3-108; N.C. Gen. Stat \u00a7 47C-3-108. Not carried over: N.C. Gen. Stat \u00a7 47F-3-109 (its own text does not address meetings/executive_session, meetings/member_participation, meetings/minutes_requirement, meetings/notice_requirement, meetings/virtual_meetings). No cited section addresses meetings/executive_session, meetings/minutes_requirement, meetings/virtual_meetings, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:22:37-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -444,13 +493,20 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:22:37-07:00",
+                "outcome": "split",
+                "had_builder": true
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-114, 47F-3-118, 47C-3-114",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-114.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-114.html",
-            "last_verified": "2026-09-24T22:49:54-07:00",
-            "last_change_check": "2026-09-24T22:49:54-07:00",
+            "last_verified": "2026-09-26T18:19:27-07:00",
+            "last_change_check": "2026-09-26T18:19:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -459,7 +515,7 @@
                 "reserves/funding_standard",
                 "reserves/study_requirement"
             ],
-            "admission_status": "",
+            "admission_status": "rejected",
             "discovery_confidence": null,
             "discovered_at": "",
             "topic_discovery": [],
@@ -484,6 +540,109 @@
                     "checked_at": "2026-09-24T17:31:37-07:00"
                 }
             },
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: N.C. Gen. Stat \u00a7 47F-3-114 (its own text does not address reserves/disclosures, reserves/funding_standard, reserves/study_requirement); N.C. Gen. Stat \u00a7 47F-3-118 (its own text does not address reserves/disclosures, reserves/funding_standard, reserves/study_requirement); N.C. Gen. Stat \u00a7 47C-3-114 (its own text does not address reserves/disclosures, reserves/funding_standard, reserves/study_requirement). No cited section addresses reserves/disclosures, reserves/funding_standard, reserves/study_requirement, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-26T18:22:55-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:22:55-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": true
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat \u00a7 47C-3-115",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-115.html",
+            "last_verified": "2026-09-26T18:20:17-07:00",
+            "last_change_check": "2026-09-26T18:20:17-07:00",
+            "last_verified_method": "",
+            "content_hash": "92625ca94be162caf47860fae48714e1ef1da3cfda8d03a0f33c64912e093d93",
+            "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-115, 47F-3-116, 47C-3-115 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:20:17-07:00",
+            "topic_discovery": {
+                "assessments/general_and_notices": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:20:17-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:20:17-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-115.html",
+                        "content_hash": "92625ca94be162caf47860fae48714e1ef1da3cfda8d03a0f33c64912e093d93",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47C-3-115",
+                        "sections_observed": [
+                            "47C-3-115"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1913,
+                        "excerpt_opening": "\u00a7 47C-3-115. Assessments for common expense. (a) Until the association makes a common expense assessment, the declarant shall pay all the common expenses. After any assessment has been made by the association, assessments thereafter must be made at least annually by the association. (b) Except for assessments under subsections (c), (d), and (e), all common expenses must be assessed against all the",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section addresses assessments for common expenses, including how they are calculated and levied, which falls under the general topic of assessments purpose and requirements."
+                    },
+                    "candidates": []
+                },
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:20:17-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:20:17-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-115.html",
+                        "content_hash": "92625ca94be162caf47860fae48714e1ef1da3cfda8d03a0f33c64912e093d93",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47C-3-115",
+                        "sections_observed": [
+                            "47C-3-115"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1913,
+                        "excerpt_opening": "\u00a7 47C-3-115. Assessments for common expense. (a) Until the association makes a common expense assessment, the declarant shall pay all the common expenses. After any assessment has been made by the association, assessments thereafter must be made at least annually by the association. (b) Except for assessments under subsections (c), (d), and (e), all common expenses must be assessed against all the",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section covers the authority and process for regular common expense assessments, including annual assessment requirement and allocation methods, matching the topic of regular assessment procedures."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -498,7 +657,1216 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:20:17-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat \u00a7 47F-3-115",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-115.html",
+            "last_verified": "2026-09-26T18:20:17-07:00",
+            "last_change_check": "2026-09-26T18:20:17-07:00",
+            "last_verified_method": "",
+            "content_hash": "a7cccfa4f24fd7a3b3c47160a82e4064a3fdd0b6f199ce03d6e6f7d229f967ce",
+            "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-115, 47F-3-116, 47C-3-115 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
+            "topic_keys": [
+                "assessments/regular_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:20:17-07:00",
+            "topic_discovery": {
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:20:17-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:20:17-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-115.html",
+                        "content_hash": "a7cccfa4f24fd7a3b3c47160a82e4064a3fdd0b6f199ce03d6e6f7d229f967ce",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47F-3-115",
+                        "sections_observed": [
+                            "47F-3-115"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2209,
+                        "excerpt_opening": "\u00a7 47F-3-115. Assessments for common expenses. (a) Except as otherwise provided in the declaration, until the association makes a common expense assessment, the declarant shall pay all common expenses. After any assessment has been made by the association, assessments thereafter shall be made at least annually. (b) Except for assessments under subsections (c), (d), and (e) of this section, all comm",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section covers regular common expense assessment authority and process, including annual assessment requirement and allocation methods, matching the topic of regular assessment procedures."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:20:17-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat \u00a7 47F-3-118",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html",
+            "last_verified": "2026-09-26T18:20:42-07:00",
+            "last_change_check": "2026-09-26T18:20:42-07:00",
+            "last_verified_method": "",
+            "content_hash": "4c62f274429818cece98e532830cc8d090c0b9925c85e2318ab8f126cc826c14",
+            "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-118, 47C-3-118, 47C-4-109 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:20:42-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:20:42-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:20:42-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html",
+                        "content_hash": "4c62f274429818cece98e532830cc8d090c0b9925c85e2318ab8f126cc826c14",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47F-3-118",
+                        "sections_observed": [
+                            "47F-3-118"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2652,
+                        "excerpt_opening": "\u00a7 47F-3-118. Association records. (a) The association shall keep financial records sufficiently detailed to enable the association to comply with this Chapter. All financial and other records, including records of meetings of the association and executive board, shall be made reasonably available for examination by any lot owner and the lot owner's authorized agents as required in the bylaws and C",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section requires the association to disclose annual financial statements within 75 days and provide assessment statements upon request within set deadlines, matching the topic of required disclosures and deadlines."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:20:42-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat \u00a7 47C-3-118",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-118.html",
+            "last_verified": "2026-09-26T18:20:42-07:00",
+            "last_change_check": "2026-09-26T18:20:42-07:00",
+            "last_verified_method": "",
+            "content_hash": "9d82fab2e0768b504b5a2d0a21d5b02381bf319806cef4572e85adfda05c7b71",
+            "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-118, 47C-3-118, 47C-4-109 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:20:42-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:20:42-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:20:42-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-118.html",
+                        "content_hash": "9d82fab2e0768b504b5a2d0a21d5b02381bf319806cef4572e85adfda05c7b71",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47C-3-118",
+                        "sections_observed": [
+                            "47C-3-118"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2733,
+                        "excerpt_opening": "\u00a7 47C-3-118. Association records. (a) The association shall keep financial records sufficiently detailed to enable the association to comply with this chapter. All financial and other records, including records of meetings of the association and executive board, shall be made reasonably available for examination by any unit owner and the unit owner's authorized agents as required by the bylaws and",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section requires the association to provide annual financial statements within 75 days of fiscal year end, respond to owner records requests, and furnish assessment statements within 10 days, directly addressing required disclosures and deadlines."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:20:42-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat \u00a7 47C-4-109",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-4-109.html",
+            "last_verified": "2026-09-26T18:20:42-07:00",
+            "last_change_check": "2026-09-26T18:20:42-07:00",
+            "last_verified_method": "",
+            "content_hash": "9b8d04903bd1b4c033323c4cc69cb623d88c633d96d5ec5dd2f69140274303e3",
+            "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-118, 47C-3-118, 47C-4-109 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:20:42-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:20:42-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:20:42-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-4-109.html",
+                        "content_hash": "9b8d04903bd1b4c033323c4cc69cb623d88c633d96d5ec5dd2f69140274303e3",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47C-4-109",
+                        "sections_observed": [
+                            "47C-4-109"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 380,
+                        "excerpt_opening": "\u00a7 47C-4-109. Resales of units. Except in the case of a sale where delivery of a public offering statement is required, or unless exempt under G.S. 47C-4-101(b), a unit owner shall furnish to a prospective purchaser before conveyance a statement setting forth the monthly common expense assessment and any other fees payable by unit owners. (1985 (Reg. Sess., 1986), c. 877, s. 1.)",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section directly addresses resale disclosure requirements, specifying documents/statements a unit owner must furnish to a prospective purchaser before conveyance."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:20:42-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat \u00a7 47F-3-107.1",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html",
+            "last_verified": "2026-09-26T18:21:36-07:00",
+            "last_change_check": "2026-09-26T18:21:36-07:00",
+            "last_verified_method": "",
+            "content_hash": "557960a69e667724542c362eea4020a32b0c5897baa32cbca934c297975a07ea",
+            "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-107.1, 47C-3-102 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
+            "topic_keys": [
+                "enforcement/due_process",
+                "enforcement/fine_schedule",
+                "enforcement/idrs"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:21:36-07:00",
+            "topic_discovery": {
+                "enforcement/due_process": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:21:36-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:21:36-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html",
+                        "content_hash": "557960a69e667724542c362eea4020a32b0c5897baa32cbca934c297975a07ea",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47F-3-107.1",
+                        "sections_observed": [
+                            "47F-3-107.1"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1720,
+                        "excerpt_opening": "\u00a7 47F-3-107.1. Procedures for fines and suspension of planned community privileges or services. Unless a specific procedure for the imposition of fines or suspension of planned community privileges or services is provided for in the declaration, a hearing shall be held before the executive board or an adjudicatory panel appointed by the executive board to determine if any lot owner should be fined",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section specifies the required notice, hearing, and appeal procedures before fines or suspensions can be imposed, matching the due process topic."
+                    },
+                    "candidates": []
+                },
+                "enforcement/fine_schedule": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:21:36-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:21:36-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html",
+                        "content_hash": "557960a69e667724542c362eea4020a32b0c5897baa32cbca934c297975a07ea",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47F-3-107.1",
+                        "sections_observed": [
+                            "47F-3-107.1"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1720,
+                        "excerpt_opening": "\u00a7 47F-3-107.1. Procedures for fines and suspension of planned community privileges or services. Unless a specific procedure for the imposition of fines or suspension of planned community privileges or services is provided for in the declaration, a hearing shall be held before the executive board or an adjudicatory panel appointed by the executive board to determine if any lot owner should be fined",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section sets a statutory limit of $100 per day for fines and outlines the hearing procedure, directly addressing fine schedule guidance."
+                    },
+                    "candidates": []
+                },
+                "enforcement/idrs": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:21:36-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:21:36-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html",
+                        "content_hash": "557960a69e667724542c362eea4020a32b0c5897baa32cbca934c297975a07ea",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47F-3-107.1",
+                        "sections_observed": [
+                            "47F-3-107.1"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1720,
+                        "excerpt_opening": "\u00a7 47F-3-107.1. Procedures for fines and suspension of planned community privileges or services. Unless a specific procedure for the imposition of fines or suspension of planned community privileges or services is provided for in the declaration, a hearing shall be held before the executive board or an adjudicatory panel appointed by the executive board to determine if any lot owner should be fined",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section establishes the internal hearing/adjudicatory panel process, notice, opportunity to be heard, and appeal rights for fines and suspensions, which constitutes the internal dispute resolution procedure for the HOA."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:21:36-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat \u00a7 47C-3-102",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html",
+            "last_verified": "2026-09-26T18:21:36-07:00",
+            "last_change_check": "2026-09-26T18:21:36-07:00",
+            "last_verified_method": "",
+            "content_hash": "e91a0a173c3df1ecdbfacbbcd4ca577b7d60b4b661dfccafc9c001d976746f02",
+            "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-107.1, 47C-3-102 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
+            "topic_keys": [
+                "enforcement/fine_schedule"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:21:36-07:00",
+            "topic_discovery": {
+                "enforcement/fine_schedule": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:21:36-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:21:36-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html",
+                        "content_hash": "e91a0a173c3df1ecdbfacbbcd4ca577b7d60b4b661dfccafc9c001d976746f02",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47C-3-102",
+                        "sections_observed": [
+                            "47C-3-102"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3457,
+                        "excerpt_opening": "\u00a7 47C-3-102. Powers of unit owners' association. (a) Unless the declaration expressly provides to the contrary, the association, even if unincorporated, may do all of the following: (1) Adopt and amend bylaws and rules and regulations. (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners. (3) Hire and terminate managing a",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section (a)(11) sets the statutory fine cap ($100) for association rule violations, directly addressing fine schedule limits."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:21:36-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat \u00a7 47F-3-103",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html",
+            "last_verified": "2026-09-26T18:22:09-07:00",
+            "last_change_check": "2026-09-26T18:22:09-07:00",
+            "last_verified_method": "",
+            "content_hash": "7802e44479d7dea59db9dff0e44e2197a57c427c5a6d69f0a777c78e618d5130",
+            "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-103, 47F-3-118, 47C-3-103 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/duty_of_loyalty",
+                "fiduciary/liability_exposure",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:22:09-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:22:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:22:09-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html",
+                        "content_hash": "7802e44479d7dea59db9dff0e44e2197a57c427c5a6d69f0a777c78e618d5130",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47F-3-103",
+                        "sections_observed": [
+                            "47F-3-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3089,
+                        "excerpt_opening": "\u00a7 47F-3-103. Executive board members and officers. (a) Except as provided in the declaration, in the bylaws, in subsection (b) of this section, or in other provisions of this Chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall discharge their duties in good faith. Officers shall ac",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section establishes the good faith duty and directs officers/board members to the business judgment standards under G.S. 55A-8-42 and 55A-8-30, directly addressing business judgment rule protection and its limits for HOA governance."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:22:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:22:09-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html",
+                        "content_hash": "7802e44479d7dea59db9dff0e44e2197a57c427c5a6d69f0a777c78e618d5130",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47F-3-103",
+                        "sections_observed": [
+                            "47F-3-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3089,
+                        "excerpt_opening": "\u00a7 47F-3-103. Executive board members and officers. (a) Except as provided in the declaration, in the bylaws, in subsection (b) of this section, or in other provisions of this Chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall discharge their duties in good faith. Officers shall ac",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section imposes good-faith and nonprofit-director standards of care on board members, incorporating fiduciary duty of due care and informed decision-making standards from G.S. 55A-8-30."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:22:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:22:09-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html",
+                        "content_hash": "7802e44479d7dea59db9dff0e44e2197a57c427c5a6d69f0a777c78e618d5130",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47F-3-103",
+                        "sections_observed": [
+                            "47F-3-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3089,
+                        "excerpt_opening": "\u00a7 47F-3-103. Executive board members and officers. (a) Except as provided in the declaration, in the bylaws, in subsection (b) of this section, or in other provisions of this Chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall discharge their duties in good faith. Officers shall ac",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section requires officers and board members to act in good faith and follow nonprofit corporation fiduciary standards (duty of loyalty and care under G.S. 55A-8-30 and 55A-8-42), which underpins conflict-of-interest and self-dealing prohibitions."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:22:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:22:09-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html",
+                        "content_hash": "7802e44479d7dea59db9dff0e44e2197a57c427c5a6d69f0a777c78e618d5130",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47F-3-103",
+                        "sections_observed": [
+                            "47F-3-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3089,
+                        "excerpt_opening": "\u00a7 47F-3-103. Executive board members and officers. (a) Except as provided in the declaration, in the bylaws, in subsection (b) of this section, or in other provisions of this Chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall discharge their duties in good faith. Officers shall ac",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section establishes the good-faith duty standard and links officers/board members to nonprofit corporation liability standards, directly relevant to fiduciary liability exposure and the basis for D&O insurance context."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:22:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:22:09-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html",
+                        "content_hash": "7802e44479d7dea59db9dff0e44e2197a57c427c5a6d69f0a777c78e618d5130",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47F-3-103",
+                        "sections_observed": [
+                            "47F-3-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3089,
+                        "excerpt_opening": "\u00a7 47F-3-103. Executive board members and officers. (a) Except as provided in the declaration, in the bylaws, in subsection (b) of this section, or in other provisions of this Chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall discharge their duties in good faith. Officers shall ac",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section explicitly sets the duty of care standard for executive board members, incorporating the nonprofit corporation director standard under G.S. 55A-8-30."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:22:09-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat \u00a7 47C-3-103",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
+            "last_verified": "2026-09-26T18:22:09-07:00",
+            "last_change_check": "2026-09-26T18:22:09-07:00",
+            "last_verified_method": "",
+            "content_hash": "ebb976128a9ea1a270832c106af2e130f674a059171fd5a5a9621193bea8a50c",
+            "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-103, 47F-3-118, 47C-3-103 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/duty_of_loyalty",
+                "fiduciary/liability_exposure",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:22:09-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:22:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:22:09-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
+                        "content_hash": "ebb976128a9ea1a270832c106af2e130f674a059171fd5a5a9621193bea8a50c",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47C-3-103",
+                        "sections_observed": [
+                            "47C-3-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "\u00a7 47C-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, in subsection (b) or in other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board shall be deemed to stand in a fiduciary relationship to the association and t",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section establishes the fiduciary duty and good-faith diligent-care standard for board members, incorporating the nonprofit director standard (G.S. 55A-8-30), which is the statutory basis for business judgment rule protection and its limits."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:22:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:22:09-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
+                        "content_hash": "ebb976128a9ea1a270832c106af2e130f674a059171fd5a5a9621193bea8a50c",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47C-3-103",
+                        "sections_observed": [
+                            "47C-3-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "\u00a7 47C-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, in subsection (b) or in other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board shall be deemed to stand in a fiduciary relationship to the association and t",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section establishes the fiduciary duty of executive board members to act in good faith with the diligence and care of ordinarily prudent persons, directly addressing the due diligence/informed-decision standard for HOA governance."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:22:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:22:09-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
+                        "content_hash": "ebb976128a9ea1a270832c106af2e130f674a059171fd5a5a9621193bea8a50c",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47C-3-103",
+                        "sections_observed": [
+                            "47C-3-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "\u00a7 47C-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, in subsection (b) or in other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board shall be deemed to stand in a fiduciary relationship to the association and t",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section establishes fiduciary duties for board members and officers, including duty of loyalty via good faith standards and cross-references to nonprofit director/officer duty statutes, directly addressing conflict-of-interest and self-dealing concerns."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:22:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:22:09-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
+                        "content_hash": "ebb976128a9ea1a270832c106af2e130f674a059171fd5a5a9621193bea8a50c",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47C-3-103",
+                        "sections_observed": [
+                            "47C-3-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "\u00a7 47C-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, in subsection (b) or in other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board shall be deemed to stand in a fiduciary relationship to the association and t",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section establishes fiduciary duties and standard of care for executive board members and officers, directly relevant to personal liability exposure and the fiduciary/liability context of HOA governance."
+                    },
+                    "candidates": []
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:22:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:22:09-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
+                        "content_hash": "ebb976128a9ea1a270832c106af2e130f674a059171fd5a5a9621193bea8a50c",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47C-3-103",
+                        "sections_observed": [
+                            "47C-3-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "\u00a7 47C-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, in subsection (b) or in other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board shall be deemed to stand in a fiduciary relationship to the association and t",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section explicitly states the fiduciary duty of care standard: officers and board members must act in good faith with the diligence and care ordinarily prudent persons would exercise in like positions, directly addressing the duty of care standard."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:22:09-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat \u00a7 47F-3-108",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html",
+            "last_verified": "2026-09-26T18:22:37-07:00",
+            "last_change_check": "2026-09-26T18:22:37-07:00",
+            "last_verified_method": "",
+            "content_hash": "4ce88fc71f3d711cc5fa2544e8f6edfa2ade471291c44aabdc6490bd267a9835",
+            "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-108, 47F-3-109, 47C-3-108 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
+            "topic_keys": [
+                "meetings/member_participation",
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:22:37-07:00",
+            "topic_discovery": {
+                "meetings/member_participation": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:22:37-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:22:37-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html",
+                        "content_hash": "4ce88fc71f3d711cc5fa2544e8f6edfa2ade471291c44aabdc6490bd267a9835",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47F-3-108",
+                        "sections_observed": [
+                            "47F-3-108"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1753,
+                        "excerpt_opening": "\u00a7 47F-3-108. Meetings. (a) A meeting of the association shall be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by lot owners having ten percent (10%), or any lower percentage specified in the bylaws, of the votes in the association. Not less than 10 nor more than 60 days in advance of any meeting, the secreta",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 47F-3-108(b) specifically grants lot owners the right to attend and speak at executive board meetings, matching the topic of member participation in open meetings."
+                    },
+                    "candidates": []
+                },
+                "meetings/notice_requirement": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:22:37-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:22:37-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html",
+                        "content_hash": "4ce88fc71f3d711cc5fa2544e8f6edfa2ade471291c44aabdc6490bd267a9835",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47F-3-108",
+                        "sections_observed": [
+                            "47F-3-108"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1753,
+                        "excerpt_opening": "\u00a7 47F-3-108. Meetings. (a) A meeting of the association shall be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by lot owners having ten percent (10%), or any lower percentage specified in the bylaws, of the votes in the association. Not less than 10 nor more than 60 days in advance of any meeting, the secreta",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The section covers association meeting notice requirements in detail but states board (executive board) meetings are held 'as provided in the bylaws,' without specifying a statutory notice period or delivery method for board meetings specifically, which is the claimed topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:22:37-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat \u00a7 47C-3-108",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-108.html",
+            "last_verified": "2026-09-26T18:22:37-07:00",
+            "last_change_check": "2026-09-26T18:22:37-07:00",
+            "last_verified_method": "",
+            "content_hash": "de02ccdbc8e14ecfef42485373e8737568cef7fc2841f7c299ff972d1286826b",
+            "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-108, 47F-3-109, 47C-3-108 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
+            "topic_keys": [
+                "meetings/member_participation"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-26T18:22:37-07:00",
+            "topic_discovery": {
+                "meetings/member_participation": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-26T18:22:37-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-26T18:22:37-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-108.html",
+                        "content_hash": "de02ccdbc8e14ecfef42485373e8737568cef7fc2841f7c299ff972d1286826b",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47C-3-108",
+                        "sections_observed": [
+                            "47C-3-108"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1798,
+                        "excerpt_opening": "\u00a7 47C-3-108. Meetings. (a) A meeting of the association shall be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by unit owners having twenty percent (20%) or any lower percentage specified in the bylaws of the votes in the association. Not less than 10 nor more than 60 days in advance of any meeting, the secre",
+                        "topic_match": "yes",
+                        "topic_match_reason": "This section covers member meetings, notice, and specifically member rights to attend and speak at executive board meetings, matching the topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "",
+            "link_status_detail": "",
+            "link_checked_at": "",
+            "link_content_hash": "",
+            "link_url_status": [],
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-26T18:22:37-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         }
-    ]
+    ],
+    "integrity_last_check": {
+        "checked_at": "2026-09-26T18:22:55-07:00",
+        "healthy": true
+    },
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:19:58-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "architectural/approval_authority": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:19:58-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:19:58-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "rules/amendment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:19:58-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "rules/enforcement_consistency": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:19:58-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:20:17-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "corp_structure/entity_type": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:20:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:20:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "corp_structure/quasi_government": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:20:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "election/ballot_requirements": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:21:19-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "election/candidate_eligibility": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:21:19-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:21:19-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "election/quorum": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:21:19-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "election/timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:21:19-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:21:36-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "meetings/executive_session": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:22:37-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "meetings/minutes_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:22:37-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "meetings/virtual_meetings": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:22:37-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "reserves/disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:22:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:22:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "checked_at": "2026-09-26T18:22:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00"
+        }
+    }
 }

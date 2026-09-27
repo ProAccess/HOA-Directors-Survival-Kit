@@ -47,6 +47,14 @@ An act nobody has searched yet is work not started, not a defect, and is reporte
 as information rather than a problem. Once searched and settled, no further search
 is offered for it.
 
+**`ai_account_failure_test.php`** — an AI account that stops working.
+Running out of credit, hitting a spend limit or losing the API key is recorded and
+explained in plain words, and cleared by the next call that works; a rate limit or
+network blip is not treated as an account problem. While the AI cannot be asked,
+nothing is recorded as done: a split whose AI checks could not run leaves its source
+unchecked, and a search that never ran neither settles its subject nor erases an
+earlier real answer. Otherwise an outage would quietly mark unfinished work as finished.
+
 **`integrity_report_test.php`** — honest counts in the report.
 Findings are raised per subject, so a source covering three subjects raises three;
 reporting that as three sources overstated the work. A law change is its own

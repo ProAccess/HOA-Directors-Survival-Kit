@@ -204,6 +204,10 @@ function sourceSplitPlan($client, string $jKey, array $source, ?callable $contai
     }
 
     $verifiedAny = (bool)array_filter($pieces, static fn(array $p): bool => $p['verified']);
+    $aiUnavailable = false;
+    foreach ($pieces as $piece) foreach ($piece['found'] as $found) foreach ((array)$found['topic_match'] as $v) {
+        if (!empty($v['failed'])) $aiUnavailable = true;
+    }
     // A single-act source whose every section still addresses every subject needs no new record.
     $records = array_values($records);
     $unchanged = count($pieces) === 1 && !$dropped && !$uncovered
@@ -216,6 +220,7 @@ function sourceSplitPlan($client, string $jKey, array $source, ?callable $contai
         'uncovered' => $uncovered,
         'verified_any' => $verifiedAny,
         'unchanged' => $unchanged,
+        'ai_unavailable' => $aiUnavailable,
         'reason' => $verifiedAny ? '' : 'None of the cited sections could be confirmed on a page, so the source was left as it is.',
     ];
 }
@@ -235,6 +240,10 @@ function sourceSplitBundledSource($client, string $jKey, string $layer, int $ind
 
     $plan = sourceSplitPlan($client, $jKey, $source, $contains, $matches);
     if (!$plan['pieces']) return $none($plan['reason']);
+    // Not recorded as checked: a split judged without its AI checks would be settled for good on no evidence.
+    if (!empty($plan['ai_unavailable'])) {
+        return $none('The AI check could not run, so this source was left as it is. It will be checked again next time.') + ['ai_unavailable' => true];
+    }
     $bundled = count($plan['pieces']) > 1;
     if ($plan['unchanged']) {
         if ($apply) {
