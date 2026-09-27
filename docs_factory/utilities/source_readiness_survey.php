@@ -24,9 +24,17 @@ foreach (glob(systemBase() . '/jurisdictions/*/*/rules.json') ?: [] as $path) {
     if (str_starts_with($jKey, 'test/') || str_ends_with($jKey, '/default')) continue;
     if ($only && !in_array($jKey, $only, true)) continue;
     $r = sourceReadinessSummary($jKey);
-    printf("%-10s %8d %8d %8d %6s %10d %9d  %s\n", $jKey, $r['to_split'], $r['duplicates'], $r['actions'],
+    printf(
+        "%-10s %8d %8d %8d %6s %10d %9d  %s\n",
+        $jKey,
+        $r['to_split'],
+        $r['duplicates'],
+        $r['actions'],
         $r['acts_confirmed'] === null ? '-' : ($r['acts_confirmed'] ? 'yes' : 'NO'),
-        $r['uncovered'], $r['searches'], $r['last_check'] !== '' ? substr($r['last_check'], 0, 16) : 'never');
+        $r['uncovered'],
+        $r['searches'],
+        $r['last_check'] !== '' ? substr($r['last_check'], 0, 16) : 'never'
+    );
     foreach ($totals as $k => $_) $totals[$k] += (int)$r[$k];
 }
 printf("\n%d source(s) to tidy, %d finding(s) needing a look, about %d paid search(es) outstanding.\n", $totals['to_tidy'], $totals['actions'], $totals['searches']);

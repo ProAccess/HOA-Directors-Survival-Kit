@@ -13394,7 +13394,7 @@ switch ($action) {
 
         // Read-only and free: inspects what is already stored, with no page fetches and no AI, so
         // unlike checkSourceLinks below it needs no chunking and returns in one request.
-    // Read-only: reopens the report without the settling and merging a real check does.
+        // Read-only: reopens the report without the settling and merging a real check does.
     case 'sourceIntegrityReport': {
             requireLegalMaint();
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');

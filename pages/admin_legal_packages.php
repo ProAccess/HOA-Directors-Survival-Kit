@@ -3292,12 +3292,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             try {
                 await call('testAIPhase0Connection');
-                const el = document.getElementById('aiAccountBanner') || document.body.insertAdjacentElement('afterbegin', Object.assign(document.createElement('div'), { id: 'aiAccountBanner' }));
+                const el = document.getElementById('aiAccountBanner') || document.body.insertAdjacentElement('afterbegin', Object.assign(document.createElement('div'), {
+                    id: 'aiAccountBanner'
+                }));
                 el.dataset.recovered = '1';
                 el.className = 'alert alert-success';
                 el.style.cssText = 'position:sticky;top:0;z-index:1050;border-radius:0;margin-bottom:0';
                 el.innerHTML = '<i class="fa fa-check-circle"></i> <strong>The AI service is working again.</strong> Skipped steps will run by themselves the next time a check runs.';
-                setTimeout(() => { if (el.dataset.recovered) el.remove(); }, 8000);
+                setTimeout(() => {
+                    if (el.dataset.recovered) el.remove();
+                }, 8000);
             } catch (e) {
                 if (btn && document.body.contains(btn)) {
                     btn.disabled = false;
@@ -3720,7 +3724,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const jurisdictions = Array.from(new Set((rows || []).map(r => String(r.jurisdiction || '')).filter(j => j && !j.endsWith('/default'))));
             if (!jurisdictions.length) return;
             try {
-                const data = await call('getSourceReadiness', { jurisdictions, layer });
+                const data = await call('getSourceReadiness', {
+                    jurisdictions,
+                    layer
+                });
                 Object.assign(_reviewReadiness, data.readiness || {});
             } catch (_) {
                 return;
@@ -3739,7 +3746,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 tpl.innerHTML = '<tr>' + _reviewReadinessCells(r) + '</tr>';
                 const fresh = Array.from(tpl.querySelectorAll('td'));
                 const old = [tidyCell, document.getElementById('ready-acts-' + id), document.getElementById('ready-gaps-' + id)];
-                old.forEach((cell, i) => { if (cell && fresh[i]) cell.replaceWith(fresh[i]); });
+                old.forEach((cell, i) => {
+                    if (cell && fresh[i]) cell.replaceWith(fresh[i]);
+                });
             }
         }
 
@@ -12464,7 +12473,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // Paid work the automatic steps would do, from the Review Status table's readiness figures.
         function _estateAutoFixWork() {
-            const w = { actSearches: 0, toSplit: 0, repairSearches: 0, unknown: 0 };
+            const w = {
+                actSearches: 0,
+                toSplit: 0,
+                repairSearches: 0,
+                unknown: 0
+            };
             for (const jKey of _discoverySelection.jurisdictions) {
                 const d = _reviewReadiness[jKey];
                 if (!d) {
